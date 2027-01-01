@@ -209,7 +209,7 @@ void* BSBloodSplatterShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg
 }
 
 // @f4 0x142832ae0  bsshader/shaders/BSBloodSplatterShaderProperty.h:46
-struct UnkObject {
+struct BSBloodSplatterShaderProperty {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
@@ -227,7 +227,7 @@ struct UnkObject {
     void* unk70;
 };
 
-void* BSBloodSplatterShaderProperty_GetBaseTexture(UnkObject* self) {
+void* BSBloodSplatterShaderProperty_GetBaseTexture(BSBloodSplatterShaderProperty* self) {
     return self->unk70;
 }
 

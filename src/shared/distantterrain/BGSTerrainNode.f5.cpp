@@ -31,7 +31,7 @@ extern "C" uint8_t fFadeSeconds[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fFadeSeconds'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

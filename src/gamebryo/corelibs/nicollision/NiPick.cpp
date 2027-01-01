@@ -517,15 +517,15 @@ void NiPick_Results_dtor(Results* self)
     uint32_t ui;
 
     *(uint8_t ***)self = (uint8_t **)(&NiPick_Results_vftable);
-    for (ui = 0; ui < self->m_usSize; ui = ui + 1) {
+    for (ui = 0; ui < self->m_usSize; ++ui) {
         v2 = *(int64_t **)((uint64_t)ui * 8 + reinterpret_cast<int64_t>(self->m_pBase));
         v3 = (int64_t *)v2[6];
-        if (v3 != (int64_t *)0x0) {
+        if (v3 != nullptr) {
             v1 = v3 + 1;
             decref_11(v1, v3);
         }
         v2 = (int64_t *)*v2;
-        if (v2 != (int64_t *)0x0) {
+        if (v2 != nullptr) {
             v3 = v2 + 1;
             if (_InterlockedDecrement((long *)&*v3) == 0) {
                 (*(void (**)(int64_t *))(*v2 + 8))(v2);
@@ -535,7 +535,6 @@ void NiPick_Results_dtor(Results* self)
     }
     *(uint8_t ***)self = (uint8_t **)(&NiTArray_NiPick_Record_NiTScrapHeapInterface_NiPick_Record_vftable);
     NiBSScrapAdapter::DeallocateFromScrap((void *)(self->m_pBase));
-    return;
 }
 }   // namespace ns_NiPick_Results_dtor
 
@@ -747,35 +746,35 @@ public:
     virtual void DeleteThis() = 0;
 };
 
-struct ObservedLayout1 {
+struct NiPick_Record {
     uint64_t m_spObject;
     uint8_t unknown8[40];
     uint64_t m_spProxyParent;
 };
 
-void NiPick_Record_Initialize(ObservedLayout1* typed1, uint64_t pObject)
+void NiPick_Record_Initialize(NiPick_Record* typed1, uint64_t pObject)
 {
     const uint64_t value131 = typed1->m_spObject;
-    if (!(value131 == pObject)) {
-        if (!(pObject == 0)) {
+    if (value131 != pObject) {
+        if (pObject != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(pObject)->value);
         }
         typed1->m_spObject = pObject;
-        if (!(value131 == 0)) {
+        if (value131 != 0) {
             const uint32_t atomicValue381 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-            if (!(atomicValue381 != 0)) {
+            if (atomicValue381 == 0) {
                 const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value131);
                 reinterpret_cast<DispatchInterface_2f*>(value131)->DeleteThis();
             }
         }
     }
-    const uint64_t value501 = typed1->m_spProxyParent;
-    if (!(value501 == 0)) {
+    const uint64_t oldProxyParent = typed1->m_spProxyParent;
+    if (oldProxyParent != 0) {
         typed1->m_spProxyParent = 0;
-        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-        if (!(atomicValue671 != 0)) {
-            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value501);
-            reinterpret_cast<DispatchInterface_4c*>(value501)->DeleteThis();
+        const uint32_t atomicValue671 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldProxyParent)->value));
+        if (atomicValue671 == 0) {
+            const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldProxyParent);
+            reinterpret_cast<DispatchInterface_4c*>(oldProxyParent)->DeleteThis();
         }
     }
 }

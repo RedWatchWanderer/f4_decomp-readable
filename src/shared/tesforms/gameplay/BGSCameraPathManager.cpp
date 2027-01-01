@@ -179,9 +179,8 @@ typedef void (*SetPathFn)(void*, int, bool);
 void BGSCameraPathManager::CreateDefaultPath()
 {
     if (BGSCameraPathManager_pDefaultPath == nullptr) {
-        CameraPathObj* path;
         void* form = TESForm_GetFormByNumericID(0x16);
-        path = nullptr;
+        CameraPathObj* path = nullptr;
         CameraPathObj* cast = (CameraPathObj*)RTDynamicCast(form, 0, &TESForm_RTTI_Type_Descriptor, &BGSCameraPath_RTTI_Type_Descriptor, 0);
         BGSCameraPathManager_pDefaultPath = cast;
         if (cast == nullptr) {

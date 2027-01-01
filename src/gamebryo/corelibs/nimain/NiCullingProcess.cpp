@@ -419,7 +419,7 @@ uint32_t Flags::NiAVObject_QPreProcessedNode() const
 // @f4 0x141bc4f20  gamebryo/corelibs/nimain/NiAVObject.inl:134
 void NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
 {
-    if (!(static_cast<uint8_t>(abAccumulated) == 0)) {
+    if (static_cast<uint8_t>(abAccumulated) != 0) {
         self->m_uFlags.Flags = (self->m_uFlags.Flags | 0x40000000000ULL);
         return;
     }
@@ -427,7 +427,7 @@ void NiAVObject_SetAccumulated(layout::NiAVObject* self, uint64_t abAccumulated)
 }
 
 // @f4 0x141bc4f50  gamebryo/corelibs/nimain/NiCullingProcess.h:109
-struct FlagSource
+struct NiCullingProcess
 {
     uint8_t unk00[0x11d];
     uint8_t bUpdateAccumulateFlag;
@@ -439,7 +439,7 @@ struct FlagTarget
     uint64_t m_uFlags;
 };
 
-void NiCullingProcess_SetAccumulated(FlagSource* source, FlagTarget* arObject, bool abAccumulated)
+void NiCullingProcess_SetAccumulated(NiCullingProcess* source, FlagTarget* arObject, bool abAccumulated)
 {
     if (!source->bUpdateAccumulateFlag)
         return;

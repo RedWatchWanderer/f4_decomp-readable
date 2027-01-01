@@ -354,11 +354,11 @@ extern uint64_t BSTSingletonExplicit_BSModelDB_BSModelProcessor_QinstancePtr_pIn
 void TESModelDB_KillSDM()
 {
     BSModelDB_KillSDM();
-    const uint64_t value2 = BSTSingletonExplicit_BSModelDB_BSModelProcessor_QinstancePtr_pInstanceS;
-    if (value2 == 0) {
+    const uint64_t instanceS = BSTSingletonExplicit_BSModelDB_BSModelProcessor_QinstancePtr_pInstanceS;
+    if (instanceS == 0) {
         return;
     }
-    reinterpret_cast<BSModelProcessor*>(value2)->Invoke(1);
+    reinterpret_cast<BSModelProcessor*>(instanceS)->Invoke(1);
 }
 }   // namespace ns_TESModelDB_KillSDM
 
@@ -888,26 +888,22 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
 {
     NiUpdateData UpdateData;
     void* value18;
-    void* result;
     NiControllerManager* pman;
     void* value6;
     NiAVObjectPalette* ppal;
     void* result3;
     void* result4;
-    void* result5;
-    void* result6;
-    Object7* value17;
     void* result7;
-    void* result8;
+    void* memory;
     Object7* result9;
     NiNode* value15;
-    void* value14;
+    void* oldNode;
     void* result10;
     void* value22;
     void* result11;
     void* result12;
     void* result13;
-    result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
+    void* result = RemoveEditorMarkers(arNode->m_pObject, arArgs, apNameText, arNode);
     if (bRenameModel != 0)
     {
         pman = NiControllerManager_GetNiControllerManager(arNode->m_pObject);
@@ -923,45 +919,45 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
             value6 = ppal;
         }
     }
-    result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
+    void* result5 = BSModelDB_BSModelProcessor_PostCreate(apThis, arArgs, apNameText, arNode, aruiFlags);
     if ((arArgs->m8 & 1) != 0)
     {
         aruiFlags->m0 = 2;
     }
-    result6 = arNode->m_pObject->IsFadeNode();
-    value17 = (Object7*)result6;
+    void* fadeNode = arNode->m_pObject->IsFadeNode();
+    Object7* value17 = (Object7*)fadeNode;
     if ((arArgs->m8 & 0x10) != 0)
     {
-        if (result6 != 0)
+        if (fadeNode != 0)
         {
-            value18 = result6;
+            value18 = fadeNode;
             goto L_12a;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
         {
             result7 = MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
-        result8 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
-        Object7* value13;
-        if (result8 != 0)
+        memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
+        Object7* newNode;
+        if (memory != 0)
         {
-            result9 = (Object7*)(BSFadeNode_ctor_NiNode(result8, arNode->m_pObject));
-            value13 = result9;
+            result9 = BSFadeNode_ctor_NiNode(memory, arNode->m_pObject);
+            newNode = result9;
         }
         else
         {
-            value13 = 0;
+            newNode = 0;
         }
-        if (arNode->m_pObject != (void*)value13)
+        if (arNode->m_pObject != (void*)newNode)
         {
             value15 = arNode->m_pObject;
-            if (value13 != 0)
+            if (newNode != 0)
             {
-                value14 = arNode->m_pObject;
-                _InterlockedIncrement((long*)&value13->m8);
-                value15 = (NiNode*)value14;
+                oldNode = arNode->m_pObject;
+                _InterlockedIncrement((long*)&newNode->m8);
+                value15 = (NiNode*)oldNode;
             }
-            arNode->m_pObject = (NiNode*)value13;
+            arNode->m_pObject = (NiNode*)newNode;
             if (value15 != 0)
             {
                 long count0 = _InterlockedDecrement((long*)&value15->m_uiRefCount);
@@ -971,7 +967,7 @@ void TESModelDB_TESProcessor_PostCreate(void* apThis, ArgsType* arArgs, void* ap
                 }
             }
         }
-        value17 = value13;
+        value17 = newNode;
     }
     value22 = value17;
     if (value17 != 0)

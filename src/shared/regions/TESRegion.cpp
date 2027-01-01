@@ -1785,12 +1785,12 @@ TESRegionDataList* TESRegion::GetRegionDataList() {
 }   // namespace ns_TESRegion_GetRegionDataList
 
 // @f4 0x14028c1d0  shared/fileio/TESDataHandler.h:666
-struct Obj {
+struct TESDataHandler {
     char m_pad_0x0[0x1018];
     void* pRegionDataManager;
 };
 
-void* TESDataHandler_GetRegionDataManager(Obj* self) { return self->pRegionDataManager; }
+void* TESDataHandler_GetRegionDataManager(TESDataHandler* self) { return self->pRegionDataManager; }
 
 // @f4 0x14028c1e0  shared/regions/TESRegion.h:79
 namespace ns_TESRegion_GetRegionPointLists {
@@ -1817,14 +1817,14 @@ struct TESRegionDataWeather
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetWeatherOfType();
+    void GetWeatherOfType(unsigned int auiFlagNum);
 };
 
-void TESWeatherList_GetWeatherOfType(void*);
+void TESWeatherList_GetWeatherOfType(void*, unsigned int);
 
-void TESRegionDataWeather::GetWeatherOfType()
+void TESRegionDataWeather::GetWeatherOfType(unsigned int auiFlagNum)
 {
-    TESWeatherList_GetWeatherOfType(&m10);
+    TESWeatherList_GetWeatherOfType(&m10, auiFlagNum);
 }
 }   // namespace ns_TESRegionDataWeather_GetWeatherOfType
 
@@ -1992,7 +1992,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2001,7 +2001,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESReg
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESRegion
 
@@ -2009,16 +2009,16 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESReg
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESRegion(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429bf630  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion);
 }
 
 // @f4 0x1429bf640  bsresource/bsresourcestreamer.h:162
@@ -2026,8 +2026,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion
 
@@ -2036,8 +2036,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESReg
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion
 
@@ -2046,8 +2046,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegio
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion
 
@@ -2092,7 +2092,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -2109,7 +2109,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion()
 {
@@ -2118,7 +2118,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESRegion()
 
 // @f4 0x142b61cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion()
 {
@@ -2126,7 +2126,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESRegion
 
 // @f4 0x142b61cc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion()
 {
@@ -2134,7 +2134,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESRegion()
 
 // @f4 0x142b61cd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESRegion()
 {

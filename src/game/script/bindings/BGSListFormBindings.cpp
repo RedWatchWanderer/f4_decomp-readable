@@ -34,8 +34,7 @@ uint32_t GameScript_mem_FormList_Find(char* apVM, uint32_t auiStackID, char* apS
         return BGSListForm_GetItemIndex(apSelf, arg1);
     }
     uint32_t result1 = GameScript_LogFormError_TESForm(apSelf, "Cannot find a None form", apVM, auiStackID, BSScript::ErrorLogger::ERR_ERROR);
-    uint32_t value2 = result1 | 0xffffffff;
-    return value2;
+    return result1 | 0xffffffff;
 }
 }   // namespace ns_GameScript_mem_FormList_Find
 
@@ -275,7 +274,7 @@ void GameScript_BindListFormToScript_mem_FormList_RemoveAddedForm_FormList_Remov
 // @f4 0x1413d3aa0  game/script/bindings/BGSListFormBindings.cpp:66
 namespace ns_GameScript_BindListFormToScript_mem_FormList_Revert_FormList_Revert {
 class BGSListForm;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindListFormToScript::mem_FormList_Revert::FormList_Revert
 
 void BGSListForm_RemoveAllScriptAddedForms(void*, void*, void*);
 
@@ -1373,7 +1372,7 @@ void init_ScriptShared_sUserFlagConditional_BGSListFormBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSListFormBindings
 
 // @f4 0x142bf98a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1382,7 +1381,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSListFormBindings() { BSFixedS
 
 // @f4 0x142bf98b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1392,7 +1391,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSListFormBindings() { BSFixedS
 
 // @f4 0x142bf98c0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1402,7 +1401,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSListFormBindings() { BSFixedStri
 
 // @f4 0x142bf98d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1411,7 +1410,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings() { BSFixedStr
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSListFormBindings
 
 // @f4 0x142bf98e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSListFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1420,7 +1419,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSListFormBindings(
 
 // @f4 0x142bf98f0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSListFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSListFormBindings;
 void BSFixedString_dtor(void *object);

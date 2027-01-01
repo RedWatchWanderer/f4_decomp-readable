@@ -141,11 +141,11 @@ uint64_t BSFixedString_QLength(uint64_t);
 
 uint32_t TESRegionGrassObject_ValidObject(layout::TESGrass* apObject)
 {
-    if (!(apObject != 0)) {
+    if (apObject == 0) {
         return TESRegionGrassObject::RGOV_INVALID_GENERAL;
     }
     const uint32_t value1 = apObject->iFormFlags;
-    if (!((static_cast<uint8_t>((value1 >> 5)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
         return TESRegionGrassObject::RGOV_INVALID_DELETED;
     }
     const uint64_t callResult1 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&apObject->cModel)));

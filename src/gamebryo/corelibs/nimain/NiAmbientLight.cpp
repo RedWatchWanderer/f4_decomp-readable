@@ -67,7 +67,6 @@ void NiLight_LoadBinary();
 void NiAmbientLight_LoadBinary(void)
 {
     NiLight_LoadBinary();
-    return;
 }
 
 // @f4 0x141bcfbd0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:49
@@ -76,7 +75,6 @@ void NiLight_LinkObject();
 void NiAmbientLight_LinkObject(void)
 {
     NiLight_LinkObject();
-    return;
 }
 
 // @f4 0x141bcfbe0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:57
@@ -85,7 +83,6 @@ void NiLight_RegisterStreamables();
 void NiAmbientLight_RegisterStreamables(void)
 {
     NiLight_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcfbf0  gamebryo/corelibs/nimain/NiAmbientLight.cpp:65
@@ -94,7 +91,6 @@ void NiLight_SaveBinary();
 void NiAmbientLight_SaveBinary(void)
 {
     NiLight_SaveBinary();
-    return;
 }
 
 // @f4 0x141bcfc00  gamebryo/corelibs/nimain/NiAmbientLight.cpp:70
@@ -103,7 +99,6 @@ void NiLight_IsEqual();
 void NiAmbientLight_IsEqual(void)
 {
     NiLight_IsEqual();
-    return;
 }
 
 // @f4 0x141bcfc10  gamebryo/corelibs/nimain/NiAmbientLight.cpp:41

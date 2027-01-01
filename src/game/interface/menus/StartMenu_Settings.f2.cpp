@@ -272,7 +272,6 @@ struct OptionList {
         Scaleform_GFx_Value_ObjectInterface_SetMember(option.pObjectInterface, option.mValue.object, name, &property, option.IsDisplayObject());
         property.Release();
     }
-
 };
 
 extern float fLODFadeOutMultActors_uValue_str, fActorLODMin_uValue_str, fActorLODMax_uValue_str;
@@ -323,19 +322,19 @@ void StartMenuBase_SendDisplayOptions(void*, const Scaleform_GFx_Value* arOption
     optionObj.Set("defaultVal", 0.53);
 
     optionObj.Get(arOptionArray, 4, 14);
-    optionObj.Set("value", static_cast<double>(bCrosshairEnabled_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("value", bCrosshairEnabled_uValue_str ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 1.0);
     optionObj.Get(arOptionArray, 5, 15);
-    optionObj.Set("value", static_cast<double>(bDialogueCameraEnable_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("value", bDialogueCameraEnable_uValue_str ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 1.0);
     optionObj.Get(arOptionArray, 6, 16);
-    optionObj.Set("value", static_cast<double>(SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
+    optionObj.Set("value", SubtitleManager_GetDialogueSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 0.0);
     optionObj.Get(arOptionArray, 7, 17);
-    optionObj.Set("value", static_cast<double>(SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0));
+    optionObj.Set("value", SubtitleManager_GetGeneralSubtitlesEnabled(BSTSingletonSDMBase_pinstanceS_SubtitleManager) ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 0.0);
     optionObj.Get(arOptionArray, 8, 18);
-    optionObj.Set("value", static_cast<double>(bShowFloatingQuestMarkers_uValue_str ? 1.0 : 0.0));
+    optionObj.Set("value", bShowFloatingQuestMarkers_uValue_str ? 1.0 : 0.0);
     optionObj.Set("defaultVal", 1.0);
     optionObj.Get(arOptionArray, 9, 19);
     optionObj.Set("value", nsHUDActiveEffects_GetCurrentSetting());
@@ -347,7 +346,7 @@ void StartMenuBase_SendDisplayOptions(void*, const Scaleform_GFx_Value* arOption
     const float channelScale = 1.0f / 255.0f;
     optionObj.Get(arOptionArray, 11, 21);
     optionObj.Set("value", static_cast<double>(iHUDColorR_uValue_str * channelScale));
-    optionObj.Set("defaultVal", static_cast<double>(18.0 / 255.0));
+    optionObj.Set("defaultVal", 18.0 / 255.0);
     optionObj.Set("hudColorUpdate", true);
     optionObj.Get(arOptionArray, 12, 22);
     optionObj.Set("value", static_cast<double>(iHUDColorG_uValue_str * channelScale));
@@ -355,7 +354,7 @@ void StartMenuBase_SendDisplayOptions(void*, const Scaleform_GFx_Value* arOption
     optionObj.Set("hudColorUpdate", true);
     optionObj.Get(arOptionArray, 13, 23);
     optionObj.Set("value", static_cast<double>(iHUDColorB_uValue_str * channelScale));
-    optionObj.Set("defaultVal", static_cast<double>(21.0 / 255.0));
+    optionObj.Set("defaultVal", 21.0 / 255.0);
     optionObj.Set("hudColorUpdate", true);
 
     optionObj.Get(arOptionArray, 14, 24);

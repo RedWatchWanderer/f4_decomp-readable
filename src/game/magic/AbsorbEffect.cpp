@@ -107,14 +107,14 @@ bool AbsorbEffect_lambda_4b841932_operator_call(void* context, ManagedObject* co
 
 // @f4 0x140c4c890  game/magic/AbsorbEffect.cpp:47
 // Base constructor of the object.
-void ValueModifierEffect_ctor(ConstructedObject* object);
+void ValueModifierEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char AbsorbEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object)
+ConstructedObject* AbsorbEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(object);
+    ValueModifierEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &AbsorbEffect_vftable;
     return object;
 }
@@ -187,24 +187,19 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void AbsorbEffect::ModifyOnStart()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t v3;
     struct { int64_t v; } w_v4;
-    float v5;
-    uint32_t home_8;
-    int64_t spcaster;
 
     ((ValueModifierEffect *)(self))->ValueModifierEffect::ModifyOnStart();
-    home_8 = *(uint32_t *)(self + 0x38);
-    spcaster = 0;
+    uint32_t home_8 = *(uint32_t *)(self + 0x38);
+    int64_t spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2((uint8_t *)&home_8, (uint8_t *)&spcaster);
-    v3 = *(int64_t *)self;
-    v5 = ((ActiveEffect *)(self))->GetMagnitude();
+    int64_t v3 = *(int64_t *)self;
+    float magnitude = ((ActiveEffect *)(self))->GetMagnitude();
     w_v4.v = spcaster;
-    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-v5,0);
+    (*(void (**)(uint8_t *, int64_t, float, uint64_t))(v3 + 0x108))(self,spcaster,-magnitude,0);
     if (w_v4.v != 0) {
         DecRefCount((uint8_t *)(w_v4.v + 0x20));
     }
-    return;
 }
 }   // namespace ns_AbsorbEffect_ModifyOnStart
 
@@ -590,7 +585,7 @@ void init_bhkConvert_vHk2BSScaleSC_AbsorbEffect()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AbsorbEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

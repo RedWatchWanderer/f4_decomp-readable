@@ -508,7 +508,6 @@ unsigned int TESIdleManager_AddIdleAnimRoot_TESIdleForm(unsigned __int64 auiArg0
 	if (apForm)
 	{
 	unsigned __int64 k482 = BSFixedString_QString(&apForm->BehaviorGraphName);
-	unsigned __int64 v0 = k482;
 	return TESIdleManager_AddIdleAnimRoot_char(auiArg0, k482);
 
 	}
@@ -1611,9 +1610,9 @@ uint64_t TESForm_InitItem(uint64_t);
 uint32_t TESIdleManager_lambda_88342bdd_operator_call(uint64_t self, uint64_t pidle, uint64_t abRemove)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(pidle);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
-        if (!((static_cast<uint8_t>((value2 >> 3)) & 1) != 0)) {
+        if ((static_cast<uint8_t>((value2 >> 3)) & 1) == 0) {
             TESForm_InitItem(value1);
             return BSContainer::Continue;
         }
@@ -3005,10 +3004,10 @@ uint32_t ObjectEventFinder_operator_call(uint8_t* a0, uint64_t apIdle)
         uint64_t paramdata[14];
         ConditionCheckParams_ctor_TESForm((uint8_t*)paramdata, *(uint8_t**)(a0), *(uint8_t**)(a0 + 0x8), 0);
         uint64_t itemchecker = *(uint64_t*)(a0 + 0x18);
-        if (*(uint8_t*)(a0 + 0x20) != 0 || TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck(form + 0x20, (uint8_t*)paramdata, (uint8_t*)&itemchecker)) {
+        if (*(a0 + 0x20) != 0 || TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck(form + 0x20, (uint8_t*)paramdata, (uint8_t*)&itemchecker)) {
             if (BSFixedString_QLength(form + 0x50) != 0) {
                 BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(*(uint8_t**)(a0 + 0x10), (uint8_t*)&apIdle);
-                *(uint8_t*)(a0 + 0x21) = 1;
+                *(a0 + 0x21) = 1;
             }
             result = 1;
         }
@@ -3643,10 +3642,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager {
 extern float fHk2BSScaleSC_TESIdleManager;
 extern float fBS2HkScaleSC_TESIdleManager;
 
-float init_bhkConvert_fBS2HkScaleSC_TESIdleManager()
+void init_bhkConvert_fBS2HkScaleSC_TESIdleManager()
 {
     fBS2HkScaleSC_TESIdleManager = 1.0f / fHk2BSScaleSC_TESIdleManager;
-    return 1.0f / fHk2BSScaleSC_TESIdleManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESIdleManager
 

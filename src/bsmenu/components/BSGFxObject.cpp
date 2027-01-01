@@ -330,11 +330,9 @@ void Scaleform_GFx_Value_ObjectInterface_Invoke(char*, char*, char*, char*, char
 void BSGFxObject_Invoke(char* self, char* name, char* presult)
 {
     uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    char* value3 = *reinterpret_cast<char**>(self);
-    uint32_t value4 = value1 & 0x8f;
-    bool value5 = value4 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, presult, name, 0, 0, value5);
+    char* objectInterface = *reinterpret_cast<char**>(self);
+    bool value5 = (value1 & 0x8f) == 0xA;
+    Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, *reinterpret_cast<char**>((self + 0x10)), presult, name, 0, 0, value5);
 }
 
 // @f4 0x1420f0ae0  bsmenu/components/BSGFxObject.cpp:322
@@ -1010,7 +1008,7 @@ void* UsesBSGFXFunctionHandler_ctor(void* array)
 // @f4 0x142b15220  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

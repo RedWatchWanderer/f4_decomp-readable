@@ -67,8 +67,8 @@ float BSPathingAvoidNode::GetCostForPoint(const NiPoint3& arPoint) const
         break;
         default:
         {
-            const NiPoint3 kDiff = Point1 - arPoint;
-            fsquaredDistanceFromAvoidNode = kDiff * kDiff;
+            const NiPoint3 avoidNodeVector = Point1 - arPoint;
+            fsquaredDistanceFromAvoidNode = avoidNodeVector * avoidNodeVector;
         }
         }
     }

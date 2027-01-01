@@ -472,7 +472,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
         &digestLen);
 
     FixedHexString hexDigest;
-    size_t doubledLen = static_cast<uint32_t>(digestLen * 2);
+    size_t doubledLen = digestLen * 2;
     size_t maxLen = 40;
     size_t hexLen = std::min(doubledLen, maxLen);
     hexDigest.Resize(hexLen);
@@ -607,7 +607,7 @@ EncodedDigestString GenerateSignature(const char* message, const char* key)
         &digestLen);
 
     FixedHexString hexDigest;
-    size_t doubledLen = static_cast<uint32_t>(digestLen * 2);
+    size_t doubledLen = digestLen * 2;
     size_t maxLen = 40;
     size_t hexLen = std::min(doubledLen, maxLen);
     hexDigest.Resize(hexLen);

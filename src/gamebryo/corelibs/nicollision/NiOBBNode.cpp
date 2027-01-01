@@ -33,16 +33,14 @@ extern unsigned char NiOBBNode_vftable[];
 uint64_t NiOBBNode_dtor(NiOBBNode* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
-    NiOBBNode* value2 = self->m_pLeft;
-    if (value2 == 0) {
+    if (self->m_pLeft == 0) {
         return reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value2)->Invoke(1);
-    NiOBBNode* value5 = self->m_pRight;
-    if (value5 == 0) {
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(self->m_pLeft)->Invoke(1);
+    if (self->m_pRight == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_42*>(value5)->Invoke(1);
+    return reinterpret_cast<DispatchInterface_42*>(self->m_pRight)->Invoke(1);
 }
 
 // @f4 0x141c035d0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:450
@@ -147,7 +145,7 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
         if (pTestNode->IsLeaf())
             return true;
 
-        if ((!pTestNode->m_pLeft && !pTestNode->m_pRight))
+        if (!pTestNode->m_pLeft && !pTestNode->m_pRight)
             return true;
 
         return this->TestCollision(pTestNode->m_pLeft, pkObj0, pkObj1, iMaxDepth, iTestMaxDepth - 1, uiChangeStamp0, uiChangeStamp1) ||
@@ -783,7 +781,7 @@ void NiOBBNode_SetChangeStamp(Obj* self, int uiChangeStamp) { self->m_uiChangeSt
 
 void NiOBBox_SetRoot(void* self, void* pRoot, void* a3, void* a4)
 {
-    *(void* *)&((fields::NiOBBox *)self)->m_pRoot = pRoot;
+    *&((fields::NiOBBox *)self)->m_pRoot = pRoot;
 }
 
 // @f4 0x141c05420  gamebryo/corelibs/nicollision/NiOBBNode.inl:49
@@ -794,13 +792,13 @@ struct NiOBBNode
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void TransformBox();
+    void TransformBox(const NiTransform& xform);
 };
 
-void NiOBBox_Transform(void*);
+void NiOBBox_Transform(void*, const NiTransform&);
 
-void NiOBBNode::TransformBox()
+void NiOBBNode::TransformBox(const NiTransform& xform)
 {
-    NiOBBox_Transform(&m8);
+    NiOBBox_Transform(&m8, xform);
 }
 }   // namespace ns_NiOBBNode_TransformBox

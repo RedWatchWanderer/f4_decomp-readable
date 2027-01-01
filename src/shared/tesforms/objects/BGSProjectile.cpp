@@ -1096,10 +1096,8 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
     NiAVObject* value;
     void* result;
     void* ploadedArt;
-    unsigned char result3;
-    unsigned char result4;
-    void* result5;
-    void* result6;
+    unsigned char isFormIDCreated;
+    unsigned char isMissileProjectile;
     BSFadeNode* pfn;
     if (arsp3d->m_pObject != 0)
     {
@@ -1116,15 +1114,15 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
         ploadedArt = apThis->LoadGraphics(apRequester);
         if (ploadedArt != 0)
         {
-            result3 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
-            if (result3 != 0)
+            isFormIDCreated = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apRequester->iFormID);
+            if (isFormIDCreated != 0)
             {
                 if ((((unsigned int)pSaveLoadGame->m360 >> 1) & 1) == 0 && apRequester->pSpell == 0)
                 {
-                    result4 = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
-                    if (result4 == 0)
+                    isMissileProjectile = apRequester->IsMissileProjectile((unsigned int)pSaveLoadGame->m360 >> 1);
+                    if (isMissileProjectile == 0)
                     {
-                        result5 = BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
+                        BSClonePools_RequestClone(BSTSingletonSDMBase_pinstanceS_BSClonePools, ploadedArt, arsp3d);
                         if (arsp3d->m_pObject == 0)
                         {
                             goto L_c2;
@@ -1139,12 +1137,12 @@ void BGSProjectile_Clone3D(BGSProjectile* apThis, TESObjectREFR* apRequester, Ni
             goto L_e0;
         }
         L_c2: ;
-        result6 = TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
+        TESBoundObject_CloneLoadedGraphics(apThis, apRequester, ploadedArt, arsp3d, aDeepCopy);
     }
     if (arsp3d->m_pObject != 0)
     {
         L_e0: ;
-        if ((((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1)) != 0)
+        if (((uint8_t)(((unsigned __int64)arsp3d->m_pObject->m108) >> 14) & 1) != 0)
         {
             pfn = arsp3d->m_pObject->IsFadeNode();
             if (pfn != 0)
@@ -1318,13 +1316,13 @@ int BGSProjectile::GetProjectileRefFormType()
 // @f4 0x1402face0  shared/tesforms/objects/BGSProjectile.cpp:318
 unsigned char BGSProjectile_UsesCollisionRadius(unsigned int aeMotionFlag)
 {
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_MISSILE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_GRENADE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_CONE)
 	{
-	if ((unsigned int)aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
+	if (aeMotionFlag != BGSProjectile_BGSProjectileFlags::MOTION_ARROW)
 	{
 	return 0;
 	}
@@ -2422,7 +2420,7 @@ int BGSProjectile::GetSoundLevel() { return eSoundLevel; }
 // Projectile_IsFlagSet: true when any of the given flag bits is set in the 64-bit flags at offset 0x260.  src: reasoned name (placeholder kept)
 bool Projectile_IsFlagSet(char* self, uint64_t mask)
 {
-    return (*(uint64_t *)&((fields::Projectile *)self)->uiFlags & mask) != 0;
+    return (*&((fields::Projectile *)self)->uiFlags & mask) != 0;
 }
 
 // @f4 0x1402fbbe0  game/ai/combat/Projectile.h:543
@@ -2618,7 +2616,7 @@ extern "C" float vBS2HkScaleSC_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSProjectile()
 {
     float v = fBS2HkScaleSC_BGSProjectile;
@@ -2634,7 +2632,7 @@ extern "C" float vHk2BSScaleSC_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSProjectile;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSProjectile;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSProjectile()
 {
     float v = fHk2BSScaleSC_BGSProjectile;
@@ -2665,7 +2663,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142b63490
 namespace ns_atexit_DefaultRicochetSound_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultRicochetSound_DO'
 
 extern char DefaultRicochetSound_DO;
 void BGSDefaultObject_dtor(void *object);

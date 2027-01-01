@@ -25,6 +25,7 @@
 #include "types/TESActionData.h"
 #include "types/ScrapHeap.h"
 #include "types/CombatAnimation.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140ffa4a0  game/ai/combat/CombatAnimation.cpp:435
 namespace ns_CombatAnimation_CalculateEventTime {
@@ -48,71 +49,6 @@ struct WeightedClipData {
 
 
 
-
-template <class T, class Allocator, unsigned PageSize>
-class BSTObjectArena : private Allocator {
-    struct Page {
-        T items[PageSize];
-        Page* next;
-    };
-
-public:
-    struct Iterator {
-        explicit Iterator(T* endItem) : item(endItem), page(nullptr) {}
-
-        Iterator(Page* currentPage, T* currentItem)
-        {
-            page = currentPage;
-            item = currentPage ? currentItem : nullptr;
-        }
-
-        T* item;
-        Page* page;
-
-        const T& operator*() const { return *item; }
-        bool operator!=(const Iterator& rhs) const { return item != rhs.item; }
-
-        Iterator& operator++()
-        {
-            ++item;
-            if (item >= page->items + PageSize) {
-                page = page->next;
-                if (page)
-                    item = page->items;
-            }
-            return *this;
-        }
-    };
-
-    BSTObjectArena()
-        : pHead(nullptr), ppTail(&pHead), tail(nullptr), pAvail(nullptr),
-          pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0)
-    {}
-
-    ~BSTObjectArena();
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead, pCurrHeadPos);
-    }
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (tail && item >= tail->items + PageSize && tail->next)
-            item = tail->next->items;
-        return Iterator(item);
-    }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* tail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    unsigned Size;
-};
 
 typedef BSTObjectArena<AnimationGraphData::WeightedClipData, BSTObjectArenaScrapAlloc, 32> AnimationArena;
 

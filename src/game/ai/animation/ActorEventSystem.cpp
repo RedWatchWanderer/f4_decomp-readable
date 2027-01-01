@@ -34,15 +34,14 @@ extern "C" void LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(__
 
 void ResponseDefinitionMissPolicy_OnMiss(__int64 self, __int64 arsIdentifier, __int64 arspReturnedObject)
 {
-
     {
       __int64 v1002;
 
       {
         __int64 v_lh3;
-        v1002 = (__int64)((__int64)&v_lh3);
+        v1002 = (__int64)&v_lh3;
       }
-      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup((__int64)((((__int64)(arsIdentifier)))), (__int64)(v1002));
+      LoadResponseDefinition_ActorAnimationResponseDictionaryLookup(arsIdentifier, v1002);
     }
     return;
 }
@@ -639,11 +638,11 @@ BSResponse* BSResponse_ctor(BSResponse* self, uint8_t* armResponse, RefCounted**
 
 // @f4 0x140f65dc0  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor {
-void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_ctor_IHandlerFunctor(void* apThis)
+void* BSTDefaultScatterTable_ctor_IHandlerFunctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_ctor_IHandlerFunctor
@@ -735,11 +734,11 @@ BSTHashMapBase* BSTHashMapBase_ctor_IHandlerFunctor(BSTHashMapBase* aThis, const
 }   // namespace ns_BSTHashMapBase_ctor_IHandlerFunctor
 
 // @f4 0x140f65f40  bscore/BSTScatterTable.h:1593
-void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis);
+void BSTScatterTableBase_ctor_IHandlerFunctor(void* apThis, unsigned int);
 
-void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis)
+void* BSTScatterTable_ctor_IHandlerFunctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_IHandlerFunctor(apThis);
+	BSTScatterTableBase_ctor_IHandlerFunctor(apThis, auiSize);
 	return apThis;
 }
 
@@ -844,8 +843,7 @@ struct InterlockedWord4At8 {
 uint64_t BSTScatterTableEntry_ctor_IHandlerFunctor_Actor_BSTSmartPointerIntrusiveRefCount(uint64_t self, uint64_t apNext, uint64_t aKey, uint64_t aValue)
 {
     BSFixedString_ctor_2(self, aKey);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(aValue);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(aValue);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(aValue);
     if (value4 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x10) = apNext;
@@ -987,7 +985,7 @@ uint64_t BSTScatterTableDefaultKVStorage_dtor_IHandlerFunctor(uint64_t self)
     if (value1 == 0) {
         return BSFixedString_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return BSFixedString_dtor(self);
     }
@@ -1520,9 +1518,9 @@ BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntr
 {
     BSFixedStringBSTSmartPointerIHandlerFunctorActorBSFixedStringBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1844,7 +1842,7 @@ void init_ResponseDefinitionRootDirSC()
 }   // namespace ns_init_ResponseDefinitionRootDirSC
 
 // @f4 0x142be72e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ResponseDefinitionRootDirSC'
 
 extern char ResponseDefinitionRootDirSC;
 void BSFixedString_dtor(void *object);
@@ -1853,7 +1851,7 @@ void atexit_ResponseDefinitionRootDirSC() { BSFixedString_dtor(&ResponseDefiniti
 
 // @f4 0x142be72f0
 namespace ns_atexit_BSTSingletonImplicit_instance_IHandlerFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IHandlerFunctor<Actor,BSFixedString> >,256,BSTSingle...'
 
 extern char instance_at_8_ActorEventSystem;
 void BSTScatterTableBase_dtor_IHandlerFunctor(void *object);

@@ -556,7 +556,7 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString, "Planner Horse Controls");
         atexit_atonexit(atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString);
     }
@@ -576,7 +576,7 @@ void* MovementPlannerAgentKeepOffsetLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString, "Planner Keep Offset");
         atexit_atonexit(atexit_anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString);
     }
@@ -674,7 +674,7 @@ void* MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString, "Planner Horse Controls");
         atexit_atonexit(atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString);
     }
@@ -706,7 +706,7 @@ BSFixedString* MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType()
 
 // @f4 0x142bc6180
 namespace ns_atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentHorseControlsLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'GameMovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementPlannerAgentHorseControlsLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentHorseControlsLoadScrapper;
@@ -719,7 +719,7 @@ void atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementP
 
 // @f4 0x142bc6190
 namespace ns_atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'GameMovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper;
@@ -731,7 +731,7 @@ void atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementP
 }   // namespace ns_atexit_GameMovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementPlannerAgentKeepOffsetLoadScrapper
 
 // @f4 0x142bc61a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementPlannerAgentHorseControlsLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
@@ -740,7 +740,7 @@ void atexit_anonymous_namespace_MovementPlannerAgentHorseControlsLoadScrapper_QC
 
 // @f4 0x142bc61b0
 namespace ns_atexit_anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementPlannerAgentKeepOffsetLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementPlannerAgentKeepOffsetLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);

@@ -47,7 +47,7 @@ void NiPSysFieldModifier::CopyMembers(Arg1* pkDest)
 	pkDest->m_pkFieldObj = u30;
 	pkDest->m_fMagnitude = u38;
 	pkDest->m_fAttenuation = u3c;
-	pkDest->m_bUseMaxDistance = (unsigned char)u40;
+	pkDest->m_bUseMaxDistance = u40;
 	pkDest->m_fMaxDistance = u44;
 	unsigned int u482 = m_fMaxDistanceSqr;
 	pkDest->m_fMaxDistanceSqr = u482;
@@ -95,9 +95,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& kStream
 	NiStream_ReadLinkID(&kStream);
 	StreamRead(&kStream, &self->m_fMagnitude, 4);
 	StreamRead(&kStream, &self->m_fAttenuation, 4);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseMaxDistance = value != 0;
+	char kBool;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bUseMaxDistance = kBool != 0;
 	StreamRead(&kStream, &self->m_fMaxDistance, 4);
 	self->m_fMaxDistanceSqr = self->m_fMaxDistance * self->m_fMaxDistance;
 }
@@ -119,10 +119,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysFieldModifier_LinkObject(NiPSysFieldModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkFieldObj = v1;
+	apThis->m_pkFieldObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysFieldModifier_LinkObject
 
@@ -132,7 +130,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysFieldModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c80460  gamebryo/corelibs/niparticle/NiPSysFieldModifier.cpp:115

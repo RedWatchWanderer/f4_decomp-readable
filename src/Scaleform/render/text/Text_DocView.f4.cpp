@@ -1020,7 +1020,6 @@ namespace Scaleform
 
                     NewLineWidth = 0;
 
-                    unsigned __int64 newTextPos;
                     bool wordWrap = false;
 
                     if (!WordWrapPoint.IsFinished())
@@ -1034,7 +1033,7 @@ namespace Scaleform
                         DeltaText = 0;
                     }
                     WordWrapPoint = GFxLineCursor();
-                    newTextPos = pParagraph->GetStartIndex() + (*LineCursor).Index;
+                    unsigned __int64 newTextPos = pParagraph->GetStartIndex() + (*LineCursor).Index;
 
                     if (LineCursor.pPrevGrec)
                         LineCursor.pPrevGrec->SetWordWrapSeparator();

@@ -401,7 +401,7 @@ void init_BSShaderMaterialExtraData_ms_RTTI()
 
 // @f4 0x142c094b0
 namespace ns_atexit_BSShaderMaterialExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSShaderMaterialExtraData::TagS'
 
 extern char BSShaderMaterialExtraData_TagS;
 void BSFixedString_dtor(void *object);

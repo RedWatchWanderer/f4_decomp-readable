@@ -553,9 +553,8 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
                          aEventInfo.sSessionId_pString);
       bool production = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
       int productId = BSTSingletonSDMBase_pinstanceS_BSPlatform->productId;
-      __int64 milliseconds;
       const char *eventType = aEventInfo.sBizIntEventType_pString ? aEventInfo.sBizIntEventType_pString : "";
-      milliseconds = iTimestamp % 1000;
+      __int64 milliseconds = iTimestamp % 1000;
       FormatTextBuffer(
           szHeader, sizeof(szHeader),
           "{ \"event_type\": \"%s\", \"product_id\": %d, \"environment\": "
@@ -565,9 +564,8 @@ void LogEventToBNet(const BSEventLogInfo &aEventInfo,
           "%I64i, \"session_id\": %s }",
           eventType, productId, bnet_EventLogType_EnvironmentEnumToString(production ? bnet::EventLogType::LIVE : bnet::EventLogType::DEV),
           BSPlatform_QBizIntPlatformId(), "1.10.163.0", (iTimestamp / 1000), milliseconds, szSessionId);
-      const char * data;
       auto t1 = aEventInfo.sPayload_pString;
-      data = aEventInfo.sPayload_pString ? t1 : "";
+      const char * data = aEventInfo.sPayload_pString ? t1 : "";
       bool live = BSTSingletonSDMBase_pinstanceS_BSPlatform->production;
       const char *name = aEventInfo.sBizIntEventType_pString ? aEventInfo.sBizIntEventType_pString : "";
       LogRequest request;
@@ -931,7 +929,7 @@ void init_bEnableLocalLogging()
 }   // namespace ns_init_bEnableLocalLogging
 
 // @f4 0x142c04b20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -954,7 +952,7 @@ void atexit_bEnableLocalLogging()
 }   // namespace ns_atexit_bEnableLocalLogging
 
 // @f4 0x142c04b80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WriteLocalLogMessage::tLog'
 
 extern char tLog;
 void BSLog_dtor(void *object);

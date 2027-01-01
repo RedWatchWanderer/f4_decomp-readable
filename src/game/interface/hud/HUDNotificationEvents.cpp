@@ -67,8 +67,7 @@ void* ExperienceModelData_ctor(ExperienceModelData* apThis, const XPChangeData& 
     apThis->ChangeData_ExperiencePointsAdded = arData.ExperiencePointsAdded;
     (&apThis->mc)[0] = arData.mc;
     apThis->FinalExperiencePoints = (*(float*)&apThis->ChangeData_ExperiencePointsAdded) + (*(float*)&apThis->ChangeData_InitialExperiencePoints);
-    float result;
-    result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
+    float result = GamePlayFormulas_GetRequiredExperiencePoints(apThis->ChangeData_PlayerLevel);
     apThis->CurrentLevelThreshhold = result;
     float result2 = GamePlayFormulas_GetRequiredExperiencePoints((apThis->ChangeData_PlayerLevel + 1));
     float currentLevelThreshhold = apThis->CurrentLevelThreshhold;
@@ -178,10 +177,10 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     (&apThis->XPChange_hasValue)[0] = 0;
     apThis->SuppressNotification = 0;
     TESFullName* sub = (TESFullName*)&arQuest.m28;
-    void* result3 = sub->GetFullName();
+    void* fullName = sub->GetFullName();
     tempTitleString.pString = 0;
     tempTitleString.m8 = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, fullName, 0);
     if (tempTitleString.pString == 0 || tempTitleString.pString->m0 == 0)
     {
         bSuppress = 1;
@@ -613,7 +612,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDNotificationEvents()
 // @f4 0x142bca270
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -628,7 +627,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bca2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents()
 {
@@ -636,7 +635,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotifica
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDNotificationEvents
 
 // @f4 0x142bca2e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificationEvents()
 {
@@ -644,7 +643,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDNotificat
 
 // @f4 0x142bca2f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDNotificationEvents()
 {

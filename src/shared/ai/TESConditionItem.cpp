@@ -149,9 +149,9 @@ void CONDITION_ITEM_DATA::Copy(Arg1* arCopyFrom)
 	hRunOnRef = arCopyFrom->hRunOnRef;
 	uiDataID = arCopyFrom->uiDataID;
 	TESParameters_Copy(&arCopyFrom->FunctionData, &FunctionData);
-	iFlags = (unsigned char)arCopyFrom->iFlags;
+	iFlags = arCopyFrom->iFlags;
 	unsigned char u292 = arCopyFrom->eObject;
-	eObject = (unsigned char)u292;
+	eObject = u292;
 }
 }   // namespace ns_CONDITION_ITEM_DATA_Copy
 
@@ -620,20 +620,20 @@ unsigned char TESConditionItem::Compare(Arg1* apCompare)
 {
 	if (apCompare)
 	{
-	if (Data_iFlags == (unsigned char)apCompare->Data_iFlags)
+	if (Data_iFlags == apCompare->Data_iFlags)
 	{
 	if (u8 == apCompare->Data_pGlobal)
 	{
-	if (Data_eObject == (unsigned char)apCompare->Data_eObject)
+	if (Data_eObject == apCompare->Data_eObject)
 	{
 	if (Data_hRunOnRef == apCompare->Data_hRunOnRef)
 	{
 	if (Data_uiDataID == apCompare->Data_uiDataID)
 	{
 	unsigned char compare = TESParameters_Compare(&apCompare->Data_FunctionData, &Data_FunctionData, apCompare);
-	if (!(unsigned char)compare)
+	if (!compare)
 	{
-	return (unsigned char)compare;
+	return compare;
 	}
 	}
 	}
@@ -874,8 +874,8 @@ float TESConditionItem::GetComparisonValue() const {
 // @f4 0x14072c470  shared/ai/TESConditionItem.cpp:395
 uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
-    const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
-    if (!((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(value1)) >> 2)) & 1) == 0)) {
+    const int8_t flags = *reinterpret_cast<const int8_t*>(self + 0x30);
+    if ((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(flags)) >> 2)) & 1) != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
         return value2;
     }
@@ -958,7 +958,7 @@ void TESConditionItem_IsTrue_TESObjectREFR(unsigned __int64 auiArg0, unsigned __
 
 // @f4 0x14072ce00  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -969,7 +969,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESConditionItem_lambda_2ec5af14_operator_call(void* self, Closable21e* apAlias)
+int TESConditionItem_lambda_2ec5af14_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1393,7 +1393,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESConditionItem()
 // @f4 0x142bbcff0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1407,7 +1407,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bbd050
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditionItem()
 {
@@ -1415,7 +1415,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESConditio
 
 // @f4 0x142bbd060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESConditionItem()
 {
@@ -1424,7 +1424,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESCo
 
 // @f4 0x142bbd070
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESConditionItem()
 {
@@ -1433,7 +1433,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESCondition
 
 // @f4 0x142bbd080
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionItem()
 {
@@ -1442,7 +1442,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESConditionItem(
 
 // @f4 0x142bbd090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionItem()
 {
@@ -1451,7 +1451,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESConditionIt
 
 // @f4 0x142bbd0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESConditionItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESConditionItem()
 {

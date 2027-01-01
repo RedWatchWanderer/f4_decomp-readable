@@ -78,11 +78,11 @@ struct LightEffect
 	volatile unsigned __int64 uiValue;
 };
 extern void* LightEffect_vftable[];
-void ActiveEffect_ctor(LightEffect* apThis);
+void ActiveEffect_ctor(LightEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-LightEffect* LightEffect_ctor(LightEffect* apThis)
+LightEffect* LightEffect_ctor(LightEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ActiveEffect_ctor(apThis);
+	ActiveEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = LightEffect_vftable;
 	apThis->uiValue = 0;
 	return apThis;
@@ -252,10 +252,10 @@ void ActiveEffect::LightEffect_SwitchAttachedRoot(NiNode* unused, NiNode* apToNo
 
 // @f4 0x140c61b70  game/magic/LightEffect.cpp:90
 namespace ns_LightEffect_Update {
-class LightManager;
-extern LightManager* BSShaderManager_St;   // the light manager
-void* ShadowSceneNode_GetLight_NiLight(LightManager* manager, BSLight* light);           // finds the light in the manager
-void ShadowSceneNode_AddLight_NiLight(LightManager* manager, BSLight* light, bool flag);  // adds the light
+class ShadowSceneNode;
+extern ShadowSceneNode* BSShaderManager_St;   // the light manager
+void* ShadowSceneNode_GetLight_NiLight(ShadowSceneNode* manager, BSLight* light);           // finds the light in the manager
+void ShadowSceneNode_AddLight_NiLight(ShadowSceneNode* manager, BSLight* light, bool flag);  // adds the light
 void LightEffect_AttachBestLightEffect(void* value);                                       // the actor-side update
 
 // src: reasoned layout from this function: the target actor (a member at +0x110)
@@ -279,7 +279,7 @@ struct LightEffect {
 void LightEffect_Update(LightEffect* effect)
 {
     if (effect->spPointLight) {
-        LightManager* pnode = BSShaderManager_St;
+        ShadowSceneNode* pnode = BSShaderManager_St;
         if (pnode && !ShadowSceneNode_GetLight_NiLight(pnode, effect->spPointLight)) {
             ShadowSceneNode_AddLight_NiLight(pnode, effect->spPointLight, true);
         }
@@ -329,7 +329,6 @@ struct Result1
 
 class MagicItem
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -454,14 +453,13 @@ void LightEffect_Finish(LightEffect* apThis)
 	if (u582)
 	{
 	Result1* ptargetActor = MagicTarget_GetTargetAsActor(u582);
-	Result1* v1 = ptargetActor;
-	if (v1)
+	if (ptargetActor)
 	{
 	LightEffect_AttachBestLightEffect(&ptargetActor->k110);
 	}
 	}
 	unsigned int r3 = apThis->pSpell->GetDelivery();
-	if ((unsigned int)r3)
+	if (r3)
 	{
 	PlayerCharacter_SetLightTarget(pPlayer, 0);
 	return;
@@ -592,7 +590,7 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
     __int64 ptargetActor;
     __int64 pnode;
     __int64 ptr;
-    __int64 ptr2;
+    __int64 oldPointLight;
     unsigned int value5;
     int interlockedDecrement;
     __int64 value = *(__int64 *)&((fields::LightEffect *)obj)->pTarget;
@@ -614,12 +612,12 @@ void LightEffect_DetachLight(__int64 obj, __int64 unused, __int64 unused2, unsig
         if (ptargetActor != 0) {
             TaskQueueInterface_QueueAddOrRemoveLight(*(__int64*)TaskQueueInterface_pInstance, ptargetActor, 0, 1);
         }
-        ptr2 = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
-        if (ptr2 != 0) {
+        oldPointLight = *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject;
+        if (oldPointLight != 0) {
             *(__int64 *)&((fields::LightEffect *)obj)->spPointLight_m_pObject = 0;
-            interlockedDecrement = _InterlockedDecrement((long*)(ptr2 + 8));
+            interlockedDecrement = _InterlockedDecrement((long*)(oldPointLight + 8));
             if (interlockedDecrement == 0) {
-                ((NiRefObject*)ptr2)->DeleteThis();
+                ((NiRefObject*)oldPointLight)->DeleteThis();
             }
         }
         value5 = (unsigned int)*(int*)LightEffect_iLightCount - 1;
@@ -1145,7 +1143,9 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct LightEffect {
+struct AttachBestLightVisitor;
+};
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -1156,13 +1156,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(LightEffect::AttachBestLightVisitor* arg);
 };
 
-void BSTArray_ForEach_LightEffect(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_LightEffect(ActiveEffectList* node, LightEffect::AttachBestLightVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(LightEffect::AttachBestLightVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -1553,7 +1553,7 @@ void init_bhkConvert_vHk2BSScaleSC_LightEffect()
 // @f4 0x142bd5350
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1568,7 +1568,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd53b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect()
 {
@@ -1576,7 +1576,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LightEffect
 
 // @f4 0x142bd53c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect()
 {
@@ -1584,7 +1584,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LightEffect(
 
 // @f4 0x142bd53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LightEffect()
 {

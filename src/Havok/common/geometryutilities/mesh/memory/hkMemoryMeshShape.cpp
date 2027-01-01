@@ -112,10 +112,10 @@ void hkMemoryMeshShape_unlockSection(const hkMemoryMeshShape* apArg1, const hkMe
     if (section.m_material != 0)
     {
         void* value = (uint8_t*)apArg1->m_sections_m_data + ((__int64)section.m_sectionIndex * 0x38);
-        void* value2 = section.m_material;
+        void* material = section.m_material;
         HkAddReference(section.m_material);
         value3 = (Object3*)value;
-        value4 = value2;
+        value4 = material;
     }
     if (value3->m8 != 0)
     {

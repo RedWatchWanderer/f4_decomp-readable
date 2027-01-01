@@ -1002,11 +1002,11 @@ NiPoint3ScrapArray* NiPoint3ScrapArray::BSScrapArray(uint32_t auiReserveSize)
 }   // namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight
 
 // @f4 0x1407a2d90  bscore/BSScrapArray.inl:48
-void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis);
+void BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_NiPoint3_ctor_uint(void* apThis)
+void* BSScrapArray_NiPoint3_ctor_uint(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis);
+	BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 
@@ -1519,28 +1519,26 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator* self)
 
 {
-  BSTListNode_PathBuilderFlight_ActionPathData* value1;
   uint64_t threadScrapHeap;
-  BSTListNode_PathBuilderFlight_ActionPathData* value3;
+  BSTListNode_PathBuilderFlight_ActionPathData* pcurrent;
 
-  value1 = self->pList;
+  BSTListNode_PathBuilderFlight_ActionPathData* value1 = self->pList;
   if (value1 != 0) {
-    value3 = value1->pNext;
-    if (value3 != value1) {
+    pcurrent = value1->pNext;
+    if (pcurrent != value1) {
       do {
-        value1 = value3->pNext;
+        value1 = pcurrent->pNext;
         if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+          MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-        ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(value3));
-        value3 = value1;
+        threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+        ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(pcurrent));
+        pcurrent = value1;
       } while (reinterpret_cast<int64_t*>(value1) != (int64_t *)self->pList);
     }
     self->pList->pPrev = self->pList;
     self->pList->pNext = self->pList;
   }
-  return;
 }
 }   // namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear
 
@@ -1819,12 +1817,12 @@ namespace ns_BSPathingSolution_PresizePathingNodes {
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern bool BSTArrayBase_SetAllocSize(BSTArrayBase*, void*, uint32_t, uint32_t, uint32_t);
 // src: REASONED from the nested heap array and reserve call.
-bool ReserveNestedHeapArray(uint8_t* fields, uint32_t auiSize) {
+void ReserveNestedHeapArray(uint8_t* fields, uint32_t auiSize) {
     uint8_t* array = fields + 0x90;
     auto* storage = reinterpret_cast<BSTArrayHeapAllocator*>(array);
     auto* entries = reinterpret_cast<BSTArrayBase*>(array + 0x10);
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, array};
-    return BSTArrayBase_SetAllocSize(entries, callback, storage->capacity, auiSize, 72);
+    BSTArrayBase_SetAllocSize(entries, callback, storage->capacity, auiSize, 72);
 }
 }   // namespace ns_BSPathingSolution_PresizePathingNodes
 
@@ -1915,7 +1913,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pat
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1924,7 +1922,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBu
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PathBuilderFlight
 
@@ -2257,7 +2255,7 @@ void init_bhkConvert_vHk2BSScaleSC_PathBuilderFlight()
 // @f4 0x142bbe660
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2272,7 +2270,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe6c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilderFlight()
 {
@@ -2281,7 +2279,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PathBuilder
 
 // @f4 0x142bbe6d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderFlight()
 {
@@ -2290,7 +2288,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PathBuilderF
 
 // @f4 0x142bbe6e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight()
 {
@@ -2299,7 +2297,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PathBuilderFlight
 
 // @f4 0x142bbe6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 {
@@ -2308,7 +2306,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PathBuilderFlight()
 
 // @f4 0x142bbe700
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyActionPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyActionPath;
@@ -2321,7 +2319,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyActionPath()
 
 // @f4 0x142bbe710
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyHoverPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath;
@@ -2334,7 +2332,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyHoverPath()
 
 // @f4 0x142bbe720
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyLandPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyLandPath;
@@ -2347,7 +2345,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyLandPath()
 
 // @f4 0x142bbe730
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyOrbitPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath;
@@ -2360,7 +2358,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyOrbitPath()
 
 // @f4 0x142bbe740
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyPath;
@@ -2373,7 +2371,7 @@ void atexit_PathBuilderFlight_autoRegisterPathBuilderFlyPath()
 
 // @f4 0x142bbe750
 namespace ns_atexit_PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderFlight::autoRegisterPathBuilderFlyTakeOffPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderFlight_autoRegisterPathBuilderFlyTakeOffPath;

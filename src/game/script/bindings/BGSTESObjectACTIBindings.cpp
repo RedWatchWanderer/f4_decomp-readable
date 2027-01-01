@@ -533,7 +533,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindin
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142bfa430
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
@@ -542,7 +542,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectACTIBindings() { BSF
 
 // @f4 0x142bfa440
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
@@ -552,7 +552,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectACTIBindings() { BSF
 
 // @f4 0x142bfa450
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
@@ -562,7 +562,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectACTIBindings() { BSFixe
 
 // @f4 0x142bfa460
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);
@@ -571,7 +571,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectACTIBindings
 
 // @f4 0x142bfa470
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectACTIBindings;
 void BSFixedString_dtor(void *object);

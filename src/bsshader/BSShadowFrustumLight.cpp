@@ -53,17 +53,17 @@ uint64_t BSShadowFrustumLight_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowFrustumLight_vftable);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0x40);
-    if (!(value261 == 0)) {
+    if (value261 != 0) {
         *reinterpret_cast<uint64_t*>(value191 + 0x40) = 0;
-        const uint32_t atomicValue431 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue431 != 0)) {
+        const uint32_t atomicValue431 = reinterpret_cast<std::atomic<uint32_t>*>(value261 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue431 == 0) {
             const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value261);
             reinterpret_cast<NiRefObject*>(value261)->DeleteThis();
         }
     }
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value551 + 0xe0);
-    if (!(value621 == 0)) {
+    if (value621 != 0) {
         const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value621);
         reinterpret_cast<BSCullingProcess*>(value621)->Invoke(1);
     }
@@ -320,11 +320,10 @@ extern unsigned char BSGraphics_gRenderTargetManager[];
 
 void BSShadowFrustumLight_Render(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t shadowMapDataBuffer = *reinterpret_cast<const uint64_t*>(self + 0x198);
     const uint64_t callResult1 = BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(reinterpret_cast<uintptr_t>(BSGraphics_gRenderTargetManager));
-    *reinterpret_cast<uint32_t*>(value1 + 0x50) = static_cast<uint32_t>(callResult1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
-    BSShadowLight_RenderShadowMap(self, value4);
+    *reinterpret_cast<uint32_t*>(shadowMapDataBuffer + 0x50) = static_cast<uint32_t>(callResult1);
+    BSShadowLight_RenderShadowMap(self, *reinterpret_cast<const uint64_t*>(self + 0x198));
 }
 
 // @f4 0x1428d96a0  bsshader/BSShadowFrustumLight.cpp:324

@@ -545,7 +545,6 @@ void AnimationObjects::QueueAnimationObject(BSPointerHandle<TESObjectREFR> ahRef
 // @f4 0x140f8cfb0  game/ai/animation/AnimationObjects.cpp:260
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
 namespace ns_AnimationObjects_DrawAnimationObject {
-
 #define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
@@ -719,7 +718,7 @@ bool BSPointerHandleManagerInterface<T, U>::GetSmartPointer(
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
             T* p = spSmartPointerOut;
-            if (p && (static_cast<uint32_t>(p->m_uiRefCount) >> 11) == uiIndex)
+            if (p && (p->m_uiRefCount >> 11) == uiIndex)
             {
                 return spSmartPointerOut != 0;
             }

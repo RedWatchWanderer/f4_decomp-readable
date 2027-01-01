@@ -56,7 +56,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysEmitterSpeedCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c71980  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:81
@@ -65,7 +64,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysEmitterSpeedCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c71990  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:86
@@ -74,7 +72,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysEmitterSpeedCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c719a0  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:91
@@ -83,7 +80,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysEmitterSpeedCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c719b0  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:96
@@ -92,16 +88,15 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysEmitterSpeedCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c71a70  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:25
 extern const char NiPSysEmitterSpeedCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysEmitterSpeedCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysEmitterSpeedCtlr_vftable;
     return self;
 }
@@ -238,7 +233,6 @@ void NiPSysEmitterSpeedCtlr_CreateObject();
 void CreateNS_NiPSysEmitterSpeedCtlr_Create(void)
 {
     NiPSysEmitterSpeedCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c71ba0
@@ -247,7 +241,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysEmitterSpeedCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c71bb0
@@ -280,7 +273,7 @@ const NiRTTI* NiPSysEmitterSpeedCtlr::GetRTTI() const
 }   // namespace ns_NiPSysEmitterSpeedCtlr_GetRTTI
 
 // @f4 0x141c71c20  gamebryo/corelibs/niparticle/NiPSysEmitter.inl:16
-struct C {
+struct NiPSysEmitter {
     long long unk00;
     long long unk08;
     long long m_kName;
@@ -294,7 +287,7 @@ struct C {
     float m_fSpeed;
 };
 
-float NiPSysEmitter_GetSpeed(C* self)
+float NiPSysEmitter_GetSpeed(NiPSysEmitter* self)
 {
     return self->m_fSpeed;
 }

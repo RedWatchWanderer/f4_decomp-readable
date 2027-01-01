@@ -35,8 +35,7 @@ uint64_t SceneGraph_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SceneGraph_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(self + 0x168) = static_cast<uint16_t>(0);
-    const float value5 = fDefaultFOV_uValue_str;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, value5, 1, 0, static_cast<uint8_t>(0));
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, fDefaultFOV_uValue_str, 1, 0, static_cast<uint8_t>(0));
     return self;
 }
 }   // namespace ns_SceneGraph_ctor
@@ -402,7 +401,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sce
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SceneGraph
 
 // @f4 0x142bdc4c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph()
 {
@@ -410,7 +409,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SceneGraph(
 
 // @f4 0x142bdc4d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_SceneGraph()
 {
@@ -419,7 +418,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Scene
 
 // @f4 0x142bdc4e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 {
@@ -428,7 +427,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SceneGraph()
 
 // @f4 0x142bdc4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_SceneGraph()
 {

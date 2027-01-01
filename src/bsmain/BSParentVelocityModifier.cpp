@@ -38,25 +38,32 @@ struct Result2
 	unsigned int u38;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
 Result2* BSParentVelocityModifier_ctor(unsigned __int64);
 void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __int64);
 
 Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 arCloneData)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x58, 0, false);
-	Result2* v0;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x58, 0, false);
+	Result2* result;
 	if (r1)
 	{
 	Result2* r2 = BSParentVelocityModifier_ctor(r1);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	NiPSysModifier_CopyMembers(apThis, v0, arCloneData);
-	v0->u38 = apThis->fDamping;
-	return v0;
+	NiPSysModifier_CopyMembers(apThis, result, arCloneData);
+	result->u38 = apThis->fDamping;
+	return result;
 }
 }   // namespace ns_BSParentVelocityModifier_CreateClone
 
@@ -90,13 +97,13 @@ void BSParentVelocityModifier::CopyMembers(Arg1* apDest)
 
 // @f4 0x141cfbf70  bsmain/BSParentVelocityModifier.cpp:190
 namespace ns_BSParentVelocityModifier_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;
@@ -121,7 +128,6 @@ void NiPSysModifier_LinkObject();
 void BSParentVelocityModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141cfbfd0  bsmain/BSParentVelocityModifier.cpp:211
@@ -130,18 +136,17 @@ void NiPSysModifier_RegisterStreamables();
 void BSParentVelocityModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfbfe0  bsmain/BSParentVelocityModifier.cpp:220
 namespace ns_BSParentVelocityModifier_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x38.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSParentVelocityModifier {
     char unknown000[0x38];
     uint32_t fDamping;

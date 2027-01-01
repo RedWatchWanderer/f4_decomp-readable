@@ -1569,11 +1569,6 @@ int bnet_impl_StringUtil_Compare_char_uint64(__int64, __int64, __int64, __int64)
 
 unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
 {
-    __int64 selfPtr;
-    __int64 textPtr;
-    __int64 textCopy;
-    __int64 value;
-    __int64 fieldValue;
     __int64 firstPtr;
     __int64 firstValue;
     __int64 secondValue;
@@ -1583,29 +1578,28 @@ unsigned char bnet_JsonSubString_operator_eq_char(__int64 a0, __int64 a1)
     __int64 firstField;
     __int64 chosenValue;
     unsigned char returnTrue;
-    unsigned char returnFalse;
-    selfPtr = (__int64)((__int64)(a0));
-    textPtr = (__int64)((__int64)(a1));
-    textCopy = (__int64)((__int64)(a1));
-    value = (__int64)bnet_impl_StringUtil_CodePointLength_char((__int64)(textPtr));
-    fieldValue = (__int64)(*(__int64*)((char*)(selfPtr) + 8));
+    __int64 selfPtr = a0;
+    __int64 textPtr = a1;
+    __int64 textCopy = a1;
+    __int64 value = bnet_impl_StringUtil_CodePointLength_char(textPtr);
+    __int64 fieldValue = *(__int64*)((char*)(selfPtr) + 8);
     if (fieldValue == value) {
-        firstPtr = (__int64)((__int64)&firstValue);
-        firstValue = (__int64)(value);
-        secondValue = (__int64)(fieldValue);
-        secondPtr = (__int64)((__int64)&secondValue);
-        textValue = (__int64)(textCopy);
-        chosenPtr = (__int64)(((unsigned __int64)(value) < (unsigned __int64)(fieldValue)) ? firstPtr : secondPtr);
-        firstField = (__int64)(*(__int64*)((char*)(selfPtr)));
-        chosenValue = (__int64)(*(__int64*)((char*)(chosenPtr)));
-        value = (int)bnet_impl_StringUtil_Compare_char_uint64((__int64)(firstField), (__int64)(textValue), (__int64)(chosenValue), (__int64)(fieldValue));
+        firstPtr = (__int64)&firstValue;
+        firstValue = value;
+        secondValue = fieldValue;
+        secondPtr = (__int64)&secondValue;
+        textValue = textCopy;
+        chosenPtr = ((unsigned __int64)(value) < (unsigned __int64)(fieldValue)) ? firstPtr : secondPtr;
+        firstField = *(__int64*)((char*)(selfPtr));
+        chosenValue = *(__int64*)((char*)(chosenPtr));
+        value = bnet_impl_StringUtil_Compare_char_uint64(firstField, textValue, chosenValue, fieldValue);
         if ((unsigned int)(value) == (unsigned int)0) {
-            returnTrue = (unsigned char)((unsigned char)1);
-            return (unsigned char)(returnTrue);
+            returnTrue = (unsigned char)1;
+            return returnTrue;
         }
     }
-    returnFalse = (unsigned char)((unsigned char)0);
-    return (unsigned char)(returnFalse);
+    unsigned char returnFalse = (unsigned char)0;
+    return returnFalse;
 }
 
 // @f4 0x1426d7da0

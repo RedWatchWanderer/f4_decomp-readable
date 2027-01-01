@@ -77,10 +77,9 @@ extern "C" void bnet_BNet_InitializeCryptLibrary()
         void* p0;
         void* p8;
     } local;
-    uint32_t count;
     local.p0 = &bnet_impl_Memory_Allocate;
     local.p8 = &bnet_impl_Memory_Deallocate;
-    count = 8;
+    uint32_t count = 8;
     CryptLibrary_CryptLibrary_Initialize(&local, &count, &bnet_BNet_Log_address);
 }
 }   // namespace ns_bnet_BNet_InitializeCryptLibrary
@@ -237,7 +236,7 @@ void bnet_Configuration_SetVariable_int(unsigned __int64, unsigned __int64, unsi
 void bnet_BNet_SetConfiguration_int(unsigned __int64 auiArg0, unsigned int auiArg1)
 {
 	unsigned __int64 instance = bnet_Configuration_GetInstance();
-	bnet_Configuration_SetVariable_int(instance, auiArg0, (unsigned int)auiArg1);
+	bnet_Configuration_SetVariable_int(instance, auiArg0, auiArg1);
 }
 }   // namespace ns_bnet_BNet_SetConfiguration_int
 

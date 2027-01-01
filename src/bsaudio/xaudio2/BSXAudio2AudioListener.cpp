@@ -160,8 +160,7 @@ void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* arFront, Arg2* 
 	apThis->X3DListener_OrientFront_z = arFront->y;
 	apThis->X3DListener_OrientTop_x = arTop->x;
 	apThis->X3DListener_OrientTop_y = arTop->z;
-	unsigned int v0 = arTop->y;
-	apThis->X3DListener_OrientTop_z = v0;
+	apThis->X3DListener_OrientTop_z = arTop->y;
 }
 
 // @f4 0x141af5730  sdk/directx/include/d3dx9math.inl:303

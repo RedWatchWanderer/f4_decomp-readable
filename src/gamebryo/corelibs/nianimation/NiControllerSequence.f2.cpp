@@ -194,7 +194,7 @@ float NiControllerSequence_GetKeyTimeAtDivFreq(uint64_t self)
 {
     const float fTime = NiControllerSequence_GetKeyTimeAt_BSFixedString();
     const float value141 = -FLT_MAX;
-    if (!(fTime != value141)) {
+    if (fTime == value141) {
         return value141;
     } else {
         const float value361 = *reinterpret_cast<const float*>(self + 0x44);
@@ -381,10 +381,10 @@ void NiControllerSequence::Update(float fTime, bool bUpdateInterpolators)
         if (spAnimNotesA) {
             if (flastUpdateTime > m_fLastScaledTime)
                 ssCurAnimNIdx = -1;
-            for (short sIndex = ssCurAnimNIdx + 1; sIndex < usNumNotes; sIndex++) {
-                if (fUpdateTime > spAnimNotesA[sIndex]->fTime) {
-                    ssCurAnimNIdx = sIndex;
-                    m_pkOwner->pListener->Update(spAnimNotesA[sIndex]);
+            for (short ssNextIdx = ssCurAnimNIdx + 1; ssNextIdx < usNumNotes; ssNextIdx++) {
+                if (fUpdateTime > spAnimNotesA[ssNextIdx]->fTime) {
+                    ssCurAnimNIdx = ssNextIdx;
+                    m_pkOwner->pListener->Update(spAnimNotesA[ssNextIdx]);
                 } else {
                     break;
                 }

@@ -876,7 +876,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
             case 3: {
                 int state = pCaster->eState;
                 if (state == 6 || (uint32_t)(state - 1) <= 3) {
-                    pExecState->timer = pExecState->timer - arContext.rParams.delta;
+                    pExecState->timer -= arContext.rParams.delta;
                     pCaster->SetSkipCheckCast();
                     if (pExecState->state == 3 && pExecState->timer <= 0.0f) {
                         if (pExecState->item->GetFireMode() == 2) {
@@ -915,7 +915,7 @@ void BGSProcedureUseMagic::ProcessHigh(BGSProcessContext& arContext) const
                 break;
             }
             case 4:
-                pExecState->timer = pExecState->timer - arContext.rParams.delta;
+                pExecState->timer -= arContext.rParams.delta;
                 if (pExecState->timer > 0.0f)
                     break;
                 if (pCaster->pCurrentSpell)
@@ -1045,7 +1045,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -1148,7 +1148,6 @@ public:
         for (; it.current != end && result == BSContainer::kContinue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;

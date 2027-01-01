@@ -407,7 +407,6 @@ void bnet_detail_Composite_AppendNewJobs();
 void bnet_detail_Composite_DoPump(void)
 {
     bnet_detail_Composite_AppendNewJobs();
-    return;
 }
 
 // @f4 0x1425ecc90

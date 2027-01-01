@@ -139,12 +139,9 @@ void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslati
         *reinterpret_cast<uint32_t*>(&arTranslation->z) = value7;
         return;
     }
-    float value2 = NiPoint3_ZERO;
-    arTranslation->x = value2;
-    float value3 = NiPoint3_ZERO_y;
-    arTranslation->y = value3;
-    float value4 = NiPoint3_ZERO_z;
-    arTranslation->z = value4;
+    arTranslation->x = NiPoint3_ZERO;
+    arTranslation->y = NiPoint3_ZERO_y;
+    arTranslation->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_IronSightsState_GetTranslation
 
@@ -437,7 +434,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Iro
 
 // @f4 0x142bef2a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsState()
 {
@@ -446,7 +443,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_IronSightsS
 
 // @f4 0x142bef2b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsState()
 {
@@ -455,7 +452,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_IronSightsSt
 
 // @f4 0x142bef2c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_IronSightsState()
 {

@@ -147,7 +147,6 @@ void NiPSysModifier_LinkObject();
 void BSPSysSimpleColorModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x1428c6dd0  bsshader/BSPSysSimpleColorModifier.cpp:307
@@ -156,7 +155,6 @@ void NiPSysModifier_RegisterStreamables();
 void BSPSysSimpleColorModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c6de0  bsshader/BSPSysSimpleColorModifier.cpp:312
@@ -629,13 +627,12 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials()
 }   // namespace ns_BSPSysSimpleColorModifier_EnsureUniqueMaterials
 
 // @f4 0x1428c7960  bsshader/BSPSysSimpleColorModifier.cpp:282
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysSimpleColorModifier::Create
 void BSPSysSimpleColorModifier_CreateObject();
 
 void CreateNS_BSPSysSimpleColorModifier_Create(void)
 {
     BSPSysSimpleColorModifier_CreateObject();
-    return;
 }
 
 // @f4 0x1428c7970  bsmain/bsnodevisitation.h:130

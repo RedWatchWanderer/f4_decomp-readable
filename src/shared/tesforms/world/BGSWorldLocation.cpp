@@ -14,18 +14,14 @@ uint64_t PathingCell_GetParentSpace(uint64_t);
 
 BGSWorldLocation* BGSWorldLocation_ctor_BSPathingLocation(BGSWorldLocation* self, uint64_t arPathingLocation)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arPathingLocation);
-    *reinterpret_cast<uint32_t*>(&self->Point.x) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x4);
-    *reinterpret_cast<uint32_t*>(&self->Point.y) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x8);
-    *reinterpret_cast<uint32_t*>(&self->Point.z) = value5;
+    *reinterpret_cast<uint32_t*>(&self->Point.x) = *reinterpret_cast<const uint32_t*>(arPathingLocation);
+    *reinterpret_cast<uint32_t*>(&self->Point.y) = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x4);
+    *reinterpret_cast<uint32_t*>(&self->Point.z) = *reinterpret_cast<const uint32_t*>(arPathingLocation + 0x8);
     const uint64_t callResult1 = BSPathingLocation_GetCell(arPathingLocation);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(callResult1);
-    if (!(value8 == 0)) {
+    if (value8 != 0) {
         const uint64_t callResult2 = BSPathingLocation_GetCell(arPathingLocation);
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(callResult2);
-        const uint64_t callResult3 = PathingCell_GetParentSpace(value10);
+        const uint64_t callResult3 = PathingCell_GetParentSpace(*reinterpret_cast<const uint64_t*>(callResult2));
         self->pSpace = reinterpret_cast<TESForm*>(callResult3);
         return self;
     }
@@ -134,11 +130,10 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationLoaded()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
-    const uint64_t value2 = tes;
-    return TES_IsCellLoaded(value2, pcell, 0);
+    return TES_IsCellLoaded(tes, pcell, 0);
 }
 
 // @f4 0x140390d70  shared/tesforms/world/BGSWorldLocation.cpp:102
@@ -151,11 +146,10 @@ extern uint64_t tes;
 uint64_t BGSWorldLocation_IsLocationAttached()
 {
     const uint64_t pcell = BGSWorldLocation_GetCell();
-    if (!(pcell != 0)) {
+    if (pcell == 0) {
         return pcell;
     }
-    const uint64_t value2 = tes;
-    return TES_IsCellLoaded(value2, pcell, 1);
+    return TES_IsCellLoaded(tes, pcell, 1);
 }
 }   // namespace ns_BGSWorldLocation_IsLocationAttached
 
@@ -255,7 +249,7 @@ struct SavedForm
     unsigned char flags;
 };
 
-struct SaveBuffer
+struct BGSLoadGameBuffer
 {
     void BGSLoadGameBuffer_LoadDataEndian(void* a_data, unsigned int a_size, unsigned int a_elementSize);
     void BGSLoadGameBuffer_LoadFormID(unsigned int* a_formID);
@@ -265,13 +259,13 @@ SavedForm* TESForm_GetFormByNumericID(unsigned int a_formID);
 
 struct SavedFormRecord
 {
-    void BGSWorldLocation_LoadGame(SaveBuffer* a_buffer);
+    void BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer);
 
     unsigned char data[0x10];
     SavedForm* pSpace;
 };
 
-void SavedFormRecord::BGSWorldLocation_LoadGame(SaveBuffer* a_buffer)
+void SavedFormRecord::BGSWorldLocation_LoadGame(BGSLoadGameBuffer* a_buffer)
 {
     a_buffer->BGSLoadGameBuffer_LoadDataEndian(this, 12, 4);
     unsigned int formID = 0;
@@ -380,7 +374,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation
 
 // @f4 0x142b68670
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation()
 {
@@ -388,7 +382,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLoc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSWorldLocation
 
 // @f4 0x142b68680
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWorldLocation()
 {
@@ -396,7 +390,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSWo
 
 // @f4 0x142b68690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSWorldLocation()
 {

@@ -19,15 +19,12 @@ extern void hkbAttributeModifier_ctor(uint64_t, uint64_t);
 
 void hkbAttributeModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x68);
   if (value1 == 0) {
     return;
   }
-  hkbAttributeModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbAttributeModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbAttributeModifier_cloneNode
 
@@ -52,7 +49,7 @@ bool hkbAttributeModifier_isValid(IndexList* list, void* unused, void* context)
                 return false;
             }
             ++i;
-            index = index + 1;
+            ++index;
         } while (i < count);
     }
     return true;
@@ -213,7 +210,7 @@ void hkbAttributeModifier_dtor(hkbAttributeModifier* self)
 
 // @f4 0x141ecc090  Havok/behavior/behavior/modifier/attribute/hkbAttributeModifier.h:25
 namespace ns_hkbAttributeModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

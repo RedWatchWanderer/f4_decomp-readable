@@ -738,7 +738,6 @@ void NiExtraData_CreateObject();
 void CreateNS_NiExtraData_Create(void)
 {
     NiExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141b970b0

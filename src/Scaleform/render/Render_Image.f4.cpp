@@ -2127,7 +2127,7 @@ Image* ImageSource::CreateCompatibleImage(const ImageCreateArgs& args)
         unsigned textureCaps = args.pManager->GetTextureUseCaps(format);
         if ((args.Use & ImageUse_Map_Mask) == (args.Use & textureCaps & ImageUse_Map_Mask))
         {
-            if ((textureCaps & ImageUse_NoDataLoss))
+            if (textureCaps & ImageUse_NoDataLoss)
             {
                 if ( args.pManager->CanCreateTextureCurrentThread() )
                 {

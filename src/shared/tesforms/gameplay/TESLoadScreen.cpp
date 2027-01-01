@@ -1074,7 +1074,7 @@ extern "C" float vBS2HkScaleSC_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLoadScreen;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLoadScreen;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLoadScreen()
 {
     float v = fBS2HkScaleSC_TESLoadScreen;
@@ -1090,7 +1090,7 @@ extern "C" float vHk2BSScaleSC_TESLoadScreen;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLoadScreen;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLoadScreen;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLoadScreen()
 {
     float v = fHk2BSScaleSC_TESLoadScreen;
@@ -1103,7 +1103,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESLoadScreen()
 // @f4 0x142b6c3c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

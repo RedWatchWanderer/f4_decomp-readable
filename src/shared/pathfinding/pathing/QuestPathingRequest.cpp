@@ -140,7 +140,6 @@ void BSPathingRequest_Read();
 void QuestPathingRequest_Read(void)
 {
     BSPathingRequest_Read();
-    return;
 }
 
 // @f4 0x140288ae0  shared/pathfinding/pathing/QuestPathingRequest.cpp:109
@@ -775,9 +774,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_QuestPathingRequest(Factory
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_QuestPathingRequest;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -1134,12 +1132,22 @@ void BSPathingSolution::AddVirtualPathingNode()
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_QuestPathingRequest {
 typedef uint64_t vfunc_t(...);
 
+class MemoryManager;
 namespace BSCRC32 {
 enum ForceCaseMode {};
 }
 namespace BSCRC32 { unsigned int GenerateCRC(unsigned int &, char const *__restrict, BSCRC32::ForceCaseMode, unsigned int); }
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
+class MemoryManager {
+    friend bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
+public:
+    void Deallocate(void *, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t crc;
 bool QuestPathingRequestBuilder_BuildPath(uint8_t *, uint8_t *, uint8_t *);
 
@@ -1148,32 +1156,30 @@ void BSPathingSolution_dtor(uint8_t *);
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
     int *v1;
-    int64_t *v2;
     uint64_t *v3;
-    uint8_t *this_00;
     int v4;
     bool bret;
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *request = (int64_t *)*aspRequest;
+    if (request != nullptr) {
         if (crc == 0) {
-            BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&crc), (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&crc, (char const *__restrict)("QuestPathingRequest"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = crc;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((**(vfunc_t **)(*request + 8))(request));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;
-            if (v3 != (uint64_t *)0x0) {
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            bret = QuestPathingRequestBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
-            if (v3 != (uint64_t *)0x0) {
+            bret = QuestPathingRequestBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
+            if (v3 != nullptr) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-                    (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+                    (**(vfunc_t **)*v3)(v3,1);
                 }
             }
             goto LAB;
@@ -1181,11 +1187,14 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     }
     bret = false;
 LAB:
-    this_00 = *(uint8_t **)aspRetSolution;
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = *(uint8_t **)aspRetSolution;
+    if (this_00 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            }
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
     return bret;
@@ -1265,7 +1274,7 @@ namespace ns_BSPathingRequest_GetActorLockData {
     struct BSPathingRequest { char m_pad[1];
     BSPathingRequest* GetActorLockData();
 };
-BSPathingRequest* BSPathingRequest::GetActorLockData() { return (BSPathingRequest*)(this + 0xd0); }
+BSPathingRequest* BSPathingRequest::GetActorLockData() { return this + 0xd0; }
 }   // namespace ns_BSPathingRequest_GetActorLockData
 
 // @f4 0x14028a220  bscore/BSTArray.inl:519
@@ -1335,9 +1344,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_B
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1373,9 +1382,9 @@ BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase_ptr* BSTScatterTableKe
 {
     BSTScatterTableEntry_unsigned_int_IPathBuilderFactoryBase_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1599,7 +1608,7 @@ bool Holder::BSTFactoryManager_RegisterFactory_BSPathingRequest(Arg* arName, Arg
 
 // @f4 0x14028a6b0  bssystem/bstfactory.h:100
 namespace ns_BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase {
-struct Arg;
+struct IPathBuilderFactoryBase;
 
 // An object with a member at +0x08.  src: reasoned name
 struct Member {
@@ -1610,13 +1619,13 @@ struct Holder {
     char unknown000[8];
     Member member;
 
-    bool BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* first, Arg* second);
+    bool BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(IPathBuilderFactoryBase* first, IPathBuilderFactoryBase* second);
 };
 
-void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(Member* member, Arg* first, Arg** second);
+void BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(Member* member, IPathBuilderFactoryBase* first, IPathBuilderFactoryBase** second);
 
 // Hands both arguments to the member; always succeeds.
-bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(Arg* arName, Arg* apFactory)
+bool Holder::BSTFactoryManager_RegisterFactory_IPathBuilderFactoryBase(IPathBuilderFactoryBase* arName, IPathBuilderFactoryBase* apFactory)
 {
     BSTScatterTableBase_SetAtImpl_QuestPathingRequest_2(&member, arName, &apFactory);
     return true;
@@ -1965,7 +1974,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_QuestPathingRequest()
 
 // @f4 0x142b61c00
 namespace ns_atexit_autoRegisterQuestPathBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterQuestPathBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterQuestPathBuilder;
@@ -1978,7 +1987,7 @@ void atexit_autoRegisterQuestPathBuilder()
 
 // @f4 0x142b61c10
 namespace ns_atexit_autoRegisterQuestPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterQuestPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterQuestPathingRequest;
@@ -1991,7 +2000,7 @@ void atexit_autoRegisterQuestPathingRequest()
 
 // @f4 0x142b61c20
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingRequest {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingRequest>,64,BSTSingletonImplicit> >::QInstan...'
 
 extern char instance_at_8_QuestPathingRequest_2;
 void BSTScatterTableBase_dtor_BSPathingRequest_64(void *object);
@@ -2001,7 +2010,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingRequest() { BSTScatterTableBa
 
 // @f4 0x142b61c30
 namespace ns_atexit_BSTSingletonImplicit_instance_IPathBuilderFactoryBase {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IPathBuilderFactoryBase,48,BSTSingletonImplicit> >::QInstance::in...'
 
 extern char instance_at_8_QuestPathingRequest;
 void BSTScatterTableBase_dtor_IPathBuilderFactoryBase(void *object);

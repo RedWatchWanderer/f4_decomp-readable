@@ -88,7 +88,6 @@ void NiTriBasedGeomData_LinkObject();
 void NiTriStripsData_LinkObject(void)
 {
     NiTriBasedGeomData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd6730  gamebryo/corelibs/nimain/NiTriStripsData.cpp:304
@@ -97,7 +96,6 @@ void NiTriBasedGeomData_RegisterStreamables();
 void NiTriStripsData_RegisterStreamables(void)
 {
     NiTriBasedGeomData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd6740  gamebryo/corelibs/nimain/NiTriStripsData.cpp:309
@@ -798,29 +796,16 @@ void GetTriangleIndices(const NiTriStripsData* data, uint16_t i, uint16_t& i0, u
 
 // @f4 0x141bd7040  gamebryo/corelibs/nimain/NiTriStripsData.cpp:393
 namespace ns_NiTriStripsData_SetData {
-
 void NiTriStripsData_SetData(int64_t *self,uint16_t usStrips,int64_t pusStripLengths,int64_t pusStripLists)
-
 {
+  int64_t group = reinterpret_cast<uint64_t>(reinterpret_cast<NiTriStripsData*>(self)->GetGroup());
 
-  int64_t value1;
-
-  value1 = reinterpret_cast<uint64_t>(reinterpret_cast<NiTriStripsData*>(self)->GetGroup());
-
-  if (value1 != 0) {
-
+  if (group != 0) {
     reinterpret_cast<NiTriStripsData*>(self)->SetGroup(nullptr);
-
   }
-
   *(uint16_t *)(self + 0x10) = usStrips;
-
   self[0x11] = pusStripLengths;
-
   self[0x12] = pusStripLists;
-
-  return;
-
 }
 }   // namespace ns_NiTriStripsData_SetData
 

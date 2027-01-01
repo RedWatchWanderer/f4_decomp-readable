@@ -1074,7 +1074,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
     PickResult nextViewCasterData = {BSUntypedPointerHandle_21_5_hNull, BSUntypedPointerHandle_21_5_hNull, BSUntypedPointerHandle_21_5_hNull, BSUntypedPointerHandle_21_5_hNull, 0, 0, 0};
     if (this->sphere && apWorld) {
         hknpAllHitsCollector hitCollector;
-        float cameraOffset = 0;
+        float fcameraAddLen = 0;
         float range;
         // Q14: Name the radii and range bounds before setting the sphere and choosing the larger range.
         void* cmd = PlayerCharacter_GetActorDoingPlayerCommand(pPlayer);
@@ -1091,12 +1091,12 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             if (BSTSingletonSDMBase_pinstanceS_PlayerCamera->state && BSTSingletonSDMBase_pinstanceS_PlayerCamera->state->id >= 8) {
                 // Q14: the state is read through a temporary smart pointer
                 CameraState* state = CameraStatePtr(BSTSingletonSDMBase_pinstanceS_PlayerCamera->state).get();
-                float heightAdjustment = 0;
+                float fcameraDist = 0;
                 if (PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)) {
                     NiPoint3 cameraPosition = PlayerCamera_GetCameraNode(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->m_kLocal_m_Translate;
                     cameraPosition.z -= pPlayer->cameraHeight;
 
-                    heightAdjustment = cameraPosition.x - cameraPosition.y +
+                    fcameraDist = cameraPosition.x - cameraPosition.y +
                                        cameraPosition.z * (cameraPosition.z > 0 ? f3rdPersonCameraBoneHeightMult_G_uValue_str : 1.0f) +
                                        f3rdPersonCameraPickBoost_G_uValue_str;
                 }
@@ -1104,13 +1104,13 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 // Q14: Compute zoom in both arms. Subtract the height adjustment in the first arm.
                 if (!bApplyCameraNodeAnimations_G_uValue_str) {
                     float zoomDist = (fVanityModeMaxDist_G_uValue_str - fVanityModeMinDist_G_uValue_str) * state->zoom + fVanityModeMinDist_G_uValue_str;
-                    zoomDist -= heightAdjustment;
-                    cameraOffset = (zoomDist + heightAdjustment) * camera->fCollisionDistPercent;
+                    zoomDist -= fcameraDist;
+                    fcameraAddLen = (zoomDist + fcameraDist) * camera->fCollisionDistPercent;
                 } else {
                     float zoomDist = (fVanityModeMaxDist_G_uValue_str - fVanityModeMinDist_G_uValue_str) * state->zoom + fVanityModeMinDist_G_uValue_str;
-                    cameraOffset = (zoomDist + heightAdjustment) * camera->fCollisionDistPercent;
+                    fcameraAddLen = (zoomDist + fcameraDist) * camera->fCollisionDistPercent;
                 }
-                range += cameraOffset;
+                range += fcameraAddLen;
             }
         }
         // Q14: Write X, Y, W, Z in order and convert the distance before broadcasting it.
@@ -1143,7 +1143,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
         Reference* secondary = 0;
         Node* hitNode = 0;
         Node* root = 0;
-        bool tryAlternate = bUseFuzzyPicking_uValue_str, blocked = false, glass = false, behindGlass = false;
+        bool buseFuzzy = bUseFuzzyPicking_uValue_str, blocked = false, glass = false, behindGlass = false;
         // Q14: declaration order of these locals follows the order of the zero stores
         int previousLayer = 0, sightRays = 0, bodyRays = 0;
         if (hitCollector.hasHit()) {
@@ -1292,9 +1292,9 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                         break;
                 }
                 // Q14: Nest selection so the loop ends with a single set of destructor calls.
-                if (selectable && tryAlternate) {
-                    hkVector4f offset;
-                    offset.setSub(hit.position, hkfrom);
+                if (selectable && buseFuzzy) {
+                    hkVector4f distanceToContact;
+                    distanceToContact.setSub(hit.position, hkfrom);
                     hkVector4f axis;
                     axis.setSub(hkto, hkfrom);
                     const hkSimdFloat32 square = axis.dot<3>(axis);
@@ -1302,12 +1302,12 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                     EstimateInverseLength(estimate, square);
                     // Q14: Convert the refined scalar before multiplying the axis.
                     axis.mul(hkSimdFloat32::convert(RefineInverseLength(square, estimate)));
-                    const hkSimdFloat32 along = axis.dot<3>(offset);
+                    const hkSimdFloat32 along = axis.dot<3>(distanceToContact);
                     hkVector4f cross;
-                    cross.setSubMul(offset, axis, along);
+                    cross.setSubMul(distanceToContact, axis, along);
                     // Q14: Sum the squared components for reach and use a dot product for lateral distance.
                     hkVector4f squaredOffset;
-                    squaredOffset.m_quad = _mm_mul_ps(offset.m_quad, offset.m_quad);
+                    squaredOffset.m_quad = _mm_mul_ps(distanceToContact.m_quad, distanceToContact.m_quad);
                     float reach = squaredOffset.horizontalAdd<3>().sqrt().getReal() * fHk2BSScaleSC_ViewCaster;
                     float lateral = cross.dot<3>(cross).sqrt().getReal() * fHk2BSScaleSC_ViewCaster;
                     if (lateral < axisDistance && sightRays < iMaxViewCasterPicksFuzzy_uValue_str) {
@@ -1360,22 +1360,22 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 nearestFraction *= range;
         }
         Reference* target = 0;
-        float distance = FLT_MAX;
+        float fdistanceToRef = FLT_MAX;
         bool rejectedTarget = false;
         if (nearest) {
             if (ViewCaster_IsActivatable(this, nearest)) {
-                distance = nearestFraction;
+                fdistanceToRef = nearestFraction;
                 nextViewCasterData.pAVObject = hitNode;
                 nextViewCasterData.pShapeCastAVObject = root;
                 target = nearest;
             } else
                 rejectedTarget = true;
         }
-        if (tryAlternate && secondary &&
-            ((!target && !rejectedTarget) || (target == secondary && alternateDistance < distance) ||
+        if (buseFuzzy && secondary &&
+            ((!target && !rejectedTarget) || (target == secondary && alternateDistance < fdistanceToRef) ||
              IsPreferrablePickTarget(secondary, target))) {
             if (ViewCaster_IsActivatable(this, secondary)) {
-                distance = alternateDistance;
+                fdistanceToRef = alternateDistance;
                 target = secondary;
                 nextViewCasterData.pAVObject = hitNode;
                 nextViewCasterData.pShapeCastAVObject = root;
@@ -1383,7 +1383,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
                 rejectedTarget = true;
         }
         if (!target && (blocked || rejectedTarget)) {
-            distance = nearestFraction;
+            fdistanceToRef = nearestFraction;
             nextViewCasterData.pAVObject = hitNode;
             nextViewCasterData.pShapeCastAVObject = root;
         }
@@ -1400,14 +1400,14 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             const ReferenceHandle targetHandle = Handle(target);
             if (behindGlass && (!actor || actor->IsDead(true) || (pPlayer->state.weaponFlags & 0x3800) == 0x800))
                 target = 0;
-            else if (!actor && distance - cameraOffset <= pPlayer->activationRange && MagicUtilities_IsValidTelekinesisRef(target))
+            else if (!actor && fdistanceToRef - fcameraAddLen <= pPlayer->activationRange && MagicUtilities_IsValidTelekinesisRef(target))
                 nextViewCasterData.hTelekinesisPickRef = targetHandle;
             else if (BSTSingletonSDMBase_pinstanceS_MenuTopicManager->IsTarget(targetHandle))
                 nextViewCasterData.hDialoguePickRef = targetHandle;
             float maxReach = (PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) || (actor && Actor_GetCanDoFavor(actor, false))) ? fCommandRequestPickDistance_uValue_str
                                                                                                       : fActivatePickLength_G_uValue_str;
-            if (distance - cameraOffset > maxReach &&
-                !(actor && actor->race && actor->race->Data_eRaceSize == 3 && distance - cameraOffset <= fLargeActivatePickLength_G_uValue_str))
+            if (fdistanceToRef - fcameraAddLen > maxReach &&
+                !(actor && actor->race && actor->race->Data_eRaceSize == 3 && fdistanceToRef - fcameraAddLen <= fLargeActivatePickLength_G_uValue_str))
                 target = 0;
         }
         CheckDialogue(nextViewCasterData, spfarRef);
@@ -1431,11 +1431,11 @@ void ViewCaster::UpdatePickRef(bhkWorld* apWorld, const NiPoint3& arOrigin, cons
             }
         } else if (blocked || rejectedTarget)
             nextViewCasterData.hMagnetismRef = nextViewCasterData.hActivatePickRef;
-        hitPoint = arOrigin + arDirection * distance;
+        hitPoint = arOrigin + arDirection * fdistanceToRef;
         if (!target && !TESObjectREFR_GetInterior(pPlayer) && !PlayerCharacter_GetActorDoingPlayerCommand(pPlayer) &&
             !pPlayer->HasUnk43cTopBit()) {
             NiPoint3 pickpoint;
-            if (distance != FLT_MAX)
+            if (fdistanceToRef != FLT_MAX)
                 pickpoint = hitPoint;
             else
                 pickpoint = arOrigin + arDirection * range;

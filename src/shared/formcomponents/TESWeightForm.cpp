@@ -73,12 +73,12 @@ void ConstructBaseFormComponent(BaseFormComponent* object)
 }   // namespace ns_TESWeightForm_dtor
 
 // @f4 0x14016a220  shared/formcomponents/TESWeightForm.cpp:55
-struct ObjectWithValue8 {
+struct TESWeightForm {
   void *unk00;
   float fWeight;
 };
 
-void TESWeightForm_InitializeDataComponent(ObjectWithValue8 *object) { object->fWeight = 0; }
+void TESWeightForm_InitializeDataComponent(TESWeightForm *object) { object->fWeight = 0; }
 
 // @f4 0x14016a230  shared/formcomponents/TESWeightForm.cpp:63
 // Does nothing (an empty override or callback).
@@ -423,7 +423,7 @@ extern "C" float vBS2HkScaleSC_TESWeightForm;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESWeightForm;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESWeightForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESWeightForm()
 {
     float v = fBS2HkScaleSC_TESWeightForm;
@@ -439,7 +439,7 @@ extern "C" float vHk2BSScaleSC_TESWeightForm;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESWeightForm;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESWeightForm;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESWeightForm()
 {
     float v = fHk2BSScaleSC_TESWeightForm;
@@ -466,7 +466,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -483,7 +483,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b58550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightForm()
 {
@@ -492,7 +492,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESWeightFo
 
 // @f4 0x142b58560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightForm()
 {
@@ -501,7 +501,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESWeightFor
 
 // @f4 0x142b58570
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESWeightForm()
 {

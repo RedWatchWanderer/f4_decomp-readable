@@ -216,7 +216,7 @@ TESDataHandler::TESDataHandler()
         BSTArrayHeapAllocator_ctor(cur);
         BSTArrayBase_ctor((uint8_t*)cur + 0x10);
         cur = (uint8_t*)cur + 0x18;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     StoreGroup0((uint8_t*)this + 0xf58, NiTPrimitiveArray_TESObjectCELL_vftable);
     StoreGroup0((uint8_t*)this + 0xf70, NiTPrimitiveArray_BGSAddonNode_vftable);
@@ -248,8 +248,7 @@ TESDataHandler::TESDataHandler()
     void* value23;
     if (result16 != 0)
     {
-        void* result17 = TESRegionList_ctor(result16, 1);
-        value23 = result17;
+        value23 = TESRegionList_ctor(result16, 1);
     }
     else
     {
@@ -261,8 +260,7 @@ TESDataHandler::TESDataHandler()
     void* value27;
     if (result19 != 0)
     {
-        void* result20 = TESRegionDataManager_ctor(result19);
-        value27 = result20;
+        value27 = TESRegionDataManager_ctor(result19);
     }
     else
     {
@@ -272,8 +270,7 @@ TESDataHandler::TESDataHandler()
     void* result22 = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
     if (result22 != 0)
     {
-        void* result23 = BGSCameraPathManager_ctor(result22);
-        pCameraPathManager = result23;
+        pCameraPathManager = BGSCameraPathManager_ctor(result22);
     }
     else
     {
@@ -998,20 +995,20 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
     AutoMemContext kMemCtx(0x61);
 
     TESWorldSpace* pcellworld = 0;
-    bool bContinueSearch = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
+    bool brunslowcheck = true; // Q14: whether the file search runs, kept for the bytes (the PDB lists no such local)
     unsigned int uiStartFile = 0; // first compiled file to search; read at several uses
 
     if (CompiledFileCollection.FileA.size != 0 && CompiledFileCollection.GetFile(0)->GetOptimizedFile())
     {
-        bContinueSearch = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
+        brunslowcheck = !RunCOCInfoLookUp(apCellID, aiOutX, aiOutY, pcellworld);
         if (!pcellworld && CompiledFileCollection.FileA.size > 1)
         {
             uiStartFile = 1;
-            bContinueSearch = true;
+            brunslowcheck = true;
         }
     }
 
-    if (bContinueSearch)
+    if (brunslowcheck)
     {
         aiOutX = 0;
         aiOutY = 0;
@@ -1085,8 +1082,8 @@ TESWorldSpace* TESDataHandler::GetExtCellDataFromFileByEditorID(const char* apCe
                                 if (pFORM->form == formEnumString_74_iFormString)
                                 {
                                     unsigned int iformID = pFORM->iFormID;
-                                    unsigned int uiFileIndexByte = iformID >> 24;
-                                    TESFile* pformfile = pFile->GetIndexFile(uiFileIndexByte + 1);
+                                    unsigned int ifileindex = iformID >> 24;
+                                    TESFile* pformfile = pFile->GetIndexFile(ifileindex + 1);
                                     if (!pformfile)
                                         pformfile = pFile;
                                     pformfile->AdjustFormIDFileIndex(iformID);
@@ -1522,7 +1519,7 @@ void TES::LoadCell(TESObjectCELL* cell)
 
         bool ballowChanges = false;
         const uint32_t threadLoadFlag = 1;
-        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if (static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) {
             ballowChanges = (BGSSaveLoadGame_iThreadSpecificFlags & threadLoadFlag) == 0;
             BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
         }
@@ -1562,14 +1559,13 @@ void TES::LoadCell(TESObjectCELL* cell)
             TESWorldSpace_UnLoadCell(cell->worldSpace, cell);
         }
 
-        if ((static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1)) {
+        if (static_cast<uint8_t>(pSaveLoadGame->flags >> CellLoadSettings::kThreadLoadFlagBit) & 1) {
             if (!ballowChanges) {
                 BGSSaveLoadGame_iThreadSpecificFlags |= threadLoadFlag;
             } else {
                 BGSSaveLoadGame_iThreadSpecificFlags &= ~threadLoadFlag;
             }
         }
-
     }
     BSTaskThread_sDoPauseSleep = false;
 }
@@ -5763,7 +5759,6 @@ private:
 };
 
 namespace BSResource {
-
 // src: PC_PDB_2019
 enum ErrorCode {
     kSuccess = 0
@@ -5835,7 +5830,6 @@ private:
 
 ErrorCode GetOrCreateStream(const char* filename, BSTSmartPointer<Stream>& stream,
                             bool writable, Location* location);
-
 }
 
 // src: PC_PDB_2019
@@ -5874,7 +5868,6 @@ private:
 extern StartsEnabledQuestTable StartsEnabledQuestsMap_at_8;
 
 namespace {
-
 // src: PC_PDB_2019 0x14011dd10
 void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 {
@@ -5896,10 +5889,9 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
 
         unsigned int size = spstream->totalSize;
         if (size) {
-            uint64_t uiread;
             MemoryManager::AutoScrapBuffer buff(size, 8);
             unsigned int* pIDs = static_cast<unsigned int*>(buff.pPtr);
-            uiread = 0;
+            uint64_t uiread = 0;
             spstream->Read(pIDs, size, uiread);
             if (uiread == size) {
                 if (unsigned int count = size / sizeof(*pIDs)) {
@@ -5914,7 +5906,6 @@ void LoadInStartsEnabledQuestsForFile(TESFile* apFile)
         spstream->Close();
     }
 }
-
 }
 }   // namespace ns_LoadInStartsEnabledQuestsForFile
 
@@ -6222,7 +6213,6 @@ namespace
 
 // @f4 0x1401205e0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_f1eb1234 {
-
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle
 {
@@ -6273,7 +6263,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -6458,7 +6448,7 @@ public:
         {
             uiExpected = uiCurrent;
             uiNew = uiExpected - 0x1000;
-            uiCurrent = (unsigned int)_InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
+            uiCurrent = _InterlockedCompareExchange(&m_uiFlags, (long)uiNew, (long)uiExpected);
         } while (uiCurrent != uiExpected);
         return uiNew & 0xFFFFF000;
     }

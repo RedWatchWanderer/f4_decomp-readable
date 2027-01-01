@@ -803,8 +803,8 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
     float xmm0 = self->m_fE1xF1dW;
     float fPMax = self->m_fNdF2;
     float xmm1 = 0.0f;
-    xmm2 = xmm2 - self->m_fE1xF0dD;
-    xmm0 = xmm0 - self->m_fE1xF0dW;
+    xmm2 -= self->m_fE1xF0dD;
+    xmm0 -= self->m_fE1xF0dW;
     self->m_fE1xF2dD = xmm2;
     self->m_fE1xF2dW = xmm0;
     float fPMin;
@@ -823,8 +823,8 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
         xmm1 = xmm2;
     }
     if (fQMin > fPMax) {
-        xmm0 = xmm0 * self->m_fTime;
-        xmm0 = xmm0 + fQMin;
+        xmm0 *= self->m_fTime;
+        xmm0 += fQMin;
         if (xmm0 > fPMax) {
             return false;
         }
@@ -832,8 +832,8 @@ extern "C" bool NiTriIntersect_TestE1xF2(Cls* self)
         if (xmm1 >= fPMin) {
             return true;
         }
-        xmm0 = xmm0 * self->m_fTime;
-        xmm0 = xmm0 + xmm1;
+        xmm0 *= self->m_fTime;
+        xmm0 += xmm1;
         if (xmm0 < fPMin) {
             return false;
         }
@@ -1868,10 +1868,10 @@ void NiTriIntersect::PFaceQEdgeIntersect(const NiPoint3 &rkQ0, const NiPoint3 &r
             return;
         }
     }
-    NiPoint3 endOffset = rkQ1 + delta;
-    u = -m_kN.Dot(secondEdge.Cross(endOffset));
+    NiPoint3 diff1 = rkQ1 + delta;
+    u = -m_kN.Dot(secondEdge.Cross(diff1));
     if (u >= 0.0f) {
-        float v = m_kN.Dot(firstEdge.Cross(endOffset));
+        float v = m_kN.Dot(firstEdge.Cross(diff1));
         if (v >= 0.0f && u + v <= m_fNdN) {
             m_kIntrPt = rkQ1 + *m_rkV1 * m_fIntrTime;
             return;

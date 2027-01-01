@@ -166,11 +166,11 @@ uint8_t BSTempEffectGeometryDecal_GetWaitingOnCSWrite(int64_t self)
   char bufferWritePending;
 
   if (*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData != 0) {
-    bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x30)));
+    bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x30));
     if (bufferWritePending != '\0') {
-      bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x38)));
+      bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x38));
       if (bufferWritePending != '\0') {
-        bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), (uint64_t)(*(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x40)));
+        bufferWritePending = BSGraphics_Renderer_IsBufferWritePending((uint64_t)(BSGraphics_gRenderer), *(uint64_t *)(*(int64_t *)&((fields::BSTempEffectGeometryDecal *)self)->pCSData + 0x40));
         if (bufferWritePending != '\0') {
           return 1;
         }
@@ -991,13 +991,13 @@ namespace ns_BSLoadGameAVObject_BSTriShape_BSTempEffectGeometryDecal {
 
 
 
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(void* source, NiAVObject** object, bool, bool);
 
 // Looks up an object and returns it as a BSTriShape when it is one.
-bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** arObject)
+bool BSLoadGameAVObject_BSTriShape(void* apLoadGameBuffer, BSTriShape** arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* pobject = 0;
-    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject);
+    bool result = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &pobject, aIgnoreDecal, aIgnoreSkinnedDecal);
     *arObject = dynamic_cast<BSTriShape*>(pobject);
     return result;
 }
@@ -1107,13 +1107,13 @@ class NiNode : public NiAVObject
 
 struct ModelSource;
 
-bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object);
+bool BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(ModelSource* source, NiAVObject** object, bool, bool);
 
 // Loads the source's 3D and keeps it when it is a node; returns whether loading worked.
-bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject)
+bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointer<NiNode>* arObject, bool aIgnoreDecal, bool aIgnoreSkinnedDecal)
 {
     NiAVObject* object = 0;
-    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object);
+    bool loaded = BSLoadGameAVObject_BGSLoadGameBuffer_NiAVObject(apLoadGameBuffer, &object, aIgnoreDecal, aIgnoreSkinnedDecal);
     *arObject = dynamic_cast<NiNode*>(object);
     return loaded;
 }
@@ -1159,13 +1159,11 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 {
-    uint8_t *v1;
-
     if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    v1 = ((uint8_t *)(((ScrapHeap *)((((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap())))))->Allocate((uint64_t)auiCount * 2, 0x10)));
-    *(uint8_t **)self = v1;
+    uint8_t *memory = ((uint8_t *)(((ScrapHeap *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap()))))->Allocate((uint64_t)auiCount * 2, 0x10)));
+    *(uint8_t **)self = memory;
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor
@@ -1555,10 +1553,8 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 
 void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
-    __m128 v0 = _mm_load_ps(&V->x);
-    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
-    __m128 v1 = _mm_load_ss(&V->y);
-    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ps(&V->x)));
+    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ss(&V->y)));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 
@@ -1660,7 +1656,7 @@ void init_sSkinnedDecalTempEffectFactory()
 
 // @f4 0x142bbd3e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectGeometryDecal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffectGeometryDecal()
 {
@@ -1669,7 +1665,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSTempEffec
 
 // @f4 0x142bbd3f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectGeometryDecal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTempEffectGeometryDecal()
 {
@@ -1678,7 +1674,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSTem
 
 // @f4 0x142bbd400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGeometryDecal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffectGeometryDecal()
 {
@@ -1687,7 +1683,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSTempEffect
 
 // @f4 0x142bbd410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal()
 {
@@ -1695,7 +1691,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSTempEffectGeometryDecal
 
 // @f4 0x142bbd420
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSTempEffectGeometryDecal()
 {
@@ -1708,11 +1704,10 @@ extern unsigned char ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftab
 extern void* sSkinnedDecalTempEffectFactory;
 void ITempEffectFactory_UnregisterFactory(unsigned char);
 
-void* atexit_sSkinnedDecalTempEffectFactory()
+void atexit_sSkinnedDecalTempEffectFactory()
 {
     sSkinnedDecalTempEffectFactory = ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable;
     ITempEffectFactory_UnregisterFactory(3);
     sSkinnedDecalTempEffectFactory = ITempEffectFactory_vftable;
-    return ITempEffectFactory_vftable;
 }
 }   // namespace ns_atexit_sSkinnedDecalTempEffectFactory

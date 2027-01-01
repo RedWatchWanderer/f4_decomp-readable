@@ -271,7 +271,6 @@ void NiExtraData_LinkObject();
 void BSInvMarker_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cfca20  bsmain/BSInvMarker.cpp:100
@@ -280,27 +279,26 @@ void NiExtraData_RegisterStreamables();
 void BSInvMarker_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfca30  bsmain/BSInvMarker.cpp:109
 namespace ns_BSInvMarker_SaveBinary {
-struct Arg;
+struct NiStream;
 
 
-// An object with a member at +0x18.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSInvMarker {
     char unknown000[0x18];
     InvMarkerData Mark;
 
-    void BSInvMarker_SaveBinary(Arg* arg);
+    void BSInvMarker_SaveBinary(NiStream* arg);
 };
 
-void NiExtraData_SaveBinary(BSInvMarker* owner, Arg* arg);
-void InvMarkerData_SaveBinary(InvMarkerData* member, Arg* arg);
+void NiExtraData_SaveBinary(BSInvMarker* owner, NiStream* arg);
+void InvMarkerData_SaveBinary(InvMarkerData* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void BSInvMarker::BSInvMarker_SaveBinary(Arg* arStream)
+void BSInvMarker::BSInvMarker_SaveBinary(NiStream* arStream)
 {
     NiExtraData_SaveBinary(this, arStream);
     InvMarkerData_SaveBinary(&Mark, arStream);
@@ -313,7 +311,6 @@ void NiExtraData_IsEqual();
 void BSInvMarker_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cfca80  bsmain/BSInvMarker.cpp:134
@@ -402,13 +399,12 @@ BSInvMarker* BSInvMarker_ctor(BSInvMarker* apThis)
 
 // @f4 0x141cfcbe0  bsmain/BSInvMarker.cpp:141
 namespace ns_CreateNS_BSInvMarker_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSInvMarker::Create
 void BSInvMarker_CreateObject();
 
 void CreateNS_BSInvMarker_Create(void)
 {
     BSInvMarker_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSInvMarker_Create
 
@@ -474,9 +470,9 @@ struct BSInvMarker
 
 void BSInvMarker::SetMark(const InvMarkerData& arMark)
 {
-	Mark_usXRot = (unsigned short)arMark.usXRot;
-	Mark_usYRot = (unsigned short)arMark.usYRot;
-	Mark_usZRot = (unsigned short)arMark.usZRot;
+	Mark_usXRot = arMark.usXRot;
+	Mark_usYRot = arMark.usYRot;
+	Mark_usZRot = arMark.usZRot;
 	unsigned int v0 = arMark.fScale;
 	Mark_fScale = v0;
 }
@@ -530,7 +526,7 @@ void init_BSInvMarker_ms_RTTI()
 
 // @f4 0x142bfec30
 namespace ns_atexit_BSInvMarker_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSInvMarker::TagS'
 
 extern char BSInvMarker_TagS;
 void BSFixedString_dtor(void *object);

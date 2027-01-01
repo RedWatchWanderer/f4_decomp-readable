@@ -406,7 +406,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePoli
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy
 
 // @f4 0x142c07930
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptMemoryPagePolicy;
 void BSFixedString_dtor(void *object);
@@ -415,7 +415,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptMemoryPagePolicy() { BSF
 
 // @f4 0x142c07940
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptMemoryPagePolicy;
 void BSFixedString_dtor(void *object);
@@ -425,7 +425,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptMemoryPagePolicy() { BSF
 
 // @f4 0x142c07950
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptMemoryPagePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptMemoryPagePolicy;
 void BSFixedString_dtor(void *object);
@@ -435,7 +435,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptMemoryPagePolicy() { BSFixe
 
 // @f4 0x142c07960
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptMemoryPagePolicy;
 void BSFixedString_dtor(void *object);
@@ -444,7 +444,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy() { BSFix
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptMemoryPagePolicy
 
 // @f4 0x142c07970
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptMemoryPagePolicy;
 void BSFixedString_dtor(void *object);

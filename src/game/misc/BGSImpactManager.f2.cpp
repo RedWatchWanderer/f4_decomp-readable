@@ -88,17 +88,17 @@ void BGSImpactManager::ApplyActorKnockEffect(Actor* apActor, const NiPoint3& arS
 
 // @f4 0x140d1bd20  game/misc/BGSImpactManager.cpp:178
 // The object whose position is being tested.
-struct PositionTestTag;
+struct BGSSoundDescriptorForm;
 
 extern "C" {
-bool  BGSSoundDescriptorForm_GetIsLoop(PositionTestTag* a1, float* target);
+bool  BGSSoundDescriptorForm_GetIsLoop(BGSSoundDescriptorForm* a1, float* target);
 void* BSAudioManager_QInstance();
 float* BSAudioManager_GetListenerPosition(void* a1);
-float BGSSoundDescriptorForm_GetMaxAudibleDistance(PositionTestTag* a1);
+float BGSSoundDescriptorForm_GetMaxAudibleDistance(BGSSoundDescriptorForm* a1);
 }
 
 // ImpactSoundDistanceTest: tests whether a 3-component position is within an object's tolerance of the current position.
-bool ImpactSoundDistanceTest(PositionTestTag* arSound, NiPoint3* arLoc)
+bool ImpactSoundDistanceTest(BGSSoundDescriptorForm* arSound, NiPoint3* arLoc)
 {
     bool passes = BGSSoundDescriptorForm_GetIsLoop(arSound, reinterpret_cast<float*>(arLoc));
     if (!passes) {

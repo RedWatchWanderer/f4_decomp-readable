@@ -152,13 +152,13 @@ void* bnet_UgcNotification_GetRefAction(void* object)
 // @f4 0x1426b0720
 namespace ns_bnet_UgcNotification_GetRefContentId {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcNotification_GetRefContentId(Obj* self) { return (Obj*)(self + 0x1d0); }
+Obj* bnet_UgcNotification_GetRefContentId(Obj* self) { return self + 0x1d0; }
 }   // namespace ns_bnet_UgcNotification_GetRefContentId
 
 // @f4 0x1426b08a0
 namespace ns_bnet_UgcNotification_GetRefPubished {
 struct Obj { char m_pad[1]; };
-Obj* bnet_UgcNotification_GetRefPubished(Obj* self) { return (Obj*)(self + 0x188); }
+Obj* bnet_UgcNotification_GetRefPubished(Obj* self) { return self + 0x188; }
 }   // namespace ns_bnet_UgcNotification_GetRefPubished
 
 // @f4 0x1426b0920

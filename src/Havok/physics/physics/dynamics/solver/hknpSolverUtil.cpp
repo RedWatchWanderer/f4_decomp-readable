@@ -372,12 +372,9 @@ struct JacGridPrioritySorter
 
 void hkAlgorithm_quickSortRecursive_unsigned_char_JacGridPrioritySorter_hknpSolverUtil(unsigned char* pArr, int d, int h, JacGridPrioritySorter cmpLess)
 {
-    int i;
-    int j;
-
 begin:
-    i = h;
-    j = d;
+    int i = h;
+    int j = d;
 
     unsigned char cmpValue = pArr[(i + j) >> 1];
 

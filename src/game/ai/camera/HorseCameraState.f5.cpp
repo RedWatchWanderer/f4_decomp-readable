@@ -12,7 +12,7 @@ extern "C" uint8_t fHorseMaxAngleBeforeTurn_G[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fHorseMaxAngleBeforeTurn_G'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -47,7 +47,7 @@ extern "C" uint8_t fOverShoulderHorsePosZ_G[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fOverShoulderHorsePosZ_G'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

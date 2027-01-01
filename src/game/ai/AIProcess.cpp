@@ -269,32 +269,32 @@ void ActorPackage_NullOut(uint8_t*);
 
 uint64_t AIProcess_ctor(uint64_t self)
 {
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x18) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x10) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)(self + (uint64_t)0x18) - 0x8) = (uint64_t)0;
     ActorPackage_ctor((uint8_t*)(self + (uint64_t)0x18));
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x48) = 0xbf800000u;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x4c) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x58) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0x60) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x68) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x70) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x78) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x80) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x88) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x90) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x98) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xa0) = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xa8) = (uint64_t)0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb0) = 0xff7fffffu;
-    *(uint32_t*)((uint8_t*)(uint8_t*)self + 0xb4) = 0xff7fffffu;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xb8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc0) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xc8) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xd0) = (uint64_t)0;
-    ((uint32_t*)((uint8_t*)(uint8_t*)self + 0xd8))[0] = 0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0xde) = (uint64_t)0x300;
-    *(uint8_t*)((uint8_t*)(uint8_t*)self + 0xe6) = (uint8_t)0x0;
+    *(uint32_t*)((uint8_t*)self + 0x48) = 0xbf800000u;
+    *(uint64_t*)((uint8_t*)self + 0x4c) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x58) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0x60) = 0;
+    *(uint64_t*)((uint8_t*)self + 0x68) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x70) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x78) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x80) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x88) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x90) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x98) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0xa0) = 0;
+    *(uint64_t*)((uint8_t*)self + 0xa8) = (uint64_t)0;
+    *(uint32_t*)((uint8_t*)self + 0xb0) = 0xff7fffffu;
+    *(uint32_t*)((uint8_t*)self + 0xb4) = 0xff7fffffu;
+    *(uint64_t*)((uint8_t*)self + 0xb8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xc0) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xc8) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0xd0) = (uint64_t)0;
+    ((uint32_t*)((uint8_t*)self + 0xd8))[0] = 0;
+    *(uint64_t*)((uint8_t*)self + 0xde) = (uint64_t)0x300;
+    *((uint8_t*)self + 0xe6) = (uint8_t)0x0;
     ActorPackage_NullOut((uint8_t*)(self + (uint64_t)0x18));
     return self;
 }
@@ -527,9 +527,9 @@ extern unsigned int AIProcess_eCurrentGameMonth;
 
 void AIProcess::ComputeLastTimeProcessed()
 {
-	float v0 = AIProcess_fCurrentGameHour;
+	float currentGameHour = AIProcess_fCurrentGameHour;
 	fTimeAdjustmentsMade = 0;
-	fHourLastProcessed = v0;
+	fHourLastProcessed = currentGameHour;
 	unsigned int v1 = AIProcess_cCurrentGameDay;
 	iDateLastProcessed = (((AIProcess_iCurrentGameYear << 4) | AIProcess_eCurrentGameMonth) << 9) | v1;
 }
@@ -574,8 +574,7 @@ unsigned int AIProcess_GetRunOnceProcedureIndex(AIProcess*);
 unsigned char AIProcess::IsWandering()
 {
 	TESPackage* p202 = CurrentPackage_pPackage;
-	Elem3_0* v4;
-	v4 = (Elem3_0*)p202;
+	Elem3_0* v4 = (Elem3_0*)p202;
 	if (p202)
 	{
 	int uc02 = p202->ePROCEDURE_TYPE;
@@ -584,7 +583,7 @@ unsigned char AIProcess::IsWandering()
 	if (middleHigh)
 	{
 	unsigned int runOnceProcedureIndex = AIProcess_GetRunOnceProcedureIndex(this);
-	v2 = (unsigned int)runOnceProcedureIndex;
+	v2 = runOnceProcedureIndex;
 	}
 	else
 	{
@@ -644,7 +643,7 @@ unsigned int AIProcess::GetProcessedDay()
 
 // @f4 0x140e29210  game/ai/AIProcess.cpp:622
 namespace ns_AIProcess_GetProcessedMonth {
-// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -661,7 +660,7 @@ uint32_t AIProcess::AIProcess_GetProcessedMonth() const
 
 // @f4 0x140e29220  game/ai/AIProcess.cpp:628
 namespace ns_AIProcess_GetProcessedYear {
-// An object with packed flags at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x50];
     uint32_t iDateLastProcessed;
@@ -1187,7 +1186,7 @@ void AIProcess::AIProcess_SetCurrentActionComplete(bool abValue)
 
 // @f4 0x140e2a210  game/ai/AIProcess.cpp:1319
 namespace ns_AIProcess_GetCurrentActionComplete {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -1591,7 +1590,7 @@ BoneScaleMap* AIProcess::GetBoneScaleMap(Actor& arActor, bool abRecreate, NiAVOb
 
 // @f4 0x140e2a4d0  game/ai/AIProcess.cpp:1464
 namespace ns_AIProcess_GetIsAggressor {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -1644,9 +1643,9 @@ extern float AITimer_fTimer;
 
 void AIProcess::SetCombatDelayTimer(float afvalue)
 {
-	float v0 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	fCombatDelayTimer_fTargetTime = afvalue;
-	fCombatDelayTimer_fStartTime = v0;
+	fCombatDelayTimer_fStartTime = timer;
 }
 }   // namespace ns_AIProcess_SetCombatDelayTimer
 
@@ -1723,19 +1722,16 @@ void CombatController_UpdatePackageData(uint64_t, uint64_t);
 void AIProcess_SetCurrentPackage(int64_t self,int64_t apNewPackage,int64_t apMob)
 
 {
-  uint64_t computeInitialTarget;
-
-  computeInitialTarget = 0;
+  uint64_t computeInitialTarget = 0;
   if (apNewPackage != 0) {
     computeInitialTarget = TESPackage_ComputeInitialTarget((uint64_t)(apNewPackage),(uint64_t)(apMob));
   }
-  ActorPackage_InitFromPackage((uint64_t)(self + 0x18),(uint64_t)(apNewPackage),(uint64_t)(computeInitialTarget),(uint64_t)(apMob));
-  ExtraDataList_RemovePackageStartLocation((uint64_t)(*(uint64_t *)&((fields::Actor *)apMob)->spExtraList_pPtr));
+  ActorPackage_InitFromPackage((uint64_t)(self + 0x18),(uint64_t)(apNewPackage),computeInitialTarget,(uint64_t)(apMob));
+  ExtraDataList_RemovePackageStartLocation(*(uint64_t *)&((fields::Actor *)apMob)->spExtraList_pPtr);
   AIProcess_SetSandboxLocation((uint64_t)(self),(uint64_t)(0));
   if (*(int64_t *)&((fields::Actor *)apMob)->pCombatController != 0) {
     CombatController_UpdatePackageData((uint64_t)(*(int64_t *)&((fields::Actor *)apMob)->pCombatController),(uint64_t)(apNewPackage));
   }
-  return;
 }
 
 // @f4 0x140e2a670  game/ai/AIProcess.cpp:1518
@@ -1872,7 +1868,7 @@ struct AIProcess {
 void* AIProcess::GetPackageThatIsRunning() {
     void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(this);
     if (ppack == nullptr) {
-        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+        ppack = *&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return ppack;
 }
@@ -1895,7 +1891,7 @@ struct AIProcess {
 void* AIProcess::GetPackageThatIsRunning() {
     void* ppack = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this);
     if (ppack == nullptr) {
-        ppack = *(void* *)&((fields::AIProcess *)this)->CurrentPackage_pPackage;
+        ppack = *&((fields::AIProcess *)this)->CurrentPackage_pPackage;
     }
     return ppack;
 }
@@ -1976,23 +1972,21 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     bool v1;
     int v2;
     int v3;
-    uint8_t *this_00;
-    int64_t middleHigh;
-    uint8_t *v5;
+    uint8_t *commandPackage;
 
-    this_00 = (uint8_t *)AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
-    if (this_00 == (uint8_t *)0x0) {
+    uint8_t *this_00 = (uint8_t *)AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+    if (this_00 == nullptr) {
         this_00 = *(uint8_t **)(self + 0x20);
     }
     if (*(int64_t *)(self + 8) != 0) {
         ((AIProcess *)(self))->SetAnimationActiveFlag(false);
     }
-    middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
+    int64_t middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(self);
     if (middleHigh != 0) {
         AIProcess_AddToRunOnceProcedureIndex(self,ainumb);
     }
     else {
-        *(int *)(self + 0x34) = *(int *)(self + 0x34) + ainumb;
+        *(int *)(self + 0x34) += ainumb;
     }
     middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
     if (middleHigh != 0) {
@@ -2004,7 +1998,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
     if (v2 < 0) {
         ((AIProcess *)(self))->SetProcedureIndexRunning(0);
     }
-    if (this_00 != (uint8_t *)0x0) {
+    if (this_00 != nullptr) {
         v2 = Procedure::GetProcedureCount((PACKAGE_PROCEDURE_TYPE)(*(uint32_t *)(this_00 + 0xc0)));
         middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
         if (middleHigh != 0) {
@@ -2014,7 +2008,7 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             v3 = *(int *)(self + 0x34);
         }
         if (v3 >= v2) {
-            ((AIProcess *)(self))->SetProcedureIndexRunning(v2 + -1);
+            ((AIProcess *)(self))->SetProcedureIndexRunning(v2 - 1);
         }
         v2 = *(int *)(this_00 + 0xc0);
         middleHigh = AIProcess_GetRunOncePackage_AIProcess_MiddleHigh(self);
@@ -2029,9 +2023,9 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
             if (v1) {
                 ((TESObjectREFR *)(a1))->SetCurrentSceneActionComplete((SCENE_ACTION_TYPE)(1));
             }
-            v5 = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
-            if (this_00 != v5) {
-                if (((uint8_t)self[0xde] & 0x20) != 0) {
+            commandPackage = ((uint8_t *)(((AIProcess *)(self))->GetCommandPackage()));
+            if (this_00 != commandPackage) {
+                if ((self[0xde] & 0x20) != 0) {
                     return;
                 }
                 v1 = ((TESPackage *)(this_00))->IsInterruptPackage();
@@ -2040,10 +2034,9 @@ void AIProcess::AddToProcedureIndexRunning(Actor * apActor, int ainumb)
                 }
             }
             ((AIProcess *)(self))->PackageDone((Actor *)(a1), (TESPackage *)(this_00));
-            self[0xde] = (uint8_t)((uint8_t)self[0xde] | 0x20);
+            self[0xde] = (uint8_t)(self[0xde] | 0x20);
         }
     }
-    return;
 }
 }   // namespace ns_AIProcess_AddToProcedureIndexRunning
 
@@ -2143,7 +2136,6 @@ struct AIProcess
 
 class TESPackage
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2239,7 +2231,7 @@ void AIProcess::ProcessFlee(unsigned __int64 apActor)
 	return;
 	}
 	unsigned char r2 = CurrentPackage_pPackage->IsActorAtLocation(apActor, 0, -1.0f, 0);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	Actor_EndInterruptPackage(apActor, 0);
 	return;
@@ -2478,7 +2470,7 @@ void AIProcess_ProcessTravel_Object::AIProcess_ProcessTravel(void* apActor, void
 
 // @f4 0x140e2adb0  game/ai/AIProcess.cpp:1867
 namespace ns_AIProcess_GetAlert {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2505,7 +2497,7 @@ void AIProcess_SetAlert(uint8_t* fields, bool abFlag) {
 
 // @f4 0x140e2adf0  game/ai/AIProcess.cpp:1861
 namespace ns_AIProcess_GetPackageIdleDone {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2599,7 +2591,7 @@ void AIProcess::ClearAcquireList() {
 
 // @f4 0x140e2afd0  game/ai/AIProcess.cpp:2075
 namespace ns_AIProcess_IsAFollower {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -2850,7 +2842,7 @@ struct TargetFlags
     unsigned int b31 : 1;
 };
 
-// The target object.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Actor
 {
     char pad000[0x43c];
@@ -2948,7 +2940,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc0];
     Handle hGenericLocation;
@@ -3028,7 +3020,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0xc4.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xc4];
     Handle hGenericSecondLocation;
@@ -3204,7 +3196,7 @@ void AIProcess::CalculateIgnoreCombatState(Actor* apActor, TESPackage* apPack)
 
 // @f4 0x140e2ba80  game/ai/AIProcess.cpp:2322
 namespace ns_AIProcess_IsPackageDoneOnce {
-// An object with packed flags at +0xde.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0xde];
     uint8_t ucLowProcessFlags;
@@ -3306,7 +3298,6 @@ void AIProcess_ModTrackedDamage(layout::AIProcess* self, uint64_t apAggressor, f
     }
     const float value2 = self->fTrackedDamage;
     self->fTrackedDamage = (afAmount + value2);
-    return;
 }
 }   // namespace ns_AIProcess_ModTrackedDamage
 
@@ -3315,7 +3306,7 @@ namespace ns_AIProcess_ClearCachedActorValues {
 struct Part;
 void CachedValues_ClearCachedActorValues(Part* part);
 
-// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct AIProcess {
     char unknown000[0x58];
     Part* pCachedValues;
@@ -3757,7 +3748,7 @@ public:
 // src: PC_PDB_2019 0x140e2cc80
 bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
 {
-    bool result = true;
+    bool bresult = true;
 
     if (apActor != nullptr)
     {
@@ -3767,11 +3758,11 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
             if (UI_GetMenuOpen_BSFixedString(ui, InterfaceStrings_QMultiActivateMenu()))
             {
                 Actor_StopMoving(apActor, 1.0f);
-                result = false;
+                bresult = false;
             }
         }
 
-        if (result)
+        if (bresult)
         {
             if (apActor != TESObjectREFR_pPlayerRefr)
             {
@@ -3780,14 +3771,14 @@ bool AIProcess::CanProcessPackage(Actor* apActor, TESPackage* apPackage) const
                     if (TESPackage_QInterruptOverrideType(apPackage) != PIO_COMBAT)
                     {
                         int packType = (int)((LocalTESPackage*)apPackage)->kind;
-                        result = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
+                        bresult = ((packType - 0x1a) == 0) || ((packType - 0x1a) == 0x10);
                     }
                 }
             }
         }
     }
 
-    return result;
+    return bresult;
 }
 }   // namespace ns_AIProcess_CanProcessPackage
 
@@ -3880,18 +3871,18 @@ void AIProcess::ResetTarget(Actor* apActor)
     void* value16 = value2;
     if (value2 != 0 && value2->m40 != 0)
     {
-        BSPointerHandle_TESObjectREFR* result2 = (BSPointerHandle_TESObjectREFR*)(PackageTarget_GetTargReference(value2->m40, tmp));
+        BSPointerHandle_TESObjectREFR* result2 = PackageTarget_GetTargReference(value2->m40, tmp);
         void* value15 = value2;
         if (result2->iBits != 0)
         {
-            (BSPointerHandle_TESObjectREFR*)(PackageTarget_GetTargReference(value2->m40, &hpref));
+            PackageTarget_GetTargReference(value2->m40, &hpref);
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&hpref, &spref);
             void* value14 = spref;
             if (spref != 0)
             {
                 Object5* value10 = (Object5*)spref;
-                if ((((uint8_t)(spref->m10 >> 5) & 1)) == 0 && hpref != hTarget)
+                if (((uint8_t)(spref->m10 >> 5) & 1) == 0 && hpref != hTarget)
                 {
                     void* value9;
                     if (pMiddleHigh != 0)
@@ -3909,8 +3900,8 @@ void AIProcess::ResetTarget(Actor* apActor)
                     value10 = (Object5*)value9;
                 }
                 NiRefObject* sub = (NiRefObject*)&value10->m20;
-                long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result6 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -4308,21 +4299,21 @@ void AIProcess::SortObjectListByType()
         if (!bSwappedItems)
             break;
         bSwappedItems = false;
-        BSSimpleList_ObjectstoAcquire_ptr* scan = current;
+        BSSimpleList_ObjectstoAcquire_ptr* pSecond = current;
         if (current != NULL)
         {
             do
             {
                 ObjectstoAcquire* pFirstData = current->m_item;
-                ObjectstoAcquire* pSecondData = scan->m_item;
+                ObjectstoAcquire* pSecondData = pSecond->m_item;
                 if (pFirstData->eType > pSecondData->eType)
                 {
                     current->m_item = pSecondData;
                     bSwappedItems = true;
-                    scan->m_item = pFirstData;
+                    pSecond->m_item = pFirstData;
                 }
-                scan = scan->m_pkNext;
-            } while (scan != NULL);
+                pSecond = pSecond->m_pkNext;
+            } while (pSecond != NULL);
             current = current->m_pkNext;
         }
         --count;
@@ -4546,9 +4537,7 @@ void* AIProcess_ProcessFollow_MiddleHigh(void*, void*, int, int);
 
 void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
 {
-    Object2* sptarget;
     Object5* value22;
-    void* result;
     void* value2;
     void* result2;
     void* result3;
@@ -4567,10 +4556,10 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
     void* result13;
     void* result14;
     NiRefObject* sub2;
-    long result15;
+    long oldRefCount;
     void* result16;
-    sptarget = 0;
-    result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
+    Object2* sptarget = 0;
+    void* result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&mbc, &sptarget);
     if (sptarget == 0)
     {
         value2 = sptarget;
@@ -4597,7 +4586,7 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         {
             value9 = sptarget;
             result6 = Actor_GetCurrentProcessType(ptarg);
-            if ((int)result6 < 1)
+            if (result6 < 1)
             {
                 result7 = Actor_IsAlarmed(apActor);
                 if (result7 == 0)
@@ -4635,8 +4624,8 @@ void AIProcess::ProcessPursue_Low(Actor* apActor, int emovemode)
         value22 = (Object5*)value21;
         L_140: ;
         sub2 = (NiRefObject*)&value22->m20;
-        result15 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result15 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result16 = sub2->DeleteThis();
         }
@@ -5121,7 +5110,7 @@ void AIProcess::ProcessCustom(Actor *apActor, bool abNewPackage,
     if (package && package->GetOncePerDay() &&
         (!package->GetSchedule() || !package->GetSchedule()->iDuration))
       Actor_SetRunOnceExtraPackage(apActor, package,
-                    static_cast<char>(Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar)));
+                    Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
     AddToProcedureIndexRunning(apActor, 1);
   }
 }
@@ -6359,7 +6348,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_643ddb6f(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -6679,7 +6668,7 @@ struct ContainerVisitor
                     TESPackage_FormMatchesPackageObjectType(checkItem->pObject, objectType);
                 }
             }
-            result = state->bShouldAdd == false ? 1 : 0;
+            result = !state->bShouldAdd ? 1 : 0;
         }
         return result;
     }
@@ -6855,12 +6844,13 @@ namespace ns_SortedInsert_EquippedItem {
 class SortedArray;
 struct ArrayEntry;
 
-extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_EquippedItem(const SortedArray* entries, const ArrayEntry& entry,
+    const ArrayQuickSortFunctor<EquippedItem>&);
 extern void BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
 
-int32_t SortedInsert_EquippedItem(SortedArray* arArray, const ArrayEntry& arValue)
+int32_t SortedInsert_EquippedItem(SortedArray* arArray, const ArrayEntry& arValue, const ArrayQuickSortFunctor<EquippedItem>& arFunctor)
 {
-    const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(arArray, arValue);
+    const int32_t index = FindFirstGreaterEqualSorted_EquippedItem(arArray, arValue, arFunctor);
     if (index != -1)
         BSTArray_EquippedItem_BSTArrayHeapAllocator_Insert(arArray, index, arValue);
     return index;
@@ -7163,16 +7153,15 @@ void ExtraDataList_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ObjectstoAcquire_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(value1));
+    char* oldExtra = *reinterpret_cast<char**>((self + 0x18));
+    if (oldExtra != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>(oldExtra));
         if (interlockedDecrement == 0) {
-            ExtraDataList_dtor(value1);
-            int value4 = MemoryManager_Instance_uiinitFence;
-            if (value4 != 2) {
+            ExtraDataList_dtor(oldExtra);
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(value1, false);
+            MemoryManager_Instance_cbuffer.Deallocate(oldExtra, false);
         }
         return;
     }
@@ -7453,7 +7442,7 @@ void* BGSVisitProceduresProcess::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e33e70
 namespace ns_ObjectstoAcquire_scalar_deleting_dtor {
-// src: reasoned name (a ref-counted handle releaser: drops the owned block,
+// Original: ObjectstoAcquire::scalar deleting destructor. src: reasoned name (a ref-counted handle releaser: drops the owned block,
 // optionally reports this object to the heap tracker as well).
 
 extern "C" long _InterlockedDecrement(volatile long *Addend);
@@ -7679,9 +7668,8 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->Item_spInstanceData;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m18 != 0)
@@ -7702,7 +7690,7 @@ void BSTArray_EquippedItem_BSTArrayHeapAllocator_Clear(BSTArray_EquippedItem* ap
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x28);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -8103,7 +8091,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_A
 // @f4 0x142aa7d10  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8305,7 +8293,7 @@ void init_bhkConvert_vHk2BSScaleSC_AIProcess()
 // @f4 0x142bdf3b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8320,7 +8308,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdf410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess()
 {
@@ -8329,7 +8317,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AIProcess()
 
 // @f4 0x142bdf420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIProcess()
 {
@@ -8338,7 +8326,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AIPro
 
 // @f4 0x142bdf430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess()
 {
@@ -8347,7 +8335,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AIProcess()
 
 // @f4 0x142bdf440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess()
 {
@@ -8356,7 +8344,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AIProcess()
 
 // @f4 0x142bdf450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess()
 {
@@ -8365,7 +8353,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AIProcess()
 
 // @f4 0x142bdf460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AIProcess()
 {

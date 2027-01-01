@@ -473,16 +473,16 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
     float* blendparams = offset != 0xff ? apPerGeometryVS->pData + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 
     const float ratio = (BSShaderManager_St_fTimerValues_0 - BSShaderManager_St_kfGriddArrayLerpStart) / (BSShaderManager_St_fLandLOFadeSeconds * 5.0f);
-    float blend = 0.0f;
+    float flerpval = 0.0f;
     if (ratio >= 0.0f)
     {
-        blend = ratio;
+        flerpval = ratio;
         if (ratio > 1.0f)
-            blend = 1.0f;
+            flerpval = 1.0f;
     }
 
-    const NiPoint2 lerpedcenter = BSShaderManager_St_kOldGridArrayCenter_x + (BSShaderManager_St_kGridArrayCenter_x - BSShaderManager_St_kOldGridArrayCenter_x) * blend;
-    if (blend == 1.0f)
+    const NiPoint2 lerpedcenter = BSShaderManager_St_kOldGridArrayCenter_x + (BSShaderManager_St_kGridArrayCenter_x - BSShaderManager_St_kOldGridArrayCenter_x) * flerpval;
+    if (flerpval == 1.0f)
         BSShaderManager_St_bLODFadeInProgress = false;
 
     blendparams[0] = afOffsetX;

@@ -259,7 +259,7 @@ uint64_t* BSScript_TypeTraits_BGSComponent_QTypeInfo(uint64_t* out, void* obj)
 // @f4 0x1413fb470  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSComponent_TypeMatches {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -276,8 +276,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object* object);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -290,7 +290,7 @@ bool BSScript_TypeTraits_BGSComponent_TypeMatches(const ScriptValue* akVar, BSSc
     if (!bisObj)
         return bisObj;
 
-    ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+    BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
     if (object)
     {
         const ScriptRegistryDispatch* dispatch = BSScript_Object_pHandlePolicy->dispatch;
@@ -408,7 +408,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindin
 
 // @f4 0x142bfa6a0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectMISCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);
@@ -418,7 +418,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectMISCBindings() { BSF
 
 // @f4 0x142bfa6b0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);
@@ -427,7 +427,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectMISCBindings
 
 // @f4 0x142bfa6c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);
@@ -436,7 +436,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectMISCBindings() { BSFixe
 
 // @f4 0x142bfa6d0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);
@@ -446,7 +446,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectMISCBindings() { BSFix
 
 // @f4 0x142bfa6e0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectMISCBindings;
 void BSFixedString_dtor(void *object);

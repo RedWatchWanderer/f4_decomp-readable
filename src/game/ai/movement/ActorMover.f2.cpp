@@ -78,8 +78,8 @@ uint8_t ActorMover_SetGoalAndAngle_NiPoint3(ActorMover* mover, void* aGoalLocati
     BSPathingRequest* req = sprequest;
     float tol = afTargetAngleTolerance;
     float angle = afAngleToFace;
-    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData & 0xf7;
-    req->Goal_Location_uiClientData = req->Goal_Location_uiClientData | 4;
+    req->Goal_Location_uiClientData &= 0xf7;
+    req->Goal_Location_uiClientData |= 4;
     req->Goal_TargetPoint_x = angle;
     if (tol != 1.1754944e-38f)
     {

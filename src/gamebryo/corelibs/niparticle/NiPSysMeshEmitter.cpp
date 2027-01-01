@@ -111,14 +111,10 @@ uint64_t NiTArray_SetSize_BSTriShape(uint64_t, uint32_t);
 void NiPSysMeshEmitter_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysEmitter_CopyMembers();
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0xc2);
-    NiTArray_SetSize_BSTriShape(pkDest + 0xb0, static_cast<uint32_t>(value2));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0xe0);
-    *reinterpret_cast<uint32_t*>(pkDest + 0xe0) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(self + 0xe4);
-    *reinterpret_cast<uint32_t*>(pkDest + 0xe4) = value6;
-    const __m128 value8 = _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0));
-    _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), value8);
+    NiTArray_SetSize_BSTriShape(pkDest + 0xb0, static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0xc2)));
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe0) = *reinterpret_cast<const uint32_t*>(self + 0xe0);
+    *reinterpret_cast<uint32_t*>(pkDest + 0xe4) = *reinterpret_cast<const uint32_t*>(self + 0xe4);
+    _mm_store_ps(reinterpret_cast<float*>(pkDest + 0xf0), _mm_load_ps(reinterpret_cast<const float*>(self + 0xf0)));
     *reinterpret_cast<uint8_t*>(pkDest + 0xa0) = 1;
 }
 }   // namespace ns_NiPSysMeshEmitter_CopyMembers
@@ -686,13 +682,12 @@ int WeightedRandom_BinarySearch(float* apCDF, int auiCount)
 }   // namespace ns_WeightedRandom_BinarySearch
 
 // @f4 0x141c5aeb0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.cpp:637
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysMeshEmitter::Create
 void NiPSysMeshEmitter_CreateObject();
 
 void CreateNS_NiPSysMeshEmitter_Create(void)
 {
     NiPSysMeshEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c5aec0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
@@ -1218,7 +1213,7 @@ namespace ns_NiTArray_scalar_deleting_dtor_NiGeometry {
 // The NiTArray vtable address installed by the deleting destructor.  src: RTTI (class key) via the shared symbol map
 extern "C" uint8_t NiTArray_vftable_NiGeometry[];
 
-// Releases the array's elements and its backing block.  src: reasoned name
+// Releases the array's elements and its backing block.  Original: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::scalar deleting destructor. src: reasoned name
 extern "C" void NiTNewInterface_NiPointer_NiGeometry_Deallocate(void* elements);
 
 // The array object being destroyed: the vtable and the element block pointer.  src: reasoned name
@@ -1462,8 +1457,8 @@ float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 void ConvertHALFToNiPoint3(NiPoint3* aPoint, uint64_t apHalfs)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(apHalfs);
-    const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value1));
+    const uint16_t halfs = *reinterpret_cast<const uint16_t*>(apHalfs);
+    const float callResult1 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(halfs));
     aPoint->x = callResult1;
     const uint16_t value4 = *reinterpret_cast<const uint16_t*>(apHalfs + 0x2);
     const float callResult2 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value4));
@@ -1595,18 +1590,17 @@ void BSRandom_Float0To1();
 void NiUnitRandom(void)
 {
     BSRandom_Float0To1();
-    return;
 }
 }   // namespace ns_NiUnitRandom
 
 // @f4 0x141c5c000  gamebryo/corelibs/nimain/BSPositionData.h:68
-struct Self {
+struct BSPositionData {
     long long unk00, unk08, m_kName;
     long long pData;
 };
 
 // src: reasoned - trivial 8-byte field getter at offset 0x18
-long long BSPositionData_QData(Self* self)
+long long BSPositionData_QData(BSPositionData* self)
 {
     return self->pData;
 }

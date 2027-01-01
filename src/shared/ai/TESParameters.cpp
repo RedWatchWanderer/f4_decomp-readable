@@ -668,24 +668,24 @@ extern FunctionInfo scriptFunctions_0_sParamCount[];
 // src: PC_PDB_2019 0x14072de60
 void* FUNCTION_DATA::GetParameter(const Object& arFuncData, unsigned int auiParam)
 {
-    void* result = 0;
+    void* presult = 0;
     if (scriptFunctions_0_sParamCount[arFuncData.iFunction].paramCount <= 2) {
-        result = arFuncData.pParam[auiParam];
+        presult = arFuncData.pParam[auiParam];
     } else {
         // More than two parameters: they are packed into the slots.
         switch (auiParam) {
         case 0:
-            result = (void*)(uint64_t)*(const uint16_t*)&arFuncData.pParam[0];
+            presult = (void*)(uint64_t)*(const uint16_t*)&arFuncData.pParam[0];
             break;
         case 1:
-            result = (void*)((uint64_t)arFuncData.pParam[0] >> 16);
+            presult = (void*)((uint64_t)arFuncData.pParam[0] >> 16);
             break;
         case 2:
-            result = arFuncData.pParam[1];
+            presult = arFuncData.pParam[1];
             break;
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_TESParameters_GetParameter
 
@@ -801,7 +801,7 @@ struct Arg2
 void TESParameters_SplitParameter(unsigned int apParam, Arg1* arusParam1, Arg2* arusParam2)
 {
 	arusParam1->u0 = (unsigned short)apParam;
-	arusParam2->u0 = (unsigned short)((unsigned int)apParam >> 0x10);
+	arusParam2->u0 = (unsigned short)(apParam >> 0x10);
 }
 
 // @f4 0x14072e060  bsmain/BSQueuedResourceCollection.h:216
@@ -1148,7 +1148,7 @@ void init_ScriptShared_sUserFlagConditional_TESParameters()
 
 // @f4 0x142bbd0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParameters()
 {
@@ -1157,7 +1157,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESParamete
 
 // @f4 0x142bbd0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESParameters()
 {
@@ -1166,7 +1166,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESPa
 
 // @f4 0x142bbd0d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameters()
 {
@@ -1175,7 +1175,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESParameter
 
 // @f4 0x142bbd0e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters()
 {
@@ -1184,7 +1184,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESParameters(
 
 // @f4 0x142bbd0f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 {
@@ -1193,7 +1193,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESParameters()
 
 // @f4 0x142bbd100
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_TESParameters;
 void BSFixedString_dtor(void *object);
@@ -1203,7 +1203,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_TESParameters() { BSFixedString_
 
 // @f4 0x142bbd110
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_TESParameters;
 void BSFixedString_dtor(void *object);
@@ -1213,7 +1213,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_TESParameters() { BSFixedString_
 
 // @f4 0x142bbd120
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_TESParameters;
 void BSFixedString_dtor(void *object);
@@ -1223,7 +1223,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_TESParameters() { BSFixedString_dto
 
 // @f4 0x142bbd130
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_TESParameters;
 void BSFixedString_dtor(void *object);
@@ -1233,7 +1233,7 @@ void atexit_BSScript_Constants_sStateVarNameC_TESParameters() { BSFixedString_dt
 
 // @f4 0x142bbd140
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_TESParameters;
 void BSFixedString_dtor(void *object);
@@ -1243,7 +1243,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_TESParameters() { BS
 
 // @f4 0x142bbd150
 namespace ns_atexit_ScriptShared_sUserFlagConditional_TESParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_TESParameters;
 void BSFixedString_dtor(void *object);

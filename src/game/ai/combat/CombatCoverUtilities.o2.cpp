@@ -75,7 +75,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -85,7 +84,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 
 // @f4 0x14101f500  game/ai/combat/CombatPath.h:259
@@ -95,7 +93,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -105,7 +102,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover();
-    return;
 }
 
 // @f4 0x14101f520  game/ai/combat/CombatCoverUtilities.h:762
@@ -332,7 +328,6 @@ void CombatSharedPathT_CombatCoveredPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatSharedPathT_CombatCoveredPath_GetClassType();
-    return;
 }
 
 // @f4 0x14101f840  game/ai/combat/CombatPath.h:262
@@ -342,7 +337,6 @@ void CombatSharedPathT_CombatPath_GetClassType();
 void CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatSharedPathT_CombatPath_GetClassType();
-    return;
 }
 }   // namespace ns_CombatPathT_GetPathType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -507,7 +501,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -518,7 +511,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -529,7 +521,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -540,7 +531,6 @@ void CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
 void CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetRequestType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover
 
@@ -612,7 +602,6 @@ void CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover()
 void CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindCover(void)
 {
     CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindCover();
-    return;
 }
 }   // namespace ns_CombatPathingRequestGeneric_GetType_CombatPathingGoalPolicyFindCover
 
@@ -970,7 +959,7 @@ int* CombatCoverSearchData_QActor(CombatCoverSearchData* src, int* out) { *out =
 }   // namespace ns_CombatCoverSearchData_QActor
 
 // @f4 0x1410205f0  game/ai/combat/CombatCoverUtilities.h:267
-struct CoverSearchWeights
+struct CombatCoverSearchData
 {
     float distanceWeight;
     float directionWeight;
@@ -983,7 +972,7 @@ struct CoverSearchWeights
     float partialCoverWeight;
 };
 
-float CombatCoverSearchData_QActorAttackOffset(const CoverSearchWeights* weights, uint32_t aeCoverType)
+float CombatCoverSearchData_QActorAttackOffset(const CombatCoverSearchData* weights, uint32_t aeCoverType)
 {
     if (aeCoverType == COVER_HIGH)
         return weights->fullCoverWeight;
@@ -2563,14 +2552,13 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStream_Trait_BSNavmeshEdgeHandle_Read(uint64_t arStream, uint64_t arVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+    if (value4 != 0) {
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         *reinterpret_cast<uint64_t*>(arVal) = callResult2;
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(arVal + 0x8);
@@ -2625,14 +2613,13 @@ extern uint64_t BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
 
 uint8_t BSPathingStream_Trait_BSNavmeshTriHandle_Read(uint64_t arStream, BSNavmeshTriHandle* arVal)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoReadNumericID(reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value4 = outputValue1;
-    if (!(value4 == 0)) {
-        const uint64_t value5 = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(value5)->GetNavmeshInfo(value4);
+    if (value4 != 0) {
+        const uint64_t instanceS = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS;
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(instanceS);
+        const uint64_t callResult2 = reinterpret_cast<BSNavmeshInfoMap*>(instanceS)->GetNavmeshInfo(value4);
         arVal->pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(callResult2);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_4e*>(arStream)->DoRead(reinterpret_cast<uint64_t>(arVal) + 0x8);
@@ -2668,14 +2655,14 @@ struct Holder {
     CombatPathingRequest* reference;
 };
 
-void PathingStreamSaveGame_ctor(Handler* handler);
+void PathingStreamSaveGame_ctor(Handler* handler, BGSSaveGameBuffer*);
 void PathingStreamSaveGame_dtor(Handler* handler);
 
 // Builds a handler and invokes it with a counted reference to the holder's object.
-void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder)
+void CombatPathRequest_SaveGame_CombatPathingGoalPolicyFindCover(Holder* holder, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     Handler stream;
-    PathingStreamSaveGame_ctor(&stream);
+    PathingStreamSaveGame_ctor(&stream, apSaveGameBuffer);
     CombatPathingRequest* reference = holder->reference;
     if (reference)
         _InterlockedIncrement(&reference->uiRefCount);
@@ -4437,7 +4424,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bea090
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCoverUtilities()
 {
@@ -4446,7 +4433,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatCover
 
 // @f4 0x142bea0a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverUtilities()
 {
@@ -4455,7 +4442,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatCoverU
 
 // @f4 0x142bea0b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilities()
 {
@@ -4464,7 +4451,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatCoverUtilit
 
 // @f4 0x142bea0c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities()
 {
@@ -4472,7 +4459,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatCoverUtilities
 
 // @f4 0x142bea0d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatCurrentCoverLocationKey'
 
 extern char CombatCurrentCoverLocationKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -4536,7 +4523,7 @@ void atexit_registerCombatCoverLocation()
 
 // @f4 0x142bea130
 namespace ns_atexit_registerCombatCoverSearch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearch;
@@ -4549,7 +4536,7 @@ void atexit_registerCombatCoverSearch()
 
 // @f4 0x142bea140
 namespace ns_atexit_registerCombatCoverSearchDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchDebugData;
@@ -4562,7 +4549,7 @@ void atexit_registerCombatCoverSearchDebugData()
 
 // @f4 0x142bea150
 namespace ns_atexit_registerCombatCoverSearchResult {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatCoverSearchResult'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatCoverSearchResult;
@@ -4575,7 +4562,7 @@ void atexit_registerCombatCoverSearchResult()
 
 // @f4 0x142bea160
 namespace ns_atexit_registerCombatEnterCoverPathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatEnterCoverPathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatEnterCoverPathController;
@@ -4588,7 +4575,7 @@ void atexit_registerCombatEnterCoverPathController()
 
 // @f4 0x142bea170
 namespace ns_atexit_registerCombatMantlePathController {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatMantlePathController'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatMantlePathController;

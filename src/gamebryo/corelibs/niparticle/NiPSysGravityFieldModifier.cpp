@@ -118,7 +118,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysGravityFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c728d0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:220
@@ -127,7 +126,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysGravityFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c728e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:225
@@ -266,13 +264,12 @@ void NiPSysGravityFieldModifier_ProcessClone(NiPSysGravityFieldModifier* self, N
 }   // namespace ns_NiPSysGravityFieldModifier_ProcessClone
 
 // @f4 0x141c733e0  gamebryo/corelibs/niparticle/NiPSysGravityFieldModifier.cpp:201
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysGravityFieldModifier::Create
 void NiPSysGravityFieldModifier_CreateObject();
 
 void CreateNS_NiPSysGravityFieldModifier_Create(void)
 {
     NiPSysGravityFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c73400

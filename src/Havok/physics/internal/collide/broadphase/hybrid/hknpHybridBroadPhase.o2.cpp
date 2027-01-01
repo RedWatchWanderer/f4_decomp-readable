@@ -1089,11 +1089,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x58);
 }
 }   // namespace ns_hknpHybridAabbTree_unsigned_int_unsigned_int_hkAabb16_operator_new
 
@@ -1104,11 +1101,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpHybridBroadPhaseTaskContext_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x100);
 }
 }   // namespace ns_hknpHybridBroadPhaseTaskContext_operator_new
 
@@ -1160,13 +1154,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpBroadPhase_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hknpBroadPhase_operator_delete
 
@@ -1177,13 +1170,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpHybridBroadPhase_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0xa0);
   }
-  return;
 }
 }   // namespace ns_hknpHybridBroadPhase_operator_delete
 

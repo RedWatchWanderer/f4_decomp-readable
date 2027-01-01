@@ -740,7 +740,7 @@ public:
             }
             return eResult;
         }
-        arFunctor.uiindex[0] = arFunctor.uiindex[0] + 1;
+        ++arFunctor.uiindex[0];
         return this == *arFunctor.apEquipSlot ? Stop : Continue;
     }
 };
@@ -2105,7 +2105,7 @@ void init_sEquipSlotFactory()
 
 // @f4 0x142b6d2d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSEquipSlot()
 {

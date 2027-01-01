@@ -312,7 +312,6 @@ DialoguePackage::DialoguePackage(BSPointerHandle<Actor> ahAct, BSPointerHandle<A
 
 // @f4 0x140f52d80  game/ai/custompackages/DialoguePackage.cpp:132
 namespace ns_DialoguePackage_Update {
-
 template <class T> class NiPointer {
 public:
     NiPointer() : pObject(0) {}
@@ -379,7 +378,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
         spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
         if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge
-            || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != iIndex) {
+            || (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex) {
             aHandle.uiHandle = 0;
             spSmartPointerOut = 0;
         }

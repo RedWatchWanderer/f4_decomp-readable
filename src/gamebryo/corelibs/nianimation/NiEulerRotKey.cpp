@@ -608,22 +608,22 @@ bool NiEulerRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1
     const NiEulerRotKey& eul0 = (const NiEulerRotKey&)key0;
     const NiEulerRotKey& eul1 = (const NiEulerRotKey&)key1;
 
-    for (unsigned int i = 0; i < 3; i++)
+    for (unsigned int uiI = 0; uiI < 3; uiI++)
     {
-        if (eul0.m_uiNumKeys[i] != eul1.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI] != eul1.m_uiNumKeys[uiI])
             return false;
-        if (eul0.m_eType[i] != eul1.m_eType[i])
+        if (eul0.m_eType[uiI] != eul1.m_eType[uiI])
             return false;
-        if (eul0.m_ucSizes[i] != eul1.m_ucSizes[i])
+        if (eul0.m_ucSizes[uiI] != eul1.m_ucSizes[uiI])
             return false;
 
-        if (eul0.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI])
         {
-            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[i]);
-            for (unsigned int ui = 0; ui < eul0.m_uiNumKeys[i]; ui++)
+            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[uiI]);
+            for (unsigned int uiJ = 0; uiJ < eul0.m_uiNumKeys[uiI]; uiJ++)
             {
-                if (!equal(*eul0.m_apkKeys[i]->GetKeyAt(ui, eul0.m_ucSizes[i]),
-                        *eul1.m_apkKeys[i]->GetKeyAt(ui, eul1.m_ucSizes[i])))
+                if (!equal(*eul0.m_apkKeys[uiI]->GetKeyAt(uiJ, eul0.m_ucSizes[uiI]),
+                        *eul1.m_apkKeys[uiI]->GetKeyAt(uiJ, eul1.m_ucSizes[uiI])))
                 {
                     return false;
                 }
@@ -641,40 +641,19 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t);
 extern uint8_t NiAnimationKey_ms_fillderived[];
 
 void NiEulerRotKey_FillDerivedVals(int64_t pkKeys)
-
 {
-
-  int64_t *value1;
-
-
-  int64_t index;
-
-  uint32_t *value4;
-
-  index = 0;
-
-  value4 = (uint32_t *)(pkKeys + 0x14);
-
-  value1 = (int64_t *)(pkKeys + 0x30);
-
+  int64_t index = 0;
+  uint32_t *value4 = (uint32_t *)(pkKeys + 0x14);
+  int64_t *value1 = (int64_t *)(pkKeys + 0x30);
 
   for (int64_t value2 = 3; value2 != 0; --value2) {
-
     if (*value1 != 0) {
-
       (*reinterpret_cast<const StoredCallback1*>(((int64_t)(int)value4[3] * 8 + reinterpret_cast<uintptr_t>(NiAnimationKey_ms_fillderived))))((uint64_t)(*value1), (uint64_t)(*value4), (uint64_t)(*(uint8_t *)(index + 0x2c + pkKeys)));
-
     }
-
-    index = index + 1;
-
-    value1 = value1 + 1;
-
-    value4 = value4 + 1;
+    ++index;
+    ++value1;
+    ++value4;
   }
-
-  return;
-
 }
 }   // namespace ns_NiEulerRotKey_FillDerivedVals
 

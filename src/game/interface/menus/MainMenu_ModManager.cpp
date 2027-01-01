@@ -586,9 +586,8 @@ void ModManager_AttemptToCloseManager(char*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_AttemptCloseModManager(StartMenuBase* self)
 {
-    uint32_t value1 = self->MenuObj.Type;
-    uint32_t value2 = value1 & 0x8f;
-    if (value2 == 0xA) {
+    uint32_t menuObjType = self->MenuObj.Type;
+    if ((menuObjType & 0x8f) == 0xA) {
         ModManager_AttemptToCloseManager((reinterpret_cast<char*>(&self->MenuObj)));
     }
 }
@@ -944,12 +943,11 @@ static inline uint8_t compute_y(int r, int g, int b)
 uint8_t* convert_format(uint8_t* data, int img_n, int req_comp, unsigned int x, unsigned int y)
 {
     int i, j;
-    uint8_t* good;
 
     if (req_comp == img_n)
         return data;
 
-    good = (uint8_t*)stbi_malloc(req_comp * x * y);
+    uint8_t* good = (uint8_t*)stbi_malloc(req_comp * x * y);
     if (good == 0) {
         stbi_free(data);
         stbi_g_failure_reason_MainMenu_ModManager = "outofmem";
@@ -1153,7 +1151,6 @@ inline void* GameHeapRealloc(void* memory, size_t size)
 // stbi__zexpand: makes room for n more output bytes, doubling the buffer as needed.
 int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 {
-    char* q;
     int cur, limit;
     z->zout = zout;
     if (!z->z_expandable)
@@ -1165,7 +1162,7 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
     limit = (int)(z->zout_end - z->zout_start);
     while (cur + n > limit)
         limit *= 2;
-    q = (char*)GameHeapRealloc(z->zout_start, limit);
+    char* q = (char*)GameHeapRealloc(z->zout_start, limit);
     if (q == 0)
     {
         stbi_g_failure_reason_MainMenu_ModManager = "outofmem";
@@ -1180,8 +1177,6 @@ int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n)
 
 // @f4 0x140b61770  sdk/stb/stb_image.h:3629
 namespace ns_stbi_parse_huffman_block_MainMenu_ModManager {
-
-
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 extern int stbi_zlength_base_MainMenu_ModManager[31];      // stbi__zlength_base
 extern int stbi_zlength_extra_MainMenu_ModManager[31];      // stbi__zlength_extra
@@ -1212,10 +1207,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1266,7 +1260,6 @@ int stbi_parse_huffman_block_MainMenu_ModManager(stbi__zbuf* a)
         }
         else
         {
-            uint8_t* p;
             int len, dist;
             if (z == 256)
             {
@@ -1291,7 +1284,7 @@ int stbi_parse_huffman_block_MainMenu_ModManager(stbi__zbuf* a)
                     return 0;
                 zout = a->zout;
             }
-            p = (uint8_t*)(zout - dist);
+            uint8_t* p = (uint8_t*)(zout - dist);
             if (dist == 1)
             {
                 uint8_t v = *p;
@@ -1363,9 +1356,8 @@ static void stbi__fill_bits(stbi__zbuf* z)
 
 __forceinline static unsigned int stbi__zreceive(stbi__zbuf* z, int n)
 {
-    unsigned int k;
     if (z->num_bits < n) stbi__fill_bits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    unsigned int k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1435,7 +1427,6 @@ int stbi_compute_huffman_codes_MainMenu_ModManager(stbi__zbuf* a)
 
 // @f4 0x140b61ec0  sdk/stb/stb_image.h:3717
 namespace ns_stbi_parse_uncomperssed_block_MainMenu_ModManager {
-
 extern const char* stbi_g_failure_reason_MainMenu_ModManager;  // stbi__g_failure_reason
 
 int stbi_zexpand_MainMenu_ModManager(stbi__zbuf* z, char* zout, int n);  // stbi__zexpand
@@ -1461,10 +1452,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline): takes the next n bits.
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -1565,8 +1555,6 @@ void stbi_init_zdefaults_MainMenu_ModManager()
 
 // @f4 0x140b621b0  sdk/stb/stb_image.h:3772
 namespace ns_stbi_parse_zlib_MainMenu_ModManager {
-
-
 extern uint8_t stbi_zdefault_length_MainMenu_ModManager[288];  // stbi__zdefault_length
 extern uint8_t stbi_zdefault_distance_MainMenu_ModManager[32];   // stbi__zdefault_distance
 
@@ -1598,10 +1586,9 @@ static void FillBits(stbi__zbuf* z)
 // stbi__zreceive (stbi_inline)
 __forceinline uint32_t ZReceive(stbi__zbuf* z, int n)
 {
-    uint32_t k;
     if (z->num_bits < n)
         FillBits(z);
-    k = z->code_buffer & ((1 << n) - 1);
+    uint32_t k = z->code_buffer & ((1 << n) - 1);
     z->code_buffer >>= n;
     z->num_bits -= n;
     return k;
@@ -2483,11 +2470,10 @@ int stbi_parse_png_file_MainMenu_ModManager(stbi__png *z, int scan, int req_comp
             if (scan == 2) { s->img_n = pal_img_n; return 1; }
             if ((int)(ioff + c.length) < (int)ioff) return 0;
             if (ioff + c.length > idata_limit) {
-                stbi_uc *p;
                 if (idata_limit == 0) idata_limit = c.length > 4096 ? c.length : 4096;
                 while (ioff + c.length > idata_limit)
                     idata_limit *= 2;
-                p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
+                stbi_uc *p = (stbi_uc *)ourRealloc(z->idata, idata_limit);
                 if (p == 0) return stbi__err("outofmem", "Out of memory");
                 z->idata = p;
             }
@@ -3861,12 +3847,12 @@ void BSFixedString_operator_shl(BSFixedString*, const char*);
 void BSFixedString_dtor(BSFixedString*);
 
 struct DataHandler;
-struct ModFile;
+struct TESFile;
 extern DataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-ModFile* TESDataHandler_GetListFile(DataHandler*, const char*);
-void TESFile_SetChecked(ModFile*, bool);
-void TESFile_CloseTES(ModFile*, bool);
-void TESDataHandler_RemoveListFile(DataHandler*, ModFile*);
+TESFile* TESDataHandler_GetListFile(DataHandler*, const char*);
+void TESFile_SetChecked(TESFile*, bool);
+void TESFile_CloseTES(TESFile*, bool);
+void TESDataHandler_RemoveListFile(DataHandler*, TESFile*);
 void TESDataHandler_CloseRegisteredArchive(DataHandler*, BSFixedString*);
 
 struct ModService;
@@ -3929,7 +3915,7 @@ void ModManager_DoDeleteModFromLibrary(Value* args) {
             ModManagerPluginUtility_DeleteFilesUsingManifest(strfoundManifest.Get());
             BSSystemFile_DeleteFileA(strfoundManifest.Get());
         } else {
-            ModFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
+            TESFile* pfile = TESDataHandler_GetListFile(BSTSingletonSDMBase_pinstanceS_TESDataHandler, filenameVal.String());
             if (pfile) {
                 TESFile_SetChecked(pfile, false);
                 TESFile_CloseTES(pfile, true);
@@ -4150,17 +4136,17 @@ DownloadedTextureData* ModManager_GetFreeDownloadedTexture()
 {
     DownloadedTextureData* slots = ModManager_DownloadedTexturesA;
     DownloadedTextureData* preturnVal = 0;
-    uint32_t best = 0;
+    uint32_t oldestSlotIdx = 0;
     for (uint32_t thumbIdx = 0; thumbIdx < 0x7d; ++thumbIdx)
     {
         preturnVal = ModManager_DownloadedTextureData_GetBestDataToUse(preturnVal, &slots[thumbIdx]);
         if (preturnVal && preturnVal->_Usage == 3)
             break;
-        if (slots[best]._Usage == 2 && slots[best]._CurrAge > slots[thumbIdx]._CurrAge)
-            best = thumbIdx;
+        if (slots[oldestSlotIdx]._Usage == 2 && slots[oldestSlotIdx]._CurrAge > slots[thumbIdx]._CurrAge)
+            oldestSlotIdx = thumbIdx;
     }
     if (!preturnVal)
-        preturnVal = &slots[best];
+        preturnVal = &slots[oldestSlotIdx];
     if (preturnVal)
         ModManager_DownloadedTextureData_FreeTexture(preturnVal);
     return preturnVal;
@@ -4184,16 +4170,16 @@ static inline bool IsEmpty(const char* s)
 
 DownloadedTextureData* ModManager_GetDownloadedTexture(const char* astrTextureName)
 {
-    DownloadedTextureData* result = nullptr;
-    for (uint32_t thumbIdx = 0; !result && thumbIdx < 0x7d; ++thumbIdx) {
+    DownloadedTextureData* preturnVal = nullptr;
+    for (uint32_t thumbIdx = 0; !preturnVal && thumbIdx < 0x7d; ++thumbIdx) {
         DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[thumbIdx];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
-            result = &ModManager_DownloadedTexturesA[thumbIdx];
+            preturnVal = &ModManager_DownloadedTexturesA[thumbIdx];
         }
     }
-    return result;
+    return preturnVal;
 }
 }   // namespace ns_ModManager_GetDownloadedTexture
 
@@ -7215,7 +7201,7 @@ GetDependencyRequest* ModManager_GetDependencyRequest_ctor(GetDependencyRequest*
 {
 	apThis->_ID = aID;
 	apThis->_AffectedContentID = aAffectedContent;
-	apThis->_Type = (unsigned int)aType;
+	apThis->_Type = aType;
 	apThis->_Result = BSPlatform::BNET_NONE;
 	apThis->pVtable = ModManager_GetDetailsRequest_vftable;
 	BSPlatform_BSUserContent_ctor(&apThis->_ContentUGC);
@@ -7751,15 +7737,13 @@ BSUserContent::~BSUserContent()
         void* value7 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->pBuffer;
-            int value3 = sub->m10;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPlatform_BSUserContent_ReleaseNote_dtor(cur);
                 cur = (uint8_t*)cur + 0x58;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -8019,21 +8003,18 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_DownloadImageRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_DownloadImageRequest_vftable;
-  value1 = self[4];
+  int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
     *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_DownloadImageRequest_dtor
 
@@ -8049,21 +8030,18 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_DownloadModRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_DownloadModRequest_vftable;
-  value1 = self[4];
+  int64_t value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
     *self = (uint64_t)ModManager_AsyncModRequest_vftable;
     return;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_DownloadModRequest_dtor
 
@@ -8114,8 +8092,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
 {
     char* value1 = self->sId.pString;
     if (value1 != 0) {
-        int value2 = MemoryManager_Instance_uiinitFence;
-        if (value2 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -8123,8 +8100,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value5 = self->sUpdated.pString;
     if (value5 != 0) {
-        int value6 = MemoryManager_Instance_uiinitFence;
-        if (value6 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value5, false);
@@ -8132,8 +8108,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value9 = self->sPublished.pString;
     if (value9 != 0) {
-        int value10 = MemoryManager_Instance_uiinitFence;
-        if (value10 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value9, false);
@@ -8141,8 +8116,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value13 = self->sVersionName.pString;
     if (value13 != 0) {
-        int value14 = MemoryManager_Instance_uiinitFence;
-        if (value14 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value13, false);
@@ -8150,8 +8124,7 @@ void BSPlatform_BSUserContent_ReleaseNote_dtor(layout::BSUserContent_ReleaseNote
     }
     char* value17 = self->sDescription.pString;
     if (value17 != 0) {
-        int value18 = MemoryManager_Instance_uiinitFence;
-        if (value18 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(value17, false);
@@ -8276,27 +8249,24 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void ModManager_StringStringRequest_dtor(uint64_t *self)
 
 {
-  int64_t value1;
-
   *self = (uint64_t)ModManager_StringStringRequest_vftable;
-  value1 = self[6];
+  int64_t value1 = self[6];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[6] = 0;
   }
   value1 = self[4];
   if (value1 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self[4] = 0;
   }
   *self = (uint64_t)ModManager_AsyncModRequest_vftable;
-  return;
 }
 }   // namespace ns_ModManager_StringStringRequest_dtor
 
@@ -8438,21 +8408,20 @@ uint64_t ModManager_DoReportMod(uint64_t, uint32_t);
 
 void ModManager_ReportMod_CategoryCallback_operator_call(uint64_t arg1, uint64_t acButtonPressed)
 {
-    if (!(static_cast<uint8_t>(acButtonPressed) != 7)) {
+    if (static_cast<uint8_t>(acButtonPressed) == 7) {
         ModManager_DoReportMod((arg1 + 16), BSPlatform::BSUserContent_AbuseType::UGC_GENERAL_ABUSE);
         return;
     }
-    if (!(static_cast<uint8_t>(acButtonPressed) == 8)) {
+    if (static_cast<uint8_t>(acButtonPressed) != 8) {
         ModManager_DoReportMod((arg1 + 16), (static_cast<uint32_t>(static_cast<int32_t>(static_cast<int8_t>(static_cast<uint8_t>(acButtonPressed)))) + 1));
         return;
     }
-    return;
 }
 
 // @f4 0x140b78760
 namespace ns_ModManager_DownloadedTextureData_vector_deleting_dtor {
 // DestroyAndFreeBlock: destroys one object or a counted run of objects, then releases the
-// storage through the global manager.  // src: reasoned name
+// storage through the global manager.  // Original: ModManager::DownloadedTextureData::vector deleting destructor. src: reasoned name
 void BSScaleformExternalTexture_dtor(void* object);
 
 void* DestroyAndFreeBlock(void* ptr, uint32_t flags)
@@ -9921,12 +9890,12 @@ template bool BSTArray<BSPlatform::BSUserContent, BSTArrayHeapAllocator>::SetSiz
 
 // @f4 0x140b79f80  game/interface/menus/MainMenu_ModManager.cpp:442
 namespace ns_ModManager_DownloadedTextureData_SetTexture {
-void BSScaleformExternalTexture_SetTexture(void*);
+void BSScaleformExternalTexture_SetTexture(void*, NiTexture*);
 void BSScaleformExternalTexture_QGamebryoTexture(void*);
 
-void ModManager_DownloadedTextureData_SetTexture(void* apArg1)
+void ModManager_DownloadedTextureData_SetTexture(void* apArg1, NiTexture* apNewTexture)
 {
-    BSScaleformExternalTexture_SetTexture(apArg1);
+    BSScaleformExternalTexture_SetTexture(apArg1, apNewTexture);
     BSScaleformExternalTexture_QGamebryoTexture(apArg1);
 }
 }   // namespace ns_ModManager_DownloadedTextureData_SetTexture
@@ -10486,12 +10455,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;
@@ -10511,12 +10479,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;
@@ -10536,12 +10503,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator
     if (self->iSize == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->iSize;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;
@@ -10582,7 +10548,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a86060  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -10930,7 +10896,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 
 // @f4 0x142bcdab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_ModManager()
 {
@@ -10939,7 +10905,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MainMenu_Mo
 
 // @f4 0x142bcdac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_ModManager()
 {
@@ -10948,7 +10914,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MainMenu_Mod
 
 // @f4 0x142bcdad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MainMenu_ModManager()
 {
@@ -11056,7 +11022,7 @@ void atexit_ModManager_LoginObj()
 
 // @f4 0x142bcdc30
 namespace ns_atexit_ModManager_ManagerObj {
-// src: reasoned name — releases a globally cached block, then clears its state word.
+// Original: dynamic atexit destructor for 'ModManager::ManagerObj'. src: reasoned name — releases a globally cached block, then clears its state word.
 extern void* ModManager_ManagerObj;
 extern volatile uint32_t ModManager_ManagerObj_Type;   // shared state: bit 6 says the block is live
 extern void* ModManager_ManagerObj_mValue_IValue;
@@ -11169,7 +11135,7 @@ void atexit_ModManager_PendingRequests()
 
 // @f4 0x142bcdde0
 namespace ns_atexit_ModManager_BlacklistedModsA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ModManager::_BlacklistedModsA'
 
 extern char ModManager_BlacklistedModsA;
 void BSTArray_dtor_CreationClubMenu(void *object);

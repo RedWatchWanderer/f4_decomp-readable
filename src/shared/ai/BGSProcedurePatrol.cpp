@@ -394,7 +394,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     spSmartPointerOut = static_cast<T *>(rEntry.pObject);
     if (!(rEntry.iHandleEntryBits & 0x4000000) ||
         (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) !=
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
             iIndex) {
       spSmartPointerOut = 0;
     }
@@ -1491,71 +1491,36 @@ uint64_t BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
 uint64_t BSTFactoryManager_GetFactory_IProcedureTreeExecState(uint64_t, uint64_t);
 
 void BGSProcedurePatrolExecState_RecycleChildren(int64_t self)
-
 {
-
-  uint64_t *pPatrolData2;
-
-  int64_t *value2;
-
   uint64_t value3;
-
   uint64_t iProcedureTreeExecState;
-
   int64_t *iProcedureTreeExecState2;
+  uint64_t *pPatrolData2 = *(uint64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData;
 
-  pPatrolData2 = *(uint64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData;
-
-  if (pPatrolData2 != (uint64_t *)0x0) {
-
+  if (pPatrolData2 != nullptr) {
     delete reinterpret_cast<PatrolActorPackageData*>(pPatrolData2);
-
   }
-
-  value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState;
-
+  int64_t *value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState;
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pPatrolData = 0;
-
-  if (value2 != (int64_t *)0x0) {
-
+  if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
-
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
-
-    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
-
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
+    if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
-
     }
-
   }
-
   value2 = *(int64_t * *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState;
-
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pUseIdleMarkerExecState = 0;
-
-  if (value2 != (int64_t *)0x0) {
-
+  if (value2 != nullptr) {
     value3 = reinterpret_cast<uint64_t>(&reinterpret_cast<IProcedureTreeExecState*>(value2)->QType());
-
     iProcedureTreeExecState = BSTSingletonImplicit_QInstance_IProcedureTreeExecState();
-
-    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState((uint64_t)(iProcedureTreeExecState),(uint64_t)(value3));
-
-    if (iProcedureTreeExecState2 != (int64_t *)0x0) {
-
+    iProcedureTreeExecState2 = (int64_t *)BSTFactoryManager_GetFactory_IProcedureTreeExecState(iProcedureTreeExecState,value3);
+    if (iProcedureTreeExecState2 != nullptr) {
       reinterpret_cast<IBSTCreator<IProcedureTreeExecState>*>(iProcedureTreeExecState2)->Destroy(reinterpret_cast<const IProcedureTreeExecState*>(value2));
-
     }
-
   }
-
   *(uint64_t *)&((fields::BGSProcedurePatrolExecState *)self)->pSitSleepExecState = 0;
-
-  return;
-
 }
 }   // namespace ns_BGSProcedurePatrolExecState_RecycleChildren
 
@@ -1575,22 +1540,22 @@ public:
 
 void BGSProcedurePatrolExecState_CleanUp(uint64_t self, uint64_t arCleanUpContext)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
-    const uint64_t callResult191 = Actor_DoesFly(value101);
-    if (!(static_cast<uint8_t>(callResult191) == 0)) {
-        const uint8_t value281 = *reinterpret_cast<const uint8_t*>(self + 0x7a);
-        if (!(value281 == 0)) {
-            const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value101)->Get3D());
-            if (!(callResult401 == 0)) {
+    const uint64_t actor = *reinterpret_cast<const uint64_t*>(arCleanUpContext);
+    const uint64_t callResult191 = Actor_DoesFly(actor);
+    if (static_cast<uint8_t>(callResult191) != 0) {
+        const uint8_t oldInitInFlight = *reinterpret_cast<const uint8_t*>(self + 0x7a);
+        if (oldInitInFlight != 0) {
+            const uint64_t callResult401 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(actor)->Get3D());
+            if (callResult401 != 0) {
                 *reinterpret_cast<uint8_t*>(self + 0x7a) = 0;
-                Actor_StartFlight(value101, FLY_STATE_CRUISING);
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-                if (!(value681 == 0)) {
+                Actor_StartFlight(actor, FLY_STATE_CRUISING);
+                const uint64_t oldPathRequest = *reinterpret_cast<const uint64_t*>(self + 0x48);
+                if (oldPathRequest != 0) {
                     *reinterpret_cast<uint64_t*>(self + 0x48) = 0;
-                    const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value));
-                    if (!(atomicValue851 != 0)) {
-                        const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value681);
-                        delete reinterpret_cast<PathingRequest*>(value681);
+                    const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPathRequest)->value));
+                    if (atomicValue851 == 0) {
+                        const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldPathRequest);
+                        delete reinterpret_cast<PathingRequest*>(oldPathRequest);
                     }
                 }
             }
@@ -2443,37 +2408,36 @@ void* BSPathingLocation_dtor(void*);
 
 int BuildPathingLocationArrayFromRefs_operator_call(BuildPathingLocationArrayFromRefs* apThis, void* ahRef)
 {
-    void* spref;
     unsigned char loc[48];
     StackObj20 tmp3;
     unsigned char rloc[48];
-    spref = 0;
+    void* spref = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(ahRef, &spref);
     void* value15 = spref;
     if (spref != 0)
     {
         Object3* value2 = (Object3*)spref;
         Pathing_MakePathingLocation_TESObjectREFR(BSTSingletonSDMBase_pinstanceS_Pathing, loc, spref);
-        BSScrapArray_BSPathingLocation* value4 = apThis->rLocationsA;
-        int value5 = apThis->rLocationsA->uiAllocSize;
+        BSScrapArray_BSPathingLocation* locations = apThis->rLocationsA;
+        int allocSize = apThis->rLocationsA->uiAllocSize;
         void* value6 = &apThis->rLocationsA->iSize;
         tmp3.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-        tmp3.m8 = value4;
-        int result3 = BSTArrayBase_AddUninitialized(value6, &tmp3, value5, 0x30);
+        tmp3.m8 = locations;
+        int result3 = BSTArrayBase_AddUninitialized(value6, &tmp3, allocSize, 0x30);
         tmp3.m0 = &BSTArrayBase_IAllocatorFunctor_vftable;
         if (result3 != -1)
         {
-            if (((uint8_t*)value4->pBuffer + ((uint64_t)(uint32_t)result3 * 48)) != 0)
+            if (((uint8_t*)locations->pBuffer + ((uint64_t)(uint32_t)result3 * 48)) != 0)
             {
-                BSPathingLocation_ctor_2((uint8_t*)value4->pBuffer + ((uint64_t)(uint32_t)result3 * 48), loc);
+                BSPathingLocation_ctor_2((uint8_t*)locations->pBuffer + ((uint64_t)(uint32_t)result3 * 48), loc);
             }
         }
         BSPathingLocation_ctor_2(rloc, (uint8_t*)apThis->rLocationsA->pBuffer + ((((unsigned __int64)(unsigned int)(apThis->rLocationsA->iSize - 1)) * 3) << 4));
         BSPathingLocation_dtor(rloc);
         BSPathingLocation_dtor(loc);
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result8 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result8 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2820,7 +2784,7 @@ const char* BGSProcedureTyped_QExpectedParamType_kProcedurePatrolParamTypes(cons
 
 // @f4 0x1406f2070  shared/ai/BGSProcedure.h:348
 namespace ns_BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes {
-// BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes: calls virtual function 1 of the object in entry a_index of the table kProcedurePatrolParamTypes_0_pTypeCheck.
+// BGSProcedureTyped_QExpectedParamTypeName_kProcedurePatrolParamTypes: calls GetTypeName of the object in entry a_index of the table kProcedurePatrolParamTypes_0_pTypeCheck.
 // src: reasoned (name unknown)
 class IPackageDataTypeCheck {
 public:
@@ -2978,10 +2942,9 @@ struct PointerAtStart {
   char *rParams;
 };
 
-char *BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *object) {
+void BGSProcessContext_SetProcedureControlsSpeedAtPathEnd(PointerAtStart *object) {
   char *target = object->rParams;
   target[0x33] = 1;
-  return target;
 }
 
 // @f4 0x1406f2110  shared/ai/BGSProcessContext.h:196
@@ -3619,7 +3582,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bbb200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePatrol {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedurePatrol()
 {
@@ -3628,7 +3591,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSProcedur
 
 // @f4 0x142bbb210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedurePatrol {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedurePatrol()
 {
@@ -3636,7 +3599,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSPr
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSProcedurePatrol
 
 // @f4 0x142bbb220
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedurePatrol()
 {
@@ -3644,7 +3607,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSProcedure
 
 // @f4 0x142bbb230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePatrol {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePatrol()
 {
@@ -3653,7 +3616,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSProcedurePatro
 
 // @f4 0x142bbb240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedurePatrol {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedurePatrol()
 {
@@ -3662,7 +3625,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSProcedurePa
 
 // @f4 0x142bbb250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePatrol {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePatrol()
 {
@@ -3670,7 +3633,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePatrol()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSProcedurePatrol
 
 // @f4 0x142bbb260
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3679,7 +3642,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_BGSProc
 
 // @f4 0x142bbb270
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedurePatrolParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3689,7 +3652,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedurePatrolParamTypes_BGSPr
 
 // @f4 0x142bbb280
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSitParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3699,7 +3662,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSitParamTypes_BGSProce
 
 // @f4 0x142bbb290
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureSleepParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3708,7 +3671,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSPro
 }   // namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureSleepParamTypes_BGSProcedurePatrol
 
 // @f4 0x142bbb2a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureUseIdleMarkerParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamTypes;
 void BSFixedString_dtor(void *object);
@@ -3717,7 +3680,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureUseIdleMarkerParamType
 
 // @f4 0x142bbb2b0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3727,7 +3690,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bbb2c0
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3737,7 +3700,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bbb2d0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedurePatrolExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedurePatrolExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedurePatrolExecState;
 void BSFixedString_dtor(void *object);
@@ -3746,7 +3709,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedurePatrolExecState_BGSProcedurePatrol
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedurePatrolExecState_BGSProcedurePatrol
 
 // @f4 0x142bbb2e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureSitSleepExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureSitSleepExecState;
 void BSFixedString_dtor(void *object);
@@ -3755,7 +3718,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureSitSleepExecState_BGSProcedurePatr
 
 // @f4 0x142bbb2f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -3765,7 +3728,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_BGSProcedurePatrol()
 
 // @f4 0x142bbb300
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3775,7 +3738,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bbb310
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -3784,7 +3747,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedurePa
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_BGSProcedurePatrol
 
 // @f4 0x142bbb320
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3793,7 +3756,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bbb330
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -3803,7 +3766,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_BGSProcedure
 
 // @f4 0x142bbb340
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -3813,7 +3776,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_BGSProcedurePatro
 
 // @f4 0x142bbb350
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -3822,7 +3785,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProce
 }   // namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_BGSProcedurePatrol
 
 // @f4 0x142bbb360
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -3831,7 +3794,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bbb370
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);
@@ -3841,7 +3804,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_BGSProcedureP
 
 // @f4 0x142bbb380
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedurePatrol {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureUseIdleMarkerExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState;
 void BSFixedString_dtor(void *object);
@@ -3851,7 +3814,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureUseIdleMarkerExecState_BGSProcedur
 
 // @f4 0x142bbb390
 namespace ns_atexit_BGSProcedurePatrol_InitSDM_autoRegBGSProcedurePatrol {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSProcedurePatrol::InitSDM::autoRegBGSProcedurePatrol'
 
 extern char IBSTCreator_IProcedure_vftable;
 extern void* autoRegBGSProcedurePatrol;

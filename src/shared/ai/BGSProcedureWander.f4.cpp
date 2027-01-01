@@ -293,7 +293,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
     AIProcess *pProcess = ractor->pCurrentProcess;
     if (!pProcess || !pLocation || !pLocation->IsValid())
         return;
-    float fRadius = NiMax(pLocation->GetRadius(), fAIDistanceRadiusMinLocation_uValue_str);
+    float fradius = NiMax(pLocation->GetRadius(), fAIDistanceRadiusMinLocation_uValue_str);
     const NiPoint3 &center = pLocation->GetLocation();
     bool bSitting = Actor_IsInSittingSleepingState(ractor, false);
     bool bClosePoint = spPathRequest.pPtr && spPathRequest->GetType() == PathingRequestClosePoint_GetClassType();
@@ -333,14 +333,14 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             if (pClosePoint->bSucceeded) {
                 FramesWaitedForSuccess = 0;
                 NiPoint3 pointB(pClosePoint->Goal.Location.Location);
-                bool bSwim = TESObjectREFR_GetRelevantWaterHeight(ractor) > ractor->data.Location.z && Actor_SwimsOnly(ractor);
+                bool bswimWander = TESObjectREFR_GetRelevantWaterHeight(ractor) > ractor->data.Location.z && Actor_SwimsOnly(ractor);
                 if (BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse))
                     return;
                 if (fDelayTimer.fTimeStamp - AITimer_fTimer > 0.0f)
                     return;
                 if (!BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->CheckAndLogPermissionForPathing())
                     return;
-                if (bSwim)
+                if (bswimWander)
                     pointB.z = BSRandom::Float(tes->GetWaterHeight(pointB), pointB.z);
                 ScopedMemoryTag tag;
                 spPathRequest = new PathingRequest;
@@ -355,13 +355,13 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
                 flatUnitToCenter.z = 0.0f;
                 flatUnitToCenter.Unitize();
                 NiPoint3 right(flatUnitToCenter.y, -flatUnitToCenter.x, 0.0f);
-                float fAngle = BSRandom::FloatNeg1To1() * 0.25f * 3.1415927f;
-                NiPoint3 rotated = flatUnitToCenter * cosf(fAngle) + right * sinf(fAngle);
-                NiPoint3 goalPointToFace = rotated * BSRandom::Float0To1() * fRadius + center;
+                float fangle = BSRandom::FloatNeg1To1() * 0.25f * 3.1415927f;
+                NiPoint3 rotated = flatUnitToCenter * cosf(fangle) + right * sinf(fangle);
+                NiPoint3 goalPointToFace = rotated * BSRandom::Float0To1() * fradius + center;
                 spPathRequest->Goal.SetPointToFace(goalPointToFace, 1.17549435e-38f);
                 if (Actor_SetPathfindingGoal_BSTSmartPointer(ractor, spPathRequest))
                     fDelayTimer.fTimeStamp =
-                        (bSwim ? 1.0f : AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor))) +
+                        (bswimWander ? 1.0f : AiFormulas::ComputeTimeTillNextWander(Actor_GetActorBaseEnergyLevel(ractor))) +
                         AITimer_fTimer;
                 return;
             }
@@ -383,7 +383,7 @@ void BGSProcedureWanderExecState::ProcessHigh(BGSProcessContext &arContext, bool
             BSPathingLocation_dtor(&start);
         }
         spRequest->Goal.Location.uiFlags |= 2;
-        spRequest->fMinDistance = BSRandom::Float(fMinDist, fRadius * 2.0f);
+        spRequest->fMinDistance = BSRandom::Float(fMinDist, fradius * 2.0f);
         {
             BSPathingLocation location;
             BSPathingLocation_operator_assign(&spRequest->MinDistLoc, *Pathing_MakePathingLocation_Actor(BSTSingletonSDMBase_pinstanceS_Pathing, &location, ractor));

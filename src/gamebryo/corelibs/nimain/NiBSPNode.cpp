@@ -125,22 +125,22 @@ void NiBSPNode::CopyMembers(Arg1* pDest)
 
 // @f4 0x141bd0750  gamebryo/corelibs/nimain/NiBSPNode.cpp:100
 namespace ns_NiBSPNode_LoadBinary {
-struct Arg;
+struct NiStream;
 
 
-// An object with a member at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSPNode {
     char unknown000[0x140];
     NiPlane m_kModelPlane;
 
-    void NiBSPNode_LoadBinary(Arg* arg);
+    void NiBSPNode_LoadBinary(NiStream* arg);
 };
 
-void NiNode_LoadBinary(NiBSPNode* owner, Arg* arg);
-void NiPlane_LoadBinary(NiPlane* member, Arg* arg);
+void NiNode_LoadBinary(NiBSPNode* owner, NiStream* arg);
+void NiPlane_LoadBinary(NiPlane* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void NiBSPNode::NiBSPNode_LoadBinary(Arg* stream)
+void NiBSPNode::NiBSPNode_LoadBinary(NiStream* stream)
 {
     NiNode_LoadBinary(this, stream);
     NiPlane_LoadBinary(&m_kModelPlane, stream);
@@ -153,7 +153,6 @@ void NiNode_LinkObject();
 void NiBSPNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141bd07a0  gamebryo/corelibs/nimain/NiBSPNode.cpp:111
@@ -162,27 +161,26 @@ void NiNode_RegisterStreamables();
 void NiBSPNode_RegisterStreamables(void)
 {
     NiNode_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd07b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:116
 namespace ns_NiBSPNode_SaveBinary {
-struct Arg;
+struct NiStream;
 
 
-// An object with a member at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBSPNode {
     char unknown000[0x140];
     NiPlane m_kModelPlane;
 
-    void NiBSPNode_SaveBinary(Arg* arg);
+    void NiBSPNode_SaveBinary(NiStream* arg);
 };
 
-void NiNode_SaveBinary(NiBSPNode* owner, Arg* arg);
-void NiPlane_SaveBinary(NiPlane* member, Arg* arg);
+void NiNode_SaveBinary(NiBSPNode* owner, NiStream* arg);
+void NiPlane_SaveBinary(NiPlane* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void NiBSPNode::NiBSPNode_SaveBinary(Arg* stream)
+void NiBSPNode::NiBSPNode_SaveBinary(NiStream* stream)
 {
     NiNode_SaveBinary(this, stream);
     NiPlane_SaveBinary(&m_kModelPlane, stream);

@@ -27,7 +27,7 @@ extern "C" {
     extern void* hkMemoryMeshMaterial_vftable[];
 }
 
-void hkStringPtr_ctor_char(void* base);
+void hkStringPtr_ctor_char(void* base, const char*);
 
 struct BaseSubobject
 {
@@ -52,11 +52,11 @@ struct MeshMaterial
     uint64_t unk78;
 };
 
-MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material)
+MeshMaterial* hkMemoryMeshMaterial_ctor_char(MeshMaterial* material, const char* name)
 {
     material->vtable = hkMemoryMeshMaterial_vftable;
     material->m_memSizeAndRefCount = 0xffff0001;
-    hkStringPtr_ctor_char(&material->base);
+    hkStringPtr_ctor_char(&material->base, name);
     material->m_textures_m_capacityAndFlags = 0x80000000;
     memset(&material->m_textures_m_data, 0, 8);
     material->m_textures_m_size = 0;
@@ -172,11 +172,8 @@ extern void hkClass_equals(uint64_t, uint64_t);
 
 void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 {
-  uint64_t value1;
-
-  value1 = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
-  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), (uint64_t)(value1));
-  return;
+  uint64_t classType = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
+  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), classType);
 }
 }   // namespace ns_hkMemoryMeshMaterial_isCompatible
 
@@ -244,11 +241,8 @@ extern uint64_t hkMemoryMeshMaterial_reserveTextureSlot(void);
 
 void hkMemoryMeshMaterial_addTexture(int64_t *self,uint64_t texture)
 {
-  uint32_t reserveTextureSlot;
-
-  reserveTextureSlot = (uint32_t)hkMemoryMeshMaterial_reserveTextureSlot();
-                     ((Callback3V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(reserveTextureSlot), (uint64_t)(texture));
-  return;
+  uint32_t reserveTextureSlot = (uint32_t)hkMemoryMeshMaterial_reserveTextureSlot();
+                     ((Callback3V)(*(uint64_t *)(*self + 0x68)))((uint64_t)(self), (uint64_t)(reserveTextureSlot), texture);
 }
 
 // @f4 0x141f59ee0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshMaterial.cpp:121

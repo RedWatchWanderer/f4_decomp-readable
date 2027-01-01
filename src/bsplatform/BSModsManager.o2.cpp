@@ -3539,7 +3539,7 @@ struct bnet__impl_FixedVector {
 
 void bnet__impl_FixedVector::MigrateToDynamic(size_t newSize) {
     if (static_cast<size_t>(_Myend - _Myfirst) < newSize) {
-        if (newSize > static_cast<size_t>(0x2aaaaaaaaaaaaaaULL)) {
+        if (newSize > 0x2aaaaaaaaaaaaaaULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_64(this, newSize);
@@ -5205,7 +5205,7 @@ const char* bnet_PlatformEnumToString(Platform platform)
 }   // namespace ns_bnet_PlatformEnumToString
 
 // @f4 0x1425970d0  bsplatform/BSUserContent.h:422
-// Same code as 0x14014c150 (matched). Original name unknown.
+// Same code as 0x14014c150 (matched). Original: BSPlatform::BSSearchParams::QSearchOrder
 
 int BSPlatform_BSSearchParams_QSearchOrder(int* record)
 {
@@ -7337,12 +7337,12 @@ struct std_vector_char_bnet__impl_StdAllocator_char
 
 size_t std_vector_char_bnet__impl_StdAllocator_char::std_vector_char_bnet_impl_StdAllocator_char_Grow_to(size_t _Count) const
 {
-    size_t capacity = static_cast<size_t>(_Myend - _Myfirst);
-    const size_t extra = capacity / 2;
-    capacity = size_t(-1) - extra < capacity ? 0 : capacity + extra;
-    if (capacity < _Count)
-        capacity = _Count;
-    return capacity;
+    size_t _Capacity = static_cast<size_t>(_Myend - _Myfirst);
+    const size_t extra = _Capacity / 2;
+    _Capacity = size_t(-1) - extra < _Capacity ? 0 : _Capacity + extra;
+    if (_Capacity < _Count)
+        _Capacity = _Count;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_char_bnet_impl_StdAllocator_char_Grow_to
 
@@ -7350,17 +7350,17 @@ size_t std_vector_char_bnet__impl_StdAllocator_char::std_vector_char_bnet_impl_S
 namespace ns_std_vector_Grow_to_FixedString_64 {
 size_t std_vector_Grow_to_FixedString_64(const uint8_t* const* vec, size_t _Count)
 {
-    size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 96);
+    size_t _Capacity = static_cast<size_t>((vec[2] - vec[0]) / 96);
     const size_t maxSize = 0x2aaaaaaaaaaaaaaULL;
-    if (maxSize - cap / 2 < cap) {
-        cap = 0;
+    if (maxSize - _Capacity / 2 < _Capacity) {
+        _Capacity = 0;
     } else {
-        cap += cap / 2;
+        _Capacity += _Capacity / 2;
     }
-    if (cap < _Count) {
-        cap = _Count;
+    if (_Capacity < _Count) {
+        _Capacity = _Count;
     }
-    return cap;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_Grow_to_FixedString_64
 
@@ -7374,16 +7374,16 @@ struct Buffer
 
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Grow_to(const Buffer* buffer, uint64_t value)
 {
-    uint64_t capacity = buffer->_Myend - buffer->_Myfirst;
-    uint64_t half = capacity >> 1;
+    uint64_t _Capacity = buffer->_Myend - buffer->_Myfirst;
+    uint64_t half = _Capacity >> 1;
     uint64_t limit = 0x3fffffffffffffffULL - half;
-    if (limit < capacity)
-        capacity = 0;
+    if (limit < _Capacity)
+        _Capacity = 0;
     else
-        capacity += half;
-    if (capacity < value)
-        capacity = value;
-    return capacity;
+        _Capacity += half;
+    if (_Capacity < value)
+        _Capacity = value;
+    return _Capacity;
 }
 
 // @f4 0x142598700  VC/vector:1495
@@ -7813,28 +7813,28 @@ inline FixedString64* Umove(FixedString64* first, FixedString64* last, FixedStri
 // the old block is destroyed and freed, and the vector is repointed at the new one.
 void std_vector_Reallocate_FixedString_64(std_vector* self, unsigned __int64 count)
 {
-    FixedString64* newBlock = (FixedString64*)bnet_impl_Memory_s_allocator(count * sizeof(FixedString64));
+    FixedString64* _Ptr = (FixedString64*)bnet_impl_Memory_s_allocator(count * sizeof(FixedString64));
     VectorAllocator allocator;
     try
     {
-        Umove(self->_Myfirst, self->_Mylast, newBlock, allocator);
+        Umove(self->_Myfirst, self->_Mylast, _Ptr, allocator);
     }
     catch (...)
     {
-        bnet_impl_detail_ToValue_ctor_helper(newBlock);
+        bnet_impl_detail_ToValue_ctor_helper(_Ptr);
         throw;
     }
 
-    __int64 liveCount = self->_Mylast - self->_Myfirst;
+    __int64 _Size = self->_Mylast - self->_Myfirst;
     if (self->_Myfirst != nullptr)
     {
         std_vector_Destroy_FixedString_64(self, self->_Myfirst, self->_Mylast);
         bnet_impl_detail_ToValue_ctor_helper(self->_Myfirst);
     }
     self->_Orphan_all();
-    self->_Myend = newBlock + count;
-    self->_Mylast = newBlock + liveCount;
-    self->_Myfirst = newBlock;
+    self->_Myend = _Ptr + count;
+    self->_Mylast = _Ptr + _Size;
+    self->_Myfirst = _Ptr;
 }
 }   // namespace ns_std_vector_Reallocate_FixedString_64
 
@@ -7875,22 +7875,22 @@ private:
 // src: PC_PDB_2019 0x142598c40
 void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate(size_t count)
 {
-    bnet::Platform* storage = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(count * sizeof(bnet::Platform)));
+    bnet::Platform* _Ptr = static_cast<bnet::Platform*>(bnet_impl_Memory_s_allocator(count * sizeof(bnet::Platform)));
     try {
         PlatformAllocator allocator;
-        std_Uninit_move_Platform(_Myfirst, _Mylast, storage, allocator, 0, NonscalarPointerIteratorTag());
+        std_Uninit_move_Platform(_Myfirst, _Mylast, _Ptr, allocator, 0, NonscalarPointerIteratorTag());
     } catch (...) {
-        bnet_impl_detail_ToValue_ctor_helper(storage);
+        bnet_impl_detail_ToValue_ctor_helper(_Ptr);
         throw;
     }
 
-    const size_t size = _Mylast - _Myfirst;
+    const size_t _Size = _Mylast - _Myfirst;
     if (_Myfirst)
         bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     _Orphan_all();
-    _Myend = storage + count;
-    _Mylast = storage + size;
-    _Myfirst = storage;
+    _Myend = _Ptr + count;
+    _Mylast = _Ptr + _Size;
+    _Myfirst = _Ptr;
 }
 }   // namespace ns_std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocate
 
@@ -7997,7 +7997,7 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::ReserveCapa
         if (0x3fffffffffffffffULL - (cap >> 1) < cap) {
             cap = 0;
         } else {
-            cap = cap + (cap >> 1);
+            cap += (cap >> 1);
         }
         if (cap < needed) {
             cap = needed;
@@ -8693,17 +8693,15 @@ void std_vector_clear_FixedString_32(void* a1);
 
 void bnet_impl_FixedVector_clear_32_16(FixedVector* self)
 {
-    void* ptr1 = self->_Mylast;
-    void* ptr2 = self;
-    if (self->_Myfirst == ptr1)
+    if (self->_Myfirst == self->_Mylast)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_32_16();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)self + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_FixedString_32(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_FixedString_32(self);
+        *(void**)((char*)self + 0x18) = nullptr;
     }
 }
 }   // namespace ns_bnet_impl_FixedVector_clear_32_16
@@ -8718,17 +8716,15 @@ void std_vector_clear_FixedString_64(void* a1);
 
 void bnet_impl_FixedVector_clear_64_40(FixedVector* self)
 {
-    void* ptr1 = self->_Mylast;
-    void* ptr2 = self;
-    if (self->_Myfirst == ptr1)
+    if (self->_Myfirst == self->_Mylast)
     {
         bnet_impl_FixedVector_ClearStaticBuffer_64_40();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)self + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_FixedString_64(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_FixedString_64(self);
+        *(void**)((char*)self + 0x18) = nullptr;
     }
 }
 }   // namespace ns_bnet_impl_FixedVector_clear_64_40
@@ -8739,17 +8735,15 @@ void std_vector_clear_FixedString_128(void* a1);
 
 void bnet_impl_FixedVector_clear_128_16(void* self)
 {
-    void* ptr1 = *(void**)((char*)self + 8);
-    void* ptr2 = self;
-    if (*(void**)self == ptr1)
+    if (*(void**)self == *(void**)((char*)self + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_128_16();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)self + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_FixedString_128(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_FixedString_128(self);
+        *(void**)((char*)self + 0x18) = nullptr;
     }
 }
 
@@ -9428,12 +9422,12 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -9466,12 +9460,12 @@ void std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform::std_vector_
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -9522,9 +9516,9 @@ uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reallocat
 
 void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_reserve(uint64_t self, uint64_t _Count)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    if (!(static_cast<uint64_t>((static_cast<int64_t>((value1 - value2)) >> 2)) >= _Count)) {
+    const uint64_t myend = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    if (!(static_cast<uint64_t>((static_cast<int64_t>((myend - myfirst)) >> 2)) >= _Count)) {
         if (!(_Count <= 0x3fffffffffffffffULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
@@ -9973,7 +9967,6 @@ int deflateEnd_2(z_stream* strm);                                               
 int compress2(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen, int level)
 {
     z_stream stream;
-    int err;
 
     stream.next_in = source;
     stream.avail_in = (uInt)sourceLen;
@@ -9985,7 +9978,7 @@ int compress2(Bytef* dest, uLongf* destLen, const Bytef* source, uLong sourceLen
     stream.zfree = (free_func)0;
     stream.opaque = (voidpf)0;
 
-    err = deflateInit_2(&stream, level, "1.2.7", (int)sizeof(z_stream));
+    int err = deflateInit_2(&stream, level, "1.2.7", (int)sizeof(z_stream));
     if (err != Z_OK) return err;
 
     err = deflate_2(&stream, Z_FINISH);

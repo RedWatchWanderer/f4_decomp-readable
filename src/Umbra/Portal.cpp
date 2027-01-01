@@ -52,32 +52,32 @@ void Umbra_Portal_getMinMax_Umbra_Vector3(const PackedBlendWeights* packed, cons
 namespace ns_Umbra_Portal_getTargetCluster {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint32_t MaskDwordAt0By3FFFFFF(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[0]) & 0x3ffffff;
+    return fields[0] & 0x3ffffff;
 }
 }   // namespace ns_Umbra_Portal_getTargetCluster
 
 // @f4 0x1428aedd0
 // src: PDB 1.10.155 name Umbra::Portal::getTargetTileIdx; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_Portal_getTargetTileIdx(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[0]) & 0x3ffffff;
+    return fields[0] & 0x3ffffff;
 }
 
 // @f4 0x1428aef30
 // src: PDB 1.10.155 name Umbra::Portal::getUserObjCount; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_Portal_getUserObjCount(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[2]) & 0xfff;
+    return fields[2] & 0xfff;
 }
 
 // @f4 0x1428aef40
 // src: PDB 1.10.155 name Umbra::Portal::getUserObjOfs; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_Portal_getUserObjOfs(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[2]) >> 0xc;
+    return fields[2] >> 0xc;
 }
 
 // @f4 0x1428aef50
 // src: PDB 1.10.155 name Umbra::Portal::getVertexCount; description (ours): returns the field with the observed unsigned shift or mask applied.
 uint32_t Umbra_Portal_getVertexCount(const uint32_t* fields) {
-    return static_cast<uint32_t>(fields[3]) & 0xfff;
+    return fields[3] & 0xfff;
 }
 
 // @f4 0x1428e4310

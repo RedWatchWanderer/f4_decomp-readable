@@ -201,9 +201,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -213,7 +212,6 @@ uint64_t BSParticleSystemManager_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -317,9 +315,8 @@ public:
 
 uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -329,7 +326,6 @@ uint64_t BSParticleSystemManager_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -471,9 +467,8 @@ public:
 
 uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -483,7 +478,6 @@ uint64_t BSParticleSystemManager_SetAt(uint64_t self, uint64_t i, uint64_t pkChi
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1224,22 +1218,20 @@ void BSParticleSystemManager_RemoveMasterParticleSystem_uint(__int64 obj, unsign
     __int64 ptr;
     __int64 value4;
     __int64 ptr2;
-    __int64 value5;
     __int64 ptr3;
     int interlockedDecrement;
     BSReadWriteLock_LockForRead((__int64)ParticleSystemManagerLock);
-    unsigned int kChildren_m_usMaxSize = *(unsigned short *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
+    unsigned int kChildren_m_usMaxSize = *&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_usMaxSize;
     __int64 value3 = 0;
-    if ((unsigned int)(__int64)(unsigned int)value < kChildren_m_usMaxSize) {
-        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)(unsigned int)value * 8);
+    if ((unsigned int)(__int64)value < kChildren_m_usMaxSize) {
+        value3 = *(__int64*)((char*)*(__int64 *)&((fields::BSParticleSystemManager *)obj)->m_kChildren_m_pBase + (__int64)value * 8);
     }
     BSReadWriteLock_UnlockRead((__int64)ParticleSystemManagerLock);
     if (value3 != 0) {
         ptr = *(__int64*)obj;
         value4 = (__int64)&ptr2;
-        value5 = value3;
         ptr2 = 0;
-        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value5), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
+        reinterpret_cast<BSParticleSystemManager*>(obj)->DetachChild(reinterpret_cast<NiAVObject *>(value3), *reinterpret_cast<NiPointer<NiAVObject>*>(value4));
         ptr3 = ptr2;
         if (ptr3 != 0) {
             interlockedDecrement = _InterlockedDecrement((long*)(ptr3 + 8));
@@ -1314,14 +1306,12 @@ struct BSParticleSystemManager
 
 unsigned int BSParticleSystemManager::FindChildIndex(NiAVObject* apChild)
 {
-    unsigned int uichildIndex;
-    unsigned int uichildCount;
     void** child;
 
     BSReadWriteLock_LockForRead(ParticleSystemManagerLock);
 
-    uichildIndex = 0;
-    uichildCount = m_kChildren_m_usSize;
+    unsigned int uichildIndex = 0;
+    unsigned int uichildCount = m_kChildren_m_usSize;
     if (uichildCount != 0)
     {
         child = m_kChildren_m_pBase;
@@ -2373,9 +2363,8 @@ public:
 
 uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSystem(uint64_t self, uint64_t apMasterParticleSystem)
 {
-    uint64_t spAVObject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spAVObject = 0;
+    uint64_t spAVObject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback_15*>(value41 + 0x1e0))(self, apMasterParticleSystem, reinterpret_cast<uintptr_t>(&spAVObject));
     const uint64_t value271 = spAVObject;
     if (value271 == 0) {
@@ -2385,7 +2374,6 @@ uint64_t BSParticleSystemManager_RemoveMasterParticleSystem_BSMasterParticleSyst
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -2448,7 +2436,7 @@ void init_ParticleSystemManagerLock() { BSReadWriteLock_ctor(&ParticleSystemMana
 
 // @f4 0x142bfe6f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleSystemManager()
 {
@@ -2474,7 +2462,7 @@ void atexit_BSParticleSystemManager_spInstance()
 }   // namespace ns_atexit_BSParticleSystemManager_spInstance
 
 // @f4 0x142bfe720
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AddQueueLock'
 
 void atexit_AddQueueLock()
 {

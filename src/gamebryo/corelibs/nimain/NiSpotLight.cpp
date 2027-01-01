@@ -11,7 +11,7 @@
 
 // @f4 0x141bd4700  gamebryo/corelibs/nimain/NiSpotLight.cpp:46
 // The two objects carry these six counters after the shared 0x190-byte prefix.
-struct CopyTail {
+struct NiSpotLight {
     char prefix[0x190];
     uint32_t counter0;  // 0x190
     uint32_t counter1;  // 0x194
@@ -21,9 +21,9 @@ struct CopyTail {
     uint32_t counter5;  // 0x1a4
 };
 
-void NiPointLight_CopyMembers(CopyTail* src, CopyTail* dst);
+void NiPointLight_CopyMembers(NiSpotLight* src, NiSpotLight* dst);
 
-void NiSpotLight_CopyMembers(CopyTail* src, CopyTail* pDest)
+void NiSpotLight_CopyMembers(NiSpotLight* src, NiSpotLight* pDest)
 {
     NiPointLight_CopyMembers(src, pDest);
     pDest->counter0 = src->counter0;
@@ -140,7 +140,6 @@ void NiPointLight_LinkObject();
 void NiSpotLight_LinkObject(void)
 {
     NiPointLight_LinkObject();
-    return;
 }
 
 // @f4 0x141bd4820  gamebryo/corelibs/nimain/NiSpotLight.cpp:80
@@ -149,7 +148,6 @@ void NiPointLight_RegisterStreamables();
 void NiSpotLight_RegisterStreamables(void)
 {
     NiPointLight_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd4830  gamebryo/corelibs/nimain/NiSpotLight.cpp:88

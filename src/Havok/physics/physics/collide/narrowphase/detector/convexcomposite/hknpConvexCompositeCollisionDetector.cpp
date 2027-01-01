@@ -1146,8 +1146,7 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
     Manager& self = *this;
     if ((flags & 0x380u) != 0)
     {
-        vc0* wInfo;
-        wInfo = nullptr;
+        vc0* wInfo = nullptr;
         if ((int8_t)flags < 0)
             wInfo = self.m_neighborWeldingModifier;
         else if ((flags & 0x100u) != 0)
@@ -1171,7 +1170,7 @@ uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(lay
              *(uint32_t *)((uint64_t)argument5->m_motion->m_motionPropertiesId.m_value * 0x40 + 4 + argument6) |
              *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_materialId.m_value * 0x50) |
              *(uint32_t *)(argument3 + 0xc + (uint64_t)(reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_materialId.m_value * 0x50) |
-             (reinterpret_cast<const layout::hknpBody*>(argument5->m_body))->m_flags.m_storage | (reinterpret_cast<const layout::hknpBody*>(argument4->m_body))->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
+             reinterpret_cast<const layout::hknpBody*>(argument5->m_body)->m_flags.m_storage | reinterpret_cast<const layout::hknpBody*>(argument4->m_body)->m_flags.m_storage | argument1->m_globalBodyFlags.m_storage;
   return argument2;
 }
 }   // namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties

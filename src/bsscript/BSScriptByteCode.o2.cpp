@@ -41,7 +41,7 @@ public:
       error = PrepareStreamBuffer(sizeof(T));
       if (!error) {
         BSStorageDefs::StreamBuffer *active = upStreamBuffer;
-        *reinterpret_cast<T *>(active->pHead) = value;
+        *active->pHead = value;
         active->pHead += sizeof(T);
       }
     } else {
@@ -58,7 +58,6 @@ public:
   bool WriteString(BSStorage &arOutput, const BSFixedString &aString) const;
 };
 } // namespace Internal
-
 } // namespace BSScript
 
 extern void BSFixedString_ctor(BSFixedString *);
@@ -111,46 +110,46 @@ public:
 bool Argument::WriteToStorage(
     const Internal::WritableStringTable &akStringTable,
     BSStorage &arkOutput) const throw() {
-  bool success = arkOutput.WriteData(static_cast<unsigned char>(kType)) == 0;
+  bool bargValid = arkOutput.WriteData(static_cast<unsigned char>(kType)) == 0;
   switch (kType) {
   case None:
     break;
   case Var: {
     ScopedString sstring;
     GetString<Var>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
+    bargValid = bargValid && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
   case StringLit: {
     ScopedString sstring;
     GetString<StringLit>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
+    bargValid = bargValid && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
   case TypeName: {
     ScopedString sstring;
     GetString<TypeName>(sstring);
-    success = success && akStringTable.WriteString(arkOutput, sstring);
+    bargValid = bargValid && akStringTable.WriteString(arkOutput, sstring);
     break;
   }
   case IntLit:
-    success =
-        success && !arkOutput.Write(*reinterpret_cast<const int *>(cValBuffer));
+    bargValid =
+        bargValid && !arkOutput.Write(*reinterpret_cast<const int *>(cValBuffer));
     break;
   case Float:
-    success = success &&
+    bargValid = bargValid &&
               !arkOutput.Write(*reinterpret_cast<const float *>(cValBuffer));
     break;
   case BoolLit: {
     bool bvalue = *reinterpret_cast<const int *>(cValBuffer) != 0;
-    success =
-        success && !arkOutput.Write(static_cast<unsigned char>(bvalue ? 1 : 0));
+    bargValid =
+        bargValid && !arkOutput.Write(static_cast<unsigned char>(bvalue ? 1 : 0));
     break;
   }
   default:
-    success = false;
+    bargValid = false;
   }
-  return success;
+  return bargValid;
 }
 } // namespace ByteCode
 } // namespace BSScript

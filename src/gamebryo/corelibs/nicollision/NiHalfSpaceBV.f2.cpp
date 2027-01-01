@@ -12,7 +12,7 @@
 
 // @f4 0x141bee5c0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.cpp:30
 // src: PDB 1.10.155 name NiHalfSpaceBV::SetPlane.
-struct PlaneComponents
+struct NiPlane
 {
     float x;
     float y;
@@ -20,14 +20,14 @@ struct PlaneComponents
     float m_fConstant;
 };
 
-struct NormalizedPlaneStorage
+struct NiHalfSpaceBV
 {
     void* vtable;
-    PlaneComponents m_kPlane;
+    NiPlane m_kPlane;
 };
 
 // description (ours): normalizes a plane's normal and scales its distance by the same length.
-void NiHalfSpaceBV_SetPlane(NormalizedPlaneStorage* output, const PlaneComponents* kPlane)
+void NiHalfSpaceBV_SetPlane(NiHalfSpaceBV* output, const NiPlane* kPlane)
 {
     float x = kPlane->x;
     float y = kPlane->y;
@@ -611,13 +611,13 @@ bool FindHalfSpaceHalfSpaceContact(float fTime, const CollisionHalfSpace& kABV0,
     const CollisionPlane& b = kABV1.plane;
     float fDot = a.normal.Dot(b.normal);
     if (fDot > -0.999999f) {
-        float inverse = 1.0f / (1.0f - fDot * fDot);
-        float fU0 = (a.constant - fDot * b.constant) * inverse;
-        float weightB = (b.constant - fDot * a.constant) * inverse;
+        float fFactor = 1.0f / (1.0f - fDot * fDot);
+        float fU0 = (a.constant - fDot * b.constant) * fFactor;
+        float fU1 = (b.constant - fDot * a.constant) * fFactor;
         fIntrTime = 0.0f;
         kIntrPt = a.normal;
         kIntrPt *= fU0;
-        kIntrPt += b.normal * weightB;
+        kIntrPt += b.normal * fU1;
         if (bCalcNormals) {
             kNormal0 = a.normal;
             kNormal0 *= -1.0f;

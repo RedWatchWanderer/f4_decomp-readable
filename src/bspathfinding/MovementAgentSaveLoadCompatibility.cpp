@@ -949,7 +949,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString, "Angle Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -969,7 +969,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString, "Large Delta Idle");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString);
     }
@@ -989,7 +989,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_GetAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString, "Translation Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1085,7 +1085,7 @@ void* MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString, "Angle Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1104,7 +1104,7 @@ void* MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString, "Large Delta Idle");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString);
     }
@@ -1124,7 +1124,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType()
 {
     if ((anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard & 1) == 0)
     {
-        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard = anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard | 1;
+        anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_local_static_guard |= 1;
         BSFixedString_ctor_char(anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString, "Translation Controller");
         atexit_atonexit(atexit_anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString);
     }
@@ -1134,7 +1134,7 @@ void* MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType()
 
 // @f4 0x142c03040
 namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentAngleControllerLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentAngleControllerLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentAngleControllerLoadScrapper;
@@ -1146,7 +1146,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 }   // namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentAngleControllerLoadScrapper
 
 // @f4 0x142c03050
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentLargeDeltaLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentLargeDeltaLoadScrapper;
@@ -1158,7 +1158,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 
 // @f4 0x142c03060
 namespace ns_atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'MovementAgentSaveLoadCompatibility::InitSDM::autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentTranslationControllerLoadScrapper;
@@ -1171,7 +1171,7 @@ void atexit_MovementAgentSaveLoadCompatibility_InitSDM_autoRegisterMovementHandl
 
 // @f4 0x142c03070
 namespace ns_atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentAngleControllerLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
@@ -1181,7 +1181,7 @@ void atexit_anonymous_namespace_MovementHandlerAgentAngleControllerLoadScrapper_
 
 // @f4 0x142c03080
 namespace ns_atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentLargeDeltaLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);
@@ -1190,7 +1190,7 @@ void atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClas
 }   // namespace ns_atexit_anonymous_namespace_MovementHandlerAgentLargeDeltaLoadScrapper_QClassAgentType_typeString
 
 // @f4 0x142c03090
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MovementHandlerAgentTranslationControllerLoadScrapper::QClassAgentType::typeString'
 
 extern char anonymous_namespace_MovementHandlerAgentTranslationControllerLoadScrapper_QClassAgentType_typeString;
 void BSFixedString_dtor(void *object);

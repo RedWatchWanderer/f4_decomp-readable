@@ -694,13 +694,12 @@ void bhkNPCollisionProxyObject::LockMotionImpl() {
 }   // namespace ns_bhkNPCollisionProxyObject_LockMotionImpl
 
 // @f4 0x141d81f90  bshavok/bhkNPCollisionObject.cpp:141
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_bhkNPCollisionObject::Create
 void bhkNPCollisionObject_CreateObject();
 
 void CreateNS_bhkNPCollisionObject_Create(void)
 {
     bhkNPCollisionObject_CreateObject();
-    return;
 }
 
 // @f4 0x141d81ff0  bshavok/bhkNPCollisionObject.cpp:1181

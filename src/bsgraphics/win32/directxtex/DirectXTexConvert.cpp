@@ -1826,7 +1826,6 @@ namespace ns_DirectX_PackedVector_XMLoadFloat3PK {
 
 namespace DirectX
 {
-
 typedef __m128 XMVECTOR;
 
 __declspec(align(16)) struct XMVECTORF32
@@ -1852,14 +1851,12 @@ struct XMFLOAT3PK
 
 namespace PackedVector
 {
-
 XMVECTOR XMLoadFloat3PK(const XMFLOAT3PK* pSource)
 {
     __declspec(align(16)) uint32_t Result[4];
-    uint32_t Mantissa;
     uint32_t Exponent;
 
-    Mantissa = pSource->xm;
+    uint32_t Mantissa = pSource->xm;
 
     if (pSource->xe == 0x1f)
     {
@@ -1958,9 +1955,7 @@ XMVECTOR XMLoadFloat3PK(const XMFLOAT3PK* pSource)
     XMVECTOR V = _mm_load_ps(reinterpret_cast<const float*>(Result));
     return _mm_and_ps(V, DirectX_g_XMMask3.v);
 }
-
 }
-
 }
 }   // namespace ns_DirectX_PackedVector_XMLoadFloat3PK
 
@@ -2425,9 +2420,9 @@ void XMStoreFloat3SE(XMFLOAT3SE* pDestination, FXMVECTOR V)
 
     uint32_t T = XMMax(Exp[0], XMMax(Exp[1], Exp[2]));
 
-    Frac[0] = Frac[0] >> (T - Exp[0]);
-    Frac[1] = Frac[1] >> (T - Exp[1]);
-    Frac[2] = Frac[2] >> (T - Exp[2]);
+    Frac[0] >>= (T - Exp[0]);
+    Frac[1] >>= (T - Exp[1]);
+    Frac[2] >>= (T - Exp[2]);
 
     pDestination->xm = Frac[0];
     pDestination->ym = Frac[1];

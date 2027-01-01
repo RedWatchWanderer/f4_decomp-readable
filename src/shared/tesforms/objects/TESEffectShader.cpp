@@ -172,7 +172,8 @@ struct ShaderData {
     uint8_t ucBoneDepth;
 };
 
-struct ShaderRecordReader {
+namespace BSStreamer {
+struct ScrapStreamer {
     const uint8_t* BufferA;
     uint32_t uiSize;
     const uint8_t* pLoc;
@@ -193,8 +194,9 @@ struct ShaderRecordReader {
         pLoc += size;
     }
 };
+}
 
-void EffectShaderData_LoadFrom(ShaderData* shader, ShaderRecordReader& reader)
+void EffectShaderData_LoadFrom(ShaderData* shader, BSStreamer::ScrapStreamer& reader)
 {
     uint32_t ambientSoundId = 0;
     if (reader.usVersion >= 106) {
@@ -404,11 +406,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -490,7 +496,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -623,7 +629,7 @@ bool TESEffectShader::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -683,15 +689,14 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
 {
     uint32_t outputValue1;
     const uint32_t value61 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!((static_cast<uint8_t>((value61 >> 3)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value61 >> 3)) & 1) == 0) {
         const uint32_t value191 = *reinterpret_cast<const uint32_t*>(self + 0xc0);
         outputValue1 = value191;
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             outputValue1 = value191;
             const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
-            const uint32_t value581 = outputValue1;
-            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(value581);
+            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(outputValue1);
             *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
         }
         TESForm_SetInitialized(self, 1);
@@ -2094,7 +2099,7 @@ struct NiTexture {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
     NiTexture* spPaletteTexture;
@@ -2279,7 +2284,7 @@ void init_sEffectShaderFactory()
 
 // @f4 0x142b63cf0
 namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenDustGeomName'
 
 extern char screenDustGeomName_TESEffectShader;
 void BSFixedString_dtor(void *object);
@@ -2288,7 +2293,7 @@ void atexit_TESEffectShader_StartEffectShader_screenDustGeomName() { BSFixedStri
 }   // namespace ns_atexit_TESEffectShader_StartEffectShader_screenDustGeomName
 
 // @f4 0x142b63d00
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESEffectShader::StartEffectShader::screenGeomName'
 
 extern char screenGeomName;
 void BSFixedString_dtor(void *object);

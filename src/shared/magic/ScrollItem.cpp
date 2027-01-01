@@ -560,7 +560,7 @@ unsigned int SpellItem_GetChunkID(const ScrollItem*)
 // @f4 0x14007d120  shared/magic/SpellItem.h:169
 namespace ns_SpellItem_GetData_ScrollItem {
 struct SpellItem { char m_pad[1]; };
-SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return (SpellItem*)(self + 0x108); }
+SpellItem* SpellItem_GetData_ScrollItem(SpellItem* self) { return self + 0x108; }
 }   // namespace ns_SpellItem_GetData_ScrollItem
 
 // @f4 0x14007d130  shared/magic/SpellItem.h:170
@@ -770,15 +770,17 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_ScrollItem_26_100_9_GetObjectTy
 // @f4 0x14007d1e0  shared/magic/SpellItem.h:276
 // src: reasoned name (reads a float member). A small object that keeps a float
 // at offset 0x18.
-struct FloatValueAt18 {
+struct SpellItem {
+struct Data {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
     float fCastDuration;
 };
+};
 
 // Returns the float at offset 0x18.
-float SpellItem_Data_QCastDuration(FloatValueAt18* self)
+float SpellItem_Data_QCastDuration(SpellItem::Data* self)
 {
     return self->fCastDuration;
 }
@@ -829,7 +831,7 @@ void init_sScrollItemFactory()
 }   // namespace ns_init_sScrollItemFactory
 
 // @f4 0x142b541e0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem()
 {
@@ -837,7 +839,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ScrollItem(
 
 // @f4 0x142b541f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ScrollItem()
 {

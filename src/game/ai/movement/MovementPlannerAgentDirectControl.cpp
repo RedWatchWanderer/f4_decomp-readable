@@ -40,13 +40,13 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value4 == 0) {
+    const uint64_t oldRegisterInterface = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldRegisterInterface == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
         const uint64_t callResult1 = IMovementInterface_dtor(self + 0x20);
         return MovementPlannerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value4)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
     IMovementInterface_dtor(self + 0x20);
@@ -122,7 +122,7 @@ void* MovementPlannerAgentDirectControl_GetAgentType()
 {
     if ((S2_MovementPlannerAgentDirectControl & 1) == 0)
     {
-        S2_MovementPlannerAgentDirectControl = S2_MovementPlannerAgentDirectControl | 1;
+        S2_MovementPlannerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentDirectControl, "Planner Direct Control");
         atexit_atonexit(atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -142,7 +142,7 @@ void* MovementPlannerAgentDirectControl_QClassAgentType()
 {
     if ((S2_MovementPlannerAgentDirectControl & 1) == 0)
     {
-        S2_MovementPlannerAgentDirectControl = S2_MovementPlannerAgentDirectControl | 1;
+        S2_MovementPlannerAgentDirectControl |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentDirectControl, "Planner Direct Control");
         atexit_atonexit(atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString);
     }
@@ -960,8 +960,7 @@ void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float
 {
 	EulerAngles_x = arEulerAngles.x;
 	EulerAngles_y = arEulerAngles.y;
-	unsigned int v0 = arEulerAngles.z;
-	EulerAngles_z = v0;
+	EulerAngles_z = arEulerAngles.z;
 	fSpeed = afSpeed;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed
@@ -1020,7 +1019,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentDirectControl
 
 // @f4 0x142be54c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerAgentDirectControl'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentDirectControl;
@@ -1032,7 +1031,7 @@ void atexit_autoRegisterMovementPlannerAgentDirectControl()
 
 // @f4 0x142be54d0
 namespace ns_atexit_MovementPlannerAgentDirectControl_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerAgentDirectControl::QClassAgentType::typeString'
 
 extern char typeString_MovementPlannerAgentDirectControl;
 void BSFixedString_dtor(void *object);

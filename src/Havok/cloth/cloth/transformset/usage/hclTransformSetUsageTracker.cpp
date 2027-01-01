@@ -119,14 +119,11 @@ void BitTableHolder::hclTransformSetUsageTracker_flagTransformRead(int x, int bi
 // @f4 0x141fb1680  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:100
 void hclTransformSetUsageTracker_flagTransformWritten(int64_t self,int transformSetIndex,int transformIndex,int component)
 {
-  uint32_t *value1;
-
-  value1 = (uint32_t *)(*(int64_t *)
+  uint32_t *value1 = (uint32_t *)(*(int64_t *)
                       (*(int64_t *)&((fields::hclTransformSetUsageTracker *)self)->m_transformSetTransformUsage_m_data + 0x30 +
                        ((int64_t)component + (int64_t)transformSetIndex * 2) * 0x48) +
                       ((int64_t)transformIndex >> 5) * 4);
-  *value1 = *value1 | 1 << (transformIndex & 0x1f);
-  return;
+  *value1 |= 1 << (transformIndex & 0x1f);
 }
 
 // @f4 0x141fb16c0  Havok/cloth/cloth/transformset/usage/hclTransformSetUsageTracker.cpp:61

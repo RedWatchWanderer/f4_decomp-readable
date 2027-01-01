@@ -83,13 +83,9 @@ extern void hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpAddContactConstraintRangeCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint32_t bodyId_m_value;
-  uint64_t value2;
-
-  bodyId_m_value = ((fields::hknpAddContactConstraintRangeCommand *)self)->m_bodyId_m_value;
-  value2 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
-  hkOstream_operator_shl_uint((uint64_t)(value2), (uint64_t)(bodyId_m_value));
-  return;
+  uint32_t bodyId_m_value = ((fields::hknpAddContactConstraintRangeCommand *)self)->m_bodyId_m_value;
+  uint64_t value2 = hkOstream_operator_shl_char_2(out, (uint64_t)("hknpAddContactConstraintRangeCommand idA="));
+  hkOstream_operator_shl_uint(value2, (uint64_t)(bodyId_m_value));
 }
 }   // namespace ns_hknpAddContactConstraintRangeCommand_printCommand
 
@@ -358,21 +354,15 @@ extern uint64_t hkOstream_operator_shl_uint(uint64_t, uint64_t);
 
 void hknpCellIndexModifiedCommand_printCommand(int64_t self,uint64_t world,uint64_t out)
 {
-  uint8_t newCellIndex;
-  uint8_t oldCellIndex;
-  uint32_t bodyId_m_value;
-  uint64_t value4;
-
-  bodyId_m_value = ((fields::hknpCellIndexModifiedCommand *)self)->m_bodyId_m_value;
-  newCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_newCellIndex;
-  oldCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_oldCellIndex;
-  value4 = hkOstream_operator_shl_char_2((uint64_t)(out), (uint64_t)("CellIndexModifiedCommand Id="));
-  value4 = hkOstream_operator_shl_uint((uint64_t)(value4), (uint64_t)(bodyId_m_value));
-  value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" OldCellIndex="));
-  value4 = hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(oldCellIndex));
-  value4 = hkOstream_operator_shl_char_2((uint64_t)(value4), (uint64_t)(" NewCellIndex="));
-  hkOstream_operator_shl_int((uint64_t)(value4), (uint64_t)(newCellIndex));
-  return;
+  uint32_t bodyId_m_value = ((fields::hknpCellIndexModifiedCommand *)self)->m_bodyId_m_value;
+  uint8_t newCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_newCellIndex;
+  uint8_t oldCellIndex = ((fields::hknpCellIndexModifiedCommand *)self)->m_oldCellIndex;
+  uint64_t value4 = hkOstream_operator_shl_char_2(out, (uint64_t)("CellIndexModifiedCommand Id="));
+  value4 = hkOstream_operator_shl_uint(value4, (uint64_t)(bodyId_m_value));
+  value4 = hkOstream_operator_shl_char_2(value4, (uint64_t)(" OldCellIndex="));
+  value4 = hkOstream_operator_shl_int(value4, (uint64_t)(oldCellIndex));
+  value4 = hkOstream_operator_shl_char_2(value4, (uint64_t)(" NewCellIndex="));
+  hkOstream_operator_shl_int(value4, (uint64_t)(newCellIndex));
 }
 
 // @f4 0x141773370  Havok/physics/physics/dynamics/world/commands/hknpInternalCommands.cpp:170

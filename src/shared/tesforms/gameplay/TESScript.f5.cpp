@@ -151,7 +151,7 @@ void Script::InitItem(TESForm* apOwner)
             if (iquestScriptCount == 0) {
                 float ftmpTime = fDelay;
                 for (int j = 0; j < 8; ++j) {
-                    ftmpTime = ftmpTime / 2.0f;
+                    ftmpTime /= 2.0f;
                     fdelayTimes[j] = ftmpTime;
                 }
             }

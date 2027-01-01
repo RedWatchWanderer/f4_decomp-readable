@@ -46,13 +46,6 @@ ImageSpaceBaseData* ImageSpaceBaseData_ctor(ImageSpaceBaseData* apThis)
 
 // @f4 0x14284c700  bsshader/ImageSpaceData.cpp:118
 namespace ns_ImageSpaceBaseData_WeightedAdd {
-struct Object2
-{
-    float fHDRDataA[9]; // +0x0
-    float fCinematicDataA[3]; // +0x24
-    float fTintDataA[4]; // +0x30
-    float fDOFDataA[6]; // +0x40
-};
 
 struct ImageSpaceBaseData
 {
@@ -62,7 +55,7 @@ struct ImageSpaceBaseData
     float fDOFDataA[6]; // +0x40
 };
 
-void ImageSpaceBaseData_WeightedAdd(Object2* aOp1AndDest, ImageSpaceBaseData* aOp2, float afOp2Weigtht)
+void ImageSpaceBaseData_WeightedAdd(ImageSpaceBaseData* aOp1AndDest, ImageSpaceBaseData* aOp2, float afOp2Weigtht)
 {
     aOp1AndDest->fHDRDataA[0] = (afOp2Weigtht * aOp2->fHDRDataA[0]) + aOp1AndDest->fHDRDataA[0];
     aOp1AndDest->fHDRDataA[1] = (afOp2Weigtht * aOp2->fHDRDataA[1]) + aOp1AndDest->fHDRDataA[1];

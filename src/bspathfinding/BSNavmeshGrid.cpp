@@ -83,7 +83,6 @@ void BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
 void BSNavmeshGrid_GetTriangleDataForAABB_BSTArray(void)
 {
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSTArrayHeapAllocator();
-    return;
 }
 
 // @f4 0x14250c520  bspathfinding/BSNavmeshGrid.cpp:183
@@ -92,7 +91,6 @@ void BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
 void BSNavmeshGrid_GetTriangleDataForAABB_BSScrapArray(void)
 {
     BSNavmeshGrid_DoGetTriangleDataForAABB_BSScrapArrayAllocator();
-    return;
 }
 
 // @f4 0x14250c8c0  bspathfinding/BSNavmeshGrid.cpp:293
@@ -209,31 +207,28 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
     arStream->vf1(this->GridBoundsMax_z);
     if ((this->iGridSize * this->iGridSize) != 0)
     {
-        int32_t r14;
-        r14 = 0;
-        unsigned __int64 r15 = (unsigned int)(this->iGridSize * this->iGridSize);
+        int32_t r14 = 0;
+        unsigned __int64 r15 = this->iGridSize * this->iGridSize;
         void* rbp;
         do
         {
             rbp = (&this->GridData)[0];
-            uint32_t esi;
-            esi = (*(int32_t*)(0x10u + ((uint8_t*)rbp) + r14));
+            uint32_t esi = (*(int32_t*)(0x10u + ((uint8_t*)rbp) + r14));
             auto t1 = (uint8_t*)rbp;
             arStream->DoWrite((*(int*)(t1 + r14 + 0x10)));
             if (esi)
             {
-                unsigned __int64 rsi;
                 uint64_t rbx = 0;
-                rsi = (unsigned int)esi;
+                unsigned __int64 rsi = esi;
                 do
                 {
                     arStream->vf6((*(uint16_t*)((uint8_t*)(*(void**)((uint8_t*)rbp + r14)) + rbx)));
-                    rbx = rbx + 0x2;
-                    rsi = rsi - 1;
+                    rbx += 0x2;
+                    --rsi;
                 } while (0 != (rsi));
             }
             r14 = 0x18 + r14;
-            r15 = r15 - 1u;
+            r15 -= 1u;
         } while (0 != (r15));
     }
 }
@@ -420,7 +415,7 @@ void HeapSort_unsigned_short_BSScrapArrayAllocator(BSTArray<uint16_t, BSScrapArr
         while (child < n) {
             if (child + 1 < n) {
                 if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
-                    child = child + 1;
+                    ++child;
                 }
             }
             if (CompareU16(arArray[child], val) < 0)
@@ -445,7 +440,7 @@ void HeapSort_unsigned_short_BSScrapArrayAllocator(BSTArray<uint16_t, BSScrapArr
         while (child < static_cast<uint32_t>(end)) {
             if (child + 1 < static_cast<uint32_t>(end)) {
                 if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
-                    child = child + 1;
+                    ++child;
                 }
             }
             if (CompareU16(arArray[child], val) < 0)
@@ -495,7 +490,7 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
         while (child < n) {
             if (child + 1 < n) {
                 if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
-                    child = child + 1;
+                    ++child;
                 }
             }
             if (CompareU16(arArray[child], val) < 0)
@@ -520,7 +515,7 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
         while (child < static_cast<uint32_t>(end)) {
             if (child + 1 < static_cast<uint32_t>(end)) {
                 if (CompareU16(arArray[child], arArray[child + 1]) < 0) {
-                    child = child + 1;
+                    ++child;
                 }
             }
             if (CompareU16(arArray[child], val) < 0)
@@ -600,8 +595,8 @@ bool BSPathingStreamWrite::Write(BSTArray_unsigned_short* arVal)
         do
         {
             vf6((*(unsigned short*)((uint8_t*)arVal->pBuffer + cur)));
-            cur = cur + 2;
-            cur2 = cur2 - 1;
+            cur += 2;
+            --cur2;
         } while ((cur2) != 0);
         value6 = cur2;
     }

@@ -38,7 +38,6 @@ void NiExtraData_CopyMembers();
 void PArrayPoint_CopyMembers(void)
 {
     NiExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cc1640  bsmain/BSPSysArrayEmitter.cpp:66
@@ -50,10 +49,14 @@ struct NiObject
     void* m0; // +0x0
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char PArrayPoint_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char PArrayPoint_TagS[];
+NiObject* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_ctor_BSFixedString(NiObject*, void*);
 void* NiExtraData_SetName(NiObject*, void*);
@@ -62,26 +65,30 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 NiObject* PArrayPoint_CreateObject()
 {
-    NiObject* result2 = (NiObject*)(MemoryManager::Instance().Allocate(0 + 0x18, 0, false));
-    NiObject* value5;
-    if (result2 != 0)
+    if (MemoryManager_Instance_uiinitFence != 2)
     {
-        NiExtraData_ctor_BSFixedString(result2, PArrayPoint_TagS);
-        result2->m0 = PArrayPoint_vftable;
-        value5 = result2;
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    NiObject* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
+    NiObject* result;
+    if (memory != 0)
+    {
+        NiExtraData_ctor_BSFixedString(memory, PArrayPoint_TagS);
+        memory->m0 = PArrayPoint_vftable;
+        result = memory;
     }
     else
     {
-        value5 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_PArrayPoint_CreateObject
 
@@ -215,7 +222,6 @@ void NiPSysVolumeEmitter_LoadBinary();
 void BSPSysArrayEmitter_LoadBinary(void)
 {
     NiPSysVolumeEmitter_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc1840  bsmain/BSPSysArrayEmitter.cpp:252
@@ -224,7 +230,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void BSPSysArrayEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141cc1850  bsmain/BSPSysArrayEmitter.cpp:276
@@ -233,7 +238,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void BSPSysArrayEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cc1860  bsmain/BSPSysArrayEmitter.cpp:285
@@ -242,7 +246,6 @@ void NiPSysVolumeEmitter_SaveBinary();
 void BSPSysArrayEmitter_SaveBinary(void)
 {
     NiPSysVolumeEmitter_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc1870  bsmain/BSPSysArrayEmitter.cpp:297
@@ -251,7 +254,6 @@ void NiPSysVolumeEmitter_IsEqual();
 void BSPSysArrayEmitter_IsEqual(void)
 {
     NiPSysVolumeEmitter_IsEqual();
-    return;
 }
 
 // @f4 0x141cc1880  bsmain/BSPSysArrayEmitter.cpp:230
@@ -692,13 +694,12 @@ void BSPSysArrayEmitter::GetAPoint(NiPoint3* arPos, void* arVel)
 }   // namespace ns_BSPSysArrayEmitter_GetAPoint
 
 // @f4 0x141cc22c0  bsmain/BSPSysArrayEmitter.cpp:233
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSPSysArrayEmitter::Create
 void BSPSysArrayEmitter_CreateObject();
 
 void CreateNS_BSPSysArrayEmitter_Create(void)
 {
     BSPSysArrayEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141cc22d0  gamebryo/corelibs/nimain/NiTArray.inl:19
@@ -803,8 +804,7 @@ extern unsigned char NiTArray_vftable_NiPointer_NiAVObject[];
 uint64_t BSPSysArrayEmitter_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiPointer_NiAVObject);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x88);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x88));
     return NiPSysModifier_dtor(self);
 }
 }   // namespace ns_BSPSysArrayEmitter_dtor
@@ -1340,7 +1340,7 @@ void init_PArrayPoint_ms_RTTI()
 
 // @f4 0x142bfe530
 namespace ns_atexit_PArrayPoint_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PArrayPoint::TagS'
 
 extern char PArrayPoint_TagS;
 void BSFixedString_dtor(void *object);

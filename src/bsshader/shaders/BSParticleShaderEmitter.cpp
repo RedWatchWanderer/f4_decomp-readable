@@ -623,10 +623,10 @@ bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arO
 
         if (pbone->m_kChildren.m_usESize > 0u && pbone->m_pkParent) {
             const NiNode *pbone2 = pbone->m_pkParent;
-            const float nodeWeight = BSRandom::Float0To1();
-            const float parentWeight = 1.0f - nodeWeight;
+            const float fblend = BSRandom::Float0To1();
+            const float parentWeight = 1.0f - fblend;
             const NiPoint3 weightedParent = pbone2->m_kWorld.m_Translate * parentWeight;
-            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * nodeWeight;
+            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * fblend;
             arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
                                      weightedNode.z + weightedParent.z);
 
@@ -803,28 +803,27 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
         int eighth;
     } locals;
     __int64 ptr;
-    __int64 ptr2;
+    __int64 baseObj;
     unsigned int iBone2;
     __int64 sixth2;
     int interlockedDecrement;
     unsigned int value = *(int*)(obj + 8);
     locals.second = obj;
     __int64 value2 = (__int64)&locals;
-    __int64 value3 = obj + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int iindex = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(obj + 16, value2, value, 32);
     if (iindex != -1) {
         ptr = *(__int64*)aP1;
         if (ptr != 0) {
             _InterlockedIncrement((long*)(ptr + 8));
         }
-        ptr2 = *(__int64*)aP0;
+        baseObj = *(__int64*)aP0;
         locals.third = ptr;
         locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)aP1)->iBone;
-        if (ptr2 != 0) {
-            _InterlockedIncrement((long*)(ptr2 + 8));
+        if (baseObj != 0) {
+            _InterlockedIncrement((long*)(baseObj + 8));
         }
-        locals.sixth = ptr2;
+        locals.sixth = baseObj;
         iBone2 = ((fields::BSFlattenedBoneRef *)aP0)->iBone;
         sixth2 = (__int64)&locals.sixth;
         locals.seventh = iBone2;
@@ -1245,19 +1244,19 @@ public:
 void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
 {
     const uint64_t pobj = reinterpret_cast<uint64_t>(self->BaseRef.spBaseObj.m_pObject);
-    if (!(pobj == 0)) {
+    if (pobj != 0) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
-        if (!(atomicValue171 != 0)) {
+        if (atomicValue171 == 0) {
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
-        NiAVObject* value341 = self->BaseRef.spBaseObj.m_pObject;
-        if (!(value341 == 0)) {
+        NiAVObject* oldBaseObj = self->BaseRef.spBaseObj.m_pObject;
+        if (oldBaseObj != 0) {
             self->BaseRef.spBaseObj.m_pObject = nullptr;
-            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
-            if (!(atomicValue491 != 0)) {
-                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
-                reinterpret_cast<DispatchInterface_3a*>(value341)->DeleteThis();
+            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseObj)->value));
+            if (atomicValue491 == 0) {
+                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(oldBaseObj);
+                reinterpret_cast<DispatchInterface_3a*>(oldBaseObj)->DeleteThis();
             }
         }
     }
@@ -1487,7 +1486,7 @@ const NiMatrix3* BSFlattenedBoneSmartRef::GetWorldRotate() const
 
 // @f4 0x14284c1d0  bsshader/shaders/BSParticleShaderProperty.h:118
 // The object this accessor reads from; the byte it returns sits at 0x70.
-struct Rec {
+struct BSParticleShaderProperty {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
     uint64_t m_kName;   // 0x10
@@ -1505,7 +1504,7 @@ struct Rec {
     uint8_t bWorldspace;    // 0x70
 };
 
-uint8_t BSParticleShaderProperty_GetWorldSpace(Rec* self)
+uint8_t BSParticleShaderProperty_GetWorldSpace(BSParticleShaderProperty* self)
 {
     return self->bWorldspace;
 }
@@ -1689,7 +1688,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter
 
 // @f4 0x142c09570
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSParticleShaderEmitter()
 {

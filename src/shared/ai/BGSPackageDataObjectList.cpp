@@ -410,9 +410,9 @@ public:
 
 bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, layout::TESObjectREFR* apRef)
 {
-    TESBoundObject* value2 = apRef->data.pObjectReference;
+    TESBoundObject* objectReference = apRef->data.pObjectReference;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->GetObjectA();
-    return reinterpret_cast<uint64_t>(value2) == callResult1;
+    return reinterpret_cast<uint64_t>(objectReference) == callResult1;
 }
 
 // @f4 0x1406ae8a0  shared/ai/BGSPackageDataObjectList.cpp:267
@@ -760,14 +760,14 @@ namespace ns_ObjectListItem_LoadGame {
 class TESBoundObject : public TESForm {
 };
 
-struct SaveStream;
-void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(SaveStream* stream, void* header);
-void BGSLoadGameBuffer_LoadFormID(SaveStream* stream, uint32_t* formID);
+struct BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* stream, void* header);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* stream, uint32_t* formID);
 TESForm* TESForm_GetFormByNumericID(uint32_t formID);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* value, uint32_t size, uint32_t alignment);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* value, uint32_t size, uint32_t alignment);
 
 struct ObjectListItem {
-    void ObjectListItem_LoadGame(SaveStream* stream);
+    void ObjectListItem_LoadGame(BGSLoadFormBuffer* stream);
 
     uint64_t unk00;
     uint8_t header[8];
@@ -776,7 +776,7 @@ struct ObjectListItem {
 };
 
 // Loads the object reference and its four values from a save.
-void ObjectListItem::ObjectListItem_LoadGame(SaveStream* apLoadGameBuffer) {
+void ObjectListItem::ObjectListItem_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer) {
     BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, header);
     {
         uint32_t formID = 0;
@@ -1387,7 +1387,7 @@ void BGSPackageDataObjectList::Randomize()
 
 // @f4 0x1406af6c0  shared/ai/BGSPackageDataObjectList.cpp:701
 namespace ns_BGSPackageDataObjectList_SaveGame {
-struct SaveBuffer;
+struct BGSSaveFormBuffer;
 
 // Package data value; slot 7 writes it to a save buffer.
 class ObjectListItem
@@ -1400,7 +1400,7 @@ public:
     virtual void GetRefOrContainer();
     virtual void GetObjectA();
     virtual void GetAcquireType();
-    virtual void SaveGame(SaveBuffer* buffer);
+    virtual void SaveGame(BGSSaveFormBuffer* buffer);
 
     uint8_t valueData[0x20];
 };
@@ -1425,12 +1425,12 @@ struct BGSPackageDataObjectList
     uint8_t headerData[0x18];
     ObjectListArray entries;  // 0x18
 
-    void BGSPackageDataObjectList_SaveGame(SaveBuffer* buffer);
+    void BGSPackageDataObjectList_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
-void BGSSaveGameBuffer_SaveVariableSizedValue(SaveBuffer* buffer, uint32_t count);
+void BGSSaveGameBuffer_SaveVariableSizedValue(BGSSaveFormBuffer* buffer, uint32_t count);
 // Writes the entry count, then each entry's value.
-void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(SaveBuffer* apSaveGameBuffer)
+void BGSPackageDataObjectList::BGSPackageDataObjectList_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const ObjectListArray* list = &entries;
     uint32_t saveGameArrayCount = list ? entries.count() : 0;
@@ -2160,17 +2160,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem* self)
 
 {
-  uint64_t *value1;
   uint64_t value2;
 
-  value1 = (uint64_t *)self->pBuffer;
-  if (value1 != (uint64_t *)0x0) {
+  uint64_t *value1 = (uint64_t *)self->pBuffer;
+  if (value1 != nullptr) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         (*reinterpret_cast<const StoredCallback1*>(*value1))((uint64_t)(value1), (uint64_t)(0));
-        value1 = value1 + 6;
-        value2 = value2 - 1;
+        value1 += 6;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -2178,7 +2177,6 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem*
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor
 
@@ -2702,7 +2700,7 @@ void init_kPackageDataObjectListTypeName()
 // @f4 0x142bb85f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2717,7 +2715,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb8690
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2727,7 +2725,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb86a0
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_BGSPackageDataObjectList {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2737,7 +2735,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bb86b0
 namespace ns_atexit_autoRegBGSPackageDataObjectList {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'autoRegBGSPackageDataObjectList'
 
 extern char IBSTCreator_IPackageData_vftable;
 extern void* autoRegBGSPackageDataObjectList;
@@ -2750,7 +2748,7 @@ void atexit_autoRegBGSPackageDataObjectList()
 
 // @f4 0x142bb86c0
 namespace ns_atexit_kPackageDataObjectListTypeName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'kPackageDataObjectListTypeName'
 
 extern char kPackageDataObjectListTypeName;
 void BSFixedString_dtor(void *object);

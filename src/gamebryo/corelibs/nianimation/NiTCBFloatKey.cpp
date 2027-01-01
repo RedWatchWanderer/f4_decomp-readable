@@ -222,7 +222,7 @@ void NiTCBFloatKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 
 // @f4 0x141c52670  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:67
 namespace ns_NiTCBFloatKey_Copy {
-// Same code as 0x142433c40 (matched). Original name unknown.
+// Same code as 0x142433c40 (matched). Original: NiTCBFloatKey::Copy
 
 struct DataBlock7
 {
@@ -373,18 +373,18 @@ void NiTCBFloatKey::CalculateDVals(NiTCBFloatKey& result, float fValSub1, float 
                                    float fNextLen)
 {
     float diff1 = result.GetValue() - fValSub1;
-    float toNext = fValPlus1 - result.GetValue();
+    float diff2 = fValPlus1 - result.GetValue();
 
-    float continuityMore = 1.0f + result.GetContinuity();
-    float continuityLess = 1.0f - result.GetContinuity();
+    float opc = 1.0f + result.GetContinuity();
+    float omc = 1.0f - result.GetContinuity();
     float opb = 1.0f + result.GetBias();
     float omb = 1.0f - result.GetBias();
     float homt = 0.5f * (1.0f - result.GetTension());
-    float homtopc = homt * continuityMore;
-    float homtomc = homt * continuityLess;
+    float homtopc = homt * opc;
+    float homtomc = homt * omc;
 
-    result.m_fDS = (homtomc * opb) * diff1 + (homtopc * omb) * toNext;
-    result.m_fDD = (homtopc * opb) * diff1 + (homtomc * omb) * toNext;
+    result.m_fDS = (homtomc * opb) * diff1 + (homtopc * omb) * diff2;
+    result.m_fDD = (homtopc * opb) * diff1 + (homtomc * omb) * diff2;
 
     // scaled for the time spans on either side
     float scale = 2.0f / (fPreLen + fNextLen);

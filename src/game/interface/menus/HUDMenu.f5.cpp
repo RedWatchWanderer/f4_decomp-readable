@@ -46,7 +46,7 @@ extern "C" uint8_t fUIPowerArmorGeometry_TranslateZ[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'fUIPowerArmorGeometry_TranslateZ'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

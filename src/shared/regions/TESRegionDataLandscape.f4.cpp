@@ -8,9 +8,19 @@
 
 // @f4 0x14028cd30  shared/regions/TESRegionDataLandscape.cpp:36
 namespace ns_TESRegionDataLandscape_ctor_2 {
+class MemoryManager;
 uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
+class MemoryManager {
+    friend uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *a1);
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
 extern uint8_t TESRegionDataLandscape_vftable;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 uint64_t TESTexture_ctor(uint8_t *);
 uint8_t TESRegionData_ctor_2(uint8_t *, uint8_t *);
@@ -25,18 +35,16 @@ public:
 };
 uint8_t * TESRegionDataLandscape_ctor_2(uint8_t *self,uint8_t *aData)
 {
-    int64_t pCanopyShadowTexture2;
-    uint8_t *this_00;
-    uint64_t v3;
-    char *v4;
-
     TESRegionData_ctor_2(self,aData);
     *(uint8_t ***)self = (uint8_t **)(&TESRegionDataLandscape_vftable);
-    this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false)));
-    v3 = 0;
-    *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != (uint8_t *)0x0 ? TESTexture_ctor(this_00) : v3);
-    v4 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(aData + 0x10) + 8)))->QString()));
-    pCanopyShadowTexture2 = *(int64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+    uint64_t v3 = 0;
+    *(uint64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture = (this_00 != nullptr ? TESTexture_ctor(this_00) : v3);
+    char *v4 = ((char *)(((BSFixedString *)((uint8_t *)(*(int64_t *)(aData + 0x10) + 8)))->QString()));
+    int64_t pCanopyShadowTexture2 = *(int64_t *)&((fields::TESRegionDataLandscape *)self)->pCanopyShadowTexture;
     MemoryContextScope ctx0(0x62);
     BSFixedString_operator_shl((uint8_t *)(pCanopyShadowTexture2 + 8),v4);
     return self;

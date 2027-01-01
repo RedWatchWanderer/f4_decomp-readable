@@ -279,7 +279,7 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     __int64 v1027;
     unsigned int v1028;
     __int64 v1029;
-    unsigned int v1030;
+    unsigned int level;
     __int64 v1031;
     __int64 v1032;
     unsigned char perkRank;
@@ -302,69 +302,69 @@ int PipboyPerksData_ProcessEvent(__int64 self, __int64 evt)
     __int64 v1101;
     __int64 v1115;
     unsigned int v1132;
-    v1009 = (unsigned int)((int)(*(int*)hPlayer));
-    v1010 = (__int64)((__int64)(evt));
-    v1011 = (__int64)((__int64)(self));
+    v1009 = (unsigned int)(*(int*)hPlayer);
+    v1010 = evt;
+    v1011 = self;
     __int64 v1096;
-    if ((int)*(int*)((char*)((__int64)(evt)) + 4) == (int)(v1009)) {
-        v1012 = (__int64)((__int64)(self) + (__int64)(-152));
-        PipboyDataGroup_LockDataGroup((__int64)(v1012));
-        v1026 = (__int64)(*(__int64*)((char*)(v1010) + 8));
-        v1027 = (unsigned int)((unsigned int)0);
-        v1028 = (unsigned int)((unsigned int)(v1027));
+    if (*(int*)((char*)(evt) + 4) == (int)(v1009)) {
+        v1012 = self + (__int64)(-152);
+        PipboyDataGroup_LockDataGroup(v1012);
+        v1026 = *(__int64*)((char*)(v1010) + 8);
+        v1027 = (unsigned int)0;
+        v1028 = (unsigned int)(v1027);
         auto t1 = v1026 != (__int64)0 ? ((BGSPerk*)v1026)->pNextPerk : v1027;
-        v1029 = (__int64)(t1);
+        v1029 = t1;
         if (v1029 != (__int64)0) {
-            v1030 = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
+            level = (unsigned int)(((BGSPerk*)v1026)->Data_cLevel);
             do {
-                if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(v1030))) goto LCopy;
-                v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
+                if ((signed char)*(unsigned char*)((char*)(v1029) + 89) <= (signed char)((unsigned char)(level))) goto LCopy;
+                v1029 = *(__int64*)((char*)(v1029) + 128);
             } while (v1029 != (__int64)0);
         }
-        v1031 = (__int64)((__int64)(*(__int64*)pPlayer));
-        v1032 = (__int64)(v1026);
-        perkRank = (unsigned char)Actor_GetPerkRank((__int64)(v1031), (__int64)(v1032));
+        v1031 = *(__int64*)pPlayer;
+        v1032 = v1026;
+        perkRank = Actor_GetPerkRank(v1031, v1032);
         v1046 = (unsigned int)(perkRank);
         LocalL:;
-        v1047 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-        size = (int)PipboyArray_GetSize((__int64)(v1047));
+        v1047 = *(__int64*)((char*)(v1011) + 8);
+        size = PipboyArray_GetSize(v1047);
         if (size == (unsigned int)0) goto L140c337e9;
         do {
-            v1063 = (__int64)(*(__int64*)((char*)(v1011) + 16));
-            v1064 = (unsigned int)((unsigned int)(v1027));
-            if ((__int64)*(__int64*)((char*)(v1063) + (v1064)*8) == v1026) goto LType;
-            v1065 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-            v1027 = (unsigned int)((unsigned int)(v1027) + (unsigned int)1);
-            size2 = (int)PipboyArray_GetSize((__int64)(v1065));
+            v1063 = *(__int64*)((char*)(v1011) + 16);
+            v1064 = (unsigned int)(v1027);
+            if (*(__int64*)((char*)(v1063) + (v1064)*8) == v1026) goto LType;
+            v1065 = *(__int64*)((char*)(v1011) + 8);
+            v1027 = (unsigned int)(v1027) + (unsigned int)1;
+            size2 = PipboyArray_GetSize(v1065);
         } while ((unsigned int)(v1027) < size2);
         goto L140c337e9;
         LCopy:;
-        v1026 = (__int64)(v1029);
-        v1046 = (unsigned int)((unsigned int)(v1027));
-        v1079 = (__int64)(v1029);
+        v1026 = v1029;
+        v1046 = (unsigned int)(v1027);
+        v1079 = v1029;
         do {
-            v1080 = (__int64)((__int64)(*(__int64*)pPlayer));
-            v1081 = (__int64)(v1029);
-            v1028 = (unsigned int)(v1028 + (unsigned int)1);
-            perkRank2 = (unsigned char)Actor_GetPerkRank((__int64)(v1080), (__int64)(v1081));
-            v1029 = (__int64)(*(__int64*)((char*)(v1029) + 128));
-            v1046 = (unsigned int)((perkRank2 != (unsigned char)0) ? v1028 : v1046);
+            v1080 = *(__int64*)pPlayer;
+            v1081 = v1029;
+            v1028 = v1028 + (unsigned int)1;
+            perkRank2 = Actor_GetPerkRank(v1080, v1081);
+            v1029 = *(__int64*)((char*)(v1029) + 128);
+            v1046 = (perkRank2 != (unsigned char)0) ? v1028 : v1046;
         } while (v1029 != v1079);
         goto LocalL;
         LType:;
-        v1096 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-        v1097 = (unsigned int)((unsigned int)(v1027));
-        v1098 = (__int64)(v1011 + (__int64)(-152));
-        v1099 = (__int64)(*(__int64*)((char*)(v1096) + 24));
-        v1100 = (unsigned int)(v1046);
-        v1101 = (__int64)(*(__int64*)((char*)(v1099) + (v1097)*8));
-        PipboyPerksData_UpdatePerkChainRank((__int64)(v1098), (__int64)(v1101), (int)((int)(v1100)));
+        v1096 = *(__int64*)((char*)(v1011) + 8);
+        v1097 = (unsigned int)(v1027);
+        v1098 = v1011 + (__int64)(-152);
+        v1099 = *(__int64*)((char*)(v1096) + 24);
+        v1100 = v1046;
+        v1101 = *(__int64*)((char*)(v1099) + (v1097)*8);
+        PipboyPerksData_UpdatePerkChainRank(v1098, v1101, (int)(v1100));
         L140c337e9:;
-        v1115 = (__int64)(v1011 + (__int64)(-152));
-        PipboyDataGroup_UnlockDataGroup((__int64)(v1115));
+        v1115 = v1011 + (__int64)(-152);
+        PipboyDataGroup_UnlockDataGroup(v1115);
     }
-    v1132 = (unsigned int)((unsigned int)0);
-    return (int)((int)(v1132));
+    v1132 = (unsigned int)0;
+    return (int)(v1132);
 }
 }   // namespace ns_PipboyPerksData_ProcessEvent
 
@@ -1545,7 +1545,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a91d80  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1846,7 +1846,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd3b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData()
 {
@@ -1854,7 +1854,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerks
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyPerksData
 
 // @f4 0x142bd3b90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksData()
 {
@@ -1862,7 +1862,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyPerksD
 
 // @f4 0x142bd3ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData()
 {
@@ -1871,7 +1871,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyPerksData()
 
 // @f4 0x142bd3bb0
 namespace ns_atexit_PipboyPerksData_PerkChainClipKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainClipKeySC'
 
 extern char PipboyPerksData_PerkChainClipKeySC;
 void BSFixedString_dtor(void *object);
@@ -1881,7 +1881,7 @@ void atexit_PipboyPerksData_PerkChainClipKeySC() { BSFixedString_dtor(&PipboyPer
 
 // @f4 0x142bd3bc0
 namespace ns_atexit_PipboyPerksData_PerkChainListVisibilityKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainListVisibilityKeySC'
 
 extern char PipboyPerksData_PerkChainListVisibilityKeySC;
 void BSFixedString_dtor(void *object);
@@ -1891,7 +1891,7 @@ void atexit_PipboyPerksData_PerkChainListVisibilityKeySC() { BSFixedString_dtor(
 
 // @f4 0x142bd3bd0
 namespace ns_atexit_PipboyPerksData_PerkChainMaxRankKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainMaxRankKeySC'
 
 extern char PipboyPerksData_PerkChainMaxRankKeySC;
 void BSFixedString_dtor(void *object);
@@ -1901,7 +1901,7 @@ void atexit_PipboyPerksData_PerkChainMaxRankKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3be0
 namespace ns_atexit_PipboyPerksData_PerkChainNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainNameKeySC'
 
 extern char PipboyPerksData_PerkChainNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -1911,7 +1911,7 @@ void atexit_PipboyPerksData_PerkChainNameKeySC() { BSFixedString_dtor(&PipboyPer
 
 // @f4 0x142bd3bf0
 namespace ns_atexit_PipboyPerksData_PerkChainPerksKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainPerksKeySC'
 
 extern char PipboyPerksData_PerkChainPerksKeySC;
 void BSFixedString_dtor(void *object);
@@ -1921,7 +1921,7 @@ void atexit_PipboyPerksData_PerkChainPerksKeySC() { BSFixedString_dtor(&PipboyPe
 
 // @f4 0x142bd3c00
 namespace ns_atexit_PipboyPerksData_PerkChainRankKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainRankKeySC'
 
 extern char PipboyPerksData_PerkChainRankKeySC;
 void BSFixedString_dtor(void *object);
@@ -1930,7 +1930,7 @@ void atexit_PipboyPerksData_PerkChainRankKeySC() { BSFixedString_dtor(&PipboyPer
 }   // namespace ns_atexit_PipboyPerksData_PerkChainRankKeySC
 
 // @f4 0x142bd3c10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkChainSWFFileKeySC'
 
 extern char PipboyPerksData_PerkChainSWFFileKeySC;
 void BSFixedString_dtor(void *object);
@@ -1939,7 +1939,7 @@ void atexit_PipboyPerksData_PerkChainSWFFileKeySC() { BSFixedString_dtor(&Pipboy
 
 // @f4 0x142bd3c20
 namespace ns_atexit_PipboyPerksData_PerkDescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyPerksData::PerkDescriptionKeySC'
 
 extern char PipboyPerksData_PerkDescriptionKeySC;
 void BSFixedString_dtor(void *object);

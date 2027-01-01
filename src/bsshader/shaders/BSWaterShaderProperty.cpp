@@ -146,22 +146,20 @@ void ScrapHeap_Deallocate(uint64_t, uint64_t);
 void BSWaterShaderProperty_LinkObject(int64_t self)
 
 {
-  uint64_t *pMaterial2;
   uint64_t threadScrapHeap;
 
   BSShaderProperty_LinkObject();
-  pMaterial2 = *(uint64_t * *)&((fields::BSWaterShaderProperty *)self)->pMaterial;
+  uint64_t *pMaterial2 = *(uint64_t * *)&((fields::BSWaterShaderProperty *)self)->pMaterial;
   *(uint64_t *)&((fields::BSWaterShaderProperty *)self)->pMaterial = 0;
   BSShaderProperty_SetMaterial((uint64_t)(self),(uint64_t)(pMaterial2),(uint64_t)(0));
-  if (pMaterial2 != (uint64_t *)0x0) {
+  if (pMaterial2 != nullptr) {
     reinterpret_cast<BSShaderMaterial*>(pMaterial2)->~BSShaderMaterial();
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(threadScrapHeap),(uint64_t)(pMaterial2));
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(pMaterial2));
   }
-  return;
 }
 }   // namespace ns_BSWaterShaderProperty_LinkObject
 
@@ -280,7 +278,6 @@ void NiObjectNET_PostLinkObject();
 void BSWaterShaderProperty_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x142831a80  bsshader/shaders/BSWaterShaderProperty.cpp:122
@@ -440,7 +437,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 {
     if (!BSWaterShaderProperty_bEnabled)
         return 0;
-    if ((uint32_t)(auiRenderMode - 13) <= 4)
+    if ((auiRenderMode - 13) <= 4)
         return 0;
     if (BSShaderAccumulator_bSimpleWaterMode)
         return BSWaterShaderProperty_GetSimpleRenderPassArray(this, apGeom, auiRenderMode, apAccumulator);
@@ -469,7 +466,7 @@ RenderPassArray* BSWaterShaderProperty::GetRenderPasses(BSGeometry* apGeom, unsi
 
     BSShaderPropertyLightData* data = pFadeNode->GetLightData();
     uint32_t key = (auiRenderMode << 8) | (data ? data->uiShadowAccumFlags : 0);
-    if (!((kRenderPassList.pPassList && pFadeNode->GetLightData()->uiLightListChanged < uiLastAccumTime && !(pFadeNode->GetLightData()->uiShadowAccumFlags > 0) && iLastRenderPassState == key)))
+    if (!(kRenderPassList.pPassList && pFadeNode->GetLightData()->uiLightListChanged < uiLastAccumTime && !(pFadeNode->GetLightData()->uiShadowAccumFlags > 0) && iLastRenderPassState == key))
     {
     iLastRenderPassState = key;
     BSShaderProperty_ClearRenderPasses(this);
@@ -910,17 +907,17 @@ void BSWaterShaderProperty_ClearUnusedMaterialValues(uint64_t self)
     const uint64_t pwaterMat = *reinterpret_cast<const uint64_t*>(self + 0x58);
     if (!((value101 & 0x40) > 0)) {
         const uint64_t value231 = *reinterpret_cast<const uint64_t*>(pwaterMat + 0x38);
-        if (!(value231 == 0)) {
+        if (value231 != 0) {
             *reinterpret_cast<uint64_t*>(pwaterMat + 0x38) = 0;
             const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-            if (!(atomicValue401 != 0)) {
+            if (atomicValue401 == 0) {
                 const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
                 reinterpret_cast<DispatchInterface_31*>(value231)->Invoke();
             }
         }
     }
-    const uint32_t value521 = *reinterpret_cast<const uint32_t*>(self + 0x70);
-    if (!((value521 & 0x1000) > 0)) {
+    const uint32_t waterFlags = *reinterpret_cast<const uint32_t*>(self + 0x70);
+    if (!((waterFlags & 0x1000) > 0)) {
         *reinterpret_cast<uint8_t*>(pwaterMat + 0x160) = 0;
     }
 }
@@ -956,13 +953,12 @@ void BSWaterShaderProperty_DoClearRenderPasses(BSWaterShaderProperty* apThis)
 }   // namespace ns_BSWaterShaderProperty_DoClearRenderPasses
 
 // @f4 0x1428324f0  bsshader/shaders/BSWaterShaderProperty.cpp:28
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSWaterShaderProperty::Create
 void BSWaterShaderProperty_CreateObject();
 
 void CreateNS_BSWaterShaderProperty_Create(void)
 {
     BSWaterShaderProperty_CreateObject();
-    return;
 }
 
 // @f4 0x142832500

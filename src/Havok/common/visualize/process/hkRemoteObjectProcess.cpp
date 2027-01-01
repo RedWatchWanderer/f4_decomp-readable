@@ -12,13 +12,13 @@
 #include "shared/hkObj.h"
 
 // @f4 0x141a8eff0  Havok/common/visualize/process/hkRemoteObjectProcess.cpp:18
-struct CallbackHolder
+struct hkRemoteObjectClientSideListener
 {
     uint64_t unk00;
     void (*m_sendFunc)(void* arg);
 };
 
-void hkRemoteObjectClientSideListener_sendObject(CallbackHolder* holder, void* arg)
+void hkRemoteObjectClientSideListener_sendObject(hkRemoteObjectClientSideListener* holder, void* arg)
 {
     if (holder->m_sendFunc != 0)
         holder->m_sendFunc(arg);
@@ -241,9 +241,7 @@ extern uint64_t hkRemoteObjectProcess_ctor(uint64_t);
 
 int64_t hkRemoteObjectProcess_create(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x50);
   if (value1 != 0) {
     value1 = hkRemoteObjectProcess_ctor((uint64_t)(value1));
@@ -302,7 +300,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a8f570  Havok/common/visualize/process/hkRemoteObjectProcess.h:64
 namespace ns_hkRemoteObjectProcess_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

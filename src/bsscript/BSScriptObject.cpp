@@ -321,8 +321,7 @@ uint64_t BSScript_Object_PreSave(Object* self, uint64_t akSaveLoadInterface)
     if ((value721 & 1) == 0) {
         return callResult671;
     } else {
-        ObjectTypeInfo* value771 = self->pType.pPtr;
-        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(value771);
+        const uint64_t callResult811 = BSScript_ObjectTypeInfo_GetVariableCount(self->pType.pPtr);
         if (static_cast<uint32_t>(callResult811) == 0) {
             return callResult811;
         } else {
@@ -869,21 +868,20 @@ void BSScript_Object_Reset(uint32_t *self,unsigned int auiRemainingPropsToInit)
   uint64_t value3;
 
   if ((*self & 1) != 0) {
-    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount((uint64_t)(*(uint64_t *)(self + 2))));
+    variableCount = (uint32_t)(BSScript_ObjectTypeInfo_GetVariableCount(*(uint64_t *)(self + 2)));
     if (variableCount != 0) {
       value3 = (uint64_t)variableCount;
       value2 = self + 0xc;
       do {
         BSScript_Variable_Cleanup((uint64_t)(value2));
-        value2 = value2 + 4;
-        value3 = value3 - 1;
+        value2 += 4;
+        --value3;
       } while (value3 != 0);
     }
-    *self = *self & 0xfffffffc;
+    *self &= 0xfffffffc;
   }
   BSScript_Object_Construct((uint64_t)(self));
   *self = *self & 7 | auiRemainingPropsToInit * 8;
-  return;
 }
 }   // namespace ns_BSScript_Object_Reset
 
@@ -997,8 +995,7 @@ void BSScript_Object_ClearCircularRefsToSelf(uint64_t self)
     if ((value61 & 1) == 0) {
         return;
     } else {
-        const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(value141);
+        const uint64_t callResult181 = BSScript_ObjectTypeInfo_GetVariableCount(*reinterpret_cast<const uint64_t*>(self + 0x8));
         if (static_cast<uint32_t>(callResult181) == 0) {
             return;
         } else {
@@ -1326,7 +1323,7 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);
-    BSScript_ObjectTypeInfo_GetNameForVariable((void*)*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->curVar);
+    BSScript_ObjectTypeInfo_GetNameForVariable(*(void**)((uint8_t*)*(void**)apArg1 + 8), &varName, apArg1->curVar);
     void* zero = 0;
     *(void**)((uint8_t*)&buffer + 0x400) = zero;
     *(int*)((uint8_t*)&buffer + 0x408) = 0;
@@ -1388,8 +1385,8 @@ struct ScriptArrayCallbackImpl_c4dfd8b8 {
 void ThreadScrapFunction_c4dfd8b8_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
-    function->impl = new (block) ScriptArrayCallbackImpl_c4dfd8b8(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_c4dfd8b8));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_c4dfd8b8(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_c4dfd8b8
 
@@ -2250,7 +2247,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject()
 
 // @f4 0x142c071c0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2260,7 +2257,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptObject() { BSFixedString
 
 // @f4 0x142c071d0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2270,7 +2267,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptObject() { BSFixedString
 
 // @f4 0x142c071e0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2280,7 +2277,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptObject() { BSFixedString_dt
 
 // @f4 0x142c071f0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);
@@ -2290,7 +2287,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptObject() { BSFixedString_d
 
 // @f4 0x142c07200
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptObject;
 void BSFixedString_dtor(void *object);

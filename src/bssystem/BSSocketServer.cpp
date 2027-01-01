@@ -43,12 +43,9 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
     uint64_t l58[3];
     uint64_t l40[7];
     uint64_t h8;
-    uint64_t r0;
-    uint64_t t1;
-    uint64_t r2;
-    r0 = socket(0x17, 1, 6);
-    *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket = r0;
-    *(uint64_t*)(l40) = (uint64_t)0;
+    uint64_t r0 = socket(0x17, 1, 6);
+    *&((fields::BSSocketServer *)self)->ServerSocket = r0;
+    *l40 = (uint64_t)0;
     *(uint64_t*)((uint8_t*)l40 + 0x8) = (uint64_t)0;
     *(uint32_t*)((uint8_t*)l40 + 0x4) = 0x17;
     *(uint32_t*)((uint8_t*)l40 + 0x8) = 1;
@@ -60,23 +57,23 @@ void BSSocketServer_Connect(uint8_t* self, uint32_t auiPort)
     *(uint64_t*)((uint8_t*)l40 + 0x28) = (uint64_t)0;
     _itow_s(auiPort, ((uint8_t*)l58), 0xa, 0xa);
     GetAddrInfoW(0, ((uint8_t*)l58), ((uint8_t*)l40), (uint8_t*)&h8);
-    bind(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, *(uint64_t*)((uint8_t*)(uint8_t*)h8 + 0x20), *(uint32_t*)((uint8_t*)(uint8_t*)h8 + 0x10));
+    bind(*&((fields::BSSocketServer *)self)->ServerSocket, *(uint64_t*)((uint8_t*)h8 + 0x20), *(uint32_t*)((uint8_t*)h8 + 0x10));
     FreeAddrInfoW(h8);
-    listen(*(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket, 1);
-    t1 = *(uint64_t *)&((fields::BSSocketServer *)self)->ServerSocket;
-    r2 = accept(t1, 0, 0);
-    *(uint64_t *)&((fields::BSSocketServer *)self)->Socket = r2;
+    listen(*&((fields::BSSocketServer *)self)->ServerSocket, 1);
+    uint64_t t1 = *&((fields::BSSocketServer *)self)->ServerSocket;
+    uint64_t r2 = accept(t1, 0, 0);
+    *&((fields::BSSocketServer *)self)->Socket = r2;
 }
 }   // namespace ns_BSSocketServer_Connect
 
 // @f4 0x1429719d0  bssystem/BSSocketServer.cpp:30
-struct Connection {
+struct BSSocketServer {
     char pad00[0x10];
     SOCKET ServerSocket;  // 10
 };
 
 // Shuts down both directions of the connection's socket.
-void BSSocketServer_DoDisconnect(Connection* connection)
+void BSSocketServer_DoDisconnect(BSSocketServer* connection)
 {
     shutdown(connection->ServerSocket, SD_BOTH);
 }

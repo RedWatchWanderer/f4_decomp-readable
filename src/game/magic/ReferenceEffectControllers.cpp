@@ -739,9 +739,7 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool OwnedController_EffectShouldFaceTarget(OwnedController* self)
 {
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    uint32_t value2 = self->hFacingTarget.iBits;
-    bool value3 = value2 != value1;
+    bool value3 = self->hFacingTarget.iBits != BSUntypedPointerHandle_21_5_hNull;
     return value3;
 }
 }   // namespace ns_OwnedController_EffectShouldFaceTarget
@@ -782,15 +780,15 @@ bool OwnedController_GetManagerHandlesSaveLoad(const OwnedController*)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* OwnedController_GetAttachRoot(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 == 0) {
-        char* result3 = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
-        if (result3 != 0) {
-            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(result3)->Get3D());
+    char* attachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    if (attachRootOverride == 0) {
+        char* targetReference = reinterpret_cast<char*>(reinterpret_cast<OwnedController*>(self)->GetTargetReference());
+        if (targetReference != 0) {
+            return reinterpret_cast<char*>(reinterpret_cast<TESObjectREFR*>(targetReference)->Get3D());
         }
-        return result3;
+        return targetReference;
     }
-    return value1;
+    return attachRootOverride;
 }
 
 // @f4 0x140c7d3a0  game/magic/ReferenceEffectControllers.cpp:250
@@ -940,7 +938,7 @@ OwnedCameraEffectController::OwnedCameraEffectController(BGSArtObject* apArt, bo
     *(uint32_t*)((uint8_t*)base + 0x20) = value;
     OwnedController_UpdateAttachRootOverride(base);
     base->vtable = &OwnedCameraEffectController_vftable;
-    *(uint8_t*)((uint8_t*)base + 0x28) = inherit;
+    *((uint8_t*)base + 0x28) = inherit;
 }
 }   // namespace ns_OwnedCameraEffectController_ctor
 
@@ -1007,15 +1005,15 @@ void OwnedCameraEffectController_LoadGame(char* self, char* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, (self + 0x28), 1, 1);
     OwnedController_LoadGame(self, apLoadGameBuffer);
-    char* value3 = Main_spWeatherRoot;
-    char* value4 = *reinterpret_cast<char**>((self + 0x18));
-    if (value4 != value3) {
-        if (value3 != 0) {
-            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
+    char* weatherRoot = Main_spWeatherRoot;
+    char* oldAttachRootOverride = *reinterpret_cast<char**>((self + 0x18));
+    if (oldAttachRootOverride != weatherRoot) {
+        if (weatherRoot != 0) {
+            long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((weatherRoot + 0x8)));
         }
-        *reinterpret_cast<char**>((self + 0x18)) = value3;
-        if (value4 != 0) {
-            reinterpret_cast<NiRefObject*>(value4)->DecRefCount();
+        *reinterpret_cast<char**>((self + 0x18)) = weatherRoot;
+        if (oldAttachRootOverride != 0) {
+            reinterpret_cast<NiRefObject*>(oldAttachRootOverride)->DecRefCount();
         }
     }
 }
@@ -1051,7 +1049,7 @@ struct Handle {
 extern Handle BSUntypedPointerHandle_21_5_hNull;
 void BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(Handle* handle, TESObjectREFR* target);
 
-// An object holding a handle at +0x1c.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActiveEffectReferenceEffectController {
     char unknown000[0x1c];
     Handle hTarget;
@@ -1075,7 +1073,7 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 
 // @f4 0x140c7d7e0  game/magic/ReferenceEffectControllers.cpp:425
 namespace ns_ActiveEffectReferenceEffectController_HandleEvent {
-// ActiveEffectReferenceEffectController_HandleEvent: calls virtual function 16 of the object held at +0x08.
+// ActiveEffectReferenceEffectController_HandleEvent: calls HandleEvent of the object held at +0x08.
 // src: reasoned (name unknown)
 class ActiveEffect {
 public:
@@ -1142,12 +1140,12 @@ uint64_t EffectSetting_IsHitEffectArtScaleOverridden(uint64_t);
 
 float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReferenceEffectController* self)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pEffect);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x84);
-    if (!((static_cast<uint8_t>((value2 >> 12)) & 1) == 0)) {
-        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(value1));
+    const uint64_t effect = reinterpret_cast<uint64_t>(self->pEffect);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effect + 0x84);
+    if ((static_cast<uint8_t>((flags >> 12)) & 1) != 0) {
+        const uint64_t callResult1 = reinterpret_cast<uint64_t>(ActiveEffect_QEffectSetting(effect));
         const uint64_t callResult2 = EffectSetting_IsHitEffectArtScaleOverridden(callResult1);
-        if (!(static_cast<uint8_t>(callResult2) != 0)) {
+        if (static_cast<uint8_t>(callResult2) == 0) {
             const uint64_t value5 = reinterpret_cast<uint64_t>(self->pEffect);
             layout::EffectSetting* callResult3 = ActiveEffect_QEffectSetting(value5);
             const float value7 = callResult3->data.fDualCastScale;
@@ -1163,7 +1161,7 @@ float ActiveEffectReferenceEffectController_GetScale(const ActiveEffectReference
 
 // @f4 0x140c7d870  game/magic/ReferenceEffectControllers.cpp:456
 namespace ns_ActiveEffectReferenceEffectController_SwitchAttachedRoot {
-// ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls virtual function 17 of the object held at +0x08.
+// ActiveEffectReferenceEffectController_SwitchAttachedRoot: calls SwitchAttachedRoot of the object held at +0x08.
 // src: reasoned (name unknown)
 class ActiveEffect {
 public:
@@ -1204,8 +1202,8 @@ void ActiveEffectReferenceEffectController::ActiveEffectReferenceEffectControlle
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* ActiveEffectReferenceEffectController_GetSourcePosition(ActiveEffectReferenceEffectController* self)
 {
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
-    NiNode* value2 = value1->spSourceNode.m_pObject;
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    NiNode* value2 = effect->spSourceNode.m_pObject;
     return (reinterpret_cast<char*>(&value2->m_kWorld.m_Translate));
 }
 
@@ -1461,10 +1459,9 @@ void BSSimpleList_ReferenceEffect_Remove(layout::BSSimpleList_ReferenceEffect*, 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ActiveEffectReferenceEffectController_RemoveHitEffect(ActiveEffectReferenceEffectController* self, uint64_t apHitEffect)
 {
-    uint64_t out1;
-    layout::ActiveEffect* value1 = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
-    out1 = apHitEffect;
-    layout::BSSimpleList_ReferenceEffect* value2 = value1->pHitEffects;
+    layout::ActiveEffect* effect = reinterpret_cast<layout::ActiveEffect*>(self->pEffect);
+    uint64_t out1 = apHitEffect;
+    layout::BSSimpleList_ReferenceEffect* value2 = effect->pHitEffects;
     if (value2 != 0) {
         BSSimpleList_ReferenceEffect_Remove(value2, &out1, 0, 0);
     }
@@ -2303,10 +2300,9 @@ unsigned char WeaponEnchantmentController_IsReadyForAttach(const WeaponEnchantme
 	if (p282)
 	{
 	Result0* r0 = p282->IsNode();
-	Result0* v1 = r0;
-	if (v1)
+	if (r0)
 	{
-	if (v1->u134)
+	if (r0->u134)
 	{
 	return 1;
 	}
@@ -2331,29 +2327,20 @@ extern "C" uint64_t BSShaderUtil_FindBloodDecalGeometry(uint64_t);
 
 void WeaponEnchantmentController_SetAttachRoot(int64_t self)
 {
-  uint32_t u4;
-  uint64_t u9;
-  uint64_t u6;
   uint64_t u8;
-  uint64_t *pu7;
-  int64_t *pl8;
-  int64_t l2;
-  int64_t l10;
   int64_t *pl11;
-  int iFirstPerson;
-  uint64_t *sp;
   uint8_t h8 [8];
   struct { uint8_t m0[8]; uint64_t * m8; } s18;
 
-  u4 = (uint32_t)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource());
-  u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
-  u6 = Actor_GetMagicEquipSlot(u9,u4);
-  pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
-  pl8 = (int64_t *)Actor_GetCurrentWeapon(u9,(uint64_t)(s18.m0),*pu7);
-  iFirstPerson = 1;
-  l2 = *pl8;
-  sp = s18.m8;
-  if (sp != (uint64_t *)0x0) {
+  uint32_t u4 = (uint32_t)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource());
+  uint64_t u9 = *(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget;
+  uint64_t u6 = Actor_GetMagicEquipSlot(u9,u4);
+  uint64_t *pu7 = (uint64_t *)TESObjectREFR_GetEquipIndex(u9,(uint64_t)(h8),u6);
+  int64_t *pl8 = (int64_t *)Actor_GetCurrentWeapon(u9,(uint64_t)(s18.m0),*pu7);
+  int iFirstPerson = 1;
+  int64_t l2 = *pl8;
+  uint64_t *sp = s18.m8;
+  if (sp != nullptr) {
     if (_InterlockedDecrement((long *)(sp + 1)) == 0) {
       (**(code_t **)*sp)(sp,iFirstPerson);
     }
@@ -2362,12 +2349,12 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     return;
   }
   pl8 = *(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget;
-  l10 = pl8[0x60];
+  int64_t l10 = pl8[0x60];
   if ((pl8 != TESObjectREFR_pPlayerRefr) || ((char)((**(code_t **)(*pl8 + 0x470))(pl8)) != '\0')) {
     iFirstPerson = 0;
   }
   *(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson = (uint8_t)iFirstPerson;
-  if ((*(char *)(l2 + 0x2cf) == '\a') || ((int)(reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource()) == 0)) {
+  if ((*(char *)(l2 + 0x2cf) == '\a') || (reinterpret_cast<ActorMagicCaster*>(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pCaster)->GetCastingSource() == 0)) {
     u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetTorchBone(l10,u8);
   }
@@ -2375,7 +2362,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
     u8 = (**(code_t **)(**(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget + 0x508))(*(int64_t * *)&((fields::WeaponEnchantmentController *)self)->pTarget,*(uint8_t *)&((fields::WeaponEnchantmentController *)self)->bFirstPerson);
     pl8 = (int64_t *)AIProcess_GetWeaponBone(l10,*(uint64_t *)&((fields::WeaponEnchantmentController *)self)->pTarget,u8,BGSEquipIndex_DEFAULT);
   }
-  if (pl8 == (int64_t *)0x0) {
+  if (pl8 == nullptr) {
     return;
   }
   l10 = (**(code_t **)(*pl8 + 0x20))(pl8);
@@ -2387,7 +2374,7 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   }
   if ((*(uint8_t *)(*(int64_t *)&((fields::WeaponEnchantmentController *)self)->pShader + 0xeb) & 1) != 0) {
     pl11 = (int64_t *)BSShaderUtil_FindBloodDecalGeometry((uint64_t)(pl8));
-    if (pl11 != (int64_t *)0x0) {
+    if (pl11 != nullptr) {
       pl8 = pl11;
     }
   }
@@ -2396,7 +2383,6 @@ void WeaponEnchantmentController_SetAttachRoot(int64_t self)
   }
   ((int64_t **)self)[5] = pl8;
   ((int64_t **)self)[6] = (int64_t *)(l2);
-  return;
 }
 }   // namespace ns_WeaponEnchantmentController_SetAttachRoot
 
@@ -2434,7 +2420,6 @@ void Sky_GetCurrentEffectArt();
 void SkyEffectController_GetHitEffectArt(void)
 {
     Sky_GetCurrentEffectArt();
-    return;
 }
 
 // @f4 0x140c7e260  game/magic/ReferenceEffectControllers.cpp:855
@@ -2473,7 +2458,6 @@ void Sky_ReferenceEffectRotatesWithCamera();
 void SkyEffectController_EffectRotatesWithCamera(void)
 {
     Sky_ReferenceEffectRotatesWithCamera();
-    return;
 }
 
 // @f4 0x140c7e2a0  game/magic/ReferenceEffectControllers.cpp:840
@@ -3080,7 +3064,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ref
 
 // @f4 0x142bd5e30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers()
 {
@@ -3088,7 +3072,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEf
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffectControllers
 
 // @f4 0x142bd5e40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffectControllers()
 {
@@ -3096,7 +3080,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEff
 
 // @f4 0x142bd5e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectControllers()
 {
@@ -3105,7 +3089,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ReferenceEffectCo
 
 // @f4 0x142bd5e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControllers {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectControllers()
 {
@@ -3114,7 +3098,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffectContr
 
 // @f4 0x142bd5e70
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ReferenceEffectControllers;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

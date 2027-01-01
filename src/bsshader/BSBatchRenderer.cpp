@@ -1206,13 +1206,13 @@ extern unsigned char BSGraphics_gRenderer[];
 void BSBatchRenderer_EndPass()
 {
     const uint64_t value41 = BSBatchRenderer_pLastShader;
-    if (!(value41 == 0)) {
+    if (value41 != 0) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(value41);
         const uint32_t value191 = BSBatchRenderer_uiLastPass;
         reinterpret_cast<BSShader*>(value41)->RestoreTechnique(value191);
     }
     const uint8_t value281 = BSBatchRenderer_bPIXEventStarted;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         BSGraphics_Renderer_PopDebugMarker(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer));
     }
     BSBatchRenderer_pLastShader = static_cast<uint64_t>(0);
@@ -1355,8 +1355,7 @@ void BSBatchRenderer_RenderPassImmediately_Custom(uint64_t apRenderPass)
     const uint64_t pshader = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x8);
     reinterpret_cast<BSShader*>(pshader)->SetupGeometry(apRenderPass);
     const uint64_t callResult2 = BSRenderPass_GetAlphaProperty(apRenderPass);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10);
-    BSShader_SetupGeometryAlphaBlending(pshader, callResult2, value5);
+    BSShader_SetupGeometryAlphaBlending(pshader, callResult2, *reinterpret_cast<const uint64_t*>(apRenderPass + 0x10));
     BSBatchRenderer_Draw(apRenderPass);
     reinterpret_cast<DispatchInterface_4f*>(pshader)->RestoreGeometry(apRenderPass);
 }
@@ -1412,7 +1411,7 @@ struct ActivePassIndexList {
 
 struct IndexHashTable;
 class IndexedHashEntries;
-bool InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
+void InsertHashIndexWithGrowth(IndexHashTable* pTable, unsigned int auiIndex, IndexedHashEntries const* pEntries);
 
 class BSBatchRenderer {
 public:
@@ -2746,22 +2745,22 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
         unsigned int uiSlot = (auiPassEnum + auiGroup) & CommandBufferPasses.uiUnknown14;
         unsigned int uichain = CommandBufferPasses.puiUnknown08[uiSlot];
         unsigned __int64 uikey = (static_cast<unsigned __int64>(auiGroup) << 32) | auiPassEnum;
-        unsigned int uiIndex = 0;
+        unsigned int uiindex = 0;
 
         if ((uichain & 0xffff0000) != 0xffff0000)
         {
-            uiIndex = uichain >> 16;
-            if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
-                pData = CommandBufferPassesA[uiIndex].pUnknown00;
+            uiindex = uichain >> 16;
+            if (CommandBufferPassesA[uiindex].uiUnknown08 == uikey)
+                pData = CommandBufferPassesA[uiindex].pUnknown00;
             while (!pData && (uichain & 0xffff) != 0xffff)
             {
                 uichain = CommandBufferPasses.puiUnknown08[uichain & 0xffff];
-                uiIndex = uichain >> 16;
-                if (CommandBufferPassesA[uiIndex].uiUnknown08 == uikey)
+                uiindex = uichain >> 16;
+                if (CommandBufferPassesA[uiindex].uiUnknown08 == uikey)
                 {
-                    pData = CommandBufferPassesA[uiIndex].pUnknown00;
+                    pData = CommandBufferPassesA[uiindex].pUnknown00;
                     if (!pData)
-                        pData = AllocateCommandBufferPassesData(uiIndex);
+                        pData = AllocateCommandBufferPassesData(uiindex);
                 }
             }
         }
@@ -2776,19 +2775,19 @@ void BSBatchRenderer::UpdateCommandBufferPasses(unsigned int auiGroup, unsigned 
         }
         else
         {
-            uiIndex = CommandBufferPassesA.AddUninitialized();
-            if (uiIndex != 0xffffffff)
+            uiindex = CommandBufferPassesA.AddUninitialized();
+            if (uiindex != 0xffffffff)
             {
                 const CommandBufferPassesDataEntry kEmptyEntry = { 0, 0 };
-                new (&CommandBufferPassesA[uiIndex]) CommandBufferPassesDataEntry(kEmptyEntry);
+                new (&CommandBufferPassesA[uiindex]) CommandBufferPassesDataEntry(kEmptyEntry);
             }
-            pData = AllocateCommandBufferPassesData(uiIndex);
-            CommandBufferPassesA[uiIndex].uiUnknown08 = uikey;
-            rMap.Insert(uiIndex, CommandBufferPassesA);
+            pData = AllocateCommandBufferPassesData(uiindex);
+            CommandBufferPassesA[uiindex].uiUnknown08 = uikey;
+            rMap.Insert(uiindex, CommandBufferPassesA);
         }
 
         if (auiGroup == 0xffffffff && apPassGroup)
-            apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiIndex);
+            apPassGroup->usCommandBufferPasses = static_cast<unsigned short>(uiindex);
     }
 
     if (pData->pCurrentBuffer != &pData->pBuffer[8192])
@@ -3328,6 +3327,10 @@ struct ArrayHeader {
     int32_t unk04;
 };
 
+extern uint64_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(uint64_t*,int*);
+
 void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, uint32_t flags)
 {
     if (flags & 2)
@@ -3347,7 +3350,9 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
         ArrayHeader* header = reinterpret_cast<ArrayHeader*>(data) - 1;
         if (flags & 1)
         {
-            MemoryManager::Instance().Deallocate(header, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(header, false);
         }
         return header;
     }
@@ -3360,7 +3365,9 @@ void* BSBatchRenderer_GeometryGroup_vector_deleting_dtor(GeometryGroup* data, ui
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(data, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        (*reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)).Deallocate(data, false);
     }
     return data;
 }
@@ -3867,7 +3874,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(BSTSmallI
 void BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -3876,12 +3883,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_CommandBufferPassesDataEntry(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_CommandBufferPassesDataEntry(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_CommandBufferPassesDataEntry
 
@@ -3904,7 +3911,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_PassGroup(BSTSmallIndexScatterTable* t
 void BSTSmallIndexScatterTable_Resize_PassGroup(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -3913,12 +3920,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_PassGroup(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_PassGroup(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_PassGroup
 
@@ -4221,7 +4228,6 @@ void BSShader_SetupGeometryAlphaBlending(BSShader*, unsigned __int64, unsigned _
 void BSBatchRenderer_ShaderSetup(BSRenderPass* apRenderPass, BSShader* apShader)
 {
 	unsigned __int64 r0 = apShader->SetupGeometry(apRenderPass);
-	unsigned __int64 v0 = r0;
 	unsigned __int64 alphaProperty = BSRenderPass_GetAlphaProperty(apRenderPass);
 	BSShader_SetupGeometryAlphaBlending(apShader, alphaProperty, apRenderPass->pShaderProperty);
 }

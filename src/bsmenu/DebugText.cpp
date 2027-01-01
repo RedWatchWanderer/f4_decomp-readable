@@ -77,13 +77,11 @@ extern uint64_t DebugText_pInstance;
 
 void DebugText::Free()
 {
-    const uint64_t value1 = DebugText_pInstance;
-    if (value1 == 0) {
+    if (DebugText_pInstance == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_18*>(value1);
+    delete reinterpret_cast<DispatchInterface_18*>(DebugText_pInstance);
     DebugText_pInstance = 0;
-    return;
 }
 
 
@@ -1321,7 +1319,7 @@ extern "C" uint64_t* BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_end(Sou
 // @f4 0x142b15ba0  bsmain/Setting.h:345
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1362,7 +1360,7 @@ void init_pDebugTextList()
     {
         DebugTextData_ctor(cur);
         cur = (uint8_t*)cur + 0x48;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_pDebugTextList);
 }

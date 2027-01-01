@@ -10,15 +10,21 @@
 
 // @f4 0x1428604b0  bsshader/BSSkinnedDecalCompute.cpp:54
 namespace ns_BSSkinnedDecalCompute_InitSDM {
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSSkinnedDecalCompute_pSkinnedDecalCS;
+void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
 
 void BSSkinnedDecalCompute_InitSDM(unsigned __int64 apStream)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
-	unsigned __int64 v0;
-	v0 = r1;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 v0 = r1;
 	if (r1)
 	{
 	unsigned __int64 r2 = BSComputeShader_ctor(r1, "SkinnedDecalCS");

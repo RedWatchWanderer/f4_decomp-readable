@@ -51,7 +51,7 @@ void GameScript_mem_ImageSpaceModifier_PopTo(uint64_t apVM, uint64_t auiStackID,
 }   // namespace ns_GameScript_mem_ImageSpaceModifier_PopTo
 
 // @f4 0x1413f1390  game/script/bindings/BGSTESImageSpaceModifierBindings.cpp:63
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::(anonymous namespace)::mem_ImageSpaceModifier_Remove
 
 void ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(void*, void*, void*);
 
@@ -1143,7 +1143,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifi
 
 // @f4 0x142bfa180
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);
@@ -1152,7 +1152,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142bfa190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);
@@ -1161,7 +1161,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESImageSpaceModifierBindings
 
 // @f4 0x142bfa1a0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);
@@ -1171,7 +1171,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESImageSpaceModifierBindings() 
 
 // @f4 0x142bfa1b0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);
@@ -1181,7 +1181,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESImageSpaceModifierBindings()
 
 // @f4 0x142bfa1c0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESImageSpaceModifierBindings;
 void BSFixedString_dtor(void *object);

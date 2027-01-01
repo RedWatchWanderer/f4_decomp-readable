@@ -103,7 +103,11 @@ namespace ns_BSRenderPass_dtor {
 // src: PC_PDB_2019 0x14287d350 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pLightArrayCacheAlloc;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t MemoryManager_Instance_uiinitFence[];
 extern uint8_t BSGraphics_gRenderer[];
+void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
+void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSGraphics_Renderer_CleanupCommandBuffer(uint8_t*, uint8_t*);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(uint8_t*, uint8_t*);
 
@@ -111,36 +115,39 @@ void BSRenderPass_dtor(uint8_t* self)
 {
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
     uint64_t t2;
-    uint64_t t3;
-    t0 = *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights;
+    uint64_t t0 = *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights;
     ((fields::BSRenderPass *)self)->uiPassEnum = 0;
-    if ((t0 != (uint64_t)0)) {
-        if ((((fields::BSRenderPass *)self)->ucNumLights <= (uint8_t)0x4)) {
+    if (t0 != (uint64_t)0) {
+        if (((fields::BSRenderPass *)self)->ucNumLights <= (uint8_t)0x4) {
             BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
         } else {
-            MemoryManager::Instance().Deallocate((uint8_t*)t0, false);
+            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
         }
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
-    t1 = *(uint64_t*)(self);
+    uint64_t t1 = *(uint64_t*)(self);
     *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights = (uint64_t)0;
     ((fields::BSRenderPass *)self)->ucExtraParam = (uint8_t)0x0;
-    if ((t1 != (uint64_t)0)) {
+    if (t1 != (uint64_t)0) {
         BSGraphics_Renderer_CleanupCommandBuffer(BSGraphics_gRenderer, (uint8_t*)t1);
         t2 = *(uint64_t*)(self);
-        MemoryManager::Instance().Deallocate((uint8_t*)t2, false);
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
         v1 = t2;
     } else {
         v1 = v0;
     }
-    t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
+    uint64_t t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
     *(uint64_t*)(self) = (uint64_t)0;
-    if ((t3 != (uint64_t)0)) {
+    if (t3 != (uint64_t)0) {
         ((NiRefObject *)t3)->DecRefCount();
     }
 }

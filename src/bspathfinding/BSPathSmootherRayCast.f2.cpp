@@ -861,7 +861,7 @@ public:
                     center += hmatchingEdge.pNavMesh->GetVertex(pTriangle->vertices[1]);
                     center += hmatchingEdge.pNavMesh->GetVertex(pTriangle->vertices[2]);
                     center *= 0.333333f;
-                    rayStart = rayStart + (center - rayStart) * BSNavmeshRaycast_fEpsilonSC;
+                    rayStart += (center - rayStart) * BSNavmeshRaycast_fEpsilonSC;
                     NiPoint3 toEnd = rayEnd - rayStart;
                     if (!(toEnd.y * edgeDelta.x - toEnd.x * edgeDelta.y > 0.0f)) {
                         rayEnd = rayStart;
@@ -887,7 +887,6 @@ public:
 };
 
 namespace {
-
 template<class TraversalFunctor>
 bool CheckSegmentAgainstNavMesh(const BSFastNavmeshEdgeLocation& arStartLocation, const NiPoint3& arEndLocation,
     BSFastNavmeshEdgeLocation& arReturnLocation, const BSPathSmootherRayCastParams& arParams,

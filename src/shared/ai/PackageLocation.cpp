@@ -468,9 +468,9 @@ void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef
 {
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
-    if (!(reinterpret_cast<uint64_t>(apRef) == 0)) {
+    if (reinterpret_cast<uint64_t>(apRef) != 0) {
         const uint32_t value2 = apRef->m_uiRefCount;
-        if (!((value2 & 0x3ff) != 0)) {
+        if ((value2 & 0x3ff) == 0) {
             const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
             self->eObjType = value3;
             return;
@@ -593,8 +593,8 @@ struct PackageLocation
 void PackageLocation::SetRefCollectionAlias(unsigned int auiAliasID, unsigned int auiRefCollectionIndex)
 {
 	eLocType = PLT_REF_COLLECTION;
-	eObjType = (unsigned int)auiAliasID;
-	uiRefCollectionIndex = (unsigned int)auiRefCollectionIndex;
+	eObjType = auiAliasID;
+	uiRefCollectionIndex = auiRefCollectionIndex;
 }
 }   // namespace ns_PackageLocation_SetRefCollectionAlias
 
@@ -1257,15 +1257,15 @@ public:
 
 bool PackageLocation::IsLocationGeneric()
 {
-    bool bGeneric = false;
+    bool bflag = false;
     switch (GetLocType())
     {
     case PLT_OBJECT:
     case PLT_TYPE:
-        bGeneric = true;
+        bflag = true;
         break;
     }
-    return bGeneric;
+    return bflag;
 }
 }   // namespace ns_PackageLocation_IsLocationGeneric
 
@@ -2051,7 +2051,7 @@ int PackageLocation_lambda_7776a817_operator_call(Target** slot)
 
 // @f4 0x140728a40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -2062,7 +2062,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int PackageLocation_lambda_00f37fc2_operator_call(void* self, Closable21e* apAlias)
+int PackageLocation_lambda_00f37fc2_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2442,7 +2442,7 @@ void atexit_atonexit(void* teardown);
 extern unsigned char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName[];
 extern unsigned char atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_PackageLocation[];
 
-// src: reasoned name (dynamic initializer that registers a factory object and
+// Original: dynamic initializer for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'. src: reasoned name (dynamic initializer that registers a factory object and
 // its process-exit teardown record)
 void RegisterFactoryAndTeardown()
 {
@@ -2588,7 +2588,7 @@ void init_bhkConvert_vHk2BSScaleSC_PackageLocation()
 // @f4 0x142bbcd70
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2603,7 +2603,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbcdd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLocation()
 {
@@ -2612,7 +2612,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PackageLoca
 
 // @f4 0x142bbcde0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PackageLocation()
 {
@@ -2621,7 +2621,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Packa
 
 // @f4 0x142bbcdf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocation()
 {
@@ -2630,7 +2630,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PackageLocat
 
 // @f4 0x142bbce00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation()
 {
@@ -2639,7 +2639,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PackageLocation()
 
 // @f4 0x142bbce10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocation()
 {
@@ -2648,7 +2648,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PackageLocatio
 
 // @f4 0x142bbce20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation()
 {
@@ -2657,7 +2657,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PackageLocation()
 
 // @f4 0x142bbce30
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName_PackageLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationInteriorCell,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2667,7 +2667,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationInteriorCell_BGSAIWorldLocation_TypeN
 
 // @f4 0x142bbce40
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName_PackageLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPointRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2677,7 +2677,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPointRadius_BGSAIWorldLocation_TypeNa
 
 // @f4 0x142bbce50
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName_PackageLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationPrimitive,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);
@@ -2687,7 +2687,7 @@ void atexit_BGSTypedItem_BGSAIWorldLocationPrimitive_BGSAIWorldLocation_TypeName
 
 // @f4 0x142bbce60
 namespace ns_atexit_BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName_PackageLocation {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSAIWorldLocationRefRadius,BGSAIWorldLocation>::TypeName'
 
 extern char BGSTypedItem_BGSAIWorldLocationRefRadius_BGSAIWorldLocation_TypeName;
 void BSFixedString_dtor(void *object);

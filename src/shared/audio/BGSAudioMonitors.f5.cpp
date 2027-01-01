@@ -12,7 +12,7 @@ extern "C" uint8_t fAudioRumbleBigExponent[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAudioRumbleBigExponent'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -33,7 +33,7 @@ extern "C" uint8_t fAudioRumbleSmallExponent[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAudioRumbleSmallExponent'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -54,7 +54,7 @@ extern "C" uint8_t fBigRumbleDecayHalflife[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fBigRumbleDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -75,7 +75,7 @@ extern "C" uint8_t fSidechainDecayHalflife[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSidechainDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -95,7 +95,7 @@ extern "C" uint8_t fSmallRumbleDecayHalflife[];
 extern "C" INISettingCollection* SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fSmallRumbleDecayHalflife'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

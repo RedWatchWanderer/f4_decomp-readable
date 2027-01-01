@@ -12,7 +12,6 @@ namespace ns_Scaleform_Render_Text_DocView_Format {
 // src: PC_PDB_2019 0x1422861a0
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef __int64          SPInt;
 typedef unsigned int     UInt32;
@@ -172,7 +171,6 @@ public:
 };
 
 namespace Render {
-
 namespace Text {
 template <typename T> inline T PixelsToFixp(T x) { return T((x) * T(20.)); }
 }
@@ -232,7 +230,6 @@ public:
 };
 
 namespace Text {
-
 class TextFormat;
 class CompositionStringBase;
 
@@ -857,8 +854,8 @@ void DocView::Format()
                     if (ppara->GetId() != curLine.GetParagraphId())
                         break;
                     curLine.SetTextPos((unsigned)pos);
-                    int oldX = (int)curLine.GetOffsetX();
-                    int oldY = (int)curLine.GetOffsetY();
+                    int oldX = curLine.GetOffsetX();
+                    int oldY = curLine.GetOffsetY();
 
                     pos += curLine.GetTextLength();
                     curLine.SetOffsetY(formatter.NextOffsetY);
@@ -885,7 +882,7 @@ void DocView::Format()
                         default: break;
                         }
                     }
-                    if (oldX != (int)curLine.GetOffsetX() || oldY != (int)curLine.GetOffsetY())
+                    if (oldX != curLine.GetOffsetX() || oldY != curLine.GetOffsetY())
                         mLineBuffer.InvalidateCache();
                 }
                 ++paraIter;
@@ -911,7 +908,7 @@ void DocView::Format()
                     }
                     continue;
                 }
-                else if ((ppara->GetId() == curLine.GetParagraphId() && ppara->GetModCounter() != curLine.GetParagraphModId()))
+                else if (ppara->GetId() == curLine.GetParagraphId() && ppara->GetModCounter() != curLine.GetParagraphModId())
                 {
                     unsigned l = 0;
                     for(LineBuffer::Iterator it = linesIt; !it.IsFinished(); ++l, ++it)
@@ -1228,7 +1225,6 @@ inline unsigned DocView::GetMaxHScroll()
     }
     return GetMaxHScrollValue();
 }
-
 }}} // Scaleform::Render::Text
 }   // namespace ns_Scaleform_Render_Text_DocView_Format
 #pragma pop_macro("GFX_EDIT_HSCROLL_DELTA")
@@ -2405,7 +2401,6 @@ namespace ns_Scaleform_Render_Text_ParagraphFormatter_HandleCustomWordWrap {
 // src: PC_PDB_2019 0x14228a8e0
 
 namespace Scaleform {
-
 typedef unsigned __int64 UPInt;
 typedef unsigned short   UInt16;
 typedef unsigned char    UInt8;
@@ -2469,7 +2464,6 @@ struct __declspec(align(16)) RectF
 };
 
 namespace Render {
-
 class Font
 {
 public:
@@ -2484,7 +2478,6 @@ public:
 };
 
 namespace Text {
-
 class FontHandle : public RefCountVImpl
 {
     char  Pad[0x28];
@@ -2903,7 +2896,7 @@ bool ParagraphFormatter::HandleCustomWordWrap()
         default:;
         }
 
-        desc.VisibleRectWidth = (float)TextRectWidth;
+        desc.VisibleRectWidth = TextRectWidth;
         desc.CurrentLineWidth = (float)LineCursor.LineWidth;
         desc.LineWidthBeforeWordWrap = lwBeforeWW;
         int dashGlyphIndex    = pfont->GetGlyphIndex('-');
@@ -3021,7 +3014,6 @@ bool ParagraphFormatter::HandleCustomWordWrap()
     }
     return false;
 }
-
 }}}
 }   // namespace ns_Scaleform_Render_Text_ParagraphFormatter_HandleCustomWordWrap
 #pragma pop_macro("SF_INLINE")

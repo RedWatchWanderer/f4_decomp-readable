@@ -18,5 +18,4 @@ extern void (*imp_time64)(void);
 void time_hkSystemTime(void)
 {
     imp_time64();
-    return;
 }

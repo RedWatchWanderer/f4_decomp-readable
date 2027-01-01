@@ -101,11 +101,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -188,7 +192,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -283,7 +287,7 @@ bool BGSSoundCategory::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -537,7 +541,6 @@ void BGSSoundCategory_SetCategoryVolume(uint64_t self, float afNewVolume)
     localState1.value2 = afNewVolume;
     localState1.value1 = self - 0x30;
     BSTEventSource_Notify_BGSSoundCategoryUtils(reinterpret_cast<uintptr_t>(BGSSoundCategoryUtils_MenuVolChangedSrc), reinterpret_cast<uintptr_t>(&localState1));
-    return;
 }
 }   // namespace ns_BGSSoundCategory_SetCategoryVolume
 
@@ -1457,7 +1460,7 @@ void init_sSoundCategoryFactory()
 }
 
 // @f4 0x142b6bf30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSSoundCategoryUtils::MenuVolChangedSrc'
 
 extern char BGSSoundCategoryUtils_MenuVolChangedSrc;
 void BSTEventSource_BGSSoundCategoryUtils_MenuCategoryVolumeChangedEvent_dtor(void *object);

@@ -27,26 +27,33 @@ struct NiObject
 	void** pVtable;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundOBB_vftable[];
+void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundAABB_ctor(NiObject*);
 void BSMultiBoundOBB_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
 NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x70, 0x10, true));
-	NiObject* v0;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
+	NiObject* result;
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);
 	r1->pVtable = BSMultiBoundOBB_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSMultiBoundOBB_CopyMembers(auiArg0, v0, arCloneData);
-	return v0;
+	BSMultiBoundOBB_CopyMembers(auiArg0, result, arCloneData);
+	return result;
 }
 }   // namespace ns_BSMultiBoundOBB_CreateClone
 
@@ -100,7 +107,7 @@ void BSMultiBoundOBB::CopyMembers(BSMultiBoundOBB* pDest) const {
 }   // namespace ns_BSMultiBoundOBB_CopyMembers
 
 // @f4 0x141cacaf0  bsmain/BSMultiBoundOBB.cpp:72
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -112,14 +119,14 @@ struct Owner {
     char unknown000[0x40];
     Member member;
 
-    void BSMultiBoundOBB_LoadBinary(Arg* arStream);
+    void BSMultiBoundOBB_LoadBinary(NiStream* arStream);
 };
 
-void BSMultiBoundAABB_LoadBinary(Owner* owner, Arg* arg);
-void NiMatrix3_LoadBinary(Member* member, Arg* arg);
+void BSMultiBoundAABB_LoadBinary(Owner* owner, NiStream* arg);
+void NiMatrix3_LoadBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSMultiBoundOBB_LoadBinary(Arg* arStream)
+void Owner::BSMultiBoundOBB_LoadBinary(NiStream* arStream)
 {
     BSMultiBoundAABB_LoadBinary(this, arStream);
     NiMatrix3_LoadBinary(&member, arStream);
@@ -131,7 +138,6 @@ void BSMultiBoundAABB_LinkObject();
 void BSMultiBoundOBB_LinkObject(void)
 {
     BSMultiBoundAABB_LinkObject();
-    return;
 }
 
 // @f4 0x141cacb40  bsmain/BSMultiBoundOBB.cpp:95
@@ -384,7 +390,7 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     BoxCorner kboxpoints[8];
     GetOrientedBoxCorners(*this, kboxpoints);
 
-    bool visible = true;
+    bool bresult = true;
     int iplaneActiveFlag = 1;
     int jstride = 1;
     int jstart = 0;
@@ -396,15 +402,15 @@ bool BSMultiBoundOBB::WithinFrustum(const NiFrustumPlanes& aPlanes) const {
     }
     const int64_t start = jstart;
     const int64_t step = jstride;
-    for (int plane = 0; plane < 6 && visible; ++plane, iplaneActiveFlag <<= 1) {
+    for (int plane = 0; plane < 6 && bresult; ++plane, iplaneActiveFlag <<= 1) {
         if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
-            bool allOutside = true;
-            for (int64_t corner = start; corner < 8 && allOutside; corner += step)
-                allOutside = aPlanes.m_akCullingPlanes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
-            visible = !allOutside;
+            bool ballneg = true;
+            for (int64_t corner = start; corner < 8 && ballneg; corner += step)
+                ballneg = aPlanes.m_akCullingPlanes[plane].WhichSide(kboxpoints[corner].point) == NiPlane::Negative;
+            bresult = !ballneg;
         }
     }
-    return visible;
+    return bresult;
 }
 }   // namespace ns_BSMultiBoundOBB_WithinFrustum
 

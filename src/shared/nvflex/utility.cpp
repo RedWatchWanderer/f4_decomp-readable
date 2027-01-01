@@ -281,9 +281,9 @@ struct hkAabb16 {
     uint16_t maxZ;
 };
 
-int NVFlex_printInt(const hkAabb16& a)
+void NVFlex_printInt(const hkAabb16& a)
 {
-    return printf("[(%i, %i, %i), (%i, %i, %i)]",
+    printf("[(%i, %i, %i), (%i, %i, %i)]",
                   a.minX, a.minY, a.minZ,
                   a.maxX, a.maxY, a.maxZ);
 }
@@ -837,11 +837,11 @@ template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ctor::Triang
 template BSTArray<NiPoint3, BSTArrayHeapAllocator>::BSTArray(unsigned int, unsigned int);
 
 // @f4 0x14027e230  Havok/common/base/math/quaternion/hkQuaternionf.inl:44
-void hkQuaternionf_set(void* apThis);
+void hkQuaternionf_set(void* apThis, const hkRotationf&);
 
-void* hkQuaternionf_ctor_hkRotationf(void* apThis)
+void* hkQuaternionf_ctor_hkRotationf(void* apThis, const hkRotationf& r)
 {
-	hkQuaternionf_set(apThis);
+	hkQuaternionf_set(apThis, r);
 	return apThis;
 }
 
@@ -1520,10 +1520,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;
@@ -2311,10 +2311,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_utility {
 extern float fHk2BSScaleSC_utility;
 extern float fBS2HkScaleSC_utility;
 
-float init_bhkConvert_fBS2HkScaleSC_utility()
+void init_bhkConvert_fBS2HkScaleSC_utility()
 {
     fBS2HkScaleSC_utility = 1.0f / fHk2BSScaleSC_utility;
-    return 1.0f / fHk2BSScaleSC_utility;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_utility
 
@@ -2358,7 +2357,7 @@ extern "C" float vBS2HkScaleSC_utility;
 extern "C" float vBS2HkScaleSC_m128_f32_1_utility;
 extern "C" float vBS2HkScaleSC_m128_f32_2_utility;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_utility()
 {
     float v = fBS2HkScaleSC_utility;
@@ -2375,7 +2374,7 @@ extern "C" float vHk2BSScaleSC_utility;
 extern "C" float vHk2BSScaleSC_m128_f32_1_utility;
 extern "C" float vHk2BSScaleSC_m128_f32_2_utility;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_utility()
 {
     float v = fHk2BSScaleSC_utility;
@@ -2402,7 +2401,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -2418,7 +2417,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b61750
 namespace ns_atexit_NVFlex_convertCompressedMeshShape_vertexToIndexMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'NVFlex::convertCompressedMeshShape::vertexToIndexMap'
 
 extern char vertexToIndexMap_at_8;
 void BSTScatterTableBase_dtor_NiPoint3_uint(void *object);

@@ -228,13 +228,15 @@ public:
 };
 
 // src: reasoned name. An object holding a counted reference at +0x90.
-struct HolderAt90 {
+namespace VATSCamera {
+struct BaseCamera {
     char unk00[0x90];
     CountedAt90* spRoot;  // 90
 };
+}
 
 // src: reasoned name (a member release, written out). Releases the counted reference at +0x90.
-void VATSCamera_BaseCamera_dtor(HolderAt90* holder)
+void VATSCamera_BaseCamera_dtor(VATSCamera::BaseCamera* holder)
 {
     CountedAt90* held = holder->spRoot;
     if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0) {
@@ -255,13 +257,11 @@ void VATSCamera_ActorLookCameraState_ctor(uint64_t);
 int64_t VATSCamera_Camera_ctor(int64_t self)
 
 {
-  int64_t allocate;
-
   VATSCamera_BaseCamera_ctor();
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  allocate = MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0x250),(uint64_t)(0),(uint64_t)(0));
+  int64_t allocate = MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0x250),(uint64_t)(0),(uint64_t)(0));
   if (allocate != 0) {
     VATSCamera_LookAtCameraState_ctor((uint64_t)(allocate));
     VATSCamera_StationaryCameraState_ctor((uint64_t)(allocate + 0x140));
@@ -350,13 +350,15 @@ Camera::~Camera() throw()
 
 // @f4 0x14083e140  game/ai/camera/VATSCamera.cpp:186
 // src: reasoned name. An object with a void* field at +0xb0.
-struct FieldHolder_ptr_b0 {
+namespace VATSCamera {
+struct Camera {
     char unk00[0xb0];
     void* pData;  // b0
 };
+}
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const FieldHolder_ptr_b0* holder)
+void* VATSCamera_Camera_GetState_VATSCamera_LookAtCameraState(const VATSCamera::Camera* holder)
 {
     return holder->pData;
 }

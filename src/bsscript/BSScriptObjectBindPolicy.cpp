@@ -1112,7 +1112,6 @@ uint32_t hmac_done(uint8_t *, int64_t, int64_t);
 uint32_t hmac_memory(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int64_t a6,int64_t a7)
 {
     uint32_t v1;
-    uint64_t v2;
     uint8_t *_Memory;
 
     if (a2 == 0) {
@@ -1127,14 +1126,14 @@ uint32_t hmac_memory(int a1,int64_t a2,uint32_t a3,int64_t a4, uint32_t a5,int64
     if (a7 == 0) {
         crypt_argchk("outlen != NULL","src\\mac\\hmac\\hmac_memory.c",0x2a);
     }
-    v2 = hash_is_valid(a1);
+    uint64_t v2 = hash_is_valid(a1);
     if ((int)v2 == 0) {
-        if (*(vfunc_t **)(&hmac_memory_data + (int64_t)a1 * 0x80) != (vfunc_t *)0x0) {
+        if (*(vfunc_t **)(&hmac_memory_data + (int64_t)a1 * 0x80) != nullptr) {
             v2 = (**(vfunc_t **)(&hmac_memory_data + (int64_t)a1 * 0x80)) (a2,a3,a4,a5,a6,a7);
         }
         else {
             _Memory = (uint8_t *)(malloc(0x230));
-            if (_Memory == (uint8_t *)0x0) {
+            if (_Memory == nullptr) {
                 v2 = 0xd;
             }
             else {
@@ -2091,7 +2090,6 @@ void std_vector_Tidy_32_0();
 void std_vector_dtor_32_0(void)
 {
     std_vector_Tidy_32_0();
-    return;
 }
 }   // namespace ns_std_vector_dtor_32_0
 
@@ -4670,7 +4668,7 @@ bool std_vector_Buy_Catalog(uint64_t arg1, uint64_t arg2)
     *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
-    if (!(arg2 == 0)) {
+    if (arg2 != 0) {
         if (!(arg2 <= 0xa0a0a0a0a0a0a0ULL)) {
             std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("vector<T> too long")));
         }
@@ -7060,7 +7058,6 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy();
 void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor(void)
 {
     std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_Tidy();
-    return;
 }
 }   // namespace ns_std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_dtor
 
@@ -7771,10 +7768,8 @@ uint64_t std_find_if_bnet_ElementNode_bnet_KeyIs(uint64_t arg1, uint64_t arg2, u
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg3);
-    localState1.value1 = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
-    localState1.value2 = value3;
+    localState1.value1 = *reinterpret_cast<const uint64_t*>(arg3);
+    localState1.value2 = *reinterpret_cast<const uint64_t*>(arg3 + 0x8);
     const uint64_t callResult1 = std_Find_if_bnet_ElementNode_bnet_KeyIs(arg1, arg2, reinterpret_cast<uintptr_t>(&localState1));
     return callResult1;
 }
@@ -9734,7 +9729,7 @@ void std_Rotate_64(FixedString64 *_First, FixedString64 *_Mid, FixedString64 *_L
                 next = to;
                 __int64 remaining = _Last - to;
                 if (midMinusFirst < remaining)
-                    to = to + midMinusFirst;
+                    to += midMinusFirst;
                 else
                     to = _First + (midMinusFirst - remaining);
                 if (to == cycleStart)

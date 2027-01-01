@@ -98,10 +98,10 @@ namespace ns_GameScript_CastHelper {
 // src: strings "Cannot cast a spell from a None source", "Ref does not have capacity to cast spells."
 
 struct IVirtualMachine;
-struct CastSpell;
+struct SpellItem;
 struct TESObjectREFR;
 struct MagicCaster;
-struct CastCell;
+struct TESObjectCELL;
 
 struct CachedErrorMessage
 {
@@ -124,10 +124,10 @@ struct IVirtualMachine
 struct CastSpellVtbl
 {
     void* pad[0x67];
-    uint32_t (*GetSpellType)(CastSpell* spell);
+    uint32_t (*GetSpellType)(SpellItem* spell);
 };
 
-struct CastSpell
+struct SpellItem
 {
     CastSpellVtbl* vt;
 };
@@ -142,13 +142,13 @@ struct TESObjectREFR
 {
     CastRefVtbl* vt;
     char pad08[0xb8 - 0x08];
-    CastCell* pParentCell;
+    TESObjectCELL* pParentCell;
 };
 
 struct CastCasterVtbl
 {
     void* pad[2];
-    void (*CastSpellImmediate)(MagicCaster* caster, CastSpell* spell, bool noHitEffectArt, TESObjectREFR* target,
+    void (*CastSpellImmediate)(MagicCaster* caster, SpellItem* spell, bool noHitEffectArt, TESObjectREFR* target,
         float effectiveness, bool hostileOnly, float magnitude, void* blame);
 };
 
@@ -166,10 +166,10 @@ void BSScript_ICachedErrorMessage_dtor(CachedErrorMessage* message);
 void BSFixedString_ctor(void** cached);
 void BSFixedString_dtor(void** cached);
 void GameScript_LogFormError_TESForm(void* object, const char* text, IVirtualMachine* vm, uint32_t stackId, int severity);
-bool TES_IsCellLoaded(void* manager, CastCell* cell, bool flag);
+bool TES_IsCellLoaded(void* manager, TESObjectCELL* cell, bool flag);
 void MagicCaster_InterruptCast(MagicCaster* caster, int value);
 
-void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjectREFR* apTarget, void* apBlameActor, IVirtualMachine* apVM, uint32_t auiStackID)
+void GameScript_CastHelper(SpellItem* apSpell, TESObjectREFR* apCaster, TESObjectREFR* apTarget, void* apBlameActor, IVirtualMachine* apVM, uint32_t auiStackID)
 {
     if (apCaster)
     {
@@ -182,7 +182,7 @@ void GameScript_CastHelper(CastSpell* apSpell, TESObjectREFR* apCaster, TESObjec
         MagicCaster* pcaster = apCaster->vt->GetMagicCaster(apCaster, 3);
         if (pcaster)
         {
-            CastCell* pparentCell = apCaster->pParentCell;
+            TESObjectCELL* pparentCell = apCaster->pParentCell;
             if (pparentCell && TES_IsCellLoaded(tes, pparentCell, true) && TES_IsCellLoaded(tes, pparentCell, false))
             {
                 MagicCaster_InterruptCast(pcaster, 0);
@@ -1908,7 +1908,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSpellItemBindings()
 // @f4 0x142bf9bb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1923,7 +1923,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf9c40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1956,7 +1956,7 @@ void CastFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bf9c80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1966,7 +1966,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSSpellItemBindings() { BSFixed
 
 // @f4 0x142bf9c90
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1976,7 +1976,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSSpellItemBindings() { BSFixedStr
 
 // @f4 0x142bf9ca0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1986,7 +1986,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSSpellItemBindings() { BSFixedSt
 
 // @f4 0x142bf9cb0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1996,7 +1996,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSSpellItemBindings
 
 // @f4 0x142bf9cc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSSpellItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSSpellItemBindings;
 void BSFixedString_dtor(void *object);

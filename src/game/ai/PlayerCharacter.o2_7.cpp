@@ -19,13 +19,23 @@
 
 // @f4 0x140ec6040  game/ai/PlayerCharacter.cpp:7537
 namespace ns_SetMapMarkerHelper {
+class MemoryManager;
 class TESWorldSpace;
 void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
+class MemoryManager {
+    friend void SetMapMarkerHelper(uint32_t *a1,uint8_t *a2, uint8_t *a3, uint64_t *a4);
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 class TESWorldSpace {
 public:
     TESObjectCELL * GetPersistentCell() const;
 };
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 class TESObjectSTAT;
 extern TESObjectSTAT* pXMarkerHeading;
 class PlayerCharacter;
@@ -48,26 +58,26 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHandleToSet, uint64_t *arpMarkerPath)
 {
-    uint8_t *v2;
+    uint8_t *memory;
     uint8_t *v3;
     uint8_t *createHandle;
-    uint8_t *v5;
-    uint8_t *self;
-    uint8_t *this_00;
-    bool v6;
+    uint8_t *persistentCell;
     uint32_t home_8;
     uint64_t home_10;
     uint8_t *spMapMarker [2];
 
-    spMapMarker[0] = (uint8_t *)0x0;
+    spMapMarker[0] = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(arRefHandleToSet,(uint8_t *)spMapMarker);
-    this_00 = spMapMarker[0];
-    v6 = false;
-    if (spMapMarker[0] == (uint8_t *)0x0) {
-        v2 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x110, 0x10, true)));
-        if (v2 != (uint8_t *)0x0) {
-            v3 = (uint8_t *)TESObjectREFR_ctor(v2);
-            if (v3 != (uint8_t *)0x0) {
+    uint8_t *this_00 = spMapMarker[0];
+    bool v6 = false;
+    if (spMapMarker[0] == nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        memory = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x110, 0x10, true)));
+        if (memory != nullptr) {
+            v3 = (uint8_t *)TESObjectREFR_ctor(memory);
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 0x28));
                 this_00 = v3;
                 spMapMarker[0] = v3;
@@ -81,34 +91,33 @@ void SetMapMarkerHelper(uint32_t *arLocation,uint8_t *apSpace, uint8_t *arRefHan
     *(uint32_t *)(this_00 + 0xd0) = *arLocation;
     *(uint32_t *)(this_00 + 0xd4) = arLocation[1];
     *(uint32_t *)(this_00 + 0xd8) = arLocation[2];
-    if (apSpace != (uint8_t *)0x0) {
+    if (apSpace != nullptr) {
         if (apSpace[0x1a] == (uint8_t)0x3f) {
             *(uint8_t **)(this_00 + 0xb8) = apSpace;
             v6 = true;
         }
         else if (apSpace[0x1a] == (uint8_t)0x4a) {
-            v5 = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
-            if (v5 != (uint8_t *)0x0) {
-                *(uint8_t **)(this_00 + 0xb8) = v5;
+            persistentCell = ((uint8_t *)(((TESWorldSpace *)(apSpace))->GetPersistentCell()));
+            if (persistentCell != nullptr) {
+                *(uint8_t **)(this_00 + 0xb8) = persistentCell;
             }
         }
     }
     ((TESObjectREFR *)(pPlayer))->BuildPathToTarget((TESObjectREFR *)(this_00), (TeleportPath *)((uint8_t *)*arpMarkerPath), false, v6);
-    self = (uint8_t *)CustomMarkerUpdate_QEventSource();
+    uint8_t *self = (uint8_t *)CustomMarkerUpdate_QEventSource();
     BSTEventSource_CustomMarkerUpdate_Event_Notify(self,(uint8_t *)(&home_8));
     if (this_00 > 0) {
         DecRefCount(this_00 + 0x20);
     }
-    return;
 }
 }   // namespace ns_SetMapMarkerHelper
 
 // @f4 0x140ec61d0  game/ai/PlayerCharacter.cpp:7786
 namespace ns_PlayerCharacter_lambda_81847629_operator_call {
-struct Arg1;
+struct EquippedItem;
 struct Object;
 
-struct Arg1
+struct EquippedItem
 {
 	char pad00[0x10];
 	unsigned __int64 pEquipSlot;
@@ -120,13 +129,13 @@ struct Object
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
-unsigned char TESObjectREFR_CanUnequipObject(unsigned __int64, Arg1*, unsigned __int64);
-void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, Arg1*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
+unsigned char TESObjectREFR_CanUnequipObject(unsigned __int64, EquippedItem*, unsigned __int64);
+void ActorEquipManager_UnequipObject(unsigned __int64, unsigned __int64, EquippedItem*, unsigned int, unsigned __int64, unsigned int, unsigned char, unsigned char, unsigned char, unsigned char, unsigned __int64);
 
-unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, Arg1* arEquippedItem)
+unsigned int PlayerCharacter_lambda_81847629_operator_call(Object* apThis, EquippedItem* arEquippedItem)
 {
 	unsigned char u102 = TESObjectREFR_CanUnequipObject(apThis->__this, arEquippedItem, arEquippedItem->pEquipSlot);
-	if ((unsigned char)u102)
+	if (u102)
 	{
 	ActorEquipManager_UnequipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, apThis->__this, arEquippedItem, 1, arEquippedItem->pEquipSlot, 0xffffffff, 1, 0, 1, 0, 0);
 	}
@@ -143,16 +152,12 @@ void BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uint64_t *pfaction,CrimeGoldStruct* crimegoldData)
 {
-  uint32_t value1;
-  int64_t value2;
-  uint32_t value3;
-
-  BGSSaveGameBuffer_SaveFormID_TESForm((uint64_t)(*(uint64_t *)self->apSaveGameBuffer), (uint64_t)(*pfaction), (uint64_t)(0));
-  value1 = crimegoldData->iViolent;
-  value2 = *(int64_t *)self->apSaveGameBuffer;
-  value3 = *(int *)(value2 + 0x14) + 4;
+  BGSSaveGameBuffer_SaveFormID_TESForm(*(uint64_t *)self->apSaveGameBuffer, *pfaction, (uint64_t)(0));
+  uint32_t value1 = crimegoldData->iViolent;
+  int64_t value2 = *(int64_t *)self->apSaveGameBuffer;
+  uint32_t value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -160,7 +165,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iNonViolent;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -168,7 +173,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iTotalNonViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -176,7 +181,7 @@ uint64_t PlayerCharacter_lambda_6b9492dc_operator_call(lambda_6b9492dc* self,uin
   value1 = crimegoldData->iTotalViolentAccumulated;
   value3 = *(int *)(value2 + 0x14) + 4;
   if (value3 > *(uint32_t *)(value2 + 0x10)) {
-    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), (uint32_t)(value3));
+    BGSSaveGameBuffer_ExpandBuffer((uint64_t)(value2), value3);
   }
   *(uint32_t *)((uint64_t)*(uint32_t *)(value2 + 0x14) + *(int64_t *)(value2 + 8)) = value1;
   *(uint32_t *)(value2 + 0x14) = value3;
@@ -417,23 +422,23 @@ int PlayerCharacter_lambda_9c36b870_operator_call(Saver** self, const BSTTuple* 
 }   // namespace ns_PlayerCharacter_lambda_9c36b870_operator_call
 
 // @f4 0x140ec6750  game/ai/PlayerCharacter.cpp:8771
-class NegatedResultSource;
-bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source);   // the check
+class BGSInstancedQuestObjective;
+bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* source);   // the check
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid(second argument) through the third and
 // returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, NegatedResultSource* iter, bool* abRemove)
+uint32_t PlayerCharacter_lambda_f7a89a05_operator_call(void* owner, BGSInstancedQuestObjective* iter, bool* abRemove)
 {
     *abRemove = !BGSInstancedQuestObjective_IsValid(iter);
     return 1;
 }
 
 // @f4 0x140ec6780  game/ai/PlayerCharacter.cpp:8774
-class NegatedResultSource;
-bool BGSInstancedQuestObjective_IsValid(NegatedResultSource* source, bool* result);   // the check
+class BGSInstancedQuestObjective;
+bool BGSInstancedQuestObjective_IsValid(BGSInstancedQuestObjective* source, bool* result);   // the check
 
 // src: the function's name is not known. Stores the inverse of BGSInstancedQuestObjective_IsValid through the second argument and returns 1.
-uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(NegatedResultSource* iter, bool* abRemove)
+uint32_t PlayerCharacter_lambda_f7a89a05_helper_func_cdecl(BGSInstancedQuestObjective* iter, bool* abRemove)
 {
     *abRemove = !BGSInstancedQuestObjective_IsValid(iter, abRemove);
     return 1;
@@ -556,23 +561,18 @@ int Actor_IsFollowing_2(__int64, __int64);
 
 int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __int64 obj2)
 {
-    __int64 value2;
-    __int64 value3;
     __int64 ptr;
-    __int64 ptr2;
-    __int64 ptr3;
     __int64 value4;
     __int64 value5;
     __int64 ptr4;
     unsigned int interlockedDecrement;
-    unsigned int result;
     __int64 ptr5;
     unsigned int value7;
-    value2 = (__int64)&ptr;
-    value3 = value;
+    __int64 value2 = (__int64)&ptr;
+    __int64 value3 = value;
     ptr = 0;
-    ptr2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(value3, value2);
-    ptr3 = ptr;
+    __int64 ptr2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(value3, value2);
+    __int64 ptr3 = ptr;
     if (ptr3 != 0) {
         value4 = *(__int64*)obj;
         value5 = ptr3;
@@ -595,7 +595,7 @@ int PlayerCharacter_lambda_91616393_operator_call(__int64 obj, __int64 value, __
             ((VObject*)ptr4)->DeleteThis();
         }
     }
-    result = 1;
+    unsigned int result = 1;
     return result;
 }
 

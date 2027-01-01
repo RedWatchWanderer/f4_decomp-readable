@@ -13,7 +13,7 @@
 
 // @f4 0x14082dae0  bsmain/Setting.h:704
 namespace ns_CameraShake_lambda_b4f61d57_operator_call {
-class AllTestItem;
+class Setting;
 
 // src: reasoned name. The test asked about each item (virtual slot 3).
 class AllTestTester {
@@ -21,7 +21,7 @@ public:
     virtual void Unk00();
     virtual void Add();
     virtual void Remove();
-    virtual bool Test(AllTestItem* item);  // 03 (reasoned name)
+    virtual bool Test(Setting* item);  // 03 (reasoned name)
 };
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
@@ -32,7 +32,7 @@ struct AllTestVisitor {
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
 // result and asks for the next item.
-uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void* unused, AllTestItem* apSetting)
+uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void* unused, Setting* apSetting)
 {
     if (apSetting) {
         *visitor->bres &= visitor->__this->Test(apSetting);
@@ -43,7 +43,7 @@ uint32_t CameraShake_lambda_b4f61d57_operator_call(AllTestVisitor* visitor, void
 
 // @f4 0x14082db40  bsmain/Setting.h:728
 namespace ns_CameraShake_lambda_8070c6ed_operator_call {
-class AllTestItem;
+class Setting;
 
 // src: reasoned name. The test asked about each item (virtual slot 4).
 class AllTestTesterS4 {
@@ -52,7 +52,7 @@ public:
     virtual void Add();
     virtual void Remove();
     virtual void WriteSetting();
-    virtual bool Test(AllTestItem* item);  // 04 (reasoned name)
+    virtual bool Test(Setting* item);  // 04 (reasoned name)
 };
 
 // src: reasoned name. A visitor that ANDs the tester's answer for every item into a result flag.
@@ -63,7 +63,7 @@ struct AllTestVisitorS4 {
 
 // src: reasoned name (one instance of a visitor template). ANDs the tester's answer for a non-null item into the
 // result and asks for the next item.
-uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, AllTestItem* apSetting)
+uint32_t CameraShake_lambda_8070c6ed_operator_call(AllTestVisitorS4* visitor, void* unused, Setting* apSetting)
 {
     if (apSetting) {
         *visitor->bres &= visitor->__this->Test(apSetting);
@@ -414,7 +414,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CameraShake()
 // @f4 0x142bc2de0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -429,7 +429,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc2e40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake()
 {
@@ -438,7 +438,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CameraShake
 
 // @f4 0x142bc2e50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake()
 {
@@ -446,7 +446,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CameraShake
 
 // @f4 0x142bc2e60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CameraShake()
 {

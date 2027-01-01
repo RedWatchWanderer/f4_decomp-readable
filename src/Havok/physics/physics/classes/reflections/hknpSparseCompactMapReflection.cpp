@@ -20,7 +20,6 @@ void hknpSparseCompactMap_unsigned_short_dtor();
 void cleanupLoadedObjecthknpSparseCompactMapunsignedshort(void)
 {
     hknpSparseCompactMap_unsigned_short_dtor();
-    return;
 }
 
 // @f4 0x1419325d0  Havok/physics/physics/collide/shape/composite/hknpSparseCompactMap.h:35

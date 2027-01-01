@@ -213,7 +213,7 @@ void* MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface(MovementPlanne
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_GetPipelineStageInterface
 
 // @f4 0x142549230  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:95
-struct Setter {
+struct MovementPlannerAgentNavmeshBounds {
     void* f00;
     void* f08;
     void* pMovementState;
@@ -223,7 +223,7 @@ struct Setter {
     void* pRegisterInterface;
 };
 
-void MovementPlannerAgentNavmeshBounds_RegisterWithController(Setter* self, void* value) {
+void MovementPlannerAgentNavmeshBounds_RegisterWithController(MovementPlannerAgentNavmeshBounds* self, void* value) {
     self->pRegisterInterface = value;
 }
 
@@ -264,7 +264,7 @@ void* MovementPlannerAgentNavmeshBounds_GetAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }
@@ -283,7 +283,7 @@ void* MovementPlannerAgentNavmeshBounds_QClassAgentType()
 {
     if ((S4_MovementPlannerAgentNavmeshBounds & 1) == 0)
     {
-        S4_MovementPlannerAgentNavmeshBounds = S4_MovementPlannerAgentNavmeshBounds | 1;
+        S4_MovementPlannerAgentNavmeshBounds |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerAgentNavmeshBounds, "NavMesh Bounds");
         atexit_atonexit(atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString);
     }
@@ -1383,7 +1383,7 @@ NavmeshBoundsBuildObstacleOperation* NavmeshBoundsBuildObstacleOperation_ctor(Na
     BSPathingLocation_ctor(p + 0x10);
     apArg1->m2f0 = 0;
     ((&apArg1->Location_uiFlags)[0]) |= 2;
-    return (NavmeshBoundsBuildObstacleOperation*)(apArg1);
+    return apArg1;
 }
 }   // namespace ns_NavmeshBoundsBuildObstacleOperation_ctor
 
@@ -2148,7 +2148,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerAgentNavmeshBounds
 }
 
 // @f4 0x142c03a60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerAgentNavmeshBounds'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementPlannerAgentNavmeshBounds;
@@ -2178,7 +2178,7 @@ void DestroyINISetting_fNavmeshBoundsActorRadiusMultiplier_Pathfinding()
 
 // @f4 0x142c03af0
 namespace ns_atexit_MovementPlannerAgentNavmeshBounds_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerAgentNavmeshBounds::QClassAgentType::typeString'
 
 extern char typeString_MovementPlannerAgentNavmeshBounds;
 void BSFixedString_dtor(void *object);

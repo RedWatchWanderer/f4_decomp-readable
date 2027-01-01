@@ -130,11 +130,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -217,7 +221,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -320,7 +324,7 @@ bool BGSComponent::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -437,14 +441,14 @@ struct Settings {
     float fValue;
 };
 
-struct Owner {
+struct BGSComponent {
     uint8_t unk00[0xa0];
     Settings* pModScrapScalar;
 };
 
 
 // The value from the owner's settings, or the default when it has none.
-float BGSComponent_GetModScrapItemScalar(Owner* owner)
+float BGSComponent_GetModScrapItemScalar(BGSComponent* owner)
 {
     if (owner->pModScrapScalar)
         return owner->pModScrapScalar->fValue;
@@ -971,10 +975,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent {
 extern float fHk2BSScaleSC_BGSComponent;
 extern float fBS2HkScaleSC_BGSComponent;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSComponent()
+void init_bhkConvert_fBS2HkScaleSC_BGSComponent()
 {
     fBS2HkScaleSC_BGSComponent = 1.0f / fHk2BSScaleSC_BGSComponent;
-    return 1.0f / fHk2BSScaleSC_BGSComponent;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSComponent
 
@@ -1032,7 +1035,7 @@ extern "C" float vBS2HkScaleSC_BGSComponent;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSComponent;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSComponent;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSComponent()
 {
     float v = fBS2HkScaleSC_BGSComponent;
@@ -1049,7 +1052,7 @@ extern "C" float vHk2BSScaleSC_BGSComponent;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSComponent;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSComponent;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 {
     float v = fHk2BSScaleSC_BGSComponent;
@@ -1062,7 +1065,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSComponent()
 // @f4 0x142b62450
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

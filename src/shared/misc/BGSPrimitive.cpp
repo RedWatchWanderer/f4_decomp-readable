@@ -54,20 +54,20 @@ void BGSPrimitive_Copy(const BGSPrimitive* apCopy)
 {
 	NiPoint3 rad;
 	Localm18 color;
-	float v0 = apCopy->Radii_x;
+	float radiiX = apCopy->Radii_x;
 	float f102 = apCopy->Radii_y;
 	color.u0 = NiColorA_BLACK;
 	unsigned int v2 = NiColorA_BLACK_g;
-	rad.x = v0;
+	rad.x = radiiX;
 	float f142 = apCopy->Radii_z;
 	rad.y = f102;
-	unsigned int v4 = apCopy->eType;
+	unsigned int copyType = apCopy->eType;
 	color.u4 = v2;
 	unsigned int v5 = NiColorA_BLACK_b;
 	rad.z = f142;
 	color.u8 = v5;
 	color.uc = NiColorA_BLACK_a;
-	BGSPrimitive_CreateAbstract(v4, &rad, &color);
+	BGSPrimitive_CreateAbstract(copyType, &rad, &color);
 }
 }   // namespace ns_BGSPrimitive_Copy
 
@@ -105,8 +105,8 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
         initial.x = aRadii.x;
         initial.y = aRadii.z;
         NiPoint2 extents = initial;
-        extents.x = extents.x * 2.0f;
-        extents.y = extents.y * 2.0f;
+        extents.x *= 2.0f;
+        extents.y *= 2.0f;
         pret = BGSPrimitive_CreatePlane(extents, aColor); break;
     }
     case BGSPrimitive::PRIMITIVE_LINE:
@@ -453,8 +453,7 @@ Object2* BGSPrimitiveSphere_MakeMultiBoundShape(BGSPrimitiveSphere* apThis)
     {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object2* result;
-    result = (Object2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Object2* result = (Object2*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
     if (result != nullptr)
     {
         float radius = apThis->Radii_x;

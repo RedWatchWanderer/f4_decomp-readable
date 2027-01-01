@@ -125,7 +125,6 @@ void BSMultiBoundShape_LinkObject();
 void BSMultiBoundCapsule_LinkObject(void)
 {
     BSMultiBoundShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cfd1e0  bsmain/BSMultiBoundCapsule.cpp:96

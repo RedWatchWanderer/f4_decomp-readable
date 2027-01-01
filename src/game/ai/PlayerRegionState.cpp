@@ -76,8 +76,7 @@ uint64_t PlayerRegionState_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSActorCellEvent);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(PlayerRegionState_vftable_BGSHotloadCompletedEvent);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(value3, self + 0x8);
+    BSTEventSource_BGSHotloadCompletedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_TESDataHandler, self + 0x8);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x70);
     if (value5 == 0) {
         const uint64_t callResult2 = PlayerRegionState_Data_dtor(self + 0x18);
@@ -460,7 +459,7 @@ BSContainer::ForEachResult BSTArray_ForEach_TESRegion(BSTArray_TESRegion_ptr* ar
                     } while (!functor->bInsideARegion);
                 }
             }
-            result = (functor->bInsideARegion == false) ? BSContainer::Continue : BSContainer::Stop;
+            result = !functor->bInsideARegion ? BSContainer::Continue : BSContainer::Stop;
             if (result != BSContainer::Continue)
                 break;
             ++it;
@@ -689,7 +688,7 @@ void init_bhkConvert_vHk2BSScaleSC_PlayerRegionState()
 // @f4 0x142be4400
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -704,7 +703,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be4460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegionState()
 {
@@ -713,7 +712,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PlayerRegio
 
 // @f4 0x142be4470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_PlayerRegionState()
 {
@@ -722,7 +721,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Playe
 
 // @f4 0x142be4480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegionState()
 {
@@ -731,7 +730,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PlayerRegion
 
 // @f4 0x142be4490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionState()
 {
@@ -740,7 +739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_PlayerRegionSt
 
 // @f4 0x142be44a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PlayerRegionState()
 {

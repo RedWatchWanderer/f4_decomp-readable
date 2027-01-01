@@ -283,7 +283,7 @@ void* hkbRagdollController_dtor(hkbRagdollController* apArg1)
 
 // @f4 0x1419c0ef0  Havok/animation/physicsbridge/ragdoll/controller/motor/hknpRagdollMotorController.h:21
 namespace ns_hknpRagdollMotorController_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

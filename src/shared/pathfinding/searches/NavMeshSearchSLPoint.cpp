@@ -23,12 +23,12 @@ uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t a
     *reinterpret_cast<uint64_t*>(self + 0x1e8) = arBadNodeArray;
     *reinterpret_cast<uint64_t*>(self + 0x1f0) = arHighLevelSolution;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchSLPoint_vftable);
-    const float value6 = *reinterpret_cast<const float*>(arRequest + 0x178);
+    const float minDistance = *reinterpret_cast<const float*>(arRequest + 0x178);
     const float value7 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1f8) = (value6 + value7);
-    const float value9 = *reinterpret_cast<const float*>(arRequest + 0x17c);
+    *reinterpret_cast<float*>(self + 0x1f8) = (minDistance + value7);
+    const float maxDistance = *reinterpret_cast<const float*>(arRequest + 0x17c);
     const float value10 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1fc) = (value9 + value10);
+    *reinterpret_cast<float*>(self + 0x1fc) = (maxDistance + value10);
     return self;
 }
 }   // namespace ns_NavMeshSearchSLPoint_ctor
@@ -114,7 +114,7 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
     if (ref) {
         if (_InterlockedDecrement(&ref->uiRefCount) == 0) {
             typedef void (__fastcall* ReleaseFn)(BSPathingLockData*, int);
-            (reinterpret_cast<ReleaseFn*>(ref->vftable))[0](ref, 1);
+            reinterpret_cast<ReleaseFn*>(ref->vftable)[0](ref, 1);
         }
     }
     BSTArray_dtor_BSNavmesh_256(filters.navmeshes);

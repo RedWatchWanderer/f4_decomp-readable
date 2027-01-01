@@ -523,7 +523,6 @@ struct NVFlex_CollisionGeometryCache {
     int32_t shapePrevRotations_iSize;
     int32_t f1AC;
     int32_t updateCounter;
-
 };
 
 struct Counter {
@@ -544,7 +543,7 @@ struct GenerationManager {
 // src: reasoned name from the flexDestroyTriangleMesh call and the generation-state layout
 int32_t ReleaseFlexTriangles(GenerationManager* manager, void* m, NVFlex_CollisionGeometryCache_CachedShape* owner, bool* remove)
 {
-    if ((int32_t)(manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
+    if ((manager->__this->updateCounter - owner->lastUsed) > manager->kNumFramesBeforeRemove->value) {
         flexDestroyTriangleMesh(m);
 
         {
@@ -1742,11 +1741,11 @@ extern std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *std_Tree_buy_
 // src: reasoned append of a copied pointer-index entry with reset flags.
 std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *
 AppendPointerIndexEntry(void *owner, const PointerIndexEntry &_V0) {
-  std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *entry = std_Tree_buy_Buynode0_long(owner);
-  entry->_Color = false;
-  entry->_Isnil = false;
-  new (&entry->_Myval) PointerIndexEntry(_V0);
-  return entry;
+  std__Tree_node_std_pair_char_std_pair_long_double_void_ptr *_Pnode = std_Tree_buy_Buynode0_long(owner);
+  _Pnode->_Color = false;
+  _Pnode->_Isnil = false;
+  new (&_Pnode->_Myval) PointerIndexEntry(_V0);
+  return _Pnode;
 }
 }   // namespace ns_std_Tree_buy_Buynode_long
 
@@ -1850,38 +1849,38 @@ RBTreeIterator std__Tree::std_Tree_Insert_at_long(bool _Addleft, std__Tree_node_
         }
     }
 
-    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* cur = _Node; cur->_Parent->_Color == RED;) {
-        if (cur->_Parent == cur->_Parent->_Parent->_Left) {
-            _Wherenode = cur->_Parent->_Parent->_Right;
+    for (std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* _Pnode = _Node; _Pnode->_Parent->_Color == RED;) {
+        if (_Pnode->_Parent == _Pnode->_Parent->_Parent->_Left) {
+            _Wherenode = _Pnode->_Parent->_Parent->_Right;
             if (_Wherenode->_Color == RED) {
-                cur->_Parent->_Color = BLACK;
+                _Pnode->_Parent->_Color = BLACK;
                 _Wherenode->_Color = BLACK;
-                cur->_Parent->_Parent->_Color = RED;
-                cur = cur->_Parent->_Parent;
+                _Pnode->_Parent->_Parent->_Color = RED;
+                _Pnode = _Pnode->_Parent->_Parent;
             } else {
-                if (cur == cur->_Parent->_Right) {
-                    cur = cur->_Parent;
-                    RotateLeft(cur);
+                if (_Pnode == _Pnode->_Parent->_Right) {
+                    _Pnode = _Pnode->_Parent;
+                    RotateLeft(_Pnode);
                 }
-                cur->_Parent->_Color = BLACK;
-                cur->_Parent->_Parent->_Color = RED;
-                RotateRight(cur->_Parent->_Parent);
+                _Pnode->_Parent->_Color = BLACK;
+                _Pnode->_Parent->_Parent->_Color = RED;
+                RotateRight(_Pnode->_Parent->_Parent);
             }
         } else {
-            _Wherenode = cur->_Parent->_Parent->_Left;
+            _Wherenode = _Pnode->_Parent->_Parent->_Left;
             if (_Wherenode->_Color == RED) {
-                cur->_Parent->_Color = BLACK;
+                _Pnode->_Parent->_Color = BLACK;
                 _Wherenode->_Color = BLACK;
-                cur->_Parent->_Parent->_Color = RED;
-                cur = cur->_Parent->_Parent;
+                _Pnode->_Parent->_Parent->_Color = RED;
+                _Pnode = _Pnode->_Parent->_Parent;
             } else {
-                if (cur == cur->_Parent->_Left) {
-                    cur = cur->_Parent;
-                    RotateRight(cur);
+                if (_Pnode == _Pnode->_Parent->_Left) {
+                    _Pnode = _Pnode->_Parent;
+                    RotateRight(_Pnode);
                 }
-                cur->_Parent->_Color = BLACK;
-                cur->_Parent->_Parent->_Color = RED;
-                RotateLeft(cur->_Parent->_Parent);
+                _Pnode->_Parent->_Color = BLACK;
+                _Pnode->_Parent->_Parent->_Color = RED;
+                RotateLeft(_Pnode->_Parent->_Parent);
             }
         }
     }
@@ -1971,20 +1970,20 @@ TreeInsertResult std__Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool _Left
 {
 	std__Tree_node_std_pair_char_double_void_ptr* tryNode = _Myhead->_Parent;
 	std__Tree_node_std_pair_char_double_void_ptr* whereNode = _Myhead;
-	bool addLeft = true;
+	bool _Addleft = true;
 
 	while (!tryNode->_Isnil)
 	{
 		whereNode = tryNode;
 		if (_Leftish)
-			addLeft = !(tryNode->_Myval_first.m_key < _Val.m_key);
+			_Addleft = !(tryNode->_Myval_first.m_key < _Val.m_key);
 		else
-			addLeft = _Val.m_key < tryNode->_Myval_first.m_key;
-		tryNode = addLeft ? tryNode->_Left : tryNode->_Right;
+			_Addleft = _Val.m_key < tryNode->_Myval_first.m_key;
+		tryNode = _Addleft ? tryNode->_Left : tryNode->_Right;
 	}
 
 	std__Tree_iterator where(whereNode);
-	if (!addLeft)
+	if (!_Addleft)
 		;
 	else if (where._Ptr == _Myhead->_Left)
 		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(true, whereNode, _Val, _Newnode), true);
@@ -1992,7 +1991,7 @@ TreeInsertResult std__Tree::std_Tree_Insert_nohint_Tmap_traits_double(bool _Left
 		where.Decrement();
 
 	if (where._Ptr->_Myval_first.m_key < _Val.m_key)
-		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(addLeft, whereNode, _Val, _Newnode), true);
+		return TreeInsertResult(std_Tree_Insert_at_Tmap_traits_char(_Addleft, whereNode, _Val, _Newnode), true);
 
 	FreeNode(_Newnode);
 	return TreeInsertResult(where, false);
@@ -2079,20 +2078,20 @@ TreeInsertResult std__Tree::std_Tree_Insert_nohint_long(bool _Leftish, TreeValue
 {
 	std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* tryNode = _Myhead->_Parent;
 	std__Tree_node_std_pair_char_std_pair_long_double_void_ptr* whereNode = _Myhead;
-	bool addLeft = true;
+	bool _Addleft = true;
 
 	while (!tryNode->_Isnil)
 	{
 		whereNode = tryNode;
 		if (_Leftish)
-			addLeft = !(tryNode->_Myval_first.m_key < _Val.m_key);
+			_Addleft = !(tryNode->_Myval_first.m_key < _Val.m_key);
 		else
-			addLeft = _Val.m_key < tryNode->_Myval_first.m_key;
-		tryNode = addLeft ? tryNode->_Left : tryNode->_Right;
+			_Addleft = _Val.m_key < tryNode->_Myval_first.m_key;
+		tryNode = _Addleft ? tryNode->_Left : tryNode->_Right;
 	}
 
 	std__Tree_iterator where(whereNode);
-	if (!addLeft)
+	if (!_Addleft)
 		;
 	else if (where._Ptr == _Myhead->_Left)
 		return TreeInsertResult(std_Tree_Insert_at_long(true, whereNode, _Val, _Newnode), true);
@@ -2100,7 +2099,7 @@ TreeInsertResult std__Tree::std_Tree_Insert_nohint_long(bool _Leftish, TreeValue
 		where.Decrement();
 
 	if (where._Ptr->_Myval_first.m_key < _Val.m_key)
-		return TreeInsertResult(std_Tree_Insert_at_long(addLeft, whereNode, _Val, _Newnode), true);
+		return TreeInsertResult(std_Tree_Insert_at_long(_Addleft, whereNode, _Val, _Newnode), true);
 
 	FreeNode(_Newnode);
 	return TreeInsertResult(where, false);
@@ -3647,9 +3646,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_CachedShape(BSTScatterTableKernel* t, BSTScatterTableEntry* apTable) {
     BSTScatterTableEntry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -3670,11 +3669,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_ShapeRef(HashTable* table, HashEntr
     HashEntry* presult = nullptr;
     if (table->freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];
@@ -3708,9 +3707,9 @@ BSTScatterTableEntry_hknpBodyId_unsigned_int* BSTScatterTableKernel_GetNewEntry_
 {
     BSTScatterTableEntry_hknpBodyId_unsigned_int* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_hknpBodyId_unsigned_int* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -4844,14 +4843,13 @@ void std_List_buy_Freenode(void*, void* _Pnode)
 // @f4 0x14025d030  VC/list:1949
 namespace ns_std_list_Incsize {
 
-uint64_t std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
+void std_list_Incsize(layout::std_list_pair_double* self, uint64_t _Count)
 {
-    const uint64_t value1 = self->_Mysize;
-    if (!((0x7fffffffffffffeULL - value1) >= _Count)) {
+    const uint64_t oldMysize = self->_Mysize;
+    if (!((0x7fffffffffffffeULL - oldMysize) >= _Count)) {
         std::_Xlength_error(reinterpret_cast<const char*>(reinterpret_cast<uintptr_t>("list<T> too long")));
     }
-    self->_Mysize = value1 + _Count;
-    return value1 + _Count;
+    self->_Mysize = oldMysize + _Count;
 }
 }   // namespace ns_std_list_Incsize
 
@@ -5681,6 +5679,11 @@ void std_allocator_deallocate_long(void*, void* _Ptr, unsigned __int64)
 
 // @f4 0x14025dad0  VC/list:1416
 namespace ns_std_list_erase {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+
 struct std__List_node_std_pair_double_double_void_ptr
 {
     std__List_node_std_pair_double_double_void_ptr* _Next;
@@ -5716,12 +5719,14 @@ struct std_list_std_pair_double_double
 // Unlinks and frees the node at where, returning the node after it.
 std__List_const_iterator std_list_std_pair_double_double::std_list_erase(std__List_const_iterator _Where)
 {
-    std__List_node_std_pair_double_double_void_ptr* node = (_Where++)._Ptr;
-    if (node != _Myhead)
+    std__List_node_std_pair_double_double_void_ptr* _Pnode = (_Where++)._Ptr;
+    if (_Pnode != _Myhead)
     {
-        node->_Prev->_Next = node->_Next;
-        node->_Next->_Prev = node->_Prev;
-        MemoryManager::Instance().Deallocate(node, false);
+        _Pnode->_Prev->_Next = _Pnode->_Next;
+        _Pnode->_Next->_Prev = _Pnode->_Prev;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(_Pnode, false);
         --_Mysize;
     }
     return _Where;
@@ -5881,8 +5886,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Colli
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache
 
@@ -5891,8 +5896,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Collis
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache
 
@@ -5910,10 +5915,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache {
 extern float fHk2BSScaleSC_CollisionGeometryCache;
 extern float fBS2HkScaleSC_CollisionGeometryCache;
 
-float init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
+void init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache()
 {
     fBS2HkScaleSC_CollisionGeometryCache = 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
-    return 1.0f / fHk2BSScaleSC_CollisionGeometryCache;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CollisionGeometryCache
 
@@ -5924,7 +5928,7 @@ extern "C" float vBS2HkScaleSC_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vBS2HkScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_CollisionGeometryCache()
 {
     float v = fBS2HkScaleSC_CollisionGeometryCache;
@@ -5941,7 +5945,7 @@ extern "C" float vHk2BSScaleSC_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_1_CollisionGeometryCache;
 extern "C" float vHk2BSScaleSC_m128_f32_2_CollisionGeometryCache;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 {
     float v = fHk2BSScaleSC_CollisionGeometryCache;
@@ -5953,7 +5957,7 @@ void init_bhkConvert_vHk2BSScaleSC_CollisionGeometryCache()
 
 // @f4 0x142b60bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGeometryCache()
 {
@@ -5962,7 +5966,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CollisionGe
 
 // @f4 0x142b60bc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CollisionGeometryCache()
 {

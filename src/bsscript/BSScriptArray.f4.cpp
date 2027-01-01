@@ -496,6 +496,10 @@ Array::Array(const TypeInfo& aType, unsigned int auiElementCount) : ElementType(
 namespace ns_BSScript_Array_DumpToLogIfObjIs {
 extern "C" {
     extern void* std_Func_impl_vftable_lambda_2f5407eb;
+    extern int MemoryManager_Instance_uiinitFence;
+    extern uint64_t MemoryManager_Instance_cbuffer;
+    void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+    void* MemoryManager_GetThreadScrapHeap(uint64_t* heap);
 }
 
 void* ScrapHeap_Allocate(void* scrapHeap, uint32_t size, uint32_t alignment);
@@ -549,8 +553,10 @@ void Array::DumpToLogIfObjIs(void* arLogger, void* aPredicate, void* aNameGenera
     BSAutoLock<BSSpinLock> autoLock(ElementsLock);
     for (; curVar < ElementsA_iSize; ++curVar)
     {
-        lambda.vtable = (void**)&std_Func_impl_vftable_lambda_2f5407eb;
-        void* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+        lambda.vtable = &std_Func_impl_vftable_lambda_2f5407eb;
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
         FunctorImpl* impl = (FunctorImpl*)ScrapHeap_Allocate(scrapHeap, 0x20, 8);
         if (impl)
             *impl = lambda;

@@ -680,19 +680,16 @@ void ShadowSceneNode_RemoveAllLights(void*);
 
 void Renderer::MainScreen_ClearLights()
 {
-    Object3* value11;
-    value11 = (Object3*)MainLightsA_pBuffer;
+    Object3* value11 = (Object3*)MainLightsA_pBuffer;
     if (MainLightsA_pBuffer)
     {
         Object3* value9 = (Object3*)MainLightsA_pBuffer;
         if (MainLightsA_iSize != 0)
         {
-            void* value;
-            Object3* cur;
-            value = &MainLightsA_pBuffer->spLookAtObject;
+            void* value = &MainLightsA_pBuffer->spLookAtObject;
             auto t2 = MainLightsA_iSize;
             unsigned __int64 cur2 = (unsigned int)(t2);
-            cur = (Object3*)value;
+            Object3* cur = (Object3*)value;
             do
             {
                 if (0 != cur->m8)
@@ -713,8 +710,8 @@ void Renderer::MainScreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
-                cur = (Object3*)((((uint8_t*)cur)) + 0x28);
+                --cur2;
+                cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while (0 != (cur2));
             value9 = cur;
             value11 = value9;
@@ -1077,9 +1074,8 @@ void Renderer::Offscreen_ClearLights()
         Object3* value9 = (Object3*)OffscreenLightsA_pBuffer;
         if (OffscreenLightsA_iSize != 0)
         {
-            int value2 = OffscreenLightsA_iSize;
             Object3* cur = (Object3*)(&OffscreenLightsA_pBuffer->spLookAtObject);
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)OffscreenLightsA_iSize;
             do
             {
                 if (cur->m8 != 0)
@@ -1099,7 +1095,7 @@ void Renderer::Offscreen_ClearLights()
                         value7->DeleteThis();
                     }
                 }
-                cur2 = cur2 - 1;
+                --cur2;
                 cur = (Object3*)(((uint8_t*)cur) + 0x28);
             } while ((cur2) != 0);
             value9 = cur;
@@ -3120,10 +3116,8 @@ void Renderer::DisableDisplays()
         Object4* value12 = (Object4*)sub2->m0;
         if (sub2->m10 != 0)
         {
-            int value6 = sub2->m10;
-            void* value7 = sub2->m0;
-            Object4* cur2 = (Object4*)value7;
-            unsigned __int64 cur3 = (unsigned int)value6;
+            Object4* cur2 = (Object4*)sub2->m0;
+            unsigned __int64 cur3 = (unsigned int)sub2->m10;
             do
             {
                 if (cur2->m0 != 0)
@@ -3136,7 +3130,7 @@ void Renderer::DisableDisplays()
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
-                cur3 = cur3 - 1;
+                --cur3;
             } while ((cur3) != 0);
             value11 = cur3;
             value12 = cur2;
@@ -3986,7 +3980,7 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
 
     uint32_t count = Interface3D_Renderer_Create_data;
-    uint32_t matched = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (abEnabledOnly)
@@ -4002,11 +3996,11 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
             *arFn->pr = entry;
             count = Interface3D_Renderer_Create_data;
         }
-        ++matched;
+        ++uicount;
     }
 
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return matched;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1
 
@@ -4037,7 +4031,7 @@ public:
 
 unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
     Interface3D_RenderersRWLock.LockForRead();
-    unsigned int count = 0;
+    unsigned int uicount = 0;
     for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->unk4c != 0) {
             Interface3D::Renderer* r = Interface3D_Renderers[i];
@@ -4045,11 +4039,11 @@ unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
                 r->~Renderer();
                 MemoryManager::Instance().Deallocate(r, false);
             }
-            ++count;
+            ++uicount;
         }
     }
     Interface3D_RenderersRWLock.UnlockRead();
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932
 
@@ -4079,15 +4073,15 @@ void BSReadWriteLock_UnlockRead(void*);
 uint32_t Interface3D_EnumerateRenderersT(const std::function<void(Item*)>& arFn, bool abEnabledOnly)
 {
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
-    uint32_t count = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->flag) {
             arFn(Interface3D_Renderers[i]);
-            ++count;
+            ++uicount;
         }
     }
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT
 
@@ -4827,10 +4821,10 @@ void* Interface3D_Renderer_LightParams_scalar_deleting_dtor(LightParams* apArg1,
     }
     if (apArg1->spLookAtObject != 0)
     {
-        NiAVObject* value2 = apArg1->spLookAtObject;
+        NiAVObject* oldLookAtObject = apArg1->spLookAtObject;
         if (_InterlockedDecrement((long*)&apArg1->spLookAtObject->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldLookAtObject->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
@@ -4915,10 +4909,10 @@ unsigned int BSTArray_Interface3D_Renderer_LightParams_BSTArrayHeapAllocator_Add
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x28);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->Type;
@@ -5240,7 +5234,6 @@ struct Scaleform_GFx_Viewport
 
 class Movie
 {
-
 public:
 	virtual void V0();
 	virtual void ProcessEvent();
@@ -5267,7 +5260,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 	desc.Left = (unsigned int)left;
 	desc.Height = (unsigned int)h;
 	desc.AspectRatio = 0x3f800000;
-	desc.Flags = (unsigned int)flags;
+	desc.Flags = flags;
 	desc.Scale = 0x3f800000;
 	desc.u20 = 0;
 	desc.u18 = 0;
@@ -5278,7 +5271,7 @@ void Scaleform_GFx_Movie_SetViewport(Movie* apThis, int bufw, int bufh, int left
 // @f4 0x142a82000  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

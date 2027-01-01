@@ -81,15 +81,12 @@ extern void hkbKeyframeBonesModifier_ctor(uint64_t, uint64_t);
 
 void hkbKeyframeBonesModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }
-  hkbKeyframeBonesModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbKeyframeBonesModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbKeyframeBonesModifier_cloneNode
 
@@ -222,7 +219,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x141ee9700  Havok/behavior/behavior/modifier/ragdoll/hkbKeyframeBonesModifier.h:28
 namespace ns_hkbKeyframeBonesModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

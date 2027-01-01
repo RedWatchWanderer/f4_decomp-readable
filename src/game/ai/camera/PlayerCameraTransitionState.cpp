@@ -110,17 +110,16 @@ extern uint32_t NiQuaternion_IDENTITY_m_fZ;
 
 uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotation)
 {
-    uint64_t spcameraRoot;
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    spcameraRoot = 0;
+    uint64_t spcameraRoot = 0;
     const uint64_t callResult271 = TESCamera_GetCameraRoot(value61, reinterpret_cast<uintptr_t>(&spcameraRoot));
-    if (!(static_cast<uint8_t>(callResult271) == 0)) {
+    if (static_cast<uint8_t>(callResult271) != 0) {
         const uint64_t value361 = spcameraRoot;
         const uint64_t callResult481 = NiQuaternion_FromRotation(arRotation, (value361 + 0x70));
         const uint64_t value901 = spcameraRoot;
-        if (!(value901 == 0)) {
+        if (value901 != 0) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
-            if (!(atomicValue1001 != 0)) {
+            if (atomicValue1001 == 0) {
                 const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
                 const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;
@@ -140,9 +139,9 @@ uint64_t PlayerCameraTransitionState_GetRotation(uint64_t self, uint64_t arRotat
         const uint32_t value811 = NiQuaternion_IDENTITY_m_fZ;
         *reinterpret_cast<uint32_t*>(arRotation + 0xc) = value811;
         const uint64_t value901 = spcameraRoot;
-        if (!(value901 == 0)) {
+        if (value901 != 0) {
             const uint32_t atomicValue1001 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value901)->value));
-            if (!(atomicValue1001 != 0)) {
+            if (atomicValue1001 == 0) {
                 const uint64_t value1061 = *reinterpret_cast<const uint64_t*>(value901);
                 const uint64_t callResult1091 = reinterpret_cast<NiRefObject*>(value901)->DeleteThis();
                 return callResult1091;

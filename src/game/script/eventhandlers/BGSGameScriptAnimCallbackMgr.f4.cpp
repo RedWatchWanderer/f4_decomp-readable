@@ -36,6 +36,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "enums/BSStorageDefs.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1412c8bb0  game/script/eventhandlers/BGSGameScriptAnimCallbackMgr.cpp:246
 namespace ns_GameScript_Internal_LatentAnimationCallback_Send {
@@ -816,10 +817,17 @@ namespace ns_GameScript_Internal_CallbackList_ReceivedGraphDead {
 // Releases every pending call record (finishing the ones nobody waits on any more), then empties the
 // table of named script entries.
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+
 // Returns a block to the engine heap, setting the heap up first if needed.
 inline void FreeToEngineHeap(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
 // Files the thread's allocations under another memory context while it lives.
@@ -3557,10 +3565,12 @@ namespace GameScript
 namespace ns_GameScript_AnimCallbackMgr_RemoveAllEvents {
 // src: reasoned names for the data copied under the spin lock.
 struct UpdateState;
-struct ReferencedResource;
+namespace BSScript {
+struct Object;
+}
 
 struct BSTSmartPointer_BSScript_Object {
-    ReferencedResource* pPtr;
+    BSScript::Object* pPtr;
 };
 
 struct UpdateBuffer {
@@ -3571,7 +3581,7 @@ struct UpdateBuffer {
     __m128i bounds;
     void* RemovedCallbacks_pCurrHeadPos;
     uint32_t RemovedCallbacks_Size;
-    ReferencedResource* spTargetObj;
+    BSScript::Object* spTargetObj;
 };
 
 struct UpdateTarget {
@@ -3601,13 +3611,17 @@ private:
     uint32_t previous;
 };
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
 void BSTObjectArenaScrapAllocBase_ctor(void** allocator);
 void BSTObjectArena_dtor_GameScript(UpdateBuffer* buffer);
 void BSSpinLock_Lock(BSSpinLock* lock, uint32_t spinCount);
 void BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(UpdateState** state, UpdateBuffer* buffer);
-void BSScript_Object_IncRef(ReferencedResource* resource);
-int BSScript_Object_DecRef(ReferencedResource* resource);
-void BSScript_Object_dtor(ReferencedResource* resource);
+void BSScript_Object_IncRef(BSScript::Object* resource);
+int BSScript_Object_DecRef(BSScript::Object* resource);
+void BSScript_Object_dtor(BSScript::Object* resource);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initializationState);
 
 class ScopedStateLock {
 public:
@@ -3635,7 +3649,7 @@ void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& ap
     UpdateBuffer functor;
     BSTObjectArenaScrapAllocBase_ctor(&functor.allocator);
     functor.bounds = _mm_setzero_si128();
-    ReferencedResource* incomingResource = apTargetObj.pPtr;
+    BSScript::Object* incomingResource = apTargetObj.pPtr;
     functor.RemovedCallbacks_pHead = nullptr;
     functor.RemovedCallbacks_pCurr = nullptr;
     functor.RemovedCallbacks_pCurrHeadPos = nullptr;
@@ -3650,10 +3664,12 @@ void UpdateTarget::UpdateResourceState(const BSTSmartPointer_BSScript_Object& ap
         BSTScatterTableBase_ConditionalRemoveImpl_AnimationCallbacks(&state, &functor);
     }
 
-    ReferencedResource* resource = functor.spTargetObj;
+    BSScript::Object* resource = functor.spTargetObj;
     if (resource && BSScript_Object_DecRef(resource) == 0) {
         BSScript_Object_dtor(resource);
-        MemoryManager::Instance().Deallocate(resource, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(resource, false);
     }
     BSTObjectArena_dtor_GameScript(&functor);
     memoryContext.Restore();
@@ -4173,61 +4189,6 @@ public:
 extern BSFixedString FixedStrings_strGraphDeleting;
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        char cBuffer[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    void* Reserve()
-    {
-        if (!pCurr || pCurrAddPos == pCurr->cBuffer + sizeof(pCurr->cBuffer)) {
-            Page* pPage = pAvail;
-            if (pPage)
-                pAvail = pPage->pNext;
-            else
-                pPage = static_cast<Page*>(this->Allocate(sizeof(Page)));
-            if (pPage) {
-                pPage->pNext = 0;
-                *ppTail = pPage;
-                ppTail = &pPage->pNext;
-            }
-            pCurr = pPage;
-            pCurrAddPos = pPage->cBuffer;
-            pCurrHeadPos = pCurrHeadPos ? pCurrHeadPos : pPage->cBuffer;
-        }
-        ++Size;
-        char* pRet = pCurrAddPos;
-        pCurrAddPos += sizeof(T);
-        return pRet;
-    }
-
-    void Add(const T& arValue)
-    {
-        void* pMem = Reserve();
-        if (pMem)
-            new (pMem) T(arValue);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    union {
-        __m128i unk20;   // Q14: pAvail and pCurrAddPos, zeroed in one SSE store
-        struct {
-            Page* pAvail;
-            char* pCurrAddPos;
-        };
-    };
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
-
 namespace GameScript {
 
 class AnimCallbackMgr {
@@ -4324,20 +4285,6 @@ public:
     T* pPtr;
 };
 
-
-template <class T, class Allocator, int N>
-class BSTObjectArena : public Allocator {
-public:
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), unk20(_mm_setzero_si128()), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    uint64_t pHead;
-    uint64_t* ppTail;
-    uint64_t pCurr;
-    __m128i unk20;   // Q14: a 16-byte field the game zeroes in one SSE store; its real type is not known
-    uint64_t pCurrHeadPos;
-    uint32_t Size;
-};
 
 namespace GameScript {
 namespace Internal {
@@ -5159,6 +5106,8 @@ struct IVirtualMachine {
 };
 
 extern "C" {
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -5168,6 +5117,15 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
+void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
+void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
+}
+
+static inline void* GetMemMgr() {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -5177,7 +5135,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            MemoryManager_Deallocate(GetMemMgr(), p, false);
         }
     }
 };

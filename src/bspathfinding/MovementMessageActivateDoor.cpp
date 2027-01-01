@@ -81,7 +81,7 @@ extern "C" void MovementMessageDoor_Write(const MovementMessageDoor* self, void*
 // @f4 0x142534b90  bspathfinding/MovementMessageActivateDoor.cpp:74
 // The second argument's type is a stand-in whose virtual method at vtable slot 10
 // (offset 0x50) reports a flag through its out parameter.
-struct DoorMessage {
+struct BSPathingStreamRead {
     virtual void slot00() {}
     virtual void slot01() {}
     virtual void slot02() {}
@@ -101,9 +101,9 @@ struct DoorState {
     int unk10;
 };
 
-void BSTPathingFactoryManager_Read_BSPathingDoor(DoorMessage* msg, int* state);
+void BSTPathingFactoryManager_Read_BSPathingDoor(BSPathingStreamRead* msg, int* state);
 
-void MovementMessageDoor_Read(DoorState* state, DoorMessage* arStream) {
+void MovementMessageDoor_Read(DoorState* state, BSPathingStreamRead* arStream) {
     bool bhasDoor;
     arStream->DoRead(&bhasDoor);
     if (bhasDoor) {
@@ -113,7 +113,7 @@ void MovementMessageDoor_Read(DoorState* state, DoorMessage* arStream) {
 
 // @f4 0x142534be0  bspathfinding/MovementMessageActivateDoor.cpp:88
 namespace ns_MovementMessageDoor_FixupNumericID {
-struct Arg;
+struct BSPathingNumericIDVisitor;
 // Takes the forwarded argument.  src: reasoned name
 struct BSPathingDoor {
     virtual void Unknown00();
@@ -121,19 +121,19 @@ struct BSPathingDoor {
     virtual void GetNumericID();
     virtual void Write();
     virtual void Read();
-    virtual void FixupNumericID(Arg* arg) = 0;  // vtable +0x28
+    virtual void FixupNumericID(BSPathingNumericIDVisitor* arg) = 0;  // vtable +0x28
 };
 
-// An object with an optional part at +0x10.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MovementMessageDoor {
     char unknown000[0x10];
     BSPathingDoor* spDoor;
 
-    void MovementMessageDoor_FixupNumericID(Arg* arg);
+    void MovementMessageDoor_FixupNumericID(BSPathingNumericIDVisitor* arg);
 };
 
 // Forwards the argument to the part, if there is one.
-void MovementMessageDoor::MovementMessageDoor_FixupNumericID(Arg* arVisitor)
+void MovementMessageDoor::MovementMessageDoor_FixupNumericID(BSPathingNumericIDVisitor* arVisitor)
 {
     if (spDoor)
         spDoor->FixupNumericID(arVisitor);
@@ -191,14 +191,12 @@ extern uint8_t MovementMessageApproachingDoor_vftable[];
 uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageApproachingDoor_vftable;
   return self;
@@ -270,14 +268,12 @@ extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
 uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
   self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
@@ -352,7 +348,7 @@ int MovementMessageActivateDoor_GetClassType()
 struct Obj {
     char m_pad[1];
 };
-Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (Obj*)(self + 0x18) : 0; }
+Obj* MovementMessageActivateDoor_GetPathFollowerActionInterface(Obj* self) { return self ? (self + 0x18) : 0; }
 
 // @f4 0x142534ef0  bspathfinding/MovementMessageActivateDoor.cpp:191
 namespace ns_MovementMessageActivateDoor_Init {
@@ -758,9 +754,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageActivateDoor(Factory* factory, 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageActivateDoor;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -933,7 +928,7 @@ struct BSPathingDoor {
 };
 
 // The movement message door object.
-// src: reasoned name
+// Original: MovementMessageDoor::scalar deleting destructor. src: reasoned name
 struct MovementMessageDoor {
     void* vtable;            // +0x00
     char pad8[8];
@@ -1106,7 +1101,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageActivateDoor()
 
 // @f4 0x142c03160
 namespace ns_atexit_autoRegisterMovementMessageActivateDoor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageActivateDoor'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageActivateDoor;

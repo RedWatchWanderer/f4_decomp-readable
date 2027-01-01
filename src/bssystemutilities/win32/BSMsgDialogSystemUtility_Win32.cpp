@@ -20,7 +20,7 @@ void* BSMsgDialogSystemUtility_QInstance()
 {
     if ((S1_BSMsgDialogSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSMsgDialogSystemUtility_Win32 = S1_BSMsgDialogSystemUtility_Win32 | 1;
+        S1_BSMsgDialogSystemUtility_Win32 |= 1;
         BSMsgDialogSystemUtility_ctor(stmsgDialogSystemUtility);
         atexit_atonexit(atexit_BSMsgDialogSystemUtility_QInstance_stmsgDialogSystemUtility);
     }
@@ -29,7 +29,7 @@ void* BSMsgDialogSystemUtility_QInstance()
 }   // namespace ns_BSMsgDialogSystemUtility_QInstance
 
 // @f4 0x142c0bde0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSMsgDialogSystemUtility::QInstance::stmsgDialogSystemUtility'
 
 extern char stmsgDialogSystemUtility;
 void BSMsgDialogSystemUtility_dtor(void *object);

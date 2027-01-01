@@ -385,12 +385,12 @@ void hkArray_hkResource_ptr::hkArray_hkResource_hkContainerHeapAllocator_clearAn
 }   // namespace ns_hkArray_hkResource_hkContainerHeapAllocator_clearAndDeallocate
 
 // @f4 0x1414ae700  bsanimation/BShkbHkxDB.cpp:179
-struct Obj {
+struct BShkbHkxDB_StreamAdaptor {
     char m_pad_0x0[0x10];
     void* pStream;
 };
 
-bool* BShkbHkxDB_StreamAdaptor_isOk(Obj* self, bool* out) { out[0] = self->pStream != 0; return out; }
+bool* BShkbHkxDB_StreamAdaptor_isOk(BShkbHkxDB_StreamAdaptor* self, bool* out) { out[0] = self->pStream != 0; return out; }
 
 // @f4 0x1414ae710  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_hkResource_hkContainerHeapAllocator_pushBack {
@@ -471,11 +471,11 @@ public:
 uint64_t BShkbHkxDB_StreamAdaptor_read(uint64_t self, uint64_t apBuf, uint64_t aiBytes)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xc);
-    if (!((value2 & 1) != 0)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_1e*>(value1)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint8_t value2 = *reinterpret_cast<const uint8_t*>(stream + 0xc);
+    if ((value2 & 1) == 0) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(stream);
+        reinterpret_cast<DispatchInterface_1e*>(stream)->DoRead(apBuf, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aiBytes))), reinterpret_cast<uintptr_t>(&outputValue1));
         const uint64_t value5 = outputValue1;
         *reinterpret_cast<uint64_t*>(self + 0x18) = (*reinterpret_cast<const uint64_t*>(self + 0x18) + value5);
         return value5;

@@ -173,7 +173,7 @@ char BeamProjectile::InitializeImpl()
 
 // @f4 0x140fa4f60  game/ai/combat/BeamProjectile.cpp:579
 namespace ns_BeamProjectile_Relaunch {
-// An object with a byte flag at +0x37e.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BeamProjectile {
     char unknown000[0x37e];
     uint8_t bDealtDamage;
@@ -468,28 +468,26 @@ unsigned int BeamProjectile_AddImpact(BeamProjectile* apArg1, ImpactCreation* ar
             void* value9 = apArg1->ImpactsA_pBuffer;
             if (apArg1->ImpactsA_iSize != 0)
             {
-                int value3 = apArg1->ImpactsA_iSize;
-                void* value5 = apArg1->ImpactsA_pBuffer;
-                void* cur = value5;
-                unsigned __int64 cur2 = (unsigned int)value3;
+                void* cur = apArg1->ImpactsA_pBuffer;
+                unsigned __int64 cur2 = (unsigned int)apArg1->ImpactsA_iSize;
                 do
                 {
                     Projectile_ImpactData_dtor(cur);
                     cur = (uint8_t*)cur + 0x60;
-                    cur2 = cur2 - 1;
+                    --cur2;
                 } while ((cur2) != 0);
                 value9 = cur;
             }
             apArg1->ImpactsA_iSize = 0;
             value10 = value9;
         }
-        float value11 = arCData->ContactPoint_x;
-        float value12 = arCData->ContactPoint_y;
+        float contactPointX = arCData->ContactPoint_x;
+        float contactPointY = arCData->ContactPoint_y;
         tmp.pProjectile = apArg1;
-        tmp.ContactPoint_x = value11;
-        float value13 = arCData->ContactPoint_z;
-        tmp.ContactPoint_y = value12;
-        tmp.ContactPoint_z = value13;
+        tmp.ContactPoint_x = contactPointX;
+        float contactPointZ = arCData->ContactPoint_z;
+        tmp.ContactPoint_y = contactPointY;
+        tmp.ContactPoint_z = contactPointZ;
         BSTEventSource_BeamProjectileImpactEvent_Notify(&apArg1->m278, &tmp);
         unsigned int uiimpactIndex = Projectile_AddImpact(apArg1, arCData);
         unsigned int result5 = uiimpactIndex;
@@ -608,7 +606,6 @@ void Projectile_SaveGame();
 void BeamProjectile_SaveGame(void)
 {
     Projectile_SaveGame();
-    return;
 }
 
 // @f4 0x140fa57d0  game/ai/combat/BeamProjectile.cpp:493
@@ -617,7 +614,6 @@ void Projectile_LoadGame();
 void BeamProjectile_LoadGame(void)
 {
     Projectile_LoadGame();
-    return;
 }
 
 // @f4 0x140fa57e0  game/ai/combat/BeamProjectile.cpp:500
@@ -626,7 +622,6 @@ void Projectile_InitLoadGame();
 void BeamProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa57f0  game/ai/combat/BeamProjectile.cpp:507
@@ -635,7 +630,6 @@ void Projectile_FinishLoadGame();
 void BeamProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa5800  game/ai/combat/BeamProjectile.cpp:514
@@ -644,7 +638,6 @@ void Projectile_Revert();
 void BeamProjectile_Revert(void)
 {
     Projectile_Revert();
-    return;
 }
 
 // @f4 0x140fa5810  game/ai/combat/BeamProjectile.cpp:446
@@ -1389,8 +1382,7 @@ char* SettingT_INISettingCollection_ctor_BeamProjectile(char* self, char* apID, 
     uint32_t value1 = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
-    char* value3 = SettingT_INISettingCollection_pCollection;
-    reinterpret_cast<INISettingCollection*>(value3)->Add(reinterpret_cast<Setting*>(self));
+    reinterpret_cast<INISettingCollection*>(SettingT_INISettingCollection_pCollection)->Add(reinterpret_cast<Setting*>(self));
     etMemContextS = value1;
     return self;
 }
@@ -1401,77 +1393,53 @@ uint64_t BGSObjectInstance_ctor(uint64_t, uint64_t);
 
 uint64_t ProjectileLaunchData_ctor_BeamProjectile(uint64_t self, uint64_t arg2)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x2c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x28) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x24);
-    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x24) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x20);
-    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x20) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x1c);
-    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x1c) = value11;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x18);
-    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x18) = value13;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x10);
-    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x10) = value15;
-    const uint64_t value17 = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
-    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x8) = value17;
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arg2);
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x2c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x28) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x24) = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x24);
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x20) = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x20);
+    *reinterpret_cast<uint32_t*>((self + 0x30) - 0x1c) = *reinterpret_cast<const uint32_t*>((arg2 + 0x30) - 0x1c);
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x18) = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x18);
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x10) = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x10);
+    *reinterpret_cast<uint64_t*>((self + 0x30) - 0x8) = *reinterpret_cast<const uint64_t*>((arg2 + 0x30) - 0x8);
     BGSObjectInstance_ctor((self + 0x30), (arg2 + 0x30));
-    const uint64_t value20 = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
-    *reinterpret_cast<uint64_t*>(self + 0x40) = value20;
-    const uint32_t value22 = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value22;
-    const uint32_t value24 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = value24;
-    const uint32_t value26 = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = value26;
-    const uint32_t value28 = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value28;
-    const uint64_t value30 = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
-    *reinterpret_cast<uint64_t*>(self + 0x58) = value30;
-    const uint64_t value32 = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
-    *reinterpret_cast<uint64_t*>(self + 0x60) = value32;
-    const uint64_t value34 = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = value34;
-    const uint32_t value36 = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
-    *reinterpret_cast<uint32_t*>(self + 0x70) = value36;
-    const uint64_t value38 = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = value38;
-    const uint32_t value40 = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
-    *reinterpret_cast<uint32_t*>(self + 0x80) = value40;
-    const uint32_t value42 = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
-    *reinterpret_cast<uint32_t*>(self + 0x84) = value42;
-    const uint32_t value44 = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
-    *reinterpret_cast<uint32_t*>(self + 0x88) = value44;
-    const uint32_t value46 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
-    *reinterpret_cast<uint32_t*>(self + 0x8c) = value46;
-    const uint32_t value48 = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
-    *reinterpret_cast<uint32_t*>(self + 0x90) = value48;
-    const uint8_t value50 = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
-    *reinterpret_cast<uint8_t*>(self + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(value50));
-    const uint8_t value52 = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
-    *reinterpret_cast<uint8_t*>(self + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(value52));
-    const uint8_t value54 = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
-    *reinterpret_cast<uint8_t*>(self + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(value54));
-    const uint8_t value56 = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
-    *reinterpret_cast<uint8_t*>(self + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(value56));
-    const uint8_t value58 = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
-    *reinterpret_cast<uint8_t*>(self + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(value58));
-    const uint8_t value60 = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
-    *reinterpret_cast<uint8_t*>(self + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(value60));
-    const uint8_t value62 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
-    *reinterpret_cast<uint8_t*>(self + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(value62));
-    const uint8_t value64 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
-    *reinterpret_cast<uint8_t*>(self + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(value64));
-    const uint8_t value66 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
-    *reinterpret_cast<uint8_t*>(self + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(value66));
-    const uint8_t value68 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
-    *reinterpret_cast<uint8_t*>(self + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(value68));
-    const uint8_t value70 = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
-    *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(value70));
+    *reinterpret_cast<uint64_t*>(self + 0x40) = *reinterpret_cast<const uint64_t*>(arg2 + 0x40);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = *reinterpret_cast<const uint32_t*>(arg2 + 0x48);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4c);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = *reinterpret_cast<const uint32_t*>(arg2 + 0x50);
+    *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(arg2 + 0x54);
+    *reinterpret_cast<uint64_t*>(self + 0x58) = *reinterpret_cast<const uint64_t*>(arg2 + 0x58);
+    *reinterpret_cast<uint64_t*>(self + 0x60) = *reinterpret_cast<const uint64_t*>(arg2 + 0x60);
+    *reinterpret_cast<uint64_t*>(self + 0x68) = *reinterpret_cast<const uint64_t*>(arg2 + 0x68);
+    *reinterpret_cast<uint32_t*>(self + 0x70) = *reinterpret_cast<const uint32_t*>(arg2 + 0x70);
+    *reinterpret_cast<uint64_t*>(self + 0x78) = *reinterpret_cast<const uint64_t*>(arg2 + 0x78);
+    *reinterpret_cast<uint32_t*>(self + 0x80) = *reinterpret_cast<const uint32_t*>(arg2 + 0x80);
+    *reinterpret_cast<uint32_t*>(self + 0x84) = *reinterpret_cast<const uint32_t*>(arg2 + 0x84);
+    *reinterpret_cast<uint32_t*>(self + 0x88) = *reinterpret_cast<const uint32_t*>(arg2 + 0x88);
+    *reinterpret_cast<uint32_t*>(self + 0x8c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8c);
+    *reinterpret_cast<uint32_t*>(self + 0x90) = *reinterpret_cast<const uint32_t*>(arg2 + 0x90);
+    const uint8_t alwaysHit = *reinterpret_cast<const uint8_t*>(arg2 + 0x94);
+    *reinterpret_cast<uint8_t*>(self + 0x94) = static_cast<uint8_t>(static_cast<uint32_t>(alwaysHit));
+    const uint8_t noDamageOutsideCombat = *reinterpret_cast<const uint8_t*>(arg2 + 0x95);
+    *reinterpret_cast<uint8_t*>(self + 0x95) = static_cast<uint8_t>(static_cast<uint32_t>(noDamageOutsideCombat));
+    const uint8_t autoAim = *reinterpret_cast<const uint8_t*>(arg2 + 0x96);
+    *reinterpret_cast<uint8_t*>(self + 0x96) = static_cast<uint8_t>(static_cast<uint32_t>(autoAim));
+    const uint8_t useOrigin = *reinterpret_cast<const uint8_t*>(arg2 + 0x97);
+    *reinterpret_cast<uint8_t*>(self + 0x97) = static_cast<uint8_t>(static_cast<uint32_t>(useOrigin));
+    const uint8_t deferInitialization = *reinterpret_cast<const uint8_t*>(arg2 + 0x98);
+    *reinterpret_cast<uint8_t*>(self + 0x98) = static_cast<uint8_t>(static_cast<uint32_t>(deferInitialization));
+    const uint8_t tracer = *reinterpret_cast<const uint8_t*>(arg2 + 0x99);
+    *reinterpret_cast<uint8_t*>(self + 0x99) = static_cast<uint8_t>(static_cast<uint32_t>(tracer));
+    const uint8_t forceConeOfFire = *reinterpret_cast<const uint8_t*>(arg2 + 0x9a);
+    *reinterpret_cast<uint8_t*>(self + 0x9a) = static_cast<uint8_t>(static_cast<uint32_t>(forceConeOfFire));
+    const uint8_t intentionalMiss = *reinterpret_cast<const uint8_t*>(arg2 + 0x9b);
+    *reinterpret_cast<uint8_t*>(self + 0x9b) = static_cast<uint8_t>(static_cast<uint32_t>(intentionalMiss));
+    const uint8_t allow3D = *reinterpret_cast<const uint8_t*>(arg2 + 0x9c);
+    *reinterpret_cast<uint8_t*>(self + 0x9c) = static_cast<uint8_t>(static_cast<uint32_t>(allow3D));
+    const uint8_t penetrates = *reinterpret_cast<const uint8_t*>(arg2 + 0x9d);
+    *reinterpret_cast<uint8_t*>(self + 0x9d) = static_cast<uint8_t>(static_cast<uint32_t>(penetrates));
+    const uint8_t ignoreNearCollisions = *reinterpret_cast<const uint8_t*>(arg2 + 0x9e);
+    *reinterpret_cast<uint8_t*>(self + 0x9e) = static_cast<uint8_t>(static_cast<uint32_t>(ignoreNearCollisions));
     return self;
 }
 
@@ -2017,7 +1985,7 @@ void init_bhkConvert_vHk2BSScaleSC_BeamProjectile()
 // @f4 0x142be83b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2032,7 +2000,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be8410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProjectile()
 {
@@ -2041,7 +2009,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BeamProject
 
 // @f4 0x142be8420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamProjectile()
 {
@@ -2050,7 +2018,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BeamP
 
 // @f4 0x142be8430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjectile()
 {
@@ -2059,7 +2027,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BeamProjecti
 
 // @f4 0x142be8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile()
 {
@@ -2068,7 +2036,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BeamProjectile
 
 // @f4 0x142be8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BeamProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BeamProjectile()
 {
@@ -2096,7 +2064,7 @@ void DestroyINISetting_cBeamProjectileMaxRaycastResults_Combat()
 }   // namespace ns_atexit_cBeamMaxRaycastResults
 
 // @f4 0x142be84a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BeamProjectile::FindBeamLength::stbeamEnd'
 
 extern char stbeamEnd;
 void BSFixedString_dtor(void *object);

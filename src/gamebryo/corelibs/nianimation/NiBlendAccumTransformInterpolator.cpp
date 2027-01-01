@@ -160,7 +160,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendAccumTransformInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c27b00  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:669
@@ -169,12 +168,11 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendAccumTransformInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c27b10  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:674
 namespace ns_NiBlendAccumTransformInterpolator_SaveBinary {
-class NiBlendStream;
+class NiStream;
 
 // src: reasoned layout from this function: the interpolator's 0x80-byte blend items
 struct AccumArrayItem {
@@ -193,13 +191,13 @@ struct NiBlendAccumTransformInterpolator {
     AccumArrayItem* m_pkAccumArray;    // 68
 };
 
-void NiBlendInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& stream);  // the base interpolator's step
-void NiQuatTransform_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a transform value
-void NiMatrix3_SaveBinary(void* value, NiBlendStream& stream);                                          // streams a matrix
+void NiBlendInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiStream& stream);  // the base interpolator's step
+void NiQuatTransform_SaveBinary(void* value, NiStream& stream);                                          // streams a transform value
+void NiMatrix3_SaveBinary(void* value, NiStream& stream);                                          // streams a matrix
 
 // src: RTTI (slot 30 of NiBlendAccumTransformInterpolator's vtable). Runs the base
 // step, streams the two transform values and the matrix of each blend item, then the accumulated value at +0x48.
-void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiBlendStream& kStream)
+void NiBlendAccumTransformInterpolator_SaveBinary(NiBlendAccumTransformInterpolator* interpolator, NiStream& kStream)
 {
     NiBlendInterpolator_SaveBinary(interpolator, kStream);
     for (uint8_t uc = 0; uc < interpolator->m_ucArraySize; ++uc) {
@@ -299,23 +297,22 @@ namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType {
 struct NiBlendAccumTransformInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c29680  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.cpp:646
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendAccumTransformInterpolator::Create
 void NiBlendAccumTransformInterpolator_CreateObject();
 
 void CreateNS_NiBlendAccumTransformInterpolator_Create(void)
 {
     NiBlendAccumTransformInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c29690  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:63
@@ -421,10 +418,6 @@ struct Entry
 
 Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object* object, Entry* entry)
 {
-    float amount;
-    float scale;
-    float factor;
-
     object->m_fLastTime = entry->m_fLastTime;
     object->m_kLastValue_m_kTranslate_x = entry->m_kLastValue_m_kTranslate_x;
     object->m_kLastValue_m_kTranslate_y = entry->m_kLastValue_m_kTranslate_y;
@@ -442,9 +435,9 @@ Object* NiBlendAccumTransformInterpolator_AccumArrayItem_operator_assign(Object*
     object->m_kDeltaValue_m_kRotate_m_fY = entry->m_kDeltaValue_m_kRotate_m_fY;
     object->m_kDeltaValue_m_kRotate_m_fZ = entry->m_kDeltaValue_m_kRotate_m_fZ;
     object->m_kDeltaValue_m_fScale = entry->m_kDeltaValue_m_fScale;
-    amount = entry->unknown05c;
-    scale = entry->unknown058;
-    factor = entry->unknown054;
+    float amount = entry->unknown05c;
+    float scale = entry->unknown058;
+    float factor = entry->unknown054;
     object->unknown050 = entry->unknown050;
     object->unknown054 = factor;
     object->unknown058 = scale;

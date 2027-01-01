@@ -40,7 +40,6 @@ void BGSPackageDataList_DeleteData();
 void BGSPackageDataList_dtor(void)
 {
     BGSPackageDataList_DeleteData();
-    return;
 }
 
 // @f4 0x1406a6f30  shared/ai/BGSNamedPackageData.cpp:171
@@ -55,19 +54,16 @@ public:
 
 void BGSPackageDataList_InitItems(BGSPackageDataList* self, uint64_t apOwner)
 {
-    const uint16_t value231 = self->uiDataSize;
-    if (static_cast<uint16_t>(0) >= value231) {
+    if (static_cast<uint16_t>(0) >= self->uiDataSize) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
             const uint64_t value321 = reinterpret_cast<uint64_t>(self->pDataA);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_2d*>(value381)->InitItem(apOwner);
-            const uint16_t value481 = self->uiDataSize;
             loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value481)) {
+            if (loopValue1 < static_cast<uint32_t>(self->uiDataSize)) {
                 continue;
             } else {
                 return;
@@ -159,14 +155,14 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
     {
         if (pUIDsA[i] == aiUid)
         {
-            IPackageData* data = pDataA[i];
+            IPackageData* pdata = pDataA[i];
             for (uint32_t j = i + 1; j < uiDataSize; ++j)
             {
                 pDataA[j - 1] = pDataA[j];
                 pUIDsA[j - 1] = pUIDsA[j];
             }
-            if (data)
-                delete data;
+            if (pdata)
+                delete pdata;
             --uiDataSize;
             return;
         }
@@ -2234,7 +2230,7 @@ void Array::BSTArray_SetAllocSize_BGSPackageDataNameMap(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SetAllocSize_BGSPackageDataNameMap
 
 // @f4 0x142bb8420
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<IPackageData>,256,BSTSingletonImplicit> >::QInstance...'
 
 extern char instance_at_8_BGSNamedPackageData;
 void BSTScatterTableBase_dtor_IPackageData(void *object);

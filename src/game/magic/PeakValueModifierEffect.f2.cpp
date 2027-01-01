@@ -178,7 +178,7 @@ uint32_t PeakValueModifierEffect_IsPeakValueMatch(PeakValueModifierEffect* a1,in
 
 static inline bool Cond_1(int64_t * a2)
 {
-    return (void *)*a2 == (void *)0x0;
+    return (void *)*a2 == nullptr;
   }
 __forceinline uint8_t Cond_2(uint8_t c1)
 {
@@ -207,7 +207,6 @@ static inline bool Cond_6(int64_t * a2)
 
 uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(lambda_6dce7675* self,layout::BSTSmartPointer_ActiveEffect* arspEffect)
 {
-
   void * __restrict pv2;
 
   if (!(Cond_6(reinterpret_cast<int64_t*>(arspEffect)))) {
@@ -216,13 +215,10 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(lambda_6dce7675* 
     pv2 = (void *)arspEffect->pPtr;
   }
   else {
-    pv2 = (void *)0x0;
+    pv2 = nullptr;
   }
   {
-
-          uint8_t c1;
-
-          c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(self->__this,(uint64_t)(pv2)));
+          uint8_t c1 = (int8_t)(PeakValueModifierEffect_IsPeakValueMatch(self->__this,(uint64_t)(pv2)));
 
           if (Cond_2(c1)) {
             unsigned int bits;
@@ -232,7 +228,7 @@ uint64_t PeakValueModifierEffect_lambda_6dce7675_operator_call(lambda_6dce7675* 
                 float f4;
     f3 = ActiveEffect_GetMagnitude(pv2);
     f4 = ActiveEffect_GetMagnitude((void *)self->__this);
-    if ((fabsf(f3) > fabsf(f4)) && ((*(void **)self->pinsertAfter == (void *)0x0 || (f4 = ActiveEffect_GetMagnitude(*(void **)self->pinsertAfter), fabsf(f3) < fabsf(f4))))) {
+    if ((fabsf(f3) > fabsf(f4)) && (*(void **)self->pinsertAfter == nullptr || (f4 = ActiveEffect_GetMagnitude(*(void **)self->pinsertAfter), fabsf(f3) < fabsf(f4)))) {
       *(void **)self->pinsertAfter = pv2;
     }
     }

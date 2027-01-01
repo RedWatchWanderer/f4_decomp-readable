@@ -1773,16 +1773,16 @@ void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
     if (functor.CollisionObjectA[i])
       controllerAvObjA.append(functor.CollisionObjectA[i]->m_pkSceneObject);
 
-  NiNode *root = ar3d.IsNode();
-  BSBoneMap *boneMap =
+  NiNode *pnode3d = ar3d.IsNode();
+  BSBoneMap *pboneMap =
       static_cast<BSBoneMap *>(ar3d.GetExtraData(BSBoneMap_TagS));
   for (unsigned i = 0; i < controllerAvObjA.size; ++i) {
     unsigned index = i;
     if (controllerAvObjA[index]->m_pkParent) {
-      if (boneMap)
-        boneMap->RemoveBone(controllerAvObjA[index]->m_kName);
+      if (pboneMap)
+        pboneMap->RemoveBone(controllerAvObjA[index]->m_kName);
       BSFlattenedBoneTree::RemoveAVObjectFromScenegraph(
-          root, controllerAvObjA[index]);
+          pnode3d, controllerAvObjA[index]);
       controllerAvObjA[index]->DetachFromScenegraph();
     } else {
       controllerAvObjA[index]->m_spCollisionObject->SetSceneGraphObject(0);
@@ -1793,8 +1793,8 @@ void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
         object->m_spCollisionObject->SetSceneGraphObject(object);
     }
   }
-  if (root) {
-    NiTArray<NiPointer<NiAVObject>> &children = root->m_kChildren;
+  if (pnode3d) {
+    NiTArray<NiPointer<NiAVObject>> &children = pnode3d->m_kChildren;
     children.Compact();
     while (children.m_usSize > 0) {
       if (children.m_pBase[children.m_usSize - 1] != NiPointer<NiAVObject>(0))

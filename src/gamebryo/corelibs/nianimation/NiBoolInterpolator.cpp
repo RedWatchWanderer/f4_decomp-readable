@@ -74,23 +74,22 @@ void NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* k
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 1);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    NiBoolData* value641 = self->m_spBoolData.m_pObject;
-    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
+    NiBoolData* oldBoolData = self->m_spBoolData.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldBoolData) == callResult591) {
         return;
     } else {
-        if (!(callResult591 == 0)) {
+        if (callResult591 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spBoolData.m_pObject = reinterpret_cast<NiBoolData*>(callResult591);
-        if (value641 == 0) {
+        if (oldBoolData == 0) {
             return;
         } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
+            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBoolData)->value));
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
+                reinterpret_cast<DispatchInterface_64*>(oldBoolData)->DeleteThis();
                 return;
             }
         }
@@ -103,7 +102,6 @@ void NiKeyBasedInterpolator_LinkObject();
 void NiBoolInterpolator_LinkObject(void)
 {
     NiKeyBasedInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c33f60  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:263
@@ -382,14 +380,13 @@ void NiBoolInterpolator_SetPoseValue(layout::NiBoolInterpolator* self, uint8_t b
         return;
     }
     self->m_spBoolData.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
         return;
     }
     reinterpret_cast<DispatchInterface_2a*>(value1)->DeleteThis();
     self->m_bBoolValue = static_cast<uint8_t>(static_cast<uint32_t>(bPoseValue));
-    return;
 }
 
 // @f4 0x141c34340  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:39
@@ -719,13 +716,12 @@ NiInterpolator* NiBoolInterpolator::GetSequenceInterpolator(float aStartTime, fl
 }   // namespace ns_NiBoolInterpolator_GetSequenceInterpolator
 
 // @f4 0x141c345d0  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:246
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBoolInterpolator::Create
 void NiBoolInterpolator_CreateObject();
 
 void CreateNS_NiBoolInterpolator_Create(void)
 {
     NiBoolInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c345e0
@@ -894,7 +890,6 @@ void NiInterpolator_Update();
 void NiBoolInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c347a0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:79
@@ -903,7 +898,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBoolInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c347b0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:78
@@ -912,7 +906,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBoolInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c347c0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:80
@@ -921,7 +914,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBoolInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c347d0  gamebryo/corelibs/nianimation/NiBoolInterpolator.h:77
@@ -930,7 +922,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBoolInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x142af1590  gamebryo/corelibs/nianimation/NiBoolInterpolator.cpp:20

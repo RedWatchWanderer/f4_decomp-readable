@@ -1705,8 +1705,7 @@ void Renderer::DrawPostFX() {
       ImageSpaceEffectModMenu_bScanlines = true;
       ImageSpaceEffectModMenu_bPulse = true;
     }
-    unsigned int target;
-    target = iCustomRenderTarget;
+    unsigned int target = iCustomRenderTarget;
     if (target == 0xFFFFFFFF) {
       switch (postfx) {
       case ::Interface3D::PE_HUD_GLASS:

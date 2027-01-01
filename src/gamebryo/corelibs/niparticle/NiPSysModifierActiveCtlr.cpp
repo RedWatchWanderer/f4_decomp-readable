@@ -67,7 +67,6 @@ void NiPSysModifierBoolCtlr_LoadBinary();
 void NiPSysModifierActiveCtlr_LoadBinary(void)
 {
     NiPSysModifierBoolCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c74ef0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:87
@@ -76,7 +75,6 @@ void NiPSysModifierBoolCtlr_LinkObject();
 void NiPSysModifierActiveCtlr_LinkObject(void)
 {
     NiPSysModifierBoolCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c74f00  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:92
@@ -85,7 +83,6 @@ void NiPSysModifierBoolCtlr_RegisterStreamables();
 void NiPSysModifierActiveCtlr_RegisterStreamables(void)
 {
     NiPSysModifierBoolCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c74f10  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:97
@@ -117,7 +114,6 @@ void NiPSysModifierBoolCtlr_IsEqual();
 void NiPSysModifierActiveCtlr_IsEqual(void)
 {
     NiPSysModifierBoolCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c74fe0  gamebryo/corelibs/niparticle/NiPSysModifierActiveCtlr.cpp:24
@@ -125,7 +121,7 @@ namespace ns_NiPSysModifierActiveCtlr_ctor_char {
 // Particle-system controller that switches a modifier on and off.  src: RTTI
 class NiPSysModifierActiveCtlr {
 public:
-    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor_char();
+    NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr_ctor_char(const char* pcModifierName);
 
     const void* const* vtable;
 };
@@ -133,12 +129,12 @@ public:
 extern const void* NiPSysModifierActiveCtlr_vftable[];
 
 // NiPSysModifierBoolCtlr constructor.
-void NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierActiveCtlr* controller);
+void NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierActiveCtlr* controller, const char*);
 
 // Constructor: builds the bool-controller base, then installs this class's vtable.
-NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor_char()
+NiPSysModifierActiveCtlr* NiPSysModifierActiveCtlr::NiPSysModifierActiveCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierBoolCtlr_ctor_char(this);
+    NiPSysModifierBoolCtlr_ctor_char(this, pcModifierName);
     vtable = NiPSysModifierActiveCtlr_vftable;
     return this;
 }
@@ -392,7 +388,6 @@ void NiPSysModifierActiveCtlr_CreateObject();
 void CreateNS_NiPSysModifierActiveCtlr_Create(void)
 {
     NiPSysModifierActiveCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c75100
@@ -401,7 +396,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysModifierActiveCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c75110
@@ -410,7 +404,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysModifierBoolCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c75120

@@ -124,9 +124,9 @@ void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStr
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
 	if (kStream.m_uiNifFileVersion <= 0x0A010064) {
-		uint16_t skip;
-		StreamRead(&kStream, &skip, 2);
-		NiPSysBoundUpdateModifier_SetUpdateSkip(self, skip);
+		uint16_t usUpdateSkip;
+		StreamRead(&kStream, &usUpdateSkip, 2);
+		NiPSysBoundUpdateModifier_SetUpdateSkip(self, usUpdateSkip);
 	} else {
 		StreamRead(&kStream, &self->m_sUpdateSkip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->m_sUpdateSkip);
@@ -140,7 +140,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysBoundUpdateModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c6b710  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:405
@@ -375,13 +374,12 @@ NiPSysBoundUpdateModifier* NiPSysBoundUpdateModifier_ctor(NiPSysBoundUpdateModif
 }   // namespace ns_NiPSysBoundUpdateModifier_ctor
 
 // @f4 0x141c6c5c0  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:378
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBoundUpdateModifier::Create
 void NiPSysBoundUpdateModifier_CreateObject();
 
 void CreateNS_NiPSysBoundUpdateModifier_Create(void)
 {
     NiPSysBoundUpdateModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6c5d0
@@ -495,7 +493,7 @@ int WrappedRange_Wrap(const BSStripPSysData_StripData* range, int aiIndex)
 }   // namespace ns_BSStripPSysData_StripData_NormalizeIndex
 
 // @f4 0x141c6c720  gamebryo/corelibs/nimain/NiParticlesData.h:172
-struct C {
+struct NiParticlesData {
     long long unk00;
     long long unk08;
     long long unk10;
@@ -503,7 +501,7 @@ struct C {
     unsigned char m_kBound[0x10];
 };
 
-void* NiParticlesData_QBound(C* self)
+void* NiParticlesData_QBound(NiParticlesData* self)
 {
     return self->m_kBound;
 }

@@ -441,12 +441,10 @@ float GetVerticalPlaneAngleToTarget(const hkVector4f& arBoneUpMSC, const hkVecto
 // @f4 0x14200b890  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:94
 int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
 {
-  int value1;
-  int index;
   int64_t index2;
 
-  value1 = -1;
-  index = 0;
+  int value1 = -1;
+  int index = 0;
   if (0 < *(int *)(arModifierC + 0x278)) {
     index2 = 0;
     do {
@@ -454,14 +452,14 @@ int64_t GetBoneParent(int64_t arModifierC,short *arBoneC)
       if (*(short *)(index2 + *(int64_t *)(arModifierC + 0x270)) == *arBoneC) {
         value1 = index;
       }
-      index = index + 1;
-      index2 = index2 + 0x210;
+      ++index;
+      index2 += 0x210;
     } while (index < *(int *)(arModifierC + 0x278));
     if (value1 == 0) {
       return arModifierC + 0x60;
     }
   }
-  return (int64_t)(value1 + -1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
+  return (int64_t)(value1 - 1) * 0x210 + *(int64_t *)(arModifierC + 0x270);
 }
 
 // @f4 0x14200be10  Havok/behavior/custom/modifier/bslookat/BSLookAtModifierUtils.cpp:195
@@ -648,7 +646,7 @@ struct BSLookAtModifier
     unsigned char m_useIndividualLimitAngles; // +0x290
 };
 
-struct Object2
+struct hkVector4f
 {
     __m128 m_quad; // +0x0
 };
@@ -709,7 +707,7 @@ static __forceinline float acosApprox(float r)
     return _mm_cvtss_f32(_mm_sub_ps(hkMath_hkSse_piOver2, zz));
 }
 
-void GetTargetAngles(BSLookAtModifier* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, Object2* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
+void GetTargetAngles(BSLookAtModifier* arModifierC, void* arSourceBoneC, void* arSourceBoneMS, hkVector4f* arVecToTargetMSC, TargetAngles* arTargetAnglesTotal)
 {
     __m128 sourceBoneFwdMS;
     __m128 sourceBoneUpMS;

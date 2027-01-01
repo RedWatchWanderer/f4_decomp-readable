@@ -98,8 +98,6 @@ class hkbModifier : public hkbNode
 {
 public:
     hkbModifier(hkFinishLoadedObjectFlag c0) : hkbNode(c0) {}
-
-
 };
 
 class BSAssignVariablesModifier : public hkbModifier
@@ -161,7 +159,7 @@ BSAssignVariablesModifier::BSAssignVariablesModifier(hkFinishLoadedObjectFlag aF
     : hkbModifier(aFlag)
 {
     if (aFlag.m_finishing) {
-        *(uint8_t*)((uint8_t*)this + 0x43) = (uint8_t)0x7d;
+        *((uint8_t*)this + 0x43) = (uint8_t)0x7d;
     }
 }
 }   // namespace ns_BSAssignVariablesModifier_ctor_hkFinishLoadedObjectFlag
@@ -177,13 +175,13 @@ struct hkMemoryAllocator {
     virtual void* blockAlloc(int size);
 };
 
-struct LocalBSAssignVariablesModifier;
+struct BSAssignVariablesModifier;
 
-void* BSAssignVariablesModifier_ctor_2(void* memory, const LocalBSAssignVariablesModifier* source);
+void* BSAssignVariablesModifier_ctor_2(void* memory, const BSAssignVariablesModifier* source);
 
 // src: RTTI (slot 15 of BSAssignVariablesModifier's vtable). Clones the modifier: a
 // 0x118-byte block from the thread's heap, copy-constructed with BSAssignVariablesModifier_ctor_2 (null when out of memory).
-void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* object)
+void* BSAssignVariablesModifier_cloneNode(const BSAssignVariablesModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
     void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0x118);
@@ -196,63 +194,33 @@ void* BSAssignVariablesModifier_cloneNode(const LocalBSAssignVariablesModifier* 
 
 // @f4 0x141f5cf90  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:148
 void BSAssignVariablesModifier_activate(int64_t self)
-
 {
-
   if (((fields::BSAssignVariablesModifier *)self)->m_enable_m_bool != '\0') {
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable1 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue1;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable2 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue2;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable3 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue3;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable4 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue4;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable5 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue5;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable6 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue6;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable7 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue7;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable8 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue8;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable9 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue9;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable10 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue10;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable11 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue11;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable12 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue12;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable13 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue13;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable14 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue14;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable15 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue15;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable16 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue16;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable17 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue17;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable18 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue18;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable19 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue19;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatVariable20 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_floatValue20;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable1 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue1;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable2 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue2;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable3 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue3;
-
     *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intVariable4 = *(uint32_t *)&((fields::BSAssignVariablesModifier *)self)->m_intValue4;
-
   }
-
-  return;
-
 }
 
 // @f4 0x141f5d0b0  Havok/behavior/custom/modifier/bsassignvariables/BSAssignVariablesModifier.cpp:136

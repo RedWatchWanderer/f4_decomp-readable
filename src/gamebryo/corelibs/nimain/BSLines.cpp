@@ -75,17 +75,17 @@ extern uint64_t IRendererResourceManager_pInstance;
 void BSLines_CopyMembers(BSLines* self, BSLines* pkDest)
 {
     BSGeometry_CopyMembers();
-    const uint64_t value211 = reinterpret_cast<uint64_t>(pkDest->pRendererData);
-    if (!(value211 == 0)) {
+    const uint64_t oldRendererData = reinterpret_cast<uint64_t>(pkDest->pRendererData);
+    if (oldRendererData != 0) {
         const uint64_t value331 = IRendererResourceManager_pInstance;
         const uint64_t value401 = *reinterpret_cast<const uint64_t*>(value331);
-        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(value211);
+        reinterpret_cast<IRendererResourceManager*>(value331)->DecRefLines(oldRendererData);
     }
-    const uint64_t value491 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (!(value491 == 0)) {
+    const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
+    if (rendererData != 0) {
         const uint64_t value611 = IRendererResourceManager_pInstance;
         const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value611);
-        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(value491);
+        reinterpret_cast<DispatchInterface1429765f0_47*>(value611)->IncRefLines(rendererData);
     }
     const uint64_t value771 = reinterpret_cast<uint64_t>(self->pRendererData);
     BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pkDest), value771);

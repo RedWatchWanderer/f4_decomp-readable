@@ -32,8 +32,7 @@ static inline void HkAddReference(void* p)
     o = (HkReferencedObject*)p;
     if ((((&o->m8)[0] >> 16) & 0xffff) != 0)
     {
-        long* word;
-        word = (long*)&o->m8;
+        long* word = (long*)&o->m8;
         long oldVal, newVal;
         do
         {
@@ -45,21 +44,16 @@ static inline void HkAddReference(void* p)
 
 uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
 {
-
-  int64_t l2;
-  uint64_t u3;
-
-
   hknpDecoratorShape_ctor_hknpShape();
   *self = (uint64_t)(&PTR_hknpMaskedShape_vftable);
   hknpMaskedShape_MaskWrapper_ctor(self + 9);
   self[0xb] = 0;
   *(0xc + self) = 0;
-  l2 = self[6];
+  int64_t l2 = self[6];
   HkAddReference((void *)l2);
   *(uint8_t *)(0x12 + (int64_t)self) = 0;
   auto t1 = *(self + 6);
-  u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
+  uint64_t u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
   *(self + 10) = (uint64_t)(self);
   *(uint32_t *)(self + 7) = 0;
   *(self + 8) = u3;
@@ -1117,12 +1111,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpMaskedShape_MaskWrapper_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

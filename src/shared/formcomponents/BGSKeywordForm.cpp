@@ -708,7 +708,7 @@ void BGSKeywordForm_ForEachKeyword_FindKeywordFTor(BGSKeywordForm *form, FindKey
       arFunc->uiRunningIndex = ++uiRunningIndex;
       if (notFound != 1)
         idx = form->uiNumKeywords;
-      idx = idx + 1;
+      ++idx;
     }
     while (idx < form->uiNumKeywords);
   }
@@ -945,7 +945,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BGSKeywordForm()
 
 // @f4 0x142b57360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordForm()
 {
@@ -954,7 +954,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSKeywordF
 
 // @f4 0x142b57370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordForm()
 {
@@ -963,7 +963,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSKeywordFo
 
 // @f4 0x142b57380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSKeywordForm()
 {

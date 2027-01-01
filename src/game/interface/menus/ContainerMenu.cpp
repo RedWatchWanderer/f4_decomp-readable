@@ -148,10 +148,8 @@ char* OpenContainerMenuMessage_ctor(char* self, char* arOpenContainerData)
 {
     UIMessage_ctor(self);
     *reinterpret_cast<char**>(self) = OpenContainerMenuMessage_vftable;
-    uint32_t v2 = *reinterpret_cast<uint32_t*>(arOpenContainerData);
-    *reinterpret_cast<uint32_t*>((self + 0x18)) = v2;
-    uint32_t v3 = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
-    *reinterpret_cast<uint32_t*>((self + 0x1C)) = v3;
+    *reinterpret_cast<uint32_t*>((self + 0x18)) = *reinterpret_cast<uint32_t*>(arOpenContainerData);
+    *reinterpret_cast<uint32_t*>((self + 0x1C)) = *reinterpret_cast<uint32_t*>((arOpenContainerData + 0x4));
     uint8_t v4 = *((arOpenContainerData + 0x8));
     *((self + 0x20)) = v4;
     return self;
@@ -323,18 +321,21 @@ struct NiRefObject
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(void*, void*);
 void* ExtraDataList_ctor(void*);
 void* BGSInventoryItem_ctor_ExtraDataList(void*, void*, void*, int);
 void* BGSInventoryItem_dtor(void*);
 void* PowerArmor_GetDefaultBatteryObject();
 void* TESObjectREFR_AddTemporaryInventoryItem(void*, void*);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 void ContainerMenu::AddTempFusionCore()
 {
-    void* spcontainer;
     unsigned char newItem[16];
-    spcontainer = 0;
+    void* spcontainer = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m428, &spcontainer);
     void* value15 = 0;
     void* value16 = spcontainer;
@@ -345,22 +346,25 @@ void ContainerMenu::AddTempFusionCore()
         void* value11 = 0;
         if (pfusionObject != 0)
         {
-            void* result4 = MemoryManager::Instance().Allocate(0 + 0x28, 0, false);
-            void* value7 = 0;
-            if (result4 != 0)
+            if (MemoryManager_Instance_uiinitFence != 2)
             {
-                void* result5 = ExtraDataList_ctor(result4);
-                value7 = result5;
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, value7, 1);
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+            void* spnewExtra = 0;
+            if (memory != 0)
+            {
+                spnewExtra = ExtraDataList_ctor(memory);
+            }
+            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, spnewExtra, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, newItem);
             bAddedTempItems = 1;
             BGSInventoryItem_dtor(newItem);
-            value11 = value7;
+            value11 = spnewExtra;
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
-        long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result9 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -584,7 +588,7 @@ int32_t ContainerMenu_lambda_70d75085_operator_call(void** owner)
 
 // @f4 0x141266da0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -595,7 +599,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int ContainerMenu_lambda_5d929b74_operator_call(void* self, Closable21e* apAlias)
+int ContainerMenu_lambda_5d929b74_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -673,7 +677,7 @@ unsigned int ContainerMenu_lambda_6085cf3e_operator_call(Object* apThis, TESObje
 {
 	Localm18 newItem;
 	unsigned char isPlayableDroppedWeapon = ExtraDataList_GetIsPlayableDroppedWeapon(arRef);
-	if ((unsigned char)isPlayableDroppedWeapon)
+	if (isPlayableDroppedWeapon)
 	{
 	unsigned int u102 = arRef->iFormFlags;
 	if (!((unsigned char)(u102 >> 0xb) & 1))
@@ -1595,14 +1599,14 @@ unsigned int BSTArray_Add_nsContainerMenu(Object* apThis, unsigned int aP0, unsi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
+	v1->u0 = aP0;
 	v1->u8 = aP1;
-	v1->u10 = (unsigned int)aP2;
+	v1->u10 = aP2;
 	}
 	}
 	return iindex;
@@ -2641,35 +2645,23 @@ static bool IsValid(const void* cur, const void* end)
 int nsContainerMenu_BatteryCollector_operator_call(BatteryCollector* a0, layout::BGSInventoryItem* arItem)
 {
     layout::BGSInventoryItem_Stack* v1004;
-    BatteryCollector* v1005;
-    const layout::BGSInventoryItem* v1006;
-    TESBoundObject* v1007;
+    TESBoundObject* currItem;
     unsigned char powerArmorBattery;
-    const layout::BGSInventoryItem* v1021;
-    unsigned int v1022;
-    unsigned int v1023;
-    TESBoundObject* v1024;
-    BatteryCollector* v1025;
+    unsigned int count;
 
     a0->pCurrItem = arItem;
     a0->uiStackID = 0;
     v1004 = arItem->spStackData.pPtr;
-    v1005 = a0;
     while (IsValid((const void*)v1004, 0))
     {
-        v1006 = v1005->pCurrItem;
-        v1007 = v1006->pObject;
-        powerArmorBattery = PowerArmor_IsPowerArmorBattery(v1007);
+        currItem = a0->pCurrItem->pObject;
+        powerArmorBattery = PowerArmor_IsPowerArmorBattery(currItem);
         if (powerArmorBattery != 0)
         {
-            v1021 = v1005->pCurrItem;
-            v1022 = v1005->uiStackID;
-            v1023 = v1004->uiCount;
-            v1024 = v1021->pObject;
-            v1025 = v1005;
-            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(v1025), (int)v1023, v1024, (int)v1022);
+            count = v1004->uiCount;
+            BSTArray_Add_nsContainerMenu(reinterpret_cast<__int64>(a0), (int)count, a0->pCurrItem->pObject, (int)a0->uiStackID);
         }
-        v1005->uiStackID += 1;
+        a0->uiStackID += 1;
         v1004 = v1004->spNextStack.pPtr;
     }
     return BSContainer::Continue;
@@ -2691,15 +2683,10 @@ void BSTArray_Add_nsContainerMenu(char*, uint32_t, TESBoundObject*, uint32_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t nsContainerMenu_BatteryCollector_operator_call_Stack(BatteryCollector* arg0, layout::BGSInventoryItem_Stack* arStack)
 {
-    const BGSInventoryItem* value1 = arg0->pCurrItem;
-    TESBoundObject* value2 = value1->pObject;
-    uint8_t result3 = PowerArmor_IsPowerArmorBattery(value2);
+    TESBoundObject* currItem = arg0->pCurrItem->pObject;
+    uint8_t result3 = PowerArmor_IsPowerArmorBattery(currItem);
     if (result3 != 0) {
-        const BGSInventoryItem* value4 = arg0->pCurrItem;
-        uint32_t value5 = arg0->uiStackID;
-        uint32_t value6 = arStack->uiCount;
-        TESBoundObject* value7 = value4->pObject;
-        BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), value6, value7, value5);
+        BSTArray_Add_nsContainerMenu(reinterpret_cast<char*>(arg0), arStack->uiCount, arg0->pCurrItem->pObject, arg0->uiStackID);
     }
     arg0->uiStackID += 1;
     return BSContainer::Continue;
@@ -2741,11 +2728,9 @@ extern char strTakeAllTheThings[];
 void nsContainerMenu_ConfirmTakeAllTheThingsCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        char* result1 = InterfaceStrings_QContainerMenu();
-        BSUIMessageData_SendUIStringMessage(result1, UIMT_USER_EVENT, strTakeAllTheThings);
+        BSUIMessageData_SendUIStringMessage(InterfaceStrings_QContainerMenu(), UIMT_USER_EVENT, strTakeAllTheThings);
     }
-    char* value3 = *reinterpret_cast<char**>((arg0 + 0x10));
-    ContainerMenuBase_SetMessageBoxMode(value3, 0);
+    ContainerMenuBase_SetMessageBoxMode(*reinterpret_cast<char**>((arg0 + 0x10)), 0);
 }
 
 // @f4 0x141269790
@@ -2807,7 +2792,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ContainerMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ContainerMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -3068,14 +3053,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class OpenContainerMenuEventData;
 class BSTEventSource_OpenContainerMenuEventData;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_OpenContainerMenuEventData* source) = 0;
+    virtual int ProcessEvent(const OpenContainerMenuEventData* event, BSTEventSource_OpenContainerMenuEventData* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3088,12 +3073,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEvent* event);
+    void BSTEventSource_OpenContainerMenuEventData_Notify(const OpenContainerMenuEventData* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_OpenContainerMenuEventData::BSTEventSource_OpenContainerMenuEventData_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_OpenContainerMenuEventData::BSTEventSource_OpenContainerMenuEventData_Notify(const OpenContainerMenuEventData* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3311,7 +3296,7 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenu()
 // @f4 0x142bf0f10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3344,7 +3329,7 @@ void DestroyINISetting_fPackratRatio_Interface()
 
 // @f4 0x142bf1010
 namespace ns_atexit_nsContainerMenu_strSwitchLeft {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchLeft'
 
 extern char nsContainerMenu_strSwitchLeft;
 void BSFixedString_dtor(void *object);
@@ -3354,7 +3339,7 @@ void atexit_nsContainerMenu_strSwitchLeft() { BSFixedString_dtor(&nsContainerMen
 
 // @f4 0x142bf1020
 namespace ns_atexit_nsContainerMenu_strSwitchRight {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strSwitchRight'
 
 extern char nsContainerMenu_strSwitchRight;
 void BSFixedString_dtor(void *object);
@@ -3364,7 +3349,7 @@ void atexit_nsContainerMenu_strSwitchRight() { BSFixedString_dtor(&nsContainerMe
 
 // @f4 0x142bf1030
 namespace ns_atexit_nsContainerMenu_strTakeAllTheThings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenu::strTakeAllTheThings'
 
 extern char strTakeAllTheThings;
 void BSFixedString_dtor(void *object);

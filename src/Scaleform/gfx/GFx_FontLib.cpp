@@ -12,11 +12,8 @@ extern void Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_Hashs
 
 void Scaleform_HashSetBase_Add_HashNode_AllocatorGH(uint64_t self,uint64_t pmemAddr,uint64_t *key)
 {
-  uint64_t bernsteinHashFunctionCIS;
-
-  bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), (uint64_t)(*(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff), (uint64_t)(0x1505));
-  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry((uint64_t)(self), (uint64_t)(pmemAddr), (uint64_t)(key), (uint64_t)(bernsteinHashFunctionCIS));
-  return;
+  uint64_t bernsteinHashFunctionCIS = Scaleform_String_BernsteinHashFunctionCIS((uint64_t)((int64_t)(*key & 0xfffffffffffffffc) + 0xc), *(uint64_t *)(*key & 0xfffffffffffffffc) & 0x7fffffffffffffff, (uint64_t)(0x1505));
+  Scaleform_HashSetBase_add_String_NoCaseHashFunctor_AllocatorGH_HashsetCachedNodeEntry(self, pmemAddr, (uint64_t)(key), bernsteinHashFunctionCIS);
 }
 
 // @f4 0x1422e7da0  Scaleform/kernel/sf_hash.h:263
@@ -57,7 +54,7 @@ namespace Scaleform
                 UPInt HeapTypeBits;
             } word;
             word.pData = pData;
-            word.HeapTypeBits = word.HeapTypeBits & ~(UPInt)3;
+            word.HeapTypeBits &= ~(UPInt)3;
             return word.pData;
         }
         UPInt GetSize() const { return GetData()->GetSize(); }
@@ -1016,10 +1013,9 @@ void Scaleform_GFx_FontLibImpl_dtor(FontLibImpl* apArg1)
     {
         Scaleform_Memory_pGlobalHeap->Free(sub);
     }
-    unsigned __int64 value2 = apArg1->FontMovies_Data_Size;
     void* value4 = (uint8_t*)apArg1->FontMovies_Data_Data + (apArg1->FontMovies_Data_Size - 1) * 8;
     Object4* cur = (Object4*)value4;
-    for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
+    for (unsigned __int64 cur2 = apArg1->FontMovies_Data_Size; (cur2) != 0; --cur2)
     {
         if (cur->m0 != 0)
         {
@@ -1406,8 +1402,8 @@ void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,bool pin)
     }
     value2 = *(int64_t **)(self + 0x18);
     Scaleform_ArrayDataBase_ResizeNoConstruct_Ptr_MovieDataDef((uint64_t)(value2), (uint64_t)(value2), (uint64_t)(value2[1] + 1));
-    value2 = (int64_t *)(*value2 + (value2[1] + -1) * 8);
-    if (value2 != (int64_t *)0x0) {
+    value2 = (int64_t *)(*value2 + (value2[1] - 1) * 8);
+    if (value2 != nullptr) {
       if (value1 != 0) {
         Scaleform_GFx_Resource_AddRef((uint64_t)(value1));
       }
@@ -1416,11 +1412,10 @@ void Scaleform_GFx_FontLib_AddFontsFrom(int64_t self,int64_t md,bool pin)
     if (value1 != 0) {
       Scaleform_GFx_Resource_Release((uint64_t)(value1));
     }
-    if ((pin != '\0') && (value2 = *(int64_t **)(md + 0x10), value2 != (int64_t *)0x0)) {
+    if (pin && (value2 = *(int64_t **)(md + 0x10), value2 != nullptr)) {
       ((Scaleform::GFx::ResourceLibBase *)value2)->PinResource((Scaleform::GFx::Resource *)md);
     }
   }
-  return;
 }
 }   // namespace ns_Scaleform_GFx_FontLib_AddFontsFrom
 
@@ -1933,19 +1928,15 @@ struct Vol_0_uint64_t
 void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* defaultFontLib)
 {
     uint64_t v0;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, 0x20, 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
-    if ((r2 != (uint64_t)0)) {
-        ((Vol_0_uint64_t*)((uint8_t*)(uint8_t*)r2))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x8) = 1;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r2) = (uint64_t)Scaleform_GFx_DefaultFontLibNameState_vftable;
-        *(uint32_t*)((uint8_t*)(uint8_t*)r2 + 0x10) = 0x15;
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, 0x20, 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
+    if (r2 != (uint64_t)0) {
+        ((Vol_0_uint64_t*)((uint8_t*)r2))->f = (uint64_t)Scaleform_RefCountImplCore_vftable;
+        *(uint32_t*)((uint8_t*)r2 + 0x8) = 1;
+        *(uint64_t*)((uint8_t*)r2) = (uint64_t)Scaleform_GFx_DefaultFontLibNameState_vftable;
+        *(uint32_t*)((uint8_t*)r2 + 0x10) = 0x15;
         Scaleform_StringLH_ctor_SF_String((uint8_t*)(r2 + (uint64_t)0x18));
         Scaleform_String_operator_assign_char((uint8_t*)(r2 + (uint64_t)0x18), defaultFontLib);
         v0 = r2;
@@ -1953,7 +1944,7 @@ void Scaleform_GFx_StateBag_SetDefaultFontLibName(uint8_t* self, uint8_t* defaul
         v0 = 0;
     }
     ((Scaleform::GFx::StateBag *)self)->SetState(0x15, (Scaleform::GFx::State *)v0);
-    if ((v0 != (uint64_t)0)) {
+    if (v0 != (uint64_t)0) {
         Scaleform_RefCountImpl_Release((uint8_t*)v0);
         return;
     } else {

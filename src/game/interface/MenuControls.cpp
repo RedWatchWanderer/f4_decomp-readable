@@ -175,11 +175,9 @@ MenuControls::MenuControls() throw()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool MenuControls_IsScreenshotQueued(MenuControls* self)
 {
-    ScreenshotHandler* value1 = self->pScreenshotHandler;
-    if (value1 != 0) {
-        uint8_t value2 = value1->bScreenshotQueued;
-        if (value2 != 0) {
-            value1->bScreenshotQueued = false;
+    if (self->pScreenshotHandler != 0) {
+        if (self->pScreenshotHandler->bScreenshotQueued != 0) {
+            self->pScreenshotHandler->bScreenshotQueued = false;
             return true;
         }
         return false;
@@ -191,11 +189,9 @@ bool MenuControls_IsScreenshotQueued(MenuControls* self)
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool MenuControls_IsMultiScreenshotQueued(MenuControls* self)
 {
-    ScreenshotHandler* value1 = self->pScreenshotHandler;
-    if (value1 != 0) {
-        uint8_t value2 = value1->bMultiScreenshotQueued;
-        if (value2 != 0) {
-            value1->bMultiScreenshotQueued = false;
+    if (self->pScreenshotHandler != 0) {
+        if (self->pScreenshotHandler->bMultiScreenshotQueued != 0) {
+            self->pScreenshotHandler->bMultiScreenshotQueued = false;
             return true;
         }
         return false;
@@ -287,7 +283,7 @@ void MenuControls_ForcePauseGame(__int64 self)
     __int64 pause;
     __int64 v1114;
     __int64 v1115;
-    __int64 v1129;
+    __int64 menuOpenHandler;
     __int64 v1130;
     __int64 v1131;
     __int64 v1145;
@@ -308,94 +304,94 @@ void MenuControls_ForcePauseGame(__int64 self)
     __int64 v1247;
     __int64 v1248;
     unsigned char t8;
-    v1003 = (__int64)((__int64)(*(__int64*)tes));
+    v1003 = *(__int64*)tes;
     if (v1003 != (__int64)0) {
-        if ((unsigned char)*(unsigned char*)((char*)(v1003) + 197) != (unsigned char)0) goto LCopy;
-        if ((unsigned char)*(unsigned char*)((char*)(v1003) + 198) != (unsigned char)0) goto LCopy;
+        if (*(unsigned char*)((char*)(v1003) + 197) != (unsigned char)0) goto LCopy;
+        if (*(unsigned char*)((char*)(v1003) + 198) != (unsigned char)0) goto LCopy;
     }
-    v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
+    v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if ((unsigned int)*(int*)((char*)(v1005) + 480) <= (unsigned int)0) {
-        faderMenu = (__int64)InterfaceStrings_QFaderMenu();
-        v1019 = (__int64)(v1005);
-        v1020 = (__int64)(faderMenu);
-        bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString((__int64)(v1019), (__int64)(v1020));
+        faderMenu = InterfaceStrings_QFaderMenu();
+        v1019 = v1005;
+        v1020 = faderMenu;
+        bSFixedString = UI_GetMenuOpen_BSFixedString(v1019, v1020);
         if (bSFixedString == (unsigned char)0) {
-            v1034 = (unsigned int)((unsigned int)0);
-            v1035 = (__int64)((__int64)IDEvent_vftable);
-            *(int*)((char*)((__int64)&pauseEvent) + 8) = (int)((int)(-1));
-            *(__int64*)((char*)((__int64)&pauseEvent)) = (__int64)(v1035);
-            v1036 = (unsigned int)((int)(*(int*)BSFixedString_QEmptyString_local_static_guard));
-            *(int*)((char*)((__int64)&pauseEvent) + 16) = (int)((int)7);
+            v1034 = (unsigned int)0;
+            v1035 = (__int64)IDEvent_vftable;
+            *(int*)((char*)((__int64)&pauseEvent) + 8) = -1;
+            *(__int64*)((char*)((__int64)&pauseEvent)) = v1035;
+            v1036 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
+            *(int*)((char*)((__int64)&pauseEvent) + 16) = 7;
             *(int*)((char*)((__int64)&pauseEvent) + 12) = (int)((unsigned int)(v1034));
-            *(__int64*)((char*)((__int64)&pauseEvent) + 24) = (__int64)(v1034);
-            *(int*)((char*)((__int64)&pauseEvent) + 32) = (int)((int)(-1));
+            *(__int64*)((char*)((__int64)&pauseEvent) + 24) = v1034;
+            *(int*)((char*)((__int64)&pauseEvent) + 32) = -1;
             *(int*)((char*)((__int64)&pauseEvent) + 36) = (int)((unsigned int)(v1034));
             t8 = (unsigned char)((unsigned char)(v1036) & (unsigned char)1);
             if (t8 == (unsigned char)0) {
-                v1037 = (unsigned int)(v1036 | (unsigned int)1);
-                v1038 = (__int64)((__int64)"");
-                v1039 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
+                v1037 = v1036 | (unsigned int)1;
+                v1038 = (__int64)"";
+                v1039 = (__int64)BSFixedString_QEmptyString_empty;
                 *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1037);
-                BSFixedString_ctor_char((__int64)(v1039), (__int64)(v1038));
+                BSFixedString_ctor_char(v1039, v1038);
                 atexit((void(*)())(void*)atexit_BSFixedString_QEmptyString_empty);
             }
-            v1067 = (__int64)((__int64)BSFixedString_QEmptyString_empty);
-            v1068 = (__int64)((__int64)&pauseEvent + (__int64)40);
-            BSFixedString_ctor_2((__int64)(v1068), (__int64)(v1067));
-            v1082 = (unsigned int)((unsigned int)0);
-            v1083 = (__int64)((__int64)ButtonEvent_vftable);
-            v1084 = (float)((float)0);
-            v1085 = (__int64)((__int64)&pauseEvent);
-            v1086 = (unsigned int)(v1082 + (unsigned int)2);
-            v1087 = (unsigned int)((unsigned int)0);
+            v1067 = (__int64)BSFixedString_QEmptyString_empty;
+            v1068 = (__int64)&pauseEvent + (__int64)40;
+            BSFixedString_ctor_2(v1068, v1067);
+            v1082 = (unsigned int)0;
+            v1083 = (__int64)ButtonEvent_vftable;
+            v1084 = (float)0;
+            v1085 = (__int64)&pauseEvent;
+            v1086 = v1082 + (unsigned int)2;
+            v1087 = (unsigned int)0;
             (&((IntField*)((char*)&pauseEvent + 48))->value)[0] = -1;
-            *(unsigned char*)((char*)((__int64)&pauseEvent) + 52) = (unsigned char)((unsigned char)(v1034));
-            *(__int64*)((char*)((__int64)&pauseEvent)) = (__int64)(v1083);
-            *(__int64*)((char*)((__int64)&pauseEvent) + 56) = (__int64)(v1034);
+            *(unsigned char*)((char*)((__int64)&pauseEvent) + 52) = (unsigned char)(v1034);
+            *(__int64*)((char*)((__int64)&pauseEvent)) = v1083;
+            *(__int64*)((char*)((__int64)&pauseEvent) + 56) = v1034;
             *(int*)((char*)((__int64)&pauseEvent) + 16) = (int)((unsigned int)(v1034));
-            ButtonEvent_Init((void*)&pauseEvent, (int)((int)(v1086)), (int)((int)(v1087)), (int)((int)(v1082)), (float)(v1084), (float)(v1084));
-            pause = (__int64)UserEvents_QPause();
-            v1114 = (__int64)((__int64)&pauseEvent + (__int64)40);
-            v1115 = (__int64)(pause);
-            BSFixedString_operator_assign((__int64)(v1114), (__int64)(v1115));
-            v1129 = (__int64)(*(__int64*)((char*)(self) + 80));
-            v1130 = (__int64)((__int64)&pauseEvent);
-            v1131 = (__int64)(*(__int64*)((char*)(v1129)));
-            ((MenuOpenHandler*)(v1129))->HandleEvent((__int64)(v1130));
-            v1145 = (__int64)((__int64)&pauseEvent + (__int64)40);
-            BSFixedString_dtor((__int64)(v1145));
+            ButtonEvent_Init((void*)&pauseEvent, (int)(v1086), (int)(v1087), (int)(v1082), v1084, v1084);
+            pause = UserEvents_QPause();
+            v1114 = (__int64)&pauseEvent + (__int64)40;
+            v1115 = pause;
+            BSFixedString_operator_assign(v1114, v1115);
+            menuOpenHandler = *(__int64*)((char*)(self) + 80);
+            v1130 = (__int64)&pauseEvent;
+            v1131 = *(__int64*)((char*)(menuOpenHandler));
+            ((MenuOpenHandler*)(menuOpenHandler))->HandleEvent(v1130);
+            v1145 = (__int64)&pauseEvent + (__int64)40;
+            BSFixedString_dtor(v1145);
             goto LocalL;
         }
-        v1005 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
+        v1005 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     }
-    pauseMenu = (__int64)InterfaceStrings_QPauseMenu();
-    v1172 = (__int64)(v1005);
-    v1173 = (__int64)(pauseMenu);
-    pauseMenuOpenedC = UI_GetMenuOpen_BSFixedString((__int64)(v1172), (__int64)(v1173));
+    pauseMenu = InterfaceStrings_QPauseMenu();
+    v1172 = v1005;
+    v1173 = pauseMenu;
+    pauseMenuOpenedC = UI_GetMenuOpen_BSFixedString(v1172, v1173);
     if (pauseMenuOpenedC != (unsigned char)0) {
-        v1187 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue));
+        v1187 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
         if (v1187 == (__int64)0) goto LocalL;
-        pauseMenu2 = (__int64)InterfaceStrings_QPauseMenu();
-        v1201 = (unsigned int)((int)1);
-        v1202 = (__int64)(v1187);
-        v1203 = (__int64)(pauseMenu2);
-        UIMessageQueue_AddMessage((__int64)(v1202), (__int64)(v1203), (int)((int)(v1201)));
+        pauseMenu2 = InterfaceStrings_QPauseMenu();
+        v1201 = (unsigned int)(1);
+        v1202 = v1187;
+        v1203 = pauseMenu2;
+        UIMessageQueue_AddMessage(v1202, v1203, (int)(v1201));
         goto LocalL;
     }
     PauseMenu_TogglePauseMenu();
     LocalL:;
-    v1230 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent));
+    v1230 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
     (&appPausedEvent.Paused)[0] = 1;
     if (v1230 == (__int64)0) {
-        v1232 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer));
-        v1233 = (__int64)((__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent);
-        v1234 = (__int64)(v1232 + (__int64)16);
-        v1230 = (__int64)BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor((__int64)(v1233), (__int64)(v1234));
-        *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = (__int64)(v1230);
+        v1232 = *(__int64*)BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
+        v1233 = (__int64)BSTSingletonSDMOpStaticBuffer_cBuffer_BGSAppPausedEvent;
+        v1234 = v1232 + (__int64)16;
+        v1230 = BSTGlobalEvent_EventSource_BGSAppPausedEvent_ctor(v1233, v1234);
+        *(__int64*)BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = v1230;
     }
-    v1247 = (__int64)(v1230 + (__int64)16);
-    v1248 = (__int64)((__int64)&appPausedEvent);
-    v1003 = (__int64)BSTEventSource_BGSAppPausedEvent_Notify((__int64)(v1247), (__int64)(v1248));
+    v1247 = v1230 + (__int64)16;
+    v1248 = (__int64)&appPausedEvent;
+    v1003 = BSTEventSource_BGSAppPausedEvent_Notify(v1247, v1248);
     LCopy:;
 }
 }   // namespace ns_MenuControls_ForcePauseGame
@@ -2581,14 +2577,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class BGSAppPausedEvent;
 class BSTEventSource_BGSAppPausedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_BGSAppPausedEvent* source) = 0;
+    virtual int ProcessEvent(const BGSAppPausedEvent* event, BSTEventSource_BGSAppPausedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2601,12 +2597,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_BGSAppPausedEvent_Notify(const BGSAppPausedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_BGSAppPausedEvent::BSTEventSource_BGSAppPausedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_BGSAppPausedEvent::BSTEventSource_BGSAppPausedEvent_Notify(const BGSAppPausedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2914,7 +2910,7 @@ void* UserEvents_QCameraPath()
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
-        UserEvents_QCameraPath_local_static_guard = UserEvents_QCameraPath_local_static_guard | 1;
+        UserEvents_QCameraPath_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
@@ -2933,7 +2929,7 @@ void* UserEvents_QConsole()
 {
     if ((UserEvents_QConsole_local_static_guard & 1) == 0)
     {
-        UserEvents_QConsole_local_static_guard = UserEvents_QConsole_local_static_guard | 1;
+        UserEvents_QConsole_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QConsole_ConsoleStr, "Console");
         atexit_atonexit(atexit_UserEvents_QConsole_ConsoleStr);
     }
@@ -2952,7 +2948,7 @@ void* UserEvents_QConsoleToggles()
 {
     if ((UserEvents_QConsoleToggles_local_static_guard & 1) == 0)
     {
-        UserEvents_QConsoleToggles_local_static_guard = UserEvents_QConsoleToggles_local_static_guard | 1;
+        UserEvents_QConsoleToggles_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QConsoleToggles_ConsoleTogglesStr, "ConsoleToggles");
         atexit_atonexit(atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr);
     }
@@ -2972,7 +2968,7 @@ void* UserEvents_QLand()
 {
     if ((UserEvents_QLand_local_static_guard & 1) == 0)
     {
-        UserEvents_QLand_local_static_guard = UserEvents_QLand_local_static_guard | 1;
+        UserEvents_QLand_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QLand_LandStr, "Land");
         atexit_atonexit(atexit_UserEvents_QLand_LandStr);
     }
@@ -2992,7 +2988,7 @@ void* UserEvents_QPageDown()
 {
     if ((UserEvents_QPageDown_local_static_guard & 1) == 0)
     {
-        UserEvents_QPageDown_local_static_guard = UserEvents_QPageDown_local_static_guard | 1;
+        UserEvents_QPageDown_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPageDown_PageDownStr, "PageDown");
         atexit_atonexit(atexit_UserEvents_QPageDown_PageDownStr);
     }
@@ -3012,7 +3008,7 @@ void* UserEvents_QPageUp()
 {
     if ((UserEvents_QPageUp_local_static_guard & 1) == 0)
     {
-        UserEvents_QPageUp_local_static_guard = UserEvents_QPageUp_local_static_guard | 1;
+        UserEvents_QPageUp_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPageUp_PageUpStr, "PageUp");
         atexit_atonexit(atexit_UserEvents_QPageUp_PageUpStr);
     }
@@ -3032,7 +3028,7 @@ void* UserEvents_QPause()
 {
     if ((UserEvents_QPause_local_static_guard & 1) == 0)
     {
-        UserEvents_QPause_local_static_guard = UserEvents_QPause_local_static_guard | 1;
+        UserEvents_QPause_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QPause_PauseStr, "Pause");
         atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
     }
@@ -3052,7 +3048,7 @@ void* UserEvents_QQuickload()
 {
     if ((UserEvents_QQuickload_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuickload_local_static_guard = UserEvents_QQuickload_local_static_guard | 1;
+        UserEvents_QQuickload_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuickload_QuickloadStr, "Quickload");
         atexit_atonexit(atexit_UserEvents_QQuickload_QuickloadStr);
     }
@@ -3072,7 +3068,7 @@ void* UserEvents_QQuicksave()
 {
     if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
     {
-        UserEvents_QQuicksave_local_static_guard = UserEvents_QQuicksave_local_static_guard | 1;
+        UserEvents_QQuicksave_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
         atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
     }
@@ -3091,7 +3087,7 @@ void* UserEvents_QScreenshot()
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {
-        UserEvents_QScreenshot_local_static_guard = UserEvents_QScreenshot_local_static_guard | 1;
+        UserEvents_QScreenshot_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
@@ -3138,7 +3134,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
 {
     if ((UserEvents_QZoomIn_local_static_guard & 1) == 0)
     {
-        UserEvents_QZoomIn_local_static_guard = UserEvents_QZoomIn_local_static_guard | 1;
+        UserEvents_QZoomIn_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QZoomIn_ZoomInStr, "ZoomIn");
         atexit_atonexit(atexit_UserEvents_QZoomIn_ZoomInStr);
     }
@@ -3147,7 +3143,7 @@ bool CameraZoomHandler_ShouldHandleEvent(CameraZoomHandler* apArg1, InputEvent* 
     {
         if ((UserEvents_QZoomOut_local_static_guard & 1) == 0)
         {
-            UserEvents_QZoomOut_local_static_guard = UserEvents_QZoomOut_local_static_guard | 1;
+            UserEvents_QZoomOut_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QZoomOut_ZoomOutStr, "ZoomOut");
             atexit_atonexit(atexit_UserEvents_QZoomOut_ZoomOutStr);
         }
@@ -3172,18 +3168,14 @@ extern uint32_t UserEvents_QClick_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ClickHandler_ShouldHandleEvent(char* self, char* apEvent)
 {
-    uint32_t value1 = UserEvents_QClick_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QClick_local_static_guard = value2;
+    if ((UserEvents_QClick_local_static_guard & 1) == 0) {
+        UserEvents_QClick_local_static_guard = UserEvents_QClick_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QClick_ClickStr, "Click");
         atexit_atonexit(atexit_UserEvents_QClick_ClickStr);
     }
     char* result7 = (char *)(&((InputEvent *)apEvent)->QUserEvent());
-    char* value8 = UserEvents_QClick_ClickStr;
     char* value9 = *reinterpret_cast<char**>(result7);
-    bool value10 = value9 == value8;
-    return value10;
+    return value9 == UserEvents_QClick_ClickStr;
 }
 }   // namespace ns_ClickHandler_ShouldHandleEvent
 
@@ -3224,10 +3216,9 @@ extern Type* BSTSingletonSDMBase_pinstanceS_ControlMap;
 unsigned char GFxConvertHandler_ShouldHandleEvent(void*, InputEvent* apEvent)
 {
 	unsigned int u102 = apEvent->eEventType;
-	Type* v1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
 	if (u102 != 3 || BSTSingletonSDMBase_pinstanceS_ControlMap->u140 <= 0)
 	{
-	if ((u102 & 0xfffffffb))
+	if (u102 & 0xfffffffb)
 	{
 	return 0;
 	}
@@ -3288,7 +3279,7 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
 {
     if ((UserEvents_QCameraPath_local_static_guard & 1) == 0)
     {
-        UserEvents_QCameraPath_local_static_guard = UserEvents_QCameraPath_local_static_guard | 1;
+        UserEvents_QCameraPath_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QCameraPath_CameraPathStr, "CameraPath");
         atexit_atonexit(atexit_UserEvents_QCameraPath_CameraPathStr);
     }
@@ -3297,19 +3288,19 @@ bool MenuOpenHandler_ShouldHandleEvent(MenuOpenHandler* apArg1, InputEvent* apEv
     {
         if ((UserEvents_QPause_local_static_guard & 1) == 0)
         {
-            UserEvents_QPause_local_static_guard = UserEvents_QPause_local_static_guard | 1;
+            UserEvents_QPause_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QPause_PauseStr, "Pause");
             atexit_atonexit(atexit_UserEvents_QPause_PauseStr);
         }
         Object2* result6 = apEvent->QUserEvent();
         if (result6->m0 != UserEvents_QPause_PauseStr)
         {
-            Object3* result7 = UserEvents_QConsole(UserEvents_QPause_PauseStr);
+            Object3* consoleString = UserEvents_QConsole(UserEvents_QPause_PauseStr);
             Object2* result8 = apEvent->QUserEvent();
-            Object5* value14 = (Object5*)result7;
-            if (result8->m0 != result7->m0)
+            Object5* value14 = (Object5*)consoleString;
+            if (result8->m0 != consoleString->m0)
             {
-                Object4* result9 = UserEvents_QConsoleToggles(result7->m0);
+                Object4* result9 = UserEvents_QConsoleToggles(consoleString->m0);
                 Object2* result10 = apEvent->QUserEvent();
                 Object5* value13 = (Object5*)result9;
                 if (result10->m0 != result9->m0)
@@ -3365,7 +3356,7 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned char v1014;
     __int64 v1015;
     __int64 v1016;
-    __int64 v1021;
+    __int64 userEvent;
     __int64 v1030;
     __int64 v1031;
     unsigned char validPipboyOpenEvent;
@@ -3383,14 +3374,14 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     unsigned char v1104;
     unsigned char v1106;
     unsigned int t4;
-    v1002.rz_v = (__int64)((__int64)(*(__int64*)pPlayer));
-    v1003 = (__int64)((__int64)(apEvent));
-    v1004 = (__int64)((__int64)(self));
+    v1002.rz_v = *(__int64*)pPlayer;
+    v1003 = apEvent;
+    v1004 = self;
     if (v1002.rz_v != (__int64)0) {
         v1005 = (unsigned int)(*(int*)((char*)(v1002.rz_v) + 304));
-        v1006 = (unsigned int)(v1005 >> (unsigned char)17);
-        v1007 = (unsigned int)(v1006 & (unsigned int)15);
-        v1008 = (unsigned int)(v1007 - (unsigned int)1);
+        v1006 = v1005 >> (unsigned char)17;
+        v1007 = v1006 & (unsigned int)15;
+        v1008 = v1007 - (unsigned int)1;
         if (v1008 <= (unsigned int)1) {
             deadOrDying = ((unsigned char)1);
             goto LocalL;
@@ -3400,46 +3391,46 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
     LocalL:;
     if (v1002.rz_v != (__int64)0) {
         v1010 = (unsigned int)(*(int*)((char*)(v1002.rz_v) + 308));
-        v1011 = (unsigned int)(v1010 >> (unsigned char)14);
-        v1012 = (unsigned int)(v1011 & (unsigned int)15);
-        v1013 = (unsigned int)(v1012 - (unsigned int)6);
-        t4 = (unsigned int)(v1013 & (unsigned int)(-3));
+        v1011 = v1010 >> (unsigned char)14;
+        v1012 = v1011 & (unsigned int)15;
+        v1013 = v1012 - (unsigned int)6;
+        t4 = v1013 & (unsigned int)(-3);
         if (t4 == (unsigned int)0) {
-            v1014 = (unsigned char)((unsigned char)1);
+            v1014 = (unsigned char)1;
             goto LCopy;
         }
     }
-    v1014 = (unsigned char)((unsigned char)0);
+    v1014 = (unsigned char)0;
     LCopy:;
     if (deadOrDying == (unsigned char)0) {
         if (v1014 == (unsigned char)0) {
-            v1015 = (__int64)(*(__int64*)((char*)(v1003)));
-            v1016 = (__int64)(v1003);
-            v1021 = (__int64)((InputEvent*)(v1016))->QUserEvent();
-            v1030 = (__int64)(v1004);
-            v1031 = (__int64)(v1021);
-            validPipboyOpenEvent = (unsigned char)PipboyHandler_IsValidPipboyOpenEvent((__int64)(v1030), (__int64)(v1031));
+            v1015 = *(__int64*)((char*)(v1003));
+            v1016 = v1003;
+            userEvent = ((InputEvent*)(v1016))->QUserEvent();
+            v1030 = v1004;
+            v1031 = userEvent;
+            validPipboyOpenEvent = PipboyHandler_IsValidPipboyOpenEvent(v1030, v1031);
             if (validPipboyOpenEvent != (unsigned char)0) {
-                v1045 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_PipboyManager));
-                if ((unsigned char)*(unsigned char*)((char*)(v1045) + 454) == (unsigned char)0) {
-                    if ((unsigned char)*(unsigned char*)((char*)(v1045) + 455) == (unsigned char)0) {
-                        if ((int)*(int*)((char*)(v1045) + 424) == (int)0) {
-                            pipboyActive = (unsigned char)PipboyManager_QPipboyActive((__int64)(v1045));
+                v1045 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PipboyManager;
+                if (*(unsigned char*)((char*)(v1045) + 454) == (unsigned char)0) {
+                    if (*(unsigned char*)((char*)(v1045) + 455) == (unsigned char)0) {
+                        if (*(int*)((char*)(v1045) + 424) == 0) {
+                            pipboyActive = (unsigned char)PipboyManager_QPipboyActive(v1045);
                             if (pipboyActive == (unsigned char)0) {
-                                v1059 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
-                                vATSMenu = (__int64)InterfaceStrings_QVATSMenu();
-                                v1073 = (__int64)(v1059);
-                                v1074 = (__int64)(vATSMenu);
-                                bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString((__int64)(v1073), (__int64)(v1074));
+                                v1059 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
+                                vATSMenu = InterfaceStrings_QVATSMenu();
+                                v1073 = v1059;
+                                v1074 = vATSMenu;
+                                bSFixedString = (unsigned char)UI_GetMenuOpen_BSFixedString(v1073, v1074);
                                 if (bSFixedString == (unsigned char)0) {
-                                    v1088 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer));
+                                    v1088 = *(__int64*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
                                     if ((unsigned int)*(int*)((char*)(v1088) + 480) <= (unsigned int)0) {
-                                        v1089 = (__int64)((__int64)(*(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerCamera));
-                                        v1090 = (unsigned int)((int)12);
-                                        cameraEquals = (unsigned char)PlayerCamera_QCameraEquals((__int64)(v1089), (int)((int)(v1090)));
+                                        v1089 = *(__int64*)BSTSingletonSDMBase_pinstanceS_PlayerCamera;
+                                        v1090 = (unsigned int)(12);
+                                        cameraEquals = PlayerCamera_QCameraEquals(v1089, (int)(v1090));
                                         if (cameraEquals == (unsigned char)0) {
-                                            v1104 = (unsigned char)((unsigned char)1);
-                                            return ((unsigned char)(v1104)) != 0;
+                                            v1104 = (unsigned char)1;
+                                            return v1104 != 0;
                                         }
                                     }
                                 }
@@ -3450,8 +3441,8 @@ bool PipboyHandler_ShouldHandleEvent(__int64 self, __int64 apEvent)
             }
         }
     }
-    v1106 = (unsigned char)((unsigned char)0);
-    return ((unsigned char)(v1106)) != 0;
+    v1106 = (unsigned char)0;
+    return v1106 != 0;
 }
 }   // namespace ns_PipboyHandler_ShouldHandleEvent
 
@@ -3500,16 +3491,16 @@ bool QuickSaveLoadHandler_ShouldHandleEvent(QuickSaveLoadHandler* apArg1, InputE
     {
         if ((UserEvents_QQuicksave_local_static_guard & 1) == 0)
         {
-            UserEvents_QQuicksave_local_static_guard = UserEvents_QQuicksave_local_static_guard | 1;
+            UserEvents_QQuicksave_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QQuicksave_QuicksaveStr, "Quicksave");
             atexit_atonexit(atexit_UserEvents_QQuicksave_QuicksaveStr);
         }
         Object3* result3 = apEvent->QUserEvent();
         if (result3->m0 != UserEvents_QQuicksave_QuicksaveStr)
         {
-            Object4* result4 = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
+            Object4* quickloadString = UserEvents_QQuickload(UserEvents_QQuicksave_QuicksaveStr);
             Object3* result5 = apEvent->QUserEvent();
-            if (result5->m0 != result4->m0)
+            if (result5->m0 != quickloadString->m0)
             {
                 return false;
             }
@@ -3560,15 +3551,15 @@ bool ScreenshotHandler_ShouldHandleEvent(ScreenshotHandler* apArg1, InputEvent* 
 {
     if ((UserEvents_QScreenshot_local_static_guard & 1) == 0)
     {
-        UserEvents_QScreenshot_local_static_guard = UserEvents_QScreenshot_local_static_guard | 1;
+        UserEvents_QScreenshot_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QScreenshot_ScreenshotStr, "Screenshot");
         atexit_atonexit(atexit_UserEvents_QScreenshot_ScreenshotStr);
     }
-    Object2* result3 = apEvent->QUserEvent();
-    if (result3->pData == UserEvents_QScreenshot_ScreenshotStr)
+    Object2* userEvent = apEvent->QUserEvent();
+    if (userEvent->pData == UserEvents_QScreenshot_ScreenshotStr)
     {
-        BSGameStreamUtility* result4 = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
-        unsigned char result5 = result4->doGetAllGameDataAvailable();
+        BSGameStreamUtility* gameStreamUtility = BSGameStreamUtility_QInstance(UserEvents_QScreenshot_ScreenshotStr);
+        unsigned char result5 = gameStreamUtility->doGetAllGameDataAvailable();
         if (result5 != 0)
         {
             return true;
@@ -3613,7 +3604,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142ace450  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3811,7 +3802,7 @@ void init_bhkConvert_vHk2BSScaleSC_MenuControls()
 // @f4 0x142bf4f20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3825,7 +3816,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf4f80
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControls()
 {
@@ -3833,7 +3824,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuControl
 
 // @f4 0x142bf4f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls()
 {
@@ -3842,7 +3833,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuControls
 
 // @f4 0x142bf4fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls()
 {
@@ -3851,7 +3842,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuControls()
 
 // @f4 0x142bf4fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls()
 {
@@ -3860,7 +3851,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuControls()
 
 // @f4 0x142bf4fc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls()
 {
@@ -3869,7 +3860,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuControls(
 
 // @f4 0x142bf4fd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuControls {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuControls()
 {
@@ -3878,7 +3869,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuContro
 
 // @f4 0x142bf4fe0
 namespace ns_atexit_UserEvents_QCameraPath_CameraPathStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QCameraPath::CameraPathStr'
 
 extern char UserEvents_QCameraPath_CameraPathStr;
 void BSFixedString_dtor(void *object);
@@ -3888,7 +3879,7 @@ void atexit_UserEvents_QCameraPath_CameraPathStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bf4ff0
 namespace ns_atexit_UserEvents_QConsole_ConsoleStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QConsole::ConsoleStr'
 
 extern char UserEvents_QConsole_ConsoleStr;
 void BSFixedString_dtor(void *object);
@@ -3897,7 +3888,7 @@ void atexit_UserEvents_QConsole_ConsoleStr() { BSFixedString_dtor(&UserEvents_QC
 }   // namespace ns_atexit_UserEvents_QConsole_ConsoleStr
 
 // @f4 0x142bf5000
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QConsoleToggles::ConsoleTogglesStr'
 
 extern char UserEvents_QConsoleToggles_ConsoleTogglesStr;
 void BSFixedString_dtor(void *object);
@@ -3906,7 +3897,7 @@ void atexit_UserEvents_QConsoleToggles_ConsoleTogglesStr() { BSFixedString_dtor(
 
 // @f4 0x142bf5010
 namespace ns_atexit_UserEvents_QLand_LandStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QLand::LandStr'
 
 extern char UserEvents_QLand_LandStr;
 void BSFixedString_dtor(void *object);
@@ -3916,7 +3907,7 @@ void atexit_UserEvents_QLand_LandStr() { BSFixedString_dtor(&UserEvents_QLand_La
 
 // @f4 0x142bf5020
 namespace ns_atexit_UserEvents_QPageDown_PageDownStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPageDown::PageDownStr'
 
 extern char UserEvents_QPageDown_PageDownStr;
 void BSFixedString_dtor(void *object);
@@ -3926,7 +3917,7 @@ void atexit_UserEvents_QPageDown_PageDownStr() { BSFixedString_dtor(&UserEvents_
 
 // @f4 0x142bf5030
 namespace ns_atexit_UserEvents_QPageUp_PageUpStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPageUp::PageUpStr'
 
 extern char UserEvents_QPageUp_PageUpStr;
 void BSFixedString_dtor(void *object);
@@ -3936,7 +3927,7 @@ void atexit_UserEvents_QPageUp_PageUpStr() { BSFixedString_dtor(&UserEvents_QPag
 
 // @f4 0x142bf5040
 namespace ns_atexit_UserEvents_QPause_PauseStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QPause::PauseStr'
 
 extern char UserEvents_QPause_PauseStr;
 void BSFixedString_dtor(void *object);
@@ -3946,7 +3937,7 @@ void atexit_UserEvents_QPause_PauseStr() { BSFixedString_dtor(&UserEvents_QPause
 
 // @f4 0x142bf5050
 namespace ns_atexit_UserEvents_QQuickload_QuickloadStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuickload::QuickloadStr'
 
 extern char UserEvents_QQuickload_QuickloadStr;
 void BSFixedString_dtor(void *object);
@@ -3956,7 +3947,7 @@ void atexit_UserEvents_QQuickload_QuickloadStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf5060
 namespace ns_atexit_UserEvents_QQuicksave_QuicksaveStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QQuicksave::QuicksaveStr'
 
 extern char UserEvents_QQuicksave_QuicksaveStr;
 void BSFixedString_dtor(void *object);
@@ -3966,7 +3957,7 @@ void atexit_UserEvents_QQuicksave_QuicksaveStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf5070
 namespace ns_atexit_UserEvents_QScreenshot_ScreenshotStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QScreenshot::ScreenshotStr'
 
 extern char UserEvents_QScreenshot_ScreenshotStr;
 void BSFixedString_dtor(void *object);
@@ -3975,7 +3966,7 @@ void atexit_UserEvents_QScreenshot_ScreenshotStr() { BSFixedString_dtor(&UserEve
 }   // namespace ns_atexit_UserEvents_QScreenshot_ScreenshotStr
 
 // @f4 0x142bf5080
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '<lambda>::operator()::blockPipboy'
 
 extern char blockPipboy;
 void BSFixedString_dtor(void *object);

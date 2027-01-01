@@ -86,7 +86,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_long(Scaleform_GFx_AS3_Vector
 
     uint64_t tail = size - pos;
     uint32_t* data = (&apArg1->m18)[0];
-    tail = tail - count;
+    tail -= count;
     memmove(data + pos, data + (pos + count), tail * 4);
     (&apArg1->ValueA_Data_Size)[0] = size - count;
 }
@@ -175,7 +175,7 @@ void Scaleform_GFx_AS3_VectorBase_DeleteMultipleAt_ulong(Scaleform_GFx_AS3_Vecto
 
     uint64_t tail = size - pos;
     uint32_t* data = (&apArg1->m18)[0];
-    tail = tail - count;
+    tail -= count;
     memmove(data + pos, data + (pos + count), tail * 4);
     (&apArg1->ValueA_Data_Size)[0] = size - count;
 }

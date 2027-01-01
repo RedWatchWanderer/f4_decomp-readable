@@ -82,8 +82,8 @@ BSInputEnableLayer* st_InputEnableLayer_Create(BSScript::IVirtualMachine* virtua
 
     if (layer.get()) {
         VirtualMachine* machine = BSTSingletonSDMBase_pinstanceS_GameVM;
-        const uint64_t handle = machine->handlePolicy.GetHandleForObject(0xa4, layer.get());
-        machine->handlePolicy.TemporaryPersistHandle(handle);
+        const uint64_t hlayer = machine->handlePolicy.GetHandleForObject(0xa4, layer.get());
+        machine->handlePolicy.TemporaryPersistHandle(hlayer);
     }
     return layer.get();
 }

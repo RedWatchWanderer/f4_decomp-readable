@@ -284,7 +284,7 @@ void init_strDefaultRegionName()
 
 // @f4 0x142b61d40
 namespace ns_atexit_strDefaultRegionName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strDefaultRegionName'
 
 extern char strDefaultRegionName;
 void BSFixedString_dtor(void *object);

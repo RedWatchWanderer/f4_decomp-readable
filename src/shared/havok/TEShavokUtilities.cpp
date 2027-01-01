@@ -102,10 +102,10 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(void* a1, 
 // src: reasoned name
 float TESHavokUtilities_GetSceneGraphMass(void* apObject)
 {
-    float value = 0.0f;
-    void* record = &value;
+    float fmass = 0.0f;
+    void* record = &fmass;
     BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(apObject, &record);
-    return value;
+    return fmass;
 }
 
 // @f4 0x14063b8a0  shared/havok/TEShavokUtilities.cpp:111
@@ -287,11 +287,11 @@ struct Result0
 	float fBuoyancy;
 };
 
-Result0* BGSMaterialType_GetMaterialFromID();
+Result0* BGSMaterialType_GetMaterialFromID(unsigned int);
 
-float TESHavokUtilities_GetMaterialBuoyancy()
+float TESHavokUtilities_GetMaterialBuoyancy(unsigned int aeMaterial)
 {
-	Result0* pmat = BGSMaterialType_GetMaterialFromID();
+	Result0* pmat = BGSMaterialType_GetMaterialFromID(aeMaterial);
 	Result0* v0 = pmat;
 	if (v0)
 	{
@@ -959,9 +959,8 @@ unsigned char bhkNPCollisionObject_HasProperty_float(void*, int);
 
 float TESHavokUtilities_GetTelekinesisValue(void* apBody)
 {
-    float fresult;
     __m128 zero = _mm_setzero_ps();
-    fresult = _mm_cvtss_f32(zero);
+    float fresult = _mm_cvtss_f32(zero);
     if (apBody != 0 && (bhkNPCollisionObject_HasProperty_float(apBody, 0xcb2f)) != 0)
     {
         bhkNPCollisionObject_GetProperty_float(apBody, 0xcb2f, &fresult);
@@ -1021,13 +1020,13 @@ bool TESHavokUtilities_IsNonSelfDamagingThrownObject(bhkNPCollisionObject* apBod
 }   // namespace ns_TESHavokUtilities_IsNonSelfDamagingThrownObject
 
 // @f4 0x14063c390  shared/havok/TEShavokUtilities.cpp:520
-struct TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object;
+struct bhkNPCollisionObject;
 
-bool bhkNPCollisionObject_HasProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue);
-void bhkNPCollisionObject_GetProperty_unsigned_int(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* object, uint32_t actorValue, uint32_t* result);
+bool bhkNPCollisionObject_HasProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue);
+void bhkNPCollisionObject_GetProperty_unsigned_int(bhkNPCollisionObject* object, uint32_t actorValue, uint32_t* result);
 
 // Reads actor value 0xcb31 from the object when it has one, otherwise 0.
-uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(TESHavokUtilities_GetNonSelfDamagingThrownObjectSource_Object* apBody)
+uint32_t TESHavokUtilities_GetNonSelfDamagingThrownObjectSource(bhkNPCollisionObject* apBody)
 {
     uint32_t iresult = 0;
     if (apBody && bhkNPCollisionObject_HasProperty_unsigned_int(apBody, 0xcb31)) {
@@ -2407,11 +2406,11 @@ float bhkNPCollisionObject_GetMass(bhkNPCollisionObject*);
 
 uint32_t TEShavokUtilities_lambda_499c6ed8_operator_call(lambda_499c6ed8* self, bhkNPCollisionObject* apColObj)
 {
-    if (!(apColObj == 0)) {
+    if (apColObj != 0) {
         NiAVObject* value91 = apColObj->m_pkSceneObject;
-        if (!(value91 == 0)) {
-            const uint8_t value181 = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
-            if (!((value181 & 1) != 0)) {
+        if (value91 != 0) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(&value91->m_uFlags);
+            if ((flags & 1) == 0) {
                 const uint64_t value321 = reinterpret_cast<uint64_t>(self->fmass);
                 const float callResult381 = bhkNPCollisionObject_GetMass(apColObj);
                 const float value431 = *reinterpret_cast<const float*>(value321);
@@ -2999,7 +2998,7 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_499c6ed8(NiAVObject* apAVObject
                     if (!(inner2->flags & 1)) {
                         float* target = *visitor;
                         float value = bhkNPCollisionObject_GetMass(sub);
-                        *target = *target + value;
+                        *target += value;
                     }
                 }
                 econtrol = 0;
@@ -4215,7 +4214,7 @@ void init_bhkConvert_vHk2BSScaleSC_TEShavokUtilities()
 // @f4 0x142b70600
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4230,7 +4229,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b70660
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities()
 {
@@ -4238,7 +4237,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUti
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TEShavokUtilities
 
 // @f4 0x142b70670
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtilities()
 {
@@ -4246,7 +4245,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TEShavokUtil
 
 // @f4 0x142b70680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TEShavokUtilities()
 {

@@ -1504,7 +1504,7 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
   if (!scanline)
     return 0x8007000eL;
   __m128 *target = scanline.get();
-  __m128 *source = target + width;
+  __m128 *row = target + width;
   for (size_t level = 1; level < levels; ++level) {
     if (depth > 1) {
       for (size_t slice = 0; slice < depth; slice += 2) {
@@ -1517,12 +1517,12 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
         size_t pitch = src->rowPitch;
         size_t nheight = height >> 1;
         for (size_t y = 0; y < nheight; ++y) {
-          if (!_LoadScanline(source, width, in, pitch, src->format))
+          if (!_LoadScanline(row, width, in, pitch, src->format))
             return 0x80004005L;
           in += pitch * 2;
           size_t nwidth = width >> 1;
           for (size_t x = 0; x < nwidth; ++x)
-            target[x] = source[x * 2];
+            target[x] = row[x * 2];
           if (!_StoreScanline(out, dst->rowPitch, dst->format, target, nwidth))
             return 0x80004005L;
           out += dst->rowPitch;
@@ -1538,12 +1538,12 @@ long _Generate3DMipsPointFilter(size_t depth, size_t levels,
       size_t pitch = src->rowPitch;
       size_t nheight = height >> 1;
       for (size_t y = 0; y < nheight; ++y) {
-        if (!_LoadScanline(source, width, in, pitch, src->format))
+        if (!_LoadScanline(row, width, in, pitch, src->format))
           return 0x80004005L;
         in += pitch * 2;
         size_t nwidth = width >> 1;
         for (size_t x = 0; x < nwidth; ++x)
-          target[x] = source[x * 2];
+          target[x] = row[x * 2];
         if (!_StoreScanline(out, dst->rowPitch, dst->format, target, nwidth))
           return 0x80004005L;
         out += dst->rowPitch;
@@ -1910,13 +1910,13 @@ struct std_vector_DirectX_Image {
     size_t std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t count) const;
 };
 size_t std_vector_DirectX_Image::std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to(size_t _Count) const {
-    size_t cap = (size_t)(_Myend - _Myfirst);
+    size_t _Capacity = (size_t)(_Myend - _Myfirst);
     size_t maxSz = 0x555555555555555ULL;
-    cap = (maxSz - (cap >> 1) < cap) ? 0 : (cap + (cap >> 1));
-    if (cap < _Count) {
-        cap = _Count;
+    _Capacity = (maxSz - (_Capacity >> 1) < _Capacity) ? 0 : (_Capacity + (_Capacity >> 1));
+    if (_Capacity < _Count) {
+        _Capacity = _Count;
     }
-    return cap;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Grow_to
 
@@ -1988,7 +1988,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     }
 
     Image* oldBegin = vector->_Myfirst;
-    ptrdiff_t oldCount = vector->_Mylast - oldBegin;
+    ptrdiff_t _Size = vector->_Mylast - oldBegin;
 
     if (oldBegin) {
         MemoryManager::Instance().Deallocate(oldBegin, false);
@@ -1997,7 +1997,7 @@ void std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate(std_vector_
     vector->_Orphan_all();
     vector->_Myfirst = buffer;
     vector->_Myend = buffer + _Count;
-    vector->_Mylast = buffer + oldCount;
+    vector->_Mylast = buffer + _Size;
 }
 }   // namespace ns_std_vector_DirectX_Image_std_allocator_DirectX_Image_Reallocate
 
@@ -2185,12 +2185,12 @@ extern "C" void std_vector_DirectX_Image_std_allocator_DirectX_Image_push_back(s
     Image* end = self->_Mylast;
     if (_Val < end && self->_Myfirst <= _Val) {
         int64_t diff = reinterpret_cast<int64_t>(_Val) - reinterpret_cast<int64_t>(self->_Myfirst);
-        int64_t idx = diff / 0x30;
+        int64_t _Idx = diff / 0x30;
         if (end == self->_Myend) {
             std_vector_DirectX_Image_std_allocator_DirectX_Image_Reserve(self, 1);
         }
         Image* dst = self->_Mylast;
-        Image* src = self->_Myfirst + idx;
+        Image* src = self->_Myfirst + _Idx;
         if (dst != nullptr) {
             dst->width = src->width;
             dst->height = src->height;

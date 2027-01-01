@@ -530,7 +530,6 @@ int SFtoupper(int c)
 // @f4 0x1421aea60  Scaleform/gfx/GFx_ASUtils.cpp:28
 namespace ns_Scaleform_GFx_ASUtils_SkipWhiteSpace_String {
 namespace Scaleform {
-
 class String
 {
 public:
@@ -543,7 +542,6 @@ public:
 
 namespace GFx {
 namespace ASUtils {
-
 // src: PC_PDB_2019 0x1421aea60
 unsigned long SkipWhiteSpace(String const& str)
 {
@@ -555,7 +553,7 @@ unsigned long SkipWhiteSpace(String const& str)
         while (i < len)
         {
             unsigned long c = str.GetCharAt(i);
-            if (c == 0x20 || (unsigned long)(c - 9) <= 4) ;
+            if (c == 0x20 || (c - 9) <= 4) ;
             else {
                 unsigned long idx = c - 0x2000;
                 if (idx <= 0x29 && (mask & (1ULL << idx))) ;
@@ -567,7 +565,6 @@ unsigned long SkipWhiteSpace(String const& str)
     }
     return i;
 }
-
 } // namespace ASUtils
 } // namespace GFx
 } // namespace Scaleform
@@ -581,7 +578,6 @@ extern "C" unsigned long Scaleform_UTF8Util_DecodeNextChar_Advance0(char const**
 namespace Scaleform {
 namespace GFx {
 namespace ASUtils {
-
 // src: PC_PDB_2019 0x1421aeb00
 char const* SkipWhiteSpace(char const* str, unsigned __int64 len)
 {
@@ -590,7 +586,7 @@ char const* SkipWhiteSpace(char const* str, unsigned __int64 len)
     while (str < end)
     {
         unsigned long c = Scaleform_UTF8Util_DecodeNextChar_Advance0(&str);
-        if (c == 0x20 || (unsigned long)(c - 9) <= 4) ;
+        if (c == 0x20 || (c - 9) <= 4) ;
         else {
             unsigned long idx = c - 0x2000;
             if (idx <= 0x29 && (0x30000000fffULL & (1ULL << idx))) ;
@@ -601,7 +597,6 @@ char const* SkipWhiteSpace(char const* str, unsigned __int64 len)
     }
     return result;
 }
-
 } // namespace ASUtils
 } // namespace GFx
 } // namespace Scaleform

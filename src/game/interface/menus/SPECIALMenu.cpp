@@ -111,8 +111,7 @@ void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
     Local20 out1;
     out1.f0 = apFullName;
     out1.f8 = abCommitted;
-    char* result1 = SPECIALMenuEvent_QSource();
-    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(result1, &out1);
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &out1);
 }
 }   // namespace ns_SPECIALMenuEvent_Notify
 
@@ -713,7 +712,7 @@ void SPECIALMenu_VirtualKeyboardDone(SPECIALMenu* apData, const char* apEnteredT
 
 // @f4 0x140bb9240  game/interface/menus/SPECIALMenu.cpp:200
 namespace ns_SPECIALMenu_VirtualKeyboardUserCancelled {
-// Same code as 0x1414d8440 (matched). Original name unknown.
+// Same code as 0x1414d8440 (matched). Original: SPECIALMenu::VirtualKeyboardUserCancelled
 
 void SPECIALMenu_OnVirtualKeyboardCancel(void* apThis);
 
@@ -957,7 +956,7 @@ void BSAudioManager_GetSoundHandle(void*, void*, void*, float, int, __int64);
 
 void SPECIALMenu::PlayPerkSound(void* apArg2)
 {
-    Object2* psndDesc = (Object2*)(BGSAudio_GetSoundDescriptor_char(apArg2, apArg2));
+    Object2* psndDesc = BGSAudio_GetSoundDescriptor_char(apArg2, apArg2);
     BSSoundHandle_Stop(hPerkSound);
     if (psndDesc != 0)
     {
@@ -1357,7 +1356,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SPECIALMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SPECIALMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1488,7 +1487,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a8a7e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1608,7 +1607,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_SPECIALMenu()
 // @f4 0x142a8a930  game/interface/menus/SPECIALMenu.cpp:41
 // InitSPECIALMenuUI: lazily create the shared UI object in its static storage,
 // then register the SPECIAL menu page with its callback.
-// src: reasoned name from the "SPECIALMenu" argument and the registration callee.
+// Original: dynamic initializer for 'g_SPECIALMenuFactory'. src: reasoned name from the "SPECIALMenu" argument and the registration callee.
 extern "C" {
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;   // singleton instance pointer
 extern char  BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer[]; // in-place storage for the singleton
@@ -1709,7 +1708,7 @@ void init_bhkConvert_vHk2BSScaleSC_SPECIALMenu()
 // @f4 0x142bcfeb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1724,7 +1723,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcff10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu()
 {
@@ -1733,7 +1732,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SPECIALMenu
 
 // @f4 0x142bcff20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu()
 {
@@ -1742,7 +1741,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SPECIALMenu(
 
 // @f4 0x142bcff30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SPECIALMenu()
 {

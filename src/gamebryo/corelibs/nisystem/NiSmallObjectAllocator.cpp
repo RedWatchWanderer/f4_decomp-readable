@@ -114,18 +114,18 @@ void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* p)
         Chunk* empty = m_pkEmptyChunk;
         if (empty)
         {
-            Chunk* back = &m_pkChunks[m_stNumChunks - 1];
-            if (back == m_pkDeallocChunk)
+            Chunk* pkLastChunk = &m_pkChunks[m_stNumChunks - 1];
+            if (pkLastChunk == m_pkDeallocChunk)
             {
                 m_pkDeallocChunk = empty;
             }
-            else if (back != empty)
+            else if (pkLastChunk != empty)
             {
                 Chunk tmp = *empty;
-                *empty = *back;
-                *back = tmp;
+                *empty = *pkLastChunk;
+                *pkLastChunk = tmp;
             }
-            NiExternalAlignedFree(back->m_pucData);
+            NiExternalAlignedFree(pkLastChunk->m_pucData);
             --m_stNumChunks;
             m_pkAllocChunk = m_pkDeallocChunk;
         }
@@ -384,9 +384,8 @@ extern "C" void* imp_InitializeCriticalSection;
 
 extern "C" NiSmallObjectAllocator* NiSmallObjectAllocator_ctor(NiSmallObjectAllocator* self)
 {
-    uint8_t* rbx;
     int edi = 0xff;
-    rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
+    uint8_t* rbx = reinterpret_cast<uint8_t*>(self) + 0x10;
     do {
         *reinterpret_cast<void**>(rbx - 0x10) = nullptr;
         *(rbx - 8) = 0;

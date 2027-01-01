@@ -16,7 +16,7 @@
 
 // @f4 0x1413a9630  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -27,7 +27,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call(void* self, Closable21e* apAlias)
+int BGSBGSLocAliasBindings_lambda_14a2d0ab_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1188,7 +1188,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings()
 }   // namespace ns_init_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings
 
 // @f4 0x142bf89e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1197,7 +1197,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSLocAliasBindings() { BSFix
 
 // @f4 0x142bf89f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1207,7 +1207,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSLocAliasBindings() { BSFix
 
 // @f4 0x142bf8a00
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1217,7 +1217,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSLocAliasBindings() { BSFixedS
 
 // @f4 0x142bf8a10
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1226,7 +1226,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings() { BSFixed
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSLocAliasBindings
 
 // @f4 0x142bf8a20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1235,7 +1235,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSLocAliasBindin
 
 // @f4 0x142bf8a30
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSLocAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSLocAliasBindings;
 void BSFixedString_dtor(void *object);

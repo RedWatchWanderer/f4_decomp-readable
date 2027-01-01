@@ -12,9 +12,6 @@
 #include <stdint.h>
 #include "TESForm.h"
 #include "BSFixedString.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/HashMap.h"
@@ -43,6 +40,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_Mod.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140344340  shared/tesforms/objects/TESObjectMISC.cpp:57
 namespace ns_TESObjectMISC_ctor {
@@ -916,7 +914,7 @@ void TESObjectMISC::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 }   // namespace ns_TESObjectMISC_SaveGame
 
 // @f4 0x140344d90  shared/tesforms/objects/TESObjectMISC.cpp:207
-struct Arg;
+struct BGSLoadFormBuffer;
 
 // src: reasoned name
 struct Member {
@@ -928,14 +926,14 @@ struct Owner {
     char unknown000[0xc8];
     Member member;
 
-    void TESObjectMISC_LoadGame(Arg* arg);
+    void TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg);
 };
 
-void TESForm_LoadGame(Owner* owner, Arg* arg);
-void TESValueForm_LoadGame(Member* member, Arg* arg);
+void TESForm_LoadGame(Owner* owner, BGSLoadFormBuffer* arg);
+void TESValueForm_LoadGame(Member* member, BGSLoadFormBuffer* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::TESObjectMISC_LoadGame(Arg* arg)
+void Owner::TESObjectMISC_LoadGame(BGSLoadFormBuffer* arg)
 {
     TESForm_LoadGame(this, arg);
     TESValueForm_LoadGame(&member, arg);
@@ -943,6 +941,14 @@ void Owner::TESObjectMISC_LoadGame(Arg* arg)
 
 // @f4 0x140344dd0  shared/tesforms/objects/TESObjectMISC.cpp:217
 namespace ns_TESObjectMISC_GetDefaultMod {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x140344dd0
 // Shared/TESForms/Objects/TESObjectMISC.cpp
 
@@ -1386,190 +1392,22 @@ bool TESObjectMISC_lambda_d29d5df3_helper_func_cdecl(void** aHandle)
 }   // namespace ns_TESObjectMISC_lambda_d29d5df3_helper_func_cdecl
 
 // @f4 0x1403452c0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC {
-struct BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr
-{
-	uint32_t Key;
-	void* Value;
-	BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
-{
-	BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* found = NULL;
-	if (apTable)
-	{
-		BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == *aKey)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*aValue = found->Value;
-	return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int, const unsigned int&, BGSMod::Attachment::Mod*&) const;
 
 // @f4 0x140345330  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod {
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            MemoryManager::Instance().Deallocate(storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_BGSMod_Attachment_Mod
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::KillTable(void (&)(const unsigned int&, BGSMod::Attachment::Mod* const&), bool);
 
 // @f4 0x1403453f0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr
-{
-    uint32_t Key;
-    uintptr_t Value;
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entry, BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(table, entries);
-                if (freeEntry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(freeEntry, phead->pNext, aKey, aValue);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        pcoll->pNext = freeEntry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int, const unsigned int&, BGSMod::Attachment::Mod* const&, BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140345560  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::SetAtImpl(const unsigned int&, BGSMod::Attachment::Mod* const&, BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1403456f0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_ctor {
@@ -1597,50 +1435,8 @@ ConcreteFormFactory<TESObjectMISC, 35>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_ctor
 
 // @f4 0x1403457a0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140345890  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_dtor {
@@ -1857,26 +1653,8 @@ TESObjectMISC* TESObjectMISC_scalar_deleting_dtor(TESObjectMISC* self, int flag)
 }   // namespace ns_TESObjectMISC_scalar_deleting_dtor
 
 // @f4 0x140345b10  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage {
-// BSTScatterTableEntry<uint, BGSMod::Attachment::Mod*>: one slot of the hash table.
-struct UintBGSMod_Attachment_ModEntry {
-    uint32_t key;
-    void* value;
-    UintBGSMod_Attachment_ModEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, BGSMod::Attachment::Mod*>>
-struct UintBGSMod_Attachment_ModEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* UintBGSMod_Attachment_ModEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage(uint32_t auiCount)
-{
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(UintBGSMod_Attachment_ModEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMod_Attachment_Mod_BSTScatterTableDefaultKVStorage
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140345b80  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_Create {
@@ -1910,104 +1688,21 @@ TESObjectMISC* ConcreteFormFactory<TESObjectMISC, static_cast<ENUM_FORM_ID>(35)>
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_Create
 
 // @f4 0x140345bd0  bscore/BSTScatterTable.h:1666
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_BGSMod_Attachment_Mod(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140345c30  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2 {
-struct BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pTerminator;
-
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x140345c90  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMod_Attachment_Mod {
-// One 24-byte slot of the table's bucket array, also used as the node of a
-// collision chain.
-struct BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr
-{
-    uint32_t Key;       // 0x00
-    uint32_t unk04;     // 0x04
-    uint64_t Value;     // 0x08
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pNext;  // 0x10
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;        // 0x00
-    uint32_t uiSize;         // 0x04
-    uint64_t m_next;        // 0x08
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pTerminator;      // 0x10
-    uint64_t unk18;        // 0x18
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pTable;  // 0x20
-};
-
-// Hashes a key into the table's bucket index space.
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-// Looks a key up in the hash table and reports its stored value.
-bool BSTScatterTableBase_GetAtImpl_BGSMod_Attachment(BSTScatterTableBase* table, const uint32_t* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* found = nullptr;
-    if (table->pTable != nullptr)
-    {
-        BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* bucket = &table->pTable[hash & (table->uiSize - 1)];
-        if (bucket != nullptr && bucket->pNext != nullptr)
-        {
-            do
-            {
-                if (bucket->Key == *aKey)
-                {
-                    found = bucket;
-                    break;
-                }
-                bucket = bucket->pNext;
-            } while (bucket != nullptr && bucket != table->pTerminator);
-        }
-    }
-
-    bool any = found != nullptr;
-    if (any)
-        *aValue = found->Value;
-    return any;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BGSMod_Attachment_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::GetAtImpl(const unsigned int&, BGSMod::Attachment::Mod*&) const;
 
 // @f4 0x140345d20  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormID {
@@ -2034,42 +1729,8 @@ void* ConcreteFormFactory_TESObjectMISC_35_GetFormName(ConcreteFormFactory_TESOb
 }   // namespace ns_ConcreteFormFactory_TESObjectMISC_35_GetFormName
 
 // @f4 0x140345d40  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod {
-// BSTScatterTableEntry<uint, BGSMod::Attachment::Mod*>: one slot of the hash table.
-struct BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BGSMod::Attachment::Mod*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_BGSMod_Attachment_Mod_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*);
 
 // @f4 0x140345da0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectCategory {
@@ -2115,244 +1776,56 @@ unsigned ConcreteObjectFormFactory<TESObjectMISC, 35, 7, 1>::GetObjectType() con
 }   // namespace ns_ConcreteObjectFormFactory_TESObjectMISC_35_7_1_GetObjectType
 
 // @f4 0x140345dd0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC(layout::BSTScatterTableKernel_unsigned_int_Mod* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int);
 
 // @f4 0x140345df0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_BGSMod_Attachment_TESObjectMISC_2(layout::BSTScatterTableKernel_unsigned_int_Mod* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int) const;
 
 // @f4 0x140345e10  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMod(layout::BSTScatterTableKernel_unsigned_int_Mod* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template unsigned int BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140345e20  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BGSMod(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::InitializeTable(BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*);
 
 // @f4 0x140345e40  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod {
-void BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BGSMod_Attachment_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::NoOpFunctor(const unsigned int&, BGSMod::Attachment::Mod* const&);
 
 // @f4 0x140345e50  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_unsigned_int_BGSMod_Attachment_Mod_QKey(void* self) { return self; }
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BGSMod::Attachment::Mod*>::QKey() const;
 
 // @f4 0x140345e60  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSMod_Attachment(void* self) { return self; }
+namespace BGSMod { namespace Attachment { class Mod; } }
+template const unsigned int& BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140345e70  bscore/BSTScatterTable.h:163
-// src: reasoned name
-
-extern unsigned char BSTScatterTableKernel_deadbeef_BGSMod_Attachment[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_BGSMod_Attachment()
-{
-    return BSTScatterTableKernel_deadbeef_BGSMod_Attachment;
-}
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140345e80  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSMod_Attachment
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BGSMod::Attachment::Mod* const& BSTScatterTableDefaultKVStorage<unsigned int, BGSMod::Attachment::Mod*>::QValue() const;
 
 // @f4 0x140345e90  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSMod_Attachment {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSMod_Attachment(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSMod_Attachment
+namespace BGSMod { namespace Attachment { class Mod; } }
+template BGSMod::Attachment::Mod* const& BSTScatterTableEntry<unsigned int, BGSMod::Attachment::Mod*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140345ea0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod {
-extern "C" void  BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTable;
-extern "C" void BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(
-    BSTScatterTable*   table,
-    ScatterTableEntry* entries,
-    uint32_t           hash,
-    ScatterTableEntry* sourceEntry);
-
-struct BSTScatterTable {
-    uint32_t                 tableFlags;
-    uint32_t                 capacity;
-    uint32_t                 freeCount;
-    uint32_t                 lastFree;
-    const ScatterTableEntry* sentinel;
-    uint64_t                 allocatorTag;
-    ScatterTableEntry*       entries;
-
-    // BSTScatterTable<uint32_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod() {
-    uint32_t           oldCapacity = capacity;
-    ScatterTableEntry* poldTable  = entries;
-    uint32_t           uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterTableEntry* newEntries = static_cast<ScatterTableEntry*>(MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterTableEntry),
-        0,
-        false));
-    capacity  = uinewsize;
-    freeCount = uinewsize;
-    entries   = newEntries;
-    lastFree  = uinewsize;
-
-    if (newEntries) {
-        ScatterTableEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterTableEntry* pentry     = poldTable;
-        uint32_t           uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod
+namespace BGSMod { namespace Attachment { class Mod; } }
+template void BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::Rehash();
 
 // @f4 0x140345fc0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_BGSMod_Attachment_Mod(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_BSTScatterTableHeapAllocator
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableEntry*);
 
 // @f4 0x140346110  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSMod_Attachment_Mod_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_uint_BGSMod_Attachment_Mod(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BGSMod_TESObjectMISC_2
+namespace BGSMod { namespace Attachment { class Mod; } }
+template bool BSTDefaultScatterTable<unsigned int, BGSMod::Attachment::Mod*>::TableBase::SetAtImpl(const unsigned int&, BGSMod::Attachment::Mod* const&);
 
 // @f4 0x1429c63f0  bsresource/bsresourcestreamer.h:162
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC();
@@ -2425,7 +1898,7 @@ void init_sMiscItemFactory()
 
 // @f4 0x142b65550
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMISC()
 {
@@ -2434,7 +1907,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectMI
 
 // @f4 0x142b65560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC()
 {
@@ -2442,7 +1915,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMIS
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectMISC
 
 // @f4 0x142b65570
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DefaultModMap'
 
 extern char DefaultModMap_at_8;
 void BSTScatterTableBase_dtor_uint_BGSMod_Attachment_Mod(void *object);

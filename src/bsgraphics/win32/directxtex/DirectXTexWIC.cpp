@@ -1783,9 +1783,8 @@ int32_t DirectX_EncodeSingleFrame(void* image, unsigned long flags, const uint64
     if (!pWIC)
         return 0x80004002;
 
-    int32_t hr;
     ScopedObject_IWICBitmapEncoder encoder;
-    hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder._pointer);
+    int32_t hr = pWIC->CreateEncoder(guidContainerFormat, 0, &encoder._pointer);
     if (failed(hr))
         return hr;
 

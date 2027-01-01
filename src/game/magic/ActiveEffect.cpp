@@ -407,12 +407,10 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char ActiveEffect_CheckTargetActorsOnly(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
-	unsigned __int64 v1 = targetAsActor;
-	if (v1)
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
+	if (targetAsActor)
 	{
 	return 1;
 	}
@@ -527,7 +525,7 @@ struct MagicTarget {
     virtual void* GetTargetStatsObject() = 0;  // vtable +0x10
 };
 
-// An object with an optional part at +0x58.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ActiveEffect {
     char unknown000[0x58];
     MagicTarget* pTarget;
@@ -704,12 +702,12 @@ extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStati
 void ActiveEffect_Dispel(ActiveEffect *pEffect, char abForceNow) // src: PDB 1.10.155 (Dispel)
 {
     unsigned int uiFlags = pEffect->uiFlags;
-    if (((unsigned char)((unsigned int)uiFlags >> 0x12) & 1) == 0)
+    if (((unsigned char)(uiFlags >> 0x12) & 1) == 0)
     {
         uiFlags |= 0x40000;
         pEffect->uiFlags = uiFlags;
         if (abForceNow
-            || *(unsigned int *)((unsigned __int64)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1E0) > 0
+            || *(unsigned int *)(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer + 0x1E0) > 0
             || !ActiveEffect_ShouldUpdate(pEffect))
         {
             ActiveEffect_UpdateEffect(pEffect, 0.0f);
@@ -1591,25 +1589,25 @@ class ReferenceEffect;
 class ActiveEffect
 {
 public:
-    class HitEffectVisitor
+    class ForEachHitEffectVisitor
     {
     public:
-        virtual ~HitEffectVisitor();
+        virtual ~ForEachHitEffectVisitor();
         virtual int Visit(ReferenceEffect* apEffect);
     };
 
-    void ForEachHitEffect(HitEffectVisitor& arVisitor);
+    void ForEachHitEffect(ForEachHitEffectVisitor& arVisitor);
 
     char pad0[0x68];
     BSSimpleList<ReferenceEffect*>* pHitEffects;
 };
 
 // src: PC_PDB_2019 0x140c4fe80
-void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
+void ActiveEffect::ForEachHitEffect(ForEachHitEffectVisitor& arVisitor)
 {
-    int result = 1;
-    for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)
-        result = arVisitor.Visit(plist->m_item);
+    int eresult = 1;
+    for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && eresult == 1; plist = plist->m_pkNext)
+        eresult = arVisitor.Visit(plist->m_item);
 }
 }   // namespace ns_ActiveEffect_ForEachHitEffect
 
@@ -1775,7 +1773,6 @@ bool ActiveEffect::GetAllowMultipleCastingSourceStacking() const
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ActiveEffect_SetExplosionLocation(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     (*reinterpret_cast<void (***)(char*)>((self + 0x10)))[30]((self + 0x10));
 }
 
@@ -1792,7 +1789,7 @@ void ActiveEffect_ClearTarget(ActiveEffect* self)
         ActiveEffect_StopHitEffects();
         MagicTarget* value4 = self->pTarget;
         if (value4 != 0) {
-            reinterpret_cast<ActiveEffect*>(self)->ClearTargetImpl();
+            self->ClearTargetImpl();
             self->pTarget = nullptr;
         }
     }
@@ -2048,7 +2045,7 @@ extern "C" void ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModificatio
     }
     void** vtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void(*)(void*, void*, void*)>(vtbl[1])(self, rdi, self->pTarget);
-    reinterpret_cast< ::ActiveEffect*>(self)->OnAdd(reinterpret_cast<MagicTarget*>(self->pTarget));
+    reinterpret_cast< ::ActiveEffect*>(self)->OnAdd(self->pTarget);
 }
 }   // namespace ns_ActiveEffect_ResetMagnitude_MagicTarget_IPostCreationModification
 
@@ -3587,7 +3584,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActiveEffect()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActiveEffect {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3603,7 +3600,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4800
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffect()
 {
@@ -3612,7 +3609,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActiveEffec
 
 // @f4 0x142bd4810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect()
 {
@@ -3621,7 +3618,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActiveEffect
 
 // @f4 0x142bd4820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 {
@@ -3629,7 +3626,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActiveEffect
 
 // @f4 0x142bd4830
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 {
@@ -3637,7 +3634,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActiveEffect()
 
 // @f4 0x142bd4840
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ActiveEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ActiveEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

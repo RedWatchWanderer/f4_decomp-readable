@@ -112,7 +112,6 @@ bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSav
     BSSpinLock_Lock(self, 0);
 
     uint32_t value = self->WantsEvents_iSize;
-    bool ok;
 
     int result;
     if (stream->UseStreamBuffer != 0 && stream->upStreamBuffer != NULL)
@@ -129,7 +128,7 @@ bool WriteAndRelease(GameScript_Internal_BroadcastEventManager* self, void* aSav
     {
         result = ((StreamVtable*)*(void***)stream)->Write(stream, 4, &value);
     }
-    ok = (result == 0);
+    bool ok = (result == 0);
 
     if (ok)
     {
@@ -444,18 +443,16 @@ uint8_t * BSFixedString_operator_shl(uint8_t *, char *);
 
 void BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call(lambda_b9860220* self,uint8_t *arsError)
 {
-    char *v1;
     struct { uint8_t f0[1024]; char *f1; uint32_t f2; } serrorBuffer;
 
-    serrorBuffer.f1 = (char *)0x0;
+    serrorBuffer.f1 = nullptr;
     serrorBuffer.f2 = 0;
-    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *(uint64_t *)self->objectID,*(uint64_t *)self->aEventType);
-    v1 = "";
-    if (serrorBuffer.f1 != (char *)0x0) {
+    BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(serrorBuffer.f0,"Object with save ID 0x%016I64X is missing, discarding %s event registration", *self->objectID,*(uint64_t *)self->aEventType);
+    char *v1 = "";
+    if (serrorBuffer.f1 != nullptr) {
         v1 = serrorBuffer.f1;
     }
     BSFixedString_operator_shl(arsError,v1);
-    return;
 }
 }   // namespace ns_BGSGameScriptBroadcastEventMgr_lambda_b9860220_operator_call
 
@@ -469,7 +466,6 @@ uint32_t BGSGameScriptBroadcastEventMgr_lambda_0f4e478a_operator_call(char* self
     etMemContextS = 0x12;
     char* value2 = *reinterpret_cast<char**>(self);
     char* value3 = *reinterpret_cast<char**>((self + 0x18));
-    char* value4 = *reinterpret_cast<char**>(value2);
     char* value5 = *reinterpret_cast<char**>((self + 0x10));
     char* value6 = *reinterpret_cast<char**>((self + 0x8));
     (*reinterpret_cast<void (***)(char*, char*, char*, char*, char*)>(value2))[45](value2, apObject, value6, value5, value3);
@@ -1090,11 +1086,10 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_ctor(CachedErrorM
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSScript_AutoMultiDispatchCallback_ctor(char* self, char* aspCallback)
 {
-    char* value1 = *reinterpret_cast<char**>(aspCallback);
-    *reinterpret_cast<char**>(self) = value1;
-    char* value2 = *reinterpret_cast<char**>(aspCallback);
-    if (value2 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value2 + 0x8)));
+    *reinterpret_cast<char**>(self) = *reinterpret_cast<char**>(aspCallback);
+    char* callback = *reinterpret_cast<char**>(aspCallback);
+    if (callback != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((callback + 0x8)));
     }
     char* value4 = *reinterpret_cast<char**>(self);
     if (value4 != 0) {
@@ -1167,15 +1162,15 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor(CachedErrorMe
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        reinterpret_cast<BSScript::IStackCallbackFunctor*>(value1)->EndMultiDispatch();
+    char* callback = *reinterpret_cast<char**>(self);
+    if (callback != 0) {
+        reinterpret_cast<BSScript::IStackCallbackFunctor*>(callback)->EndMultiDispatch();
     }
-    char* value4 = *reinterpret_cast<char**>(self);
-    if (value4 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value4 + 0x8)));
+    char* oldCallback = *reinterpret_cast<char**>(self);
+    if (oldCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldCallback + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSScript::IStackCallbackFunctor*>(value4);
+            delete reinterpret_cast<BSScript::IStackCallbackFunctor*>(oldCallback);
         }
         return;
     }
@@ -1331,10 +1326,9 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
   int64_t value1;
   int value2;
   uint64_t value3;
-  int64_t *value4;
 
-  value4 = (int64_t *)self->pBuffer;
-  if (value4 != (int64_t *)0x0) {
+  int64_t *value4 = (int64_t *)self->pBuffer;
+  if (value4 != nullptr) {
     if (self->iSize != 0) {
       value3 = (uint64_t)self->iSize;
       do {
@@ -1346,8 +1340,8 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
           }
           MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
         }
-        value4 = value4 + 1;
-        value3 = value3 - 1;
+        ++value4;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -1355,7 +1349,6 @@ void BSTArray_Clear_BSScript_Object(BSTArray* self,char abFreeMemory)
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_Clear_BSScript_Object
 
@@ -1601,7 +1594,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcast
 
 // @f4 0x142bf70e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1610,7 +1603,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr()
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBroadcastEventMgr
 
 // @f4 0x142bf70f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1619,7 +1612,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBroadcastEventMgr()
 
 // @f4 0x142bf7100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1629,7 +1622,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptBroadcastEventMgr() { 
 
 // @f4 0x142bf7110
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);
@@ -1639,7 +1632,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptBroadcastEventMgr() {
 
 // @f4 0x142bf7120
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptBroadcastEventMgr;
 void BSFixedString_dtor(void *object);

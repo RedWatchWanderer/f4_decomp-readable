@@ -230,11 +230,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -316,7 +320,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -500,7 +504,7 @@ bool TESObjectSTAT::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -588,7 +592,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char abSetting)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)abSetting);
+	TESForm_SetInGameFormFlags(auiArg0, 0x20, abSetting);
 }
 
 // @f4 0x1403468f0  shared/tesforms/objects/TESObjectSTAT.cpp:186
@@ -997,12 +1001,12 @@ float TESObjectSTAT_QLeafAmplitude(const void* record)
 }
 
 // @f4 0x140346f80  shared/tesforms/objects/TESObjectSTAT.h:129
-struct Obj {
+struct TESObjectSTAT {
     char m_pad_0x0[0xe0];
     float data_fLeafFrequency;
 };
 
-float TESObjectSTAT_QLeafFrequency(Obj* self) { return self->data_fLeafFrequency; }
+float TESObjectSTAT_QLeafFrequency(TESObjectSTAT* self) { return self->data_fLeafFrequency; }
 
 // @f4 0x140346f90  bsshader/BSLeafAnimNode.h:52
 void BSLeafAnimNode_SetFrequency(BSLeafAnimNode* self, float afFrequency)

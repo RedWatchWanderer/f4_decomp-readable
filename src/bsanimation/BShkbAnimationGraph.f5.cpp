@@ -41,7 +41,7 @@ extern "C" uint8_t fAnimInterpMaxTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAnimInterpMaxTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -61,7 +61,7 @@ extern "C" uint8_t fAnimInterpMinTimeS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAnimInterpMinTimeS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -81,7 +81,7 @@ extern "C" uint8_t fAnimInterpNearDistS[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fAnimInterpNearDistS'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

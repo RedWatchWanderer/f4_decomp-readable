@@ -138,21 +138,21 @@ struct OutputStream
 };
 
 // The argument: the stream pointer sits at 0x398.  src: reasoned name
-struct WriteArg
+struct NiStream
 {
     uint8_t m_auGap00[0x398];
     OutputStream* m_pkIstr;  // 0x398
 };
 
 // The writer: the bytes at 0x50 are appended to the stream.  src: reasoned name
-struct WrittenObject
+struct BSEffectShaderPropertyColorController
 {
     uint8_t m_auGap00[0x50];
     uint32_t uiType;  // 0x50
 };
 
 // src: reasoned name — writes the object's 4-byte field to the argument's stream.
-void BSEffectShaderPropertyColorController_LoadBinary(WrittenObject* self, WriteArg* arg)
+void BSEffectShaderPropertyColorController_LoadBinary(BSEffectShaderPropertyColorController* self, NiStream* arg)
 {
     NiPoint3InterpController_LoadBinary(self, arg);
 
@@ -166,7 +166,6 @@ void NiPoint3InterpController_LinkObject();
 void BSEffectShaderPropertyColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x1428c62b0  bsshader/BSEffectShaderPropertyColorController.cpp:67
@@ -175,7 +174,6 @@ void NiPoint3InterpController_RegisterStreamables();
 void BSEffectShaderPropertyColorController_RegisterStreamables(void)
 {
     NiPoint3InterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c62c0  bsshader/BSEffectShaderPropertyColorController.cpp:78
@@ -221,7 +219,6 @@ void NiPoint3InterpController_IsEqual();
 void BSEffectShaderPropertyColorController_IsEqual(void)
 {
     NiPoint3InterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c6320  bsshader/BSEffectShaderPropertyColorController.cpp:24
@@ -488,7 +485,6 @@ void BSEffectShaderPropertyColorController_CreateObject();
 void CreateNS_BSEffectShaderPropertyColorController_Create(void)
 {
     BSEffectShaderPropertyColorController_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSEffectShaderPropertyColorController_Create
 

@@ -41,7 +41,7 @@ extern "C" uint8_t fASWeatherFadeInSecs[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fASWeatherFadeInSecs'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -62,7 +62,7 @@ extern "C" uint8_t fASWeatherFadeOutSecs[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fASWeatherFadeOutSecs'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -143,7 +143,7 @@ extern "C" uint8_t TESAudio_VoiceCategoryMgmt_fInterestingDuckingCooldownSecs[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::VoiceCategoryMgmt::fInterestingDuckingCooldownSecs'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -164,7 +164,7 @@ extern "C" uint8_t TESAudio_VoiceCategoryMgmt_fInterestingHighlightRadius[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::VoiceCategoryMgmt::fInterestingHighlightRadius'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -185,7 +185,7 @@ extern "C" uint8_t fMenuModeFadeInTime[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fMenuModeFadeInTime'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -206,7 +206,7 @@ extern "C" uint8_t fMenuModeFadeOutTime[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for '(anonymous namespace)::fMenuModeFadeOutTime'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -227,7 +227,7 @@ extern "C" uint8_t TESAudio_VoiceCategoryMgmt_fNearbyDuckingCooldownSecs[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::VoiceCategoryMgmt::fNearbyDuckingCooldownSecs'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -247,7 +247,7 @@ extern "C" uint8_t TESAudio_VoiceCategoryMgmt_fNearbyHighlightRadius[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::VoiceCategoryMgmt::fNearbyHighlightRadius'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -267,7 +267,7 @@ extern "C" uint8_t TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeIn[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::DuckingMgmt::fNonDialogVoiceDuckingFadeIn'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
@@ -288,7 +288,7 @@ extern "C" uint8_t TESAudio_DuckingMgmt_fNonDialogVoiceDuckingFadeOut[];
 extern "C" void** SettingT_INISettingCollection_pCollection;
 
 // Initializes and registers the static INISetting entry.
-// src: reasoned name
+// Original: dynamic initializer for 'TESAudio::DuckingMgmt::fNonDialogVoiceDuckingFadeOut'. src: reasoned name
 void RegisterINISetting() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;

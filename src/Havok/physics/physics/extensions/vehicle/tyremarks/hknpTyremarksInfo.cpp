@@ -247,7 +247,7 @@ void hknpTyremarksInfo::getWheelTyremarksStrips(const hknpVehicleInstance* vehic
 
 // @f4 0x141f94e10  Havok/physics/physics/extensions/vehicle/tyremarks/hknpTyremarksInfo.h:58
 namespace ns_hknpTyremarksWheel_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -360,9 +360,9 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
 {
     Object2* value = apArg1->m_world;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
+    __int64 bodyId = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck);
-    void* value3 = (uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144);
+    void* value3 = (uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144);
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     return value3;
 }

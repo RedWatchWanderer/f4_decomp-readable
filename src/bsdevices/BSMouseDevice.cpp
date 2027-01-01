@@ -41,7 +41,6 @@ struct BSMouseDevice {
 
 BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
 {
-
     {
       Stream stream;
 
@@ -57,13 +56,13 @@ BSMouseDevice* BSMouseDevice_ctor(BSMouseDevice* __restrict self)
 
 
       auto t1 = (void**)self;
-      (((((t1)))))[0] = &BSMouseDevice_vftable;
+      ((t1))[0] = &BSMouseDevice_vftable;
 
       NiMemStream_ctor_uint64(&stream, &MouseMapString, 0x9cu);
       BSInputDevice_LoadButtonInfoFromStream_NiBinaryStream(self, &stream);
       NiMemStream_dtor(&stream);
     }
-    return (BSMouseDevice*)(self);
+    return self;
 }
 
 // @f4 0x141b323e0

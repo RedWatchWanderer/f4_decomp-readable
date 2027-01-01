@@ -444,25 +444,25 @@ void BSFaceGenModel_LoadModel(void* a, void* apNIFFilename, void* apTRIFilename,
 }
 
 // @f4 0x14067eeb0  shared/facegen/BSFaceGenModel.cpp:226
-struct ActionContext;
+struct BSFaceGenModel;
 struct ActionSource;
 struct ActionTarget;
 struct ActionName;
 
 // Argument whose name decides whether the action can run.
-struct ActionArgument
+struct TESModelTri
 {
     void* vtable;
     ActionName* cModel;  // 0x08
 };
 
-bool BSFaceGenModel_CreateNewMesh(ActionContext* context, ActionTarget* target);
+bool BSFaceGenModel_CreateNewMesh(BSFaceGenModel* context, ActionTarget* target);
 int BSFixedString_QLength(ActionName** name);
-bool BSFaceGenModel_ApplyMorphToExistingMesh(ActionContext* context, ActionSource* source, ActionArgument* argument, ActionTarget* target,
+bool BSFaceGenModel_ApplyMorphToExistingMesh(BSFaceGenModel* context, ActionSource* source, TESModelTri* argument, ActionTarget* target,
                    float value, bool immediate);
 
 // Runs the action right away when the target accepts it and the argument is named.
-bool BSFaceGenModel_ApplyMorphToNewMesh(ActionContext* context, ActionSource* arMorphName, ActionArgument* apMorphs, ActionTarget* aspReturnMesh,
+bool BSFaceGenModel_ApplyMorphToNewMesh(BSFaceGenModel* context, ActionSource* arMorphName, TESModelTri* apMorphs, ActionTarget* aspReturnMesh,
                    float afAmount)
 {
     if (BSFaceGenModel_CreateNewMesh(context, aspReturnMesh) && BSFixedString_QLength(&apMorphs->cModel))
@@ -725,15 +725,15 @@ void BSFaceGenModelExtraData_dtor(BSFaceGenModelExtraData* apArg1)
         auto t1 = (uint8_t*)cur;
         cur = (char*)cur - 0x8;
         BSFixedString_dtor(t1 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if (0 != (&apArg1->spModel)[0])
     {
-        NiRefObject* value3 = (&apArg1->spModel)[0];
+        NiRefObject* oldModel = (&apArg1->spModel)[0];
         unsigned long count0 = _InterlockedDecrement((long*)&apArg1->spModel->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            oldModel->DeleteThis();
         }
     }
     NiExtraData_dtor(apArg1);
@@ -804,21 +804,23 @@ BSTSmartPointer* BSTSmartPointer_operator_assign_BSFaceGenModel_2(BSTSmartPointe
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace BSSkin {
+struct Instance {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSSkin::Instance* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSSkin_Instance_operator_assign(RefCell42a* self, BSSkin::Instance* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSSkin::Instance* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -954,7 +956,7 @@ void* BSFaceGenModelExtraData_scalar_deleting_dtor(BSFaceGenModelExtraData* apAr
         auto t2 = (uint8_t*)cur;
         cur = (t1) - 0x8;
         BSFixedString_dtor(t2 - 0x8);
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     if ((&apArg1->spModel)[0] != 0)
     {
@@ -1026,13 +1028,17 @@ Part* BSFaceGenModelMeshData::BSFaceGenModelMeshData_GetTri()
 }   // namespace ns_BSFaceGenModelMeshData_GetTri
 
 // @f4 0x14067fd30  shared/facegen/BSFaceGenDB.h:104
-struct UnkObject {
+namespace BSFaceGenDB {
+namespace TRI {
+struct TriData {
     uint64_t unk00;
     uint64_t unk08;
     uint8_t unk10;
 };
+}
+}
 
-void* BSFaceGenDB_TRI_TriData_QData(UnkObject* self) {
+void* BSFaceGenDB_TRI_TriData_QData(BSFaceGenDB::TRI::TriData* self) {
     return &self->unk10;
 }
 
@@ -1143,7 +1149,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel(void) {
 
 // @f4 0x142a53a90  shared/facegen/BSFaceGenModel.cpp:58
 namespace ns_init_BSFaceGenModelExtraData_ms_RTTI {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenModelExtraData::ms_RTTI'. src: reasoned name
 
 extern unsigned char BSFaceGenModelExtraData_ms_RTTI[];
 extern unsigned char NiExtraData_ms_RTTI[];
@@ -1170,7 +1176,7 @@ void init_BSFaceGenModelExtraData_sTag() {
 
 // @f4 0x142bb7400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenModel()
 {
@@ -1179,7 +1185,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bb7410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenModel()
 {
@@ -1188,7 +1194,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bb7420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel()
 {
@@ -1197,7 +1203,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenModel()
 
 // @f4 0x142bb7430
 namespace ns_atexit_BSFaceGenModelExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSFaceGenModelExtraData::sTag'
 
 extern char BSFaceGenModelExtraData_sTag;
 void BSFixedString_dtor(void *object);

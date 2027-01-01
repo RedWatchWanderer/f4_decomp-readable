@@ -1197,8 +1197,6 @@ void AIProcess::ClearOccupiedFurniture(Actor& arActor, SIT_SLEEP_STATE aNewState
 
 // @f4 0x140e701e0  game/ai/AIProcess_MiddleHigh.cpp:2379
 namespace ns_AIProcess_SetTarget_MiddleHigh {
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1288,7 +1286,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }
@@ -5173,10 +5171,10 @@ bool AIProcess::CalculateMountPosition(Actor& arRider, Actor& arMount, float fXO
             {
                 BSScrapArray<InteractionUtils::InteractionData> entryData(9);
                 EVENT_COLLECT_FILTER filter;
-                TESRace* pRace = arRider.GetVisualsRace();
-                if (pRace)
+                TESRace* priderRace = arRider.GetVisualsRace();
+                if (priderRace)
                 {
-                    InteractionUtils::CollectInteractionData(*pRace, arRider.GetAnimationSex(),
+                    InteractionUtils::CollectInteractionData(*priderRace, arRider.GetAnimationSex(),
                                                              &arRider == TESObjectREFR::GetPlayerReference() && TESFurniture::IsFirstOnly(arMount),
                                                              BGSAnimationSubGraphDataSingleton::SGR_FURNITURE, 0x8a,
                                                              &arRider, arMount, &filter, entryData);
@@ -7026,20 +7024,20 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
     bool advance = true;
     if (TESObjectREFR_GetRefPersists(apActor)) {
         CheckforNewPackage(apActor, true);
-        TESPackage* package = AIProcess_GetPackageThatIsRunning_2(this);
+        TESPackage* pPack = AIProcess_GetPackageThatIsRunning_2(this);
         ResetTarget(apActor);
-        if (package && package->ePROCEDURE_TYPE != kNoProcedureList && !package->IsWaiting() &&
-            CanProcessPackage(apActor, package)) {
+        if (pPack && pPack->ePROCEDURE_TYPE != kNoProcedureList && !pPack->IsWaiting() &&
+            CanProcessPackage(apActor, pPack)) {
             while (advance) {
-                const PACKAGE_PROCEDURE_TYPE procedureType = package->ePROCEDURE_TYPE;
+                const PACKAGE_PROCEDURE_TYPE procedureType = pPack->ePROCEDURE_TYPE;
                 const int procedureIndex = GetProcedureIndexRunning();
                 switch (Procedure_Action[procedureType][procedureIndex]) {
                 case kTravel: {
                     TESObjectREFR* location = nullptr;
                     NiPointer<TESObjectREFR> spgeneric;
                     ObjectRefHandleManager::GetSmartPointer(hGenericLocation, spgeneric);
-                    if (package->pPackLoc)
-                        location = package->pPackLoc->GetLocReference();
+                    if (pPack->pPackLoc)
+                        location = pPack->pPackLoc->GetLocReference();
                     TESObjectREFR* resolvedLocation = spgeneric.get();
                     const RetainedReference retainedLocation(resolvedLocation);
                     if (resolvedLocation && !AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this))
@@ -7118,7 +7116,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     } else {
                         const unsigned int locationRadius = CurrentPackage_pPackage->GetLocationRadius(apActor);
                         const int targetRadius = locationRadius >= 1 ? 0 : 400;
-                        if (package->IsActorAtRefTarget(apActor, targetRadius))
+                        if (pPack->IsActorAtRefTarget(apActor, targetRadius))
                             AddToProcedureIndexRunning(apActor, 1);
                     }
                     advance = false;
@@ -7137,7 +7135,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     if (!reference) {
                         AddToProcedureIndexRunning(apActor, 1);
                     } else {
-                        if (reference->AsActor() && reference != pPlayer && package->PackData_cPackType == TESPackage::kEscortPackage)
+                        if (reference->AsActor() && reference != pPlayer && pPack->PackData_cPackType == TESPackage::kEscortPackage)
                             CreateFollowforEscort(apActor, CurrentPackage_pPackage);
                     }
                     ProcessActivateOneHour(apActor);
@@ -7199,24 +7197,24 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                 }
 
                 if (apActor->GetCurrentProcessType() == kMiddleHighProcess) {
-                    const PACKAGE_PROCEDURE_TYPE finishedType = package->ePROCEDURE_TYPE;
+                    const PACKAGE_PROCEDURE_TYPE finishedType = pPack->ePROCEDURE_TYPE;
                     const int finishedIndex = GetProcedureIndexRunning();
                     if (Procedure_Action[finishedType][finishedIndex] != kDone)
                         goto refreshPackage;
-                    if (package->ePROCEDURE_TYPE == kTravelOnly) {
-                        package = AIProcess_GetPackageThatIsRunning_2(this);
-                        if (!package->IsActorAtLocation(apActor, false, -1.0f, false)) {
+                    if (pPack->ePROCEDURE_TYPE == kTravelOnly) {
+                        pPack = AIProcess_GetPackageThatIsRunning_2(this);
+                        if (!pPack->IsActorAtLocation(apActor, false, -1.0f, false)) {
                             AddToProcedureIndexRunning(apActor, -1);
                             return;
                         }
-                    } else if (package->ePROCEDURE_TYPE == kTravelThenAcquire || package->PackData_cPackType == TESPackage::kEatPackage ||
-                               package->PackData_cPackType == TESPackage::kSleepPackage) {
+                    } else if (pPack->ePROCEDURE_TYPE == kTravelThenAcquire || pPack->PackData_cPackType == TESPackage::kEatPackage ||
+                               pPack->PackData_cPackType == TESPackage::kSleepPackage) {
                         AddToProcedureIndexRunning(apActor, -1);
                         return;
                     }
-                    if (package->GetOncePerDay())
-                        apActor->SetRunOnceExtraPackage(package, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
-                    if (!package->packSched_PSData_iDuration) {
+                    if (pPack->GetOncePerDay())
+                        apActor->SetRunOnceExtraPackage(pPack, Calendar_GetDay(BSTSingletonSDMBase_pinstanceS_Calendar));
+                    if (!pPack->packSched_PSData_iDuration) {
                         ClearTarget();
                         if (AIProcess_GetRunOncePackage_AIProcess_MiddleHigh_2(this) && !AIProcess_ContinuingPackageforPC(reinterpret_cast<const uint8_t* const*>(this))) {
                             ClearRunOncePackage(*apActor);
@@ -7254,7 +7252,7 @@ void AIProcess::UpdateMiddleHigh(Actor* apActor, float afTimeDelta)
                     }
                 }
             refreshPackage:
-                package = AIProcess_GetPackageThatIsRunning_2(this);
+                pPack = AIProcess_GetPackageThatIsRunning_2(this);
             }
         }
     }
@@ -10430,7 +10428,7 @@ BSContainer::ForEachResult AIProcess::ForEachEquippedItem<ReleaseMuzzleFlashFunc
 }   // namespace ns_AIProcess_ForEachEquippedItem_lambda_8f8fe562
 
 // @f4 0x140e8a880  game/ai/AIProcess.h:1438
-struct LocalS {
+struct AIProcess {
     uint64_t pMiddleLow;
     void* pMiddleHigh;
 };
@@ -10456,7 +10454,7 @@ struct BSSpinLockGuard {
 
 extern uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_e3b6c30c(void* a1, Pair16* a2);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(LocalS* self, bool aeFormType, void* arFunctor) {
+uint32_t AIProcess_ForEachEquippedItem_lambda_92ca0823(AIProcess* self, bool aeFormType, void* arFunctor) {
     BSSpinLock* lock = self->pMiddleHigh ? reinterpret_cast<BSSpinLock*>(reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x280) : NULL;
     BSSpinLockGuard guard(lock);
     void* inner = self->pMiddleHigh ? (reinterpret_cast<uint8_t*>(self->pMiddleHigh) + 0x288) : NULL;

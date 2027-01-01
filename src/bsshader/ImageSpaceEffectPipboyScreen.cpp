@@ -130,19 +130,19 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     }
     if (apArg1->spVScanTexture != 0)
     {
-        NiTexture* value13 = apArg1->spVScanTexture;
+        NiTexture* oldVScanTexture = apArg1->spVScanTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value13->DeleteThis();
+            oldVScanTexture->DeleteThis();
         }
     }
     if (apArg1->spScanlineTexture != 0)
     {
-        NiRefObject* value15 = apArg1->spScanlineTexture;
+        NiRefObject* oldScanlineTexture = apArg1->spScanlineTexture;
         if (_InterlockedDecrement((long*)&apArg1->spScanlineTexture->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldScanlineTexture->DeleteThis();
         }
     }
     ImageSpaceEffect_dtor(apArg1);

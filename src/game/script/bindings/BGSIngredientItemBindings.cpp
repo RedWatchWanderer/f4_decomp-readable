@@ -182,7 +182,7 @@ void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnEffect_Ingredient
 // @f4 0x1413cf060  game/script/bindings/BGSIngredientItemBindings.cpp:31
 namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingredient_LearnNextEffect {
 class IngredientItem;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindIngredientItemToScript::mem_Ingredient_LearnNextEffect::Ingredient_LearnNextEffect
 
 void IngredientItem_LearnNextIngredientEffect(void*, void*, void*);
 
@@ -195,7 +195,7 @@ void GameScript_BindIngredientItemToScript_mem_Ingredient_LearnNextEffect_Ingred
 // @f4 0x1413cf070  game/script/bindings/BGSIngredientItemBindings.cpp:32
 namespace ns_GameScript_BindIngredientItemToScript_mem_Ingredient_LearnAllEffects_Ingredient_LearnAllEffects {
 class IngredientItem;
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindIngredientItemToScript::mem_Ingredient_LearnAllEffects::Ingredient_LearnAllEffects
 
 void IngredientItem_LearnAllIngredientEffects(void*, void*, void*);
 
@@ -972,7 +972,9 @@ template bool NativeFunction0<IngredientItem, unsigned int>::MarshallAndDispatch
 // @f4 0x1413cfb30  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch {
 struct ScriptStack;
-struct ScriptValue;
+namespace BSScript {
+struct Variable;
+}
 struct VirtualMachine;
 struct IngredientItem;
 
@@ -984,8 +986,8 @@ struct StackFrame
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, const StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(const ScriptValue* base, IngredientCallback callback,
-                  VirtualMachine* vm, uint32_t stackId, ScriptValue& result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_IngredientItem_0_BGSIngredientItemBindings_2(const BSScript::Variable* base, IngredientCallback callback,
+                  VirtualMachine* vm, uint32_t stackId, BSScript::Variable& result);
 
 struct BSScript_NativeFunction0_IngredientItem
 {
@@ -997,12 +999,12 @@ struct BSScript_NativeFunction0_IngredientItem
     uint64_t parameterInfo[5];
     IngredientCallback pStub;
 
-    bool BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* base, VirtualMachine* vm, uint32_t stackId,
-                      ScriptValue& result, const StackFrame& frame);
+    bool BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const BSScript::Variable* base, VirtualMachine* vm, uint32_t stackId,
+                      BSScript::Variable& result, const StackFrame& frame);
 };
 
-bool BSScript_NativeFunction0_IngredientItem::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const ScriptValue* arSelf, VirtualMachine* arVM,
-                                           uint32_t auiStackID, ScriptValue& arRetVal,
+bool BSScript_NativeFunction0_IngredientItem::BSScript_NativeFunction0_IngredientItem_void_MarshallAndDispatch(const BSScript::Variable* arSelf, VirtualMachine* arVM,
+                                           uint32_t auiStackID, BSScript::Variable& arRetVal,
                                            const StackFrame& arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
@@ -1266,7 +1268,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindi
 
 // @f4 0x142bf9750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIngredientItemBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIngredientItemBindings()
 {
@@ -1275,7 +1277,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSIngredie
 
 // @f4 0x142bf9760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIngredientItemBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIngredientItemBindings()
 {
@@ -1284,7 +1286,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSIngredientItemBin
 
 // @f4 0x142bf9770
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1294,7 +1296,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSIngredientItemBindings() { BS
 
 // @f4 0x142bf9780
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1303,7 +1305,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings() { BS
 }   // namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSIngredientItemBindings
 
 // @f4 0x142bf9790
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1312,7 +1314,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSIngredientItemBindings() { BSFix
 
 // @f4 0x142bf97a0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSIngredientItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);
@@ -1322,7 +1324,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSIngredientItemBindings() { BSFi
 
 // @f4 0x142bf97b0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSIngredientItemBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSIngredientItemBindings;
 void BSFixedString_dtor(void *object);

@@ -318,22 +318,14 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     uint64_t v1;
     uint64_t v2;
     uint64_t v3;
-    uint64_t t0;
     uint8_t* makeCopy;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t t5;
-    uint64_t t6;
     int32_t interlockedDecrement2;
-    uint64_t t8;
-    uint64_t t9;
-    uint64_t t11;
-    t0 = *(uint64_t*)(arAssignFrom + 0x10);
-    if ((*(uint64_t*)(self + 0x10) != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t*)(arAssignFrom + 0x10);
+    if (*(uint64_t*)(self + 0x10) != (uint64_t)0) {
         delete (BGSObjectInstanceExtra *)(*(uint64_t*)(self + 0x10));
         *(uint64_t*)(self + 0x10) = (uint64_t)0;
     }
-    if ((t0 != (uint64_t)0)) {
+    if (t0 != (uint64_t)0) {
         makeCopy = BGSObjectInstanceExtra_MakeCopy((uint8_t*)t0);
         *(uint64_t*)(self + 0x10) = (uint64_t)makeCopy;
         v0 = t0;
@@ -344,53 +336,53 @@ uint8_t* BIPOBJECT_operator_assign(uint8_t* self, uint8_t* arAssignFrom)
     *(uint64_t*)(self + 0x18) = *(uint64_t*)(arAssignFrom + 0x18);
     *(uint64_t*)(self + 0x20) = *(uint64_t*)(arAssignFrom + 0x20);
     *(uint64_t*)(self + 0x28) = *(uint64_t*)(arAssignFrom + 0x28);
-    t2 = ((uint64_t*)(self + 0x30))[0];
-    t3 = *(uint64_t*)(arAssignFrom + 0x30);
-    if ((t2 != t3)) {
-        if ((t3 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+    uint64_t t2 = ((uint64_t*)(self + 0x30))[0];
+    uint64_t t3 = *(uint64_t*)(arAssignFrom + 0x30);
+    if (t2 != t3) {
+        if (t3 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
             v1 = t3;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x30) = v1;
-        if ((t2 != (uint64_t)0)) {
+        if (t2 != (uint64_t)0) {
             ((NiRefObject *)t2)->DecRefCount();
         }
     }
-    t5 = *(uint64_t*)(arAssignFrom + 0x40);
-    t6 = *(uint64_t*)(self + 0x40);
-    if ((t5 != t6)) {
-        if ((t5 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t5 + 0x10));
+    uint64_t t5 = *(uint64_t*)(arAssignFrom + 0x40);
+    uint64_t t6 = *(uint64_t*)(self + 0x40);
+    if (t5 != t6) {
+        if (t5 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t5 + 0x10));
             v2 = t5;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x40) = v2;
-        if ((t6 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t6 + 0x10));
-            if ((interlockedDecrement2 == 0)) {
+        if (t6 != (uint64_t)0) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t6 + 0x10));
+            if (interlockedDecrement2 == 0) {
                 delete (WeaponAnimationGraphManagerHolder *)t6;
             }
         }
     }
-    t8 = *(uint64_t*)(self + 0x48);
-    t9 = *(uint64_t*)(arAssignFrom + 0x48);
-    if ((t8 != t9)) {
-        if ((t9 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t9 + 0x8));
+    uint64_t t8 = *(uint64_t*)(self + 0x48);
+    uint64_t t9 = *(uint64_t*)(arAssignFrom + 0x48);
+    if (t8 != t9) {
+        if (t9 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t9 + 0x8));
             v3 = t9;
         } else {
             v3 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x48) = v3;
-        if ((t8 != (uint64_t)0)) {
+        if (t8 != (uint64_t)0) {
             ((NiRefObject *)t8)->DecRefCount();
         }
     }
-    *(uint8_t*)(self + 0x50) = (uint8_t)*(uint8_t*)(arAssignFrom + 0x50);
-    t11 = *(uint64_t*)(arAssignFrom + 0x38);
+    *(self + 0x50) = *(arAssignFrom + 0x50);
+    uint64_t t11 = *(uint64_t*)(arAssignFrom + 0x38);
     *(uint64_t*)(arAssignFrom + 0x38) = *(uint64_t*)(self + 0x38);
     *(uint64_t*)(self + 0x38) = t11;
     return self;
@@ -835,21 +827,21 @@ void BipedAnim::Revert()
 // src: PC_PDB_2019 0x1401bfe50
 bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
 {
-    bool bCulled = false;
+    bool bretVal = false;
     if (apObj)
     {
         NiNode* pparent = apObj->m_pkParent;
         bool bfadeNode = false;
-        while (pparent && !bCulled && !bfadeNode)
+        while (pparent && !bretVal && !bfadeNode)
         {
-            bCulled = (pparent->m_uFlags & 1) != 0;
-            if (!bCulled && pparent->IsFadeNode())
+            bretVal = (pparent->m_uFlags & 1) != 0;
+            if (!bretVal && pparent->IsFadeNode())
             {
                 pparent = pparent->m_pkParent;
                 bfadeNode = true;
                 if (pparent)
                 {
-                    bCulled = (pparent->m_uFlags & 1) != 0;
+                    bretVal = (pparent->m_uFlags & 1) != 0;
                 }
             }
             else
@@ -858,7 +850,7 @@ bool BipedAnim::FadeNodeOrParentCulled(NiAVObject* apObj)
             }
         }
     }
-    return bCulled;
+    return bretVal;
 }
 
 // @f4 0x1401c08e0  shared/misc/BipedAnim.cpp:3204
@@ -1172,7 +1164,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
     spSmartPointerOut.reset(static_cast<T *>(rEntry.pObject));
     if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (static_cast<unsigned>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != iIndex) {
+        (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != iIndex) {
       aHandle.iBits = 0;
       spSmartPointerOut.reset(0);
     }
@@ -1218,7 +1210,6 @@ void BipedAnim::LoadFaceBonesModel(BIPED_OBJECT aBipedObject, NiPointer<NiNode>&
             }
         }
     }
-
 }
 }   // namespace ns_BipedAnim_LoadFaceBonesModel
 
@@ -1963,45 +1954,26 @@ namespace ns_BipedAnim_GetLightingProperty {
 extern uint8_t BSLightingShaderProperty_ms_RTTI[];
 
 int64_t * BipedAnim_GetLightingProperty(int64_t *apObj)
-
 {
-
   int64_t *pprop;
-
   int64_t value2;
-
   int64_t *plightprop;
 
-  if (apObj != (int64_t *)0x0) {
-
+  if (apObj != nullptr) {
     value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiAVObject*>(apObj)->IsGeometry());
-
     if (value2 != 0) {
-
       pprop = (int64_t *)apObj[0x27];
-
-      plightprop = (int64_t *)0x0;
-
-      if (pprop != (int64_t *)0x0) {
-
+      plightprop = nullptr;
+      if (pprop != nullptr) {
         value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiShadeProperty*>(pprop)->GetRTTI());
-
         if (value2 == reinterpret_cast<uintptr_t>(BSLightingShaderProperty_ms_RTTI)) {
-
           plightprop = pprop;
-
         }
-
       }
-
       return plightprop;
-
     }
-
   }
-
   return (int64_t *)0x0;
-
 }
 }   // namespace ns_BipedAnim_GetLightingProperty
 
@@ -2106,10 +2078,10 @@ void BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(void* apThis, bool** ap
 
 bool BipedAnim::FindSkinnedNode(NiAVObject* apAVObject)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
+	bool bretVal = false;
+	bool* pResult = &bretVal;
 	BSVisit_TraverseScenegraphAVObjects_lambda_bf3ef7aa(apAVObject, &pResult);
-	return bResult;
+	return bretVal;
 }
 
 
@@ -2538,8 +2510,7 @@ uint32_t BipedAnim_lambda_08be9c43_operator_call(uint64_t self, uint64_t apGeom)
     if (pskinInstance == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    TESNPC_ScaleSkinBones_BSSkin(pskinInstance, value2, 0, 0);
+    TESNPC_ScaleSkinBones_BSSkin(pskinInstance, *reinterpret_cast<const uint64_t*>(self + 0x8), 0, 0);
     return 0;
 }
 
@@ -2685,17 +2656,17 @@ extern uint64_t pPlayer;
 uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t apObj)
 {
     uint64_t outputValue1;
-    if (!(apObj == 0)) {
+    if (apObj != 0) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(apObj);
         const uint64_t callResult251 = reinterpret_cast<NiObject*>(apObj)->IsLight();
-        if (!(callResult251 == 0)) {
+        if (callResult251 != 0) {
             const uint64_t value391 = reinterpret_cast<uint64_t>(self->pssn);
             const uint64_t value451 = *reinterpret_cast<const uint64_t*>(value391);
             ShadowSceneNode_RemoveLight_NiLight(value451, callResult251);
             const uint64_t value531 = reinterpret_cast<uint64_t>(self->pactor);
             const uint64_t value571 = TESObjectREFR_pPlayerRefr;
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value531);
-            if (!(value641 != value571)) {
+            if (value641 == value571) {
                 outputValue1 = callResult251;
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult251)->value);
                 const uint64_t value781 = reinterpret_cast<uint64_t>(self->bfirstPerson);
@@ -2703,9 +2674,9 @@ uint32_t BipedAnim_lambda_bb9b499b_operator_call(lambda_bb9b499b* self, uint64_t
                 const uint8_t value941 = *reinterpret_cast<const uint8_t*>(value781);
                 PlayerCharacter_RemovePlayerLight(value821, reinterpret_cast<uintptr_t>(&outputValue1), static_cast<uint32_t>(value941));
                 const uint64_t value1031 = outputValue1;
-                if (!(value1031 == 0)) {
+                if (value1031 != 0) {
                     const uint32_t atomicValue1131 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1031)->value));
-                    if (!(atomicValue1131 != 0)) {
+                    if (atomicValue1131 == 0) {
                         const uint64_t value1191 = *reinterpret_cast<const uint64_t*>(value1031);
                         reinterpret_cast<NiRefObject*>(value1031)->DeleteThis();
                     }
@@ -2746,7 +2717,6 @@ struct Type4_0;
 
 class NiObject
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -2788,7 +2758,7 @@ unsigned int BipedAnim_lambda_8a2b0c07_operator_call(Object* apThis, NiObject* a
 	unsigned __int64 v0 = r0;
 	if (v0)
 	{
-	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, (unsigned char)apThis->abFirstPerson->u0);
+	unsigned __int64 r1 = BipedAnim_AttachSkinnedObject(apThis->__this, v0, 0, apThis->aeBipedObject->u0, apThis->abFirstPerson->u0);
 	apThis->pskinObj->u0 = r1;
 	}
 	}
@@ -3022,7 +2992,7 @@ bool BipedAnim_lambda_9ebca2b1_operator_call(const uint32_t& key, void* const& a
 
 // @f4 0x1401c5830  bsmain/BSQueuedResourceCollection.h:234
 namespace ns_BipedAnim_lambda_7e5edb20_helper_func_cdecl {
-// Same code as 0x141a02b80 (matched). Original name unknown.
+// Same code as 0x141a02b80 (matched). Original: <lambda>::<helper_func_cdecl>
 
 bool BipedAnim_lambda_7e5edb20_helper_func_cdecl()
 {
@@ -4279,23 +4249,23 @@ int BipedAnim_lambda_b5488091_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = BipedAnim_lambda_b5488091_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_b5488091_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_b5488091(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x1401c6ac0  bsmain/bsnodevisitation.h:431
@@ -4364,23 +4334,23 @@ int BipedAnim_lambda_bb9b499b_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BipedAnim_lambda_bb9b499b_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bb9b499b
 
@@ -4689,7 +4659,7 @@ int BSVisit_TraverseScenegraphGeometries_DoAdjustSkinComplexion(NiAVObject* apAV
 // @f4 0x1401c7050  bsmain/bsnodevisitation.h:130
 namespace ns_BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor {
 struct Node;
-struct Leaf;
+struct BSGeometry;
 
 class NiAVObject {
 public:
@@ -4701,7 +4671,7 @@ public:
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
-    virtual Leaf* IsGeometry();
+    virtual BSGeometry* IsGeometry();
 };
 
 struct Node {
@@ -4713,13 +4683,13 @@ struct Node {
 
 extern void* BSTSingletonSDMBase_pinstanceS_BGSDecalManager;
 
-void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, Leaf* leaf);
+void BGSDecalManager_RemoveAllDecalsFrom3D(void* manager, BSGeometry* leaf);
 
 int BSVisit_TraverseScenegraphGeometries_RemoveDecalsFunctor(NiAVObject* apAVObject, void* visitor)
 {
     int econtrol = 0;
     if (apAVObject) {
-        if (Leaf* leaf = apAVObject->IsGeometry()) {
+        if (BSGeometry* leaf = apAVObject->IsGeometry()) {
             BGSDecalManager_RemoveAllDecalsFrom3D(BSTSingletonSDMBase_pinstanceS_BGSDecalManager, leaf);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->count;
@@ -6077,23 +6047,21 @@ NiObject* NiObject::NiObject_DynamicCast_BipedAnim(const NiRTTI* pkRTTI)
 
 // @f4 0x1401c8980  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_DynamicCast_BipedAnim_2 {
-
 int64_t * NiObject_DynamicCast_BipedAnim_2(int64_t pkRTTI,int64_t *pkObject)
 
 {
   bool value1;
-  int64_t value2;
   int64_t *value3;
 
-  if (pkObject == (int64_t *)0x0) {
+  if (pkObject == nullptr) {
     return (int64_t *)0x0;
   }
-  value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiObject*>(pkObject)->GetRTTI());
+  int64_t value2 = reinterpret_cast<uint64_t>(reinterpret_cast<NiObject*>(pkObject)->GetRTTI());
   do {
     if (value2 == 0) {
       value1 = false;
 finish:
-      value3 = (int64_t *)0x0;
+      value3 = nullptr;
       if (value1) {
         value3 = pkObject;
       }
@@ -6494,7 +6462,7 @@ extern "C" float vBS2HkScaleSC_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BipedAnim()
 {
     float v = fBS2HkScaleSC_BipedAnim;
@@ -6510,7 +6478,7 @@ extern "C" float vHk2BSScaleSC_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BipedAnim;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BipedAnim;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BipedAnim()
 {
     float v = fHk2BSScaleSC_BipedAnim;
@@ -6537,7 +6505,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -6554,7 +6522,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59a70
 namespace ns_atexit_AmmoWornKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'AmmoWornKeyword'
 
 extern char AmmoWornKeyword;
 void BGSDefaultObject_dtor(void *object);
@@ -6564,7 +6532,7 @@ void atexit_AmmoWornKeyword() { BGSDefaultObject_dtor(&AmmoWornKeyword); }
 
 // @f4 0x142b59a80
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_BipedAnim;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -6574,7 +6542,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_BipedAnim() { BSTScatterTableBas
 
 // @f4 0x142b59a90
 namespace ns_atexit_SkipSegmentChecksKeyword {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SkipSegmentChecksKeyword'
 
 extern char SkipSegmentChecksKeyword;
 void BGSDefaultObject_dtor(void *object);

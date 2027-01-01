@@ -316,14 +316,13 @@ extern char SpawnHazardEffect_vftable[];
 void SpawnHazardEffect_dtor(SpawnHazardEffect* self)
 {
     *reinterpret_cast<char**>(self) = SpawnHazardEffect_vftable;
-    ActorCause* value1 = self->spActorCause.m_pObject;
-    if (value1 != 0) {
+    ActorCause* oldActorCause = self->spActorCause.m_pObject;
+    if (oldActorCause != 0) {
         self->spActorCause.m_pObject = 0;
-        ActorCause_DecRefCount(value1);
+        ActorCause_DecRefCount(oldActorCause);
     }
-    ActorCause* value4 = self->spActorCause.m_pObject;
-    if (value4 != 0) {
-        ActorCause_DecRefCount(value4);
+    if (self->spActorCause.m_pObject != 0) {
+        ActorCause_DecRefCount(self->spActorCause.m_pObject);
     }
     ActiveEffect_dtor(reinterpret_cast<char*>(self));
 }
@@ -759,11 +758,10 @@ void ActiveEffect_Dispel(SpawnHazardEffect*, unsigned char);
 void SpawnHazardEffect_Start(SpawnHazardEffect* apThis)
 {
 	unsigned __int64 r0 = apThis->pTarget->GetTargetStatsObject();
-	unsigned __int64 v0 = r0;
 	Result1* effectSetting = ActiveEffect_QEffectSetting(apThis);
 	if (effectSetting->data_pAssociatedForm)
 	{
-	if (v0)
+	if (r0)
 	{
 	TaskQueueInterface_QueueActiveEffectStart(TaskQueueInterface_pInstance, apThis);
 	return;

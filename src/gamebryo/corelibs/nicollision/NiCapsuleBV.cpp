@@ -442,14 +442,13 @@ void NiCapsuleBV::CalculateCapsule()
 // @f4 0x141bee390  gamebryo/corelibs/nicollision/NiCapsuleBV.inl:28
 namespace ns_NiCapsuleBV_Create {
 class NiCapsuleBV;
-class NiCapsuleBVView;
 extern NiPoint3 NiPoint3_ZERO;   // NiPoint3::ZERO
 extern NiPoint3 NiPoint3_UNIT_X;   // the default axis
 NiCapsuleBV* NiCapsuleBV_ctor_float(void* memory, float radius, float extent, NiPoint3 center, NiPoint3 axis);  // the constructor; returns it
 
 // src: RTTI (slot 6 of NiCapsuleBV's vtable) and Gamebryo (Create): a new unit capsule on the engine heap (radius
 // and extent 1, centered at the origin on the default axis).
-NiCapsuleBV* Create(NiCapsuleBVView* volume)
+NiCapsuleBV* Create(NiCapsuleBV* volume)
 {
     void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
     if (memory) {

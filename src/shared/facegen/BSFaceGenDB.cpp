@@ -52,6 +52,8 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTArray.inl"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x14066b440  bsmain/BSQueuedResourceCollection.h:216
 // Copies the tracked counter into this cell and returns the cell.
 unsigned int* BSFaceGenDB_lambda_3917b636_ctor(unsigned int* self, const unsigned int* source)
@@ -128,6 +130,10 @@ BSFaceGenDB_BaseData::BSFaceGenDB_BaseData(const BSResourceFaceGenBinaryFile &ar
 // @f4 0x14066b650  shared/facegen/BSFaceGenDB.cpp:110
 namespace ns_BSFaceGenDB_TRI_DBTraits_Destroy {
 extern "C" void BSFaceGenDB_TRI_TriData_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -144,19 +150,22 @@ extern "C" void BSFaceGenDB_TRI_DBTraits_Destroy(RefCounted** arspTriData)
         return;
     }
     BSFaceGenDB_TRI_TriData_dtor(obj);
-    MemoryManager::Instance().Deallocate(obj, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
 }
 }   // namespace ns_BSFaceGenDB_TRI_DBTraits_Destroy
 
 // @f4 0x14066b6c0  shared/facegen/BSFaceGenDB.cpp:115
 bool BSFaceGenDB_TRI_DBTraits_IsReleasable(uint64_t arg1, uint64_t arspTriData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arspTriData);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x58);
-        if (!(value2 == 0)) {
-            const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + 0x8);
-            return value3 == 1;
+    const uint64_t triData = *reinterpret_cast<const uint64_t*>(arspTriData);
+    if (triData != 0) {
+        const uint64_t morphData = *reinterpret_cast<const uint64_t*>(triData + 0x58);
+        if (morphData != 0) {
+            const uint32_t refCount = *reinterpret_cast<const uint32_t*>(morphData + 0x8);
+            return refCount == 1;
         }
         return static_cast<bool>(1);
     }
@@ -497,6 +506,10 @@ namespace BSFaceGenDB
 
 // @f4 0x14066ba30  shared/facegen/BSFaceGenDB.cpp:220
 namespace ns_BSFaceGenDB_TRI_TriData_ctor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
@@ -544,7 +557,9 @@ public:
 class BSFaceGenMorphData : public NiRefObject {
 public:
     static void* operator new(size_t aSize) throw() {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw();
 };
@@ -922,6 +937,10 @@ void BSFaceGenDB_TRI_QueuedHandles_OnErrorImpl()
 namespace ns_BSFaceGenDB_FG_DBTraits_Destroy {
 extern "C" void FanFgFileDataS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTSmartPointer_BSFaceGenDB_FG_CoordData {
     void* pPtr;
@@ -936,7 +955,10 @@ extern "C" void BSFaceGenDB_FG_DBTraits_Destroy(BSTSmartPointer_BSFaceGenDB_FG_C
         if (_InterlockedDecrement(&obj->refCount) == 0) {
             FanFgFileDataS_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 8);
-            MemoryManager::Instance().Deallocate(obj, false);
+            if (MemoryManager_Instance_uiinitFence != 2U) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
         }
     }
 }
@@ -1945,12 +1967,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -1971,11 +1993,15 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_CoordData;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_CoordData(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_CoordData(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_CoordData(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_CoordData(void* self, const BSResource::LocalID& arID, void* sentinel);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern BSResource::Entry** BSResource_REntryCache_Search_CoordData(void* self, const BSResource::ID& arID, void* sentinel);
+extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
+extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2052,12 +2078,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14066ccf0
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -2106,7 +2132,10 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2148,12 +2177,12 @@ struct FileID {
     uint32_t uiExt;
 };
 
-struct LocalID : public FileID {
+struct ID : public FileID {
     uint32_t uiDir;
 };
 
 struct Entry {
-    LocalID id;
+    ID id;
     volatile long refCount;
     uint64_t pad10;
     void* pData18;
@@ -2174,11 +2203,15 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_TRI;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
-extern BSResource::Entry* BSResource_REntryCache_Create_TRI(void* self, const BSResource::LocalID& arID);
+extern BSResource::Entry* BSResource_REntryCache_Create_TRI(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_TRI(void* self);
-extern BSResource::Entry** BSResource_REntryCache_Search_TRI(void* self, const BSResource::LocalID& arID, void* sentinel);
-extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::LocalID& arID);
+extern BSResource::Entry** BSResource_REntryCache_Search_TRI(void* self, const BSResource::ID& arID, void* sentinel);
+extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
+extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
+extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
 
@@ -2255,12 +2288,12 @@ struct REntryCache {
         } while (--probes != 0);
     }
 
-    Entry* Acquire(const LocalID& arID, void (&arFunctor)(const Entry&));
+    Entry* Acquire(const ID& arID, void (&arFunctor)(const Entry&));
 };
 
 // Acquires or creates a cached resource entry by ID, growing or purging tombstones as needed.
 // src: PC_PDB_2019 0x14066d080
-Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)) {
+Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
     Entry* pEntry = 0;
     struct { uint32_t n; } uiSpins = { 0 };
 
@@ -2309,7 +2342,10 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -2345,6 +2381,9 @@ Entry* REntryCache::Acquire(const LocalID& arID, void (&arFunctor)(const Entry&)
 // @f4 0x14066d410  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_08270107 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -2397,7 +2436,9 @@ template <class Storage, class Args> struct Entry : EntryBase {
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -2556,6 +2597,9 @@ ResourceEntry *Cache::Acquire<CursorInitializer<ResourceEntry>>(
 // @f4 0x14066d7c0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_e1fd40ef {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -2608,7 +2652,9 @@ template <class Storage, class Args> struct Entry : EntryBase {
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -3887,7 +3933,7 @@ Obj* CSArray_FR2Vect3TC_float_ctor(Obj* self)
 
 // @f4 0x14066ed80  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_CoordData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3897,9 +3943,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_CoordData(void* apArg1)
+void* BSResource_Entry_ctor_CoordData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -3910,7 +3956,7 @@ void* BSResource_Entry_ctor_CoordData(void* apArg1)
 
 // @f4 0x14066edb0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_TRI {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -3920,9 +3966,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_TRI(void* apArg1)
+void* BSResource_Entry_ctor_TRI(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -4626,8 +4672,8 @@ uint64_t BSFixedString_ctor_2(uint64_t);
 
 uint64_t BSResource_EntryDBTraits_CArgs_ctor_bool(uint64_t self, uint64_t aNameText, uint64_t arUserArgs)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arUserArgs);
-    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(value1));
+    const uint8_t userArgs = *reinterpret_cast<const uint8_t*>(arUserArgs);
+    *reinterpret_cast<uint8_t*>((self + 8) - 0x8) = static_cast<uint8_t>(static_cast<uint32_t>(userArgs));
     BSFixedString_ctor_2((self + 8));
     return self;
 }
@@ -4899,9 +4945,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value3 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
@@ -4914,9 +4959,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -4924,7 +4969,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor(BSTArray_FffTriDiffMor
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_dtor
 
@@ -5326,13 +5370,12 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
     BSResource_EntryDBBase_EmptyLoadQueue_TRI(sub2);
     __int64 cur;
     {
-        void* tmp;
-        tmp = sub2;
+        void* tmp = sub2;
         cur = 0x20;
         do
         {
             BSResource_EntryBucketQueue_Process_lambda_f09b7d07(&sub2->m11600, &tmp);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     BSTSingletonSDMBase_pinstanceS_TRI = (void*)cur;
@@ -5344,7 +5387,7 @@ void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(Object* apArg1)
         Object4* sub3 = (Object4*)cur2;
         BSFixedString_dtor(&sub3->m10);
         BSFixedString_dtor(sub3);
-        cur3 = cur3 - 1;
+        --cur3;
     } while ((cur3) >= 0);
     BSResource_REntryCache_Clear_TRI(&sub2->m80);
     BSResource_DAP_Deallocate(sub2->ECache_ppTable);
@@ -5426,7 +5469,12 @@ extern "C" void BSResource_EntryDBBase_dtor_TRI(BSResource_EntryDBBase* self)
 
 // @f4 0x140670600  facegen/matrixvt.hpp:91
 namespace ns_FR2MatrixVTC_float_dtor {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct FR2MatrixVTC_float {
     void* data;
@@ -5441,7 +5489,10 @@ extern "C" void FR2MatrixVTC_float_dtor(FR2MatrixVTC_float* self)
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     self->data = nullptr;
     self->data__Mylast = nullptr;
     self->data__Myend = nullptr;
@@ -5574,7 +5625,12 @@ extern "C" void BSResource_Streamer_dtor_TRI(uint8_t* self)
 
 // @f4 0x140670800  VC/vector:899
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_dtor {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_unsigned_char {
     void* _Myfirst;
@@ -5589,7 +5645,10 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_dtor(std_ve
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -5598,7 +5657,12 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_dtor(std_ve
 
 // @f4 0x140670870  VC/vector:899
 namespace ns_std_vector_float_std_allocator_float_dtor {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_float {
     void* _Myfirst;
@@ -5613,7 +5677,10 @@ extern "C" void std_vector_float_std_allocator_float_dtor(std_vector_float* self
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;
@@ -5622,6 +5689,10 @@ extern "C" void std_vector_float_std_allocator_float_dtor(std_vector_float* self
 
 // @f4 0x1406709f0
 namespace ns_FanFgResidualS_dtor {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void* self);
 
 
@@ -5634,7 +5705,10 @@ extern "C" void FanFgResidualS_dtor(FanFgResidualS* self)
         if (*reinterpret_cast<void**>(rbx) != nullptr) {
             (imp_Orphan_all_Container_base0_std_QEAAXXZ)(rbx);
             void* rsi = *reinterpret_cast<void**>(rbx);
-            MemoryManager::Instance().Deallocate(rsi, false);
+            if (MemoryManager_Instance_uiinitFence != 2U) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
             *reinterpret_cast<void**>(rbx) = nullptr;
             *reinterpret_cast<void**>(rbx + 8) = nullptr;
             *reinterpret_cast<void**>(rbx + 0x10) = nullptr;
@@ -5692,7 +5766,6 @@ void BSFixedString_dtor();
 void FffTriMorphS_dtor(void)
 {
     BSFixedString_dtor();
-    return;
 }
 }   // namespace ns_FffTriMorphS_dtor
 
@@ -5772,6 +5845,16 @@ void FanFgFileDataS_dtor(FanFgFileDataS* aThis);
 // ~BSFixedString. // src: PDB 1.10.155
 void BSFixedString_dtor(BSFixedString* aThis);
 
+// MemoryManager::UpdateInitState. // src: PDB 1.10.155
+void MemoryManager_UpdateInitState(unsigned char* aCbuffer, unsigned int* aFence);
+
+// MemoryManager::Deallocate. // src: PDB 1.10.155
+void MemoryManager_Deallocate(unsigned char* aCbuffer, void* aMemory, bool aFree);
+
+// MemoryManager::Instance's static buffer (cbuffer) and init fence (uiinitFence). // src: PDB 1.10.155
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
+
 BSTSmartPointer& BSTSmartPointer::operator=(const BSTSmartPointer& aRhs)
 {
     BSFaceGenDB::FG::CoordData* pPtr = aRhs.pPtr;
@@ -5785,7 +5868,9 @@ BSTSmartPointer& BSTSmartPointer::operator=(const BSTSmartPointer& aRhs)
             // Last reference released: destroy the payload, the name, then free the object.
             FanFgFileDataS_dtor(&ptmp->Data);
             BSFixedString_dtor(&ptmp->Name);
-            MemoryManager::Instance().Deallocate(ptmp, false);
+            if (MemoryManager_Instance_uiinitFence != 2u)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptmp, false);
         }
     }
     return *this;
@@ -5798,12 +5883,19 @@ struct CoordData { char pad00[0x8]; BSFixedString Name; FanFgFileDataS Data; }; 
 struct BSTSmartPointer_BSFaceGenDB_FG_CoordData { CoordData* pPtr; };   // the members used here
 
 extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
 void FanFgFileDataS_dtor(void* ptr);
 void BSFixedString_dtor(void* ptr);
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
 void** BSTSmartPointer_operator_assign_BSFaceGenDB_FG_CoordData_BSFaceGenDB_2(BSTSmartPointer_BSFaceGenDB_FG_CoordData* self, long* apRhs) {
@@ -5834,7 +5926,11 @@ struct BSTSmartPointer_BSFaceGenDB_TRI_TriData {
     BSFaceGenDB_TRI_TriData* pPtr;
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+
 void BSFaceGenDB_TRI_TriData_dtor(BSFaceGenDB_TRI_TriData* object);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSFaceGenDB_TRI_TriData* BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB(BSTSmartPointer_BSFaceGenDB_TRI_TriData* handle, BSTSmartPointer_BSFaceGenDB_TRI_TriData* aRhs)
@@ -5847,7 +5943,9 @@ BSTSmartPointer_BSFaceGenDB_TRI_TriData* BSTSmartPointer_operator_assign_BSFaceG
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFaceGenDB_TRI_TriData_dtor(previous);
-            MemoryManager::Instance().Deallocate(previous, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
         }
     }
     return handle;
@@ -5857,11 +5955,18 @@ BSTSmartPointer_BSFaceGenDB_TRI_TriData* BSTSmartPointer_operator_assign_BSFaceG
 // @f4 0x140670d90  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2 {
 extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFaceGenDB_TRI_TriData_dtor(void* ptr);
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
 void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(void** self, long* apRhs) {
@@ -5884,21 +5989,21 @@ void** BSTSmartPointer_operator_assign_BSFaceGenDB_TRI_TriData_BSFaceGenDB_2(voi
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSFaceGenMorphData {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSFaceGenMorphData* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSFaceGenMorphData_operator_assign(RefCell42a* self, BSFaceGenMorphData* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSFaceGenMorphData* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -6193,8 +6298,12 @@ struct Object4
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* FanFgFileDataS_dtor(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* NiBinaryStream_PutS(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedString_QString(void*, void*, BSResource_RHandleType*);
@@ -6215,7 +6324,11 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_CoordData(Object4* apArg1, v
     {
         FanFgFileDataS_dtor(value3->Data);
         BSFixedString_dtor(&value3->m8);
-        MemoryManager::Instance().Deallocate(value3, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
     return BSContainer::Continue;
 }
@@ -6253,8 +6366,12 @@ struct Object4
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSsprintf_char_uint64(void*, int, const char*, int, void*);
 void* BSFaceGenDB_TRI_TriData_dtor(void*);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* NiBinaryStream_PutS(void*, void*);
 void* BSFixedString_QString(void*, void*, BSResource_RHandleType*);
 
@@ -6273,7 +6390,11 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_TRI(Object4* apArg1, void* a
     if (_InterlockedDecrement((long*)&value3->uiRefCount) == 0)
     {
         BSFaceGenDB_TRI_TriData_dtor(value3);
-        MemoryManager::Instance().Deallocate(value3, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value3, 0);
     }
     return BSContainer::Continue;
 }
@@ -6281,7 +6402,13 @@ int BSFaceGenDB_OutputDataInfoFunctor_operator_call_TRI(Object4* apArg1, void* a
 
 // @f4 0x140671410
 namespace ns_BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6289,7 +6416,9 @@ void* BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_scalar_deleting_dtor(void* obje
     BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -6297,7 +6426,13 @@ void* BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_scalar_deleting_dtor(void* obje
 
 // @f4 0x140671470
 namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6305,13 +6440,19 @@ void* BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor(void* obj
     BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
 }   // namespace ns_BSResource_EntryDB_BSFaceGenDB_TRI_DBTraits_scalar_deleting_dtor
 
 // @f4 0x1406714d0
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG(void* apArg1, int apArg2)
@@ -6319,15 +6460,25 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSFaceGenDB_FG(void* a
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
 
 // @f4 0x140671530
 namespace ns_FanFgResidualS_scalar_deleting_dtor {
+struct MemoryManager;
 struct FanFgResidualS;
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 void FanFgResidualS_dtor(FanFgResidualS* resource);
 
 struct FanFgResidualS
@@ -6340,7 +6491,9 @@ FanFgResidualS* FanFgResidualS::FanFgResidualS_scalar_deleting_dtor(uint32_t del
     FanFgResidualS_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
     }
     return this;
 }
@@ -6358,6 +6511,10 @@ struct FffTriDiffMorphS
     int vtxDelta_iSize; // +0x20
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Deallocate(void*, FffTriDiffMorphS*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -6375,7 +6532,11 @@ FffTriDiffMorphS* FffTriDiffMorphS_scalar_deleting_dtor(FffTriDiffMorphS* apArg1
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -6400,6 +6561,11 @@ void BSTArrayHeapAllocator_Deallocate(CSArray_unsigned_int* array);
 void BSTArrayBase_dtor(uint32_t* size);
 void BSTArrayHeapAllocator_dtor(CSArray_unsigned_int* array);
 void BSFixedString_dtor(void* name);
+void MemoryManager_UpdateInitState(void* pool, void* flag);
+void MemoryManager_Deallocate(void* pool, void* block, int alignment);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
 
 // Scalar deleting destructor: frees the array storage, tears down its members and the name, and releases the object on request.
 FffTriStatMorphS* FffTriStatMorphS_scalar_deleting_dtor(FffTriStatMorphS* object, uint32_t flags)
@@ -6412,7 +6578,10 @@ FffTriStatMorphS* FffTriStatMorphS_scalar_deleting_dtor(FffTriStatMorphS* object
     BSTArrayHeapAllocator_dtor(&object->vtxIdxList);
     BSFixedString_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -6425,15 +6594,12 @@ void BSFixedString_operator_assign(uint64_t, uint64_t);
 uint64_t BSResource_Streamer_AcquireEntry_CoordData(int64_t self,int64_t apReq,uint8_t *arArgs)
 
 {
-  uint64_t value1;
-  int64_t value2;
-
-  value1 = *(uint64_t *)(apReq + 0x38);
-  value2 = (((((apReq - self) + -0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
+  uint64_t oldEntry = *(uint64_t *)(apReq + 0x38);
+  int64_t value2 = (((((apReq - self) - 0x2000) >> 6) & 0xffffffffU) + 0xe40) * 0x10;
   *arArgs = *(uint8_t *)(value2 + self);
   BSFixedString_operator_assign((uint64_t)(arArgs + 8),(uint64_t)(value2 + self + 8));
   *(uint64_t *)(apReq + 0x38) = 0;
-  return value1;
+  return oldEntry;
 }
 }   // namespace ns_BSResource_Streamer_AcquireEntry_CoordData
 
@@ -7473,9 +7639,8 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
 {
   int64_t *value1;
   uint64_t value2;
-  int64_t value3;
 
-  value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
+  int64_t value3 = reinterpret_cast<int64_t>(argument1->pBuffer);
   if (value3 != 0) {
     if (argument1->iSize != 0) {
       value2 = (uint64_t)argument1->iSize;
@@ -7488,9 +7653,9 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
         BSTArrayBase_dtor((uint64_t)(value1 + 2));
         BSTArrayHeapAllocator_dtor((uint64_t)(value1));
         BSFixedString_dtor((uint64_t)(value3));
-        value3 = value3 + 0x38;
-        value1 = value1 + 7;
-        value2 = value2 - 1;
+        value3 += 0x38;
+        value1 += 7;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -7498,7 +7663,6 @@ void BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear(BSTArray_FffTriDiffMo
     }
     argument1->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_FffTriDiffMorphS_BSTArrayHeapAllocator_Clear
 
@@ -7983,12 +8147,18 @@ struct HeapObject {
     uint32_t field_28;
 };
 
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(char* heap, int* state);
+void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_CoordData(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -8009,12 +8179,18 @@ struct HeapObject {
     uint32_t field_28;
 };
 
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(char* heap, int* state);
+void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_TRI(void* owner, void* arID)
 {
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -10585,7 +10761,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10609,18 +10785,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x1406762d0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_CoordData()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_CoordData
 
@@ -10633,7 +10809,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -10657,18 +10833,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x140676320
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_TRI()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_TRI
 
@@ -12122,20 +12298,20 @@ struct Owner {
     int unk00;
 };
 
-bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* rec, bool flag, int arg4, Owner* self);
-void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, Owner* self);
+bool BSResource_EntryDBBaseUtil_WaitForEntry(Rec* pentry, bool flag, int arg4, Owner* self);
+void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* pentry, Owner* self);
 
 // Settles the record behind the pointer, lets the database take it over when
 // the settling call did not, and returns 0 when the record is left in one of
 // the two transient states; a null record returns 1.
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
-    Rec* rec = *arHandle;
+    Rec* pentry = *arHandle;
     BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
-    if (rec != 0) {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
-            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
-        unsigned int state = rec->state0c & 0x70000000u;
+    if (pentry != 0) {
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, self))
+            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, pentry, self);
+        unsigned int state = pentry->state0c & 0x70000000u;
         if (state == 0x30000000u || state == 0x40000000u)
             eresult = BSResource::EC_NONE;
     }
@@ -12197,7 +12373,12 @@ extern "C" void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(v
 
 // @f4 0x140678020  VC/vector:1535
 namespace ns_std_vector_unsigned_char_std_allocator_unsigned_char_Tidy {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Container {
     void* data;
@@ -12212,7 +12393,10 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_Tidy(Contai
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     self->data = nullptr;
     self->unk08 = nullptr;
     self->unk10 = nullptr;
@@ -12221,7 +12405,12 @@ extern "C" void std_vector_unsigned_char_std_allocator_unsigned_char_Tidy(Contai
 
 // @f4 0x140678090  VC/vector:1535
 namespace ns_std_vector_float_std_allocator_float_Tidy {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Container {
     void* data;
@@ -12236,7 +12425,10 @@ extern "C" void std_vector_float_std_allocator_float_Tidy(Container* self)
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->data;
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
     self->data = nullptr;
     self->unk08 = nullptr;
     self->unk10 = nullptr;
@@ -12246,7 +12438,11 @@ extern "C" void std_vector_float_std_allocator_float_Tidy(Container* self)
 // @f4 0x140678100  VC/vector:1535
 namespace ns_std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Tidy {
 extern "C" void FanFgResidualS_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 struct Cls {
     void* begin;
@@ -12267,7 +12463,10 @@ extern "C" void std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Tidy(Cls*
         rbx = reinterpret_cast<uint8_t*>(rbx) + 0x88;
     }
     rbx = self->begin;
-    MemoryManager::Instance().Deallocate(rbx, false);
+    if (MemoryManager_Instance_uiinitFence != 2U) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, false);
     self->begin = nullptr;
     self->end = nullptr;
     self->cap = nullptr;
@@ -12389,7 +12588,7 @@ struct ClearedListOf {
 };
 
 // The owner of the three lists.
-struct ClearedListsOwner {
+struct FffTriFileDataS {
     ClearedListOf<ClearedListEntry38> first;    // 00
     ClearedListOf<ClearedListEntry30> second;   // 18
     ClearedListOf<uint32_t> third;              // 30
@@ -12398,7 +12597,7 @@ struct ClearedListsOwner {
 // src: reasoned name (clears three lists; the real name is not known yet).
 // Clears the owner's three lists: the entries of the first two are destroyed (name and array), then every list's
 // buffer is freed and its size reset.
-void FffTriFileDataS_clearAll(ClearedListsOwner* owner)
+void FffTriFileDataS_clearAll(FffTriFileDataS* owner)
 {
     owner->first.Clear();
     owner->second.Clear();
@@ -12408,49 +12607,115 @@ void FffTriFileDataS_clearAll(ClearedListsOwner* owner)
 
 // @f4 0x1406782d0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_Wrap_alloc_std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_unsigned_char_deallocate
 
 // @f4 0x140678310  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_float_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_Wrap_alloc_std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_float_deallocate
 
 // @f4 0x140678350  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_Wrap_alloc_std_allocator_FanFgResidualS_deallocate
 
 // @f4 0x140678390  VC/xmemory0:585
 namespace ns_std_allocator_unsigned_char_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_allocator_unsigned_char_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_unsigned_char_deallocate
 
 // @f4 0x1406783d0  VC/xmemory0:585
 namespace ns_std_allocator_float_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_allocator_float_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_float_deallocate
 
 // @f4 0x140678410  VC/xmemory0:585
 namespace ns_std_allocator_FanFgResidualS_deallocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void std_allocator_FanFgResidualS_deallocate(void*, void* _Ptr, unsigned __int64)
 {
-    MemoryManager::Instance().Deallocate(_Ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
 }
 }   // namespace ns_std_allocator_FanFgResidualS_deallocate
 
@@ -12486,7 +12751,7 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB(void) {
 
 // @f4 0x142a53280  shared/facegen/BSFaceGenDB.cpp:42
 namespace ns_init_BSFaceGenDB_FgID {
-// src: reasoned name
+// Original: dynamic initializer for 'BSFaceGenDB::(anonymous namespace)::FgID'. src: reasoned name
 
 extern unsigned char BSFaceGenDB_FgID[];
 void* BSResource_ID_ctor_char_BSResourceID(void*, void*);
@@ -12510,7 +12775,7 @@ void init_BSFaceGenDB_TriID()
 
 // @f4 0x142bb6f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::FG::CoordData,BSTSm...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG_BSFaceGenDB()
 {
@@ -12519,7 +12784,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_FG
 
 // @f4 0x142bb6f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSFaceGenDB::TRI::TriData,BSTSma...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TRI_BSFaceGenDB()
 {
@@ -12528,7 +12793,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSFaceGenDB_TR
 
 // @f4 0x142bb6f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenDB()
 {

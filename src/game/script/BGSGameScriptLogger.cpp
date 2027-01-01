@@ -44,13 +44,13 @@ GameScript::Logger::~Logger() throw()
 }   // namespace ns_GameScript_Logger_dtor
 
 // @f4 0x14131bb70  game/script/BGSGameScriptLogger.cpp:25
-struct Obj { uint8_t unknown0[0x28]; uint32_t uiBufferSizeC; };
-Obj* GameScript_Logger_GetLog();
-void BSLog_FlushBuffer(Obj* p, uint32_t v, bool flag);
+struct BSLog { uint8_t unknown0[0x28]; uint32_t uiBufferSizeC; };
+BSLog* GameScript_Logger_GetLog();
+void BSLog_FlushBuffer(BSLog* p, uint32_t v, bool flag);
 // Resolves the current object and forwards it with its field set.
 void GameScript_Logger_Flush()
 {
-    Obj* plog = GameScript_Logger_GetLog();
+    BSLog* plog = GameScript_Logger_GetLog();
     if (plog)
         BSLog_FlushBuffer(plog, plog->uiBufferSizeC, true);
 }

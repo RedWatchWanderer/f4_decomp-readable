@@ -277,7 +277,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatTargetMap()
 // @f4 0x142beacb0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -292,7 +292,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bead10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTargetMap()
 {
@@ -301,7 +301,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatTarge
 
 // @f4 0x142bead20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTargetMap()
 {
@@ -310,7 +310,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatTarget
 
 // @f4 0x142bead30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatTargetMap()
 {
@@ -342,7 +342,7 @@ void atexit_autoRegisterCombatPathingRequestFindTargetLocation()
 
 // @f4 0x142beadc0
 namespace ns_atexit_registerCombatTargetLocation {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetLocation'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetLocation;
@@ -355,7 +355,7 @@ void atexit_registerCombatTargetLocation()
 
 // @f4 0x142beadd0
 namespace ns_atexit_registerCombatTargetLocationSearch {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetLocationSearch'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetLocationSearch;
@@ -368,7 +368,7 @@ void atexit_registerCombatTargetLocationSearch()
 
 // @f4 0x142beade0
 namespace ns_atexit_registerCombatTargetLocationSearchResult {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatTargetLocationSearchResult'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatTargetLocationSearchResult;

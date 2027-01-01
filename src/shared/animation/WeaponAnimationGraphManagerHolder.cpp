@@ -117,7 +117,6 @@ void IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateD
 void WeaponAnimationGraphManagerHolder_UpdateWeaponManager(void)
 {
     IAnimationGraphManagerHolder_UpdateAnimationGraphManager_BSAnimationUpdateData();
-    return;
 }
 
 // @f4 0x140822670  shared/animation/WeaponAnimationGraphManagerHolder.cpp:100
@@ -142,14 +141,14 @@ struct OutCountedDPointer {
 };
 
 // src: reasoned name. An owner with a counted member at +0x18.
-struct OutCountedDOwner18 {
+struct WeaponAnimationGraphManagerHolder {
     char unk00[0x18];
     OutCountedD* spAnimationGraphManager;  // 18
 };
 
 // src: reasoned name (one instance of a getter template). Copies the owner's member into the smart pointer (taking a
 // reference, dropping the old one) and says whether there is one.
-bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(OutCountedDOwner18* owner, OutCountedDPointer* result)
+bool WeaponAnimationGraphManagerHolder_GetAnimationGraphManagerImpl(WeaponAnimationGraphManagerHolder* owner, OutCountedDPointer* result)
 {
     OutCountedD* object = owner->spAnimationGraphManager;
     OutCountedD* old = result->pPtr;
@@ -536,7 +535,7 @@ void init_UncullBoneTagC()
 // @f4 0x142bc2b30
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -551,7 +550,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc2b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder()
 {
@@ -559,7 +558,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnima
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_WeaponAnimationGraphManagerHolder
 
 // @f4 0x142bc2ba0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimationGraphManagerHolder()
 {
@@ -567,7 +566,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_WeaponAnimat
 
 // @f4 0x142bc2bb0
 namespace ns_atexit_UncullBoneTagC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::UncullBoneTagC'
 
 extern char UncullBoneTagC;
 void BSFixedString_dtor(void *object);

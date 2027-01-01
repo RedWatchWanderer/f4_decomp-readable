@@ -2294,7 +2294,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xffffffffffffffffULL)) {
+        if (newCap > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(this, newCap);
@@ -3501,17 +3501,15 @@ void std_vector_clear_MediaImageFile(void* a1);
 
 void bnet_impl_FixedVector_clear_MediaImageFile(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_MediaImageFile();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_MediaImageFile(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_MediaImageFile(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -4564,7 +4562,6 @@ void CallbackVector::bnet_impl_FixedVector_dtor_JsonSubString_16()
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_32 {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -4594,7 +4591,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x3ffffffffffffffULL)) {
+        if (newCap > 0x3ffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_32(this, newCap);
@@ -4640,7 +4637,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xfffffffffffffffULL)) {
+        if (newCap > 0xfffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_JsonSubString(this, newCap);
@@ -4972,7 +4969,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xfffffffffffffffULL)) {
+        if (newCap > 0xfffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_JsonSubString(this, newCap);
@@ -5075,12 +5072,10 @@ struct bnet_impl_FixedVector_capacity_JsonSubString_8_Target
 
 extern "C" int64_t bnet_impl_FixedVector_capacity_JsonSubString_8(bnet_impl_FixedVector_capacity_JsonSubString_8_Target* self)
 {
-    void* ptr00 = self->ptr00;
-    void* ptr08 = self->ptr08;
 
-    if (ptr00 != ptr08)
+    if (self->ptr00 != self->ptr08)
     {
-        int64_t res = static_cast<int64_t>(self->unk10 - reinterpret_cast<uintptr_t>(ptr00));
+        int64_t res = static_cast<int64_t>(self->unk10 - reinterpret_cast<uintptr_t>(self->ptr00));
         return res >> 4;
     }
 
@@ -5345,7 +5340,6 @@ void bnet_impl_FixedVector_ClearStaticBuffer_128_8(EntryTable* table)
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_128_8 {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -5375,7 +5369,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x199999999999999ULL)) {
+        if (newCap > 0x199999999999999ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_128(this, newCap);
@@ -5444,17 +5438,15 @@ void std_vector_clear_FixedString_128(void* a1);
 
 void bnet_impl_FixedVector_clear_128_8(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_128_8();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_FixedString_128(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_FixedString_128(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -5672,17 +5664,15 @@ void std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(void*
 
 void bnet_impl_FixedVector_clear_UgcAuthor(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_UgcAuthor();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_bnet_UgcAuthor_bnet_impl_StdAllocator_bnet_UgcAuthor_clear(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -5909,7 +5899,6 @@ void bnet_impl_FixedVector_clear_UgcNotification(BlockRange* range)
 namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_FixedString_16 {
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xlength_error(const char*);
-
 }
 
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
@@ -5939,7 +5928,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x555555555555555ULL)) {
+        if (newCap > 0x555555555555555ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_FixedString_10(this, newCap);
@@ -6199,7 +6188,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x18618618618618ULL)) {
+        if (newCap > 0x18618618618618ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_NetworkLoop(this, newCap);
@@ -6231,17 +6220,15 @@ void std_vector_clear_NetworkLoop(void* a1);
 
 void bnet_impl_FixedVector_clear_NetworkLoop(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_NetworkLoop();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_NetworkLoop(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_NetworkLoop(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -7715,7 +7702,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x7ffffffffffffffULL)) {
+        if (newCap > 0x7ffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_HttpHeader_BasicSubString(this, newCap);
@@ -8191,17 +8178,15 @@ void std_vector_clear_32_0(void* a1);
 
 void bnet_impl_FixedVector_clear_32_0(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_32_0();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_clear_32_0(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_clear_32_0(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -9151,7 +9136,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0x3bcbadc7f10d14ULL)) {
+        if (newCap > 0x3bcbadc7f10d14ULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_CMS(this, newCap);
@@ -10100,17 +10085,15 @@ void std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(void* a
 
 void bnet_impl_FixedVector_clear_CdpChunk(void* a1)
 {
-    void* ptr1 = *(void**)((char*)a1 + 8);
-    void* ptr2 = a1;
-    if (*(void**)a1 == ptr1)
+    if (*(void**)a1 == *(void**)((char*)a1 + 8))
     {
         bnet_impl_FixedVector_ClearStaticBuffer_CdpChunk();
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
     else
     {
-        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(ptr2);
-        *(void**)((char*)ptr2 + 0x18) = nullptr;
+        std_vector_bnet_CdpChunk_bnet_impl_StdAllocator_bnet_CdpChunk_clear(a1);
+        *(void**)((char*)a1 + 0x18) = nullptr;
     }
 }
 
@@ -10538,12 +10521,10 @@ struct bnet_impl_FixedVector_capacity_uchar_Target
 
 extern "C" uintptr_t bnet_impl_FixedVector_capacity_uchar(bnet_impl_FixedVector_capacity_uchar_Target* self)
 {
-    void* ptr00 = self->ptr00;
-    void* ptr08 = self->ptr08;
 
-    if (ptr00 != ptr08)
+    if (self->ptr00 != self->ptr08)
     {
-        return self->unk10 - reinterpret_cast<uintptr_t>(ptr00);
+        return self->unk10 - reinterpret_cast<uintptr_t>(self->ptr00);
     }
 
     return 0x20;
@@ -10797,7 +10778,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xfffffffffffffffULL)) {
+        if (newCap > 0xfffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_Reallocate_BasicSubString_char(this, newCap);

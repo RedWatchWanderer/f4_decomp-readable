@@ -38,7 +38,7 @@
 
 // @f4 0x14147a360  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -49,7 +49,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptDistanceEventHandler_lambda_a734f8ba_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -790,13 +790,12 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
         __int64 sixth;
         __int64 seventh;
     } locals;
-    layout::BSScript_Object* value4;
     __int64 value5;
     __int64 value6;
-    __int64 value7;
+    __int64 errorLogger;
     __int64 fourth2;
     __int64 third2;
-    value4 = obj->pObject.pPtr;
+    layout::BSScript_Object* value4 = obj->pObject.pPtr;
     if (value4 != 0) {
         if (BSScript_Object_GetHandle(value4) == aObject) {
             if ((unsigned int)BSFixedString_QLength(aScriptName) != 0) {
@@ -808,19 +807,18 @@ void GameScript_Internal_DistanceEventData_DumpToLogIfMatches(DistanceEventData*
             locals.seventh = reinterpret_cast<__int64>(obj);
             value5 = ((IVirtualMachine*)aVM)->GetErrorLogger();
             value6 = (__int64)&locals;
-            value7 = value5;
+            errorLogger = value5;
             BSScript_ICachedErrorMessage_ctor(value6);
             locals.first = (__int64)BSScript_Internal_CachedErrorMessageImpl_lambda_47fb9cba_vftable;
             fourth2 = (__int64)&locals.fourth;
             third2 = (__int64)&locals.third;
             locals.second = fourth2;
             BSFixedString_ctor(third2);
-            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(value7, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
+            BSScript_ErrorLogger_PostCachedError_BSScriptErrorLogger(errorLogger, (__int64)&locals, BSScript::ErrorLogger::ERR_INFO);
             BSFixedString_dtor((__int64)&locals.third);
             BSScript_ICachedErrorMessage_dtor((__int64)&locals);
         }
     }
-    return;
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_DumpToLogIfMatches
 
@@ -833,8 +831,7 @@ void BSFixedString_operator_shl(void*, const char*);
 
 void BGSGameScriptDistanceEventHandler_lambda_7bc3597f_operator_call(lambda_7bc3597f* apArg1, void* arsError)
 {
-    void* v1 = apArg1->uiobjectID;
-    void* v2 = *(void**)v1;
+    void* v2 = *(void**)apArg1->uiobjectID;
     char sbuffer[1024];
     FormatTextBuffer(sbuffer, sizeof(sbuffer), "Object with save ID 0x%016I64X is missing, discarding distance event registration", v2);
     BSFixedString_operator_shl(arsError, sbuffer);
@@ -2688,23 +2685,36 @@ void std_function::std_function_dtor_float()
 
 // @f4 0x14147e340
 namespace ns_GameScript_Internal_DistanceEventData_dtor {
-struct HeldObject;
-int32_t BSScript_Object_DecRef(HeldObject* object);
-void BSScript_Object_dtor(HeldObject* object);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+
+inline MemoryManager& GetMemoryManager() {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
+namespace BSScript {
+struct Object;
+}
+int32_t BSScript_Object_DecRef(BSScript::Object* object);
+void BSScript_Object_dtor(BSScript::Object* object);
 
 struct DistanceEventData {
     void GameScript_Internal_DistanceEventData_dtor();
 
     uint64_t unk00;
-    HeldObject* pObject;
+    BSScript::Object* pObject;
 };
 
 // Destroys and frees the held object when it is no longer in use.
 void DistanceEventData::GameScript_Internal_DistanceEventData_dtor() {
-    HeldObject* held = pObject;
+    BSScript::Object* held = pObject;
     if (held && BSScript_Object_DecRef(held) == 0) {
         BSScript_Object_dtor(held);
-        MemoryManager::Instance().Deallocate(held, false);
+        GetMemoryManager().Deallocate(held, false);
     }
 }
 }   // namespace ns_GameScript_Internal_DistanceEventData_dtor
@@ -2746,13 +2756,17 @@ BSTSmartPointer_GameScript_Internal_DistanceEventData* BSTSmartPointer_operator_
 namespace ns_BSTSmartPointer_operator_assign_GameScript_Internal_DistanceEventData_BGSGameScriptDistanceEventHandler_2 {
 extern "C" void GameScript_Internal_DistanceEventData_scalar_deleting_dtor(void* self, uint32_t flag);
 
-struct RefCounted {
+namespace GameScript {
+namespace Internal {
+struct DistanceEventData {
     long uiRefCount;
 };
+}
+}
 
-extern "C" RefCounted** BSTSmartPointer_operator_assign_GameScript_Internal_DistanceEventData_BGSGameScriptDistanceEventHandler_2(RefCounted** self, RefCounted* apRhs)
+extern "C" GameScript::Internal::DistanceEventData** BSTSmartPointer_operator_assign_GameScript_Internal_DistanceEventData_BGSGameScriptDistanceEventHandler_2(GameScript::Internal::DistanceEventData** self, GameScript::Internal::DistanceEventData* apRhs)
 {
-    RefCounted* old = *self;
+    GameScript::Internal::DistanceEventData* old = *self;
     if (apRhs != old) {
         if (apRhs != nullptr) {
             _InterlockedIncrement(&apRhs->uiRefCount);
@@ -4231,7 +4245,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfbc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler()
 {
@@ -4239,7 +4253,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbc60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScriptDistanceEventHandler()
 {
@@ -4247,7 +4261,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSGameScrip
 
 // @f4 0x142bfbc70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4257,7 +4271,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDistanceEventHandle
 
 // @f4 0x142bfbc80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4267,7 +4281,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDistanceEventHandle
 
 // @f4 0x142bfbc90
 namespace ns_atexit_sOnDistanceGreaterThanEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnDistanceGreaterThanEvent'
 
 extern char sOnDistanceGreaterThanEvent;
 void BSFixedString_dtor(void *object);
@@ -4277,7 +4291,7 @@ void atexit_sOnDistanceGreaterThanEvent() { BSFixedString_dtor(&sOnDistanceGreat
 
 // @f4 0x142bfbca0
 namespace ns_atexit_sOnDistanceLessThanEvent {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnDistanceLessThanEvent'
 
 extern char sOnDistanceLessThanEvent;
 void BSFixedString_dtor(void *object);
@@ -4287,7 +4301,7 @@ void atexit_sOnDistanceLessThanEvent() { BSFixedString_dtor(&sOnDistanceLessThan
 
 // @f4 0x142bfbcb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4297,7 +4311,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDistanceEventHandler()
 
 // @f4 0x142bfbcc0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4307,7 +4321,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDistanceEventHandler(
 
 // @f4 0x142bfbcd0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);
@@ -4316,7 +4330,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanc
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDistanceEventHandler
 
 // @f4 0x142bfbce0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSGameScriptDistanceEventHandler;
 void BSFixedString_dtor(void *object);

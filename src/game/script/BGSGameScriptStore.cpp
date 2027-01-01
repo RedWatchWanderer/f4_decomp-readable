@@ -98,13 +98,12 @@ bool Object::GameScript_Store_GetIsEOS()
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t GameScript_Store_GetSize(char* self)
 {
-    uint8_t result2 = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
-    if (result2 != 0) {
-        uint8_t result4 = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
-        if (result4 != 0) {
-            char* value5 = *reinterpret_cast<char**>((self + 0x28));
-            uint32_t value6 = *reinterpret_cast<uint32_t*>((value5 + 0x8));
-            return value6;
+    uint8_t isOpen = reinterpret_cast<GameScript::Store*>(self)->GetIsOpen();
+    if (isOpen != 0) {
+        uint8_t isGood = reinterpret_cast<GameScript::Store*>(self)->GetIsGood();
+        if (isGood != 0) {
+            char* stream = *reinterpret_cast<char**>((self + 0x28));
+            return *reinterpret_cast<uint32_t*>((stream + 0x8));
         }
         return 0;
     }
@@ -143,10 +142,10 @@ public:
 uint64_t GameScript_Store_GetPosition(uint64_t self)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_c*>(self)->GetIsOpen();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_19*>(self)->GetIsGood();
-        if (!(static_cast<uint8_t>(callResult2) == 0)) {
+        if (static_cast<uint8_t>(callResult2) != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x20);
             return value5;
         }
@@ -354,8 +353,8 @@ namespace GameScript {
                 const uint32_t len = static_cast<uint32_t>(strlen(asObjName));
                 char* seditableBuffer = static_cast<char*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(len + 1, 8));
                 strcpy_s(seditableBuffer, len + 1, asObjName);
-                for (char* p = seditableBuffer + (sfirstPositionChar - asObjName); p; p = strchr(p, ':')) {
-                    *p = static_cast<char>(BSResource::QPathSeparator());
+                for (char* scurrentDelimiter = seditableBuffer + (sfirstPositionChar - asObjName); scurrentDelimiter; scurrentDelimiter = strchr(scurrentDelimiter, ':')) {
+                    *scurrentDelimiter = static_cast<char>(BSResource::QPathSeparator());
                 }
                 arsObjPath = seditableBuffer;
                 MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(seditableBuffer);

@@ -390,16 +390,15 @@ void NiString_GetSubstring(NiString*, uint8_t*, uint32_t, uint32_t);
 
 uint8_t* NiString_GetSubstring_char(NiString* self, uint8_t* a1, uint32_t a2, uint8_t* a3)
 {
-    uint64_t t0;
     uint64_t r1;
     uint8_t* t2;
-    t0 = reinterpret_cast<uint64_t>(self->m_kHandle);
-    if ((t0 != (uint64_t)0)) {
-        if ((a2 < *(uint32_t*)((uint8_t*)(uint8_t*)t0 - 0x8))) {
-            if (((uint64_t)a3 != (uint64_t)0)) {
+    uint64_t t0 = reinterpret_cast<uint64_t>(self->m_kHandle);
+    if (t0 != (uint64_t)0) {
+        if (a2 < *(uint32_t*)((uint8_t*)t0 - 0x8)) {
+            if ((uint64_t)a3 != (uint64_t)0) {
                 r1 = ((uint64_t (*)(uint64_t, uint8_t*))imp_strpbrk)((t0 + (uint64_t)a2), a3);
                 t2 = imp_strpbrk;
-                if ((r1 == (uint64_t)0)) {
+                if (r1 == (uint64_t)0) {
                     *(uint64_t*)(a1) = (uint64_t)0;
                     return a1;
                 } else {
@@ -498,15 +497,15 @@ bool NiString::Contains(const char* pcStr) const
 
 bool NiString::ContainsNoCase(const char* pcStr) const
 {
-    const char* pcHandle = m_kHandle;
-    if (pcHandle == pcStr && pcStr != NULL)
+    const char* pcMyString = m_kHandle;
+    if (pcMyString == pcStr && pcStr != NULL)
         return true;
-    if (pcStr == NULL || pcHandle == NULL)
+    if (pcStr == NULL || pcMyString == NULL)
         return false;
     size_t stOtherLength = strlen(pcStr);
     for (unsigned int uiMyIdx = 0; uiMyIdx < Length(); uiMyIdx++)
     {
-        if (_strnicmp(&pcHandle[uiMyIdx], pcStr, stOtherLength) == 0)
+        if (_strnicmp(&pcMyString[uiMyIdx], pcStr, stOtherLength) == 0)
             return true;
     }
     return false;
@@ -1362,12 +1361,12 @@ void NiString::TrimRight(char c) {
     }
     CopyOnWrite();
     uint32_t uiTrimCount = 0;
-    bool keepGoing = true;
-    for (int32_t i = Length() - 1; i >= 0 && keepGoing; --i) {
+    bool bContinue = true;
+    for (int32_t i = Length() - 1; i >= 0 && bContinue; --i) {
         if (m_kHandle[i] == c) {
             ++uiTrimCount;
         } else {
-            keepGoing = false;
+            bContinue = false;
         }
     }
     if (uiTrimCount > 0) {
@@ -2377,14 +2376,12 @@ void NiString_Concatenate(uint64_t, uint64_t);
 int64_t * operator_add_char_NiString_2(int64_t *argument1,NiString* argument2,uint64_t argument3)
 
 {
-  int64_t value1;
-
-  value1 = reinterpret_cast<int64_t>(argument2->m_kHandle);
-  *argument1 = value1;
-  if (value1 != 0) {
-    _InterlockedIncrement64((__int64 *)(value1 + -0x10));
+  int64_t argument2Handle = reinterpret_cast<int64_t>(argument2->m_kHandle);
+  *argument1 = argument2Handle;
+  if (argument2Handle != 0) {
+    _InterlockedIncrement64((__int64 *)(argument2Handle - 0x10));
   }
-  NiString_Concatenate((uint64_t)(argument1),(uint64_t)(argument3));
+  NiString_Concatenate((uint64_t)(argument1),argument3);
   return argument1;
 }
 
@@ -2417,16 +2414,14 @@ extern uint64_t NiString_AllocateAndCopy(uint64_t);
 
 int64_t * operator_add_BSFixedString_NiString_2(int64_t *argument1,uint64_t kStr,NiString* string1)
 {
-  uint64_t string;
-  int64_t allocateAndCopy;
   int64_t value3;
 
-  string = BSFixedString_QString(kStr);
-  allocateAndCopy = NiString_AllocateAndCopy(string);
+  uint64_t string = BSFixedString_QString(kStr);
+  int64_t allocateAndCopy = NiString_AllocateAndCopy(string);
   *argument1 = allocateAndCopy;
   if (allocateAndCopy != 0) {
     value3 = strlen((char *)allocateAndCopy);
-    *(int64_t *)(allocateAndCopy + -8) = value3;
+    *(int64_t *)(allocateAndCopy - 8) = value3;
   }
   NiString_Concatenate((uint64_t)argument1, reinterpret_cast<uint64_t>(string1->m_kHandle));
   return argument1;
@@ -2517,7 +2512,7 @@ uint64_t NiMalloc_uint64(uint64_t);
 
 uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
 {
-    if (!(kHandle != 0)) {
+    if (kHandle == 0) {
         return static_cast<uint64_t>(0);
     }
     const uint64_t stBufferSize = *reinterpret_cast<const uint64_t*>(kHandle - 0x18);
@@ -2526,7 +2521,7 @@ uint64_t NiString_AllocateAndCopyHandle(uint64_t kHandle)
     *reinterpret_cast<uint64_t*>(pcBuffer) = stBufferSize;
     *reinterpret_cast<uint64_t*>(pcBuffer + 0x8) = 1;
     *reinterpret_cast<uint64_t*>(pcBuffer + 0x10) = stLength;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(pcBuffer + 0x18), static_cast<size_t>(stLength + 0x1), reinterpret_cast<const void*>(kHandle), static_cast<size_t>(stLength + 0x1)));
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(pcBuffer + 0x18), stLength + 0x1, reinterpret_cast<const void*>(kHandle), stLength + 0x1));
     return pcBuffer + 0x18;
 }
 
@@ -2685,7 +2680,7 @@ void NiString_SetBuffer(NiString* ppDst, void** kHandle)
         {
             if (ppDst->m_kHandle != 0)
             {
-                NiFree_NiMemoryDefines((char*)ppDst->m_kHandle - 0x18);
+                NiFree_NiMemoryDefines(ppDst->m_kHandle - 0x18);
                 ppDst->m_kHandle = nullptr;
             }
         }
@@ -2811,17 +2806,17 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
     else
         stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
-    int written = -1;
+    int numChars = -1;
     if (stBufferSize != 0)
         _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
 
     while (true)
     {
-        if (written >= 0)
+        if (numChars >= 0)
         {
             if (kHandle == nullptr)
                 goto allocate;
-            if ((unsigned int)written != stBufferSize - 1)
+            if ((unsigned int)numChars != stBufferSize - 1)
                 break;
         }
         if (kHandle != nullptr)
@@ -2859,11 +2854,11 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
         else
             stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
-        written = _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
+        numChars = _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
     }
 
-    kHandle[written] = '\0';
-    *(long long*)(kHandle - 8) = written;
+    kHandle[numChars] = '\0';
+    *(long long*)(kHandle - 8) = numChars;
     return kHandle;
 }
 }   // namespace ns_NiString_vformat

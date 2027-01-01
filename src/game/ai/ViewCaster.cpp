@@ -306,7 +306,7 @@ extern "C" void BSReadWriteLock_UnlockRead(void* lock);
 extern "C" uint32_t* ViewCasterBase_GetViewCasterDataRef(void* self);
 
 // src: reasoned name
-struct Self
+struct ViewCasterBase
 {
     uint8_t m_auGap00[0x60];
     uint8_t ViewCasterLock[8];  // 0x60
@@ -330,7 +330,7 @@ struct Guard
 };
 
 // src: reasoned name — reads the current value under the lock.
-uint32_t* ViewCasterBase_QActivatePickRef(Self* self, uint32_t* out)
+uint32_t* ViewCasterBase_QActivatePickRef(ViewCasterBase* self, uint32_t* out)
 {
     Guard guard(self->ViewCasterLock);
 
@@ -2272,16 +2272,18 @@ int32_t Find_BSTEventSink_ViewCasterUpdateEvent(const PointerArray* arArray, voi
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
@@ -2293,16 +2295,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgu
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
@@ -2314,16 +2318,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ViewCasterUpdateEvent(LazyArgument* 
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ctor_ViewCasterUpdateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ViewCasterUpdateEvent, aArg1);
@@ -2335,16 +2341,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ViewCasterUpdateEvent(Lazy
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_ViewCasterUpdateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ViewCasterUpdateEvent, aArg1);
@@ -2989,7 +2997,12 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
 
 // @f4 0x1409e3cf0
 namespace ns_ViewCasterUpdateData_scalar_deleting_dtor {
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: ViewCasterUpdateData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
 struct ViewCasterUpdateData {
     char unk00[0x30];
     bool eActorLifeState_hasValue;  // 30
@@ -3003,7 +3016,10 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
         holder->eActorLifeState_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -3545,10 +3561,9 @@ void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* v
 // @f4 0x1409e4da0  bscore/BSTOptional.h:258
 void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arValue);
-    *reinterpret_cast<uint32_t*>(self) = value2;
-    if (value1 != 0) {
+    const uint8_t oldHasValue = *reinterpret_cast<const uint8_t*>(self + 0x4);
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arValue);
+    if (oldHasValue != 0) {
         return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x4) = 1;
@@ -3766,7 +3781,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_V
 // @f4 0x142a74b20  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4053,7 +4068,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Vie
 
 // @f4 0x142bc6890
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster()
 {
@@ -4061,7 +4076,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ViewCaster
 
 // @f4 0x142bc68a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewCaster()
 {
@@ -4069,7 +4084,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ViewC
 
 // @f4 0x142bc68b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 {
@@ -4078,7 +4093,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ViewCaster()
 
 // @f4 0x142bc68c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 {
@@ -4087,7 +4102,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ViewCaster()
 
 // @f4 0x142bc68d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 {
@@ -4096,7 +4111,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ViewCaster()
 
 // @f4 0x142bc68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ViewCaster()
 {

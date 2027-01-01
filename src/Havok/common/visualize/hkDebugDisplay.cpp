@@ -147,8 +147,8 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
     if (value != 0)
     {
         DeleteCriticalSection(value);
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x28);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x28);
     }
     int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
     apArg1->m_debugDisplayHandlers_m_size = 0;
@@ -272,7 +272,6 @@ void hkDebugDisplay_clear(int64_t self)
   EnterCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
   *(uint32_t *)&((fields::hkDebugDisplay *)self)->m_debugDisplayHandlers_m_size = 0;
                      LeaveCriticalSection((void *)(*(uint64_t *)&((fields::hkDebugDisplay *)self)->m_arrayLock));
-  return;
 }
 }   // namespace ns_hkDebugDisplay_clear
 
@@ -2392,7 +2391,7 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418e9b20  Havok/common/visualize/hkDebugDisplay.h:103
 namespace ns_hkDebugDisplay_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

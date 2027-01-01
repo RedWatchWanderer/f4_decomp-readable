@@ -306,16 +306,20 @@ Scaleform::Render::StrokeSorter::StrokeSorter(Scaleform::Render::LinearHeap* hea
 
 // @f4 0x142385d40  Scaleform/render/Render_Stroker.h:56
 // A small aggregate: two floats followed by a zeroed int.
-struct FloatPair
+namespace Scaleform {
+namespace Render {
+struct StrokeVertex
 {
     float x;
     float y;
     float   dist;
 };
+}
+}
 
 // Scaleform_Render_StrokeVertex_ctor: store two supplied floats and clear the trailing int,
 // returning the same object pointer.
-FloatPair* Scaleform_Render_StrokeVertex_ctor(FloatPair* self, float a, float b)
+Scaleform::Render::StrokeVertex* Scaleform_Render_StrokeVertex_ctor(Scaleform::Render::StrokeVertex* self, float a, float b)
 {
     self->x = a;
     self->y = b;
@@ -1829,16 +1833,20 @@ struct ItemBlock
 };
 
 // A counted array of item blocks.  src: reasoned name
-struct ItemGrid
+namespace Scaleform {
+namespace Render {
+struct Stroker
 {
     uint8_t m_uiUnk000[0x18];
     uint64_t Path_Path_Size;      // 0x18
     uint8_t m_uiUnk020[0x30 - 0x20];
     ItemBlock** Path_Path_Pages;  // 0x30
 };
+}
+}
 
 // Returns the value of the last item in the grid.  src: reasoned name
-float GetLastValue(ItemGrid* pGrid)
+float GetLastValue(Scaleform::Render::Stroker* pGrid)
 {
     uint64_t i = pGrid->Path_Path_Size - 1;
     return pGrid->Path_Path_Pages[i >> 4]->m_kItems[i & 0xF].m_fValue;
@@ -2233,8 +2241,8 @@ int Scaleform_Render_Stroker_GetVertices() { return 0; }
 // @f4 0x142387b70  Scaleform/render/Render_Stroker.h:390
 uint32_t Scaleform_Render_StrokeSorter_IsClosed(uint64_t self, uint64_t pathIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0xc0);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
+    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0xc0);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(pathIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(pathIdx) & 15)) * 8) + 0x4);
     return ((value3 >> 0x1d) & 1);
 }

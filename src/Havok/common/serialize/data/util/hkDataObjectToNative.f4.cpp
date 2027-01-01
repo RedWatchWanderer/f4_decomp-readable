@@ -152,7 +152,7 @@ hkResult hkDataObjectToNative::fillNativeSimpleMember(void *address, hkClassMemb
     const hkDataArray_Value &value, const hkClass *structClass, hkBool32 owningReference, CopyInfoOut &copyInfoOut) {
     switch (mtype) {
     case hkClassMember::TYPE_BOOL:
-        *static_cast<hkBool *>(address) = static_cast<int>(value.asInt()) != 0;
+        *static_cast<hkBool *>(address) = value.asInt() != 0;
         break;
     case hkClassMember::TYPE_CHAR:
     case hkClassMember::TYPE_INT8:

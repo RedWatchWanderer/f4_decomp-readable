@@ -36,6 +36,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/BSNavmeshTriangle.h"
 #include "NiPointer.h"
+#include "BSTObjectArena.h"
 #include "MemoryManager.h"
 
 // @f4 0x14073e2b0  shared/pathfinding/navmesh/NavMesh.cpp:513
@@ -371,76 +372,6 @@ public:
 };
 
 
-
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        T uiUnknown00[N];  // meaning unknown
-        Page* uiUnknown100;  // meaning unknown
-    };
-
-    struct Iterator
-    {
-        Iterator(T* apEntry, Page* apPage) : uiUnknown00(apEntry), uiUnknown08(apPage) {}
-
-        T& operator*() const { return *uiUnknown00; }
-        bool operator!=(const Iterator& arOther) const { return uiUnknown00 != arOther.uiUnknown00; }
-        Iterator& operator++()
-        {
-            ++uiUnknown00;
-            if (uiUnknown00 >= uiUnknown08->uiUnknown00 + N) {
-                uiUnknown08 = uiUnknown08->uiUnknown100;
-                if (uiUnknown08)
-                    uiUnknown00 = uiUnknown08->uiUnknown00;
-            }
-            return *this;
-        }
-
-        T* uiUnknown00;  // meaning unknown
-        Page* uiUnknown08;  // meaning unknown
-    };
-
-    BSTObjectArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena();
-
-    // src: PC_PDB_2019 0x141db8310
-    Iterator Begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? End() : Iterator(pHead ? reinterpret_cast<T*>(pCurrHeadPos) : 0, pHead);
-    }
-    // src: PC_PDB_2019 0x1400ee520
-    Iterator End() const
-    {
-        T* pEntry = reinterpret_cast<T*>(pCurrAddPos);
-        if (pCurr && pEntry >= pCurr->uiUnknown00 + N && pCurr->uiUnknown100)
-            pEntry = pCurr->uiUnknown100->uiUnknown00;
-        return Iterator(pEntry, 0);
-    }
-
-    // src: PC_PDB_2019 0x1417197c0
-    unsigned int Add(const T& arItem)
-    {
-        void* pItem = Reserve();
-        if (pItem)
-            new (pItem) T(arItem);
-        return Size - 1;
-    }
-
-private:
-    void* Reserve();
-
-public:
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
 
 class TESObjectCELL
 {

@@ -1050,47 +1050,36 @@ void DrawWorld_AccumulateSunShadowLight()
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value3 = DrawWorld_bShadows;
-        if (value3 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value4 = BSShaderManager_St;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x208);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value5, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint8_t value2 = DrawWorld_bShadows;
-    if (value2 == 0) {
+    if (DrawWorld_bShadows == 0) {
         const uint64_t callResult2 = CullingJob_QBatchEnabled();
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value4 = DrawWorld_bShadows;
-        if (value4 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value5 = BSShaderManager_St;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x208);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value6, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint64_t value3 = BSShaderManager_St;
-    const uint64_t value4 = DrawWorld_pVisCamera;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x208);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(value4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
+    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(DrawWorld_pVisCamera);
     const uint64_t callResult3 = CullingJob_QBatchEnabled();
     if (static_cast<uint8_t>(callResult3) == 0) {
         return;
     }
-    const uint8_t value9 = DrawWorld_bShadows;
-    if (value9 == 0) {
+    if (DrawWorld_bShadows == 0) {
         return;
     }
-    const uint64_t value10 = BSShaderManager_St;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + 0x208);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
     BSShadowDirectionalLight_AccumulateFromLists(value11, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
-    return;
 }
 }   // namespace ns_DrawWorld_AccumulateSunShadowLight
 
@@ -1443,18 +1432,14 @@ extern uint64_t BSShaderManager_spCamera;
 
 void DrawWorld_DeferredPrePassLODAndBlendedDecals()
 {
-    const uint64_t value1 = DrawWorld_pCamera;
-    const uint64_t value2 = DrawWorld_spDrawWorldAccum;
-    BSShaderManager_spCamera = value1;
-    BSShaderAccumulator_RenderOpaqueDecals(value2);
-    const uint64_t value5 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value5, 0, 0);
+    const uint64_t drawWorldAccum = DrawWorld_spDrawWorldAccum;
+    BSShaderManager_spCamera = DrawWorld_pCamera;
+    BSShaderAccumulator_RenderOpaqueDecals(drawWorldAccum);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 0, 0);
     const uint64_t callResult3 = BSDistantObjectInstanceRenderer_QInstance();
     BSDistantObjectInstanceRenderer_Render(callResult3);
-    const uint64_t value9 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value9, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
-    const uint64_t value11 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderBlendedDecals(value11);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
+    BSShaderAccumulator_RenderBlendedDecals(DrawWorld_spDrawWorldAccum);
 }
 }   // namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals
 
@@ -2006,13 +1991,13 @@ void DrawWorld_DrawPointLight(BSLight* apLight, BSDFLightShader* apShader, BSRen
 
 // @f4 0x1428517c0  bsshader/DrawWorld.cpp:2000
 namespace ns_DrawWorld_DrawPointLightNoStencil {
-void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id);
+void BSDFLightShader_SetupPointLightGeometry(void* b, void* a, uint32_t id, bool);
 void BSBatchRenderer_Draw(BSRenderPass* object);
 
 // Runs BSDFLightShader_SetupPointLightGeometry with the object's id, then BSBatchRenderer_Draw on the object.
-void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass)
+void DrawWorld_DrawPointLightNoStencil(void* apLight, void* apShader, BSRenderPass* arPass, bool abSetupState)
 {
-    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum);
+    BSDFLightShader_SetupPointLightGeometry(apShader, apLight, arPass->uiPassEnum, abSetupState);
     BSBatchRenderer_Draw(arPass);
 }
 }   // namespace ns_DrawWorld_DrawPointLightNoStencil
@@ -2087,19 +2072,16 @@ bool DrawWorld_DecalHasAllRequiredTextures(int64_t) __asm__("?DrawWorld_DecalHas
 #endif
 F4_RESULT DrawWorld_DecalHasAllRequiredTextures(layout::BSDeferredDecal_BSDFDecal* apDecal)
 {
-  int64_t *value1;
-  uint32_t i;
-  bool value3;
   uint32_t kind;
   uint32_t elementKind;
 
-  value3 = false;
+  bool value3 = false;
   if (apDecal->hTextureHandles[0].pEntry != 0) {
     kind = *(uint32_t *)(reinterpret_cast<int64_t>(apDecal->hTextureHandles[0].pEntry) + 0xc) & 0x70000000;
     value3 = (kind == 0x30000000) || (kind == 0x40000000);
   }
-  i = 1;
-  value1 = (int64_t *)(&apDecal->hTextureHandles[1]);
+  uint32_t i = 1;
+  int64_t *value1 = (int64_t *)(&apDecal->hTextureHandles[1]);
   do {
     if (!value3) {
       F4_RETURN(value3);
@@ -2112,8 +2094,8 @@ F4_RESULT DrawWorld_DecalHasAllRequiredTextures(layout::BSDeferredDecal_BSDFDeca
     else {
       value3 = false;
     }
-    i = i + 1;
-    value1 = value1 + 1;
+    ++i;
+    ++value1;
   } while (i < 10);
   F4_RETURN(value3);
 }
@@ -3072,7 +3054,6 @@ void DrawWorld_Imagespace();
 void DrawWorld_Render_UI(void)
 {
     DrawWorld_Imagespace();
-    return;
 }
 
 // @f4 0x142857710  bsshader/DrawWorld.cpp:4770
@@ -3082,7 +3063,6 @@ void DrawWorld_End();
 void DrawWorld_Render_PostUI(void)
 {
     DrawWorld_End();
-    return;
 }
 }   // namespace ns_DrawWorld_Render_PostUI
 
@@ -4452,21 +4432,21 @@ struct BSGeometry {
 
 int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
             pgeom->m_kWorld_m_Translate = pgeom->m_kWorld_m_Translate - NiTransform_PlayerAdjust;
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e46435fb
 
@@ -4689,21 +4669,21 @@ void BSCullingGroup_operator_delete(void* ptr)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSShadowFrustumLight {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSShadowFrustumLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, BSShadowFrustumLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSShadowFrustumLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -5379,10 +5359,10 @@ void Renderer::BSGraphics_Renderer_SetCSTexture(uint32_t auiStage, Texture* apTe
 }   // namespace ns_BSGraphics_Renderer_SetCSTexture
 
 // @f4 0x142859b60  bsmain/BSCullingProcess.h:220
-struct CullingContext;
+struct BSCompoundFrustum;
 struct CullingWork {
     unsigned char frustumAndVisibility[0x3a60];
-    CullingContext* context;
+    BSCompoundFrustum* context;
     unsigned count;
     unsigned workFlags;
 };
@@ -5434,11 +5414,11 @@ struct CullingQueues {
     unsigned char pCullingPlanes[0x60];
     BlockQueue<WorkList, 16> kP1SubGroupA;
     WorkList lists[3];
-    CullingContext* pCompoundFrustum;
+    BSCompoundFrustum* pCompoundFrustum;
 
-    void BSCullingGroup_SetCompoundFrustum(CullingContext* newContext);
+    void BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext);
 };
-void CullingQueues::BSCullingGroup_SetCompoundFrustum(CullingContext* newContext) {
+void CullingQueues::BSCullingGroup_SetCompoundFrustum(BSCompoundFrustum* newContext) {
     pCompoundFrustum = newContext;
     for (CullingWork& item : lists[0].work)
         item.context = pCompoundFrustum;
@@ -6129,7 +6109,7 @@ void init_DrawWorld_spUnitBox()
 
 // @f4 0x142c095a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld()
 {
@@ -6138,7 +6118,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_DrawWorld()
 
 // @f4 0x142c095b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_DrawWorld()
 {
@@ -6178,9 +6158,8 @@ void atexit_DrawWorld_Additional1stPersonGeom()
         if (DrawWorld_Additional1stPersonGeom_iSize != 0)
         {
             void* value = DrawWorld_Additional1stPersonGeom;
-            int value2 = DrawWorld_Additional1stPersonGeom_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_Additional1stPersonGeom_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6193,7 +6172,7 @@ void atexit_DrawWorld_Additional1stPersonGeom()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -6208,7 +6187,7 @@ void atexit_DrawWorld_Additional1stPersonGeom()
 
 // @f4 0x142c097c0
 namespace ns_atexit_DrawWorld_decalBufferManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DrawWorld::decalBufferManager'
 
 extern char DrawWorld_decalBufferManager;
 void BSDecalStructuredBufferManager_dtor(void *object);
@@ -6271,9 +6250,8 @@ void atexit_DrawWorld_kAccumNonShadowA()
         if (DrawWorld_kAccumNonShadowA_iSize != 0)
         {
             void* value = DrawWorld_kAccumNonShadowA;
-            int value2 = DrawWorld_kAccumNonShadowA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumNonShadowA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6286,7 +6264,7 @@ void atexit_DrawWorld_kAccumNonShadowA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -6332,9 +6310,8 @@ void atexit_DrawWorld_kAccumOneA()
         if (DrawWorld_kAccumOneA_iSize != 0)
         {
             void* value = DrawWorld_kAccumOneA;
-            int value2 = DrawWorld_kAccumOneA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumOneA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6347,7 +6324,7 @@ void atexit_DrawWorld_kAccumOneA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -6393,9 +6370,8 @@ void atexit_DrawWorld_kAccumTwoA()
         if (DrawWorld_kAccumTwoA_iSize != 0)
         {
             void* value = DrawWorld_kAccumTwoA;
-            int value2 = DrawWorld_kAccumTwoA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumTwoA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -6408,7 +6384,7 @@ void atexit_DrawWorld_kAccumTwoA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -6541,7 +6517,7 @@ extern void BSCullingGroup_Cleanup(void* object, bool releaseA, bool releaseB);
 extern void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_dtor(void* member);
 extern void BSTObjectArena_dtor_CullingJob(void* member);
 
-// src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
+// Original: dynamic atexit destructor for 'DrawWorld::kUmbraCullingGroup'. src: reasoned name (exit-time destructor of the global at 0x146723810: clears it, then its members in reverse)
 void DestroyGlobal()
 {
     BSCullingGroup_Cleanup(DrawWorld_kUmbraCullingGroup, true, true);

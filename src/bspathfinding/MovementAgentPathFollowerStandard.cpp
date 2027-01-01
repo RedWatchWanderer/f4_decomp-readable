@@ -834,6 +834,7 @@ struct Object10
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementQueryPathFollowing_vftable[];
 extern unsigned char IMovementSetPathFollowing_vftable[];
 extern unsigned char CheckParameterReachedFunctor_vftable[];
@@ -847,8 +848,11 @@ extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementSetPathF
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementPlayIdleResult[];
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementHandlerAgent[];
 extern unsigned char MovementAgentPathFollowerStandard_vftable_IMovementTweenerAgent[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char IMovementSetPathFollowing_TypeString[];
 extern unsigned char IMovementQueryPathFollowing_TypeString[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
@@ -881,19 +885,19 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
     }
     if (apArg1->spCurrentStateDebugGeometry != 0)
     {
-        NiNode* value3 = apArg1->spCurrentStateDebugGeometry;
+        NiNode* oldCurrentStateDebugGeometry = apArg1->spCurrentStateDebugGeometry;
         long count0 = _InterlockedDecrement((long*)&apArg1->spCurrentStateDebugGeometry->m_uiRefCount);
         if (count0 == 0)
         {
-            value3->DeleteThis();
+            oldCurrentStateDebugGeometry->DeleteThis();
         }
     }
     if (apArg1->spPathDebugGeometry != 0)
     {
-        NiRefObject* value5 = apArg1->spPathDebugGeometry;
+        NiRefObject* oldPathDebugGeometry = apArg1->spPathDebugGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spPathDebugGeometry->m_uiRefCount) == 0)
         {
-            value5->DeleteThis();
+            oldPathDebugGeometry->DeleteThis();
         }
     }
     void* value12 = apArg1->spStoredIdle;
@@ -904,27 +908,35 @@ void MovementAgentPathFollowerStandard_dtor(MovementAgentPathFollowerStandard* a
         {
             BSFixedString_dtor(&value7->IdleData_DynamicAnimationFilename);
             MovementCorrection_dtor(&value7->m4);
-            MemoryManager::Instance().Deallocate(value7, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
         }
         value12 = value7;
     }
     void* value17 = apArg1->spPath;
     if (apArg1->spPath != 0)
     {
-        void* value13 = apArg1->spPath;
+        void* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value13);
-            MemoryManager::Instance().Deallocate(value13, false);
+            BSPathingSolution_dtor(oldPath);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value17 = value13;
+        value17 = oldPath;
     }
     if (apArg1->spRequest != 0)
     {
-        BSPathingRequest* value18 = apArg1->spRequest;
+        BSPathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value18->vf0(1);
+            request->vf0(1);
         }
     }
     Object8* sub = (Object8*)&apArg1->m148;
@@ -1255,7 +1267,7 @@ void* MovementAgentPathFollowerStandard_GetAgentType()
 {
     if ((S7_MovementAgentPathFollowerStandard & 1) == 0)
     {
-        S7_MovementAgentPathFollowerStandard = S7_MovementAgentPathFollowerStandard | 1;
+        S7_MovementAgentPathFollowerStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerStandard, "Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString);
     }
@@ -1275,7 +1287,7 @@ void* MovementAgentPathFollowerStandard_QClassAgentType()
 {
     if ((S7_MovementAgentPathFollowerStandard & 1) == 0)
     {
-        S7_MovementAgentPathFollowerStandard = S7_MovementAgentPathFollowerStandard | 1;
+        S7_MovementAgentPathFollowerStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerStandard, "Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString);
     }
@@ -2618,18 +2630,15 @@ void MovementAgentPathFollowerStandard_SaveGame(__int64 obj, __int64 arStream)
     CheckEndReachedFunctorMapper_ctor((__int64)&mapper, obj + 296, obj + 312, obj + 328);
     ((PathFollowerStatePlayIdle *)(obj + 80))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr3 = obj + 144;
-    __int64 value2 = (__int64)&mapper;
     *(__int64*)ptr3;
-    ((PathFollowerStateFollowPathToParameter*)ptr3)->SaveGame(arStream, value2);
+    ((PathFollowerStateFollowPathToParameter*)ptr3)->SaveGame(arStream, (__int64)&mapper);
     ((PathFollowerStateTurnToAngle *)(obj + 104))->SaveGame(*(BSPathingStreamWrite *)arStream, *(const ICheckEndReachedFunctorMapper *)((__int64)&mapper));
     __int64 ptr4 = obj + 208;
-    __int64 value3 = (__int64)&mapper;
     *(__int64*)ptr4;
-    ((PathFollowerStateKeepLastDirection*)ptr4)->SaveGame(arStream, value3);
+    ((PathFollowerStateKeepLastDirection*)ptr4)->SaveGame(arStream, (__int64)&mapper);
     __int64 ptr5 = obj + 256;
-    __int64 value4 = (__int64)&mapper;
     *(__int64*)ptr5;
-    ((PathFollowerStateShortcut*)ptr5)->SaveGame(arStream, value4);
+    ((PathFollowerStateShortcut*)ptr5)->SaveGame(arStream, (__int64)&mapper);
     mapper.first = (__int64)CheckEndReachedFunctorMapper_vftable;
     if (mapper.third != 0) {
         BSScrapArrayAllocator_Deallocate((__int64)&mapper.second);
@@ -3094,7 +3103,6 @@ void MovementAgentPathFollowerStandard::StartLoadedPathCompleteState()
 {
 	BSPathingRequest* p1b02 = spRequest;
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, spRequest->Goal_fNormalizedSpeedAtGoal, &StoppedMovingFunctor);
-	unsigned __int64 v1 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 0xa;
 }
@@ -3136,7 +3144,6 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 void MovementAgentPathFollowerStandard::StartWaitingForFullStopState()
 {
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
-	unsigned __int64 v0 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 8;
 }
@@ -3278,7 +3285,6 @@ unsigned __int64 PathFollowerStateKeepLastDirection_Init_float(void*, void*, flo
 void MovementAgentPathFollowerStandard::StartWaitForPathUpdateState()
 {
 	unsigned __int64 k1482 = PathFollowerStateKeepLastDirection_Init_float(&KeepLastDirectionState, &LastMovementEuler, 0.0f, &StoppedMovingFunctor);
-	unsigned __int64 v0 = k1482;
 	pCurrentState = &KeepLastDirectionState;
 	eState = 0xb;
 }
@@ -5084,7 +5090,7 @@ extern "C" void MovementCorrection_dtor(void* subobject);
 
 // ReleaseSubobjectsAndFree: tears down the two owned subobjects of a tracked
 // allocation and, when the caller requests it, returns that allocation to the
-// global block manager.  // src: reasoned name
+// global block manager.  // Original: PathIdleData::scalar deleting destructor. src: reasoned name
 void* ReleaseSubobjectsAndFree(void* object, uint32_t flags)
 {
     char* self = static_cast<char*>(object);
@@ -5479,7 +5485,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerStandard
 
 // @f4 0x142c02820
 namespace ns_atexit_IMovementQueryPathFollowing_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryPathFollowing::TypeString'
 
 extern char IMovementQueryPathFollowing_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5489,7 +5495,7 @@ void atexit_IMovementQueryPathFollowing_TypeString() { BSFixedString_dtor(&IMove
 
 // @f4 0x142c02830
 namespace ns_atexit_IMovementSetPathFollowing_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetPathFollowing::TypeString'
 
 extern char IMovementSetPathFollowing_TypeString;
 void BSFixedString_dtor(void *object);
@@ -5498,7 +5504,7 @@ void atexit_IMovementSetPathFollowing_TypeString() { BSFixedString_dtor(&IMoveme
 }   // namespace ns_atexit_IMovementSetPathFollowing_TypeString
 
 // @f4 0x142c02840
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentPathFollowerStandard'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentPathFollowerStandard;
@@ -5588,7 +5594,7 @@ void DestroyINISetting_fPathEndIdlePickLocationDistanceMult_Pathfinding()
 
 // @f4 0x142c02a50
 namespace ns_atexit_MovementAgentPathFollowerStandard_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentPathFollowerStandard::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentPathFollowerStandard;
 void BSFixedString_dtor(void *object);

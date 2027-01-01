@@ -68,15 +68,17 @@ struct ListNode {
     uint16_t FreeElem;
 };
 
-struct ListHead {
+namespace BSSmallBlockAllocatorUtil {
+struct Pool {
     ListNode* pPageList;
     ListNode* pCurrAlloc;
     uint32_t TotalFreeBlocks;
     uint32_t TotalAllocatedBlocks;
     uint32_t TotalBytes;
 };
+}
 
-void BSSmallBlockAllocatorUtil_Pool_RemovePage(ListHead* list, ListNode* node)
+void BSSmallBlockAllocatorUtil_Pool_RemovePage(BSSmallBlockAllocatorUtil::Pool* list, ListNode* node)
 {
     ListNode* prightPage = node->pRight;
 
@@ -1298,11 +1300,11 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
     *reinterpret_cast<uint64_t*>(apOwner + 0x1ffff0) = apPage;
     *reinterpret_cast<uint16_t*>(apPage + 0x1e) = static_cast<uint16_t>(0xfeed);
     const uint16_t value6 = *reinterpret_cast<const uint16_t*>(apOwner + 0x1ffff8);
-    if (!(value6 != 1)) {
+    if (value6 == 1) {
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe8);
-        if (!(value7 == apOwner)) {
+        if (value7 != apOwner) {
             const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x1250);
-            if (!(apOwner == value8)) {
+            if (apOwner != value8) {
                 const uint64_t value9 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
                 *reinterpret_cast<uint64_t*>(value7 + 0x1fffe0) = value9;
                 const uint64_t value11 = *reinterpret_cast<const uint64_t*>(apOwner + 0x1fffe0);
@@ -1320,7 +1322,7 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
                 *reinterpret_cast<uint64_t*>(self + 0x1250) = apOwner;
                 *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
                 const uint64_t value25 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
-                if (!(value25 != 0)) {
+                if (value25 == 0) {
                     *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
                     return;
                 }
@@ -1328,7 +1330,7 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
             }
             *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
             const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
-            if (!(value10 != 0)) {
+            if (value10 == 0) {
                 *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
                 return;
             }
@@ -1336,7 +1338,7 @@ void BSSmallBlockAllocator_FreeBlockPage_MegaBlockPage(uint64_t self, uint64_t a
         }
         *reinterpret_cast<uint32_t*>(self + 0x1260) = (*reinterpret_cast<const uint32_t*>(self + 0x1260) + 1);
         const uint64_t value9 = *reinterpret_cast<const uint64_t*>(self + 0x1258);
-        if (!(value9 != 0)) {
+        if (value9 == 0) {
             *reinterpret_cast<uint64_t*>(self + 0x1258) = apOwner;
             return;
         }
@@ -1374,9 +1376,9 @@ void* BSSmallBlockAllocator_lambda_52ba5854_ctor(void** self, void* value) { *se
 void BSSmallBlockAllocator_lambda_52ba5854_operator_call(uint8_t* self, uint8_t* apPage)
 {
     *(uint64_t*)(apPage + 0x1ffff0) = (uint64_t)0;
-    *(uint16_t*)(apPage + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((uint8_t*)(apPage + 0x1ffff8) + 2) = (uint16_t)0x0;
-    *(uint8_t*)(apPage + 0x1ffffc) = (uint8_t)0x0;
-    *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
+    *(uint16_t*)(apPage + 0x1ffff8) = (uint16_t)0xff; *(uint16_t*)((apPage + 0x1ffff8) + 2) = (uint16_t)0x0;
+    *(apPage + 0x1ffffc) = (uint8_t)0x0;
+    *(uint32_t*)((uint8_t*)*(uint64_t*)(self) + 0x1260) = (*(uint32_t*)((uint8_t*)*(uint64_t*)(self) + 0x1260) + 0xff);
 }
 
 // @f4 0x141b1ce70

@@ -20,7 +20,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkbVariableBindingSetBinding(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x141a95d70  Havok/behavior/behavior/classes/reflections/hkbVariableBindingSetReflection.cpp:203

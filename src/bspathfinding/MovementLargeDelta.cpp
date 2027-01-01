@@ -183,17 +183,13 @@ void MovementLargeDelta_IdleSelectionData_LoadGame(layout::MovementLargeDelta_Id
 {
     uint32_t outputValue1;
     reinterpret_cast<DispatchInterface_1b*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    self->FromState.eFromSpeed = value3;
+    self->FromState.eFromSpeed = outputValue1;
     reinterpret_cast<DispatchInterface_2f*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value7 = outputValue1;
-    self->FromState.eFromDirection = value7;
+    self->FromState.eFromDirection = outputValue1;
     reinterpret_cast<DispatchInterface_44*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value11 = outputValue1;
-    self->ToState.eToSpeed = value11;
+    self->ToState.eToSpeed = outputValue1;
     reinterpret_cast<DispatchInterface_59*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value15 = outputValue1;
-    self->ToState.eToDirection = value15;
+    self->ToState.eToDirection = outputValue1;
 }
 
 // @f4 0x1424f3490  bspathfinding/MovementLargeDelta.cpp:299
@@ -325,14 +321,16 @@ struct SearchState
     uint32_t eFromDirection;
 };
 
-struct SearchObject
+namespace MovementLargeDelta {
+struct IEnumVisitor
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
     virtual int unk10(SearchState* state) = 0;
 };
+}
 
-void MovementLargeDelta_ForEachPossibleFromState(SearchObject* arVisitor)
+void MovementLargeDelta_ForEachPossibleFromState(MovementLargeDelta::IEnumVisitor* arVisitor)
 {
     SearchState fromState = {0, 0};
     int eres = arVisitor->unk10(&fromState);

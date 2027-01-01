@@ -258,7 +258,6 @@ void std_vector_Tidy_Job();
 void std_vector_dtor_UniquePtr(void)
 {
     std_vector_Tidy_Job();
-    return;
 }
 }   // namespace ns_std_vector_dtor_UniquePtr
 
@@ -380,7 +379,6 @@ void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn();
 void BSPlatform_BSBizIntEventManager_HandleBNetInitialize(void)
 {
     BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn();
-    return;
 }
 }   // namespace ns_BSPlatform_BSBizIntEventManager_HandleBNetInitialize
 
@@ -497,8 +495,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 void BSPlatform_BSBizIntEventManager_HandleFirstPartyUserSignedIn(uint64_t self)
 {
-    const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x84);
-    if (!(value61 == 0)) {
+    const uint8_t oldDidInitialDauEvent = *reinterpret_cast<const uint8_t*>(self + 0x84);
+    if (oldDidInitialDauEvent != 0) {
         *reinterpret_cast<uint8_t*>(self + 0x84) = 0;
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self, reinterpret_cast<uintptr_t>(""), 0);
         BSStringT_char_40_FixedLengthMemoryManagementPol_Set(self + 0x38, reinterpret_cast<uintptr_t>(""), 0);
@@ -659,29 +657,20 @@ __int64 GenerateUuid(__int64 asUuidStringOut, unsigned char abWriteToPrefs)
     unsigned int fourth2 = uuid.fourth;
     unsigned int eighth2 = uuid.eighth;
     unsigned int first2 = uuid.first;
-    unsigned int value7 = fourth2 << 8;
-    unsigned int value8 = eighth2 << 8;
     unsigned int value9 = (second2 << 16) | third2;
     unsigned int fifth2 = uuid.fifth;
-    unsigned int value11 = first2;
-    unsigned int value12 = value7 | fifth2;
     unsigned int sixth2 = uuid.sixth;
-    unsigned int value14 = value9;
-    unsigned int value15 = value12 << 8;
-    unsigned int value16 = value14 >> 16;
+    unsigned int value16 = value9 >> 16;
     uuid.item13 = value9;
-    unsigned int seventh2 = ((value15 | sixth2) << 8) | (unsigned int)uuid.seventh;
-    unsigned int ninth2 = value8 | (unsigned int)uuid.ninth;
+    unsigned int seventh2 = (((((fourth2 << 8) | fifth2) << 8) | sixth2) << 8) | (unsigned int)uuid.seventh;
+    unsigned int ninth2 = (eighth2 << 8) | (unsigned int)uuid.ninth;
     unsigned int tenth2 = uuid.tenth;
-    unsigned int value20 = seventh2;
-    unsigned int value21 = ninth2 << 8;
-    unsigned int value22 = value20 >> 16;
+    unsigned int value22 = seventh2 >> 16;
     unsigned int value23 = (unsigned short)seventh2;
-    unsigned int value24 = value21 | tenth2;
     unsigned int eleventh2 = uuid.eleventh;
     uuid.item14 = seventh2;
-    unsigned int value26 = (value24 << 8) | eleventh2;
-    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)"%08x-%04hx-%04hx-%04hx-%04hx%08x", value11, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
+    unsigned int value26 = (((ninth2 << 8) | tenth2) << 8) | eleventh2;
+    __int64 result = BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(asUuidStringOut, (__int64)"%08x-%04hx-%04hx-%04hx-%04hx%08x", first2, value16, (unsigned int)(unsigned short)value9, value22, value23, value26);
     if ((unsigned char)(unsigned int)abWriteToPrefs != 0) {
         uPersistentUuidData0_uValue_str = first2;
         SettingHandlerMap_SettingUpdated((__int64)uPersistentUuidData0);
@@ -772,10 +761,10 @@ void GetPersistentUuid(void* obj)
         return GenerateUuid(obj, true);
 
     uint32_t part7 = (uint16_t)uPersistentUuidData2_uValue_str;
-    uint32_t part6 = (uint16_t)uPersistentUuidData2_at_a;
+    uint32_t part6 = uPersistentUuidData2_at_a;
     uint32_t part8 = uPersistentUuidData3_uValue_str;
     uint32_t part5 = (uint16_t)uPersistentUuidData1_uValue_str;
-    uint32_t part4 = (uint16_t)uPersistentUuidData1_at_a;
+    uint32_t part4 = uPersistentUuidData1_at_a;
     return BSStringT_char_40_FixedLengthMemoryManagementPol_SPrintF(obj, "%08x-%04hx-%04hx-%04hx-%04hx%08x", formattedId, part4, part5, part6, part7, part8);
 }
 
@@ -900,7 +889,7 @@ struct BSEventLogInfo
 
 BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned int aeEventType, __int64 aiTimestamp)
 {
-	apThis->eEventType = (unsigned int)aeEventType;
+	apThis->eEventType = aeEventType;
 	apThis->iTimestamp = aiTimestamp;
 	apThis->sSessionId_pString = 0;
 	apThis->u18 = 0;
@@ -1669,7 +1658,7 @@ void atexit_caller_helper()
 
 // @f4 0x142c045f0
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSBizIntHelpers {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

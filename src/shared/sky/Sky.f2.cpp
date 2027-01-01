@@ -2979,27 +2979,27 @@ struct RGBColor {
 
 // src: REASONED from the CIELAB inverse transfer, D65 white point and sRGB transfer
 void ConvertLabToRGB(const NiColor& cielch, RGBColor& aOut) {
-    float y = (cielch.r + 16.0f) / 116.0f;
-    float x = cielch.g / 500.0f + y;
-    float z = y - cielch.b / 200.0f;
+    float var_Y = (cielch.r + 16.0f) / 116.0f;
+    float var_X = cielch.g / 500.0f + var_Y;
+    float var_Z = var_Y - cielch.b / 200.0f;
 
-    y = y * y * y > 0.008856f ? y * y * y : (y - 16.0f / 116.0f) / 7.787f;
-    x = x * x * x > 0.008856 ? x * x * x : (x - 16.0f / 116.0f) / 7.787f;
-    z = z * z * z > 0.008856 ? z * z * z : (z - 16.0f / 116.0f) / 7.787f;
-    x = 95.047f * x / 100.0f;
-    y = 100.0f * y / 100.0f;
-    z = 108.883f * z / 100.0f;
+    var_Y = var_Y * var_Y * var_Y > 0.008856f ? var_Y * var_Y * var_Y : (var_Y - 16.0f / 116.0f) / 7.787f;
+    var_X = var_X * var_X * var_X > 0.008856 ? var_X * var_X * var_X : (var_X - 16.0f / 116.0f) / 7.787f;
+    var_Z = var_Z * var_Z * var_Z > 0.008856 ? var_Z * var_Z * var_Z : (var_Z - 16.0f / 116.0f) / 7.787f;
+    var_X = 95.047f * var_X / 100.0f;
+    var_Y = 100.0f * var_Y / 100.0f;
+    var_Z = 108.883f * var_Z / 100.0f;
 
-    float r = x * 3.2406f - y * 1.5372f - z * 0.4986f;
-    float g = y * 1.8758f - x * 0.9689f + z * 0.0415f;
-    float b = x * 0.0557f - y * 0.2040f + z * 1.0570f;
+    float var_R = var_X * 3.2406f - var_Y * 1.5372f - var_Z * 0.4986f;
+    float var_G = var_Y * 1.8758f - var_X * 0.9689f + var_Z * 0.0415f;
+    float var_B = var_X * 0.0557f - var_Y * 0.2040f + var_Z * 1.0570f;
 
-    r = r > 0.0031308f ? 1.055f * powf(r, 1.0f / 2.4f) - 0.055f : 12.92f * r;
-    g = g > 0.0031308f ? 1.055f * powf(g, 1.0f / 2.4f) - 0.055f : 12.92f * g;
-    b = b > 0.0031308f ? 1.055f * powf(b, 1.0f / 2.4f) - 0.055f : 12.92f * b;
-    aOut.r = r;
-    aOut.g = g;
-    aOut.b = b;
+    var_R = var_R > 0.0031308f ? 1.055f * powf(var_R, 1.0f / 2.4f) - 0.055f : 12.92f * var_R;
+    var_G = var_G > 0.0031308f ? 1.055f * powf(var_G, 1.0f / 2.4f) - 0.055f : 12.92f * var_G;
+    var_B = var_B > 0.0031308f ? 1.055f * powf(var_B, 1.0f / 2.4f) - 0.055f : 12.92f * var_B;
+    aOut.r = var_R;
+    aOut.g = var_G;
+    aOut.b = var_B;
 }
 }   // namespace ns_ColorCIELabToRGB
 
@@ -3007,15 +3007,12 @@ void ConvertLabToRGB(const NiColor& cielch, RGBColor& aOut) {
 namespace ns_ColorRGBtoCIELab {
 extern "C" float powf(float, float);
 
-struct ColorRGB {
-    float r, g, b;
-};
 
 struct NiColor {
     float r, g, b;
 };
 
-void ColorRGBtoCIELab(const ColorRGB& rgb, NiColor& aOut) {
+void ColorRGBtoCIELab(const NiColor& rgb, NiColor& aOut) {
     float r = rgb.r;
     float g = rgb.g;
     float b = rgb.b;

@@ -297,7 +297,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderLOS()
 
 // @f4 0x142bbe7f0
 namespace ns_atexit_PathBuilderLOS_autoRegisterPathBuilderLOSPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderLOS::autoRegisterPathBuilderLOSPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderLOS_autoRegisterPathBuilderLOSPath;

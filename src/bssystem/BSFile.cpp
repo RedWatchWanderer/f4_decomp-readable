@@ -237,17 +237,19 @@ struct PageCache {
   unsigned Cache_uiPageCount;
   ReadState *pReadStateA;
 };
-struct FileReadService;
-struct FileRequest;
+struct BSSystemFile;
+namespace BSSystemFileStreamer {
+struct ID;
+}
 bool BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile(FilePageIndex *, PageInfo **, size_t, size_t *, size_t *,
                    size_t);
 void BSBTreeFile_PageInfoTable_ReleaseInfo(FilePageIndex *, PageInfo **);
-unsigned BSSystemFileStreamer_ReadAtAsync(FileReadService *, FileRequest *, char *, size_t, size_t,
+unsigned BSSystemFileStreamer_ReadAtAsync(BSSystemFile *, BSSystemFileStreamer::ID *, char *, size_t, size_t,
                        unsigned, volatile unsigned *, volatile unsigned *,
                        void **, bool, ReadState *);
 // src: BSFile::PageCache physical-read functor RTTI and the prefetch caller
-void BSFile_PageCache_PrefetchAt(PageCache *cache, FileReadService *aFile,
-                   unsigned char aBasePageOffset, FileRequest *arID, size_t bytes,
+void BSFile_PageCache_PrefetchAt(PageCache *cache, BSSystemFile *aFile,
+                   unsigned char aBasePageOffset, BSSystemFileStreamer::ID *arID, size_t bytes,
                    size_t offset, unsigned aPriority) {
   size_t pageBase = size_t(aBasePageOffset) << 24;
   size_t page = offset >> 16;
@@ -367,7 +369,6 @@ struct ID
 
 class BSFile
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -397,22 +398,22 @@ void BSSystemFileStreamer_GetIDForPath_char(void*, void*);
 
 void BSFile::EnableReadThroughStreamer(bool abEnable, unsigned int auiPriority)
 {
-	uiStreamerPriority = (unsigned int)auiPriority;
+	uiStreamerPriority = auiPriority;
 	if ((unsigned char)abEnable != bReadThroughStreamer)
 	{
 	if (!(unsigned char)abEnable)
 	{
 	V7(m_uiCurrentFilePos, NiFile_ms_iSeekSet);
-	bReadThroughStreamer = (unsigned char)((unsigned char)abEnable);
+	bReadThroughStreamer = (unsigned char)abEnable;
 	return;
 	}
 	if (!m_eMode)
 	{
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
 	BSSystemFileStreamer_GetIDForPath_char(&PathID, &k6c);
-	bReadThroughStreamer = (unsigned char)((unsigned char)abEnable);
+	bReadThroughStreamer = (unsigned char)abEnable;
 	}
 	}
 	}
@@ -1211,13 +1212,10 @@ public:
 
 uint64_t BSFile_DoRead(layout::BSFile* self, uint64_t apBuffer, uint64_t auiBytes)
 {
-    const uint32_t value151 = self->m_kSystemFile.uiFlags;
-    if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(((self->m_kSystemFile.uiFlags & 0x3fffffff) == 0) || ((self->m_kSystemFile.uiFlags & 0x3fffffff) == 3))) {
         reinterpret_cast<DispatchInterface_2f*>(self)->Open(0, 0);
     }
-    const uint8_t value501 = self->bReadThroughStreamer;
-    if ((value501 != 0) || ((self->spPageCache.pPtr) != 0)) {
+    if ((self->bReadThroughStreamer != 0) || ((self->spPageCache.pPtr) != 0)) {
         const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(self, apBuffer, auiBytes);
         self->uiTrueFilePos = (self->uiTrueFilePos + callResult941);
         return callResult941;
@@ -1278,23 +1276,23 @@ void BSSystemFileStreamer_Signal();
 unsigned char BSFile::Prefetch(unsigned __int64 aiOffset, unsigned __int64 aiSize, unsigned int auiPriority)
 {
 	unsigned char enabled = BSSystemFileStreamer_QEnabled();
-	if ((unsigned char)enabled)
+	if (enabled)
 	{
 	if (bReadThroughStreamer)
 	{
 	unsigned __int64 u1982 = spPageCache;
 	if (u1982)
 	{
-	BSFile_PageCache_PrefetchAt(u1982, &m_kSystemFile, BasePageOffset, &PathID, aiSize, aiOffset, (unsigned int)auiPriority);
+	BSFile_PageCache_PrefetchAt(u1982, &m_kSystemFile, BasePageOffset, &PathID, aiSize, aiOffset, auiPriority);
 	return 1;
 	}
-	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&m_kSystemFile, &PathID, aiSize, aiOffset, (unsigned int)auiPriority, 0);
-	unsigned int v1 = (unsigned char)requestAt;
-	if ((unsigned char)requestAt)
+	unsigned char requestAt = BSSystemFileStreamer_RequestAt(&m_kSystemFile, &PathID, aiSize, aiOffset, auiPriority, 0);
+	unsigned int v1 = requestAt;
+	if (requestAt)
 	{
 	BSSystemFileStreamer_Signal();
 	}
-	return (unsigned char)(unsigned char)v1;
+	return (unsigned char)v1;
 	}
 	}
 	return 0;
@@ -1323,7 +1321,7 @@ void BSFile_SetPageCache(BSFile* apThis, void*, unsigned char aBasePageOffset)
 {
 	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
 	unsigned __int64 v0 = k1982;
-	apThis->BasePageOffset = (unsigned char)((unsigned char)aBasePageOffset);
+	apThis->BasePageOffset = aBasePageOffset;
 }
 }   // namespace ns_BSFile_SetPageCache
 
@@ -1661,9 +1659,9 @@ void BSBTreeFile_PageInfoTable_ctor(BSBTreeFile_PageCache_16*, unsigned __int64,
 
 BSBTreeFile_PageCache_16* BSBTreeFile_PageCache_16_ctor(BSBTreeFile_PageCache_16* apThis, unsigned __int64 appTable, unsigned __int64 auiTableSize, unsigned __int64 apInfoA, unsigned __int64 apMemory, unsigned int auiPageCount)
 {
-	BSBTreeFile_PageInfoTable_ctor(apThis, appTable, auiTableSize, apInfoA, (unsigned int)auiPageCount);
+	BSBTreeFile_PageInfoTable_ctor(apThis, appTable, auiTableSize, apInfoA, auiPageCount);
 	apThis->pMemory = apMemory;
-	apThis->uiPageCount = (unsigned int)auiPageCount;
+	apThis->uiPageCount = auiPageCount;
 	return apThis;
 }
 }   // namespace ns_BSBTreeFile_PageCache_16_ctor
@@ -1815,11 +1813,10 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint
                       uint64_t auiToAcquireIfCached)
 
 {
-  char bSTBTreeFile;
   int64_t alStack_18 [2];
 
   alStack_18[0] = 0;
-  bSTBTreeFile = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(self),(uint64_t)(alStack_18),(uint64_t)(auiPageIndex),(uint64_t)(aruiDirtyIndex),(uint64_t)(aruiCached),(uint64_t)(auiToAcquireIfCached)));
+  char bSTBTreeFile = (char)(BSBTreeFile_PageInfoTable_AcquireInfo_BSTBTreeFile((uint64_t)(self),(uint64_t)(alStack_18),auiPageIndex,aruiDirtyIndex,aruiCached,auiToAcquireIfCached));
   if (bSTBTreeFile != '\0') {
     return ((alStack_18[0] - *(int64_t *)(self + 0x18)) / 0x18) * 0x10000 +
            *(int64_t *)(self + 0x30);

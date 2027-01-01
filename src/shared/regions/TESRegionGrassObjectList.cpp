@@ -40,35 +40,21 @@ void TESRegionGrassObjectList_dtor(void* this_) {
 void TESRegionGrassObjectList_AddTailSimple();
 
 uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
-
 {
-
   int64_t *destination1;
 
   if (apObject != 0) {
-
     destination1 = (int64_t *)(self + 8);
-
     while( true ) {
-
-      if (destination1 == (int64_t *)0x0) {
-
+      if (destination1 == nullptr) {
         TESRegionGrassObjectList_AddTailSimple();
-
         return static_cast<uint8_t>(1);
-
       }
-
       if (*destination1 == apObject) break;
-
       destination1 = (int64_t *)destination1[1];
-
     }
-
   }
-
   return static_cast<uint8_t>(0);
-
 }
 
 // @f4 0x1402915f0  shared/regions/TESRegionGrassObjectList.cpp:59
@@ -149,14 +135,14 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
   if (!apObject)
     return false;
   if (apObject->GetObjectA()) {
-    TESRegionGrassObject *pFound =
+    TESRegionGrassObject *premove =
         Find(apObject->GetObjectA()->formID,
              apObject->GetParentTexture() ? apObject->GetParentTexture()->formID : -1);
-    if (pFound) {
-      Remove(pFound);
+    if (premove) {
+      Remove(premove);
       --iCount;
       if (bOwnsTESRegionGrassObjectMemory)
-        delete pFound;
+        delete premove;
       return true;
     }
   }
@@ -166,12 +152,12 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
 
 // @f4 0x140291870  shared/regions/TESRegionGrassObjectList.cpp:96
 namespace ns_TESRegionGrassObjectList_RemoveTOL_uint {
-extern "C" void* TESRegionGrassObjectList_Find(void* param);
+extern "C" void* TESRegionGrassObjectList_Find(void* param, unsigned int, int);
 extern "C" void TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(void* param, void* param2);
 
-void TESRegionGrassObjectList_RemoveTOL_uint(void* param)
+void TESRegionGrassObjectList_RemoveTOL_uint(void* param, unsigned int aiFind, int aiParentFind)
 {
-    void* result = TESRegionGrassObjectList_Find(param);
+    void* result = TESRegionGrassObjectList_Find(param, aiFind, aiParentFind);
     TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject(param, result);
 }
 }   // namespace ns_TESRegionGrassObjectList_RemoveTOL_uint
@@ -229,13 +215,13 @@ struct TESRegionGrassObjectList
 
 void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 {
-    TESRegionGrassObject* item = m_item;
-    while (item)
+    TESRegionGrassObject* premove = m_item;
+    while (premove)
     {
         PopFront();
         if (bOwnsTESRegionGrassObjectMemory)
-            delete item;
-        item = m_item;
+            delete premove;
+        premove = m_item;
     }
     iCount = 0;
 }
@@ -310,11 +296,11 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
         }
 
         if (destination->bOwnsTESRegionGrassObjectMemory) {
-            TESRegionGrassObject* copy = grassObject->Copy(nullptr);
-            if (copy && !destination->FindNode(copy)) {
-                destination->AddTailSimple(copy);
+            TESRegionGrassObject* pobjCopy = grassObject->Copy(nullptr);
+            if (pobjCopy && !destination->FindNode(pobjCopy)) {
+                destination->AddTailSimple(pobjCopy);
             } else {
-                delete copy;
+                delete pobjCopy;
             }
         } else if (!destination->FindNode(grassObject)) {
             destination->AddTailSimple(grassObject);

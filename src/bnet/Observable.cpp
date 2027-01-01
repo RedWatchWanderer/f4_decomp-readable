@@ -293,5 +293,4 @@ void bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy();
 void bnet_impl_Observable_StartDestruction(void)
 {
     bnet_impl_Observable_bnet_impl_AsyncOperation_bnet_BNetError_Destroy();
-    return;
 }

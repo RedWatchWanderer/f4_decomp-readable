@@ -8,7 +8,6 @@
 #include "MemoryManager.h"
 #include "BSFixedString.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTValueEventSourceSingleton.h"
 #include "shared/BSTValueState.h"
 #include "shared/CanDisplayNextHUDMessage.h"
@@ -36,6 +35,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -84,6 +84,13 @@ bool HUDMessagesModel_lambda_4b841932_operator_call(void* context, Entry** aHand
 
 // @f4 0x140a48780  game/interface/hud/HUDMessagesModel.cpp:36
 namespace ns_HUDMessagesModel_ctor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 struct ClearHUDMessagesEvent;
 struct HUDModeEvent;
 
@@ -439,7 +446,7 @@ unsigned HUDMessagesModel_ProcessEvent_ClearHUDMessagesEvent(HUDMessagesModel *m
 class ForwardedItem;
 
 // src: reasoned name. An object with a collection at +0x128.
-struct CollectionAt128 {
+struct HUDMessagesModel {
     char unk00[0x128];
     char collection[1];  // 128
 };
@@ -448,7 +455,7 @@ void HUDModes_OnHUDModesChanged(void* collection, ForwardedItem* item);  // adds
 
 // src: reasoned name (one instance of a handler template). Adds the held item to the collection at +0x128 and
 // returns 0.
-uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(CollectionAt128* object, ForwardedItem** item)
+uint32_t HUDMessagesModel_ProcessEvent_HUDModeEvent(HUDMessagesModel* object, ForwardedItem** item)
 {
     HUDModes_OnHUDModesChanged(object->collection, *item);
     return Continue;
@@ -699,16 +706,18 @@ uint32_t BSTObjectArena_ForEach_ThrottleMessageData(BSTObjectArena_ThrottleMessa
 namespace ns_BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, aArg1);
@@ -720,16 +729,18 @@ void BSTSingletonSDM_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_ShowHUDMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, aArg1);
@@ -741,16 +752,18 @@ void BSTSingletonSDM_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_HUDInventoryChangeMessageEvent = BSTGlobalEvent_EventSource_HUDInventoryChangeMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDInventoryChangeMessageEvent, aArg1);
@@ -762,16 +775,18 @@ void BSTSingletonSDMBase_InitSDM_HUDInventoryChangeMessageEvent(LazyArgument* aA
 namespace ns_BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_ShowHUDMessageEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent) {
         BSTSingletonSDMBase_pinstanceS_ShowHUDMessageEvent = BSTGlobalEvent_EventSource_ShowHUDMessageEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_ShowHUDMessageEvent, aArg1);
@@ -944,7 +959,7 @@ void BSTGlobalEvent_Notify_BSTValueRequestEvent_HasHUDMessagesEvent(Item* arEven
 
 // @f4 0x140a49e40  bscore/BSTGlobalEvent.h:86
 namespace ns_BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent {
-struct EventSink;
+struct HUDMessageDisplayDataEvent;
 
 struct EventSource
 {
@@ -964,9 +979,9 @@ extern EventRegistry* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingleton
 extern EventRegistry BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_HUDMessageDisplayDataEvent;
 
 EventRegistry* BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ctor(EventRegistry* storage, EventSource* shutdownEvents);
-void BSTEventSource_HUDMessageDisplayDataEvent_Notify(EventSource* source, EventSink* sink);
+void BSTEventSource_HUDMessageDisplayDataEvent_Notify(EventSource* source, HUDMessageDisplayDataEvent* sink);
 
-void BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent(EventSink* arEvent)
+void BSTGlobalEvent_Notify_HUDMessageDisplayDataEvent(HUDMessageDisplayDataEvent* arEvent)
 {
     EventRegistry* registry = BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
     if (!registry)
@@ -3530,204 +3545,16 @@ template void BSTArray<BSTEventSink<HUDInventoryChangeMessageEvent>*, BSTArrayHe
 template void BSTArray<BSTEventSink<ShowHUDMessageEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a4d690  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_Page {
-    char cBuffer[0xc0];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* q, bool abFreeMemory) {
-    BSTObjectArena_Page* h = q->pHead;
-    BSTObjectArena_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ShowHUDMessageEvent
+template void BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8>::RemoveHeadPage(bool);
 
 // @f4 0x140a4d710  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ThrottleMessageData {
-struct Node
-{
-    char pad000[0xc0];
-    Node* next;           // 0xC0
-};
-
-struct Pool
-{
-    Node* head;           // 0x00
-    Pool* self;           // 0x08
-    Node* tail;           // 0x10
-    Node* freeList;       // 0x18
-    void* cursor20;                 // 0x20
-    Node* cursor28;       // 0x28
-};
-
-void BSTObjectArenaHeapAlloc_Deallocate(Pool* pool, Node* node);
-
-// Removes the head node; frees it with BSTObjectArenaHeapAlloc_Deallocate when release is set, otherwise keeps it on the free list.
-void BSTObjectArena_RemoveHeadPage_ThrottleMessageData(Pool* pool, bool abFreeMemory)
-{
-    Node* node = pool->head;
-    Node* pnext = node->next;
-    if (node == pool->tail)
-    {
-        pool->self = pool;
-        pool->cursor20 = 0;
-        pool->cursor28 = 0;
-        pool->tail = 0;
-    }
-    else
-    {
-        pool->cursor28 = pnext;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaHeapAlloc_Deallocate(pool, node);
-        pool->head = pnext;
-    }
-    else
-    {
-        node->next = pool->freeList;
-        Node* old = pool->head;
-        pool->head = pnext;
-        pool->freeList = old;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ThrottleMessageData
+template void BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::RemoveHeadPage(bool);
 
 // @f4 0x140a4d790  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap18 {
-public:
-    void* BSTObjectArenaHeapAlloc_Allocate(size_t size);
-
-    void* unk00;  // 00
-};
-
-// src: reasoned name. One pool block: 8 items of 0x18 bytes, then the link to the next block.
-struct PoolBlock18 {
-    char items[0xc0];   // 00
-    PoolBlock18* next;  // c0
-};
-
-// src: reasoned name. A pool of 0x18-byte items carved out of linked blocks.
-struct BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8 {
-    EmbeddedPoolHeap18 pHead;   // 00
-    PoolBlock18** ppTail;        // 08  link field of the last block
-    PoolBlock18* pCurr;      // 10  block items are taken from
-    PoolBlock18* pAvail;   // 18  blocks to reuse
-    char* pCurrAddPos;              // 20  next free item in the current block
-    PoolBlock18* pCurrHeadPos;        // 28
-    uint32_t Size;            // 30
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve(BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0xc0) {
-        PoolBlock18* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock18*>(pool->pHead.BSTObjectArenaHeapAlloc_Allocate(sizeof(PoolBlock18)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x18;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_ShowHUDMessageEvent_BSTObjectArenaHeapAlloc_8_Reserve
+template void* BSTObjectArena<ShowHUDMessageEvent, BSTObjectArenaHeapAlloc, 8>::Reserve();
 
 // @f4 0x140a4d820  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve {
-// src: reasoned name. The allocator embedded at the start of the pool; 0x141b138a0 is its Allocate(size).
-class EmbeddedPoolHeap18 {
-public:
-    void* BSTObjectArenaHeapAlloc_Allocate(size_t size);
-
-    void* unk00;  // 00
-};
-
-// src: reasoned name. One pool block: 8 items of 0x18 bytes, then the link to the next block.
-struct PoolBlock18 {
-    char items[0xc0];   // 00
-    PoolBlock18* next;  // c0
-};
-
-// src: reasoned name. A pool of 0x18-byte items carved out of linked blocks.
-struct BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8 {
-    EmbeddedPoolHeap18 pHead;   // 00
-    PoolBlock18** ppTail;        // 08  link field of the last block
-    PoolBlock18* pCurr;      // 10  block items are taken from
-    PoolBlock18* pAvail;   // 18  blocks to reuse
-    char* pCurrAddPos;              // 20  next free item in the current block
-    PoolBlock18* pCurrHeadPos;        // 28
-    uint32_t Size;            // 30
-};
-
-// src: reasoned name (one instance of a block-pool template). Returns room for one more item, starting a new
-// block (reused or from the embedded allocator) when the current one is full.
-void* BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve(BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* pool)
-{
-    if (!pool->pCurr || pool->pCurrAddPos == pool->pCurr->items + 0xc0) {
-        PoolBlock18* block = pool->pAvail;
-        if (block) {
-            pool->pAvail = block->next;
-        } else {
-            block = static_cast<PoolBlock18*>(pool->pHead.BSTObjectArenaHeapAlloc_Allocate(sizeof(PoolBlock18)));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->ppTail = block;
-            pool->ppTail = &block->next;
-        }
-        pool->pCurr = block;
-        pool->pCurrAddPos = block->items;
-        if (!pool->pCurrHeadPos) {
-            pool->pCurrHeadPos = block;
-        }
-    }
-    char* presult = pool->pCurrAddPos;
-    ++pool->Size;
-    pool->pCurrAddPos = presult + 0x18;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8_Reserve
+template void* BSTObjectArena<ThrottleMessageData, BSTObjectArenaHeapAlloc, 8>::Reserve();
 
 // @f4 0x140a4d8b0  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDMessageDisplayDataEvent_SetValue {
@@ -3825,7 +3652,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7abe0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4012,7 +3839,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMessagesModel
 
 // @f4 0x142bc9670
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessagesModel()
 {
@@ -4020,7 +3847,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMessages
 
 // @f4 0x142bc9680
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesModel()
 {
@@ -4029,7 +3856,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMessagesM
 
 // @f4 0x142bc9690
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMessagesModel()
 {

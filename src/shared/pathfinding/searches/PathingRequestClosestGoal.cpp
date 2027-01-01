@@ -155,18 +155,18 @@ void* BSPathingLocation_Write(void*, void*);
 void PathingRequestClosestGoal_Write(PathingRequestClosestGoal* apArg1, BSPathingStreamWrite* arStream)
 {
     PathingRequest_Write(apArg1, arStream);
-    int value2 = apArg1->Goals_iSize;
+    int goalsSize = apArg1->Goals_iSize;
     arStream->DoWrite(apArg1->Goals_iSize);
-    unsigned __int64 value7 = value2;
-    if (value2 != 0)
+    unsigned __int64 value7 = goalsSize;
+    if (goalsSize != 0)
     {
         __int64 cur = 0;
-        unsigned __int64 cur2 = (unsigned int)value2;
+        unsigned __int64 cur2 = (unsigned int)goalsSize;
         do
         {
             BSPathingLocation_Write((uint8_t*)apArg1->Goals_pBuffer + cur, arStream);
-            cur = cur + 0x30;
-            cur2 = cur2 - 1;
+            cur += 0x30;
+            --cur2;
         } while ((cur2) != 0);
         value7 = cur2;
     }
@@ -557,9 +557,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosestGoal(F
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestClosestGoal;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -1006,12 +1005,22 @@ template unsigned int BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::AddUni
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal {
 typedef uint64_t vfunc_t(...);
 
+class MemoryManager;
 namespace BSCRC32 {
 enum ForceCaseMode {};
 }
 namespace BSCRC32 { unsigned int GenerateCRC(unsigned int &, char const *__restrict, BSCRC32::ForceCaseMode, unsigned int); }
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
+class MemoryManager {
+    friend bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *a1, uint8_t *a3);
+public:
+    void Deallocate(void *, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint32_t icrc_PathingRequestClosestGoal;
 bool PathingRequestClosestGoal_PathBuilder_BuildPath(uint8_t *, uint8_t *, uint8_t *);
 
@@ -1020,32 +1029,30 @@ void BSPathingSolution_dtor(uint8_t *);
 bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t *self,int64_t *aspRequest, uint8_t *aspRetSolution)
 {
     int *v1;
-    int64_t *v2;
     uint64_t *v3;
-    uint8_t *this_00;
     int v4;
     bool bret;
     int v6;
     uint64_t *spreq;
 
-    v2 = (int64_t *)*aspRequest;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *request = (int64_t *)*aspRequest;
+    if (request != nullptr) {
         if (icrc_PathingRequestClosestGoal == 0) {
-            BSCRC32::GenerateCRC(*(unsigned int *)((uint32_t *)&icrc_PathingRequestClosestGoal), (char const *__restrict)("PathingRequestClosestGoal"), (BSCRC32::ForceCaseMode)(0), 0);
+            BSCRC32::GenerateCRC(*&icrc_PathingRequestClosestGoal, (char const *__restrict)("PathingRequestClosestGoal"), (BSCRC32::ForceCaseMode)(0), 0);
         }
         v4 = icrc_PathingRequestClosestGoal;
-        v6 = (int)((*(vfunc_t *)(*(vfunc_t **)(*v2 + 8)))(v2));
+        v6 = (int)((**(vfunc_t **)(*request + 8))(request));
         if (v6 == v4) {
             v3 = (uint64_t *)*aspRequest;
             spreq = v3;
-            if (v3 != (uint64_t *)0x0) {
+            if (v3 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v3 + 1));
             }
-            bret = PathingRequestClosestGoal_PathBuilder_BuildPath((uint8_t *)(self + 8), (uint8_t *)&spreq,aspRetSolution);
-            if (v3 != (uint64_t *)0x0) {
+            bret = PathingRequestClosestGoal_PathBuilder_BuildPath(self + 8, (uint8_t *)&spreq,aspRetSolution);
+            if (v3 != nullptr) {
                 v1 = (int *)(v3 + 1);
                 if (_InterlockedDecrement((long *)&*v1) == 0) {
-                    (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+                    (**(vfunc_t **)*v3)(v3,1);
                 }
             }
             goto LAB;
@@ -1053,11 +1060,14 @@ bool AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosestGoal(uint8_t 
     }
     bret = false;
 LAB:
-    this_00 = *(uint8_t **)aspRetSolution;
-    if (this_00 != (uint8_t *)0x0) {
+    uint8_t *this_00 = *(uint8_t **)aspRetSolution;
+    if (this_00 != nullptr) {
         if (_InterlockedDecrement((long *)&*this_00) == 0) {
             BSPathingSolution_dtor(this_00);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            }
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
     }
     return bret;
@@ -1494,7 +1504,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathingRequestClosestGoal()
 
 // @f4 0x142bbe350
 namespace ns_atexit_autoRegisterPathBuilderClosestGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosestGoal'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosestGoal;
@@ -1506,7 +1516,7 @@ void atexit_autoRegisterPathBuilderClosestGoal()
 }   // namespace ns_atexit_autoRegisterPathBuilderClosestGoal
 
 // @f4 0x142bbe360
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestClosestGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestClosestGoal;

@@ -12,9 +12,9 @@
 float TESRace_GetOnCrippleGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
     const float fret = self->Data.fOnCrippleGenericDebrisScale;
-    if (!(apBodyPart == 0)) {
+    if (apBodyPart != 0) {
         const float fbodyDataRet = apBodyPart->Data.fOnCrippleGenericDebrisScale;
-        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+        if (fbodyDataRet != _mm_cvtss_f32(_mm_setzero_ps())) {
             return fbodyDataRet;
         } else {
             return fret;
@@ -28,9 +28,9 @@ float TESRace_GetOnCrippleGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyP
 float TESRace_GetDismemberGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
     const float fret = self->Data.fDismemberGenericDebrisScale;
-    if (!(apBodyPart == 0)) {
+    if (apBodyPart != 0) {
         const float fbodyDataRet = apBodyPart->Data.fDismemberGenericDebrisScale;
-        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+        if (fbodyDataRet != _mm_cvtss_f32(_mm_setzero_ps())) {
             return fbodyDataRet;
         } else {
             return fret;
@@ -44,9 +44,9 @@ float TESRace_GetDismemberGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyP
 float TESRace_GetExplosionGenericDebrisScale(TESRace* self, BGSBodyPart* apBodyPart)
 {
     const float fret = self->Data.fExplosionGenericDebrisScale;
-    if (!(apBodyPart == 0)) {
+    if (apBodyPart != 0) {
         const float fbodyDataRet = apBodyPart->Data.fExplosionGenericDebrisScale;
-        if (!(fbodyDataRet == _mm_cvtss_f32(_mm_setzero_ps()))) {
+        if (fbodyDataRet != _mm_cvtss_f32(_mm_setzero_ps())) {
             return fbodyDataRet;
         } else {
             return fret;

@@ -255,11 +255,11 @@ void PipboyCompanionService_dtor(PipboyCompanionService* apArg1)
     BSByteBuffer_dtor(apArg1->SerializationBuffer);
     if (apArg1->spLocalMapTexture != 0)
     {
-        NiTexture* value5 = apArg1->spLocalMapTexture;
+        NiTexture* oldLocalMapTexture = apArg1->spLocalMapTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spLocalMapTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value5->DeleteThis();
+            oldLocalMapTexture->DeleteThis();
         }
     }
     apArg1->m1a0 = BSTEventSink_LocalMapPostRendered_Event_vftable;
@@ -342,6 +342,8 @@ namespace ns_PipboyCompanionService_InitializeSettings {
 
 extern uint64_t sLanguage_uValue_str;
 extern uint8_t Json_FastWriter_vftable[];
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint8_t MemoryManager_Instance_uiinitFence[];
 extern uint8_t PipboyCompanionService_SettingsVersionKeySC[];
 extern uint8_t PipboyCompanionService_SettingsLangKeySC[];
 uint8_t* BGSVersion_GetVersionNumber();
@@ -354,6 +356,8 @@ uint8_t* BSFixedStringCS_QString(uint8_t*);
 void Json_Value_dtor(uint8_t*);
 void Json_Writer_dtor(uint8_t*);
 void Json_Value_operator_assign(uint8_t*, uint8_t*);
+void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
+void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void PipboyCompanionService_InitializeSettings(uint8_t* self)
 {
@@ -362,57 +366,51 @@ void PipboyCompanionService_InitializeSettings(uint8_t* self)
     uint64_t settingsObject[5];
     uint8_t* v0;
     uint8_t* v1;
-    uint8_t* string;
-    uint8_t* versionNumber;
-    uint8_t* jsoncpp;
-    uint8_t* jsoncpp2;
-    uint64_t t4;
-    uint8_t* string2;
-    uint8_t* jsoncpp3;
-    uint8_t* jsoncpp4;
-    uint8_t* r8;
-    uint64_t t9;
-    uint64_t r10;
     uint64_t t11;
-    uint64_t t12;
     uint64_t t13;
     Json_Value_ctor_ValueType(((uint8_t*)settingsObject), Json::nullValue);
-    string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
-    versionNumber = BGSVersion_GetVersionNumber();
-    jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
-    jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
+    uint8_t* string = BSFixedStringCS_QString(PipboyCompanionService_SettingsVersionKeySC);
+    uint8_t* versionNumber = BGSVersion_GetVersionNumber();
+    uint8_t* jsoncpp = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), versionNumber);
+    uint8_t* jsoncpp2 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string);
     Json_Value_operator_assign(jsoncpp2, jsoncpp);
-    t4 = sLanguage_uValue_str;
-    string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
-    jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
-    jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
+    uint64_t t4 = sLanguage_uValue_str;
+    uint8_t* string2 = BSFixedStringCS_QString(PipboyCompanionService_SettingsLangKeySC);
+    uint8_t* jsoncpp3 = Json_Value_ctor_char_jsoncpp_2(((uint8_t*)l88), (uint8_t*)t4);
+    uint8_t* jsoncpp4 = Json_Value_operator_index_char_jsoncpp(((uint8_t*)settingsObject), string2);
     Json_Value_operator_assign(jsoncpp4, jsoncpp3);
-    r8 = Json_FastWriter_ctor(((uint8_t*)l60));
-    t9 = *(uint64_t*)(r8);
-    r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
+    uint8_t* r8 = Json_FastWriter_ctor(((uint8_t*)l60));
+    uint64_t t9 = *(uint64_t*)(r8);
+    uint64_t r10 = ((uint64_t (*)(uint8_t*, uint8_t*, uint8_t*))*(uint8_t**)((uint8_t*)t9 + 0x8))(r8, ((uint8_t*)l88), ((uint8_t*)settingsObject));
     std_basic_string_operator_assign_PipboyCompanionService((self + 0x20), (uint8_t*)r10);
-    if ((*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10)) {
-        t11 = *(uint64_t*)(l88);
-        MemoryManager::Instance().Deallocate((uint8_t*)t11, false);
+    if (*(uint64_t*)((uint8_t*)l88 + 0x18) >= (uint64_t)0x10) {
+        t11 = *l88;
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t11, false);
         v0 = (uint8_t*)t11;
     } else {
         v0 = jsoncpp3;
     }
-    t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
+    uint64_t t12 = *(uint64_t*)((uint8_t*)l60 + 0x20);
     *(uint64_t*)((uint8_t*)l88 + 0x18) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l88 + 0x10) = (uint64_t)0;
     *(uint8_t*)(l88) = (uint8_t)0x0;
-    *(uint64_t*)(l60) = (uint64_t)Json_FastWriter_vftable;
-    if ((t12 >= (uint64_t)0x10)) {
+    *l60 = (uint64_t)Json_FastWriter_vftable;
+    if (t12 >= (uint64_t)0x10) {
         t13 = *(uint64_t*)((uint8_t*)l60 + 0x8);
-        MemoryManager::Instance().Deallocate((uint8_t*)t13, false);
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t13, false);
         v1 = (uint8_t*)t13;
     } else {
         v1 = v0;
     }
     *(uint64_t*)((uint8_t*)l60 + 0x20) = (uint64_t)0xf;
     *(uint64_t*)((uint8_t*)l60 + 0x18) = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
+    *((uint8_t*)l60 + 0x8) = (uint8_t)0x0;
     Json_Writer_dtor(((uint8_t*)l60));
     Json_Value_dtor(((uint8_t*)settingsObject));
 }
@@ -805,6 +803,10 @@ void FastWriter::Json_FastWriter_dtor()
 namespace ns_std_basic_string_operator_assign_PipboyCompanionService {
 struct LocalMemoryManager;
 
+extern LocalMemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(LocalMemoryManager*,int32_t*);
+void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 void std_basic_string_char_std_char_traits_char_std_allocator_char_Assign_rv(void* destination, void* source);
 
 struct std_basic_string_char
@@ -826,7 +828,9 @@ std_basic_string_char* std_basic_string_operator_assign_PipboyCompanionService(s
         if (object->_Myres >= 0x10)
         {
             void* buffer = object->data;
-            MemoryManager::Instance().Deallocate(buffer, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
         }
 
         object->_Myres = 0xf;
@@ -1678,7 +1682,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyCompanionService()
 
 // @f4 0x142bc7950
 namespace ns_atexit_PipboyCompanionService_CommandArgumentsKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandArgumentsKeySC'
 
 extern char PipboyCompanionService_CommandArgumentsKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1688,7 +1692,7 @@ void atexit_PipboyCompanionService_CommandArgumentsKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bc7960
 namespace ns_atexit_PipboyCompanionService_CommandIdKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandIdKeySC'
 
 extern char PipboyCompanionService_CommandIdKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1698,7 +1702,7 @@ void atexit_PipboyCompanionService_CommandIdKeySC() { BSFixedStringCS_dtor(&Pipb
 
 // @f4 0x142bc7970
 namespace ns_atexit_PipboyCompanionService_CommandTypeKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::CommandTypeKeySC'
 
 extern char PipboyCompanionService_CommandTypeKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1709,7 +1713,7 @@ void atexit_PipboyCompanionService_CommandTypeKeySC() { BSFixedStringCS_dtor(&Pi
 // @f4 0x142bc7980
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1723,7 +1727,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc7a10
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::SettingsLangKeySC'
 
 extern char PipboyCompanionService_SettingsLangKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -1732,7 +1736,7 @@ void atexit_PipboyCompanionService_SettingsLangKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bc7a20
 namespace ns_atexit_PipboyCompanionService_SettingsVersionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyCompanionService::SettingsVersionKeySC'
 
 extern char PipboyCompanionService_SettingsVersionKeySC;
 void BSFixedStringCS_dtor(void *object);

@@ -8,11 +8,11 @@ namespace ns_nsStatsMenuUtils_ActorValueDamaged {
 // and reports whether that value is zero (within 0.0001).
 // src: reasoned (name unknown)
 
-struct Subject;
+struct ActorValueInfo;
 
 struct Actor {
     virtual void  Unk00();
-    virtual float GetActorValue(Subject* a_subject);  // 08
+    virtual float GetActorValue(ActorValueInfo* a_subject);  // 08
 };
 
 struct Manager {
@@ -31,7 +31,7 @@ struct Manager {
 };
 
 extern Manager* pPlayer;
-bool nsStatsMenuUtils_ActorValueDamaged(Subject* arActorValue)
+bool nsStatsMenuUtils_ActorValueDamaged(ActorValueInfo* arActorValue)
 {
     return fabsf(pPlayer->source.GetActorValue(arActorValue)) <= 0.0001f;
 }

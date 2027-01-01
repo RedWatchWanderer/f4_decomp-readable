@@ -86,13 +86,13 @@ void NiTCBPosKey_Insert();
 
 void NiTCBPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_ComputeMaxCurvature;
-	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_FillDerivedVals;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiTCBPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_ComputeMaxCurvature;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_FillDerivedVals;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiTCBPosKey_Insert;
 }
 }   // namespace ns_NiTCBPosKey_RegisterSupportedFunctions
 
@@ -394,9 +394,9 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1
 
     float opb = 1.0f + m_fBias;
     float omb = 1.0f - m_fBias;
-    float tension = (1.0f - this->m_fTension) * 0.5f;
-    float homtopc = (1.0f + m_fContinuity) * tension;
-    float homtomc = (1.0f - m_fContinuity) * tension;
+    float homt = (1.0f - this->m_fTension) * 0.5f;
+    float homtopc = (1.0f + m_fContinuity) * homt;
+    float homtomc = (1.0f - m_fContinuity) * homt;
 
     m_DS = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
     m_DD = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);

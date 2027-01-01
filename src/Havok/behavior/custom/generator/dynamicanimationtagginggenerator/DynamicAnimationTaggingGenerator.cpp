@@ -16,29 +16,29 @@ struct GeneratorPartitionInfoStandIn {
     unsigned char bytes[0x28];
 };
 
-struct GeneratorStandIn {
+struct DynamicAnimationTaggingGenerator {
     const void* vtable;                           // 0x00
     unsigned char pad08[0x28];                    // 0x08
     uint64_t flags;                               // 0x30
     unsigned char pad38[0x18];                    // 0x38
     GeneratorPartitionInfoStandIn partitionInfo;  // 0x50
-    uint64_t field78;                             // 0x78
+    uint64_t m_syncInfo;                             // 0x78
     unsigned char pad80[0x10];                    // 0x80
-    GeneratorStandIn* defaultGenerator;           // 0x90
+    DynamicAnimationTaggingGenerator* defaultGenerator;           // 0x90
 };
 
 extern "C" {
-void* hkbNode_ctor_hkbNodeType(GeneratorStandIn* node, int nodeType);
+void* hkbNode_ctor_hkbNodeType(DynamicAnimationTaggingGenerator* node, int nodeType);
 void* hkbGeneratorPartitionInfo_ctor(GeneratorPartitionInfoStandIn* partitionInfo);
 extern const unsigned char hkbGenerator_vftable[];  // hkbGenerator vftable
 extern const unsigned char DynamicAnimationTaggingGenerator_vftable[];  // DynamicAnimationTaggingGenerator vftable
 }
 
-GeneratorStandIn* DynamicAnimationTaggingGenerator_ctor(GeneratorStandIn* self) {
+DynamicAnimationTaggingGenerator* DynamicAnimationTaggingGenerator_ctor(DynamicAnimationTaggingGenerator* self) {
     hkbNode_ctor_hkbNodeType(self, 0x15);
     self->vtable = hkbGenerator_vftable;
     hkbGeneratorPartitionInfo_ctor(&self->partitionInfo);
-    self->field78 = 0;
+    self->m_syncInfo = 0;
     self->flags |= 1;
     self->vtable = DynamicAnimationTaggingGenerator_vftable;
     self->defaultGenerator = nullptr;

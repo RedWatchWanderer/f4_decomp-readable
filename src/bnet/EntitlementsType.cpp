@@ -25,9 +25,8 @@ void* bnet_EntitlementsType_StatusStringToEnum(void* self, const char* ref)
     Match* match = (Match*)self;
     Scratch s;
     s.v = 0;
-    int r;
 
-    r = bnet_impl_StringUtil_AsciiCaseCompare("A", ref);
+    int r = bnet_impl_StringUtil_AsciiCaseCompare("A", ref);
     if (r == 0) {
         match->matched = 1;
         (&match->result)[0] = r;

@@ -22,6 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 #include "MemoryManager.h"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
@@ -214,7 +215,6 @@ void BGSSceneAction_ResetActionData();
 void BGSSceneActionStartScene_ResetActionData(void)
 {
     BGSSceneAction_ResetActionData();
-    return;
 }
 
 // @f4 0x1402c8d40  shared/tesforms/character/BGSSceneActionStartScene.cpp:224
@@ -255,7 +255,7 @@ void BGSSceneActionStartScene::BGSSceneActionStartScene_LoadGame(BGSScene* apPar
 }   // namespace ns_BGSSceneActionStartScene_LoadGame
 
 // @f4 0x1402c8df0  shared/tesforms/character/BGSSceneActionStartScene.cpp:234
-struct ByteBufferWriter_1402c8df0 {
+struct BGSSaveFormBuffer {
     void* vtable;
     char* data;
     uint32_t size;
@@ -275,11 +275,11 @@ struct Source_1402c8df0 {
     uint8_t bEndSceneSayGreeting;
 };
 
-void BGSSaveGameBuffer_SaveFormID_TESForm(ByteBufferWriter_1402c8df0* buffer, void* value, int flags);
-void BGSSaveGameBuffer_ExpandBuffer(ByteBufferWriter_1402c8df0* buffer, uint32_t newSize);
-void BGSSceneAction_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* buffer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, void* value, int flags);
+void BGSSaveGameBuffer_ExpandBuffer(BGSSaveFormBuffer* buffer, uint32_t newSize);
+void BGSSceneAction_SaveGame(Source_1402c8df0* source, BGSSaveFormBuffer* buffer);
 
-void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, ByteBufferWriter_1402c8df0* apSaveGameBuffer)
+void BGSSceneActionStartScene_SaveGame(Source_1402c8df0* source, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, source->pScene, 0);
 
@@ -312,7 +312,7 @@ void BGSSceneActionStartScene_Revert(BGSSceneActionStartScene* apThis)
 
 // @f4 0x1402c8eb0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -323,7 +323,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneActionStartScene_lambda_44aa3296_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -764,81 +764,10 @@ template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Ad
 template void BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSScene*, float>::TableEntry* BSTDefaultScatterTable<BGSScene*, float>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSScene*, float>::TableEntry*, unsigned int, BGSScene* const&) const;
 
 // @f4 0x1402c9840  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
-struct BGSScene;
-
-struct BSTScatterTableEntry_BGSScene_ptr_float
-{
-    BGSScene* Key;
-    float Value;
-    BSTScatterTableEntry_BGSScene_ptr_float* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint8_t pad08[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-// src: PC_PDB_2019 0x1402c9840
-bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const BSTScatterTableBase* table, BGSScene* const& aKey, float& aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey, 0);
-    BSTScatterTableEntry_BGSScene_ptr_float* result = 0;
-    BSTScatterTableEntry_BGSScene_ptr_float* buckets = table->pTable;
-    if (buckets) {
-        BSTScatterTableEntry_BGSScene_ptr_float* entry = &buckets[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSScene*, float>::TableBase::GetAtImpl(BGSScene* const&, float&) const;
 
 // @f4 0x1402c9910  shared/tesforms/character/BGSScene.h:475
 namespace ns_BGSScene_GetMaxDialogueDistanceRaw {
@@ -914,16 +843,8 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 }   // namespace ns_BGSScene_GetMaxDialogueDistanceRaw
 
 // @f4 0x1402c9990  bscore/BSTScatterTable.h:1634
-// Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSScene*>::Hash(BGSScene* const&) const;
 
 // @f4 0x1429c0630  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {
@@ -932,7 +853,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -941,7 +862,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene
 
@@ -949,8 +870,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSce
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_BGSSceneActionStartScene(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c0670  bsresource/bsresourcestreamer.h:162
@@ -958,8 +879,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSc
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene
 
@@ -968,8 +889,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene
 
@@ -978,8 +899,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneAction
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene
 
@@ -1019,10 +940,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene {
 extern float fHk2BSScaleSC_BGSSceneActionStartScene;
 extern float fBS2HkScaleSC_BGSSceneActionStartScene;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene()
+void init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene()
 {
     fBS2HkScaleSC_BGSSceneActionStartScene = 1.0f / fHk2BSScaleSC_BGSSceneActionStartScene;
-    return 1.0f / fHk2BSScaleSC_BGSSceneActionStartScene;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSceneActionStartScene
 
@@ -1066,7 +986,7 @@ extern "C" float vBS2HkScaleSC_BGSSceneActionStartScene;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSSceneActionStartScene;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSSceneActionStartScene;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSSceneActionStartScene()
 {
     float v = fBS2HkScaleSC_BGSSceneActionStartScene;
@@ -1083,7 +1003,7 @@ extern "C" float vHk2BSScaleSC_BGSSceneActionStartScene;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSSceneActionStartScene;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSSceneActionStartScene;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 {
     float v = fHk2BSScaleSC_BGSSceneActionStartScene;
@@ -1096,7 +1016,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSSceneActionStartScene()
 // @f4 0x142b62360
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1110,7 +1030,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b623c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneActionStartScene()
 {
@@ -1118,7 +1038,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 
 // @f4 0x142b623d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActionStartScene()
 {
@@ -1127,7 +1047,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneActi
 
 // @f4 0x142b623e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSceneActionStartScene()
 {

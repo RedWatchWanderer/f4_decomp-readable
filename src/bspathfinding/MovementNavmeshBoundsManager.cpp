@@ -238,8 +238,7 @@ void BSTSmartPointer_dtor_NavmeshBoundsBuildObstacleOperation(char* self)
         if (interlockedDecrement == 0) {
             BSPathingLocation_dtor((value1 + 0x2c0));
             BSTArray_dtor_VelocityObstacle((value1 + 0x8));
-            int value5 = MemoryManager_Instance_uiinitFence;
-            if (value5 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Instance_cbuffer.Deallocate(value1, false);
@@ -257,7 +256,7 @@ struct First {
 };
 
 
-// An object with members at +0x8 and +0x2c0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NavmeshBoundsBuildObstacleOperation {
     char unknown000[0x8];
     First Polygons;
@@ -281,7 +280,7 @@ void NavmeshBoundsBuildObstacleOperation::NavmeshBoundsBuildObstacleOperation_dt
 // @f4 0x142532400
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_NavmeshBoundsBuildObstacleOperation {
 // A reference-counted engine object.  The count lives at +0; two subobjects at +0x08 and +0x2c0 are
-// torn down when the count reaches zero.  src: reasoned name (layout from the call sites).
+// torn down when the count reaches zero.  Original: BSTSmartPointer<NavmeshBoundsBuildObstacleOperation,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (layout from the call sites).
 struct NavmeshBoundsBuildObstacleOperation {
     long uiRefCount;                 // +0x00
     char pad04[4];                 // +0x04
@@ -456,9 +455,8 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             void* value10;
             do
             {
@@ -475,7 +473,7 @@ void BSTArray_Clear_NavmeshBoundsBuildObstacleOperation(BSTArray* apArg1, unsign
                     value10 = value5;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value11 = cur;
         }

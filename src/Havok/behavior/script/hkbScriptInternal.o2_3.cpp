@@ -23,6 +23,8 @@
 #include "layout/hks_StructProto.h"
 #include "layout/hks_StructSlot.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a4ed60  Havok/script/vm/virtualmachine/hksstruct.h:256
 namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State {
 namespace hkbInternal {
@@ -69,18 +71,17 @@ const StructSlot* StructProto::findSlot(lua_State* s, Metamethod m) const
 namespace ns_hkbInternal_hks_StructProto_findSlot_InternString {
 uint64_t * hkbInternal_hks_StructProto_findSlot_InternString(layout::hks_StructProto* self,uint64_t name)
 {
-  uint64_t index;
   uint64_t *value2;
 
-  index = 0;
+  uint64_t index = 0;
   if (self->m_slotsSize != 0) {
     value2 = reinterpret_cast<uint64_t*>(&self->m_slots);
     do {
       if (*value2 == name) {
         return reinterpret_cast<uint64_t*>(self) + index * 3 + 4;
       }
-      index = index + 1;
-      value2 = value2 + 3;
+      ++index;
+      value2 += 3;
     } while (index < self->m_slotsSize);
   }
   return (uint64_t *)0x0;
@@ -129,7 +130,6 @@ void hkbInternal_hks_Method_fixUpvalInfoPointer(layout::Method_DebugInfo* d)
 {
   d->upvalInfo.data = reinterpret_cast<layout::hks_InternString**>(reinterpret_cast<int64_t>(d) + ((uint64_t)d->lineInfo.size + (uint64_t)d->localInfo.size * 4 +
                  0x12) * 4);
-  return;
 }
 
 // @f4 0x141a4ee30  Havok/script/vm/virtualmachine/memory/MemoryManager.h:99
@@ -149,12 +149,14 @@ void MemoryManager::freeExternal(void* ptr, void* size)
 }   // namespace ns_hkbInternal_hks_MemoryManager_freeExternal
 
 // @f4 0x141a4ee40  Havok/script/vm/virtualmachine/memoryutils.h:81
-struct CallbackHolder
+namespace hkbInternal {
+struct lua_State
 {
     void* m_flags;
     void* m_next;
     void* m_global;
 };
+}
 
 struct CallbackTarget
 {
@@ -162,7 +164,7 @@ struct CallbackTarget
     void* context;
 };
 
-void hkbInternal_hks_freeMemoryExternal(CallbackHolder* holder, void* ptr, void* size)
+void hkbInternal_hks_freeMemoryExternal(hkbInternal::lua_State* holder, void* ptr, void* size)
 {
     CallbackTarget* target = (CallbackTarget*)holder->m_global;
     target->fn(target->context, ptr, size, 0);
@@ -1370,9 +1372,7 @@ extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLHS(void)
 {
-  int64_t topFun;
-
-  topFun = hkbInternal_hks_CodeGenerator_getTopFun();
+  int64_t topFun = hkbInternal_hks_CodeGenerator_getTopFun();
   return topFun + 0x1138;
 }
 
@@ -1601,9 +1601,7 @@ extern uint64_t hkbInternal_hks_CodeGenerator_getTopFun(void);
 
 int64_t hkbInternal_hks_CodeGenerator_getLoopStack(void)
 {
-  int64_t topFun;
-
-  topFun = hkbInternal_hks_CodeGenerator_getTopFun();
+  int64_t topFun = hkbInternal_hks_CodeGenerator_getTopFun();
   return topFun + 0x1708;
 }
 
@@ -1697,14 +1695,13 @@ void hkbInternal_hks_SimpleCompilerState_getSourceName();
 void hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName(void)
 {
     hkbInternal_hks_SimpleCompilerState_getSourceName();
-    return;
 }
 }   // namespace ns_hkbInternal_hks_Preprocessor_PreprocessorStateProxy_getSourceName
 
 // @f4 0x141a4fe60  Havok/script/vm/debugger/Debugger.h:168
 int64_t hkbInternal_hks_Debugger_getStackLevelLineNum(int64_t self,uint32_t level)
 {
-  level = level & 0x8000003f;
+  level &= 0x8000003f;
   if ((int)level < 0) {
     level = (level - 1 | 0xffffffc0) + 1;
   }
@@ -2652,7 +2649,6 @@ int hkbInternal_hks_getTableWeakness(hkbInternal::lua_State* s, hkbInternal::hks
 // @f4 0x141a50470  Havok/script/vm/virtualmachine/hksstruct.inl:49
 namespace ns_hkbInternal_hks_StructInst_getValue {
 namespace hkbInternal {
-
 union HksValue {
     void* ptr;
     unsigned __int64 ui64;
@@ -2665,7 +2661,6 @@ struct HksObject {
 };
 
 namespace hks {
-
 class InternString;
 
 struct ChunkHeader {
@@ -2725,7 +2720,7 @@ public:
     }
 
     HksObject getPosOffset(unsigned char pos) const {
-        return makeObj(m_slotStorage[(int)(pos & ~7)].bytes[pos & 7] & 0xf, m_slotStorage[pos]);
+        return makeObj(m_slotStorage[(pos & ~7)].bytes[pos & 7] & 0xf, m_slotStorage[pos]);
     }
 
     HksObject getAsRegister(const StructSlot* slot) const {
@@ -2734,7 +2729,6 @@ public:
 
     HksObject getValue(const HksObject* key) const;
 };
-
 } // namespace hks
 } // namespace hkbInternal
 
@@ -2742,7 +2736,6 @@ extern "C" hkbInternal::HksObject hkbInternal_hks_NilValue;
 
 namespace hkbInternal {
 namespace hks {
-
 // src: PC_PDB_2019 0x141a50470
 HksObject StructInst::getValue(const HksObject* key) const
 {
@@ -2758,7 +2751,6 @@ HksObject StructInst::getValue(const HksObject* key) const
     }
     return hkbInternal_hks_NilValue;
 }
-
 } // namespace hks
 } // namespace hkbInternal
 }   // namespace ns_hkbInternal_hks_StructInst_getValue
@@ -3658,7 +3650,6 @@ extern void (*imp_aligned_malloc)(void);
 void hkbInternal_hksAlloc(void)
 {
     imp_aligned_malloc();
-    return;
 }
 
 // @f4 0x141a50de0  Havok/script/vm/platform/memory/Memory.cpp:23
@@ -3668,7 +3659,6 @@ extern void (*imp_aligned_free)(void);
 void hkbInternal_hksFree(void)
 {
     imp_aligned_free();
-    return;
 }
 }   // namespace ns_hkbInternal_hksFree
 
@@ -3678,7 +3668,6 @@ void hkbInternal_hksi_hks_createstruct();
 void hkbInternal_hks_createstruct(void)
 {
     hkbInternal_hksi_hks_createstruct();
-    return;
 }
 
 // @f4 0x141a50e00  Havok/script/vm/platform/timers/hkstimerswin.inl:31
@@ -3695,7 +3684,6 @@ void hkbInternal_hks_calculateFrequency();
 void hkbInternal_hks_getFrequencyInKilohertz(void)
 {
     hkbInternal_hks_calculateFrequency();
-    return;
 }
 
 // @f4 0x141a50e20  Havok/script/vm/debugger/networkserialization.h:123
@@ -3707,9 +3695,8 @@ extern HtonlFn imp_htonl;
 
 uint64_t hkbInternal_hks_hks_htonll(uint64_t value)
 {
-    uint64_t result;
     uint32_t low = (uint32_t)value;
-    result = value;
+    uint64_t result = value;
     *(uint32_t*)&result = imp_htonl((uint32_t)(value >> 32));
     *(uint32_t*)((uint8_t*)&result + 4) = imp_htonl(low);
     return result;
@@ -3724,9 +3711,8 @@ extern HtonlFn imp_ntohl;
 
 uint64_t hkbInternal_hks_hks_ntohll(uint64_t value)
 {
-    uint64_t result;
     uint32_t low = (uint32_t)value;
-    result = value;
+    uint64_t result = value;
     *(uint32_t*)&result = imp_ntohl((uint32_t)(value >> 32));
     *(uint32_t*)((uint8_t*)&result + 4) = imp_ntohl(low);
     return result;
@@ -4311,12 +4297,14 @@ void* hkbInternal_hks_obj_touserdata(const HksObject* obj)
 
 // @f4 0x141a51210  Havok/script/vm/virtualmachine/HksObject.inl:22
 // Returns the type held in the low four bits of the header, reporting types 9 and 10 as type 6. Name unknown.
-struct hkbInternal_hks_obj_type_Value
+namespace hkbInternal {
+struct HksObject
 {
     unsigned int t;  // 00
 };
+}
 
-unsigned int hkbInternal_hks_obj_type(const hkbInternal_hks_obj_type_Value* apValue)
+unsigned int hkbInternal_hks_obj_type(const hkbInternal::HksObject* apValue)
 {
     unsigned int uiType = apValue->t & 0xF;
     if (uiType == 9 || uiType == 10)
@@ -5081,7 +5069,7 @@ int hkbInternal_hksi_lua_getmetatable(lua_State* s, int index)
         ((hkbInternal::lua_State*)s)->m_cEnv_v = value;
         obj = (const HksObject*)((uint8_t*)s + 0x80);
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -5465,7 +5453,7 @@ int hkbInternal_hksi_lua_isfunction(lua_State* s, int index)
         s->m_cEnv.v = value;
         obj = &s->m_cEnv;
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -6096,7 +6084,7 @@ int hkbInternal_hksi_lua_isuserdata(lua_State* s, int index)
         s->m_cEnv.v = value;
         obj = &s->m_cEnv;
     } else {
-        int64_t off = (int64_t)(int)((int)0xffffd8ed - index);
+        int64_t off = (int64_t)((int)0xffffd8ed - index);
         uint8_t* slot = s->m_apistack_base;
         obj = (const HksObject*)(*(uint8_t**)(slot - 8) + ((off + 3) << 4));
     }
@@ -6489,13 +6477,10 @@ void hkbInternal_hksi_lua_pushinteger(hkbInternal::lua_State* s, int n)
 namespace ns_hkbInternal_hksi_lua_pushlightuserdata {
 void hkbInternal_hksi_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
-  uint32_t *value1;
-
-  value1 = *(uint32_t **)(s + 0x48);
+  uint32_t *value1 = *(uint32_t **)(s + 0x48);
   *(uint64_t *)(value1 + 2) = p;
   *value1 = 2;
   *(uint32_t **)(s + 0x48) = value1 + 4;
-  return;
 }
 }   // namespace ns_hkbInternal_hksi_lua_pushlightuserdata
 
@@ -11158,7 +11143,7 @@ after:
     uint32_t slotIndex = slot->m_slotPosIndex;
     uint64_t low = slotIndex & 7;
     uint64_t high = slotIndex & 0xfffffffffffffff8ULL;
-    *(uint8_t*)((uint8_t*)this + 0x10 + high * 8 + low) = (uint8_t)(value->t & 0xf);
+    *((uint8_t*)this + 0x10 + high * 8 + low) = (uint8_t)(value->t & 0xf);
     *(uint64_t*)((uint8_t*)this + 0x10 + (uint64_t)slot->m_slotPosIndex * 8) = value->v;
 
     GarbageCollector* collector = (GarbageCollector*)((uint8_t*)s->m_global + 0x58);
@@ -11419,7 +11404,6 @@ void hkbInternal_hksi_lua_getfield();
 void hkbInternal_lua_getfield(void)
 {
     hkbInternal_hksi_lua_getfield();
-    return;
 }
 
 // @f4 0x141a55f90  Havok/script/vm/virtualmachine/lua_impl.inl:1171
@@ -11429,7 +11413,6 @@ void hkbInternal_hksi_lua_getglobal();
 void hkbInternal_lua_getglobal(void)
 {
     hkbInternal_hksi_lua_getglobal();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_getglobal
 
@@ -11439,7 +11422,6 @@ void hkbInternal_hksi_lua_getmetatable();
 void hkbInternal_lua_getmetatable(void)
 {
     hkbInternal_hksi_lua_getmetatable();
-    return;
 }
 
 // @f4 0x141a55fb0  Havok/script/vm/virtualmachine/lua_impl.inl:1250
@@ -11448,7 +11430,6 @@ void hkbInternal_hksi_lua_gettable();
 void hkbInternal_lua_gettable(void)
 {
     hkbInternal_hksi_lua_gettable();
-    return;
 }
 
 // @f4 0x141a55fc0  Havok/script/vm/virtualmachine/lua_impl.inl:784
@@ -11466,12 +11447,11 @@ int64_t hkbInternal_lua_gettop(lua_State* s)
 }   // namespace ns_hkbInternal_lua_gettop
 
 // @f4 0x141a55fd0  Havok/script/vm/virtualmachine/lua_impl.inl:941
-void hkbInternal_hksi_lua_insert();
+void hkbInternal_hksi_lua_insert(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_insert(void)
+void hkbInternal_lua_insert(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_insert();
-    return;
+    hkbInternal_hksi_lua_insert(s, index);
 }
 
 // @f4 0x141a55fe0  Havok/script/vm/virtualmachine/lua_impl.inl:169
@@ -11480,36 +11460,32 @@ void hkbInternal_hksi_lua_isboolean();
 void hkbInternal_lua_isboolean(void)
 {
     hkbInternal_hksi_lua_isboolean();
-    return;
 }
 
 // @f4 0x141a55ff0  Havok/script/vm/virtualmachine/lua_impl.inl:237
-void hkbInternal_hksi_lua_iscfunction();
+void hkbInternal_hksi_lua_iscfunction(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_iscfunction(void)
+void hkbInternal_lua_iscfunction(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_iscfunction();
-    return;
+    hkbInternal_hksi_lua_iscfunction(s, index);
 }
 
 // @f4 0x141a56000  Havok/script/vm/virtualmachine/lua_impl.inl:271
 namespace ns_hkbInternal_lua_isfunction {
-void hkbInternal_hksi_lua_isfunction();
+void hkbInternal_hksi_lua_isfunction(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_isfunction(void)
+void hkbInternal_lua_isfunction(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_isfunction();
-    return;
+    hkbInternal_hksi_lua_isfunction(s, index);
 }
 }   // namespace ns_hkbInternal_lua_isfunction
 
 // @f4 0x141a56010  Havok/script/vm/virtualmachine/lua_impl.inl:254
-void hkbInternal_hksi_lua_isifunction();
+void hkbInternal_hksi_lua_isifunction(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_isifunction(void)
+void hkbInternal_lua_isifunction(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_isifunction();
-    return;
+    hkbInternal_hksi_lua_isifunction(s, index);
 }
 
 // @f4 0x141a56020  Havok/script/vm/virtualmachine/lua_impl.inl:186
@@ -11519,17 +11495,15 @@ void hkbInternal_hksi_lua_isnil();
 void hkbInternal_lua_isnil(void)
 {
     hkbInternal_hksi_lua_isnil();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_isnil
 
 // @f4 0x141a56030  Havok/script/vm/virtualmachine/lua_impl.inl:374
-void hkbInternal_hksi_lua_isnone();
+void hkbInternal_hksi_lua_isnone(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_isnone(void)
+void hkbInternal_lua_isnone(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_isnone();
-    return;
+    hkbInternal_hksi_lua_isnone(s, index);
 }
 
 // @f4 0x141a56040  Havok/script/vm/virtualmachine/lua_impl.inl:203
@@ -11539,7 +11513,6 @@ void hkbInternal_hksi_lua_isnumber();
 void hkbInternal_lua_isnumber(void)
 {
     hkbInternal_hksi_lua_isnumber();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_isnumber
 
@@ -11549,65 +11522,58 @@ void hkbInternal_hksi_lua_isstring();
 void hkbInternal_lua_isstring(void)
 {
     hkbInternal_hksi_lua_isstring();
-    return;
 }
 
 // @f4 0x141a56060  Havok/script/vm/virtualmachine/lua_impl.inl:305
 namespace ns_hkbInternal_lua_istable {
-void hkbInternal_hksi_lua_istable();
+void hkbInternal_hksi_lua_istable(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_istable(void)
+void hkbInternal_lua_istable(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_istable();
-    return;
+    hkbInternal_hksi_lua_istable(s, index);
 }
 }   // namespace ns_hkbInternal_lua_istable
 
 // @f4 0x141a56070  Havok/script/vm/virtualmachine/lua_impl.inl:341
-void hkbInternal_hksi_lua_isthread();
+void hkbInternal_hksi_lua_isthread(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_isthread(void)
+void hkbInternal_lua_isthread(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_isthread();
-    return;
+    hkbInternal_hksi_lua_isthread(s, index);
 }
 
 // @f4 0x141a56080  Havok/script/vm/virtualmachine/lua_impl.inl:358
 namespace ns_hkbInternal_lua_isuserdata {
-void hkbInternal_hksi_lua_isuserdata();
+void hkbInternal_hksi_lua_isuserdata(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_isuserdata(void)
+void hkbInternal_lua_isuserdata(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_isuserdata();
-    return;
+    hkbInternal_hksi_lua_isuserdata(s, index);
 }
 }   // namespace ns_hkbInternal_lua_isuserdata
 
 // @f4 0x141a56090  Havok/script/vm/virtualmachine/lua_impl.inl:1013
-void hkbInternal_hksi_lua_lessthan();
+void hkbInternal_hksi_lua_lessthan(hkbInternal::lua_State*, int, int);
 
-void hkbInternal_lua_lessthan(void)
+void hkbInternal_lua_lessthan(hkbInternal::lua_State* s, int ix1, int ix2)
 {
-    hkbInternal_hksi_lua_lessthan();
-    return;
+    hkbInternal_hksi_lua_lessthan(s, ix1, ix2);
 }
 
 // @f4 0x141a560a0  Havok/script/vm/virtualmachine/lua_impl.inl:1389
-void hkbInternal_hksi_lua_next();
+void hkbInternal_hksi_lua_next(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_next(void)
+void hkbInternal_lua_next(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_next();
-    return;
+    hkbInternal_hksi_lua_next(s, index);
 }
 
 // @f4 0x141a560b0  Havok/script/vm/virtualmachine/lua_impl.inl:1407
-void hkbInternal_hksi_lua_objlen();
+void hkbInternal_hksi_lua_objlen(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_objlen(void)
+void hkbInternal_lua_objlen(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_objlen();
-    return;
+    hkbInternal_hksi_lua_objlen(s, index);
 }
 
 // @f4 0x141a560c0  Havok/script/vm/virtualmachine/lua_impl.inl:829
@@ -11733,13 +11699,10 @@ void lua_pushinteger(lua_State* s, int n)
 // @f4 0x141a56110  Havok/script/vm/virtualmachine/lua_impl.inl:455
 void hkbInternal_lua_pushlightuserdata(int64_t s,uint64_t p)
 {
-  uint32_t *value1;
-
-  value1 = *(uint32_t **)(s + 0x48);
+  uint32_t *value1 = *(uint32_t **)(s + 0x48);
   *(uint64_t *)(value1 + 2) = p;
   *value1 = 2;
   *(uint32_t **)(s + 0x48) = value1 + 4;
-  return;
 }
 
 // @f4 0x141a56130  Havok/script/vm/virtualmachine/lua_impl.inl:483
@@ -11748,7 +11711,6 @@ void hkbInternal_hksi_lua_pushlstring();
 void hkbInternal_lua_pushlstring(void)
 {
     hkbInternal_hksi_lua_pushlstring();
-    return;
 }
 
 // @f4 0x141a56140  Havok/script/vm/virtualmachine/lua_impl.inl:471
@@ -12097,7 +12059,6 @@ void hkbInternal_hksi_lua_pushvalue();
 void hkbInternal_lua_pushvalue(void)
 {
     hkbInternal_hksi_lua_pushvalue();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_pushvalue
 
@@ -12107,17 +12068,15 @@ void hkbInternal_hksi_lua_rawequal();
 void hkbInternal_lua_rawequal(void)
 {
     hkbInternal_hksi_lua_rawequal();
-    return;
 }
 
 // @f4 0x141a56480  Havok/script/vm/virtualmachine/lua_impl.inl:1283
 namespace ns_hkbInternal_lua_rawget {
-void hkbInternal_hksi_lua_rawget();
+void hkbInternal_hksi_lua_rawget(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_rawget(void)
+void hkbInternal_lua_rawget(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_rawget();
-    return;
+    hkbInternal_hksi_lua_rawget(s, index);
 }
 }   // namespace ns_hkbInternal_lua_rawget
 
@@ -12127,25 +12086,22 @@ void hkbInternal_hksi_lua_rawgeti();
 void hkbInternal_lua_rawgeti(void)
 {
     hkbInternal_hksi_lua_rawgeti();
-    return;
 }
 
 // @f4 0x141a564a0  Havok/script/vm/virtualmachine/lua_impl.inl:1318
-void hkbInternal_hksi_lua_rawset();
+void hkbInternal_hksi_lua_rawset(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_rawset(void)
+void hkbInternal_lua_rawset(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_rawset();
-    return;
+    hkbInternal_hksi_lua_rawset(s, index);
 }
 
 // @f4 0x141a564b0  Havok/script/vm/virtualmachine/lua_impl.inl:1334
-void hkbInternal_hksi_lua_rawseti();
+void hkbInternal_hksi_lua_rawseti(hkbInternal::lua_State*, int, int);
 
-void hkbInternal_lua_rawseti(void)
+void hkbInternal_lua_rawseti(hkbInternal::lua_State* s, int index, int n)
 {
-    hkbInternal_hksi_lua_rawseti();
-    return;
+    hkbInternal_hksi_lua_rawseti(s, index, n);
 }
 
 // @f4 0x141a564c0  Havok/script/vm/virtualmachine/lua_impl.inl:888
@@ -12232,17 +12188,15 @@ void hkbInternal_hksi_lua_replace();
 void hkbInternal_lua_replace(void)
 {
     hkbInternal_hksi_lua_replace();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_replace
 
 // @f4 0x141a56540  Havok/script/vm/virtualmachine/lua_impl.inl:1095
-void hkbInternal_hksi_lua_setfenv();
+void hkbInternal_hksi_lua_setfenv(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_setfenv(void)
+void hkbInternal_lua_setfenv(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_setfenv();
-    return;
+    hkbInternal_hksi_lua_setfenv(s, index);
 }
 
 // @f4 0x141a56550  Havok/script/vm/virtualmachine/lua_impl.inl:1158
@@ -12252,7 +12206,6 @@ void hkbInternal_hksi_lua_setfield();
 void hkbInternal_lua_setfield(void)
 {
     hkbInternal_hksi_lua_setfield();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_setfield
 
@@ -12262,7 +12215,6 @@ void hkbInternal_hksi_lua_setmetatable();
 void hkbInternal_lua_setmetatable(void)
 {
     hkbInternal_hksi_lua_setmetatable();
-    return;
 }
 
 // @f4 0x141a56570  Havok/script/vm/virtualmachine/lua_impl.inl:1268
@@ -12271,7 +12223,6 @@ void hkbInternal_hksi_lua_settable();
 void hkbInternal_lua_settable(void)
 {
     hkbInternal_hksi_lua_settable();
-    return;
 }
 
 // @f4 0x141a56580  Havok/script/vm/virtualmachine/lua_impl.inl:814
@@ -12322,7 +12273,6 @@ void hkbInternal_hksi_lua_toboolean();
 void hkbInternal_lua_toboolean(void)
 {
     hkbInternal_hksi_lua_toboolean();
-    return;
 }
 
 // @f4 0x141a565d0  Havok/script/vm/virtualmachine/lua_impl.inl:576
@@ -12332,17 +12282,15 @@ void hkbInternal_hksi_lua_tointeger();
 void hkbInternal_lua_tointeger(void)
 {
     hkbInternal_hksi_lua_tointeger();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_tointeger
 
 // @f4 0x141a565e0  Havok/script/vm/virtualmachine/lua_impl.inl:719
-void hkbInternal_hksi_lua_tolstring();
+void hkbInternal_hksi_lua_tolstring(hkbInternal::lua_State*, int, unsigned __int64*);
 
-void hkbInternal_lua_tolstring(void)
+void hkbInternal_lua_tolstring(hkbInternal::lua_State* s, int index, unsigned __int64* len)
 {
-    hkbInternal_hksi_lua_tolstring();
-    return;
+    hkbInternal_hksi_lua_tolstring(s, index, len);
 }
 
 // @f4 0x141a565f0  Havok/script/vm/virtualmachine/lua_impl.inl:559
@@ -12351,7 +12299,6 @@ void hkbInternal_hksi_lua_tonumber();
 void hkbInternal_lua_tonumber(void)
 {
     hkbInternal_hksi_lua_tonumber();
-    return;
 }
 
 // @f4 0x141a56600  Havok/script/vm/virtualmachine/lua_impl.inl:753
@@ -12360,7 +12307,6 @@ void hkbInternal_hksi_lua_topointer();
 void hkbInternal_lua_topointer(void)
 {
     hkbInternal_hksi_lua_topointer();
-    return;
 }
 
 // @f4 0x141a56610  Havok/script/vm/virtualmachine/lua_impl.inl:736
@@ -12370,17 +12316,15 @@ void hkbInternal_hksi_lua_tostring();
 void hkbInternal_lua_tostring(void)
 {
     hkbInternal_hksi_lua_tostring();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_tostring
 
 // @f4 0x141a56620  Havok/script/vm/virtualmachine/lua_impl.inl:770
-void hkbInternal_hksi_lua_tothread();
+void hkbInternal_hksi_lua_tothread(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_tothread(void)
+void hkbInternal_lua_tothread(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_tothread();
-    return;
+    hkbInternal_hksi_lua_tothread(s, index);
 }
 
 // @f4 0x141a56630  Havok/script/vm/virtualmachine/lua_impl.inl:593
@@ -12390,17 +12334,15 @@ void hkbInternal_hksi_lua_touserdata();
 void hkbInternal_lua_touserdata(void)
 {
     hkbInternal_hksi_lua_touserdata();
-    return;
 }
 }   // namespace ns_hkbInternal_lua_touserdata
 
 // @f4 0x141a56640  Havok/script/vm/virtualmachine/lua_impl.inl:152
-void hkbInternal_hksi_lua_type();
+void hkbInternal_hksi_lua_type(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_type(void)
+void hkbInternal_lua_type(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_type();
-    return;
+    hkbInternal_hksi_lua_type(s, index);
 }
 
 // @f4 0x141a56650  Havok/script/vm/virtualmachine/lua_impl.inl:1476
@@ -12713,8 +12655,7 @@ void hkbInternal_hks_GarbageCollector_markUserdata_resume(uint64_t self,uint64_t
   frame28[1] = *resumeState;
   frame28[2] = resumeState[1];
   frame28[0] = 0;
-  hkbInternal_hks_GarbageCollector_markUserdata_common((uint64_t)(self), (uint64_t)(frame28[2]), (uint64_t)(frame28), (uint64_t)(depthCount));
-  return;
+  hkbInternal_hks_GarbageCollector_markUserdata_common(self, frame28[2], (uint64_t)(frame28), depthCount);
 }
 
 // @f4 0x141a57000  Havok/script/vm/virtualmachine/compiler/Preprocessor.h:407

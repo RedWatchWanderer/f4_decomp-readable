@@ -10,9 +10,6 @@
 #include "Setting.h"
 #include "shared/BGSLoadFormData.h"
 #include "shared/BGSSaveLoadBuffer.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/FactoryCreator.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
@@ -30,6 +27,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "BSTSingletonSDM.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14108a530  game/ai/combat/CombatObject.cpp:19
 namespace ns_CombatObjectBase_dtor {
@@ -49,9 +47,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatObjectBase_GenerateClassType(const char* apClassName)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apClassName, 0, 0);
+    return uicrc;
 }
 
 // @f4 0x14108a580  bscore/BSTScatterTable.h:342
@@ -624,9 +622,9 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
 {
     UInt64NiPointerCombatObjectBaseEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -638,6 +636,14 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
 
 // @f4 0x14108ae50  game/ai/combat/CombatObject.h:80
 namespace ns_CombatObjectSaveLoadManager_GetObjectA {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // Game/AI/Combat/CombatObject.cpp
 
 namespace BSCRC32
@@ -658,7 +664,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const throw()
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -801,6 +807,14 @@ CombatObjectBase* CombatObjectSaveLoadManager::GetObjectA(unsigned __int64 auiCo
 
 // @f4 0x14108af00  game/ai/combat/CombatObject.h:81
 namespace ns_CombatObjectSaveLoadManager_HasObject {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x14108af00
 // Game/AI/Combat/CombatObject.cpp
 
@@ -822,7 +836,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -1148,6 +1162,14 @@ CombatObject *CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGa
 
 // @f4 0x14108b310  game/ai/combat/CombatObject.cpp:64
 namespace ns_CombatObjectT_Load_CombatSharedObject_CombatObjectSharedSaveLoadManager {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 void GenerateCRC(unsigned int &uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -1627,6 +1649,14 @@ CombatObject *CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGa
 
 // @f4 0x14108b720  game/ai/combat/CombatObject.cpp:111
 namespace ns_CombatObjectT_LoadPointer_CombatSharedObject_CombatObjectSharedSaveLoadManager {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 void GenerateCRC(unsigned int &uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -1866,139 +1896,13 @@ CombatSharedObject *CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoad
 }   // namespace ns_CombatObjectT_LoadPointer_CombatSharedObject_CombatObjectSharedSaveLoadManager
 
 // @f4 0x14108b860  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_CombatObjectBase {
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;         // 00
-    unsigned int uiSize;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* pTerminator;        // 10
-};
-
-bool BSTScatterTableKernel_QContainsKey_CombatObjectBase(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_CombatObjectBase
+template bool BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableKernel::QContainsKey(const BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x14108b8d0  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatObjectBase {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-
-struct BSTScatterTableBase {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    ScatterEntry* pTerminator;
-    uint8_t pad18[8];
-    ScatterEntry* pTable;
-
-    __forceinline ScatterEntry* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (pTable) {
-            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterTableContains(BSTScatterTableBase* table, const uint64_t& aKey)
-{
-    return table->find(aKey) ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_CombatObjectBase
+template bool BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableBase::QContainsKeyImpl(const unsigned __int64&) const;
 
 // @f4 0x14108b9c0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase {
-
-struct BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries, uint32_t hash, BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_uint64_CombatObjectBase(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* entries = static_cast<BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_unsigned___int64_NiPointer_CombatObjectBase* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint64_CombatObjectBase
+template void BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableBase::Rehash();
 
 // @f4 0x14108bad0  game/ai/combat/CombatObject.cpp:40
 namespace ns_CombatObjectT_Save_CombatFormObject {
@@ -2623,42 +2527,7 @@ void CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSav
 }   // namespace ns_CombatObjectT_SavePointer_CombatSharedObject
 
 // @f4 0x14108c030  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint64_CombatObjectBase(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned __int64, NiPointer<CombatObjectBase>>::TableEntry*);
 
 // @f4 0x14108c180  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableHeapAllocator {
@@ -2709,10 +2578,9 @@ void BSCRC32_GenerateCRC_uint64(void*, void*, int);
 
 void CombatObjectSaveLoadManager::SetObject(void* auiCombatObjectID, CombatObjectBase* apArg3)
 {
-    void* tmp;
     int tmp2;
     int8_t tmp3;
-    tmp = apArg3;
+    void* tmp = apArg3;
     if (0 != apArg3)
     {
         _InterlockedIncrement((long*)&apArg3->m_uiRefCount);

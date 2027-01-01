@@ -32,7 +32,7 @@ extern uint64_t NiAnimationKey_ms_inserts_14;
 uint32_t NiBezRotKey_RegisterLoader()
 {
     const uint8_t value1 = bRegistered_NiBezRotKey;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         return 0;
     }
     bRegistered_NiBezRotKey = 1;
@@ -82,7 +82,7 @@ void NiBezRotKey_SaveToStream(void* stream, Entry36* pkKeys, uint32_t uiNumKeys)
 }
 
 // @f4 0x141c4c8a0  gamebryo/corelibs/nianimation/NiBezRotKey.cpp:49
-// Same code as 0x1402a2c30 (matched). Original name unknown.
+// Same code as 0x1402a2c30 (matched). Original: NiBezRotKey::Copy
 struct LocalS { uint32_t f0,f1,f2,f3,f4,f5,f6,f7,f8; };
 void NiBezRotKey_Copy(LocalS* pkNewKey, LocalS* pkOrigKey)
 {

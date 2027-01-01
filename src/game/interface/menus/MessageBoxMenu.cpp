@@ -592,15 +592,13 @@ void* GetMenuModeMenuNames()
         atexit_atonexit(atexit_anonymous_namespace_GetMenuModeMenuNames_UseMenuModeIfOpenA_S);
     }
     if (*(uint32_t*)&UseMenuModeIfOpenA_S_iSize == 0) {
-        void* name;
-        uint32_t index;
         void* functor[2];
         void* base;
 
-        name = InterfaceStrings_QBarterMenu();
+        void* name = InterfaceStrings_QBarterMenu();
         functor[0] = vftable;
         functor[1] = &UseMenuModeIfOpenA_S;
-        index = BSTArrayBase_AddUninitialized(&UseMenuModeIfOpenA_S_iSize, functor, UseMenuModeIfOpenA_S_iAllocSize, 8);
+        uint32_t index = BSTArrayBase_AddUninitialized(&UseMenuModeIfOpenA_S_iSize, functor, UseMenuModeIfOpenA_S_iAllocSize, 8);
         functor[0] = (void*)&BSTArrayBase_IAllocatorFunctor_vftable;
         if (index != 0xffffffff) {
             base = (uint8_t*)*(void**)&UseMenuModeIfOpenA_S + (uint64_t)index * 8;
@@ -1402,7 +1400,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MessageBoxMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: MessageBoxMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MessageBoxMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1463,7 +1461,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142ace8c0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1530,7 +1528,7 @@ void init_g_MessageBoxMenuFactory()
 // @f4 0x142bf51d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1545,7 +1543,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf5230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxMenu()
 {
@@ -1554,7 +1552,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MessageBoxM
 
 // @f4 0x142bf5240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MessageBoxMenu()
 {

@@ -142,10 +142,8 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 uint64_t ReferenceEffect_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ReferenceEffect_vftable);
-    const uint32_t value2 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value2;
-    const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value4;
+    *reinterpret_cast<uint32_t*>(self + 0x38) = BSUntypedPointerHandle_21_5_hNull;
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = BSUntypedPointerHandle_21_5_hNull;
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x30);
     if (value6 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x30) = 0;
@@ -205,13 +203,11 @@ extern char* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool ReferenceEffect_InitializeBipedAnimHitEffect(char* apEffect)
 {
-    char* value1 = *reinterpret_cast<char**>(apEffect);
     *reinterpret_cast<uint32_t*>((apEffect + 0x10)) = 0xBF800000;
     *((apEffect + 0x41)) = 1;
     uint8_t result2 = (*reinterpret_cast<uint8_t (***)(char*)>(apEffect))[58](apEffect);
     if (result2 != 0) {
-        char* value3 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
-        ProcessLists_AddTempEffect(value3, apEffect);
+        ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apEffect);
         return true;
     }
     return false;
@@ -1627,7 +1623,7 @@ void init_bhkConvert_vHk2BSScaleSC_ReferenceEffect()
 // @f4 0x142bd5ce0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1642,7 +1638,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5d40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEffect()
 {
@@ -1651,7 +1647,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ReferenceEf
 
 // @f4 0x142bd5d50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect()
 {
@@ -1659,7 +1655,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Refer
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_ReferenceEffect
 
 // @f4 0x142bd5d60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEffect()
 {
@@ -1667,7 +1663,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ReferenceEff
 
 // @f4 0x142bd5d70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffect()
 {
@@ -1676,7 +1672,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_ReferenceEffec
 
 // @f4 0x142bd5d80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 {
@@ -1685,7 +1681,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ReferenceEffect()
 
 // @f4 0x142bd5d90
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ReferenceEffect;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);

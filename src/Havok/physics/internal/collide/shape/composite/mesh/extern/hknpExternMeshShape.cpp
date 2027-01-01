@@ -364,11 +364,11 @@ void hknpExternMeshShape_castRayImpl(hknpExternMeshShape* apThis, hknpCollisionQ
     emsQuery.m_targetShape = apThis;
     hknpExternMeshShapeData* bvData = apThis->m_boundingVolumeData;
     emsQuery.m_targetShapeInfo = targetShapeInfo;
-    void* value2 = queryContext->m_shapeTagCodec;
+    void* shapeTagCodec = queryContext->m_shapeTagCodec;
     emsQuery.m_targetShapeFilterData = targetShapeFilterData;
     emsQuery.m_query = query;
     emsQuery.m_queryContext = queryContext;
-    emsQuery.m_shapeTagCodec = value2;
+    emsQuery.m_shapeTagCodec = shapeTagCodec;
     emsQuery.m_collector = collector;
     __m128 value3 = _mm_cmple_ps(bvData->m_simdTree_m_nodes_m_data->m70, bvData->m_simdTree_m_nodes_m_data->m80);
     if (_mm_movemask_ps(value3) != 0)
@@ -1362,7 +1362,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -1371,14 +1371,14 @@ struct Ray {
 struct hkcdTreeQueries_AabbCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     __m128 m_halfExtent;
     uint32_t pad50;
 };
 
 // Allocates a LIFO-backed traversal stack and runs an AABB cast tree query.
 // src: PC_PDB_2019 0x141661650
-void hkcdTreeQueries_aabbCast(const void* tree, const Ray& ray, const __m128& halfExtents, void* query) {
+void hkcdTreeQueries_aabbCast(const void* tree, const hkcdRay& ray, const __m128& halfExtents, void* query) {
     hkcdTreeQueries_AabbCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -1394,7 +1394,6 @@ void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
 void hkcdSimdTree_aabbOverlaps_hkArray_hkContainerHeapAllocator_TransposedAabb(void)
 {
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hkArray();
-    return;
 }
 
 // @f4 0x1416617c0  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
@@ -1441,7 +1440,6 @@ void hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
 void hkcdSimdTree_aabbOverlaps_hknpCollisionQueryCollector_TransposedAabb(void)
 {
     hkcdSimdTreeUtils_aabbOverlaps_Trampoline_hknpCollisionQueryCollector();
-    return;
 }
 
 // @f4 0x141661830  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:1177
@@ -2848,7 +2846,7 @@ namespace hkcdSimdTreeUtils {
     struct CompactAndCount_SSE42 {
         static __forceinline int compactAndCount(const hkVector4fComparison& mask, const hkIntVector& vals, hkIntVector& valsOut) {
             int m = mask.getMask();
-            int cnt = (int)_mm_popcnt_u32((unsigned int)m);
+            int cnt = _mm_popcnt_u32((unsigned int)m);
             valsOut.m_quad = _mm_shuffle_epi8(vals.m_quad, hkcdSimdTreeUtils_CompactAndCount_SSE_Base_g_compactVectorTable[m]);
             return cnt;
         }
@@ -6795,7 +6793,6 @@ struct LeafInfo
     unsigned long long qword20;  // 0x20
     unsigned int int28;          // 0x28
     void* ptr30;                 // 0x30
-
 };
 
 struct AabbInfo
@@ -6904,7 +6901,7 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
         aabbInfo.qword10 = (unsigned long long)s->m_targetShapeInfo->m_body;
         aabbInfo.qword18 = (unsigned long long)s->m_targetShapeInfo->m_rootShape;
         aabbInfo.qword20 = (unsigned long long)s->m_targetShape;
-        aabbInfo.int28 = (unsigned int)leafKey;
+        aabbInfo.int28 = leafKey;
         aabbInfo.ptr30 = zero;
 
         if (cb->v05((int)(unsigned long long)zero + 5, true, info, aabbInfo))
@@ -7442,7 +7439,6 @@ struct LeafInfo
     unsigned long long qword20;  // 0x20
     unsigned int int28;          // 0x28
     void* ptr30;                 // 0x30
-
 };
 
 struct AabbInfo
@@ -7550,7 +7546,7 @@ unsigned int sum = (unsigned int)s->m_targetShape->m_numShapeKeyBits + (unsigned
         aabbInfo.qword10 = (unsigned long long)s->m_targetShapeInfo->m_body;
         aabbInfo.qword18 = (unsigned long long)s->m_targetShapeInfo->m_rootShape;
         aabbInfo.qword20 = (unsigned long long)s->m_targetShape;
-        aabbInfo.int28 = (unsigned int)leafKey;
+        aabbInfo.int28 = leafKey;
         aabbInfo.ptr30 = zero;
 
         if (cb->v05((int)(unsigned long long)zero + 5, true, info, aabbInfo))
@@ -11946,7 +11942,7 @@ struct hkLocalArray {
     }
 };
 
-struct Ray {
+struct hkcdRay {
     __m128 m_origin;
     __m128 m_direction;
     __m128 m_invDirection;
@@ -11955,13 +11951,13 @@ struct Ray {
 struct hkcdTreeQueries_RayCastWrapperExternal {
     void* m_query;
     uint64_t pad08;
-    Ray m_ray;
+    hkcdRay m_ray;
     uint32_t pad40;
 };
 
 // Allocates a LIFO-backed traversal stack and runs a ray cast tree query.
 // src: PC_PDB_2019 0x141684850
-void hkcdTreeQueries_rayCast(const void* tree, const Ray& ray, void* query) {
+void hkcdTreeQueries_rayCast(const void* tree, const hkcdRay& ray, void* query) {
     hkcdTreeQueries_RayCastWrapperExternal masterQuery;
     masterQuery.m_query = query;
     masterQuery.m_ray = ray;
@@ -17713,17 +17709,14 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpExternMeshShapeBuildContext_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x58);
 }
 }   // namespace ns_hknpExternMeshShapeBuildContext_operator_new
 
 // @f4 0x14168ddf0  Havok/physics/internal/collide/shape/composite/mesh/extern/hknpExternMeshShapeInternals.h:45
 namespace ns_hknpExternMeshShapeData_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -17758,13 +17751,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdSimdTree_BuildContext_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
-  return;
 }
 }   // namespace ns_hkcdSimdTree_BuildContext_operator_delete
 
@@ -17775,13 +17767,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
-  return;
 }
 }   // namespace ns_hkcdDynamicTree_Tree_SAHBin_operator_delete_DynamicStorage32
 
@@ -18440,9 +18431,9 @@ void hkArrayUtil_reserve(void*, void*, hkArrayBase_hkcdDynamicTree_CodecRawUint*
 
 void* hkArrayBase_hkcdDynamicTree_CodecRawUint_reserve(hkArrayBase_hkcdDynamicTree_CodecRawUint* apArg1, hkResult* apArg2, void* alloc, int n)
 {
-    if (((int)(apArg1->m_capacityAndFlags & 0x3fffffff)) < n)
+    if ((apArg1->m_capacityAndFlags & 0x3fffffff) < n)
     {
-        hkArrayUtil_reserve(apArg2, alloc, apArg1, (n < ((int)((apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff))) ? (apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff) : n), 0x30);
+        hkArrayUtil_reserve(apArg2, alloc, apArg1, (n < ((apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff)) ? (apArg1->m_capacityAndFlags & 0x3fffffff) + (apArg1->m_capacityAndFlags & 0x3fffffff) : n), 0x30);
         return apArg2;
     }
     apArg2->m_enum = 0;
@@ -19169,9 +19160,9 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
     uint64_t l38[6];
     uint32_t t0;
     uint32_t t1;
-    if ((*(uint32_t*)(self + 0x20) != 0)) {
+    if (*(uint32_t*)(self + 0x20) != 0) {
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
-        *(uint64_t*)(l38) = (uint64_t)0;
+        *l38 = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l38 + 0x10) = 0;
         *(uint64_t*)((uint8_t*)l38 + 0x1c) = (uint64_t)0;
         *(uint32_t*)((uint8_t*)l38 + 0x18) = 0;
@@ -19184,8 +19175,8 @@ void hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32_compactIndices(uint8_
         *(uint32_t*)(self + 0x10) = t0;
         *(uint32_t*)((uint8_t*)l38 + 0x8) = 0;
         *(uint32_t*)(self + 0x20) = 1;
-        if (((int32_t)t1 >= 0)) {
-            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*(uint64_t*)(l38)), (((t1 & 0x3fffffff) + ((t1 & 0x3fffffff) * 2)) * 16));
+        if ((int32_t)t1 >= 0) {
+            ((hkMemoryAllocator *)hkContainerHeapAllocator_s_alloc)->bufFree((void *)(*l38), (((t1 & 0x3fffffff) + ((t1 & 0x3fffffff) * 2)) * 16));
         }
     }
 }
@@ -19201,13 +19192,10 @@ extern void hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap(v
 
 void hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint(DynamicStorage* self,DynamicStorage* other)
 {
-  uint32_t value1;
-
   hkArray_hkcdDynamicTree_CodecRawUint_hkContainerHeapAllocator_swap();
-  value1 = self->m_firstFree;
+  uint32_t oldFirstFree = self->m_firstFree;
   self->m_firstFree = other->m_firstFree;
-  other->m_firstFree = value1;
-  return;
+  other->m_firstFree = oldFirstFree;
 }
 }   // namespace ns_hkcdDynamicTree_DynamicStorage_exchange_CodecRawUint
 
@@ -19388,8 +19376,10 @@ void hkcdSimdTree::BuildContext::onBuildHierarchy(bool multithreaded, int numBra
 
 // @f4 0x141690030  Havok/geometry/internal/datastructures/simdtree/hkcdSimdTree.inl:479
 // src: reasoned
-struct Boxes4 {
+struct hkcdSimdTree {
+struct TransposedAabb {
     __m128 m_lx, m_hx, m_ly, m_hy, m_lz, m_hz;  // src: reasoned
+};
 };
 
 // src: reasoned
@@ -19398,7 +19388,7 @@ struct Mask4 {
 };
 
 // src: reasoned
-Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const Boxes4& a, const Boxes4& b) {
+Mask4 hkcdSimdTreeUtils_overlaps_aabb_1v4(const hkcdSimdTree::TransposedAabb& a, const hkcdSimdTree::TransposedAabb& b) {
     __m128 cx = _mm_and_ps(_mm_cmple_ps(a.m_lx,b.m_hx), _mm_cmple_ps(b.m_lx,a.m_hx));
     __m128 cy = _mm_and_ps(_mm_cmple_ps(a.m_ly,b.m_hy), _mm_cmpge_ps(a.m_hy,b.m_ly));
     __m128 cz = _mm_and_ps(_mm_cmple_ps(a.m_lz,b.m_hz), _mm_cmpge_ps(a.m_hz,b.m_lz));
@@ -23773,45 +23763,25 @@ extern "C" void hkArray_hkcdSimdTree_Node_hkContainerHeapAllocator_swap(hkArray_
 uint64_t hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint(uint64_t, uint64_t, uint64_t);
 
 int64_t hkcdDynamicTree_DynamicStorage_tryAllocateNode_CodecRawUint(int64_t *self,int *res)
-
 {
-
   int value1;
-
-  int64_t value2;
-
   int *codecRawUint;
 
   uint8_t auStackX_8 [8];
-
   if ((int)self[2] == 0) {
-
     codecRawUint = (int *)hkcdDynamicTree_DynamicStorage_reserveNodes_CodecRawUint((uint64_t)(self),(uint64_t)(auStackX_8),(uint64_t)(1));
-
     value1 = *codecRawUint;
-
     *res = value1;
-
     if (value1 != 0) {
-
       return 0;
-
     }
-
   }
-
   else {
-
     *res = 0;
-
   }
-
-  value2 = self[2];
-
+  int64_t value2 = self[2];
   *(uint32_t *)(self + 2) = *(uint32_t *)(*self + (int64_t)(int)value2 * 0x30);
-
   return (int64_t)(int)value2;
-
 }
 
 // @f4 0x141696eb0  Havok/common/base/container/array/hkarray.h:350

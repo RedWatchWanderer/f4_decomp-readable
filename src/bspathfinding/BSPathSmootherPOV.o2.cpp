@@ -637,10 +637,10 @@ uint64_t BSTArray_ConstructItems_BSPathSmootherPOVLink(uint64_t, uint32_t, uint3
 
 uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x60));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x60));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_BSPathSmootherPOVLink(self, iindex, 1, aValue);
     }
     return iindex;

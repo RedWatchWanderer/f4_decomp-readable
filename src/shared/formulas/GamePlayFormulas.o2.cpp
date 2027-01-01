@@ -229,9 +229,9 @@ extern "C" float GamePlayFormulas_GetActorWalkSpeed();
 
 float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorWalkSpeed();
+    float flySpeed = GamePlayFormulas_GetActorWalkSpeed();
     float factor = fMoveFlyWalkMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663dd0  shared/formulas/GamePlayFormulas.cpp:708
@@ -241,9 +241,9 @@ extern "C" float GamePlayFormulas_GetActorRunSpeed();
 
 float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorRunSpeed();
+    float flySpeed = GamePlayFormulas_GetActorRunSpeed();
     float factor = fMoveFlyRunMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663e00  shared/formulas/GamePlayFormulas.cpp:584
@@ -334,11 +334,11 @@ namespace GamePlayFormulas { float GetRepairedCondition(int, float, float, int*)
 float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afCondition1, float afCondition2, int* apiMinSkillNeeded)
 {
     float fSkill = (float)aiRepairSkill;
-    afCondition2 = afCondition2 * 0.1f;
-    afCondition1 = afCondition1 * 0.1f;
+    afCondition2 *= 0.1f;
+    afCondition1 *= 0.1f;
     float fskillFactor = (fRepairMax_uValue_str - fRepairMin_uValue_str) * fSkill * 0.01f;
     float lo = !(afCondition1 >= afCondition2) ? afCondition1 : afCondition2;
-    lo = lo * fRepairScavengeMult_uValue_str;
+    lo *= fRepairScavengeMult_uValue_str;
     float range = fRepairSkillMax_uValue_str - fRepairSkillBase_uValue_str;
     float fskillCap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
     float fbestCondition = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
@@ -475,11 +475,10 @@ void BGSEntryPoint_HandleEntryPoint(void* unused, void* object, float* outValue)
 
 float GamePlayFormulas_SwimBreathTime(TESObjectREFR& form)
 {
-    float result;
     TESObjectREFR* target = 0;
     if (form.cFormType == ACHR_ID)
         target = &form;
-    result = fActorSwimBreathTime_uValue_str;
+    float result = fActorSwimBreathTime_uValue_str;
 
     if (target != 0)
         BGSEntryPoint_HandleEntryPoint(0, target, &result);
@@ -525,9 +524,9 @@ extern "C" float fLockMinChance_uValue_str;
 extern "C" float GamePlayFormulas_GetForceLockChance(float afPlayerPerception, int aiLockLevel)
 {
     float v = fLockSkillMult_uValue_str * afPlayerPerception;
-    v = v + fLockSkillBase_uValue_str;
-    v = v - static_cast<float>(aiLockLevel);
-    v = v * 0.01f;
+    v += fLockSkillBase_uValue_str;
+    v -= static_cast<float>(aiLockLevel);
+    v *= 0.01f;
     if (v >= fLockMaxChance_uValue_str) {
         v = fLockMaxChance_uValue_str;
     }
@@ -778,18 +777,18 @@ extern float fPartialPickVeryHard_uValue_str;  // fPartialPickVeryHard
 float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int auiLockLevel)
 {
     float v2 = fLockpickSkillPartialPickMult_uValue_str * afPlayerSkill;
-    float v4 = v2 + fLockpickSkillPartialPickBase_uValue_str;
+    float fpartialPickSkillFactor = v2 + fLockpickSkillPartialPickBase_uValue_str;
     float f = 0.0f;
     if (auiLockLevel != 0)
     {
         switch (auiLockLevel)
         {
         case 1:
-            return fPartialPickAverage_uValue_str * v4;
+            return fPartialPickAverage_uValue_str * fpartialPickSkillFactor;
         case 2:
-            return fPartialPickHard_uValue_str * v4;
+            return fPartialPickHard_uValue_str * fpartialPickSkillFactor;
         case 3:
-            return fPartialPickVeryHard_uValue_str * v4;
+            return fPartialPickVeryHard_uValue_str * fpartialPickSkillFactor;
         default:
             break;
         }
@@ -798,7 +797,7 @@ float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int aui
     {
         f = fPartialPickEasy_uValue_str;
     }
-    return f * v4;
+    return f * fpartialPickSkillFactor;
 }
 
 // @f4 0x140664f20  shared/formulas/GamePlayFormulas.cpp:1507
@@ -1301,7 +1300,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_G
 // @f4 0x142a29820  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1528,7 +1527,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Gam
 
 // @f4 0x142b9e210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFormulas()
 {
@@ -1537,7 +1536,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GamePlayFor
 
 // @f4 0x142b9e220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayFormulas()
 {
@@ -1546,7 +1545,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GamePlayForm
 
 // @f4 0x142b9e230
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas()
 {
@@ -1555,7 +1554,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_GamePlayFormulas(
 
 // @f4 0x142b9e240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas()
 {
@@ -1564,7 +1563,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_GamePlayFormulas(
 
 // @f4 0x142b9e250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormulas()
 {
@@ -1573,7 +1572,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_GamePlayFormu
 
 // @f4 0x142b9e260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_GamePlayFormulas()
 {

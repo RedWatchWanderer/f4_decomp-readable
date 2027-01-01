@@ -652,8 +652,8 @@ struct Object
 
 void Scaleform_HeapMH_BinNodeMH_SetNext(Object* apThis, unsigned __int64 auiArg1)
 {
-	apThis->Next = apThis->Next & 0xf;
-	apThis->Next = apThis->Next | auiArg1;
+	apThis->Next &= 0xf;
+	apThis->Next |= auiArg1;
 }
 
 // @f4 0x14241d380  Scaleform/kernel/heapmh/HeapMH_FreeBin.h:95

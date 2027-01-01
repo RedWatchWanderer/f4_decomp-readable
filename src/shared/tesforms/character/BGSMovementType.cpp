@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/BGSMovementType in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -9,8 +10,6 @@
 #include <stddef.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ChainTarget.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
@@ -23,6 +22,8 @@
 #include "BSFixedString.h"
 #include "layout/BSFixedString.h"
 #include "layout/BSTScatterTableKernel_BSFixedString_BGSMovementType.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 #include "MemoryManager.h"
 
 // @f4 0x14056c7c0  shared/tesforms/character/BGSMovementType.cpp:48
@@ -418,6 +419,8 @@ bool BGSMovementType::Load(TESFile* apFile)
 
 // @f4 0x14056cc20  shared/tesforms/character/BGSMovementType.cpp:144
 namespace ns_BGSMovementType_InitItemImpl {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -849,305 +852,32 @@ BGSMovementType* BGSMovementType::GetDefaultMovementType(BaseMoveType aeType) {
 }
 
 // @f4 0x14056d040  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType {
-// BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (ctor/dtor names)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-    const char* pData;
-};
-
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
-{
-    BSFixedString Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove keyed by BSFixedString: finds the key in its bucket chain, unlinks and destroys the entry)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* apTable, uint32_t auiHashValue, const BSFixedString* arKey)
-{
-    bool bresult = false;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* previous = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    bresult = true;
-                    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (previous)
-                            previous->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                    } else {
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!bresult && pentry != table->sentinel);
-        }
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14056d140  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType {
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
-{
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pTerminator;
-};
-
-bool BSTScatterTableKernel_GetAt_BGSMovementType(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* apTable, uint32_t auiHashValue, layout::BSFixedString* aKey, uint64_t* aValue)
-{
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* found = NULL;
-    if (apTable != NULL)
-    {
-        uint64_t slot = (uint64_t)(table->uiSize - 1) & auiHashValue;
-        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* node = &apTable[slot];
-        if (node != NULL && node->pNext != NULL)
-        {
-            layout::BSStringPool_Entry* searchKey = aKey->pData;
-            do
-            {
-                if (node->Key == reinterpret_cast<uint64_t>(searchKey))
-                {
-                    found = node;
-                    break;
-                }
-                node = node->pNext;
-            } while (node != NULL && node != table->pTerminator);
-        }
-    }
-    bool result = (found != NULL);
-    if (result)
-        *aValue = found->Value;
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, const BSFixedString&, BGSMovementType*&) const;
 
 // @f4 0x14056d1b0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSMovementType {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-void BSFixedString_dtor(Slot* slot);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BGSMovementType(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedString_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSMovementType
+class BGSMovementType;
+template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::KillTable(void (&)(const BSFixedString&, BGSMovementType* const&), bool);
 
 // @f4 0x14056d270  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor {
-// BSFixedString: a pooled engine string, one pointer wide; the copy constructor is bound by name.
-class BSFixedString
-{
-public:
-	BSFixedString(const BSFixedString& a_other) throw();
-
-	const char* pData;
-};
-
-// One slot of a scatter table keyed by an engine string: key, value, next in chain (the sentinel ends a chain,
-// null marks a free slot).
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
-{
-	BSFixedString Key;           // 00
-	void* Value;                 // 08
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pNext;     // 10
-
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr(const BSFixedString& a_key, void* const& a_value, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_next) :
-		Key(a_key), Value(a_value), pNext(a_next)
-	{
-	}
-};
-
-// CRC-32 of a 64-bit value into a_result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned long long a_value, unsigned int a_seed);
-
-// Builds an entry in place (null-tested) from its next link, key and value.
-void BSTScatterTableKernel_ConstructEntry_BGSMovementType(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_entry, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_next, const BSFixedString& a_key, void* const& a_value);
-
-struct ScatterTable
-{
-	uint32_t unk00;                // 00
-	uint32_t m_size;               // 04
-	uint32_t m_free;               // 08
-	uint32_t m_lastFree;           // 0C
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* m_eolPtr;   // 10
-
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* BSTScatterTableKernel_GetNewEntry_BGSMovementType(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_entries);
-
-	// The entry holding the key in the chain that starts at a_start, or null.
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* Find(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_start, const BSFixedString& a_key) const
-	{
-		BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* iter = a_start;
-		do {
-			if (iter->Key.pData == a_key.pData) {
-				return iter;
-			}
-			iter = iter->pNext;
-		} while (iter != m_eolPtr);
-		return 0;
-	}
-	bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_entries, unsigned int a_hash, const BSFixedString& a_key, void* const& a_value);
-};
-
-// Inserts or overwrites the value for a key whose hash is given; moves an entry that sits outside its own chain.
-bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* a_entries, unsigned int auiHashValue, const BSFixedString& aKey, void* const& aValue)
-{
-	bool inserted = false;
-	if (a_entries) {
-		BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* entry = &a_entries[auiHashValue & (m_size - 1)];
-		if (!entry->pNext) {
-			new (entry) BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr(aKey, aValue, m_eolPtr);
-			--m_free;
-			inserted = true;
-		} else {
-			BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* found = Find(entry, aKey);
-			if (found) {
-				found->Value = aValue;
-				inserted = true;
-			} else {
-				BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSMovementType(a_entries);
-				if (freeEntry) {
-					unsigned int hash;
-					BSCRC32_GenerateCRC_uint64(&hash, (unsigned long long)entry->Key.pData, 0);
-					BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* home = &a_entries[hash & (m_size - 1)];
-					if (entry == home) {
-						BSTScatterTableKernel_ConstructEntry_BGSMovementType(freeEntry, entry->pNext, aKey, aValue);
-						entry->pNext = freeEntry;
-					} else {
-						BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* prev = home;
-						while (prev->pNext != entry) {
-							prev = prev->pNext;
-						}
-						memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr), entry, sizeof(BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr));
-						prev->pNext = freeEntry;
-						BSTScatterTableKernel_ConstructEntry_BGSMovementType(entry, m_eolPtr, aKey, aValue);
-					}
-					inserted = true;
-				}
-			}
-		}
-	}
-	return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, const BSFixedString&, BGSMovementType* const&, BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14056d3e0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSMovementType(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSMovementType(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableKernel
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::SetAtImpl(const BSFixedString&, BGSMovementType* const&, BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14056d510  bscore/BSTScatterTable.h:1611
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor {
-void BSFixedString_ctor_2(void*, void*, void*);
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor(void* apArg1, void* aKey, void* aValue)
-{
-    BSFixedString_ctor_2(apArg1, aKey, aValue);
-    *(void**)((uint8_t*)apArg1 + 8) = *(void**)(aValue);
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_ctor
+class BGSMovementType;
+template BSTScatterTableDefaultKVStorage<BSFixedString, BGSMovementType*>::BSTScatterTableDefaultKVStorage(const BSFixedString&, BGSMovementType* const&);
 
 // @f4 0x14056d540  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_BGSMovementType {
-
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr
-{
-	BSFixedString Key;
-	void* Value;
-	void* pNext;
-	BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr(void* apA, const BSFixedString& aName, void* const& apB);
-};
-
-BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr::BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr(void* apNext, const BSFixedString& aKey, void* const& aValue) :
-	Key(aKey),
-	Value(aValue),
-	pNext(apNext)
-{
-}
-}   // namespace ns_BSTScatterTableEntry_ctor_BGSMovementType
+class BGSMovementType;
+template BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, BGSMovementType* const&);
 
 // @f4 0x14056d5b0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSMovementType_131_ctor {
@@ -1187,65 +917,8 @@ uint64_t Movement_TypeData_ctor(uint64_t self)
 }
 
 // @f4 0x14056d6b0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSMovementType {
-struct TableEntry
-{
-    void* key;
-    void* value;
-    TableEntry* next;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint8_t unknown010[0x10];
-    TableEntry* pTable;
-};
-
-struct MemoryPool;
-
-void BSTScatterTableKernel_NoOpFunctor_BGSMovementType(TableEntry* entry, void** value);
-void BSFixedString_dtor(TableEntry* entry);
-
-inline void FreeMemory(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
-
-// Releases every used entry, frees the entry block and leaves the table empty.
-void BSTScatterTableBase_dtor_BGSMovementType(BSTScatterTableBase* table)
-{
-    TableEntry* entry = table->pTable;
-    if (entry != NULL)
-    {
-        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
-        {
-            if (entry->next != NULL)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BGSMovementType(entry, &entry->value);
-                entry->next = NULL;
-                BSFixedString_dtor(entry);
-            }
-            ++entry;
-        }
-
-        FreeMemory(table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = NULL;
-        table->uiLastFree = 0;
-    }
-    else
-    {
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSMovementType
+class BGSMovementType;
+template BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14056d7c0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSMovementType_131_dtor {
@@ -1364,30 +1037,12 @@ void* BGSMovementType_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_BGSMovementType_scalar_deleting_dtor
 
 // @f4 0x14056d9f0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMovementType {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSMovementType(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSMovementType
+class BGSMovementType;
+template BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14056da40  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType {
-void BSFixedString_ctor_2(ChainTarget* target, void* key);
-
-// Stores the key, links the target and copies the value the caller points at.
-void BSTScatterTableKernel_ConstructEntry_BGSMovementType(ChainTarget* apEntry, void* apNext, void* aKey, void** aValue)
-{
-    if (apEntry == 0)
-        return;
-    BSFixedString_ctor_2(apEntry, aKey);
-    apEntry->unk08 = *aValue;
-    apEntry->pNext = apNext;
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_BGSMovementType
+class BGSMovementType;
+template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, const BSFixedString&, BGSMovementType* const&);
 
 // @f4 0x14056da90  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMovementType_131_Create {
@@ -1421,96 +1076,16 @@ BGSMovementType* ConcreteFormFactory<BGSMovementType, static_cast<ENUM_FORM_ID>(
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_Create
 
 // @f4 0x14056dae0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMovementType {
-void BSTScatterTableHeapAllocator_Deallocate_BGSMovementType(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSMovementType
+class BGSMovementType;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14056db40  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* BSTScatterTableKernel_GetAt_BGSMovementType_2(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* apTable, uint32_t aHashValue, const BSFixedString* aKey)
-{
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* presult = NULL;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pentry = SlotFor(table, apTable, aHashValue);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSMovementType_2
+class BGSMovementType;
+template const BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x14056dba0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSMovementType(BSTScatterTableBase* map, const BSFixedString* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSMovementType
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::GetAtImpl(const BSFixedString&, BGSMovementType*&) const;
 
 // @f4 0x14056dc40  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormID {
@@ -1541,42 +1116,8 @@ void* ConcreteFormFactory_BGSMovementType_131_GetFormName(ConcreteFormFactory_BG
 }   // namespace ns_ConcreteFormFactory_BGSMovementType_131_GetFormName
 
 // @f4 0x14056dc60  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMovementType {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* BSTScatterTableKernel_GetNewEntry_BGSMovementType(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* apTable)
-{
-    BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_BSFixedString_BGSMovementType_ptr* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSMovementType
+class BGSMovementType;
+template BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*);
 
 // @f4 0x14056dcc0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectCategory {
@@ -1633,64 +1174,20 @@ OBJECT_TYPE GetObjectType(const BGSMovementTypeObjectFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSMovementType_131_91_5_GetObjectType
 
 // @f4 0x14056dcf0  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType {
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (apThis->uiSize - 1)];
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType
+class BGSMovementType;
+template BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::HashToEntry(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int);
 
 // @f4 0x14056dd10  bscore/BSTScatterTable.h:215
-namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2 {
-struct Entry18
-{
-	void* Key;
-	void* Value;
-	void* pNext;
-};
-
-Entry18* BSTScatterTableKernel_HashToEntry_BGSMovementType_2(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* apThis, Entry18* apTable, unsigned int auiHashValue)
-{
-	return &apTable[auiHashValue & (apThis->uiSize - 1)];
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BGSMovementType_2
+class BGSMovementType;
+template const BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int) const;
 
 // @f4 0x14056dd30  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSMovementType(layout::BSTScatterTableKernel_BSFixedString_BGSMovementType* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+class BGSMovementType;
+template unsigned int BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x14056dd40  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BGSMovementType(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+class BGSMovementType;
+template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::InitializeTable(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*);
 
 // @f4 0x14056dd60  bspathfinding/MovementDefines.h:119
 // src: PDB 1.10.155 name Movement::MaxSpeeds::ModifyAllSpeeds.
@@ -1709,29 +1206,20 @@ void Movement_MaxSpeeds_ModifyAllSpeeds(WeightTable* table, float afMultiplier)
 }
 
 // @f4 0x14056ddc0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSMovementType()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSMovementType
+class BGSMovementType;
+template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::NoOpFunctor(const BSFixedString&, BGSMovementType* const&);
 
 // @f4 0x14056ddd0  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QKey(void* self) { return self; }
+class BGSMovementType;
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, BGSMovementType*>::QKey() const;
 
 // @f4 0x14056dde0  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSMovementType(void* self) { return self; }
+class BGSMovementType;
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14056ddf0  bscore/BSTScatterTable.h:163
-extern void* BSTScatterTableKernel_deadbeef_BGSMovementType;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143713cf8.
-void* BSTScatterTableKernel_QTerminatorAddr_BGSMovementType()
-{
-    return &BSTScatterTableKernel_deadbeef_BGSMovementType;
-}
+class BGSMovementType;
+template BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry* BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14056de00  shared/tesforms/character/BGSMovementType.h:62
 namespace ns_BGSMovementType_QTypeName {
@@ -1750,210 +1238,32 @@ void* BGSMovementType::QTypeName() {
 }   // namespace ns_BGSMovementType_QTypeName
 
 // @f4 0x14056de10  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_BGSMovementType_QValue
+class BGSMovementType;
+template BGSMovementType* const& BSTScatterTableDefaultKVStorage<BSFixedString, BGSMovementType*>::QValue() const;
 
 // @f4 0x14056de20  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSMovementType {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSMovementType(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSMovementType
+class BGSMovementType;
+template BGSMovementType* const& BSTScatterTableEntry<BSFixedString, BGSMovementType*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14056de30  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSMovementType {
-// src: modding community
-// src: reasoned
-// src: reasoned
-// src: reasoned
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-// src: reasoned
-
-// src: modding community
-
-// src: reasoned
-struct WorldCellTertiaryMapTag;
-
-// BSTScatterTable  // src: modding community
-template <typename Key, typename Value, typename Tag>
-struct BSTScatterTable {
-    // src: reasoned
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const Entry* sentinel;
-    uint64_t allocatorTag;
-    Entry* entries;
-
-    // src: reasoned
-    void Grow();
-};
-
-// src: reasoned
-typedef BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag> WorldCellTertiaryScatterTable;
-
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(
-    WorldCellTertiaryScatterTable* table,
-    WorldCellTertiaryScatterTable::Entry* entries,
-    uint32_t hash,
-    WorldCellTertiaryScatterTable::Entry* sourceEntry);
-
-// BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag>::Grow  // src: reasoned
-template <>
-void BSTScatterTable<uint64_t, uint64_t, WorldCellTertiaryMapTag>::Grow() {
-    uint32_t oldCapacity = capacity;
-    Entry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    Entry* newEntries = static_cast<Entry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        Entry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->pNext = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        Entry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSMovementType
+class BGSMovementType;
+template void BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::Rehash();
 
 // @f4 0x14056df40  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSMovementType {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* unk20;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSMovementType(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->unk20, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSMovementType
+class BGSMovementType;
+template bool BSTHashMap<BSFixedString, BGSMovementType*>::MapBase::Remove(const BSFixedString&);
 
 // @f4 0x14056df90  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSMovementType {
-// Removes a key from the chain of its bucket in a scatter table, for callers that do not want the removed key and
-// value back; returns whether the key was there.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-// A BSTScatterTable keyed by 32-bit values; a private stand-in until include/ has the type.
-class ScatterTable
-{
-public:
-    struct Pair
-    {
-        uint32_t key;
-        uint64_t value;
-    };
-
-    struct Entry
-    {
-        Pair pair;
-        Entry* pNext;
-    };
-
-    // The last argument receives the removed key and value (this callee does not fill it).
-    bool BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(Entry* table, uint32_t hash, const uint32_t& key, Pair& removed);
-    bool BSTScatterTableKernel_Remove_BGSMovementType(Entry* table, uint32_t hash, const uint32_t& key);
-};
-
-bool ScatterTable::BSTScatterTableKernel_Remove_BGSMovementType(Entry* apTable, uint32_t auiHashValue, const uint32_t& aKey)
-{
-    Pair functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSMovementType
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::Remove(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, const BSFixedString&);
 
 // @f4 0x14056dfb0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType {
-struct BSTScatterTableBase
-{
-    void* header[4];
-    void* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
-
-// src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
-{
-    unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSMovementType(table, table->pTable, hash, aKey, &inserted);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSMovementType
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::RemoveImpl(const BSFixedString&);
 
 // @f4 0x14056e010  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSMovementType(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -1985,23 +1295,12 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_BSTScatterTableHe
     }
     return inserted;
 }
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableEntry*);
 
 // @f4 0x14056e160  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSMovementType(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BGSMovementType_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSMovementType(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BGSMovementType_BSTScatterTableHeapAllocator
+class BGSMovementType;
+template bool BSTDefaultScatterTable<BSFixedString, BGSMovementType*>::TableBase::SetAtImpl(const BSFixedString&, BGSMovementType* const&);
 
 // @f4 0x1429d3cf0  shared/tesforms/character/BGSMovementType.cpp:44
 namespace ns_init_BGSMovementType_MovementTypeMap {
@@ -2088,7 +1387,7 @@ void init_sMovementTypeFactory()
 
 // @f4 0x142b6d470
 namespace ns_atexit_BGSMovementType_MovementTypeMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSMovementType::MovementTypeMap'
 
 extern char BGSMovementType_MovementTypeMap_at_8;
 void BSTScatterTableBase_dtor_BGSMovementType(void *object);

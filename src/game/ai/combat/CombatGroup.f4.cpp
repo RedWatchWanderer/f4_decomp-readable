@@ -78,6 +78,7 @@
 #include "types/CombatGroupDetectionListener.h"
 #include "enums/BSContainer.h"
 #include "enums/PROCESS_TYPE.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141024020  game/ai/combat/CombatGroup.cpp:230
 namespace ns_CombatActor_SaveGame {
@@ -2509,76 +2510,6 @@ public:
 	TESForm* pSpace;    // +0x10
 };
 
-
-template <class T, class Alloc, unsigned int PAGE_SIZE> class BSTObjectArena : public Alloc
-{
-public:
-	struct Page
-	{
-		T cBuffer[PAGE_SIZE];
-		Page* pNext;
-	};
-
-	struct Iterator
-	{
-		Iterator(T* apCurrent, Page* apPage) : pCurrent(apCurrent), pPage(apPage) {}
-
-		T* pCurrent;
-		Page* pPage;
-
-		T& operator*() const { return *pCurrent; }
-		bool operator!=(const Iterator& arRHS) const { return pCurrent != arRHS.pCurrent; }
-		Iterator& operator++()
-		{
-			++pCurrent;
-			if (pCurrent >= (T*)&pPage->pNext)
-			{
-				pPage = pPage->pNext;
-				if (pPage)
-					pCurrent = pPage->cBuffer;
-			}
-			return *this;
-		}
-	};
-
-	BSTObjectArena() :
-		pHead(0),
-		ppTail(&pHead),
-		pCurr(0),
-		pAvail(0),
-		pCurrAddPos(0),
-		pCurrHeadPos(0),
-		Size(0)
-	{
-	}
-	~BSTObjectArena();
-
-	T* GetEnd() const
-	{
-		T* pResult = pCurrAddPos;
-		if (pCurr && pResult >= (T*)&pCurr->pNext && pCurr->pNext)
-			pResult = pCurr->pNext->cBuffer;
-		return pResult;
-	}
-
-	Iterator begin() const
-	{
-		return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-	}
-
-	Iterator end() const
-	{
-		return Iterator(GetEnd(), 0);
-	}
-
-	Page* pHead;       // +0x08
-	Page** ppTail;     // +0x10
-	Page* pCurr;       // +0x18
-	Page* pAvail;   // +0x20
-	T* pCurrAddPos;           // +0x28
-	T* pCurrHeadPos;         // +0x30
-	unsigned int Size;  // +0x38
-};
 
 class Pathing
 {

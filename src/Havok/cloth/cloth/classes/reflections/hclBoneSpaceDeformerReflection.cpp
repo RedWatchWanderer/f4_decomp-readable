@@ -78,7 +78,6 @@ void hclBoneSpaceDeformer_dtor();
 void cleanupLoadedObjecthclBoneSpaceDeformer(void)
 {
     hclBoneSpaceDeformer_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthclBoneSpaceDeformer
 

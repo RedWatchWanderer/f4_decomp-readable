@@ -214,7 +214,6 @@ void BSTriShape_LinkObject();
 void BSDynamicTriShape_LinkObject(void)
 {
     BSTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141bc3130  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:326
@@ -223,7 +222,6 @@ void BSTriShape_RegisterStreamables();
 void BSDynamicTriShape_RegisterStreamables(void)
 {
     BSTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bc3140  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:331
@@ -547,14 +545,14 @@ void* BSDynamicTriShape::LockDynamicDataForRead()
 }   // namespace ns_BSDynamicTriShape_LockDynamicDataForRead
 
 // @f4 0x141bc3490  gamebryo/corelibs/nimain/BSDynamicTriShape.cpp:93
-struct RefCounted
+struct BSDynamicTriShape
 {
     uint8_t unknown000[0x178];
     long DynamicDataAccessSpinLock_OwningThread;
     long DynamicDataAccessSpinLock_uiLockCount;
 };
 
-void BSDynamicTriShape_UnlockDynamicData(RefCounted* object)
+void BSDynamicTriShape_UnlockDynamicData(BSDynamicTriShape* object)
 {
     long count = object->DynamicDataAccessSpinLock_uiLockCount;
     long remaining = count - 1;
@@ -955,12 +953,11 @@ void Holder::BSDynamicTriShape_SetSegmentData(RefObject* apNewSegments)
 namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream {
 namespace DirectX {
 namespace PackedVector {
-
 static inline uint16_t XMConvertFloatToHalf(float Value) {
     uint32_t Result;
     uint32_t IValue = reinterpret_cast<const uint32_t*>(&Value)[0];
     uint32_t Sign = (IValue & 0x80000000U) >> 16U;
-    IValue = IValue & 0x7FFFFFFFU;
+    IValue &= 0x7FFFFFFFU;
 
     if (IValue > 0x47FFEFFFU) {
         Result = 0x7FFFU;
@@ -990,7 +987,6 @@ uint16_t* XMConvertFloatToHalfStream(uint16_t* pOutputStream, size_t OutputStrid
 
     return pOutputStream;
 }
-
 } // namespace PackedVector
 } // namespace DirectX
 }   // namespace ns_DirectX_PackedVector_XMConvertFloatToHalfStream

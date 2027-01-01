@@ -1161,9 +1161,9 @@ void Actor::PreloadPermanentMagic() {
     if (IsPermanentSpell(pspell))
       MagicItem_Preload(pspell);
   }
-  if (TESRace *race = pRace) {
+  if (TESRace *prace = pRace) {
     for (unsigned i = 0;; ++i) {
-      SpellData *data = race->pSpellData;
+      SpellData *data = prace->pSpellData;
       SpellItem *pspell = data ? data->GetSpell(i) : 0;
       if (!pspell)
         break;

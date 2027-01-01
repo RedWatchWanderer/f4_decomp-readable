@@ -19,12 +19,18 @@
 
 // @f4 0x141bd1ca0  gamebryo/corelibs/nimain/NiFogProperty.cpp:29
 namespace ns_NiFogProperty_CreateClone {
-struct CloningProcess;
+struct MemoryManager;
+struct NiCloningProcess;
 struct NiFogProperty;
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 NiFogProperty* NiFogProperty_ctor(void* storage);
-void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
-void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, CloningProcess* process);
+void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
+void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
 
 class NiTimeController;
 class NiExtraDataContainer;
@@ -44,15 +50,19 @@ struct NiFogProperty
     float m_kFarColor_g;
     float m_kFarColor_b;
 
-    NiFogProperty* NiFogProperty_CreateClone(CloningProcess* process);
+    NiFogProperty* NiFogProperty_CreateClone(NiCloningProcess* process);
 };
 
 inline void* AllocateFogProperty()
 {
-    return MemoryManager::Instance().Allocate(sizeof(NiFogProperty), 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFogProperty), 0, false);
 }
 
-NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(CloningProcess* kCloning)
+NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(NiCloningProcess* kCloning)
 {
     if (m_spControllers)
     {
@@ -113,7 +123,7 @@ void NiProperty_CopyMembers();
 void NiFogProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)u28;
+	pkDest->m_uFlags = u28;
 	pkDest->m_fDepth = u2c;
 	pkDest->m_kNearColor_r = u30;
 	pkDest->m_kNearColor_g = u34;
@@ -162,7 +172,6 @@ void NiProperty_LinkObject();
 void NiFogProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bd1e70  gamebryo/corelibs/nimain/NiFogProperty.cpp:83
@@ -171,7 +180,6 @@ void NiProperty_RegisterStreamables();
 void NiFogProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd1e80  gamebryo/corelibs/nimain/NiFogProperty.cpp:88
@@ -227,7 +235,6 @@ void NiFogProperty_CreateObject();
 void CreateNS_NiFogProperty_Create(void)
 {
     NiFogProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -311,7 +318,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiFogProperty>>(NiBinaryStream& os, N
 
 // @f4 0x141bd2130  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -329,7 +336,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiFogProperty(void* va
 
 // @f4 0x141bd2160  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiFogProperty {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -401,21 +408,21 @@ NiFogProperty::NiFogProperty() throw()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiFogProperty {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiFogProperty* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, NiFogProperty* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiFogProperty* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

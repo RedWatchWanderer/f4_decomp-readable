@@ -100,13 +100,13 @@ void* std_vector_cbegin(void* src, void* dst)
 // @f4 0x1425c26b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/FixedVector.h:269
 uint64_t bnet_impl_FixedVector_cend_LegalDocument(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
-        return ((value1 * 0x128) + value2);
+    const uint64_t size = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((size * 0x128) + myfirst);
     }
-    return (((value1 * 0x128) + 0x20) + self);
+    return (((size * 0x128) + 0x20) + self);
 }
 
 // @f4 0x1425c26d0  VC/vector:1032
@@ -407,12 +407,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else
@@ -445,12 +445,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
 {
     if (&_Val < _Mylast && _Myfirst <= &_Val)
     {
-        size_t index = &_Val - _Myfirst;
+        size_t _Idx = &_Val - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_int_bnet_impl_StdAllocator_int_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else

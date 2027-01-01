@@ -269,16 +269,16 @@ uint32_t FileStorage::Read(uint64_t size, const void* buf)
 {
     if (ReadSupported) {
         bool hitEOF = false;
-        uint64_t done = 0;
+        uint64_t bytesRead = 0;
         while (size != 0) {
             if (!FileIsGood || hitEOF)
                 break;
-            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + done, size, &done);
+            uint32_t r = BSSystemFile_DoRead(&TheFile_uiFlags, (const char*)buf + bytesRead, size, &bytesRead);
             TheFile_uiFlags = (TheFile_uiFlags & 0x80000000) | r;
             FileIsGood = r == 0;
-            if (done == 0)
+            if (bytesRead == 0)
                 hitEOF = true;
-            size -= done;
+            size -= bytesRead;
         }
         if (!FileIsGood || hitEOF)
             return BSStorageDefs::FAILED;

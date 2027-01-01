@@ -371,25 +371,22 @@ uint8_t* BSFixedStringCS_QString(uint8_t*);
 uint8_t* BSGFxDisplayObject_CreateChildDisplayObject(uint8_t* a0, uint8_t* a1, uint8_t* a2)
 {
     uint16_t v0;
-    uint8_t* string;
-    uint8_t* string2;
-    uint16_t t2;
     uint64_t t3;
     uint64_t t4;
     bool setDisplayInfo;
     *(uint64_t*)(a0) = (uint64_t)0;
     *(uint32_t*)(a0 + 0x8) = 0;
-    string = BSFixedStringCS_QString((a2 + 0xe8));
-    string2 = BSFixedStringCS_QString((a2 + 0xe0));
-    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), (uint8_t*)(a2 + 0xf8));
-    t2 = *(uint16_t*)(a2 + 0xd4);
-    if (((uint16_t)0x0 != (uint16_t)((uint16_t)t2 & (uint16_t)0xfff))) {
+    uint8_t* string = BSFixedStringCS_QString((a2 + 0xe8));
+    uint8_t* string2 = BSFixedStringCS_QString((a2 + 0xe0));
+    Scaleform_GFx_Value_ObjectInterface_AttachMovie((uint8_t*)*(uint64_t*)(a1), (uint8_t*)*(uint64_t*)(a1 + 0x10), a0, string2, string, (int32_t)*(uint32_t*)(a2 + 0xf0), a2 + 0xf8);
+    uint16_t t2 = *(uint16_t*)(a2 + 0xd4);
+    if ((uint16_t)0x0 != (uint16_t)(t2 & (uint16_t)0xfff)) {
         t3 = *(uint64_t*)(a0 + 0x10);
         t4 = *(uint64_t*)(a0);
         setDisplayInfo = Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo((uint8_t*)t4, (uint8_t*)t3, a2);
         v0 = (uint16_t)setDisplayInfo;
     } else {
-        v0 = (uint16_t)((uint16_t)t2 & (uint16_t)0xfff);
+        v0 = (uint16_t)(t2 & (uint16_t)0xfff);
     }
     return a0;
 }
@@ -453,7 +450,7 @@ void Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(unsigned __int64, unsi
 
 void BSGFxDisplayObject::GotoAndPlayI(unsigned int frame)
 {
-	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, (unsigned int)frame, 0);
+	Scaleform_GFx_Value_ObjectInterface_GotoAndPlay_uint(pObjectInterface, mValue, frame, 0);
 }
 }   // namespace ns_BSGFxDisplayObject_GotoAndPlayI
 
@@ -573,7 +570,7 @@ int BSGFxDisplayObject::SetTextHTML(Object* ptext)
             void* result = BSGFxObject_CreateManagedString(&pObjectInterface, &tmp, ptext);
             Object3* sub = (Object3*)&pObjectInterface;
             unsigned char result2 = Scaleform_GFx_Value_ObjectInterface_SetMember(sub->m0, sub->m10, "htmlText", result, ((sub->m8 & 0x8f) == 0xa));
-            if ((((uint8_t)(tmp.Type >> 6) & 1)) != 0)
+            if (((uint8_t)(tmp.Type >> 6) & 1) != 0)
             {
                 Scaleform_GFx_Value_ObjectInterface_ObjectRelease(tmp.pObjectInterface, &tmp, tmp.mValue);
             }
@@ -615,8 +612,7 @@ float BSGFxDisplayObject_GetAlphaNormalized(uint64_t self, uint64_t arg2, uint64
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x60);
     const uint64_t cxform = Scaleform_GFx_DisplayObjectBase_GetCxform(value2, arg2, arg3, arg4);
-    const float value4 = *reinterpret_cast<const float*>(cxform + 0xc);
-    return value4;
+    return *reinterpret_cast<const float*>(cxform + 0xc);
 }
 
 // @f4 0x14210db90  bsmenu/components/BSGFxDisplayObject.cpp:619
@@ -780,15 +776,14 @@ uint64_t Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(uint64_t, uint64_t, 
 
 void BSGFxDisplayObjectScopedUpdate_dtor(uint64_t self)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
-    if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(value1)) & static_cast<uint16_t>(0xfff))) {
+    const uint16_t varsSet = *reinterpret_cast<const uint16_t*>(self + 0x1c4);
+    if (static_cast<uint16_t>(0) == (static_cast<uint16_t>(static_cast<uint32_t>(varsSet)) & static_cast<uint16_t>(0xfff))) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x18);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(value4, value3, (self + 0xf0));
-    return;
+    const uint64_t refDisplayObject = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(refDisplayObject + 0x18);
+    const uint64_t objectInterface = *reinterpret_cast<const uint64_t*>(refDisplayObject + 0x8);
+    Scaleform_GFx_Value_ObjectInterface_SetDisplayInfo(objectInterface, value3, (self + 0xf0));
 }
 
 // @f4 0x14210de30  bsmenu/components/BSGFxDisplayObject.cpp:280

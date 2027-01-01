@@ -416,7 +416,11 @@ struct OwnedObject;
 struct UnkEventQueue;
 
 extern __declspec(thread) int32_t etMemContextS;
+extern uint64_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
 extern UnkEventQueue* BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
+void MemoryManager_UpdateInitState(uint64_t*,int*);
+void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
 void BGSStoryManager_Revert(void* storyManager);
@@ -508,7 +512,9 @@ void BGSStoryTeller::Revert(BGSLoadGameBuffer* buffer)
                         ClearArray(object);
                         BSTArrayBase_dtor((void*)&object->base);
                         BSTArrayHeapAllocator_dtor((void*)&object->allocator);
-                        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
+                        if (MemoryManager_Instance_uiinitFence != 2)
+                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, 0);
                     }
                     entry->pNext = 0;
                 }
@@ -862,9 +868,9 @@ struct BSTArray_BSTTuple_unsigned_int_unsigned_int
 
 unsigned char BGSStoryTeller::IsQuestWaitingOnStage(const TESQuest& aQuest)
 {
-	unsigned int u142 = aQuest.iFormID;
+	unsigned int uiquestID = aQuest.iFormID;
 	BSTArray_BSTTuple_unsigned_int_unsigned_int* pitemarray;
-	bool r0 = Get(QuestStageWaitMap, u142, pitemarray);
+	bool r0 = Get(QuestStageWaitMap, uiquestID, pitemarray);
 	if (r0)
 	{
 	if (pitemarray)
@@ -1019,7 +1025,7 @@ int BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor::BGSStoryTeller_
 }   // namespace ns_BGSStoryTeller_CompleteQuestSceneActionsforReferenceFunctor_operator_call
 
 // @f4 0x1407fb200  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1030,7 +1036,7 @@ struct Owner6 {
 };
 
 // BGSStoryTeller_lambda_fbd88443_operator_call: notify the optional object, then report success.
-int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, Owner6* apAlias)
+int BGSStoryTeller_lambda_fbd88443_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1305,7 +1311,6 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
         uint64_t offset = 0;
         do
         {
-            BGSSaveGameBuffer* secondBuffer;
             ItemData* source = itemarray->items;
             uint8_t* values = source->values;
             BGSSaveGameBuffer* buffer = this->apSaveGameBuffer->buffer;
@@ -1315,7 +1320,7 @@ int Lambda::BGSStoryTeller_lambda_c8d321f0_operator_call(FormId* uiquestID, Item
                 BGSSaveGameBuffer_ExpandBuffer(buffer, newPosition);
             *(uint32_t*)(buffer->Buffer + buffer->iBufferPosition) = first;
             buffer->iBufferPosition = newPosition;
-            secondBuffer = this->apSaveGameBuffer->buffer;
+            BGSSaveGameBuffer* secondBuffer = this->apSaveGameBuffer->buffer;
             uint32_t second = *(uint32_t*)(values + offset + 4);
             uint32_t newPosition2 = secondBuffer->iBufferPosition + 4;
             if (newPosition2 > secondBuffer->iBufferSize)
@@ -2939,7 +2944,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSStoryTeller()
 // @f4 0x142bc2180
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

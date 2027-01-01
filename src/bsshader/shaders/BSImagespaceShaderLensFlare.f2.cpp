@@ -161,7 +161,7 @@ void BSImagespaceShaderLensFlare::SetupVisLightData(const NiCamera& arCamera) {
                 float t = (distance - nilight->m_kSpec_r * flare->FadeDistRadiusScale);
                 if (!(t > 0.0f))
                     t = 0.0f;
-                t = t / fLensFlareFalloffRange_uValue_str;
+                t /= fLensFlareFalloffRange_uValue_str;
                 if (!(t < 1.0f))
                     t = 1.0f;
                 float fade = 1.0f - t;
@@ -380,7 +380,7 @@ bool BSImagespaceShaderLensFlare::SetupLensFlare(const NiCamera& arCamera, const
             float t = distance - nilight->m_kSpec_r * plensflare->FadeDistRadiusScale;
             if (!(t > 0.0f))
                 t = 0.0f;
-            t = t / fLensFlareFalloffRange_uValue_str;
+            t /= fLensFlareFalloffRange_uValue_str;
             if (!(t < 1.0f))
                 t = 1.0f;
             float fade = 1.0f - t;

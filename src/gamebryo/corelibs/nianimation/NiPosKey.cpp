@@ -78,13 +78,13 @@ void NiPosKey_Equal();
 
 void NiPosKey_RegisterSupportedFunctions(unsigned int eContent, unsigned int eType)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interps[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_Equal;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)eType) + (((int)((unsigned int)eContent) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_curves[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_inserts[(int)(eType) + (((int)(eContent) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interps[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_Equal;
+	NiAnimationKey_ms_fillderived[(int)(eType) + (((int)(eContent) * 3) * 2)] = NiPosKey_FillDerivedVals_address;
 }
 }   // namespace ns_NiPosKey_RegisterSupportedFunctions
 
@@ -121,7 +121,7 @@ void NiPosKey_LoadBinary(Object* apThis, unsigned __int64 stream)
 }
 
 // @f4 0x141c2e630  gamebryo/corelibs/nianimation/NiPosKey.cpp:217
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::SaveToStream
 
 void NiPosKey_SaveToStream()
 {
@@ -189,8 +189,8 @@ NiPoint3* NiPosKey_GenInterpDefault(NiPoint3* out, float fTime, const char* pkKe
             out->z = ((const Key_141c2ebf0*)(pkKeys + offset))->z;
             return out;
         }
-        uint32_t index = 0;
-        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &index, ucSize);
+        uint32_t uiLastIdx = 0;
+        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
         return out;
     }
     out->x = NiPosKey_ms_kDefault;
@@ -214,35 +214,35 @@ void* NiPosKeyautoloader_ctor(NiPosKeyautoloader* apArg1)
 }   // namespace ns_NiPosKeyautoloader_ctor
 
 // @f4 0x141c2ecf0  gamebryo/corelibs/nianimation/NiPosKey.inl:75
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiPosKey::ComputeMaxCurvature
 float NiPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
 }
 
 // @f4 0x141c2ed00  gamebryo/corelibs/nianimation/NiPosKey.inl:82
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::Copy
 
 void NiPosKey_Copy()
 {
 }
 
 // @f4 0x141c2ed10  gamebryo/corelibs/nianimation/NiPosKey.inl:88
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiPosKey::CreateArray
 int NiPosKey_CreateArray()
 {
     return 0;
 }
 
 // @f4 0x141c2ed20  gamebryo/corelibs/nianimation/NiPosKey.inl:95
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::DeleteArray
 
 void NiPosKey_DeleteArray()
 {
 }
 
 // @f4 0x141c2ed30  gamebryo/corelibs/nianimation/NiPosKey.inl:69
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiPosKey::FillDerivedVals
 
 void NiPosKey_FillDerivedVals()
 {

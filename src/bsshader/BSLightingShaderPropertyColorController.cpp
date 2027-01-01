@@ -88,13 +88,13 @@ void BSLightingShaderPropertyColorController::CopyMembers(BSLightingShaderProper
 
 // @f4 0x1428c55c0  bsshader/BSLightingShaderPropertyColorController.cpp:44
 namespace ns_BSLightingShaderPropertyColorController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -119,7 +119,6 @@ void NiPoint3InterpController_LinkObject();
 void BSLightingShaderPropertyColorController_LinkObject(void)
 {
     NiPoint3InterpController_LinkObject();
-    return;
 }
 
 // @f4 0x1428c5620  bsshader/BSLightingShaderPropertyColorController.cpp:67
@@ -128,18 +127,17 @@ void NiPoint3InterpController_RegisterStreamables();
 void BSLightingShaderPropertyColorController_RegisterStreamables(void)
 {
     NiPoint3InterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5630  bsshader/BSLightingShaderPropertyColorController.cpp:78
 namespace ns_BSLightingShaderPropertyColorController_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyColorController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -448,7 +446,6 @@ void BSLightingShaderPropertyColorController_CreateObject();
 void CreateNS_BSLightingShaderPropertyColorController_Create(void)
 {
     BSLightingShaderPropertyColorController_CreateObject();
-    return;
 }
 
 // @f4 0x1428c5930  bsmain/BSQueuedResourceCollection.h:216
@@ -684,7 +681,7 @@ void init_BSLightingShaderPropertyColorController_ms_RTTI()
 }   // namespace ns_init_BSLightingShaderPropertyColorController_ms_RTTI
 
 // @f4 0x142c0b870
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyColorController()
 {

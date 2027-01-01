@@ -39,7 +39,7 @@ extern "C" PathFollowerStateShortcut* PathFollowerStateShortcut_ctor(PathFollowe
 
 // @f4 0x142569840  bspathfinding/PathFollowerStateShortcut.cpp:301
 // src: PDB 1.10.155 name PathFollowerStateShortcut::SaveGame.
-class SaveDataStream
+class BSPathingStreamWrite
 {
 public:
     virtual void Unknown00();
@@ -61,11 +61,11 @@ struct SavedStateRecord {
     uint32_t valueB;
     bool flag;
 
-    void SaveGame(SaveDataStream* arStream) const;
+    void SaveGame(BSPathingStreamWrite* arStream) const;
 };
 
 // description (ours): (writes two 32-bit fields and a flag to the save stream)
-void SavedStateRecord::SaveGame(SaveDataStream* arStream) const
+void SavedStateRecord::SaveGame(BSPathingStreamWrite* arStream) const
 {
     arStream->WriteUInt32(valueA);
     arStream->WriteUInt32(valueB);
@@ -131,7 +131,7 @@ struct MovementActor {
   MovementActorMethods *methods;
   unsigned identifier() { return methods->identifier(this); }
 };
-struct FollowState {
+struct PathFollowerStateUpdateData {
   AlignedPoint CurrentLocation;
   char CurrentEuler[16];
   AgentParameters *spRequest;
@@ -148,10 +148,10 @@ struct ShortcutTest {
   bool bCanShortcut;
   int PathFollowerStateShortcut_CheckTraceResults();
   void PathFollowerStateShortcut_SubmitTrace(const AlignedPoint &, const Point3 &, float, unsigned);
-  bool PathFollowerStateShortcut_UpdateCanShortcut(FollowState &state);
+  bool PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &state);
 };
 
-bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(FollowState &state) {
+bool ShortcutTest::PathFollowerStateShortcut_UpdateCanShortcut(PathFollowerStateUpdateData &state) {
   if (state.spRequest && state.spRequest->canShortcut() &&
       (state.spRequest->ActorAttributes_ucTraversalFlags & 8) && state.spPath &&
       state.spPath->CurrentPathingNodes_iSize > 2) {

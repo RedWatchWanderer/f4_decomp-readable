@@ -14,6 +14,8 @@
 #include "shared/ResultValue.h"
 #include "shared/Scaleform_GFx_AS3_ThunkFunc.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1424184f0  Scaleform/gfx/as3/as3_marshalling.h:2626
@@ -152,15 +154,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vfta
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_vftable;
     return this;
 }
@@ -440,7 +442,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_sensors::Accelerometer::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -482,7 +484,6 @@ struct Type2_2d0
 
 class MemoryHeap
 {
-
 public:
 	virtual void V0();
 	virtual void CreateArena();
@@ -522,7 +523,7 @@ Accelerometer* Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_scalar_delet
 	}
 	}
 	Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_dtor(apThis);
-	if (((unsigned char)((unsigned int)auiArg1) & 1))
+	if ((unsigned char)(auiArg1) & 1)
 	{
 	Scaleform_Memory_pGlobalHeap->Free(apThis);
 	}
@@ -542,19 +543,17 @@ extern uint32_t Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_Acceleromet
 uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_sensors_Accelerometer_MakeInstance(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = Scaleform_GFx_AS3_Traits_Alloc(arg2);
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_vftable);
         const uint32_t value4 = Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x58) = value4;
         Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount = (Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_AccelerometerIdCount + 1);
         const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x40);
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
-        Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(value8, callResult1);
+        Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(*reinterpret_cast<const uint64_t*>(value7 + 0x2d0), callResult1);
         const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value7 + 0x2d0);
-        const uint32_t value11 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x58);
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value10 + 0x10);
-        Scaleform_GFx_MovieImpl_RegisterAccelerometer(value12, value11);
+        Scaleform_GFx_MovieImpl_RegisterAccelerometer(value12, *reinterpret_cast<const uint32_t*>(callResult1 + 0x58));
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
         return arg1;
     }
@@ -625,7 +624,13 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListen
 struct Accelerometer;
 struct DisplayObjectList;
 struct ObjectClass;
-struct ObjectInitData;
+namespace Scaleform {
+namespace GFx {
+namespace AS3 {
+struct Value;
+}
+}
+}
 
 struct ASString
 {
@@ -651,16 +656,16 @@ struct Accelerometer
     unsigned char stateBeforeMovie[0x40];
     MovieContext* VMRef;
 
-    void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass, ObjectInitData* init,
+    void Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* parent, const ASString& objectClass, Scaleform::GFx::AS3::Value* init,
                        bool initialize, long flags, bool update);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(Accelerometer* object, void* parent, const ASString& objectClass,
-                   ObjectInitData* init, bool initialize, uint32_t flags, bool update);
+                   Scaleform::GFx::AS3::Value* init, bool initialize, uint32_t flags, bool update);
 void Scaleform_GFx_AS3_MovieRoot_AddToAccelerometers(DisplayObjectList* list, Accelerometer* object);
 
 void Accelerometer::Scaleform_GFx_AS3_Instances_fl_sensors_Accelerometer_addEventListener(void* result, const ASString& type,
-                                 ObjectInitData* listener, bool useCapture, long priority, bool useWeakReference)
+                                 Scaleform::GFx::AS3::Value* listener, bool useCapture, long priority, bool useWeakReference)
 {
     Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_addEventListener(this, result, type, listener, useCapture, priority, useWeakReference);
     if (VMRef->StringManagerRef->trackedClass == type.pNode)
@@ -673,9 +678,9 @@ uint64_t Scaleform_GFx_MovieImpl_IsAccelerometerSupported(uint64_t);
 
 void Scaleform_GFx_AS3_Classes_fl_sensors_Accelerometer_isSupportedGet(uint64_t self, uint64_t result)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x80);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x2d0);
+    const uint64_t traits = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(traits + 0x80);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(vm + 0x2d0);
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + 0x10);
     const uint64_t callResult1 = Scaleform_GFx_MovieImpl_IsAccelerometerSupported(value4);
     *reinterpret_cast<uint8_t*>(result) = static_cast<uint8_t>(callResult1);
@@ -784,7 +789,7 @@ void Accelerometer::setRequestedUpdateInterval(double result, double number)
 // @f4 0x142b37cf0  Scaleform/kernel/sf_hash.h:1209
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

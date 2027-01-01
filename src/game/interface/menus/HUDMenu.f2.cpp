@@ -153,8 +153,8 @@ void PowerArmorGeometry::UpdateRadsMeter()
         // Q14: static BSFixedString fHUD_RadsDialStr("fHUD_RadsDial");
         unsigned int uiGuard = S23_HUDMenu;
         float fSmoother = fRadiationSmoother * 9.0f;
-        fSmoother = fSmoother + frads;
-        fSmoother = fSmoother * 0.1f;
+        fSmoother += frads;
+        fSmoother *= 0.1f;
         fRadiationSmoother = fSmoother;
 
         if (!(uiGuard & 1)) {

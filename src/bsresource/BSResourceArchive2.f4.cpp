@@ -23,6 +23,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141b6f390  bsresource/BSResourceArchive2.cpp:2394
 namespace ns_BSResource_RegisterArchiveRegisteredEventSink {
@@ -1174,96 +1175,6 @@ namespace ns_BSResource_SDirectory2_ReplicateDirTo {
 
 
 
-// src: PDB 1.10.155 (the arena: its pages, iterator, members and the entry allocation)
-template <typename TEntryType, typename TAllocatorType, unsigned int CountC>
-class BSTObjectArena : protected TAllocatorType {
-public:
-  struct Page {
-    char cBuffer[CountC * sizeof(TEntryType)];
-    Page *pNext;
-  };
-  struct Iterator {
-    TEntryType *pCurrPos;
-    Page *pCurrPage;
-    Iterator(TEntryType *apCurrPos, Page *apCurrPage)
-        : pCurrPos(apCurrPos), pCurrPage(apCurrPage) {}
-    bool operator!=(const Iterator &arOther) const {
-      return pCurrPos != arOther.pCurrPos;
-    }
-    Iterator &operator++() {
-      if (++pCurrPos >= PageEndT(pCurrPage)) {
-        pCurrPage = pCurrPage->pNext;
-        if (pCurrPage)
-          pCurrPos = reinterpret_cast<TEntryType *>(pCurrPage);
-      }
-      return *this;
-    }
-  };
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0),
-        pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena();
-  TEntryType *Allocate(const TEntryType &arEntry) {
-    TEntryType *entry = static_cast<TEntryType *>(Reserve());
-    new (entry) TEntryType(arEntry);
-    return entry;
-  }
-  Iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos
-               ? end()
-               : Iterator(pHead ? reinterpret_cast<TEntryType *>(pCurrHeadPos)
-                                : 0,
-                          pHead);
-  }
-  Iterator end() const {
-    TEntryType *entry = reinterpret_cast<TEntryType *>(pCurrAddPos);
-    if (pCurr && entry >= PageEndT(pCurr) && pCurr->pNext)
-      entry = reinterpret_cast<TEntryType *>(pCurr->pNext);
-    return Iterator(entry, 0);
-  }
-
-private:
-  static const char *PageEnd(const Page *apPage) {
-    return apPage->cBuffer + sizeof(apPage->cBuffer);
-  }
-  static const TEntryType *PageEndT(const Page *apPage) {
-    return reinterpret_cast<const TEntryType *>(PageEnd(apPage));
-  }
-  void *Reserve() {
-    if (!pCurr || pCurrAddPos == PageEnd(pCurr)) {
-      Page *page;
-      if (pAvail) {
-        page = pAvail;
-        pAvail = page->pNext;
-      } else {
-        page = static_cast<Page *>(TAllocatorType::Allocate(sizeof(Page)));
-      }
-      if (page) {
-        page->pNext = 0;
-        *ppTail = page;
-        ppTail = &page->pNext;
-        pCurr = page;
-      } else {
-        page = 0;
-        pCurr = 0;
-      }
-      pCurrAddPos = reinterpret_cast<char *>(page);
-      if (!pCurrHeadPos)
-        pCurrHeadPos = reinterpret_cast<char *>(page);
-    }
-    ++Size;
-    void *result = pCurrAddPos;
-    pCurrAddPos = reinterpret_cast<char *>(result) + sizeof(TEntryType);
-    return result;
-  }
-  Page *pHead;
-  Page **ppTail;
-  Page *pCurr;
-  Page *pAvail;
-  char *pCurrAddPos;
-  char *pCurrHeadPos;
-  unsigned int Size;
-};
 
 namespace BSResource {
 
@@ -1449,10 +1360,8 @@ void ReplicateDirTo(const ID &arSourceDirID, const ID &arDestDirID,
 
   cursor = BSTSingletonSDMBase_pinstanceS_SDirectory2->GetCursor();
   cursor->pIndex->Lock.LockForWrite();
-  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc,
-                 32>::Iterator it = arena.begin();
-  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc,
-                 32>::Iterator end = arena.end();
+  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator it = arena.begin();
+  BSTObjectArena<Archive2::Index::Entry, BSTObjectArenaScrapAlloc, 32>::Iterator end = arena.end();
   for (; it != end; ++it) {
     Archive2::Index::Entry *entry = it.pCurrPos;
     entry->NameID = ID(arDestDirID.uiDir, entry->NameID.uiFile, entry->NameID.uiExt);

@@ -335,17 +335,15 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 	if ((int)((unsigned int)aiSaveIndex) < (int)u182)
 	{
 	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
-	unsigned __int64 v4;
-	v4 = (unsigned __int64)v0->p8;
+	unsigned __int64 v4 = (unsigned __int64)v0->p8;
 	if (v2)
 	{
 	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
-	unsigned __int64 v3;
-	v3 = corrupt;
-	if (!(unsigned char)corrupt)
+	unsigned __int64 v3 = corrupt;
+	if (!corrupt)
 	{
 	unsigned char needsSync = BGSSaveLoadFileEntry_GetNeedsSync(v2);
-	if (!(unsigned char)needsSync)
+	if (!needsSync)
 	{
 	return 1;
 	}
@@ -762,19 +760,17 @@ void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
         void* __restrict value4 = (t3)[(unsigned int)((t7 - auiSaveIndex) - 1)];
         if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - auiSaveIndex) - 1)]))
         {
-            BGSSaveLoadFileEntry* value;
             auto t5 = (&pSaveLoadManager->m18)[0];
             auto t2 = (void**)pSaveLoadManager->m8;
             auto t1 = pSaveLoadManager->m18;
-            value = (BGSSaveLoadFileEntry*)(((t2))[(unsigned int)((((t5)) - auiSaveIndex) - 1)]);
+            BGSSaveLoadFileEntry* value = (BGSSaveLoadFileEntry*)((t2)[(unsigned int)(((t5) - auiSaveIndex) - 1)]);
             auto t6 = (void**)pSaveLoadManager->m8;
             BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
-            float value2 = value->fLevelThreshold;
-            float value3;
-            value3 = value->fLevelProgress;
+            float levelThreshold = value->fLevelThreshold;
+            float levelProgress = value->fLevelProgress;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
-            LoadingMenu_fLoadGameLevelProgress = value3;
-            LoadingMenu_fLoadGameLevelThreshold = value2;
+            LoadingMenu_fLoadGameLevelProgress = levelProgress;
+            LoadingMenu_fLoadGameLevelThreshold = levelThreshold;
             pSaveLoadManager->m48 = value;
             (pSaveLoadManager->m40) |= 64;
             value4 = value;
@@ -970,7 +966,7 @@ struct AudioManager
     BGSSaveLoadFileEntry* activeEvent;
 };
 
-struct AudioEventVisitor;
+struct UISaveLoadManager;
 
 extern AudioManager* pSaveLoadManager;
 extern uint32_t LoadingMenu_uiLoadGameLevel;
@@ -980,7 +976,7 @@ extern float LoadingMenu_fLoadGameLevelThreshold;
 void BGSSaveLoadFileEntry_LoadData(BGSSaveLoadFileEntry* event);
 uint32_t BGSSaveLoadFileEntry_GetPlayerLevel(BGSSaveLoadFileEntry* event);
 
-void UISaveLoadManager_QueueLoadGame(AudioEventVisitor* visitor, BGSSaveLoadFileEntry* apSaveEntry)
+void UISaveLoadManager_QueueLoadGame(UISaveLoadManager* visitor, BGSSaveLoadFileEntry* apSaveEntry)
 {
     if (apSaveEntry)
     {
@@ -1322,7 +1318,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 // @f4 0x142ad13a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1385,7 +1381,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIS
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UISaveLoadManager
 
 // @f4 0x142bf68d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadManager()
 {
@@ -1393,7 +1389,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UISaveLoadM
 
 // @f4 0x142bf68e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UISaveLoadManager()
 {

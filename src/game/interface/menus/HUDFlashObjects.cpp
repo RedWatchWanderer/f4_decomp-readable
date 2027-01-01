@@ -82,13 +82,12 @@ void FlashHitIndicator::ShowHitIndicator()
 
 // @f4 0x140b34760  game/interface/menus/HUDFlashObjects.cpp:60
 namespace ns_FlashHitIndicator_onAnimationComplete {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: FlashHitIndicator::onAnimationComplete
 void HUDComponentBase_DisableWidgetDisplay();
 
 void FlashHitIndicator_onAnimationComplete(void)
 {
     HUDComponentBase_DisableWidgetDisplay();
-    return;
 }
 }   // namespace ns_FlashHitIndicator_onAnimationComplete
 
@@ -103,8 +102,7 @@ extern char FlashStealth_vftable_BSTEventSink[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* FlashStealth_ctor(char* self, char* arFlashObject, char* apMemberName)
 {
-    char* result1 = nsHUDModes_QStealthMeterModesA();
-    HUDComponentBase_ctor(self, arFlashObject, apMemberName, result1);
+    HUDComponentBase_ctor(self, arFlashObject, apMemberName, nsHUDModes_QStealthMeterModesA());
     *reinterpret_cast<char**>(self) = FlashStealth_vftable_BSGFxDisplayObject;
     *reinterpret_cast<char**>((self + 0x50)) = FlashStealth_vftable_BSTEventSink;
     HUDComponentBase_DisableWidgetDisplay(self);
@@ -187,11 +185,10 @@ void FlashLocationText_ShowLocationText(FlashLocationText* self, uint64_t apLoca
     BSFixedString_operator_shl((reinterpret_cast<uint64_t>(&self->MostRecentLocationText)));
     BSGFxDisplayObject_SetText(reinterpret_cast<uint64_t>(self), apLocationText);
     HUDComponentBase_EnableWidgetDisplay(reinterpret_cast<uint64_t>(self));
-    const uint32_t value4 = uLocationTextDisplayTime_uValue_str;
+    const uint32_t locationTextDisplayTime = uLocationTextDisplayTime_uValue_str;
     self->LocationTextDisplayTimer.IsActive = true;
-    const float value6 = 0.001f;
-    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
-    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value4))) * value6);
+    self->LocationTextDisplayTimer.TimeRemaining = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(locationTextDisplayTime))) * 0.001f);
+    self->LocationTextDisplayTimer.CountdownDuration = (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(locationTextDisplayTime))) * 0.001f);
 }
 
 // @f4 0x140b34ab0  game/interface/menus/HUDFlashObjects.cpp:130
@@ -220,8 +217,7 @@ uint64_t FlashVaultBoyCondition_ctor(uint64_t self, uint64_t arFlashObject, uint
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashVaultBoyCondition_vftable_BSTEventSink);
     const uint64_t callResult3 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("ConditionBoy_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xf8, callResult3);
-    const uint32_t value22 = localState1.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((localState1.value2 >> 6)) & 1) == 0) {
         const uint64_t callResult5 = BSTValueEventSink_ConditionBoyEvent_ctor(self + 0x148);
         return self;
     }
@@ -497,13 +493,11 @@ uint64_t FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor(uint64
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_vftable_BSTEventSink);
     const uint64_t callResult2 = BSGFxObject_GetMember(self + 0x8, reinterpret_cast<uintptr_t>(&localState1), reinterpret_cast<uintptr_t>("Arc_mc"));
     BSGFxDisplayObject_ctor_Scaleform_Value(self + 0xb0, callResult2);
-    const uint32_t value22 = localState1.value2;
-    if ((static_cast<uint8_t>((value22 >> 6)) & 1) == 0) {
+    if ((static_cast<uint8_t>((localState1.value2 >> 6)) & 1) == 0) {
         return self;
     }
-    const uint64_t value32 = localState1.value3;
     const uint64_t value12 = localState1.value1;
-    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), value32);
+    Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value12, reinterpret_cast<uintptr_t>(&localState1), localState1.value3);
     return self;
 }
 }   // namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_ctor
@@ -538,7 +532,7 @@ void SingleDirectionalHitIndicator::OnDirectionalHitIndicatorActive(float afThet
 	BSGFxDisplayObjectScopedUpdate_ctor(&DisplayInfoUpdater, this);
 	BSGFxDisplayObjectScopedUpdate_SetVisible(&DisplayInfoUpdater, 1);
 	BSGFxDisplayObjectScopedUpdate_SetRotation(&DisplayInfoUpdater, afTheta);
-	if ((unsigned char)((unsigned char)aIsNew))
+	if ((unsigned char)aIsNew)
 	{
 	BSGFxDisplayObject_GotoAndPlayI(&Arc_mc, 0);
 	}
@@ -914,13 +908,11 @@ BSTFunction_FlashHitIndicator_ctor(uint64_t *self,int64_t arParentObject,uint64_
              uint64_t arFlashTarget)
 
 {
-  int64_t value1;
-
-  value1 = arParentObject;
+  int64_t value1 = arParentObject;
   if (arParentObject != 0) {
     value1 = arParentObject + 0x28;
   }
-  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),(uint64_t)(arFuncName),(uint64_t)(arFlashTarget));
+  BSGFxFunctionBase_ctor((uint64_t)(self),(uint64_t)(value1),arFuncName,arFlashTarget);
   *self = (uint64_t)BSTFunction_FlashHitIndicator_vftable;
   self[4] = *apMemberFunc;
   self[5] = apMemberFunc[1];
@@ -2184,7 +2176,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a841e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2294,7 +2286,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bcc4f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObjects()
 {
@@ -2303,7 +2295,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDFlashObj
 
 // @f4 0x142bcc500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDFlashObjects()
 {

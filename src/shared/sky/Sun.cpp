@@ -87,9 +87,9 @@ float Sun::GetSunOcclusionPercent()
     etMemContextS = 0x5a;
     if (spSunAccumulator != 0)
     {
-        float value3 = spSunAccumulator->fPercentSunOccludedStored;
+        float percentSunOccludedStored = spSunAccumulator->fPercentSunOccludedStored;
         etMemContextS = value;
-        return value3;
+        return percentSunOccludedStored;
     }
     etMemContextS = value;
     return 0.0f;
@@ -103,13 +103,13 @@ struct Color32 {
     uint32_t value;
 };
 
-struct Float3 {
+struct NiColor {
     float r;
     float g;
     float b;
 };
 
-void Sun_CalcDirectionalAmbient(Float3* arOutColor, const Float3* arBaseColor, const Color32* arScaleSetting)
+void Sun_CalcDirectionalAmbient(NiColor* arOutColor, const NiColor* arBaseColor, const Color32* arScaleSetting)
 {
     uint32_t packed = arScaleSetting->value;
     const float inv255 = 0.0078125f;
@@ -301,66 +301,66 @@ void Sun_dtor(Sun* apThis)
     }
     if (apThis->spSunAccumulator_m_pObject != 0)
     {
-        BSShaderAccumulator* value19 = apThis->spSunAccumulator_m_pObject;
+        BSShaderAccumulator* oldSunAccumulator = apThis->spSunAccumulator_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunAccumulator_m_pObject->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldSunAccumulator->DeleteThis();
         }
     }
     if (apThis->spCloudLight_m_pObject != 0)
     {
-        Object9* value21 = apThis->spCloudLight_m_pObject;
+        Object9* oldCloudLight = apThis->spCloudLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spCloudLight_m_pObject->m_uiRefCount) == 0)
         {
-            value21->DeleteThis();
+            oldCloudLight->DeleteThis();
         }
     }
     if (apThis->spLight_m_pObject != 0)
     {
-        NiDirectionalLight* value23 = apThis->spLight_m_pObject;
+        NiDirectionalLight* oldLight = apThis->spLight_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spLight_m_pObject->m_uiRefCount) == 0)
         {
-            value23->DeleteThis();
+            oldLight->DeleteThis();
         }
     }
     if (apThis->spSunGlare_m_pObject != 0)
     {
-        Object7* value25 = apThis->spSunGlare_m_pObject;
+        Object7* oldSunGlare = apThis->spSunGlare_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunGlare_m_pObject->m_uiRefCount) == 0)
         {
-            value25->DeleteThis();
+            oldSunGlare->DeleteThis();
         }
     }
     if (apThis->spSunQuery_m_pObject != 0)
     {
-        Object6* value27 = apThis->spSunQuery_m_pObject;
+        Object6* oldSunQuery = apThis->spSunQuery_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunQuery_m_pObject->m_uiRefCount) == 0)
         {
-            value27->DeleteThis();
+            oldSunQuery->DeleteThis();
         }
     }
     if (apThis->spSunBase_m_pObject != 0)
     {
-        BSTriShape* value29 = apThis->spSunBase_m_pObject;
+        BSTriShape* oldSunBase = apThis->spSunBase_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBase_m_pObject->m_uiRefCount) == 0)
         {
-            value29->DeleteThis();
+            oldSunBase->DeleteThis();
         }
     }
     if (apThis->spSunGlareNode_m_pObject != 0)
     {
-        NiRefObject* value31 = apThis->spSunGlareNode_m_pObject;
+        NiRefObject* oldSunGlareNode = apThis->spSunGlareNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunGlareNode_m_pObject->m_uiRefCount) == 0)
         {
-            value31->DeleteThis();
+            oldSunGlareNode->DeleteThis();
         }
     }
     if (apThis->spSunBaseNode_m_pObject != 0)
     {
-        NiBillboardNode* value33 = apThis->spSunBaseNode_m_pObject;
+        NiBillboardNode* oldSunBaseNode = apThis->spSunBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSunBaseNode_m_pObject->m_uiRefCount) == 0)
         {
-            value33->DeleteThis();
+            oldSunBaseNode->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);
@@ -517,7 +517,7 @@ struct BSShaderAccumulator {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct Sun {
     char unknown000[0x50];
     BSShaderAccumulator* spSunAccumulator;
@@ -653,21 +653,21 @@ bool Sun_lambda_109c0dd0_helper_func_cdecl(void* const& aHandle)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct NiDirectionalLight {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NiDirectionalLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, NiDirectionalLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NiDirectionalLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -706,7 +706,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2()
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -715,15 +715,15 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2() {
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2);
 }
 
 // @f4 0x1429dbb20  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_2(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429dbb30  bsresource/bsresourcestreamer.h:162
@@ -731,8 +731,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
@@ -741,8 +741,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun
 
@@ -750,8 +750,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun(vo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun);
 }
 
 // @f4 0x1429dbb60  bsresource/bsresourcestreamer.h:162
@@ -759,8 +759,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun
 
@@ -1181,7 +1181,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_2()
 
 // @f4 0x142b71790
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun()
 {
@@ -1189,7 +1189,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Sun
 
 // @f4 0x142b717a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun()
 {
@@ -1197,7 +1197,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Sun()
 
 // @f4 0x142b717b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun()
 {
@@ -1206,7 +1206,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Sun()
 
 // @f4 0x142b717c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Sun()
 {

@@ -27,11 +27,11 @@ struct Arg1
 	unsigned int fWavePeriod;
 };
 
-void BSLightingShaderProperty_CopyMembers();
+void BSLightingShaderProperty_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest)
+void BSGrassShaderProperty_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
-	BSLightingShaderProperty_CopyMembers();
+	BSLightingShaderProperty_CopyMembers(apThis, pDest, arCloneData);
 	pDest->TextureClampMode = apThis->uf0;
 	unsigned int uf42 = apThis->uf4;
 	pDest->fWavePeriod = uf42;
@@ -43,7 +43,6 @@ void BSLightingShaderProperty_LoadBinary();
 void BSGrassShaderProperty_LoadBinary(void)
 {
     BSLightingShaderProperty_LoadBinary();
-    return;
 }
 
 // @f4 0x1428255d0  bsshader/shaders/BSGrassShaderProperty.cpp:65
@@ -52,7 +51,6 @@ void BSShaderProperty_LinkObject();
 void BSGrassShaderProperty_LinkObject(void)
 {
     BSShaderProperty_LinkObject();
-    return;
 }
 
 // @f4 0x1428255e0  bsshader/shaders/BSGrassShaderProperty.cpp:77
@@ -61,7 +59,6 @@ void BSShaderProperty_RegisterStreamables();
 void BSGrassShaderProperty_RegisterStreamables(void)
 {
     BSShaderProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428255f0  bsshader/shaders/BSGrassShaderProperty.cpp:86
@@ -70,7 +67,6 @@ void BSShaderProperty_SaveBinary();
 void BSGrassShaderProperty_SaveBinary(void)
 {
     BSShaderProperty_SaveBinary();
-    return;
 }
 
 // @f4 0x142825600  bsshader/shaders/BSGrassShaderProperty.cpp:96
@@ -179,7 +175,6 @@ void BSGrassShaderProperty_CreateObject();
 void CreateNS_BSGrassShaderProperty_Create(void)
 {
     BSGrassShaderProperty_CreateObject();
-    return;
 }
 
 // @f4 0x142825870  bsmain/BSQueuedResourceCollection.h:216

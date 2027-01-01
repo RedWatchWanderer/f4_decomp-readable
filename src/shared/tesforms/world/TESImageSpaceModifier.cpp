@@ -170,7 +170,7 @@ struct Float2
     float y;
 };
 
-struct Self
+struct TESImageSpaceModifier
 {
     uint8_t pad00[0x20];
     uint8_t Data_bAnimatable;
@@ -188,7 +188,7 @@ struct Self
 
 // addr: 0x14039b240
 // src: reasoned; clears the state block and writes the default fields.
-void TESImageSpaceModifier_InitializeData(Self* self)
+void TESImageSpaceModifier_InitializeData(TESImageSpaceModifier* self)
 {
     memset(&self->Data_bAnimatable, 0, 0xfc);
     Float2 half;
@@ -404,13 +404,11 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESImageSpaceModifier_GetDialogueIMod()
 {
-    const uint8_t value1 = bShouldUseDialogueImageSpace_uValue_str;
-    const uint64_t value2 = TESImageSpaceModifier_pDialogueIMod;
-    if (value1 == 0) {
-        return value2;
+    if (bShouldUseDialogueImageSpace_uValue_str == 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
-    if (value2 != 0) {
-        return value2;
+    if (TESImageSpaceModifier_pDialogueIMod != 0) {
+        return TESImageSpaceModifier_pDialogueIMod;
     }
     const uint64_t callResult1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(callResult1 + 0xb48);
@@ -943,13 +941,13 @@ const NiRTTI* NiFloatData::NiFloatData_GetRTTI() const
 }   // namespace ns_NiFloatData_GetRTTI
 
 // @f4 0x14039c2c0  gamebryo/corelibs/nianimation/NiFloatKey.inl:39
-struct Self14039c2c0 {
+struct NiFloatKey {
     float m_fTime;
     float m_fValue;
 };
 
 // src: reasoned - field accessor at offset 0x4
-float NiFloatKey_GetValue(Self14039c2c0* self)
+float NiFloatKey_GetValue(NiFloatKey* self)
 {
     return self->m_fValue;
 }
@@ -1137,7 +1135,7 @@ void init_sImageSpaceModFactory()
 
 // @f4 0x142b688a0
 namespace ns_atexit_TESImageSpaceModifier_sDefault {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESImageSpaceModifier::sDefault'
 
 extern char TESImageSpaceModifier_sDefault;
 void TESImageSpaceModifier_dtor(void *object);
@@ -1147,7 +1145,7 @@ void atexit_TESImageSpaceModifier_sDefault() { TESImageSpaceModifier_dtor(&TESIm
 
 // @f4 0x142b688b0
 namespace ns_atexit_ConcussionEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ConcussionEffect'
 
 extern char ConcussionEffect;
 void BGSDefaultObject_dtor(void *object);
@@ -1156,7 +1154,7 @@ void atexit_ConcussionEffect() { BGSDefaultObject_dtor(&ConcussionEffect); }
 }   // namespace ns_atexit_ConcussionEffect
 
 // @f4 0x142b688c0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectImageSpacePowerArmor_DO'
 
 extern char InspectImageSpacePowerArmor_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1165,7 +1163,7 @@ void atexit_InspectImageSpacePowerArmor_DO() { BGSDefaultObject_dtor(&InspectIma
 
 // @f4 0x142b688d0
 namespace ns_atexit_InspectImageSpace_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'InspectImageSpace_DO'
 
 extern char InspectImageSpace_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -1175,7 +1173,7 @@ void atexit_InspectImageSpace_DO() { BGSDefaultObject_dtor(&InspectImageSpace_DO
 
 // @f4 0x142b688e0
 namespace ns_atexit_PowerArmorHudRainEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PowerArmorHudRainEffect'
 
 extern char PowerArmorHudRainEffect;
 void BGSDefaultObject_dtor(void *object);

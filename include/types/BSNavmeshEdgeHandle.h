@@ -10,4 +10,6 @@ public:
     void Print(char *, unsigned int) const;
 
     int iEdgeIndex;   // 0x10
+
+    bool operator==(const BSNavmeshEdgeHandle& arOther) const { return pNavMeshInfo == arOther.pNavMeshInfo && usTriangle == arOther.usTriangle && iEdgeIndex == arOther.iEdgeIndex; }   // 0x1425613d0
 };   // 0x18

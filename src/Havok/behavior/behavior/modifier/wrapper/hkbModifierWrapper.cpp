@@ -149,7 +149,7 @@ extern void hkStringPtr_operator_assign_char(uint64_t, uint64_t);
 uint8_t hkbModifierWrapper_isValid(int64_t self,uint64_t character,uint64_t errorString)
 {
   if (*(int64_t *)&((fields::hkbModifierWrapper *)self)->m_modifier_m_pntr == 0) {
-    hkStringPtr_operator_assign_char((uint64_t)(errorString), (uint64_t)("You must provide a child modifier."));
+    hkStringPtr_operator_assign_char(errorString, (uint64_t)("You must provide a child modifier."));
     return 0;
   }
   return 1;

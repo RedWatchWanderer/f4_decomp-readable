@@ -275,8 +275,8 @@ uint64_t * Win32Impl_ctor(uint64_t *self,uint64_t fs,uint64_t top,uint64_t wildc
   self[2] = fs;
   *(uint32_t *)(self + 1) = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(Win32Impl_vftable);
-  hkStringPtr_ctor_char((uint64_t)(self + 3), (uint64_t)(top));
-  hkStringPtr_ctor_char((uint64_t)(self + 4), (uint64_t)(wildcard));
+  hkStringPtr_ctor_char((uint64_t)(self + 3), top);
+  hkStringPtr_ctor_char((uint64_t)(self + 4), wildcard);
   self[5] = 0;
   return self;
 }
@@ -447,7 +447,7 @@ void Win32Impl_dtor(Win32Impl* object)
 
 // @f4 0x1416dd9f0  Havok/common/base/system/io/filesystem/hkFileSystem.h:180
 namespace ns_hkFileSystem_Iterator_Impl_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

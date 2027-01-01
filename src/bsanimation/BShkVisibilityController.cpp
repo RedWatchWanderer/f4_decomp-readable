@@ -384,13 +384,13 @@ void BSTDerivedCreator_Destroy_BShkVisibilityController(void*, BShkNonTransformC
 #pragma pop_macro("BShkNonTransformController_DESTRUCTOR_DECLARED")
 
 // @f4 0x14171c4d0  bsanimation/BShkVisibilityController.cpp:42
-struct UnkObject {
+struct BShkVisibilityController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BShkVisibilityController_QAVObjectTarget(UnkObject* self) {
+void* BShkVisibilityController_QAVObjectTarget(BShkVisibilityController* self) {
     return self->spTarget;
 }
 
@@ -418,10 +418,9 @@ void init_registerVisController()
 {
     {
         __int64 tmp;
-        void* tmp2;
         void* result = BSFixedString_ctor_char(&tmp, "hkVis");
         registerVisController = AutoRegisterFactory_vftable_BShkVisibilityController;
-        tmp2 = &registerVisController;
+        void* tmp2 = &registerVisController;
         Object* result2 = BSTSingletonImplicit_QInstance_BShkNonTransformController();
         BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSFixedString_IBSTCreator_BGShkPhonemeController_2(&result2->m8, result, &tmp2);
         registerVisController = AutoRegisterCreator_vftable_BShkVisibilityController;
@@ -432,7 +431,7 @@ void init_registerVisController()
 }   // namespace ns_init_registerVisController
 
 // @f4 0x142bfc9c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerVisController'
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
 extern void* registerVisController;

@@ -1019,5 +1019,4 @@ void DirectX_Blob_Release();
 void DirectX_Blob_dtor(void)
 {
     DirectX_Blob_Release();
-    return;
 }

@@ -1920,7 +1920,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   if (apTestOwner && apTestOwner->pCurrentProcess &&
       AIProcess_GetCommandWorkShopState(apTestOwner->pCurrentProcess))
     return true;
-  bool result = !abRequiresOwner;
+  bool bretval = !abRequiresOwner;
   int value = TESValueForm::GetFormValue(data.objectReference,
                                          spExtraList->GetInstanceData());
   bool freeItem = false;
@@ -1937,7 +1937,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
     case Key:
     case Alchemy:
     case Note:
-      result = freeItem = true;
+      bretval = freeItem = true;
       break;
     default:
       freeItem = false;
@@ -1951,7 +1951,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
       PACKAGE_OBJECT_TYPE eUseItem = POT_NONE;
       if (plock->pKey && apTestOwner &&
           apTestOwner->HasObjects(plock->pKey, POT_NONE, 1, 0, eUseItem)) {
-        result = true;
+        bretval = true;
         goto done;
       }
     }
@@ -1978,7 +1978,7 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
   if (pownerData) {
     if (pownerData->ownerRefID) {
       if (apTestOwner)
-        result = pownerData->ownerRefID == apTestOwner->iFormID;
+        bretval = pownerData->ownerRefID == apTestOwner->iFormID;
     } else if (pownerData->owner && apTestOwner) {
       TESForm *pownership = pownerData->owner;
       if (pownership == apTestOwner->GetOriginalObjectReference())
@@ -1986,15 +1986,15 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
       TESFaction *pfac =
           pownership->cFormType == Faction ? static_cast<TESFaction *>(pownership) : 0;
       if (abUseFaction) {
-        result = pfac && apTestOwner->IsInFaction(pfac);
-        if (result) {
+        bretval = pfac && apTestOwner->IsInFaction(pfac);
+        if (bretval) {
           int irank = spExtraList->GetRank();
           if (apTestOwner->GetFactionRank(pfac,
                                           apTestOwner == TESObjectREFR_pPlayerRefr) < irank)
-            result = false;
+            bretval = false;
         }
       }
-      if (!result &&
+      if (!bretval &&
           (apTestOwner == pPlayer->GetActorDoingPlayerCommand() ||
            apTestOwner->IsPlayerTeammate())) {
         if (pownership == pPlayer->GetNPC())
@@ -2005,17 +2005,17 @@ bool TESObjectREFR::IsAnOwner(const Actor *apTestOwner, bool abUseFaction,
             goto owned;
         }
       }
-      if (!result && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
+      if (!bretval && apTestOwner == TESObjectREFR_pPlayerRefr && pfac) {
         PlayerCharacter *player = pPlayer;
-        result = player->IsFriendAnOwner(pownership, GetValue());
+        bretval = player->IsFriendAnOwner(pownership, GetValue());
       }
     }
   }
   goto done;
 owned:
-  result = true;
+  bretval = true;
 done:
-  return result;
+  return bretval;
 }
 }   // namespace ns_TESObjectREFR_IsAnOwner
 
@@ -2683,7 +2683,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex) {
+                || (aspObject->m_uiRefCount >> 11) != uiIndex) {
                 ahHandle.m_uiHandle = 0;
                 aspObject = 0;
             }
@@ -2703,7 +2703,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             aspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.iBits & Handle::IN_USE_BIT) || (rEntry.iBits & Handle::AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         } else {
             aspObject = 0;

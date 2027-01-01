@@ -258,13 +258,11 @@ extern uint64_t BGSEquipSlot_GetBaseSlotIndex(uint64_t, uint64_t);
 
 uint64_t BGSEquipType_GetEquipSlotIndex(layout::BGSObjectInstance* arObject,int64_t apEquipSlot)
 {
-  int64_t *formAsEquipType;
   int64_t value2;
-  uint64_t value3;
 
-  value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
-  formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
-  if (formAsEquipType != (int64_t *)0x0) {
+  uint64_t value3 = reinterpret_cast<uint64_t>(arObject->spInstanceData.pPtr);
+  int64_t *formAsEquipType = (int64_t *)BGSEquipType_GetFormAsEquipType((uint64_t)(arObject->pObject));
+  if (formAsEquipType != nullptr) {
     value2 = (uint64_t)((BGSEquipType *)formAsEquipType)->GetEquipSlot((const TBO_InstanceData *)value3);
     if ((value2 != 0) && (value2 != apEquipSlot)) {
       value3 = BGSEquipSlot_GetBaseSlotIndex((uint64_t)(value2), (uint64_t)(apEquipSlot));
@@ -327,30 +325,30 @@ namespace TESFormUtils
 // src: PC_PDB_2019 0x14013f770
 short BGSEquipType::GetEquipTypeID(TESForm* apForm)
 {
-    short result = 0;
+    short iequipType = 0;
     BGSEquipType* pequipType = GetFormAsEquipType(apForm);
     if (apForm && pequipType)
     {
         switch (apForm->GetFormType())
         {
         case FORM_ID_WEAP:
-            result = ((TESObjectWEAP*)apForm)->eWeaponType;
+            iequipType = ((TESObjectWEAP*)apForm)->eWeaponType;
             break;
         case FORM_ID_ARMO:
-            result = 25;
+            iequipType = 25;
             break;
         case FORM_ID_LIGH:
-            result = 26;
+            iequipType = 26;
             break;
         default:
             if (TESFormUtils::IsSpellForm(apForm))
             {
-                result = 24;
+                iequipType = 24;
             }
             break;
         }
     }
-    return result;
+    return iequipType;
 }
 }   // namespace ns_BGSEquipType_GetEquipTypeID
 
@@ -572,7 +570,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType(void) {
 
 // @f4 0x142b572b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType()
 {
@@ -580,7 +578,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipTyp
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSEquipType
 
 // @f4 0x142b572c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSEquipType()
 {

@@ -544,18 +544,18 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
         const TESRegionPoint* pcurrentItem = pcurrent->m_item;
         const TESRegionPoint* pnextItem = pnext->m_item;
 
-        const float fX1 = pcurrentItem->Point.x;
-        const float fX2 = pnextItem->Point.x;
+        const float fxcurrent = pcurrentItem->Point.x;
+        const float fxnext = pnextItem->Point.x;
 
-        if ((fX1 > fxtest && fX2 > fxtest) ||
-            ((fX1 > fxtest || fX2 > fxtest) &&
+        if ((fxcurrent > fxtest && fxnext > fxtest) ||
+            ((fxcurrent > fxtest || fxnext > fxtest) &&
              TESRegionPoint::XIntercept(pcurrentItem, pnextItem, fytest) > fxtest))
         {
-            const float fY1 = pcurrentItem->Point.y;
-            const float fY2 = pnextItem->Point.y;
+            const float fycurrent = pcurrentItem->Point.y;
+            const float fynext = pnextItem->Point.y;
 
-            if ((fY1 > fytest && fytest >= fY2) ||
-                (fY1 <= fytest && fytest < fY2))
+            if ((fycurrent > fytest && fytest >= fynext) ||
+                (fycurrent <= fytest && fytest < fynext))
                 ++icrossings;
         }
 
@@ -710,15 +710,15 @@ float TESRegionPointList::CalcDistanceToPoint(void* apTest)
         TESRegionPointList* pnext = pcurrent->m_pkNext;
         if (pnext == 0) { pnext = this; bQuit = true; }
         float fdistsqPV1 = TESRegionPoint_GetDistanceSquared(apTest, pcurrent->m_item);
-        float db = TESRegionPoint_GetDistanceSquared(apTest, pnext->m_item);
+        float fdistsqPV2 = TESRegionPoint_GetDistanceSquared(apTest, pnext->m_item);
         float fdistV1V2 = TESRegionPoint_GetDistance(pcurrent->m_item, pnext->m_item);
         float fdistsqV1V2 = TESRegionPoint_GetDistanceSquared(pcurrent->m_item, pnext->m_item);
-        float proj = (fdistsqV1V2 - db + fdistsqPV1) / (fdistV1V2 * two);
-        float mn = fdistsqPV1;
-        if (!(proj < fdistV1V2)) mn = db;
-        else if (!(proj > 0.0f)) mn = fdistsqPV1;
-        else mn = fdistsqPV1 - proj * proj;
-        if (mn < fminDistPI) fminDistPI = mn;
+        float proj = (fdistsqV1V2 - fdistsqPV2 + fdistsqPV1) / (fdistV1V2 * two);
+        float fdistPI = fdistsqPV1;
+        if (!(proj < fdistV1V2)) fdistPI = fdistsqPV2;
+        else if (!(proj > 0.0f)) fdistPI = fdistsqPV1;
+        else fdistPI = fdistsqPV1 - proj * proj;
+        if (fdistPI < fminDistPI) fminDistPI = fdistPI;
         pcurrent = pnext;
     } while (!bQuit);
     return sqrtf(fminDistPI);

@@ -59,7 +59,6 @@ void NiPSysModifier_LoadBinary();
 void NiPSysPositionModifier_LoadBinary(void)
 {
     NiPSysModifier_LoadBinary();
-    return;
 }
 
 // @f4 0x141c76df0  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:89
@@ -68,7 +67,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysPositionModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c76e00  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:94
@@ -77,7 +75,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysPositionModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c76e10  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:99
@@ -86,7 +83,6 @@ void NiPSysModifier_SaveBinary();
 void NiPSysPositionModifier_SaveBinary(void)
 {
     NiPSysModifier_SaveBinary();
-    return;
 }
 
 // @f4 0x141c76e20  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:104
@@ -95,7 +91,6 @@ void NiPSysModifier_IsEqual();
 void NiPSysPositionModifier_IsEqual(void)
 {
     NiPSysModifier_IsEqual();
-    return;
 }
 
 // @f4 0x141c76e30  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
@@ -208,13 +203,12 @@ DispatchObject* NiPSysPositionModifier_ctor(DispatchObject* self)
 }
 
 // @f4 0x141c77030  gamebryo/corelibs/niparticle/NiPSysPositionModifier.cpp:81
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysPositionModifier::Create
 void NiPSysPositionModifier_CreateObject();
 
 void CreateNS_NiPSysPositionModifier_Create(void)
 {
     NiPSysPositionModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c77050

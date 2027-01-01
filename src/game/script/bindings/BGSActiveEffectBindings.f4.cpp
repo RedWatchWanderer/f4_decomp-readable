@@ -173,7 +173,8 @@ struct ErrorMessage : MessageBase {
 
 struct MessageBase;
 
-class Handler {
+namespace BSScript {
+class IVirtualMachine {
 public:
     virtual void Slot00();
     virtual void Slot01();
@@ -237,9 +238,10 @@ public:
     virtual void Slot3B();
     virtual void PostCachedErrorToLogger(MessageBase* message, uint32_t severity, uint32_t flags);
 };
+}
 
 // Builds a cached error message from a text pointer, reports it through the handler, then destroys it.
-void BSScript_IVirtualMachine_PostErrorToLogger_char_57(Handler* handler, const char* text, uint32_t severity, uint32_t flags)
+void BSScript_IVirtualMachine_PostErrorToLogger_char_57(BSScript::IVirtualMachine* handler, const char* text, uint32_t severity, uint32_t flags)
 {
     ErrorMessage message(text);
     handler->PostCachedErrorToLogger(&message, severity, flags);
@@ -253,7 +255,11 @@ struct Self_141385c20;
 struct Return_141385c20;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141385c20;
-struct VirtualMachine_141385c20;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class ActiveEffect;
@@ -298,7 +304,7 @@ void* BSScript_Internal_CreateVarFromValue_EffectSetting_BGSActiveEffectBindings
 // Resolves the bound object, calls the native stub on it and stores the result in arRetValue.
 // Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction0_StubHandler_CallStub_ActiveEffect_EffectSetting(BSScript_Variable& arSelf,
-	Return_141385c20* (*apStub)(IVirtualMachine_141385c20*, unsigned int, Self_141385c20*), VirtualMachine_141385c20* apVM,
+	Return_141385c20* (*apStub)(IVirtualMachine_141385c20*, unsigned int, Self_141385c20*), BSScript::Internal::VirtualMachine* apVM,
 	unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141385c20* self = reinterpret_cast<Self_141385c20*>(BSScript_TypeTraits_ActiveEffect_ExtractFromVariable(*reinterpret_cast<const Variable_141385b80*>(&arSelf), *reinterpret_cast<IVirtualMachine_141385b80*>(apVM)));

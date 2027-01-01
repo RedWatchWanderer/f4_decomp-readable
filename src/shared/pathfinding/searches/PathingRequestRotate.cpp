@@ -244,9 +244,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestRotate(Factor
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestRotate;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -370,12 +369,11 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 uint8_t* BSTDerivedCreator_PathingRequestRotate_BSPathingRequest_Create(uint8_t* self)
 {
-    uint8_t* allocate;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x140, 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x140, 0, false);
+    if ((uint64_t)allocate != (uint64_t)0) {
         PathingRequest_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)PathingRequestRotate_vftable;
         *(uint32_t*)(allocate + 0xd8) = (((uint32_t*)(allocate + 0xd8))[0] | 0x200);
@@ -442,7 +440,7 @@ void init_autoRegisterPathingRequestRotate()
 
 // @f4 0x142bbe5c0
 namespace ns_atexit_autoRegisterPathingRequestRotate {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestRotate'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestRotate;

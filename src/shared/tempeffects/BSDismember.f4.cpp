@@ -50,6 +50,7 @@
 #include "enums/BGSBodyPartDefs.h"
 #include "enums/BSContainer.h"
 #include "types/BSDismembermentLimbExtraData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1402adc00  shared/tempeffects/BSDismember.cpp:1167
 namespace ns_BGSDismembermentManager_ProcessQueuedDismemberments {
@@ -2890,67 +2891,6 @@ struct BSTTuple
 
 
 
-// A queue of objects kept in pages of N; objects are read from the head page and written to the tail page.
-template <class T, class Allocator, unsigned int N>
-class BSTObjectArena : public Allocator
-{
-public:
-	struct Page
-	{
-		T Items[N];
-		Page* pNext;
-	};
-
-	~BSTObjectArena();
-
-	__forceinline void PopPage(Page* pPage, Page* pNext)
-	{
-		if (pPage == pTail)
-		{
-			pWrite = 0;
-			pRead = 0;
-			ppTailLink = &pHead;
-			pTail = 0;
-		}
-		else
-			pRead = pNext->Items;
-		Allocator::Deallocate(pPage);
-		pHead = pNext;
-	}
-	__forceinline void Clear()
-	{
-		while (uiSize)
-		{
-			pRead->~T();
-			++pRead;
-			Page* pPage = pHead;
-			T* pEnd = pPage->Items + N;
-			if (pRead >= pEnd)
-				PopPage(pPage, *reinterpret_cast<Page**>(pEnd));
-			--uiSize;
-		}
-		while (pHead)
-			PopPage(pHead, pHead->pNext);
-		ppTailLink = &pHead;
-		pTail = 0;
-		pWrite = 0;
-		pRead = 0;
-		while (pFree)
-		{
-			Page* pNext = pFree->pNext;
-			Allocator::Deallocate(pFree);
-			pFree = pNext;
-		}
-	}
-
-	Page* pHead;          // 00
-	Page** ppTailLink;    // 08
-	Page* pTail;          // 10
-	Page* pFree;          // 18
-	T* pWrite;            // 20
-	T* pRead;             // 28
-	unsigned int uiSize;  // 30
-};
 
 class FinalizeDismembermentData
 {
@@ -2966,9 +2906,9 @@ public:
 // Empties the three queues, releasing the objects still in them, before the queues themselves are destroyed.
 FinalizeDismembermentData::~FinalizeDismembermentData()
 {
-	DetachObjects.Clear();
-	UncullObjects.Clear();
-	CachedHavokPhysicsSaveLoadData.Clear();
+	DetachObjects.Clear(true);
+	UncullObjects.Clear(true);
+	CachedHavokPhysicsSaveLoadData.Clear(true);
 }
 }   // namespace ns_FinalizeDismembermentData_dtor
 

@@ -188,8 +188,7 @@ uint64_t GetSizeTypeSize(uint32_t);
 
 uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    const uint64_t callResult1 = GetSizeTypeForSize(value1);
+    const uint64_t callResult1 = GetSizeTypeForSize(*reinterpret_cast<const uint32_t*>(self + 0x14));
     const uint64_t callResult2 = GetSizeTypeSize(static_cast<uint32_t>(callResult1));
     return (static_cast<uint64_t>((static_cast<uint32_t>(callResult2) + static_cast<uint32_t>(callResult2))) + 9);
 }
@@ -364,7 +363,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSaveFormBuffer()
 
 // @f4 0x142bd8b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer()
 {
@@ -372,7 +371,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSaveFormBuffer
 
 // @f4 0x142bd8b10
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSaveFormBuffer()
 {

@@ -207,11 +207,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -293,7 +297,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -438,7 +442,7 @@ bool BGSMaterialSwap::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -582,9 +586,8 @@ public:
 
 // src: PC_PDB_2019 0x1402d67e0
 bool BGSMaterialSwap::GetSwapMaterial(const BSFixedString &arcBase, BSFixedString &arcSwap) const {
-    bool bfound;
     Entry kdata;
-    bfound = SwapMap.GetAt(arcBase, kdata);
+    bool bfound = SwapMap.GetAt(arcBase, kdata);
     arcSwap = kdata.swap;
     if (!bfound) {
         SwapLambda lambda = {arcBase, arcSwap, bfound};
@@ -1192,7 +1195,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pTable;
 };
 
-int BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Callback aFunctor, bool abFreeMemory)
 {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pentry = table->pTable;
     if (pentry != 0) {
@@ -1216,7 +1219,6 @@ int BSTScatterTableBase_KillTable_BGSMaterialSwap(BSTScatterTableBase* table, Ca
     }
     table->uiFree = table->uiSize;
     table->uiLastFree = table->uiSize;
-    return table->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_BGSMaterialSwap
 
@@ -2017,9 +2019,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* BSTScatterTableKernel_GetNewEntry_BGSMaterialSwap(BSTScatterTableKernel* t, BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* apTable) {
     BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_BGSMaterialSwap_Entry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

@@ -31,6 +31,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
@@ -1576,7 +1578,7 @@ void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 
 // @f4 0x141c9e6b0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSShaderData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1586,9 +1588,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
+void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;
@@ -2646,6 +2648,12 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
+// The engine's heap.  Original: BSMaterialDB::QueuedHandles::scalar deleting destructor. src: reasoned name
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
+
 // src: RTTI QueuedFile
 struct QueueBase {
     ~QueueBase() { QueuedFile_dtor(this); }
@@ -2694,7 +2702,9 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
     }
     return self;
 }
@@ -3664,7 +3674,7 @@ void BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(unsigned __
 
 void BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, arUserArgs);
+	BSResource_EntryDBBase_Demand_BSMaterialDB_char_ID_BSShaderData(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Demand_BSMaterialDB_ID_BSShaderData_ArgsType
 
@@ -3738,7 +3748,7 @@ int BSResource_EntryDBBase_DemandEntry_BSMaterialDB(void* first, const char* apN
         do {
             seen = current;
             desired = seen - 0x1000;
-            current = static_cast<uint32_t>(_InterlockedCompareExchange(&owned->refCount, desired, seen));
+            current = _InterlockedCompareExchange(&owned->refCount, desired, seen);
         } while (current != seen);
         if ((desired & 0xfffff000) == 0) {
             delete owned;
@@ -3956,8 +3966,7 @@ void BSResource_RHandleType_operator_assign_BSShaderData(Arg1*, unsigned int);
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Forget(unsigned __int64 auiArg0, Arg1* arHandle)
 {
-	unsigned __int64 v0 = arHandle->u0;
-	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, v0);
+	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, arHandle->u0);
 	BSResource_RHandleType_operator_assign_BSShaderData(arHandle, 0);
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget
@@ -4117,7 +4126,7 @@ void BSResource_EntryDBBSMaterialDB_DBTraitsSDMBase::KillSDM()
 
 // @f4 0x141ca0a70  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_BSShaderData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSResource::REntryCache<BSResource::EntryCacheTraits<BSShaderData *,BSResource::EntryDBTraits<BSMaterialDB::DBTraits,...
 
 void BSResource_REntryCache_NoOpFunctor_BSShaderData()
 {
@@ -4597,7 +4606,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -4621,18 +4630,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x141ca15b0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSShaderData()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData
 
@@ -4772,15 +4781,17 @@ int BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(Container* 
 // @f4 0x141ca17a0  bsresource/BSResourceEntryDB.h:1001
 namespace ns_BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType {
 struct ResourceManager;
-struct ResourceRequest;
+namespace BSResource {
+struct ID;
+}
 struct ResourceHandle;
 struct ResourceContext;
 
 uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData(ResourceManager* manager, ResourceContext* context,
-                      const ResourceRequest* request, ResourceHandle* handle,
+                      const BSResource::ID* request, ResourceHandle* handle,
                       bool createIfMissing, uint32_t flags, void* callbackContext);
 
-uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const ResourceRequest* arNameID,
+uint32_t BSResource_EntryDBBase_Request_BSMaterialDB_ID_BSShaderData_ArgsType(ResourceManager* manager, const BSResource::ID* arNameID,
                       ResourceHandle* arResult, bool abCreateIfNotExist,
                       uint32_t aPriority, void* arUserArgs)
 {

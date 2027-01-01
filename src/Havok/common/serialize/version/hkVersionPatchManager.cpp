@@ -29,6 +29,8 @@
 #include "shared/hkCachedHashMap.h"
 #include "types/UidItem.h"
 
+class Dummy;
+
 // @f4 0x1417f4f70  Havok/common/serialize/version/hkVersionPatchManager.cpp:209
 namespace ns_hkVersionPatchManager_dtor {
 struct Object2;
@@ -135,8 +137,8 @@ hkVersionPatchManager::~hkVersionPatchManager() throw()
     if (value != 0)
     {
         hkVersionPatchManager_UidFromClassVersion_dtor(value);
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x40);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x40);
     }
 }
 }   // namespace ns_hkVersionPatchManager_dtor
@@ -1350,17 +1352,14 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x40);
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_new
 
 // @f4 0x1417f85e0  Havok/common/serialize/version/hkVersionPatchManager.h:24
 namespace ns_hkVersionPatchManager_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1410,13 +1409,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
-  return;
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete
 
@@ -2984,11 +2982,11 @@ template hkBool32 hkSerializeMultiMap<unsigned __int64, int, hkPointerMap<unsign
 }   // namespace ns_hkSerializeMultiMap_insert_uint64
 
 // @f4 0x1417f9a30  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_hkDataClassImpl_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

@@ -16,7 +16,6 @@ void hkxVertexBuffer_VertexData_dtor();
 void cleanupLoadedObjecthkxVertexBufferVertexData(void)
 {
     hkxVertexBuffer_VertexData_dtor();
-    return;
 }
 
 // @f4 0x141a97950  Havok/common/scenedata/classes/reflections/hkxVertexBufferReflection.cpp:133
@@ -108,11 +107,11 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     }
     apArg1->m_uint16Data_m_data = 0;
     (&apArg1->m_uint16Data_m_capacityAndFlags)[0] = 0x80000000;
-    int value3 = apArg1->m_uint32Data_m_capacityAndFlags;
+    int oldUint32DataCapacityAndFlags = apArg1->m_uint32Data_m_capacityAndFlags;
     apArg1->m_uint32Data_m_size = 0;
-    if (value3 >= 0)
+    if (oldUint32DataCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_uint32Data_m_data, (value3 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_uint32Data_m_data, (oldUint32DataCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_uint32Data_m_data = 0;
     apArg1->m_uint32Data_m_capacityAndFlags = 0x80000000;
@@ -124,11 +123,11 @@ void hkxVertexBuffer_VertexData_dtor(VertexData* apArg1)
     }
     apArg1->m_floatData_m_data = 0;
     (&apArg1->m_floatData_m_capacityAndFlags)[0] = 0x80000000;
-    int value5 = apArg1->m_vectorData_m_capacityAndFlags;
+    int oldVectorDataCapacityAndFlags = apArg1->m_vectorData_m_capacityAndFlags;
     apArg1->m_vectorData_m_size = 0;
-    if (value5 >= 0)
+    if (oldVectorDataCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vectorData_m_data, (value5 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_vectorData_m_data, (oldVectorDataCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_vectorData_m_capacityAndFlags = 0x80000000;
     (&apArg1->m_vectorData_m_data)[0] = 0;

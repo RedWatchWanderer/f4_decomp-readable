@@ -386,7 +386,6 @@ public:
 };
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10)
-class LockpickingInputHandler;
 
 // src: RTTI (LockpickingMenu's input handler base at +0x10); fields from this function
 struct LockpickingInputHandlerView {
@@ -404,7 +403,7 @@ void LockpickingMenu_RotateLockInputHelper(LockpickingMenu* menu, float value); 
 // src: RTTI (slot 4 of LockpickingMenu's vtable for its input handler at +0x10); the function's name is not known.
 // Rotates the lock by the cubed thumbstick value (scaled by speed and frame time) for the rotate control, or turns the
 // pick for the pick control, and marks the event handled.
-void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingInputHandler* handler, ThumbstickEvent* apEvent)
+void LockpickingMenu_HandleEvent_ThumbstickEvent(LockpickingMenu* handler, ThumbstickEvent* apEvent)
 {
     if (!reinterpret_cast<LockpickingInputHandlerView*>(handler)->unk1A2 &&
         *reinterpret_cast<const void* const*>(apEvent->QUserEvent()) == strRotatePick) {
@@ -524,21 +523,17 @@ extern uint32_t UserEvents_QCancel_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool LockpickingMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
-    uint32_t value1 = UserEvents_QCancel_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QCancel_local_static_guard = value2;
+    if ((UserEvents_QCancel_local_static_guard & 1) == 0) {
+        UserEvents_QCancel_local_static_guard = UserEvents_QCancel_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QCancel_CancelStr, "Cancel");
         atexit_atonexit(atexit_UserEvents_QCancel_CancelStr);
     }
-    char* value6 = UserEvents_QCancel_CancelStr;
-    char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 == value6) {
-        char* value8 = uiUnlockDoorDelayTimer;
-        if (value8 == 0) {
-            char* value9 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-            char* result10 = InterfaceStrings_QLockpickingMenu(value6);
-            UIMessageQueue_AddMessage(value9, result10, UIMT_HIDE);
+    char* eventName = *reinterpret_cast<char**>(arEventName);
+    if (eventName == UserEvents_QCancel_CancelStr) {
+        if (uiUnlockDoorDelayTimer == 0) {
+            char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+            char* lockpickingMenuName = InterfaceStrings_QLockpickingMenu(UserEvents_QCancel_CancelStr);
+            UIMessageQueue_AddMessage(uiMessageQueue, lockpickingMenuName, UIMT_HIDE);
             return true;
         }
         return false;
@@ -662,8 +657,7 @@ void LockpickingMenu_ResetLock(LockpickingMenu* self)
     self->bTurningLock = false;
     LockpickingMenu_PlayPickIntroAnimation(value1);
     LockpickingMenu_UpdateAnimations(self);
-    float value4 = self->fPickAngle;
-    LockpickingMenu_RotateLockpickModel(self, value4);
+    LockpickingMenu_RotateLockpickModel(self, self->fPickAngle);
     LockpickingMenu_SendLockInfoToMenu(self);
 }
 }   // namespace ns_LockpickingMenu_ResetLock
@@ -1396,7 +1390,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: LockpickingMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *LockpickingMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1431,10 +1425,10 @@ template void BSTArray<BSTEventSink<LocksPicked::Event>*, BSTArrayHeapAllocator>
 
 bool BSGraphics_State_GetWideScreen(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x78);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x7c);
+    const uint32_t backBufferWidth = *reinterpret_cast<const uint32_t*>(self + 0x78);
+    const uint32_t backBufferHeight = *reinterpret_cast<const uint32_t*>(self + 0x7c);
     const float value3 = 1.3333334f;
-    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value1))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(value2)))) > value3;
+    return (static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferWidth))) / static_cast<float>(static_cast<int64_t>(static_cast<uint64_t>(backBufferHeight)))) > value3;
 }
 
 // @f4 0x14129f6b0  bscore/BSTArray.inl:1478
@@ -1526,14 +1520,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace LocksPicked {
+class Event;
+}
 class BSTEventSource_LocksPicked_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_LocksPicked_Event* source) = 0;
+    virtual int ProcessEvent(const LocksPicked::Event* event, BSTEventSource_LocksPicked_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1546,12 +1542,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_LocksPicked_Event::BSTEventSource_LocksPicked_Event_Notify(const LocksPicked::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1906,7 +1902,7 @@ void init_bhkConvert_vHk2BSScaleSC_LockpickingMenu()
 // @f4 0x142bf4090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1920,7 +1916,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bf40f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_LockpickingMenu()
 {
@@ -1928,7 +1924,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Lockpicking
 
 // @f4 0x142bf4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_LockpickingMenu()
 {
@@ -1937,7 +1933,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Lockp
 
 // @f4 0x142bf4110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingMenu()
 {
@@ -1946,7 +1942,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_LockpickingM
 
 // @f4 0x142bf4120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 {
@@ -1955,7 +1951,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_LockpickingMenu()
 
 // @f4 0x142bf4130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMenu()
 {
@@ -1964,7 +1960,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_LockpickingMen
 
 // @f4 0x142bf4140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_LockpickingMenu()
 {
@@ -2025,7 +2021,7 @@ void DestroyINISetting_fLockpickingBrightness_Interface()
 
 // @f4 0x142bf4780
 namespace ns_atexit_strDebugMode {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strDebugMode'
 
 extern char strDebugMode;
 void BSFixedString_dtor(void *object);
@@ -2034,7 +2030,7 @@ void atexit_strDebugMode() { BSFixedString_dtor(&strDebugMode); }
 }   // namespace ns_atexit_strDebugMode
 
 // @f4 0x142bf4790
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strForceLock'
 
 extern char strForceLock;
 void BSFixedString_dtor(void *object);
@@ -2043,7 +2039,7 @@ void atexit_strForceLock() { BSFixedString_dtor(&strForceLock); }
 
 // @f4 0x142bf47a0
 namespace ns_atexit_strRotateLock {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotateLock'
 
 extern char strRotateLock;
 void BSFixedString_dtor(void *object);
@@ -2053,7 +2049,7 @@ void atexit_strRotateLock() { BSFixedString_dtor(&strRotateLock); }
 
 // @f4 0x142bf47b0
 namespace ns_atexit_strRotatePick {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::strRotatePick'
 
 extern char strRotatePick;
 void BSFixedString_dtor(void *object);

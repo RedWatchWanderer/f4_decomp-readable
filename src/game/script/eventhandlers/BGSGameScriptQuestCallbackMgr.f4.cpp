@@ -859,7 +859,7 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apEntries, u
     if (!pEntry->pNext)
         return false;
     entry_type* pPrev = 0;
-    while (!(pEntry->kKey == akKey))
+    while (pEntry->kKey != akKey)
     {
         pPrev = pEntry;
         pEntry = pEntry->pNext;

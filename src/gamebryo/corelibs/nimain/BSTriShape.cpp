@@ -64,7 +64,6 @@ void BSGeometry_LinkObject();
 void BSTriShape_LinkObject(void)
 {
     BSGeometry_LinkObject();
-    return;
 }
 
 // @f4 0x141bb6350  gamebryo/corelibs/nimain/BSTriShape.cpp:128
@@ -73,7 +72,6 @@ void BSGeometry_RegisterStreamables();
 void BSTriShape_RegisterStreamables(void)
 {
     BSGeometry_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bb6360  gamebryo/corelibs/nimain/BSTriShape.cpp:133

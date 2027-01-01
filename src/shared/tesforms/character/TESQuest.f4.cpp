@@ -4239,8 +4239,8 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                 NiPointer<TESObjectREFR> spnearref;
                 if (BGSLocAlias_IsLocAlias_TESQuest(pnearalias))
                 {
-                    BGSLocation* pnearloc = GetAliasedLoc(pnearalias->uiAliasID);
-                    ObjectRefHandle hMarker = pnearloc->hWorldLocMarker;
+                    BGSLocation* pcloseloc = GetAliasedLoc(pnearalias->uiAliasID);
+                    ObjectRefHandle hMarker = pcloseloc->hWorldLocMarker;
                     spnearref = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(hMarker);
                 }
                 else
@@ -4252,17 +4252,17 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                     QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(plocs, ClosestLocSort(spnearref));
             }
 
-            unsigned int uiCount = plocs->size;
-            while (uiCount && !ploc)
+            unsigned int uigoodcount = plocs->size;
+            while (uigoodcount && !ploc)
             {
                 unsigned int uiIndex = 0;
                 if (!pnearalias)
-                    uiIndex = BSRandom::UnsignedInt(uiCount);
+                    uiIndex = BSRandom::UnsignedInt(uigoodcount);
                 ploc = (*plocs)[uiIndex];
                 if (!ploc || (!apAlias->QAllowReuse() && CheckIsLocAlreadyAliased(ploc)))
                 {
                     plocs->RemoveFast(uiIndex);
-                    --uiCount;
+                    --uigoodcount;
                     ploc = 0;
                 }
             }

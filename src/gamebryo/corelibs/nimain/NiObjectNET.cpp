@@ -63,7 +63,7 @@ struct NiTimeController
 };
 
 
-struct Stream_141b97500;
+struct NiStream;
 struct NiObjectNET
 {
     char pad00[0x18];
@@ -71,13 +71,13 @@ struct NiObjectNET
     NiExtraDataContainer* pExtra;     // 0x20
 };
 
-void NiObject_LinkObject(NiObjectNET* self, Stream_141b97500* stream) throw();
-uint32_t NiStream_GetNumberOfLinkIDs(Stream_141b97500* stream) throw();
+void NiObject_LinkObject(NiObjectNET* self, NiStream* stream) throw();
+uint32_t NiStream_GetNumberOfLinkIDs(NiStream* stream) throw();
 NiExtraDataContainer* NiExtraDataContainer_ctor(void* memory, uint32_t count) throw();
-void NiExtraDataContainer_LinkObject(NiExtraDataContainer* extra, Stream_141b97500* stream, uint32_t count) throw();
-NiTimeController* NiStream_GetObjectFromLinkID(Stream_141b97500* stream) throw();
+void NiExtraDataContainer_LinkObject(NiExtraDataContainer* extra, NiStream* stream, uint32_t count) throw();
+NiTimeController* NiStream_GetObjectFromLinkID(NiStream* stream) throw();
 
-void NiObjectNET_LinkObject(NiObjectNET* self, Stream_141b97500* kStream)
+void NiObjectNET_LinkObject(NiObjectNET* self, NiStream* kStream)
 {
     NiObject_LinkObject(self, kStream);
     uint32_t uiSize = NiStream_GetNumberOfLinkIDs(kStream);
@@ -715,7 +715,7 @@ struct NiTimeController {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x18.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiObjectNET {
     char unknown000[0x18];
     NiTimeController* m_spControllers;
@@ -754,12 +754,11 @@ void NiObjectNET_RemoveAllControllers(NiObjectNET* self)
         return;
     }
     self->m_spControllers.m_pObject = nullptr;
-    const uint32_t atomicValue3 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1);
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(&value1->m_uiRefCount)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return;
     }
     reinterpret_cast<DispatchInterface141b97d20_1d*>(value1)->DeleteThis();
-    return;
 }
 }   // namespace ns_NiObjectNET_RemoveAllControllers
 
@@ -774,6 +773,9 @@ struct NiObjectNET
     unsigned char InsertExtraData(unsigned __int64 auiArg1);
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiExtraDataContainer_ctor(unsigned __int64, unsigned int);
 void NiExtraDataContainer_Add(unsigned __int64, unsigned __int64);
 
@@ -785,9 +787,12 @@ unsigned char NiObjectNET::InsertExtraData(unsigned __int64 pkExtra)
 	}
 	if (!pExtra)
 	{
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
-	unsigned __int64 v0;
-	v0 = r1;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 v0 = r1;
 	if (r1)
 	{
 	unsigned __int64 r2 = NiExtraDataContainer_ctor(r1, 1);
@@ -856,11 +861,10 @@ void NiObject_PostLinkObject();
 void NiObjectNET_PostLinkObject(void)
 {
     NiObject_PostLinkObject();
-    return;
 }
 
 // @f4 0x141b97e70  gamebryo/corelibs/nimain/NiObjectNET.cpp:85
-class Cloning_141b97e70;
+class NiCloningProcess;
 
 class Child_141b97e70
 {
@@ -897,10 +901,10 @@ public:
     virtual void Unknown0E8();
     virtual void Unknown0F0();
     virtual void Unknown0F8();
-    virtual void ProcessClone(Cloning_141b97e70* cloning);   // 0x100
+    virtual void ProcessClone(NiCloningProcess* cloning);   // 0x100
 };
 
-class Cloning_141b97e70;
+class NiCloningProcess;
 struct Other_141b97e70;
 
 // src: RTTI (NiProperty, virtual slot 32: ProcessClone)
@@ -911,13 +915,13 @@ public:
     Child_141b97e70* m_spControllers;       // 0x18
     Other_141b97e70* pExtra;       // 0x20
 
-    void NiObjectNET_ProcessClone(Cloning_141b97e70* cloning);
+    void NiObjectNET_ProcessClone(NiCloningProcess* cloning);
 };
 
-void NiObject_ProcessClone(NiProperty* self, Cloning_141b97e70* cloning);
-void NiExtraDataContainer_ProcessClone(Other_141b97e70* other, Cloning_141b97e70* cloning);
+void NiObject_ProcessClone(NiProperty* self, NiCloningProcess* cloning);
+void NiExtraDataContainer_ProcessClone(Other_141b97e70* other, NiCloningProcess* cloning);
 
-void NiProperty::NiObjectNET_ProcessClone(Cloning_141b97e70* cloning)
+void NiProperty::NiObjectNET_ProcessClone(NiCloningProcess* cloning)
 {
     NiObject_ProcessClone(this, cloning);
     if (pExtra)

@@ -283,7 +283,7 @@ void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned 
 
 void MiscStatManager_AddStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiInitial, bool abShowIfZero)
 {
-	AddStatPriv(aeType, astrID, apDisplayName, aiInitial, (unsigned char)((unsigned char)abShowIfZero), 0);
+	AddStatPriv(aeType, astrID, apDisplayName, aiInitial, (unsigned char)abShowIfZero, 0);
 }
 }   // namespace ns_MiscStatManager_AddStat
 
@@ -293,7 +293,7 @@ void AddStatPriv(unsigned __int64, unsigned __int64, unsigned __int64, unsigned 
 
 void MiscStatManager_SetStat(unsigned __int64 aeType, unsigned __int64 astrID, unsigned __int64 apDisplayName, unsigned __int64 aiValue, bool abShowIfZero)
 {
-	AddStatPriv(aeType, astrID, apDisplayName, aiValue, (unsigned char)((unsigned char)abShowIfZero), 1);
+	AddStatPriv(aeType, astrID, apDisplayName, aiValue, (unsigned char)abShowIfZero, 1);
 }
 }   // namespace ns_MiscStatManager_SetStat
 
@@ -340,7 +340,7 @@ void MiscStatManager::VisitStats(IMiscStatVisitor& arVisitor)
         MiscStatEntry& e = *(MiscStatEntry*)(cur - 0x10);
         if (arVisitor.Visit(e.name, e.displayName, e.type, e.value, e.flag) != 1) break;
         cur += 0x20;
-    } while ((char*)(cur - 0x10) != (char*)end);
+    } while ((cur - 0x10) != (char*)end);
 }
 }   // namespace ns_MiscStatManager_VisitStats
 
@@ -689,18 +689,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -708,7 +707,6 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_dtor(BSTArray* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_dtor
 
@@ -755,7 +753,6 @@ struct Object
 
 class IMiscStatVisitor
 {
-
 public:
 	virtual void Visit(Arg1*, void*, unsigned int, unsigned int, unsigned char);
 };
@@ -763,7 +760,7 @@ public:
 void MiscStatManager_IMiscStatVisitorWrapper_operator_call(Object* apThis, Arg1* arMiscStat)
 {
 	unsigned int u102 = arMiscStat->iValue;
-	apThis->rVisitor->Visit(arMiscStat, &arMiscStat->strDisplayName, arMiscStat->eType, u102, (unsigned char)arMiscStat->bShowIfZero);
+	apThis->rVisitor->Visit(arMiscStat, &arMiscStat->strDisplayName, arMiscStat->eType, u102, arMiscStat->bShowIfZero);
 }
 }   // namespace ns_MiscStatManager_IMiscStatVisitorWrapper_operator_call
 
@@ -877,18 +874,17 @@ void BSTArrayHeapAllocator_Deallocate(uint64_t);
 void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(BSTArray* self,char abFreeMemory)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 8));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -896,7 +892,6 @@ void BSTArray_MiscStat_BSTArrayHeapAllocator_Clear(BSTArray* self,char abFreeMem
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_MiscStat_BSTArrayHeapAllocator_Clear
 
@@ -994,7 +989,7 @@ extern "C" float vBS2HkScaleSC_MiscStats;
 extern "C" float vBS2HkScaleSC_m128_f32_1_MiscStats;
 extern "C" float vBS2HkScaleSC_m128_f32_2_MiscStats;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_MiscStats()
 {
     float v = fBS2HkScaleSC_MiscStats;
@@ -1011,7 +1006,7 @@ extern "C" float vHk2BSScaleSC_MiscStats;
 extern "C" float vHk2BSScaleSC_m128_f32_1_MiscStats;
 extern "C" float vHk2BSScaleSC_m128_f32_2_MiscStats;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_MiscStats()
 {
     float v = fHk2BSScaleSC_MiscStats;
@@ -1023,7 +1018,7 @@ void init_bhkConvert_vHk2BSScaleSC_MiscStats()
 
 // @f4 0x142b5af70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 {
@@ -1032,7 +1027,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MiscStats()
 
 // @f4 0x142b5af80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MiscStats()
 {
@@ -1057,15 +1052,14 @@ void atexit_MiscStatsA()
         if (MiscStatsA_iSize != 0)
         {
             void* value = MiscStatsA;
-            int value2 = MiscStatsA_iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)MiscStatsA_iSize;
             do
             {
                 BSFixedString_dtor((uint8_t*)cur + 8);
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x20;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value5 = cur;
         }

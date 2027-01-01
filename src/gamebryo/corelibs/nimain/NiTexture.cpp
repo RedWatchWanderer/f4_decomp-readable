@@ -358,36 +358,36 @@ extern "C" {
 // src: PC_PDB_2019 0x141ba5350
 const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
-    unsigned int idx;
+    unsigned int uiindex;
     switch (eformat) {
     case 28:
-        idx = 6;
+        uiindex = 6;
         break;
     case 71:
     case 72:
-        idx = 1;
+        uiindex = 1;
         break;
     case 74:
     case 75:
-        idx = 2;
+        uiindex = 2;
         break;
     case 77:
     case 78:
-        idx = 3;
+        uiindex = 3;
         break;
     case 83:
     case 84:
-        idx = 4;
+        uiindex = 4;
         break;
     case 87:
     case 91:
-        idx = 5;
+        uiindex = 5;
         break;
     default:
-        idx = 0;
+        uiindex = 0;
         break;
     }
-    return ppixelFormatNamesA[idx];
+    return ppixelFormatNamesA[uiindex];
 }
 
 // @f4 0x141ba54a0  gamebryo/corelibs/nimain/NiTexture.cpp:334
@@ -603,7 +603,7 @@ void NiTexture_AddTextureToList(layout::NiTexture* self)
     const uint64_t value221 = NiTexture_ms_pkHead;
     NiTexture_ms_pkHead = (value221 == 0) ? reinterpret_cast<uint64_t>(self) : value221;
     const uint64_t value451 = NiTexture_ms_pkTail;
-    if (!(value451 == 0)) {
+    if (value451 != 0) {
         *reinterpret_cast<uint64_t*>(value451 + 0x28) = reinterpret_cast<uint64_t>(self);
         const uint64_t value611 = NiTexture_ms_pkTail;
         self->m_pkPrev = reinterpret_cast<NiTexture*>(reinterpret_cast<layout::NiTexture*>(value611));
@@ -649,22 +649,22 @@ void NiTexture::RemoveTextureFromList()
 {
     EnterCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(reinterpret_cast<uintptr_t>(NiTexture_ms_kTextureListCriticalSection)));
     const uint64_t value221 = NiTexture_ms_pkHead;
-    if (!(value221 != reinterpret_cast<uintptr_t>(this))) {
+    if (value221 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value311 = m_pkNext;
         NiTexture_ms_pkHead = value311;
     }
     const uint64_t value421 = NiTexture_ms_pkTail;
-    if (!(value421 != reinterpret_cast<uintptr_t>(this))) {
+    if (value421 == reinterpret_cast<uintptr_t>(this)) {
         const uint64_t value511 = m_pkPrev;
         NiTexture_ms_pkTail = value511;
     }
     const uint64_t value621 = m_pkPrev;
-    if (!(value621 == 0)) {
+    if (value621 != 0) {
         const uint64_t value711 = m_pkNext;
         *reinterpret_cast<uint64_t*>(value621 + 0x28) = value711;
     }
     const uint64_t value791 = m_pkNext;
-    if (!(value791 == 0)) {
+    if (value791 != 0) {
         const uint64_t value881 = m_pkPrev;
         *reinterpret_cast<uint64_t*>(value791 + 0x20) = value881;
     }

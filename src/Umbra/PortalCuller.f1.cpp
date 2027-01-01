@@ -848,7 +848,7 @@ namespace Umbra
     static inline int getAbsoluteBits(float f) { return floatToBits(f) & 0x7fffffff; }
     // One for a negative float.
     static inline unsigned int getSignBit(const float& f) { return *(const unsigned int*)&f >> 31; }
-    static inline float absolute(float f) { return (float)fabs(f); }
+    static inline float absolute(float f) { return fabs(f); }
 
     class Vector2i
     {

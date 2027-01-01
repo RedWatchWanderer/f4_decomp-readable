@@ -822,7 +822,6 @@ inline float fmod(float _X, float _Y)
     {return (fmodf(_X, _Y)); }
 
 namespace Scaleform {
-
 class RefCountVImpl {
 public:
     virtual ~RefCountVImpl();
@@ -989,7 +988,6 @@ template <typename T> inline const T Min(const T a, const T b)
 }
 
 namespace Render {
-
 template<typename T> class Matrix3x4;
 
 template<class T> class Rect
@@ -1288,7 +1286,6 @@ inline void Matrix3x4<T>::SetIdentity()
 typedef Matrix3x4<float> Matrix3F;
 
 namespace ContextImpl {
-
 class EntryData
 {
 public:
@@ -1386,7 +1383,6 @@ private:
     UInt64 unk0C0, unk0C8, unk0D0, unk0D8, unk0E0, unk0E8, unk0F0, unk0F8;
     UInt64 unk100, FinalizedFrameId;
 };
-
 }
 
 class TreeNode : public ContextImpl::Entry
@@ -1410,11 +1406,9 @@ public:
 };
 
 class TreeRoot : public TreeNode {};
-
 }
 
 namespace GFx {
-
 using Render::Matrix2F;
 using Render::Matrix3F;
 using Render::TreeNode;
@@ -2238,7 +2232,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
             MovieLevels[i].pSprite->SetStateChangeFlags(stateChangeFlag);
     }
 
-    if ((pMainMovie->GetLoadingFrame() == 0))
+    if (pMainMovie->GetLoadingFrame() == 0)
     {
         if (capture)
             MovieImpl::Capture();
@@ -2318,7 +2312,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
             if (frameCatchUp)
                 TimeRemainder -= FrameTime;
             else
-                TimeRemainder = (float)fmod(TimeRemainder, FrameTime);
+                TimeRemainder = fmod(TimeRemainder, FrameTime);
 
             float framePos = (TimeRemainder >= FrameTime) ? 0.0f : (TimeRemainder / FrameTime);
 
@@ -2331,7 +2325,6 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
             ProcessLoadQueue();
             if (ForceFrameCatchUp > 0)
                 ForceFrameCatchUp--;
-
         } while((frameCatchUpCount-- > 0 && TimeRemainder >= FrameTime) || ForceFrameCatchUp > 0);
         G_SetFlag<Flag_NeedMouseUpdate>(Flags, true);
 
@@ -2342,7 +2335,7 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
         float framePos = TimeRemainder / FrameTime;
         AdvanceFrame(0, framePos);
 
-        TimeRemainder = (float)fmod(TimeRemainder, FrameTime);
+        TimeRemainder = fmod(TimeRemainder, FrameTime);
 
         pASMovieRoot->DoActions();
         ProcessUnloadQueue();
@@ -3389,7 +3382,6 @@ float MovieImpl::Advance(float deltaT, unsigned frameCatchUpCount, bool capture)
         MovieImpl::Capture();
     return Alg::Min(minDelta, FrameTime - TimeRemainder);
 }
-
 }}
 }   // namespace ns_Scaleform_GFx_MovieImpl_Advance
 

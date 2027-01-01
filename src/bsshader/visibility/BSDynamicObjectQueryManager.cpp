@@ -139,10 +139,8 @@ extern uint64_t BSDynamicObjectQueryManager_pUmbraOcclusionBuffer;
 
 uint64_t BSDynamicObjectQueryManager_ExecuteQuery_OcclusionBuffer(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = aDynamicObjectsA->uiSize;
-    const uint32_t value2 = aDynamicObjectsA->uiFree;
-    if (value1 == value2) {
-        return static_cast<uint64_t>(value1);
+    if (aDynamicObjectsA->uiSize == aDynamicObjectsA->uiFree) {
+        return static_cast<uint64_t>(aDynamicObjectsA->uiSize);
     }
     BSDynamicObjectQueryManager_pUmbraOcclusionBuffer = apUmbraObject;
     const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_OcclusionBuffer(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
@@ -161,10 +159,8 @@ extern uint64_t BSDynamicObjectQueryManager_pUmbraShadowCullerExt;
 
 uint64_t BSDynamicObjectQueryManager_ExecuteQuery_ShadowCullerExt(BSTSet_NiAVObject_ptr* aDynamicObjectsA, uint64_t apCamera, uint64_t apUmbraObject, uint64_t aUpdateFadeNodes, uint64_t apOUTVisibleObjects, uint64_t apOUTDynamicObjectBoundsA)
 {
-    const uint32_t value1 = aDynamicObjectsA->uiSize;
-    const uint32_t value2 = aDynamicObjectsA->uiFree;
-    if (value1 == value2) {
-        return static_cast<uint64_t>(value1);
+    if (aDynamicObjectsA->uiSize == aDynamicObjectsA->uiFree) {
+        return static_cast<uint64_t>(aDynamicObjectsA->uiSize);
     }
     BSDynamicObjectQueryManager_pUmbraShadowCullerExt = apUmbraObject;
     const uint64_t callResult1 = BSDynamicObjectQueryManager_ExecuteQuery_Umbra_ShadowCullerExt(aDynamicObjectsA, apCamera, apUmbraObject, aUpdateFadeNodes, apOUTVisibleObjects, apOUTDynamicObjectBoundsA);
@@ -181,9 +177,9 @@ extern __declspec(thread) uint64_t BSDynamicObjectQueryManager_pJobDataTLS;
 
 void BSDynamicObjectQueryManager_AddFadeNodeToLight(uint64_t apLight, uint64_t apFadeNode)
 {
-    const uint64_t value411 = BSDynamicObjectQueryManager_pJobDataTLS;
-    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(value411);
-    if (!(callResult451 == 0)) {
+    const uint64_t jobDataTLS = BSDynamicObjectQueryManager_pJobDataTLS;
+    const uint64_t callResult451 = BSTObjectArena_Reserve_AddFadeNodeToLightTask(jobDataTLS);
+    if (callResult451 != 0) {
         *reinterpret_cast<uint64_t*>(callResult451) = apLight;
         *reinterpret_cast<uint64_t*>(callResult451 + 0x8) = apFadeNode;
     }
@@ -3140,7 +3136,7 @@ void init_BSDynamicObjectQueryManager_QueriesA()
 
 // @f4 0x142c0a460
 namespace ns_atexit_BSDynamicObjectQueryManager_Data {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDynamicObjectQueryManager::Data'
 
 extern char BSDynamicObjectQueryManager_Data;
 void BSDynamicObjectQueryManager_JobData_dtor(void *object);
@@ -3237,7 +3233,7 @@ void atexit_BSDynamicObjectQueryManager_JobDataA()
 
 // @f4 0x142c0a540
 namespace ns_atexit_BSDynamicObjectQueryManager_JobListNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDynamicObjectQueryManager::JobListNameC'
 
 extern char JobListNameC_BSDynamicObjectQueryManager;
 void BSFixedString_dtor(void *object);

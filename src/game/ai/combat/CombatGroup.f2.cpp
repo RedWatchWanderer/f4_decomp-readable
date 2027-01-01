@@ -577,15 +577,14 @@ unsigned int CombatGroup_GetTargetDetectionLevel(unsigned __int64 auiArg0, unsig
 	CombatTarget* pcombatTarget = CombatGroup_GetCombatTargetForActor_BSPointerHandle_BSUntypedPointerHandle_21_2(auiArg0, actorHandle);
 	if (pcombatTarget)
 	{
-	if ((short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel) > 0)
+	if ((short)(pcombatTarget->DetectionLevel_sVisualLevel) > 0)
 	{
-	unsigned int v0 = pcombatTarget->Flags >> 0x11;
-	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(v0) & 1))
+	if (0.0f < pcombatTarget->fStealthPoints || ((unsigned char)(pcombatTarget->Flags >> 0x11) & 1))
 	{
 	return 0;
 	}
 	}
-	return (short)((unsigned short)pcombatTarget->DetectionLevel_sVisualLevel);
+	return (short)(pcombatTarget->DetectionLevel_sVisualLevel);
 	}
 	}
 	return 0xfffffc18;
@@ -1322,13 +1321,11 @@ bool CombatGroup::UpdateSearchArea()
     BGSWorldLocation oldCenter;
     CombatGroup_UpdateSearchLocations(this);
     float value2 = SearchCenter_Point_x;
-    void* value3 = SearchCenter_pSpace;
     float value4 = SearchCenter_Point_z;
-    oldCenter.pSpace = value3;
+    oldCenter.pSpace = SearchCenter_pSpace;
     float foldRadius = fSearchRadius;
     oldCenter.Point_x = value2;
-    float value6 = SearchCenter_Point_y;
-    oldCenter.Point_y = value6;
+    oldCenter.Point_y = SearchCenter_Point_y;
     oldCenter.Point_z = value4;
     CombatGroup_ComputeSearchArea(this);
     if (foldRadius > fSearchRadius + 128.0f ||
@@ -2175,12 +2172,12 @@ struct SquaredLengthOwner {
     SquaredLengthSource* source;   // 00
 };
 
-float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source);   // a squared length
+float CombatUtilities_CalculateDistanceSquared_NiPoint3(SquaredLengthSource* source, const NiPoint3&);   // a squared length
 
 // src: the function's name is not known. Returns the square root of CombatUtilities_CalculateDistanceSquared_NiPoint3 for the owner's source.
-float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner)
+float CombatUtilities_CalculateDistance_Actor_NiPoint3(SquaredLengthOwner* owner, const NiPoint3& arArg2)
 {
-    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source));
+    return sqrtf(CombatUtilities_CalculateDistanceSquared_NiPoint3(owner->source, arArg2));
 }
 
 // @f4 0x141034950  bscore/bstarrayalg.h:197

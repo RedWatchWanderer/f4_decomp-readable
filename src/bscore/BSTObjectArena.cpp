@@ -5,7 +5,7 @@
 #include "MemoryManager.h"
 #include "types/ScrapHeap.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
+#include "types/BSTObjectArenaScrapAlloc.h"
 
 // @f4 0x141b13790  bscore/BSTObjectArena.cpp:37
 
@@ -17,47 +17,29 @@ void*BSTObjectArenaHeapAlloc::Allocate(uint32_t auiSize) const
 
 // @f4 0x141b137e0  bscore/BSTObjectArena.cpp:41
 
-void BSTObjectArenaHeapAlloc_Deallocate(void*, void* apBlock)
+void BSTObjectArenaHeapAlloc::Deallocate(void* apBlock) const
 {
     MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x141b13830  bscore/BSTObjectArena.cpp:17
-namespace ns_BSTObjectArenaScrapAllocBase_ctor {
-
-void* BSTObjectArenaScrapAllocBase_ctor(BSTObjectArenaScrapAllocBase* apArg1)
+BSTObjectArenaScrapAllocBase::BSTObjectArenaScrapAllocBase() throw() : pScrapHeap(MemoryManager::Instance().GetThreadScrapHeap())
 {
-    void* result = MemoryManager::Instance().GetThreadScrapHeap();
-    apArg1->pScrapHeap = result;
-    return apArg1;
 }
-}   // namespace ns_BSTObjectArenaScrapAllocBase_ctor
 
 // @f4 0x141b13890  bscore/BSTObjectArena.cpp:25
-// Does nothing (an empty override or callback).
-void BSTObjectArenaScrapAllocBase_dtor()
+BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase() throw()
 {
 }
 
 // @f4 0x141b138a0  bscore/BSTObjectArena.cpp:28
-
-extern "C" void* ScrapHeap_Allocate(ScrapHeap* heap, uint64_t count, uint64_t itemSize);
-
-// A holder of the thread scrap heap.  src: reasoned name
-struct ScrapHeapRef {
-    ScrapHeap* pScrapHeap;   // +0x00
-};
-
-// Allocates an array from the holder's scrap heap.
-void* BSTObjectArenaScrapAlloc_Allocate(ScrapHeapRef* self, uint32_t auiSize)
+void* BSTObjectArenaScrapAlloc::Allocate(unsigned int auiSize) const
 {
-    return ScrapHeap_Allocate(self->pScrapHeap, auiSize, 8);
+    return pScrapHeap->Allocate(auiSize, 8);
 }
 
 // @f4 0x141b138c0  bscore/BSTObjectArena.cpp:32
-void ScrapHeap_Deallocate(void*);
-
-void BSTObjectArenaScrapAlloc_Deallocate(void* apArg1)
+void BSTObjectArenaScrapAlloc::Deallocate(void* apBlock) const
 {
-    ScrapHeap_Deallocate(*(void**)apArg1);
+    pScrapHeap->Deallocate(apBlock);
 }

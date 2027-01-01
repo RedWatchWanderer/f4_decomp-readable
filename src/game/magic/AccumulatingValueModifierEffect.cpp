@@ -148,8 +148,8 @@ void AccumulatingValueModifierEffect_SaveGame(AccumulatingEffectSaveView* effect
 }
 
 // @f4 0x140c4d300  game/magic/AccumulatingValueModifierEffect.cpp:83
-class AccumulatingSaveBuffer;
-void BGSLoadGameBuffer_LoadDataEndian(AccumulatingSaveBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
+class BGSLoadFormBuffer;
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* buffer, const void* data, uint32_t size, uint32_t writeSize);  // BGSSaveFormBuffer::WriteData-style write
 
 // src: RTTI (.?AVAccumulatingValueModifierEffect@@, a ValueModifierEffect); fields from this function
 struct AccumulatingValueModifierEffectView {
@@ -179,11 +179,11 @@ struct AccumulatingValueModifierEffectView {
     float fHoldTimer;  // B0
 };
 
-void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* buffer);  // the base effect's save
+void ActiveEffect_LoadGame(AccumulatingValueModifierEffectView* effect, BGSLoadFormBuffer* buffer);  // the base effect's save
 
 // src: RTTI (slot 12 of AccumulatingValueModifierEffect's vtable). Saves the base
 // effect, then its three accumulator values.
-void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, AccumulatingSaveBuffer* apLoadGameBuffer)
+void AccumulatingValueModifierEffect_LoadGame(AccumulatingValueModifierEffectView* effect, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     ActiveEffect_LoadGame(effect, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &effect->fAccumulatedMagnitude, 4, 4);
@@ -197,8 +197,7 @@ extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* self)
 {
-    float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
-    self->fHoldTimer = value1;
+    self->fHoldTimer = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 }
 
 // @f4 0x140c4d390  game/magic/AccumulatingValueModifierEffect.cpp:136
@@ -926,7 +925,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FindMaxMagnitudeVisitor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -937,13 +936,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FindMaxMagnitudeVisitor* arg);
 };
 
-void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FindMaxMagnitudeVisitor(ActiveEffectList* node, FindMaxMagnitudeVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FindMaxMagnitudeVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -961,7 +960,7 @@ struct ActiveEffectList {
     uint8_t ucIterating;
 };
 
-struct Arg;
+struct FinishActiveEffectVisitor;
 // Hands out its current node.  src: reasoned name
 struct MagicTarget {
     virtual void Unknown00();
@@ -972,13 +971,13 @@ struct MagicTarget {
     virtual void InvalidateCommandedActorEffect();
     virtual void CanAddActiveEffect();
     virtual ActiveEffectList* Get() = 0;  // vtable +0x38
-    void ForEachActiveEffect(Arg* arg);
+    void ForEachActiveEffect(FinishActiveEffectVisitor* arg);
 };
 
-void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, Arg* arg);
+void BSTArray_ForEach_FinishActiveEffectVisitor(ActiveEffectList* node, FinishActiveEffectVisitor* arg);
 
 // Visits the current node with its busy counter raised.
-void MagicTarget::ForEachActiveEffect(Arg* arFunc)
+void MagicTarget::ForEachActiveEffect(FinishActiveEffectVisitor* arFunc)
 {
     if (ActiveEffectList* plist = Get()) {
         ++plist->ucIterating;
@@ -995,17 +994,17 @@ uint64_t BSTSingletonImplicit_ActorValue_QInstance();
 uint32_t FindMaxMagnitudeVisitor_operator_call(uint64_t arg1, uint64_t arg2)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg2);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (!(value1 == value2)) {
+        if (value1 != value2) {
             const uint64_t callResult1 = ActiveEffect_QEffectSetting(value1);
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(callResult1 + 0xd0);
-            if (!(value4 != 0x20)) {
+            if (value4 == 0x20) {
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(arg2);
                 const uint64_t callResult2 = BSTSingletonImplicit_ActorValue_QInstance();
                 const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult2 + 0x270);
                 const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value5 + 0x98);
-                if (!(value8 != value7)) {
+                if (value8 == value7) {
                     const float value9 = *reinterpret_cast<const float*>(value5 + 0xac);
                     const float value10 = *reinterpret_cast<const float*>(arg1 + 0x8);
                     if (!(!(value9 > value10))) {
@@ -1257,7 +1256,7 @@ void init_bhkConvert_vHk2BSScaleSC_AccumulatingValueModifierEffect()
 // @f4 0x142bd4710
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1272,7 +1271,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AccumulatingValueModifierEffect()
 {
@@ -1281,7 +1280,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Accumulatin
 
 // @f4 0x142bd4780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect()
 {
@@ -1289,7 +1288,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Accumulating
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AccumulatingValueModifierEffect
 
 // @f4 0x142bd4790
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AccumulatingValueModifierEffect()
 {

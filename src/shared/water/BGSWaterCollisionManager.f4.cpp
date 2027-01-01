@@ -480,7 +480,7 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
     {
         const hknpBody& rBody = apPhysicsWorld->getBody(aBodyId);
         bool isCamera = false;
-        bool bTrackBody = false;
+        bool bshouldAdd = false;
         TESObjectREFR* ptarget = 0;
         switch (static_cast<COL_LAYER>(rBody.m_collisionFilterInfo & 0x7F))
         {
@@ -495,10 +495,10 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
         case COL_LAYER_CLUTTER_LARGE:
         case COL_LAYER_DEADBIP:
         case COL_LAYER_BIPED_NO_CC:
-            bTrackBody = rBody.m_flags.noneIsSet(hknpBody::IS_STATIC);
+            bshouldAdd = rBody.m_flags.noneIsSet(hknpBody::IS_STATIC);
             break;
         case COL_LAYER_CHARCONTROLLER:
-            bTrackBody = true;
+            bshouldAdd = true;
             break;
         case COL_LAYER_CAMERASPHERE:
             if (AffectsCamera())
@@ -509,11 +509,11 @@ bool BGSWaterCollisionManager::BGSWaterUpdateI::Add(hknpBodyId aBodyId, hknpBSWo
                 BSTSingletonSDMBase_pinstanceS_TESWaterSystem->SetCurrentWaterType(pwater);
                 if (pwater->pImageSpace)
                     ImageSpaceManager_SetUnderwaterBaseData(ImageSpaceManager_pInstance, pwater->pImageSpace + 0x20);
-                bTrackBody = true;
+                bshouldAdd = true;
             }
             break;
         }
-        if (bTrackBody)
+        if (bshouldAdd)
         {
             if (!ptarget)
                 ptarget = TESHavokUtilities::FindBodyIdRef(*apPhysicsWorld, aBodyId);

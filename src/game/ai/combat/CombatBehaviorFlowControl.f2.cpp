@@ -52,10 +52,10 @@ void CombatBehaviorRepeat::Update()
     }
 
     CombatBehaviorThread* const thread = CombatBehaviorController_pCurrentThread;
-    bool stateIsOne = (thread->eStatus == 1);
+    bool bfailed = (thread->eStatus == 1);
     unsigned int shift = 1u;
     bool bitOne = (Flags >> shift) & 1u;
-    bool failed = (stateIsOne && bitOne) || (!stateIsOne && (Flags & 1u));
+    bool failed = (bfailed && bitOne) || (!bfailed && (Flags & 1u));
     if (failed)
     {
         thread->SetFailed(false);

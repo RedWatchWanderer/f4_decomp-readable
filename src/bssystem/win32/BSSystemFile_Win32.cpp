@@ -174,37 +174,37 @@ int BSSystemFile_RenameFile(__int64 apcOldPath, __int64 apcNewPath, unsigned cha
     unsigned int v1074;
     unsigned int v1080;
     int t10;
-    v1004 = (unsigned int)((unsigned char)(abFailIfExists));
-    v1005 = (__int64)((__int64)(apcNewPath));
-    v1006 = (__int64)((__int64)(apcOldPath));
-    v1011 = (int)((int (*)(void))((__int64)(*(__int64*)imp_MoveFileA)))();
+    v1004 = (unsigned int)(abFailIfExists);
+    v1005 = apcNewPath;
+    v1006 = apcOldPath;
+    v1011 = ((int (*)(void))(*(__int64*)imp_MoveFileA))();
     if (v1011 != (unsigned int)0) {
-        v1020 = (unsigned int)((unsigned int)0);
-        v1021 = (unsigned int)(v1020);
-        { eresult = (int)((int)(v1021)); goto exit_p2; }
+        v1020 = (unsigned int)0;
+        v1021 = v1020;
+        { eresult = (int)(v1021); goto exit_p2; }
     }
     if ((unsigned char)(v1004) == (unsigned char)0) {
-        v1025 = (__int64)(v1005);
-        v1030 = (int)((int (*)(__int64))((__int64)(*(__int64*)imp_DeleteFileA)))((__int64)(v1025));
-        v1039 = (unsigned int)((unsigned int)0);
-        v1040 = (unsigned int)((int)6);
-        v1041 = (unsigned int)((v1030 != (unsigned int)0) ? v1039 : v1040);
+        v1025 = v1005;
+        v1030 = ((int (*)(__int64))(*(__int64*)imp_DeleteFileA))(v1025);
+        v1039 = (unsigned int)0;
+        v1040 = (unsigned int)(6);
+        v1041 = (v1030 != (unsigned int)0) ? v1039 : v1040;
         if (v1041 == (unsigned int)0) {
-            v1042 = (__int64)(v1005);
-            v1043 = (__int64)(v1006);
-            v1048 = (int)((int (*)(__int64, __int64))((__int64)(*(__int64*)imp_MoveFileA)))((__int64)(v1043), (__int64)(v1042));
+            v1042 = v1005;
+            v1043 = v1006;
+            v1048 = ((int (*)(__int64, __int64))(*(__int64*)imp_MoveFileA))(v1043, v1042);
             if (v1048 == (unsigned int)0) {
-                v1061 = (int)((int (*)(void))((__int64)(*(__int64*)imp_GetLastError)))();
-                v1070 = (unsigned int)(v1061);
-                t10 = (int)BSTranslateFileError_ulong((int)((int)(v1070)));
-                { eresult = (int)(t10); goto exit_p2; }
+                v1061 = ((int (*)(void))(*(__int64*)imp_GetLastError))();
+                v1070 = v1061;
+                t10 = BSTranslateFileError_ulong((int)(v1070));
+                { eresult = t10; goto exit_p2; }
             }
         }
-        v1074 = (unsigned int)(v1041);
-        { eresult = (int)((int)(v1074)); goto exit_p2; }
+        v1074 = v1041;
+        { eresult = (int)(v1074); goto exit_p2; }
     }
-    v1080 = (unsigned int)((int)6);
-    eresult = (int)((int)(v1080));
+    v1080 = (unsigned int)(6);
+    eresult = (int)(v1080);
     exit_p2:
     return eresult;
 }
@@ -320,18 +320,18 @@ struct BSSystemFile
 
 int BSSystemFile::DoRead(void* apvBuffer, uint32_t auiBytes, uint64_t* auiRead)
 {
-	int result = 6;
+	int eResult = 6;
 	*auiRead = 0;
 	if (!(uiFlags & 0x80000000)) {
 		uint32_t dwBytesRead = 0;
 		if (!ReadFile(hFile, apvBuffer, auiBytes, &dwBytesRead, 0)) {
-			result = BSTranslateFileError_ulong(GetLastError());
+			eResult = BSTranslateFileError_ulong(GetLastError());
 		} else {
 			*auiRead = dwBytesRead;
-			result = 0;
+			eResult = 0;
 		}
 	}
-	return result;
+	return eResult;
 }
 }   // namespace ns_BSSystemFile_DoRead
 

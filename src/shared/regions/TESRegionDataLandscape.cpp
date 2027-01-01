@@ -31,21 +31,28 @@ struct TESTexture
 };
 
 extern __declspec(thread) int etMemContextS;
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESRegionDataLandscape_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 TESTexture* TESTexture_ctor(void*);
 void* TESRegionData_ctor(void*);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_operator_shl(void*, const char*);
 
 void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 {
     TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
-    void* result3 = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
-    TESTexture* value6;
-    if (result3 != 0)
+    if (MemoryManager_Instance_uiinitFence != 2)
     {
-        TESTexture* result4 = TESTexture_ctor(result3);
-        value6 = result4;
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
+    TESTexture* value6;
+    if (memory != 0)
+    {
+        value6 = TESTexture_ctor(memory);
     }
     else
     {

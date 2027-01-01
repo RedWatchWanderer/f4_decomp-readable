@@ -733,7 +733,7 @@ public:
 protected:
     const void* advanceAndAccessNext(int thisElemSize)
     {
-        m_numElementsToReadInThisBlock = m_numElementsToReadInThisBlock - 1;
+        --m_numElementsToReadInThisBlock;
         if (m_numElementsToReadInThisBlock > 0)
         {
             const char* nextLocation = m_currentByteLocation + thisElemSize;

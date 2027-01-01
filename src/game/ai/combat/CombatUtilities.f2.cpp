@@ -275,19 +275,19 @@ NiPoint3 CombatUtilities::GetProjectedPointForTarget(NiPoint3 aStartLocation, Ni
     }
     return kResult;
   }
-  float fAngle = 0.0f;
+  float fangleX = 0.0f;
   for (int i = 0; i < inumIterations; ++i) {
     NiPoint3 projectedVector = kResult - aStartLocation;
     float fDeltaXY = projectedVector.XYLength();
     float fDeltaZ = projectedVector.z;
     if (fDeltaZ > 8192.0f || fDeltaXY < 1.0f || fDeltaXY > 8192.0f)
       break;
-    fAngle = CombatUtilities_FindAngleOfProjectile(fDeltaXY, fDeltaZ, afProjectileSpeed, afProjectileGravity, abHighArc);
-    float fTime = fDeltaXY / (cosf(fAngle) * afProjectileSpeed);
+    fangleX = CombatUtilities_FindAngleOfProjectile(fDeltaXY, fDeltaZ, afProjectileSpeed, afProjectileGravity, abHighArc);
+    float fTime = fDeltaXY / (cosf(fangleX) * afProjectileSpeed);
     kResult = aTargetLocation + aTargetVelocity * fTime;
   }
   float fDeltaXY = (kResult - aStartLocation).XYLength();
-  kResult.z = aStartLocation.z + fDeltaXY * tanf(fAngle);
+  kResult.z = aStartLocation.z + fDeltaXY * tanf(fangleX);
   return kResult;
 }
 }   // namespace ns_CombatUtilities_GetProjectedPointForTarget
@@ -311,13 +311,13 @@ float CombatUtilities_FindAngleOfProjectile(float afDeltaXY, float afDeltaZ, flo
     {
         float root = sqrtf(frootInterior);
         float inv = 1.0f / gx;
-        float lowSlope = (fspeedSquared - root) * inv;
+        float froot1 = (fspeedSquared - root) * inv;
         float froot2 = (root + fspeedSquared) * inv;
         float fchosenRoot;
         if (abLargeRoot)
-            fchosenRoot = lowSlope > froot2 ? lowSlope : froot2;
+            fchosenRoot = froot1 > froot2 ? froot1 : froot2;
         else
-            fchosenRoot = lowSlope < froot2 ? lowSlope : froot2;
+            fchosenRoot = froot1 < froot2 ? froot1 : froot2;
         return atanf(fchosenRoot);
     }
     return DEG_45_CombatUtilities;
@@ -330,14 +330,14 @@ extern float CombatUtilities_fWorldGravity;
 float CombatUtilities_FindAngleOfProjectile(float length, float height, float angle, float scale, bool flag);
 }
 
-void CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
+float CombatUtilities_FindAngleOfProjectile_NiPoint3(NiPoint3* akToTarget, float afSpeed, float afProjectileGravity, bool abHighArc)
 {
     float y = akToTarget->y;
     float x = akToTarget->x;
     float fVDistance = akToTarget->z;
     akToTarget->z = 0.0f;
     float length = sqrtf(x * x + y * y);
-    CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
+    return CombatUtilities_FindAngleOfProjectile(length, fVDistance, afSpeed, CombatUtilities_fWorldGravity * afProjectileGravity, abHighArc);
 }
 }   // namespace ns_CombatUtilities_FindAngleOfProjectile_NiPoint3
 
@@ -1028,14 +1028,14 @@ static __forceinline float AngleDifference(float afDifference) {
 bool CombatUtilities::IsTargetWithinFiringArc(Actor* apAttacker, const NiPoint3& arReleaseLocation, const NiPoint3& arTargetLocation, float afArcAngle, float afLookingAngle) {
     NiPoint3 rot = GetAngleToProjectedPoint(arReleaseLocation, arTargetLocation);
     if (afArcAngle < TWOPI_CombatUtilities) {
-        float heading = apAttacker->GetAimHeading();
-        if (AngleDifference(NormalizeAngle(rot.z) - heading) > afArcAngle * 0.5f) {
+        float fheading = apAttacker->GetAimHeading();
+        if (AngleDifference(NormalizeAngle(rot.z) - fheading) > afArcAngle * 0.5f) {
             return false;
         }
     }
     if (afLookingAngle < TWOPI_CombatUtilities) {
-        float looking = apAttacker->GetAimLooking();
-        if (AngleDifference(NormalizeAngle(rot.x) - looking) > afLookingAngle * 0.5f) {
+        float flooking = apAttacker->GetAimLooking();
+        if (AngleDifference(NormalizeAngle(rot.x) - flooking) > afLookingAngle * 0.5f) {
             return false;
         }
     }
@@ -1944,7 +1944,7 @@ float CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3(PathActor *apAttack
     delta.z = modifiedAttackerLocation.z - modifiedTargetLocation.z - secondHeight;
   else
     delta.z = 0.0f;
-  delta.z = delta.z * fCombatPathingHeightOffsetMult.value;
+  delta.z *= fCombatPathingHeightOffsetMult.value;
   return delta.SqrLength();
 }
 }   // namespace ns_CombatUtilities_CalculateMeleeDistanceSquared_NiPoint3
@@ -2470,10 +2470,9 @@ extern "C" {
 
 extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float afMaxAngle)
 {
-    float v0 = afMovementAngle;
-    if (v0 <= DEG_90_CombatUtilities)
+    if (afMovementAngle <= DEG_90_CombatUtilities)
     {
-        if (afMaxAngle > v0)
+        if (afMaxAngle > afMovementAngle)
         {
             return true;
         }
@@ -2486,7 +2485,7 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float 
     {
         float pi = 3.1415927f;
         float diff = pi - afMaxAngle;
-        if (v0 > diff)
+        if (afMovementAngle > diff)
         {
             return true;
         }

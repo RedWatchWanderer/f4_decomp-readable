@@ -21,7 +21,7 @@ void* BSGameStreamUtility_QInstance()
 {
     if ((S1_BSGameStreamUtility_Win32 & 1) == 0)
     {
-        S1_BSGameStreamUtility_Win32 = S1_BSGameStreamUtility_Win32 | 1;
+        S1_BSGameStreamUtility_Win32 |= 1;
         gameStreamUtilityS = BSGameStreamUtility_vftable;
         atexit_atonexit(atexit_BSGameStreamUtility_QInstance_gameStreamUtilityS);
     }
@@ -43,7 +43,7 @@ void* BSGameStreamUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
 }
 
 // @f4 0x142c0bdd0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSGameStreamUtility::QInstance::gameStreamUtilityS'
 
 extern char gameStreamUtilityS;
 void BSGameStreamUtility_dtor(void *object);

@@ -190,7 +190,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
   }
   float fOffset = fLeadTime + afStartTime;
   fDuration -= fLeadTime;
-  NiPoint3 start = CachedLinearVelocity * fOffset + ThreatLocation;
+  NiPoint3 threatLocation = CachedLinearVelocity * fOffset + ThreatLocation;
   NiPoint3 threatVector = CachedLinearVelocity * fDuration;
 
   if (fLength > 0.0f || fHeight > 0.0f) {
@@ -201,25 +201,25 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
       arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
                     ? CreateGenericMovingShape(
                           SweptShape<Cone>(CombatMathUtilities_ShapeT_uiShapeType_Cone,
-                                           Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius),
+                                           Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius),
                                            NiPoint3(0.0f, 0.0f, fHeight)),
                           threatVector)
                     : CreateGenericMovingShape(
-                          SweptShape<Capsule>(CombatMathUtilities_ShapeT_uiShapeType_Capsule, Capsule(start, end, fRadius),
+                          SweptShape<Capsule>(CombatMathUtilities_ShapeT_uiShapeType_Capsule, Capsule(threatLocation, end, fRadius),
                                               NiPoint3(0.0f, 0.0f, fHeight)),
                           threatVector);
     } else {
       arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
-                    ? CreateGenericMovingShape(Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius), threatVector)
-                    : CreateGenericMovingShape(Capsule(start, end, fRadius), threatVector);
+                    ? CreateGenericMovingShape(Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius), threatVector)
+                    : CreateGenericMovingShape(Capsule(threatLocation, end, fRadius), threatVector);
     }
   } else if (threatVector.Dot(threatVector) > 0.0001f && fAngle > 0.0f) {
-    NiPoint3 end = start + threatVector;
+    NiPoint3 end = threatLocation + threatVector;
     arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
-                  ? GenericShape(Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * sqrtf(threatVector.Dot(threatVector)) + fRadius))
-                  : GenericShape(Capsule(start, end, fRadius));
+                  ? GenericShape(Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * sqrtf(threatVector.Dot(threatVector)) + fRadius))
+                  : GenericShape(Capsule(threatLocation, end, fRadius));
   } else {
-    arShape = CreateGenericMovingShape(Sphere(start, fRadius), threatVector);
+    arShape = CreateGenericMovingShape(Sphere(threatLocation, fRadius), threatVector);
   }
   return true;
 }
@@ -307,7 +307,7 @@ extern "C" float AITimer_fTimer;
 // Runs the final test on the object.  src: reasoned name
 extern "C" bool Actor_IsStartingMeleeAttack(void* aObject);
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatThreatMelee
 {
     char pad000[0x4c];

@@ -19,7 +19,6 @@ void NiObject_LinkObject();
 void NiSkinPartition_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bca810  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2531
@@ -28,7 +27,6 @@ void NiObject_RegisterStreamables();
 void NiSkinPartition_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bca820  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2536
@@ -310,10 +308,10 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
     }
     if (apArg1->spSegmentData != 0)
     {
-        BSGeometrySegmentData* value10 = apArg1->spSegmentData;
+        BSGeometrySegmentData* oldSegmentData = apArg1->spSegmentData;
         if (_InterlockedDecrement((long*)&apArg1->spSegmentData->m_uiRefCount) == 0)
         {
-            value10->DeleteThis();
+            oldSegmentData->DeleteThis();
         }
     }
 }
@@ -706,15 +704,17 @@ bool NiSkinPartition::GetLevelActive(unsigned int auiSingleLevelLOD, unsigned in
 }   // namespace ns_NiSkinPartition_GetLevelActive
 
 // @f4 0x141bcbc90  gamebryo/corelibs/nimain/NiSkinPartition.cpp:232
-struct SortedIndexArray {
+struct NiSkinPartition {
+struct BoneSet {
     const uint16_t* m_pBase;
     uint32_t m_uiAlloced;
     uint32_t size;
 
-    bool NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const;
+    bool NiSkinPartition_BoneSet_Contains(const BoneSet& kThat) const;
+};
 };
 
-bool SortedIndexArray::NiSkinPartition_BoneSet_Contains(const SortedIndexArray& kThat) const
+bool NiSkinPartition::BoneSet::NiSkinPartition_BoneSet_Contains(const NiSkinPartition::BoneSet& kThat) const
 {
     uint32_t uiThis = 0;
     for (uint32_t uiThat = 0; uiThat < kThat.size; ++uiThat) {
@@ -941,8 +941,8 @@ bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions*
         uint64_t offset = b;
         do
         {
-            uint16_t key = *(uint16_t*)((char*)kVertex->m_pBase + offset);
-            if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
+            uint16_t usBone = *(uint16_t*)((char*)kVertex->m_pBase + offset);
+            if (!bsearch(&usBone, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
             ++b;
             offset += sizeof(Interaction);
@@ -986,13 +986,13 @@ struct WeightEntry {
     float m_fWeight;
 };
 
-struct WeightList {
+struct NiSkinPartition_VertexInteractions {
     WeightEntry* m_pBase;
     uint8_t unk08[4];
     uint32_t m_uiUsed;
 };
 
-void NiSkinPartition_VertexInteractions_Unitize(WeightList* list)
+void NiSkinPartition_VertexInteractions_Unitize(NiSkinPartition_VertexInteractions* list)
 {
     float fWeightSum = 0.0f;
     uint32_t i = 0;
@@ -1297,7 +1297,7 @@ void NiTSet_OrderedRemoveAt(PtrArray* array, uint32_t uiIndex)
 }
 
 // @f4 0x141bcc760  gamebryo/corelibs/nimain/NiSkinPartition.h:89
-struct UnkObject {
+struct NiSkinPartition_Partition {
     uint64_t pRendererData;
     uint64_t uiVertexDesc;
     uint64_t spSegmentData;
@@ -1313,7 +1313,7 @@ struct UnkObject {
     uint8_t m_bGlobalVB;
 };
 
-unsigned int NiSkinPartition_Partition_QGlobalVB(UnkObject* self) {
+unsigned int NiSkinPartition_Partition_QGlobalVB(NiSkinPartition_Partition* self) {
     return self->m_bGlobalVB;
 }
 
@@ -1333,24 +1333,24 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
     if (uiNewSize == self->m_uiAlloced) {
         return;
     }
-    uint16_t* rdi;
+    uint16_t* pNewBase;
     uint32_t i;
     if (uiNewSize != 0) {
-        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
+        pNewBase = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
         i = 0;
         if (self->m_uiUsed > 0) {
             do {
                 uint32_t idx = i;
                 ++i;
-                rdi[idx] = self->m_pBase[idx];
+                pNewBase[idx] = self->m_pBase[idx];
             } while (i < self->m_uiUsed);
         }
     } else {
         i = 0;
-        rdi = nullptr;
+        pNewBase = nullptr;
     }
     NiFree_NiMemoryDefines(self->m_pBase);
-    self->m_pBase = rdi;
+    self->m_pBase = pNewBase;
     self->m_uiAlloced = uiNewSize;
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc

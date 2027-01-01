@@ -257,7 +257,6 @@ void NiExtraData_LinkObject();
 void NiIntegerExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bb55d0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:52
@@ -266,7 +265,6 @@ void NiExtraData_RegisterStreamables();
 void NiIntegerExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bb55e0  gamebryo/corelibs/nimain/NiIntegerExtraData.cpp:57

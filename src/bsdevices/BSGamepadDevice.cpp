@@ -1,10 +1,14 @@
 // Functions of bsdevices/BSGamepadDevice in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRINGCS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
 #include "MemoryManager.h"
 #include "shared/FixedString.h"
 #include "types/ThumbstickDirectionHandler.h"
+#include "types/BSFixedStringCS.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141b2e1e0  bsdevices/BSGamepadDevice.cpp:261
 namespace ns_ThumbstickDirectionHandler_ResetRepeat {
@@ -79,10 +83,10 @@ void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
 
 // @f4 0x141b2e390  bsdevices/BSGamepadDevice.cpp:86
 namespace ns_BSGamepadDevice_NormalizeThumbstickValue {
-struct GamepadDevice;
+struct BSGamepadDevice;
 
 // src: reasoned name (converts the raw thumbstick axes to normalized floats)
-void NormalizeThumbstick(GamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
+void NormalizeThumbstick(BSGamepadDevice* device, int aiXHardware, int aiYHardware, float* arfXOut, float* arfYOut)
 {
     float axis = aiXHardware * (1.0f / 32767.0f);
     if (axis > 1.0f)
@@ -127,186 +131,18 @@ float BSGamepadDevice_FLerp01(float y1, float y2, float value)
 }   // namespace ns_BSGamepadDevice_FLerp01
 
 // @f4 0x141b2e600  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_BSInputDevice_InputButton(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton
+namespace ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton { struct InputButton; }   // BSInputDevice::InputButton
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton::InputButton*>::TableBase::KillTable(void (&)(const unsigned int&, ns_BSTScatterTableBase_KillTable_BSInputDevice_InputButton::InputButton* const&), bool);
 
 // @f4 0x141b2e6c0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_uint {
-struct Slot {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* field_18;
-    Slot* pTable;
-};
-
-void BSFixedStringCS_dtor(Slot* slot);
-
-// Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
-void BSTScatterTableBase_KillTable_BSFixedStringCS_uint(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
-{
-    Slot* pentry = container->pTable;
-    if (pentry) {
-        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
-                BSFixedStringCS_dtor(pentry);
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
-            container->uiSize = 0;
-            container->pTable = 0;
-        }
-    } else {
-        container->uiSize = 0;
-    }
-    container->uiFree = container->uiSize;
-    container->uiLastFree = container->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_uint
+template void BSTDefaultScatterTable<BSFixedStringCS, unsigned int>::TableBase::KillTable(void (&)(const BSFixedStringCS&, const unsigned int&), bool);
 
 // @f4 0x141b2e9f0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSInputDevice {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BSInputDevice(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BSInputDevice(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BSInputDevice(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSInputDevice
+namespace ns_BSTScatterTableBase_dtor_BSInputDevice { struct InputButton; }   // BSInputDevice::InputButton
+template BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableBase_dtor_BSInputDevice::InputButton*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141b2eab0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_uint {
-struct ScatterEntry
-{
-    FixedString key;
-    void* value;
-    ScatterEntry* next;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint(ScatterEntry* entry, void** value);
-void BSFixedStringCS_dtor(FixedString* key);
-
-inline void ReleaseStorage(void* storage)
-{
-    MemoryManager::Instance().Deallocate(storage, false);
-}
-
-struct ScatterTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeSlotHint;
-    ScatterEntry* chainEnd;
-    void* allocator;
-    ScatterEntry* entries;
-
-    void BSTScatterTableBase_dtor_BSFixedStringCS_uint();
-};
-
-void ScatterTable::BSTScatterTableBase_dtor_BSFixedStringCS_uint()
-{
-    ScatterEntry* entry = entries;
-    if (entry)
-    {
-        for (uint32_t remaining = capacity; remaining; ++entry)
-        {
-            --remaining;
-            if (entry->next)
-            {
-                BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint(entry, &entry->value);
-                entry->next = 0;
-                BSFixedStringCS_dtor(&entry->key);
-            }
-        }
-        ReleaseStorage(entries);
-        capacity = 0;
-        freeCount = 0;
-        entries = 0;
-        freeSlotHint = 0;
-        return;
-    }
-    capacity = 0;
-    freeCount = 0;
-    freeSlotHint = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSFixedStringCS_uint
+template BSTDefaultScatterTable<BSFixedStringCS, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141b2ebf0
 class BSInputDevice
@@ -350,8 +186,18 @@ void BSInputDevice_dtor(void** apThis)
 
 // @f4 0x141b2ec70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice {
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice(void** self, uint32_t flags) {
@@ -365,6 +211,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice(void** self, uint3
 
 // @f4 0x141b2ecc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, int apArg2)
@@ -373,7 +223,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, in
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -382,12 +236,16 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, in
 // @f4 0x141b2ed20
 namespace ns_BSGamepadDevice_scalar_deleting_dtor {
 extern const unsigned char BSInputDevice_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct BSGamepadDevice;  // src: PDB 1.10.155
 
 void BSInputDevice_ClearButtonMap(BSGamepadDevice* self);  // BSInputDevice::ClearButtonMap  // src: PDB 1.10.155
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* table);            // ~BSTScatterTableBase<BSFixedStringCS,unsigned int>  // src: PDB 1.10.155
 void BSTScatterTableBase_dtor_BSInputDevice(void* table);            // ~BSTScatterTableBase<unsigned int,InputButton*>  // src: PDB 1.10.155
+void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);  // MemoryManager::Deallocate  // src: PDB 1.10.155
+void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* fence);            // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 
 // Opaque storage for one of the scatter tables embedded in the device. // src: PDB 1.10.155
 struct BSTScatterTableStorage
@@ -415,7 +273,9 @@ BSGamepadDevice* BSGamepadDevice_scalar_deleting_dtor(BSGamepadDevice* self, int
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
     }
 
     return self;
@@ -426,9 +286,13 @@ BSGamepadDevice* BSGamepadDevice_scalar_deleting_dtor(BSGamepadDevice* self, int
 namespace ns_BSInputDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
+    extern uint32_t MemoryManager_Instance_uiinitFence;
+    extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
     void BSTScatterTableBase_dtor_BSInputDevice(void* p);
+    void MemoryManager_UpdateInitState(void* a, void* b);
+    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct BSInputDevice {
@@ -444,26 +308,26 @@ BSInputDevice* BSInputDevice_scalar_deleting_dtor(BSInputDevice* self, uint32_t 
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
     }
     return self;
 }
 }   // namespace ns_BSInputDevice_scalar_deleting_dtor
 
 // @f4 0x141b2ee20  bscore/BSTScatterTable.h:1666
-
-void BSTScatterTableHeapAllocator_Deallocate_BSInputDevice(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+namespace ns_BSTScatterTableHeapAllocator_141b2ee20 { struct InputButton; }   // BSInputDevice::InputButton
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_141b2ee20::InputButton*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_141b2ee20::InputButton*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141b2ee60  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint {
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_uint
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141b2eec0  bsdevices/BSGamepadDevice.h:121
 namespace ns_BSGamepadDevice_DoEnableListeningMode {
@@ -512,49 +376,25 @@ bool BSGamepadDevice_IsRemoteController(const BSGamepadDevice*)
 }   // namespace ns_BSGamepadDevice_IsRemoteController
 
 // @f4 0x141b2ef10  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSInputDevice()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice { struct InputButton; }   // BSInputDevice::InputButton
+template void BSTDefaultScatterTable<unsigned int, ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice::InputButton*>::TableKernel::NoOpFunctor(const unsigned int&, ns_BSTScatterTableKernel_NoOpFunctor_BSInputDevice::InputButton* const&);
 
 // @f4 0x141b2ef20  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_uint
+template void BSTDefaultScatterTable<BSFixedStringCS, unsigned int>::TableKernel::NoOpFunctor(const BSFixedStringCS&, const unsigned int&);
 
 // @f4 0x141b2ef30  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_QKey_BSInputDevice(void* value)
-{
-    return value;
-}
+namespace ns_BSTScatterTableDefaultKVStorage_141b2ef30 { struct InputButton; }   // BSInputDevice::InputButton
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, ns_BSTScatterTableDefaultKVStorage_141b2ef30::InputButton*>::QKey() const;
 
 // @f4 0x141b2ef40  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QKey(void* value)
-{
-    return value;
-}
+template const BSFixedStringCS& BSTScatterTableDefaultKVStorage<BSFixedStringCS, unsigned int>::QKey() const;
 
 // @f4 0x141b2ef50  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BSInputDevice {
-void* BSTScatterTableEntry_QKey_BSInputDevice(void* value)
-{
-    return value;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_BSInputDevice
+namespace ns_BSTScatterTableEntry_QKey_BSInputDevice { struct InputButton; }   // BSInputDevice::InputButton
+template const unsigned int& BSTScatterTableEntry<unsigned int, ns_BSTScatterTableEntry_QKey_BSInputDevice::InputButton*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141b2ef60  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_uint {
-// Returns its argument unchanged.
-void* BSTScatterTableEntry_QKey_BSFixedStringCS_uint(void* object)
-{
-    return object;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_BSFixedStringCS_uint
+template const BSFixedStringCS& BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141b2ef70  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice {
@@ -573,68 +413,21 @@ const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BS
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSInputDevice
 
 // @f4 0x141b2ef80  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS {
-extern char BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS() const
-{
-    return &BSTScatterTableKernel_deadbeef_BSFixedStringCS_uint;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSFixedStringCS
+template BSTDefaultScatterTable<BSFixedStringCS, unsigned int>::TableEntry* BSTDefaultScatterTable<BSFixedStringCS, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141b2ef90  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BSInputDevice(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice { struct InputButton; }   // BSInputDevice::InputButton
+template ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice::InputButton* const& BSTScatterTableDefaultKVStorage<unsigned int, ns_BSTScatterTableDefaultKVStorage_QValue_BSInputDevice::InputButton*>::QValue() const;
 
 // @f4 0x141b2efa0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedStringCS_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<BSFixedStringCS, unsigned int>::QValue() const;
 
 // @f4 0x141b2efb0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSInputDevice {
-struct UnkObject {
-    uint64_t unk00;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSInputDevice(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSInputDevice
+namespace ns_BSTScatterTableEntry_QValue_BSInputDevice { struct InputButton; }   // BSInputDevice::InputButton
+template ns_BSTScatterTableEntry_QValue_BSInputDevice::InputButton* const& BSTScatterTableEntry<unsigned int, ns_BSTScatterTableEntry_QValue_BSInputDevice::InputButton*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141b2efc0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSFixedStringCS_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedStringCS_uint
+template const unsigned int& BSTScatterTableEntry<BSFixedStringCS, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141b2efd0  bsdevices/BSGamepadDevice.h:80
 namespace ns_BSGamepadDevice_ResetDeviceLight {

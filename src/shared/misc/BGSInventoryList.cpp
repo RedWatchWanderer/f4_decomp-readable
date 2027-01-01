@@ -59,6 +59,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
 #include "BSScrapArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1401aafd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -314,8 +315,10 @@ int BGSInventoryList_CanUnequipObjectFunctor::BGSInventoryList_CanUnequipObjectF
 
 // @f4 0x1401ab3b0  shared/misc/BGSInventoryList.cpp:233
 namespace ns_BGSInventoryList_AddItem_Stack {
-struct InventoryStack;
-struct ItemForm;
+struct BGSInventoryItem {
+struct Stack;
+};
+struct TESBoundObject;
 struct InventoryEventSink;
 struct InventoryEventSinkArray
 {
@@ -335,8 +338,8 @@ struct InventoryEventSource
 };
 struct InventoryItem
 {
-    ItemForm* form;
-    InventoryStack* stack;
+    TESBoundObject* form;
+    BGSInventoryItem::Stack* stack;
 };
 struct BGSInventoryList
 {
@@ -349,16 +352,16 @@ struct BGSInventoryList
     float fCachedWeight;
     uint32_t hOwner;
     BSReadWriteLock RWLock;
-    void AddItem(ItemForm* form, InventoryStack* stack, uint32_t* oldCount, uint32_t* newCount);
+    void AddItem(TESBoundObject* form, BGSInventoryItem::Stack* stack, uint32_t* oldCount, uint32_t* newCount);
 };
 
 bool BSReadWriteLock_IsWritingThread(BSReadWriteLock* lock);
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockWrite(BSReadWriteLock* lock);
-void BGSInventoryList_AddItem_PostLock(BGSInventoryList* inventory, ItemForm* form, InventoryStack* stack,
+void BGSInventoryList_AddItem_PostLock(BGSInventoryList* inventory, TESBoundObject* form, BGSInventoryItem::Stack* stack,
                    uint32_t* oldCount, uint32_t* newCount);
 
-void BGSInventoryList::AddItem(ItemForm* apObj, InventoryStack* arStack,
+void BGSInventoryList::AddItem(TESBoundObject* apObj, BGSInventoryItem::Stack* arStack,
                    uint32_t* apuiOldCount, uint32_t* apuiNewCount)
 {
     BSReadWriteLock* lock = &RWLock;
@@ -507,15 +510,15 @@ unsigned int BGSInventoryList::FindItemIndex(const TESBoundObject* apObject) con
 
 // @f4 0x1401abde0  shared/misc/BGSInventoryList.cpp:161
 namespace ns_BGSInventoryList_SetEquipStateLocked {
-struct BoundObject;
-struct InventoryItem {
-    BoundObject* pObject;
+struct TESBoundObject;
+struct BGSInventoryItem {
+    TESBoundObject* pObject;
     void* spStackData;
 };
 
 void BSReadWriteLock_LockForRead(BSReadWriteLock*);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock*);
-void BGSInventoryItem_SetEquipStateLocked(InventoryItem*, bool);
+void BGSInventoryItem_SetEquipStateLocked(BGSInventoryItem*, bool);
 
 struct ReadAccess {
     BSReadWriteLock* lock;
@@ -535,7 +538,7 @@ struct ReadAccess {
 
 struct BGSInventoryList {
     uint8_t eventState[0x58];
-    InventoryItem* DataA_pBuffer;
+    BGSInventoryItem* DataA_pBuffer;
     uint32_t DataA_iAllocSize;
     uint32_t allocation;
     uint32_t DataA_iSize;
@@ -544,24 +547,24 @@ struct BGSInventoryList {
     uint32_t hOwner;
     BSReadWriteLock RWLock;
 
-    InventoryItem* Iterator(uint32_t index, uint32_t itemCount)
+    BGSInventoryItem* Iterator(uint32_t index, uint32_t itemCount)
     {
-        InventoryItem* result = 0;
+        BGSInventoryItem* result = 0;
         if (itemCount)
             result = DataA_pBuffer + index;
         return result;
     }
 
-    void BGSInventoryList_SetEquipStateLocked(BoundObject* object, bool locked);
+    void BGSInventoryList_SetEquipStateLocked(TESBoundObject* object, bool locked);
 };
 
-void BGSInventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* apObject, bool abLock)
+void BGSInventoryList::BGSInventoryList_SetEquipStateLocked(TESBoundObject* apObject, bool abLock)
 {
     ReadAccess access;
     access.Enter(RWLock);
     const uint32_t itemCount = DataA_iSize;
-    InventoryItem* current = Iterator(0, itemCount);
-    InventoryItem* end = Iterator(itemCount, itemCount);
+    BGSInventoryItem* current = Iterator(0, itemCount);
+    BGSInventoryItem* end = Iterator(itemCount, itemCount);
     for (; current != end; ++current) {
         if (current->pObject == apObject) {
             BGSInventoryItem_SetEquipStateLocked(current, abLock);
@@ -573,7 +576,7 @@ void BGSInventoryList::BGSInventoryList_SetEquipStateLocked(BoundObject* apObjec
 }   // namespace ns_BGSInventoryList_SetEquipStateLocked
 
 // @f4 0x1401ac270  shared/misc/BGSInventoryList.cpp:587
-// Same code as 0x1401ac290 (matched). Original name unknown.
+// Same code as 0x1401ac290 (matched). Original: BGSInventoryList::RemoveTemporaryItems
 
 void BGSInventoryList_RemoveItemsConditionally(void*, void (*)());
 void StackConditionFunctions_IsTemporary();
@@ -1424,7 +1427,7 @@ unsigned StackConditionFunctions_IsTemporary(const Stack* arStack)
 
 // @f4 0x1401adee0  shared/misc/BGSInventoryList.cpp:530
 namespace ns_StackConditionFunctions_IsLeveledItem {
-// Same code as 0x141736de0 (matched). Original name unknown.
+// Same code as 0x141736de0 (matched). Original: StackConditionFunctions::IsLeveledItem
 
 struct Stack;
 
@@ -1597,8 +1600,7 @@ __int64 BGSInventoryList_lambda_7e8b8629_operator_call(ModTorchTimerClosure* aCl
     writeControl.bTransferEquippedToSplitStack = false;
     writeControl.__vftable = (void*)ModTimeLeftFunctor_vftable;
 
-    unsigned int hMatchedOwner;
-    hMatchedOwner = BSUntypedPointerHandle_21_5_hNull;
+    unsigned int hMatchedOwner = BSUntypedPointerHandle_21_5_hNull;
     BGSInventoryItem_FindAndWriteStackData(apItem, &comparitor, &writeControl, false, &hMatchedOwner);
 
     *aClosure->fnewTime = writeControl.fTime;
@@ -1803,15 +1805,15 @@ struct VisitKey {
     uint32_t value;
 };
 
-struct VisitTarget;
+struct BGSInventoryItem;
 struct VisitFilter;
 struct VisitVisitor;
 
-bool BGSInventoryItem_FindAndWriteStackData(VisitTarget* target, VisitFilter* filter, VisitVisitor* visitor, bool recurse, VisitKey key);
+bool BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* target, VisitFilter* filter, VisitVisitor* visitor, bool recurse, VisitKey key);
 
 // Per-item functor; captures the filter and visitor pointers and references to the key and a keep-going flag.
 struct VisitEachFunctor {
-    BSContainer::ForEachResult operator()(VisitTarget* target) const;
+    BSContainer::ForEachResult operator()(BGSInventoryItem* target) const;
 
     VisitFilter* arCompareFunc;          // 00
     VisitVisitor* arWriteFunc;        // 08
@@ -1820,7 +1822,7 @@ struct VisitEachFunctor {
 };
 
 // src: reasoned name. Visits one item; stops the outer walk only when the visit succeeded and keepGoing is false.
-BSContainer::ForEachResult VisitEachFunctor::operator()(VisitTarget* arItem) const
+BSContainer::ForEachResult VisitEachFunctor::operator()(BGSInventoryItem* arItem) const
 {
     if (BGSInventoryItem_FindAndWriteStackData(arItem, arCompareFunc, arWriteFunc, false, heventSource) && !abAlwaysContinue)
         return BSContainer::Stop;
@@ -1840,7 +1842,7 @@ uint32_t BGSInventoryList_lambda_90944fee_operator_call(uint64_t self, uint64_t 
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arItem);
-    if (!(value3 != value2)) {
+    if (value3 == value2) {
         const uint32_t value4 = BSUntypedPointerHandle_21_5_hNull;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x8);
@@ -1859,39 +1861,23 @@ uint64_t ExtraDataList_GetOriginalReference(uint64_t, uint64_t);
 void BGSInventoryItem_StackDataWriteFunctor_WriteData(uint64_t, uint64_t, uint64_t);
 
 uint64_t BGSInventoryList_lambda_e03788c3_operator_call(uint64_t *self,int64_t *arItem)
-
 {
-
   int64_t value1;
-
   int64_t value2;
-
   int *destination3;
 
   uint8_t auStackX_8 [8];
-
   if ((*(int64_t *)*self == 0) || (*arItem == *(int64_t *)*self)) {
-
     value2 = *arItem;
-
     for (value1 = arItem[1]; value1 != 0; value1 = *(int64_t *)(value1 + 0x10)) {
-
       if ((*(char *)self[1] != '\0') ||
-
-         (destination3 = (int *)ExtraDataList_GetOriginalReference((uint64_t)(*(uint64_t *)(value1 + 0x18)),(uint64_t)(auStackX_8)),
-
+         (destination3 = (int *)ExtraDataList_GetOriginalReference(*(uint64_t *)(value1 + 0x18),(uint64_t)(auStackX_8)),
          *destination3 == BSUntypedPointerHandle_21_5_hNull)) {
-
-        BGSInventoryItem_StackDataWriteFunctor_WriteData((uint64_t)(self[2]),(uint64_t)(value2),(uint64_t)(value1));
-
+        BGSInventoryItem_StackDataWriteFunctor_WriteData(self[2],(uint64_t)(value2),(uint64_t)(value1));
       }
-
     }
-
   }
-
   return BSContainer::Continue;
-
 }
 }   // namespace ns_BGSInventoryList_lambda_e03788c3_operator_call
 
@@ -2056,13 +2042,13 @@ unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, un
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned int)aP0;
-	v1->u4 = (unsigned int)aP1;
+	v1->u0 = aP0;
+	v1->u4 = aP1;
 	}
 	}
 	return iindex;
@@ -2071,7 +2057,7 @@ unsigned int BSTArray_Add_BSTTuple_uint_BSScrapArrayAllocator(Object* apThis, un
 
 // @f4 0x1401ae9b0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BGSInventoryList {
-struct InventoryForm;
+struct TESBoundObject;
 struct ExtraDataList;
 struct Stack
 {
@@ -2085,7 +2071,7 @@ struct Stack
 
 struct InventoryItem
 {
-    InventoryForm* pObject;
+    TESBoundObject* pObject;
     Stack* spStackData;
 };
 
@@ -2114,9 +2100,9 @@ uint32_t BSTArrayBase_AddUninitialized(uint32_t* size, InventoryAllocation* allo
                        uint32_t capacity, uint32_t stride);
 Stack* BGSInventoryItem_Stack_ctor(Stack* destination, const Stack* source);
 void BGSInventoryItem_Stack_dtor(Stack* stack);
-InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, InventoryForm* form, Stack* stack);
+InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, TESBoundObject* form, Stack* stack);
 
-uint32_t BSTArray_Add_BGSInventoryList(BSTArray_BGSInventoryItem* inventory, InventoryForm* aP0, Stack* aP1)
+uint32_t BSTArray_Add_BGSInventoryList(BSTArray_BGSInventoryItem* inventory, TESBoundObject* aP0, Stack* aP1)
 {
     InventoryAllocation allocation = {&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, &inventory->storage};
     uint32_t iindex = BSTArrayBase_AddUninitialized(&inventory->size, &allocation,
@@ -2163,13 +2149,15 @@ void BSTArray_ConstructItems_ExtraDataList(SlotArrayOwner* owner, uint32_t index
 
 // @f4 0x1401aeb80  bscore/BSTArray.inl:1366
 namespace ns_BSTArray_ConstructItems_BGSInventoryList {
-struct InventoryForm;
-struct InventoryStack;
+struct TESBoundObject;
+struct BGSInventoryItem {
+struct Stack;
+};
 
 struct InventoryItem
 {
-    InventoryForm* pObject;
-    InventoryStack* spStackData;
+    TESBoundObject* pObject;
+    BGSInventoryItem::Stack* spStackData;
 };
 
 struct BSTArray_BGSInventoryItem
@@ -2177,11 +2165,11 @@ struct BSTArray_BGSInventoryItem
     InventoryItem* pBuffer;
 };
 
-InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, InventoryForm* form, InventoryStack* stack);
-void BGSInventoryItem_Stack_dtor(InventoryStack* stack);
+InventoryItem* BGSInventoryItem_ctor_Stack(InventoryItem* item, TESBoundObject* form, BGSInventoryItem::Stack* stack);
+void BGSInventoryItem_Stack_dtor(BGSInventoryItem::Stack* stack);
 
 void BSTArray_ConstructItems_BGSInventoryList(BSTArray_BGSInventoryItem* inventory, uint32_t aiStartIndex, uint32_t aiCount,
-                   InventoryForm* aP0, InventoryStack* aP1)
+                   TESBoundObject* aP0, BGSInventoryItem::Stack* aP1)
 {
     InventoryItem* ploc = inventory->pBuffer + aiStartIndex;
     if (aiCount)
@@ -4179,31 +4167,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_ed0f6f7e
 
 // @f4 0x1401aff50  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry*, unsigned int, const BGSRefAlias* const&, BGSMessage*&) const;
 
 // @f4 0x1401affc0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BGSInventoryListEvent_Event_ArrayEqualFunctor {
@@ -4624,32 +4588,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems(BSTArray_BGSI
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1401b0a30  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry* BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry*, unsigned int, const BGSRefAlias* const&) const;
 
 // @f4 0x1401b0b50  bscore/BSTArray.inl:1478
 namespace BGSInventoryListEvent { struct Event; }
@@ -4754,52 +4693,29 @@ AlchemyItem* ProcessWeaponStrikeMagicFunctor::QFoundPoison() {
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
 
 // @f4 0x1401b0f40  bscore/BSTScatterTable.h:1615
-// Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QKey(void* object)
-{
-    return object;
-}
+template const BGSRefAlias* const& BSTScatterTableDefaultKVStorage<BGSRefAlias const*, BGSMessage*>::QKey() const;
 
 // @f4 0x1401b0f50  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSMessage(void* self) { return self; }
+template const BGSRefAlias* const& BSTScatterTableEntry<BGSRefAlias const*, BGSMessage*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1401b0f60  shared/misc/BGSInventoryList.cpp:610
 // The object this accessor reads from; the float it returns sits at 0x10.
-struct Rec {
+struct SetTimeLeftFunctor {
     uint64_t unk00;   // 0x00
     uint64_t unk08;   // 0x08
     float fTime;      // 0x10
 };
 
-float SetTimeLeftFunctor_QTime(Rec* self)
+float SetTimeLeftFunctor_QTime(SetTimeLeftFunctor* self)
 {
     return self->fTime;
 }
 
 // @f4 0x1401b0f70  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue
+template BGSMessage* const& BSTScatterTableDefaultKVStorage<BGSRefAlias const*, BGSMessage*>::QValue() const;
 
 // @f4 0x1401b0f80  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSMessage {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSMessage(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSMessage
+template BGSMessage* const& BSTScatterTableEntry<BGSRefAlias const*, BGSMessage*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1401b0f90  shared/misc/BGSInventoryList.h:79
 // Returns the float stored at offset 0x08 of the object.
@@ -4866,7 +4782,7 @@ extern "C" void ModTimeLeftFunctor_WriteDataImpl(ModTimeLeftFunctor* self, void*
 }   // namespace ns_ModTimeLeftFunctor_WriteDataImpl
 
 // @f4 0x1401b1130  shared/misc/BGSInventoryList.cpp:716
-struct Record_1401b1130
+struct BGSInventoryItem_Stack
 {
     unsigned __int64 unk00;
     unsigned __int64 unk08;
@@ -4876,7 +4792,7 @@ struct Record_1401b1130
 
 extern void ExtraDataList_RemovePoison(void* data);
 
-void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, const Record_1401b1130* record)
+void ProcessWeaponStrikeMagicFunctor_WriteDataImpl(const void*, const void*, const BGSInventoryItem_Stack* record)
 {
     ExtraDataList_RemovePoison(record->spExtra);
 }
@@ -4916,15 +4832,12 @@ void RemoveQuestAliasFunctor_WriteDataImpl(RemoveQuestAliasFunctor* apThis, unsi
 	BGSRefAlias* p102 = apThis->rRefAlias;
 	ExtraDataList_RemoveAliasFromExtraInstanceArray(arStack->spExtra, p102);
 	BGSRefAlias* p103 = apThis->rRefAlias;
-	if (((unsigned char)(p103->uiFlags >> 0x11) & 1))
+	if ((unsigned char)(p103->uiFlags >> 0x11) & 1)
 	{
-	unsigned int v2 = p103->uiFlags >> 0x11;
 	unsigned __int64 displayName = BGSRefAlias_QDisplayName(p103);
 	if (displayName)
 	{
-	unsigned __int64 v3 = displayName;
 	unsigned __int64 displayName2 = BGSRefAlias_QDisplayName(p103);
-	unsigned __int64 v4 = displayName2;
 	ExtraDataList_ClearMatchingTextData(arStack->spExtra, displayName2, p103->pOwningQuest, arBaseObj);
 	}
 	}
@@ -4933,7 +4846,7 @@ void RemoveQuestAliasFunctor_WriteDataImpl(RemoveQuestAliasFunctor* apThis, unsi
 
 // @f4 0x1401b11b0  shared/misc/BGSInventoryList.cpp:931
 namespace ns_SetItemOriginalReferenceFunctor_WriteDataImpl {
-struct Unused;
+struct TESBoundObject;
 struct Target;
 
 // A source with a 32-bit value at +0x10.  src: PDB 1.10.155 (name)
@@ -4951,7 +4864,7 @@ struct Stack {
 void ExtraDataList_SetOriginalReferenceExtra(Target* target, uint32_t* value);
 
 // Hands the source's value to the holder's target.
-void SetItemOriginalReferenceFunctor_WriteDataImpl(SetItemOriginalReferenceFunctor* source, Unused* unused, Stack* arStack)
+void SetItemOriginalReferenceFunctor_WriteDataImpl(SetItemOriginalReferenceFunctor* source, TESBoundObject* unused, Stack* arStack)
 {
     uint32_t value = source->hRef;
     ExtraDataList_SetOriginalReferenceExtra(arStack->spExtra, &value);
@@ -5180,7 +5093,7 @@ extern "C" float vBS2HkScaleSC_BGSInventoryList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInventoryList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInventoryList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInventoryList()
 {
     float v = fBS2HkScaleSC_BGSInventoryList;
@@ -5197,7 +5110,7 @@ extern "C" float vHk2BSScaleSC_BGSInventoryList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInventoryList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInventoryList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInventoryList()
 {
     float v = fHk2BSScaleSC_BGSInventoryList;
@@ -5225,7 +5138,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -5242,7 +5155,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b597c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList()
 {
@@ -5250,7 +5163,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryList
 
 // @f4 0x142b597d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryList()
 {
@@ -5258,7 +5171,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventory
 
 // @f4 0x142b597e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList()
 {
@@ -5267,7 +5180,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryList(
 
 // @f4 0x142b597f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSInventoryList()
 {

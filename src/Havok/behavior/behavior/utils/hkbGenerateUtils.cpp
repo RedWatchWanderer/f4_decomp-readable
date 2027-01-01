@@ -18,7 +18,7 @@ namespace ns_hkbSceneCharacters_ctor {
 
 struct hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr
 {
-    hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod((uint32_t)0xffffffff) {}
+    hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr() : m_map_m_elem(0), m_map_m_numElems(0), m_map_m_hashMod(0xffffffff) {}
 
     uint64_t m_map_m_elem;   // 00
     uint32_t m_map_m_numElems;   // 08
@@ -27,7 +27,7 @@ struct hkPointerMap_hkbCharacter_ptr_hkbGeneratorOutput_ptr
 
 struct hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr
 {
-    hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbSceneCharacters_SceneCharacterInfo_ptr() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08

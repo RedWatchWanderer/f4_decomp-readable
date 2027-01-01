@@ -561,13 +561,17 @@ bool Scaleform::GFx::KeyboardState::IsKeyDown(int code) const {
 }   // namespace ns_Scaleform_GFx_KeyboardState_IsKeyDown
 
 // @f4 0x1421ad290  Scaleform/gfx/GFx_Event.cpp:105
-struct SettingsObject
+namespace Scaleform {
+namespace GFx {
+struct KeyboardState
 {
     uint8_t unk000[0x682];
     bool Toggled[3]; // +0x682
 };
+}
+}
 
-uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(SettingsObject* object, int id)
+uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(Scaleform::GFx::KeyboardState* object, int id)
 {
     switch (id)
     {
@@ -666,11 +670,11 @@ void KeyQueue::Put(short code, unsigned char ascii, unsigned long wcharCode, int
 {
     if (Count < 0x64)
     {
-        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x4)) = code;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xc)) = ascii;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8)) = wcharCode;
-        (*(int*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0x8)) = event;
-        (*(unsigned char*)((uint8_t*)this + (((unsigned __int64)(unsigned int)PutIdx) + ((unsigned __int64)(unsigned int)PutIdx)) * 8 + 0xd)) = specialKeysState;
+        (*(unsigned short*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0x4)) = code;
+        (*((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0xc)) = ascii;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8)) = wcharCode;
+        (*(int*)((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0x8)) = event;
+        (*((uint8_t*)this + (((unsigned __int64)PutIdx) + ((unsigned __int64)PutIdx)) * 8 + 0xd)) = specialKeysState;
         ++PutIdx;
         int value2 = (PutIdx >= 0x64 ? 0 : PutIdx);
         ++Count;
@@ -940,12 +944,14 @@ void Obj::Scaleform_GFx_KeyboardState_SetListener(__int64 v)
 }
 
 // @f4 0x1421ad5b0  Scaleform/kernel/sf_keycodes.h:210
-struct FlagsByte
+namespace Scaleform {
+struct KeyModifiers
 {
     uint8_t States;
 };
+}
 
-void Scaleform_KeyModifiers_SetNumToggled(FlagsByte* obj, uint8_t set)
+void Scaleform_KeyModifiers_SetNumToggled(Scaleform::KeyModifiers* obj, uint8_t set)
 {
     if (set)
         obj->States |= 0x10;
@@ -980,12 +986,12 @@ namespace Scaleform
 }   // namespace ns_Scaleform_KeyModifiers_SetScrollToggled
 
 // @f4 0x1421ad5d0  Scaleform/kernel/sf_keycodes.h:206
-struct FlagByte
+struct Scaleform_KeyModifiers
 {
     uint8_t States;
 };
 
-void Scaleform_KeyModifiers_SetShiftPressed(FlagByte* object, bool set)
+void Scaleform_KeyModifiers_SetShiftPressed(Scaleform_KeyModifiers* object, bool set)
 {
     if (set)
         object->States |= 1;

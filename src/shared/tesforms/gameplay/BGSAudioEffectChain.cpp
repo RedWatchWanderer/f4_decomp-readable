@@ -561,8 +561,6 @@ uint64_t ScrapHeap_Allocate(uint64_t, uint64_t, uint64_t);
 uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,uint64_t auiBufferSize)
 
 {
-  uint64_t value1;
-
   *(uint32_t *)(self + 1) = 0;
   self[2] = 0;
   *(uint8_t *)(self + 3) = 0;
@@ -571,10 +569,10 @@ uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,
   *self = (uint64_t)BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
   self[4] = auiBufferSize;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  value1 = ScrapHeap_Allocate((uint64_t)(value1),(uint64_t)(auiBufferSize),(uint64_t)(8));
+  uint64_t value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+  value1 = ScrapHeap_Allocate(value1,auiBufferSize,(uint64_t)(8));
   self[6] = value1;
   return self;
 }
@@ -755,7 +753,12 @@ struct BSMemStorageAllocated_BSMemStorageScrapAllocator
     void* pBuffer; // +0x30
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_GetThreadScrapHeap(void*);
+void* MemoryManager_Deallocate(void*, BSMemStorageAllocated_BSMemStorageScrapAllocator*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Deallocate(void*, void*);
 void* BSMemStorage_dtor(BSMemStorageAllocated_BSMemStorageScrapAllocator*);
 
@@ -763,12 +766,20 @@ BSMemStorageAllocated_BSMemStorageScrapAllocator* BSMemStorageAllocated_BSMemSto
 {
     void* value = apArg1->pBuffer;
     apArg1->m0 = BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
-    void* result2 = MemoryManager::Instance().GetThreadScrapHeap();
-    ScrapHeap_Deallocate(result2, value);
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    ScrapHeap_Deallocate(threadScrapHeap, value);
     BSMemStorage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -1357,7 +1368,7 @@ void init_sAudioEffectChainFactory()
 
 // @f4 0x142b623f0
 namespace ns_atexit_BSTSingletonImplicit_instance_BSIAudioEffectParameters {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSIAudioEffectParameters>,3,BSTSingletonImplicit> >::...'
 
 extern char instance_at_8_BGSAudioEffectChain;
 void BSTScatterTableBase_dtor_BSIAudioEffectParameters(void *object);

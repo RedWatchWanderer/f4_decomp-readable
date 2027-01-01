@@ -1,4 +1,5 @@
 // Functions of game/interface/UIUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiAVObject.h"
@@ -58,6 +59,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+
+class UpdateHPGainFunctor;
 
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
@@ -1127,14 +1131,11 @@ uint64_t ControlMap_GetButtonNameFromUserEvent(uint64_t, uint64_t, uint64_t, uin
 void UIUtils_GetAllButtonsForUserEvent(uint64_t arEventName,uint64_t arOutPCKey,uint64_t arOutGamepadButton)
 
 {
-  char buttonNameFromUserEvent;
-
-  buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(0),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey)));
+  char buttonNameFromUserEvent = (char)(ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(0),0xffffffff,arOutPCKey));
   if (buttonNameFromUserEvent == '\0') {
-    ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(1),(uint32_t)(0xffffffff),(uint64_t)(arOutPCKey));
+    ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(1),0xffffffff,arOutPCKey);
   }
-  ControlMap_GetButtonNameFromUserEvent((uint64_t)(BSTSingletonSDMBase_pinstanceS_ControlMap),(uint64_t)(arEventName),(uint64_t)(2),(uint32_t)(0xffffffff),(uint64_t)(arOutGamepadButton));
-  return;
+  ControlMap_GetButtonNameFromUserEvent(BSTSingletonSDMBase_pinstanceS_ControlMap,arEventName,(uint64_t)(2),0xffffffff,arOutGamepadButton);
 }
 
 // @f4 0x1412c0b80  game/interface/UIUtils.cpp:1048
@@ -1238,17 +1239,17 @@ extern void* pSPECIAL_ActorValues[];
 
 int UIUtils_GetSPECIALIndex(const ActorValueInfo* apInfo)
 {
-    int result = -1;
+    int uiindex = -1;
     void** array = pSPECIAL_ActorValues;
     for (uint32_t i = 0; i < 7; ++i)
     {
-        if (result != -1)
+        if (uiindex != -1)
             break;
         if (*array == apInfo)
-            result = i;
+            uiindex = i;
         ++array;
     }
-    return result;
+    return uiindex;
 }
 }   // namespace ns_UIUtils_GetSPECIALIndex
 
@@ -1535,16 +1536,14 @@ uint8_t UIUtils_ShouldShowModSlot(char*, char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, value1);
+    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, *reinterpret_cast<char**>((self + 0x10)));
     char* value5 = *reinterpret_cast<char**>(self);
     *value5 = result4;
     char* value6 = *reinterpret_cast<char**>(self);
     uint8_t value7 = *value6;
-    bool value8 = value7 == 0;
-    return value8;
+    return value7 == 0;
 }
 }   // namespace ns_UIUtils_lambda_a7279062_operator_call
 
@@ -1622,19 +1621,18 @@ extern uint64_t pPlayer;
 
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
-    bool result;
     TESBoundObject* value101 = arItem->pObject;
-    const uint8_t value191 = value101->cFormType;
+    const uint8_t formType = value101->cFormType;
     const uint64_t value231 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
+    *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(formType == 0x2b);
     const uint64_t value331 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
-    if (!(value361 == 0)) {
+    if (value361 != 0) {
         TESBoundObject* value411 = arItem->pObject;
-        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
-        if (!(callResult491 == 0)) {
+        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, formType == 0x2b);
+        if (callResult491 != 0) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
-            if (!(value591 == 0)) {
+            if (value591 != 0) {
                 const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
                 const uint64_t value691 = pPlayer;
                 const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
@@ -1652,7 +1650,7 @@ bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryIt
     }
     const uint64_t value1031 = reinterpret_cast<uint64_t>(self->bhasWeap);
     const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
-    result = value1131 == static_cast<uint8_t>(0);
+    bool result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
 }   // namespace ns_UIUtils_lambda_d5ef2ffd_operator_call
@@ -2041,10 +2039,9 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
     unsigned char params[112];
     if (apForm != 0 && apForm->cFormType == 0x8f)
     {
-        if ((((uint8_t)(apForm->iFormFlags >> 5) & 1)) == 0)
+        if (((uint8_t)(apForm->iFormFlags >> 5) & 1) == 0)
         {
-            void* value15 = apForm->m60;
-            if ((value15 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
+            if ((apForm->m60 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
             {
                 BGSMod_Attachment_Mod* pmod = apForm->m60;
                 void* result = BGSKeyword_GetTypedKeywordByIndex(0 + 2, apForm->m60->pAttachPoint);
@@ -2055,8 +2052,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     if (sub->pHead != 0)
                     {
                         nsUIUtils_pModdedObject = apArg1->apItem->m0->pObject;
-                        void* result2 = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
-                        nsUIUtils_pModdedInstanceData = result2;
+                        nsUIUtils_pModdedInstanceData = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
                         ConditionCheckParams_ctor_TESForm(params, pPlayer, pPlayer, 0);
                         busable = TESCondition_IsTrueForAllButFunction(sub, params, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
@@ -2164,7 +2160,7 @@ struct BGSInventoryItem_Stack
     BSTSmartPointer<ExtraDataList> spExtra;
 };
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     TESForm* pObject;
     BGSInventoryItem_Stack* spStackData;
@@ -2172,7 +2168,7 @@ struct InventoryItem
 
 struct LooseModVisitor
 {
-    InventoryItem*& item;
+    BGSInventoryItem*& item;
     bool& found;
     BGSKeyword*& point;
     TESForm* looseMod;
@@ -2189,15 +2185,15 @@ struct LooseModVisitor
 class lambda_e897b7032234fdf5e4fb1febde4e09fb
 {
 public:
-    int operator()(const InventoryItem& arItem) const;
+    int operator()(const BGSInventoryItem& arItem) const;
 
-    InventoryItem** targetItem;
+    BGSInventoryItem** targetItem;
     bool* bretVal;
     BGSKeyword** apKeyword;
 };
 
 // src: PC_PDB_2019 0x1412c2850
-int lambda_e897b7032234fdf5e4fb1febde4e09fb::operator()(const InventoryItem& arItem) const
+int lambda_e897b7032234fdf5e4fb1febde4e09fb::operator()(const BGSInventoryItem& arItem) const
 {
     const unsigned char kMiscForm = 0x23;
     const unsigned int kLooseModFlag = 1u << 7;
@@ -2276,14 +2272,11 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
 {
     int ret_p2;
     void* value5;
-    unsigned char canBeUsedOnForm;
-    void* result2;
     void* result3;
-    void* value8;
     void* hoist0 = apArg1->apItem->m0->m8->m18;
     void* hoist1 = apArg1->apItem->m0->m0;
-    canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(apForm, hoist1, hoist0);
-    result2 = BGSMod_Attachment_Mod_GetLooseMod(apForm);
+    unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(apForm, hoist1, hoist0);
+    void* result2 = BGSMod_Attachment_Mod_GetLooseMod(apForm);
     int value6;
     if (result2 == apArg1->pobj->m0)
     {
@@ -2301,7 +2294,7 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
         L_63: ;
         value6 = 0;
     }
-    value8 = apArg1->bretVal;
+    void* value8 = apArg1->bretVal;
     apArg1->bretVal->m0 = value6;
     if (canBeUsedOnForm != 0 && apArg1->bretVal->m0 != 0)
     {
@@ -2926,20 +2919,20 @@ int BSTArray_ForEach_UpdateHPGainFunctor(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr, UpdateHPGainFunctor&);
 
 class TESObjectREFR {
 public:
-    void ActiveEffectList_ForEach_UpdateHPGainFunctor();
+    void ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor);
 
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor()
+void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_UpdateHPGainFunctor(this);
+    BSTArray_ForEach_UpdateHPGainFunctor(this, arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor
@@ -3328,40 +3321,7 @@ void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_a7279062(BGSTypedKeywordV
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_a7279062
 
 // @f4 0x1412c3bd0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils {
-struct BSTScatterTableEntry_BSFixedStringCS_char {
-    uint64_t Key;
-    uint8_t  Value;
-    uint8_t  pad[7];
-    BSTScatterTableEntry_BSFixedStringCS_char* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t reserved0;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_BSFixedStringCS_char* pTerminator;
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedStringCS_char* apTable, uint32_t auiHashValue, const layout::BSFixedStringCS* aKey, uint8_t* aValue)
-{
-    BSTScatterTableEntry_BSFixedStringCS_char* found = 0;
-    if (apTable) {
-        uint32_t index = auiHashValue & (table->uiSize - 1);
-        BSTScatterTableEntry_BSFixedStringCS_char* node = apTable + index;
-        if (node && node->pNext) {
-            layout::BSStringPool_Entry* wanted = aKey->pData;
-            do {
-                if (node->Key == reinterpret_cast<uint64_t>(wanted)) { found = node; break; }
-                node = node->pNext;
-            } while (node && node != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) *aValue = found->Value;
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils
+template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry*, unsigned int, const BSFixedStringCS&, char&) const;
 
 // @f4 0x1412c3c60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char {
@@ -3490,17 +3450,7 @@ bool ScatterTable::SetAt(BSTScatterTableEntry_BSFixedStringCS_char* entries, uin
 void BSTScatterTableBase_Rehash_BSFixedStringCS_char(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BSFixedStringCS_char(table);
-    }
-}
+template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableBase::SetAtImpl(const BSFixedStringCS&, const char&, BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1412c3f20  bscore/BSTArray.inl:43
 namespace ns_BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_ctor {
@@ -3555,7 +3505,7 @@ void BSFixedStringCS_ctor_2(BSTScatterTableEntry_BSFixedStringCS_char*, unsigned
 BSTScatterTableEntry_BSFixedStringCS_char* BSTScatterTableEntry_ctor_BSFixedStringCS_char(BSTScatterTableEntry_BSFixedStringCS_char* apThis, unsigned __int64 apNext, unsigned __int64 aKey, Arg3* aValue)
 {
 	BSFixedStringCS_ctor_2(apThis, aKey);
-	apThis->Value = (unsigned char)aValue->u0;
+	apThis->Value = aValue->u0;
 	apThis->pNext = apNext;
 	return apThis;
 }
@@ -3830,15 +3780,15 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     float t7;
     float effectHPGain;
         v0 = (arspEffect->pPtr != (uint64_t)0) ? ((const Acc50_uint64_t*)(arspEffect->pPtr))->Get() : (uint64_t)0;
-    if ((v0 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0)) {
+    if (v0 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
             tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if (((uint8_t)tESObjectREFR != (uint8_t)0x0)) {
+            if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
                 t2 = pPlayer;
-                t3 = *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10);
+                t3 = *(uint64_t*)((uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
-                if (((uint8_t)checkConditions != (uint8_t)0x0)) {
+                if ((uint8_t)checkConditions != (uint8_t)0x0) {
                     t5 = arspEffect->pPtr;
                     t6 = t5->pSpell;
                     t7 = t5->fElapsedSeconds;
@@ -3933,15 +3883,7 @@ template unsigned int BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::Add(con
 template unsigned int BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x1412c4a60  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_char
+template BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1412c4d50  bscore/BSTArray.inl:1188
 template void BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::Clear(bool);
@@ -3970,24 +3912,20 @@ void BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char(BSTScatterTableEn
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedStringCS_char
 
 // @f4 0x1412c4e20  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char {
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedStringCS_char
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedStringCS, char, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1412c4e60  Scaleform/src/kernel/SF_UTF8Util.h:83
 namespace ns_Scaleform_UTF8Util_DecodeNextChar {
 uint32_t Scaleform_UTF8Util_DecodeNextChar_Advance0();
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
+unsigned long Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 {
     uint32_t ch = Scaleform_UTF8Util_DecodeNextChar_Advance0();
     if (ch == 0) {
         *reinterpret_cast<uint64_t*>(putf8Buffer) -= 1;
     }
+    return ch;
 }
 }   // namespace ns_Scaleform_UTF8Util_DecodeNextChar
 
@@ -3995,153 +3933,16 @@ void Scaleform_UTF8Util_DecodeNextChar(char* putf8Buffer)
 template void BSTArray<NiPointer<Actor>, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x1412c4f10  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedStringCS_char_UIUtils_2
+template const BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry* BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry*, unsigned int, const BSFixedStringCS&) const;
 
 // @f4 0x1412c4f70  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char {
-// BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char: looks a 64-bit key up in a scatter table of one-byte values; when it is there, copies its value out.
-// Returns whether it was found.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-typedef unsigned char uint8_t;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
-
-inline uint32_t HashKey(const uint64_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-// A BSTScatterTable (field names after CommonLibF4); a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint64_t Key;
-        uint8_t Value;
-        Entry* pNext;
-    };
-
-    bool BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char(const uint64_t& key, uint8_t& value) const;
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    Entry* pTerminator;  // ends every chain
-    unsigned char unknown018[8];
-    Entry* pTable;
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char(const uint64_t& aKey, uint8_t& aValue) const
-{
-    uint32_t hash = HashKey(aKey);
-    Entry* result = 0;
-    if (pTable)
-    {
-        Entry* entry = &pTable[hash & (uiSize - 1)];
-        if (entry && entry->pNext)
-        {
-            do
-            {
-                if (entry->Key == aKey)
-                {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedStringCS_char
+template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableBase::GetAtImpl(const BSFixedStringCS&, char&) const;
 
 // @f4 0x1412c5020  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char {
-// BSTScatterTableEntry<BSFixedStringCS, char>: one slot of the hash table.
-struct BSTScatterTableEntry_BSFixedStringCS_char {
-    void* Key;
-    uint8_t Value;
-    BSTScatterTableEntry_BSFixedStringCS_char* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedStringCS and values char: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_BSFixedStringCS_char* GetNewEntry(BSTScatterTableEntry_BSFixedStringCS_char* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_BSFixedStringCS_char* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_BSFixedStringCS_char* apTable)
-{
-    BSTScatterTableEntry_BSFixedStringCS_char* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char
+template BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry* BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry*);
 
 // @f4 0x1412c5100  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_char {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_char()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_char
+template void BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::NoOpFunctor(const BSFixedStringCS&, const char&);
 
 // @f4 0x1412c5110  game/interface/UIUtils.cpp:827
 namespace ns_MainStatusHandler_ProcessEvent_UIUtils {
@@ -4156,73 +3957,11 @@ int MainStatusHandler_ProcessEvent_UIUtils(void* self, const int* arEvt)
 }   // namespace ns_MainStatusHandler_ProcessEvent_UIUtils
 
 // @f4 0x1412c51b0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char {
-
-struct BSTScatterTableEntry_BSFixedStringCS_char
-{
-	void* Key;
-	void* value;
-	BSTScatterTableEntry_BSFixedStringCS_char* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry_BSFixedStringCS_char* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry_BSFixedStringCS_char* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedStringCS_char* entries, uint32_t hash, BSTScatterTableEntry_BSFixedStringCS_char* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_BSFixedStringCS_char(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry_BSFixedStringCS_char* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	BSTScatterTableEntry_BSFixedStringCS_char* entries = static_cast<BSTScatterTableEntry_BSFixedStringCS_char*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringCS_char), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry_BSFixedStringCS_char* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry_BSFixedStringCS_char* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_char
+template void BSTDefaultScatterTable<BSFixedStringCS, char>::TableBase::Rehash();
 
 // @f4 0x1412c52d0  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BSFixedStringCS_char(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -4254,23 +3993,10 @@ bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_BSTScatterTableHeapAllocat
     }
     return inserted;
 }
+template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedStringCS, char>::TableEntry*);
 
 // @f4 0x1412c5420  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BSFixedStringCS_char(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSFixedStringCS_char_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BSFixedStringCS_char(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedStringCS_char_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableBase::SetAtImpl(const BSFixedStringCS&, const char&);
 
 // @f4 0x1412c5650  VC/xstring:1986
 struct StringSearchView
@@ -4305,15 +4031,15 @@ size_t std_basic_string_find_first_of(const StringSearchView* text, char charact
 
 // @f4 0x1412c5700  VC/xstring:2111
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr {
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*);
+void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(char*, void*, unsigned __int64, unsigned __int64);
 
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
-char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1)
+char* std_basic_string_char_std_char_traits_char_std_allocator_char_substr(void* p0, char* p1, unsigned __int64 _Off, unsigned __int64 _Count)
 {
     *reinterpret_cast<char**>((p1 + 0x18)) = reinterpret_cast<char*>(0xF);
     *reinterpret_cast<char**>((p1 + 0x10)) = 0;
     *p1 = 0x0;
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_basic_string(p1, p0, _Off, _Count);
     return p1;
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_substr
@@ -4351,7 +4077,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_U
 namespace ns_init_Scaleform_Render_Matrix3x4_float_Identity_UIUtils {
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4726,7 +4452,7 @@ void init_bhkConvert_vHk2BSScaleSC_UIUtils()
 // @f4 0x142bf69e0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4741,7 +4467,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf6a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 {
@@ -4750,7 +4476,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_UIUtils()
 
 // @f4 0x142bf6a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUtils()
 {
@@ -4759,7 +4485,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_UIUti
 
 // @f4 0x142bf6a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 {
@@ -4767,7 +4493,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_UIUtils
 
 // @f4 0x142bf6a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 {
@@ -4775,7 +4501,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_UIUtils()
 
 // @f4 0x142bf6a80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 {
@@ -4784,7 +4510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_UIUtils()
 
 // @f4 0x142bf6a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 {
@@ -4793,7 +4519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_UIUtils()
 
 // @f4 0x142bf6aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 {
@@ -4801,7 +4527,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_UIUtils
 
 // @f4 0x142bf6ab0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 {
@@ -4809,7 +4535,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_UIUtils()
 
 // @f4 0x142bf6ac0
 namespace ns_atexit_UIUtils_ButtonCodeToCharMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UIUtils::ButtonCodeToCharMap'
 
 extern char UIUtils_ButtonCodeToCharMap_at_8;
 void BSTScatterTableBase_dtor_BSFixedStringCS_char(void *object);

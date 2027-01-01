@@ -28,7 +28,6 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "shared/ArrayCount.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/ChildBounds.h"
 #include "shared/ChildCollection.h"
 #include "shared/ChildData.h"
@@ -67,6 +66,8 @@
 #include "enums/SHAPE_TYPES.h"
 #include "types/hknpCharacterState.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 struct hknpCollisionQueryContext;
 struct hknpClosestPointsQuery;
@@ -516,17 +517,17 @@ public:
 
 uint64_t DamageImpactData_operator_assign(uint64_t arg1, uint64_t arSource)
 {
-    if (!(arg1 == arSource)) {
+    if (arg1 != arSource) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
         const uint64_t value251 = *reinterpret_cast<const uint64_t*>(arSource + 0x30);
-        if (!(value211 == value251)) {
-            if (!(value251 == 0)) {
+        if (value211 != value251) {
+            if (value251 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
             }
             *reinterpret_cast<uint64_t*>(arg1 + 0x30) = value251;
-            if (!(value211 == 0)) {
+            if (value211 != 0) {
                 const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
-                if (!(atomicValue521 != 0)) {
+                if (atomicValue521 == 0) {
                     const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
                     reinterpret_cast<NiRefObject*>(value211)->DeleteThis();
                 }
@@ -1187,7 +1188,7 @@ void bhkCharacterController_InitSDM()
 {
     if ((S3_bhkCharacterController & 1) == 0)
     {
-        S3_bhkCharacterController = S3_bhkCharacterController | 1;
+        S3_bhkCharacterController |= 1;
         BSFixedString_ctor_char(BumperMaterialName, "CharacterBumper");
         atexit_atonexit(atexit_bhkCharacterController_InitSDM_BumperMaterialName);
     }
@@ -2873,7 +2874,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x390.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x390];
     bhkNPCollisionObject* spSupportBody;
@@ -2916,7 +2917,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a0];
     bhkNPCollisionObject* spBumpedBody;
@@ -2959,7 +2960,7 @@ struct bhkNPCollisionObject {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x3a8.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct bhkCharacterController {
     char unknown000[0x3a8];
     bhkNPCollisionObject* spBumpedCharCollisionObject;
@@ -3345,17 +3346,17 @@ uint64_t BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(uint6
 
 void bhkCharacterController_HoldCollisionObjectResources(uint64_t self, uint64_t apDeferredReleaseColObjs)
 {
-    if (!(apDeferredReleaseColObjs == 0)) {
-        const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x390);
-        if (!(value281 == 0)) {
+    if (apDeferredReleaseColObjs != 0) {
+        const uint64_t supportBody = *reinterpret_cast<const uint64_t*>(self + 0x390);
+        if (supportBody != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x390);
         }
-        const uint64_t value491 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-        if (!(value491 == 0)) {
+        const uint64_t bumpedBody = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
+        if (bumpedBody != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a0);
         }
-        const uint64_t value701 = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
-        if (!(value701 == 0)) {
+        const uint64_t bumpedCharCollisionObject = *reinterpret_cast<const uint64_t*>(self + 0x3a8);
+        if (bumpedCharCollisionObject != 0) {
             BSTArray_NiPointer_bhkNPCollisionObject_BSTArrayHeapAllocator_Add(apDeferredReleaseColObjs, self + 0x3a8);
         }
     }
@@ -3672,20 +3673,20 @@ bool bhkCharacterController::IsShapeConsideredPenetrating(const hknpBSWorld* apW
                                                           bool abPenetrating, bool abStairsMaterialOnly,
                                                           unsigned int auiShapeKey)
 {
-    bool result;
+    bool bconsideredPenetrating;
     if (!abPenetrating && abStairsMaterialOnly)
     {
-        result = true;
+        bconsideredPenetrating = true;
     }
     else
     {
-        result = abPenetrating;
-        if (result && apShape && apWorld)
+        bconsideredPenetrating = abPenetrating;
+        if (bconsideredPenetrating && apShape && apWorld)
         {
-            result = !bhkUtilFunctions::GetMaterialIsStairs(bhkUtilFunctions::GetMaterialForShape(apShape, auiShapeKey));
+            bconsideredPenetrating = !bhkUtilFunctions::GetMaterialIsStairs(bhkUtilFunctions::GetMaterialForShape(apShape, auiShapeKey));
         }
     }
-    return result;
+    return bconsideredPenetrating;
 }
 }   // namespace ns_bhkCharacterController_IsShapeConsideredPenetrating
 
@@ -5094,13 +5095,12 @@ bool GetCharacterBumperLayer(Object* areBumperLayer)
     void* value;
     void* result;
     unsigned char result2;
-    void* result3;
     if (echarBumperLayer == 0)
     {
         value = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
         result = BSFixedString_ctor_char(&tmp, "L_CHARBUMPER");
         result2 = bhkCollisionFilter_FindLayerByName(value, result, &echarBumperLayer);
-        result3 = BSFixedString_dtor(&tmp);
+        BSFixedString_dtor(&tmp);
         if (result2 == 0)
         {
             goto L_73;
@@ -5188,74 +5188,12 @@ uint32_t BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController(uin
 }   // namespace ns_BSCRC32_CRC_bhkNPCollisionObject_BSIntToType_bhkCharacterController
 
 // @f4 0x141da07b0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController {
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_bhkCharacterController(BSTScatterTableEntry* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_bhkCharacterController(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::GetAt(const BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*, unsigned int, bhkNPCollisionObject* const&, DamageImpactData*&) const;
 
 // @f4 0x141da0870  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
+struct DamageImpactData;
+template void BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableBase::KillTable(void (&)(bhkNPCollisionObject* const&, DamageImpactData* const&), bool);
 
 // @f4 0x141da0930  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSContainer {
@@ -5331,111 +5269,12 @@ void ScatterTableBase::KillTable(Deleter& aFunctor, bool abFreeMemory) {
 }   // namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSContainer
 
 // @f4 0x141da0a40  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DamageImpactData(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_DamageImpactData(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_DamageImpactData(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_DamageImpactData(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_NoOpPreviousValueFunctor
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::SetAt(BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*, unsigned int, bhkNPCollisionObject* const&, DamageImpactData* const&, BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141da0bb0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel {
-// Owner of the concurrent lookup table.  src: reasoned name — the routine reads a
-// table pointer at +0x20 and waits on the owner between lookup attempts.
-struct BSTScatterTableBase {
-    uint8_t pad0[0x20];
-    void* pTable;
-};
-
-// Compute a 32-bit hash of the key into out.  src: modding community.
-void BSCRC32_GenerateCRC_uint64(uint32_t* out, void* key, int flags);
-
-// Try one lookup attempt with the given hash; returns true when it succeeds.
-// src: reasoned name (callee of BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel).
-bool BSTScatterTableKernel_SetAt_DamageImpactData(void* owner, void* table, uint32_t hash, void* key, uint64_t arg3, uint64_t arg4);
-
-// Wait for the table to become available for another attempt.  src: reasoned name.
-void BSTScatterTableBase_Rehash_DamageImpactData(void* owner);
-
-// Repeatedly try the table lookup for a key, waiting between attempts until it succeeds.
-// src: reasoned name (BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel; no RTTI or string binds this address, Q9).
-void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel(BSTScatterTableBase* self, void** aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    uint32_t bucketHash = hash;
-    while (!BSTScatterTableKernel_SetAt_DamageImpactData(self, self->pTable, bucketHash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_DamageImpactData(self);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableKernel
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableBase::SetAtImpl(bhkNPCollisionObject* const&, DamageImpactData* const&, BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141da0c40  bsmain/bsnodevisitation.h:284
 namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor {
@@ -5465,26 +5304,26 @@ int FindCharacterWorldObjFunctor_operator_call(Context* context, Node* node);
 int BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
+            econtrol = FindCharacterWorldObjFunctor_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_FindCharacterWorldObjFunctor
 
@@ -6576,50 +6415,8 @@ void BSTEventSource_bhkNonSupportContactEvent_dtor(BSTEventSource_bhkNonSupportC
 }   // namespace ns_BSTEventSource_bhkNonSupportContactEvent_dtor
 
 // @f4 0x141da1d50  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_DamageImpactData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_DamageImpactData(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_DamageImpactData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_DamageImpactData
+struct DamageImpactData;
+template BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141da1eb0  Havok/common/base/types/hkrefptr.inl:61
 // Drops one owner from the object held in the slot, frees it through its vtable when the last owner
@@ -7443,7 +7240,7 @@ struct DamageImpactData {
 };
 
 // Destroys the object, releasing its payload and freeing the memory.
-// src: reasoned name
+// Original: DamageImpactData::scalar deleting destructor. src: reasoned name
 void* DeleteOwned(DamageImpactData* self, uint32_t flags)
 {
     NiRefObject* payload = self->spColObj;
@@ -7557,7 +7354,7 @@ struct hkMemoryRouter {
     hkMemoryAllocator* m_heap;
 };
 
-// src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
+// Original: bhkCharacterStateClimbing::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a Havok referenced object freed to the thread's heap with its
 // recorded size)
 hkReferencedObject* hkReferencedObject_ScalarDeletingDestructor(hkReferencedObject* object, unsigned int flags)
 {
@@ -7623,13 +7420,13 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBSMoveLimitModifier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   BSTSingletonSDMBase_pinstanceS_hknpBSMoveLimitModifier = 0;
   *argument1 = reinterpret_cast<uint64_t>(hknpModifier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -7671,21 +7468,8 @@ template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSTArrayHeapAllo
 template unsigned int BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::AddUninitialized();
 
 // @f4 0x141da2ee0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-
-void BSTScatterTableHeapAllocator_Allocate_DamageImpactData(uint64_t self,uint32_t auiCount)
-{
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
-  }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
-  return;
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DamageImpactData
+struct DamageImpactData;
+template BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141da2f90  bscore/BSTArray.inl:1188
 class bhkCharacterMoveFinishEvent;
@@ -8049,164 +7833,26 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141da3d80  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData {
-void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData
+struct DamageImpactData;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141da3e00  bscore/BSTArray.inl:1452
 template void BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x141da3ed0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_bhkCharacterController_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_bhkCharacterController_2
+struct DamageImpactData;
+template const BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry* BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::GetAt(const BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*, unsigned int, bhkNPCollisionObject* const&) const;
 
 // @f4 0x141da3f50  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_DamageImpactData {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_DamageImpactData(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry *found = 0;
-    BSTScatterTableEntry *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_DamageImpactData
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableBase::GetAtImpl(bhkNPCollisionObject* const&, DamageImpactData*&) const;
 
 // @f4 0x141da4480  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_DamageImpactData {
-template <class K, class V, class S>
-struct BSTScatterTableEntry {
-    K key;
-    V value;
-    BSTScatterTableEntry* pNext;   // 10
-};
-struct BSTScatterTableDefaultKVStorage {};
-template <class K> struct BSTScatterTableDefaultHashPolicy {};
-template <class E> struct BSTScatterTableHeapAllocator {};
-template <class K, class V, class S, class H, class A, int N>
-struct BSTScatterTableTraits {
-    typedef BSTScatterTableEntry<K, V, S> EntryType;
-};
-template <class Traits>
-class BSTScatterTableKernel {
-public:
-    typedef typename Traits::EntryType EntryType;
-    EntryType* GetNewEntry(EntryType* apTable);
-    uint32_t uiPad0;        // 00
-    uint32_t uiSize;        // 04
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;    // 0c
-};
-class bhkNPCollisionObject;
 struct DamageImpactData;
-typedef BSTScatterTableTraits<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject*>, BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionObject*, DamageImpactData*, BSTScatterTableDefaultKVStorage> >, 8> ImpactTraits;
-
-// src: PC_PDB_2019 0x141da4480
-template <>
-ImpactTraits::EntryType* BSTScatterTableKernel<ImpactTraits>::GetNewEntry(EntryType* apTable) {
-    EntryType* presult = 0;
-    if (uiFree != 0) {
-        const uint32_t uiMask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & uiMask;
-            EntryType* pentry = &apTable[uiLastFree];
-            if (!pentry->pNext)
-                presult = pentry;
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_DamageImpactData
+template BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry* BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*);
 
 // @f4 0x141da4880  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_bhkNPCollisionObject_Hash_bhkCharacterController
+template unsigned int BSTScatterTableDefaultHashPolicy<bhkNPCollisionObject*>::Hash(bhkNPCollisionObject* const&) const;
 
 // @f4 0x141da4900  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_bhkCharacterControllerShapeManager {
@@ -8272,11 +7918,8 @@ void BSTSingletonSDMBase_KillSDM_bhkCharacterControllerShapeManager()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_bhkCharacterControllerShapeManager
 
 // @f4 0x141da4ab0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_DamageImpactData {
-// Empty stub: returns immediately without touching any state.
-void BSTScatterTableKernel_NoOpFunctor_DamageImpactData() {
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_DamageImpactData
+struct DamageImpactData;
+template void BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::NoOpFunctor(bhkNPCollisionObject* const&, DamageImpactData* const&);
 
 // @f4 0x141da4ac0  bshavok/bhkCharacterController.h:294
 namespace ns_bhkCharacterControllerCinfo_QAVObject {
@@ -8510,102 +8153,13 @@ float bhkCharacterControllerCinfo::QCenter() const
 }   // namespace ns_bhkCharacterControllerCinfo_QCenter
 
 // @f4 0x141da4b70  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_uint_float {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_uint_float(void*);
-
-void BSTHashMapBase_QContainsKey_uint_float(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_uint_float(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_uint_float
+template bool BSTHashMap<unsigned int, float>::MapBase::QContainsKey(const unsigned int&) const;
 
 // @f4 0x141da4b80  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_float_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry_unsigned_int_float {
-    uint32_t Key;
-    uint32_t pad04;
-    BSTScatterTableEntry_unsigned_int_float* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint8_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_float* pTerminator;
-
-    bool QContainsKey(BSTScatterTableEntry_unsigned_int_float const* apTable, unsigned int auiHashValue, unsigned int const& aKey) const;
-};
-
-// src: PC_PDB_2019 0x141da4b80
-bool BSTScatterTableKernel::QContainsKey(BSTScatterTableEntry_unsigned_int_float const* apTable, unsigned int auiHashValue, unsigned int const& aKey) const
-{
-    BSTScatterTableEntry_unsigned_int_float const* result = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_float const* entry = &apTable[(uiSize - 1) & auiHashValue];
-        if (entry && entry->pNext) {
-            unsigned int wanted = aKey;
-            do {
-                if (entry->Key == wanted) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-    return result ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_float_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, float>::TableKernel::QContainsKey(const BSTDefaultScatterTable<unsigned int, float>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x141da4bd0  bscore/BSTScatterTable.h:1138
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTableEntry_uint_float_8 {
-    uint32_t Key;
-    float Value;
-    BSTScatterTableEntry_uint_float_8* pNext;
-};
-
-struct BSTScatterTableBase_uint_float_8 {
-    uint8_t pad0[4];
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    BSTScatterTableEntry_uint_float_8* pTerminator;
-    uint8_t pad18[8];
-    BSTScatterTableEntry_uint_float_8* pTable;
-
-    bool QContainsKeyImpl(const uint32_t& aKey) const;
-};
-
-// src: PC_PDB_2019 0x141da4bd0
-bool BSTScatterTableBase_uint_float_8::QContainsKeyImpl(const uint32_t& aKey) const
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-    BSTScatterTableEntry_uint_float_8* result = nullptr;
-    if (pTable) {
-        BSTScatterTableEntry_uint_float_8* entry = pTable + ((uiSize - 1) & hash);
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-    return result ? true : false;
-}
+template bool BSTDefaultScatterTable<unsigned int, float>::TableBase::QContainsKeyImpl(const unsigned int&) const;
 
 // @f4 0x141da4e10  bshavok/bhkCharacterController.h:620
 namespace ns_bhkCharacterController_QUseZ {
@@ -8648,6 +8202,7 @@ bool bhkCharacterController::QUseZ() const
 
 // @f4 0x141da4e30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_DamageImpactData {
+struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
 // src: PC_PDB_2019
@@ -8775,131 +8330,18 @@ template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_DamageImpactData
 
 // @f4 0x141da4f40  bscore/bsthashmap.h:410
-namespace ns_BSTHashMapBase_RemoveAt_float_BSTScatterTableBase {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_RemoveAtImpl_float_Iterator(void*, void*);
-
-void* BSTHashMapBase_RemoveAt_float_BSTScatterTableBase(Object* apArg1, void* apArg2)
-{
-    BSTScatterTableBase_RemoveAtImpl_float_Iterator(&apArg1->m8, apArg2);
-    return apArg2;
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_float_BSTScatterTableBase
+template BSTDefaultScatterTable<unsigned int, float>::TableBase::Iterator BSTHashMap<unsigned int, float>::MapBase::RemoveAt(const BSTDefaultScatterTable<unsigned int, float>::TableBase::Iterator&);
 
 // @f4 0x141da4f80  bscore/BSTArray.inl:451
 template bool BSTArray<NiPointer<bhkNPCollisionObject>, BSScrapArrayAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x141da4fd0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint8_t Value[8];
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_DamageImpactData(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-
-    bool SetAt(BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* srcEntry);
-};
-
-// src: PC_PDB_2019 0x141da4fd0
-bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, BSTScatterTableEntry* apEntry) {
-    bool result = false;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
-            phead->pNext = sentinel;
-            --freeCount;
-            result = true;
-        } else {
-            BSTScatterTableEntry* pentry = BSTScatterTableKernel_GetNewEntry_DamageImpactData(this, entries);
-            uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(BSTScatterTableEntry), apEntry, sizeof(BSTScatterTableEntry));
-                phead->pNext = sentinel;
-            }
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableKernel::SetAt(BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableEntry*);
 
 // @f4 0x141da5120  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
-// Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
-// insertion succeeds.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
-
-inline uint32_t HashKey(const uint64_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-// BSTScatterTable<uint64_t, uint64_t, ...> (src: the symbol map's name of the grow function); a private stand-in
-// until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
-    // this callee leaves unset.
-    bool BSTScatterTableKernel_SetAt_DamageImpactData(Entry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, bool& flag);
-    void BSTScatterTableBase_Rehash_DamageImpactData();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator(const uint64_t& key, const uint64_t& value);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator(const uint64_t& aKey, const uint64_t& aValue)
-{
-    uint32_t hash = HashKey(aKey);
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_DamageImpactData(pTable, hash, aKey, aValue, functor))
-        BSTScatterTableBase_Rehash_DamageImpactData();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator
+struct DamageImpactData;
+template bool BSTDefaultScatterTable<bhkNPCollisionObject*, DamageImpactData*>::TableBase::SetAtImpl(bhkNPCollisionObject* const&, DamageImpactData* const&);
 
 // @f4 0x141da5290  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hknpBSMaterial_pushBack {
@@ -9461,7 +8903,7 @@ void atexit_bhkCharacterControllerCinfo_spDefaultConvexShape()
 
 // @f4 0x142c00000
 namespace ns_atexit_bhkCharacterController_InitSDM_BumperMaterialName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'bhkCharacterController::InitSDM::BumperMaterialName'
 
 extern char BumperMaterialName;
 void BSFixedString_dtor(void *object);

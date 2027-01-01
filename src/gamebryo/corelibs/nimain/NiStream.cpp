@@ -337,16 +337,16 @@ struct Reader {
 extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
 {
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
-    int32_t count;
-    uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&count, 4);
+    int32_t iLength;
+    uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&iLength, 4);
     reader->m_uiAbsoluteCurrentPos += read;
-    if (count > 0) {
-        void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
+    if (iLength > 0) {
+        void* buf = NiMalloc_uint64(static_cast<int64_t>(iLength + 1));
         *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
-        uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(count));
+        uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(iLength));
         reader2->m_uiAbsoluteCurrentPos += read2;
-        reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
+        reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(iLength)] = 0;
         return;
     }
     *pcString = nullptr;
@@ -675,13 +675,12 @@ void NiStream::ReadLinkID()
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
 	unsigned int r1 = v1->k18.AddUninitialized(kLocalm18, capacity2, 4);
-	if ((unsigned int)r1 != 0xffffffff)
+	if (r1 != 0xffffffff)
 	{
-	Elem4_8* v3 = (Elem4_8*)&((Elem4_8*)v1->k0.data)[(unsigned __int64)((unsigned int)r1)];
+	Elem4_8* v3 = &((Elem4_8*)v1->k0.data)[(unsigned __int64)(r1)];
 	if (v3)
 	{
-	unsigned int v4 = uiLinkID.u0;
-	v3->u0 = v4;
+	v3->u0 = uiLinkID.u0;
 	}
 	}
 }
@@ -697,7 +696,7 @@ void NiStream_ReadLinkID(__int64);
 int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
 {
     struct { __int64 q[2]; } lframe;
-    layout::NiBinaryStream* v1003;
+    layout::NiBinaryStream* istr;
     layout::NiStream* v1004;
     __int64 v1005;
     __int64 v1006;
@@ -721,45 +720,45 @@ int NiStream_ReadMultipleLinkIDs(layout::NiStream* self)
     unsigned int ui;
     layout::NiStream* v1051;
     __int64 t9;
-    v1003 = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
+    istr = reinterpret_cast<layout::NiBinaryStream*>(self->m_pkIstr);
     v1004 = self;
-    v1005 = (__int64)((__int64)&uiNum);
-    v1006 = (__int64)(*(__int64*)((char*)(v1003)));
-    v1007 = (unsigned int)((int)4);
-    v1008 = v1003;
-    v1013 = (__int64)((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1008), (__int64)(v1005), (int)((int)(v1007)));
-    v1023 = (unsigned int)((int)4);
-    v1003->m_uiAbsoluteCurrentPos += v1013;
-    v1025 = (unsigned int)((int)2816);
-    v1027 = (__int64)((__int64)&lframe);
-    v1028 = (__int64)((__int64)(*(__int64*)pLinkIDBlocksAS));
-    v1029 = (__int64)((__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
+    v1005 = (__int64)&uiNum;
+    v1006 = *(__int64*)((char*)(istr));
+    v1007 = (unsigned int)(4);
+    v1008 = istr;
+    v1013 = ((__int64 (*)(__int64, __int64, int))(*(__int64*)((char*)(v1006) + 40)))((__int64)(v1008), v1005, (int)(v1007));
+    v1023 = (unsigned int)(4);
+    istr->m_uiAbsoluteCurrentPos += v1013;
+    v1025 = (unsigned int)(2816);
+    v1027 = (__int64)&lframe;
+    v1028 = *(__int64*)pLinkIDBlocksAS;
+    v1029 = (__int64)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     v1030 = (unsigned int)(*(int*)((char*)(v1028) + 16));
-    v1031 = (__int64)(v1028 + (__int64)24);
-    *(__int64*)((char*)((__int64)&lframe)) = (__int64)(v1029);
-    *(__int64*)((char*)((__int64)&lframe) + 8) = (__int64)(v1028);
-    addUninitialized = (int)BSTArrayBase_AddUninitialized((__int64)(v1031), (__int64)(v1027), (int)((int)(v1030)), (int)((int)(v1023)));
+    v1031 = v1028 + (__int64)24;
+    *(__int64*)((char*)((__int64)&lframe)) = v1029;
+    *(__int64*)((char*)((__int64)&lframe) + 8) = v1028;
+    addUninitialized = BSTArrayBase_AddUninitialized(v1031, v1027, (int)(v1030), (int)(v1023));
     if (addUninitialized != (unsigned int)(-1)) {
-        v1045 = (unsigned int)(addUninitialized);
-        v1046 = (__int64)(*(__int64*)((char*)(v1028) + 8));
-        t9 = (__int64)(v1045 << (int)2);
-        v1047 = (__int64)(v1046 + t9);
+        v1045 = addUninitialized;
+        v1046 = *(__int64*)((char*)(v1028) + 8);
+        t9 = v1045 << 2;
+        v1047 = v1046 + t9;
         if (v1047 != (__int64)0) {
-            v1048 = (unsigned int)(uiNum);
+            v1048 = uiNum;
             *(int*)((char*)(v1047)) = (int)(v1048);
         }
     }
-    v1049 = (unsigned int)(uiNum);
-    ui = (unsigned int)((unsigned int)0);
+    v1049 = uiNum;
+    ui = (unsigned int)0;
     if (v1049 != (unsigned int)0) {
         do {
             v1051 = v1004;
             NiStream_ReadLinkID((__int64)(v1051));
-            v1049 = (unsigned int)(uiNum);
-            ui = (unsigned int)(ui + (unsigned int)1);
+            v1049 = uiNum;
+            ui = ui + (unsigned int)1;
         } while (ui < v1049);
     }
-    return (int)((int)(v1049));
+    return (int)(v1049);
 }
 }   // namespace ns_NiStream_ReadMultipleLinkIDs
 
@@ -770,7 +769,7 @@ uint64_t NiStream_ResolveLinkID(layout::NiStream* self)
     uint32_t uiLinkID;
     self->m_pkIstr->Read(&uiLinkID, 4);
     const uint32_t value5 = uiLinkID;
-    if (!(value5 != 0xffffffffu)) {
+    if (value5 == 0xffffffffu) {
         return static_cast<uint64_t>(0);
     }
     layout::NiPointer_NiObject* value6 = self->m_kObjects.m_pBase;
@@ -1100,7 +1099,6 @@ void NiStream_SDMShutdown()
         return;
     }
     delete reinterpret_cast<DispatchInterface_32*>(value4);
-    return;
 }
 }   // namespace ns_NiStream_SDMShutdown
 
@@ -1173,7 +1171,7 @@ extern uint8_t NiStream_bUseDefaultPath;
 uint8_t NiStream_GetNextSearchPath(uint64_t self, uint64_t pcPath, unsigned int)
 {
     const uint8_t value1 = NiStream_bUseDefaultPath;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         static_cast<uint32_t>(strncpy_s(reinterpret_cast<char*>(pcPath), static_cast<size_t>(0x104), reinterpret_cast<const char*>(self + 0x5f0), static_cast<size_t>(static_cast<uint32_t>(static_cast<uint64_t>(0x104) - 0x1))));
         NiStream_bUseDefaultPath = 0;
         return 1;
@@ -1262,16 +1260,16 @@ bool NiStream_LoadHeader(NiStream* state) {
             if (state->m_uiNifFileVersion == 0x0a000102)
                 state->m_uiNifFileVersion = 0x0a000101;
         }
-        unsigned char length;
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pAuthor, length);
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pProcessScript, length);
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pExportScript, length);
+        unsigned char ucsize;
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pAuthor, ucsize);
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pProcessScript, ucsize);
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pExportScript, ucsize);
         if (state->m_BSStreamHeader_uiVersion >= 103) {
-            state->m_pkIstr->read(&length, 1);
-            state->m_pkIstr->read(state->maxFilePath, length);
+            state->m_pkIstr->read(&ucsize, 1);
+            state->m_pkIstr->read(state->maxFilePath, ucsize);
         }
         if (state->m_BSStreamHeader_uiVersion < 72)
             return state->fail(3, "NIF BSversion is too old");
@@ -2060,9 +2058,9 @@ bool NiStream_SaveObjectSizeTable(WriterObj* self, uint64_t auiStartOffset) {
     int64_t iOffsetFromCurrentPosition = (int64_t)(self->m_pkOstr->GetPosition() - auiStartOffset);
     self->m_pkOstr->Seek((uint64_t)(-iOffsetFromCurrentPosition));
     for (uint32_t ui = 0; ui < self->m_kObjectSizes_m_uiSize; ++ui) {
-        uint32_t val = self->m_kObjectSizes_m_pBase[ui];
+        uint32_t uiObjectSize = self->m_kObjectSizes_m_pBase[ui];
         OutStream3* s = self->m_pkOstr;
-        s->m_uiAbsoluteCurrentPos += s->DoWrite(&val, 4);
+        s->m_uiAbsoluteCurrentPos += s->DoWrite(&uiObjectSize, 4);
     }
     return true;
 }
@@ -2118,9 +2116,9 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
     for (; ui < self->m_kObjects_m_uiSize; ++ui)
     {
         NiBinaryStream* s = self->m_pkIstr;
-        uint32_t v = 0;
-        s->Read(&v, 4);
-        values->SetAt(ui, v);
+        uint32_t uiSizeInBytes = 0;
+        s->Read(&uiSizeInBytes, 4);
+        values->SetAt(ui, uiSizeInBytes);
     }
     return true;
 }
@@ -2223,10 +2221,8 @@ void NiStream_LoadRTTIString(layout::NiStream* self, uint64_t pcString)
 {
     uint32_t uiLength;
     self->m_pkIstr->Read(&uiLength, 4);
-    const uint32_t value6 = uiLength;
-    self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), value6);
-    const uint32_t value10 = uiLength;
-    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(value10) + pcString) = 0;
+    self->m_pkIstr->Read(reinterpret_cast<void*>(pcString), uiLength);
+    *reinterpret_cast<uint8_t*>(static_cast<uint64_t>(uiLength) + pcString) = 0;
 }
 
 // @f4 0x141bbc240  gamebryo/corelibs/nimain/NiStream.cpp:707
@@ -2249,26 +2245,25 @@ extern uint64_t BSFixedString_QString(uint64_t);
 
 uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
 {
-  uint32_t index;
-  int64_t string;
+  uint32_t ui;
   int64_t *value3;
   uint32_t stringCount;
   int64_t stringHandle;
 
-  string = BSFixedString_QString((uint64_t)(kString));
+  int64_t string = BSFixedString_QString((uint64_t)(kString));
   if (string != 0) {
     stringCount = ((fields::NiStream *)self)->m_kFixedStrings_m_uiSize;
-    index = 0;
+    ui = 0;
     if (stringCount != 0) {
       stringHandle = *kString;
       value3 = *(int64_t * *)&((fields::NiStream *)self)->m_kFixedStrings_m_pBase;
       do {
         if (stringHandle == *value3) {
-          return index;
+          return ui;
         }
-        index = index + 1;
-        value3 = value3 + 1;
-      } while (index < stringCount);
+        ++ui;
+        ++value3;
+      } while (ui < stringCount);
     }
   }
   return 0xffffffff;
@@ -2686,7 +2681,7 @@ Object* BSTSmallArray_NiObjectGroup_4_ctor(Object* apThis, unsigned int auiReser
 	BSTArrayBase_ctor(&apThis->k28);
 	kLocalm18.pVtable = BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_32_vftable;
 	kLocalm18.p8 = apThis;
-	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, (unsigned int)auiReserveSize, 8);
+	BSTArrayBase_InitialReserve(&apThis->k28, &kLocalm18, auiReserveSize, 8);
 	return apThis;
 }
 }   // namespace ns_BSTSmallArray_NiObjectGroup_4_ctor
@@ -2703,7 +2698,7 @@ uint64_t NiTArray_ctor_NiStream(uint64_t self, uint64_t uiMaxSize, uint64_t uiGr
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTArray_vftable_NiStream);
     *reinterpret_cast<uint16_t*>(self + 0x16) = static_cast<uint16_t>(uiGrowBy);
     *reinterpret_cast<uint32_t*>(self + 0x12) = 0;
-    if (!(static_cast<uint16_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint16_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint16_t>(uiMaxSize))) << 3));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2725,7 +2720,7 @@ uint64_t NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_ctor(uint64_
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2747,7 +2742,7 @@ uint64_t NiTLargeArray_NiPointer_NiObject_NiTNewInterface_NiPointer_NiObject_cto
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult1 = NiTNewInterface_NiPointer_NiObject_Allocate(static_cast<uint32_t>(uiMaxSize));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult1;
         return self;
@@ -2870,7 +2865,7 @@ uint64_t NiTLargePrimitiveArray_unsigned_int_ctor(uint64_t self, uint64_t uiMaxS
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x1c) = static_cast<uint32_t>(uiGrowBy);
     *reinterpret_cast<uint64_t*>(self + 0x14) = static_cast<uint64_t>(0);
-    if (!(static_cast<uint32_t>(uiMaxSize) == 0)) {
+    if (static_cast<uint32_t>(uiMaxSize) != 0) {
         const uint64_t callResult421 = NiMalloc_uint64((static_cast<uint64_t>(static_cast<uint32_t>(uiMaxSize)) << 2));
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult421;
     } else {
@@ -3442,8 +3437,7 @@ uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor(
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_ushort);
     NiTMapBase_RemoveAll_ushort();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 }   // namespace ns_NiTMapBase_NiTPointerAllocator_unsigned_int64_char_unsigned_short_dtor
 
@@ -3460,8 +3454,7 @@ uint64_t NiTMapBase_dtor_NiObject(NiTMapBase* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_char_NiObject);
     NiTMapBase_RemoveAll_char_NiObject();
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_ppkHashTable));
 }
 }   // namespace ns_NiTMapBase_dtor_NiObject
 
@@ -3475,8 +3468,7 @@ uint64_t NiTMapBase_NiTPointerAllocator_unsigned_int64_NiObject_unsigned_int_dto
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_NiObject_uint);
     NiTMapBase_RemoveAll_NiObject_uint();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 
 // @f4 0x141bbd460  gamebryo/corelibs/nimain/nitpointermap.inl:18
@@ -4559,7 +4551,6 @@ void NiFree_NiMemoryDefines();
 void NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate(void)
 {
     NiFree_NiMemoryDefines();
-    return;
 }
 }   // namespace ns_NiTMallocInterface_void_cdecl_NiStream_NiObject_Deallocate
 
@@ -5217,37 +5208,34 @@ inline uint32_t decref_18(int64_t * v1, int64_t * v3, int64_t * v4)
 uint8_t * NiTLargeArray_RemoveAt(uint8_t *self, uint8_t *a1,uint32_t a2)
 {
     int64_t *v1;
-    int64_t *v2;
-    int64_t *v3;
-    int64_t *v4;
 
     if (a2 >= *(uint32_t *)(self + 0x14)) {
         *(uint64_t *)a1 = 0;
         return a1;
     }
-    v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = *(int64_t **)((uint64_t)a2 * 8 + *(int64_t *)(self + 8));
+    if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
-    v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
-    v3 = (int64_t *)*v4;
-    if (v3 != (int64_t *)0x0) {
+    int64_t *v4 = (int64_t *)(*(int64_t *)(self + 8) + (uint64_t)a2 * 8);
+    int64_t *v3 = (int64_t *)*v4;
+    if (v3 != nullptr) {
         *v4 = 0;
         v1 = v3 + 1;
         decref_18(v1, v3, v4);
     }
-    if (v2 != (int64_t *)0x0) {
-        *(int *)(self + 0x18) = *(int *)(self + 0x18) + -1;
+    if (v2 != nullptr) {
+        --*(int *)(self + 0x18);
     }
     if (a2 == *(int *)(self + 0x14) - 1U) {
         *(uint32_t *)(self + 0x14) = *(int *)(self + 0x14) - 1U;
     }
     *(int64_t **)a1 = v2;
-    if (v2 != (int64_t *)0x0) {
+    if (v2 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v2 + 1));
     }
     *(int64_t **)a1 = v2;
-    if (v2 != (int64_t *)0x0) {
+    if (v2 != nullptr) {
         v3 = v2 + 1;
         if (_InterlockedDecrement((long *)&*v3) == 0) {
             (*(void (**)(int64_t *))(*v2 + 8))(v2);
@@ -5294,17 +5282,17 @@ bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 			m_uiCount--;
 			return true;
 		} else {
-			Item* prev = pkItem;
-			Item* pkCurr = prev->m_pkNext;
+			Item* pkPrev = pkItem;
+			Item* pkCurr = pkPrev->m_pkNext;
 			while (pkCurr) {
 				if (IsKeysEqual(key, pkCurr->m_key)) {
-					prev->m_pkNext = pkCurr->m_pkNext;
+					pkPrev->m_pkNext = pkCurr->m_pkNext;
 					ClearValue(pkCurr);
 					DeleteItem(pkCurr);
 					m_uiCount--;
 					return true;
 				}
-				prev = pkCurr;
+				pkPrev = pkCurr;
 				pkCurr = pkCurr->m_pkNext;
 			}
 		}
@@ -5846,7 +5834,7 @@ struct NiTMapItem_char_ptr_unsigned_short
 void NiTMapBase_SetValue_ushort(void*, NiTMapItem_char_ptr_unsigned_short* pkItem, unsigned __int64 key, unsigned short val)
 {
 	pkItem->m_key = key;
-	pkItem->m_val = (unsigned short)val;
+	pkItem->m_val = val;
 }
 }   // namespace ns_NiTMapBase_SetValue_ushort
 

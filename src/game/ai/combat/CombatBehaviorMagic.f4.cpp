@@ -54,7 +54,6 @@
 
 // @f4 0x14115e800  game/ai/combat/CombatBehaviorMagic.cpp:93
 namespace ns_CombatBehaviorContextMagic_ctor_CombatInventoryItem {
-
 class TESForm
 {
 public:
@@ -268,7 +267,7 @@ public:
             HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             arspObject = static_cast<T*>(rEntry.pObject);
             if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3E00000) != uiAge
-                || ((unsigned int)arspObject->m_uiRefCount >> 11) != uiIndex)
+                || (arspObject->m_uiRefCount >> 11) != uiIndex)
                 arspObject = 0;
         }
         else

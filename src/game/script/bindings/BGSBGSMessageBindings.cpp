@@ -146,7 +146,7 @@ void GameScript_mem_Message_ShowAsHelpMessage(void* apVM, void* auiStackID, void
 
 // @f4 0x1413af620  game/script/bindings/BGSBGSMessageBindings.cpp:138
 namespace ns_GameScript_mem_Message_UnshowAsHelpMessage {
-// Same code as 0x1413b11e0 (matched). Original name unknown.
+// Same code as 0x1413b11e0 (matched). Original: GameScript::(anonymous namespace)::mem_Message_UnshowAsHelpMessage
 
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 void HelpMessageManager_DeactivateHelpMessage(void*, void*, void*);
@@ -344,7 +344,7 @@ void GameScript_BindBGSMessageToScript(PapyrusVM** apVM)
 
 // @f4 0x1413af9b0  game/script/bindings/BGSBGSMessageBindings.cpp:162
 namespace ns_GameScript_BindBGSMessageToScript_st_Message_ClearHelpMessages_Message_ClearHelpMessages {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindBGSMessageToScript::st_Message_ClearHelpMessages::Message_ClearHelpMessages
 
 extern void* BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
 void HelpMessageManager_ClearHelpMessages(void*);
@@ -933,12 +933,11 @@ extern char IMessageBoxCallback_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void GameScript_ScriptMessageBoxCallback_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* vm = *reinterpret_cast<char**>((self + 0x18));
+    if (vm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((vm + 0x8)));
         if (interlockedDecrement == 0) {
-            char* value3 = *reinterpret_cast<char**>(value1);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[0](value1, 1);
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(vm))[0](vm, 1);
         }
     }
     *reinterpret_cast<char**>(self) = IMessageBoxCallback_vftable;
@@ -1986,7 +1985,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSBGSMessageBindings()
 // @f4 0x142bf8ae0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2001,7 +2000,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8b70
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2011,7 +2010,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSMessageBindings() { BSFixe
 
 // @f4 0x142bf8b80
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2021,7 +2020,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSMessageBindings() { BSFixe
 
 // @f4 0x142bf8b90
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2031,7 +2030,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSMessageBindings() { BSFixedSt
 
 // @f4 0x142bf8ba0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2040,7 +2039,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSMessageBindings
 
 // @f4 0x142bf8bb0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);
@@ -2049,7 +2048,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSMessageBinding
 
 // @f4 0x142bf8bc0
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSMessageBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSMessageBindings;
 void BSFixedString_dtor(void *object);

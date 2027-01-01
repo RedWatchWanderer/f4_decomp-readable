@@ -76,17 +76,17 @@ void PromptMenu_AcquireRequestObject(char* self, char* arMessage)
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
     if (result2 != 0) {
         char* result4 = reinterpret_cast<char*>(reinterpret_cast<UIMessage*>(arMessage)->QData());
-        char* value5 = *reinterpret_cast<char**>((self + 0x100));
+        char* oldRequestObj = *reinterpret_cast<char**>((self + 0x100));
         char* value6 = *reinterpret_cast<char**>((result4 + 0x18));
-        if (value6 != value5) {
+        if (value6 != oldRequestObj) {
             if (value6 != 0) {
                 long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value6 + 0x8)));
             }
             *reinterpret_cast<char**>((self + 0x100)) = value6;
-            if (value5 != 0) {
-                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value5 + 0x8)));
+            if (oldRequestObj != 0) {
+                long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
                 if (interlockedDecrement == 0) {
-                    delete reinterpret_cast<IPromptMenuRequest*>(value5);
+                    delete reinterpret_cast<IPromptMenuRequest*>(oldRequestObj);
                 }
             }
         }
@@ -116,7 +116,6 @@ struct PromptMenu
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual bool HasIDCode();
@@ -137,7 +136,7 @@ unsigned char PromptMenu_ShouldHandleEvent(PromptMenu* apThis, Arg1* apArg1)
 	if (apThis->pf0)
 	{
 	unsigned char r0 = apArg1->HasIDCode();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	Type2_f0* pf02 = apThis->pf0;
 	if (apArg1->u28 == apThis->pf0->u10)
@@ -340,11 +339,11 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void PromptMenuData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldRequestObj = *reinterpret_cast<char**>((self + 0x18));
+    if (oldRequestObj != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequestObj + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<IPromptMenuRequest*>(value1);
+            delete reinterpret_cast<IPromptMenuRequest*>(oldRequestObj);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;
@@ -411,7 +410,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PromptMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PromptMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -595,7 +594,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a8a100  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -684,7 +683,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pro
 
 // @f4 0x142bcfc20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu()
 {
@@ -693,7 +692,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PromptMenu(
 
 // @f4 0x142bcfc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PromptMenu()
 {

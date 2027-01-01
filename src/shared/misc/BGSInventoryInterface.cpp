@@ -82,13 +82,12 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 
 layout::InventoryInterface_Handle* InventoryInterface_Handle_ctor_BGSInventoryInterface(layout::InventoryInterface_Handle* self, layout::InventoryInterface_Handle* arhCopy)
 {
-    const uint32_t value1 = arhCopy->uiID;
-    self->uiID = value1;
-    if (value1 == 0xffffffffu) {
+    const uint32_t arhCopyId = arhCopy->uiID;
+    self->uiID = arhCopyId;
+    if (arhCopyId == 0xffffffffu) {
         return self;
     }
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    BGSInventoryInterface_IncRefCount(value3, reinterpret_cast<uint64_t>(self));
+    BGSInventoryInterface_IncRefCount(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface, reinterpret_cast<uint64_t>(self));
     return self;
 }
 }   // namespace ns_InventoryInterface_Handle_ctor_BGSInventoryInterface
@@ -251,7 +250,7 @@ layout::BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem();
 uint64_t BGSInventoryInterface_GetFirstExtra()
 {
     layout::BGSInventoryItem* callResult1 = BGSInventoryInterface_RequestInventoryItem();
-    if (!(callResult1 == 0)) {
+    if (callResult1 != 0) {
         layout::BGSInventoryItem_Stack* value2 = callResult1->spStackData.pPtr;
         ExtraDataList* value3 = value2->spExtra.pPtr;
         return reinterpret_cast<uint64_t>(value3);
@@ -293,8 +292,8 @@ void BGSInventoryInterface_GetItemOwnership(void)
 
 // @f4 0x1401a38f0  shared/misc/BGSInventoryInterface.cpp:295
 namespace ns_BGSInventoryInterface_GetStealValue {
-struct Inventory;
-struct InventoryEntry;
+struct BGSInventoryInterface;
+struct BGSInventoryItem;
 struct InventoryHandle;
 struct InventoryItem;
 
@@ -314,18 +313,18 @@ struct TESObjectREFR
     }
 };
 
-InventoryEntry* BGSInventoryInterface_RequestInventoryItem(Inventory* inventory, const InventoryHandle& handle);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* inventory, const InventoryHandle& handle);
 InventoryItem* TESObjectREFR_GetOwner(TESObjectREFR* form);
-int32_t BGSInventoryItem_GetStealValue(InventoryEntry* entry, InventoryItem* item, uint32_t stackIndex,
+int32_t BGSInventoryItem_GetStealValue(BGSInventoryItem* entry, InventoryItem* item, uint32_t stackIndex,
                      uint32_t quantity, bool includeBase);
 
-int32_t BGSInventoryInterface_GetStealValue(Inventory* inventory, const InventoryHandle& arHandleID, uint32_t auiStackID,
+int32_t BGSInventoryInterface_GetStealValue(BGSInventoryInterface* inventory, const InventoryHandle& arHandleID, uint32_t auiStackID,
                      TESObjectREFR* apContainerRef, int aiAmountToTake, bool abDefaultStolen)
 {
     unsigned int uival = 0;
     if (apContainerRef)
     {
-        InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+        BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
         if (pitem)
         {
             InventoryItem* powner = apContainerRef->AsItem() ? reinterpret_cast<InventoryItem*>(apContainerRef) : TESObjectREFR_GetOwner(apContainerRef);
@@ -347,8 +346,7 @@ unsigned char BGSInventoryInterface_GetQuickkeyIndex(void*, void*, unsigned int 
 	unsigned __int64 v0 = pitem;
 	if (v0)
 	{
-	return BGSInventoryItem_GetQuickkeyIndex(v0, (unsigned int)auiStackID);
-
+	return BGSInventoryItem_GetQuickkeyIndex(v0, auiStackID);
 	}
 	return 0xfe;
 }
@@ -665,8 +663,8 @@ void BGSInventoryInterface_RemoveItemExtra_ExtraDataList(void* apThis, void* arH
 
 // @f4 0x1401a3d10  shared/misc/BGSInventoryInterface.cpp:478
 namespace ns_BGSInventoryInterface_RemoveItemExtra {
-struct InventoryList;
-struct InventoryItem;
+struct BGSInventoryInterface;
+struct BGSInventoryItem;
 struct InventoryListeners;
 struct FormID
 {
@@ -695,16 +693,16 @@ extern const void* const BGSInventoryItem_CheckStackIDFunctor_vftable[];
 extern const void* const RemoveExtraFunctor_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* inventory, const FormID& itemID);
-void BGSInventoryItem_FindAndWriteStackData(InventoryItem* item, const CheckStackID& check, RemoveExtra& remove,
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* inventory, const FormID& itemID);
+void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* item, const CheckStackID& check, RemoveExtra& remove,
                    bool splitStack, const ReferenceHandle& owner);
-void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(InventoryListeners* listeners, InventoryItem* const& item);
+void BSTEventSource_InventoryInterface_FavoriteChangedEvent_Notify(InventoryListeners* listeners, BGSInventoryItem* const& item);
 
-void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormID& arHandleID, uint32_t aeExtraType, uint32_t auiStackID)
+void BGSInventoryInterface_RemoveItemExtra(BGSInventoryInterface* inventory, const FormID& arHandleID, uint32_t aeExtraType, uint32_t auiStackID)
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
     RemoveExtra writeControl = {{RemoveExtraFunctor_vftable, true, false}, aeExtraType};
-    InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
     if (pitem)
     {
         const ReferenceHandle owner = {BSUntypedPointerHandle_21_5_hNull};
@@ -724,8 +722,8 @@ void BGSInventoryInterface_RemoveItemExtra(InventoryList* inventory, const FormI
 
 // @f4 0x1401a3dd0  shared/misc/BGSInventoryInterface.cpp:506
 namespace ns_BGSInventoryInterface_ModItemCount {
-struct InventoryList;
-struct InventoryItem;
+struct BGSInventoryInterface;
+struct BGSInventoryItem;
 struct FormID
 {
     uint32_t value;
@@ -752,15 +750,15 @@ extern const void* const BGSInventoryItem_CheckStackIDFunctor_vftable[];
 extern const void* const BGSInventoryItem_ModCountFunctor_vftable[];
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 
-InventoryItem* BGSInventoryInterface_RequestInventoryItem(InventoryList* inventory, const FormID& itemID);
-void BGSInventoryItem_FindAndWriteStackData(InventoryItem* item, const CheckStackID& check, ModifyStackCount& modify,
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* inventory, const FormID& itemID);
+void BGSInventoryItem_FindAndWriteStackData(BGSInventoryItem* item, const CheckStackID& check, ModifyStackCount& modify,
                    bool splitStack, const ReferenceHandle& owner);
 
-void BGSInventoryInterface_ModItemCount(InventoryList* inventory, const FormID& arHandleID, int32_t aiDelta, uint32_t auiStackID)
+void BGSInventoryInterface_ModItemCount(BGSInventoryInterface* inventory, const FormID& arHandleID, int32_t aiDelta, uint32_t auiStackID)
 {
     const CheckStackID comparitor = {BGSInventoryItem_CheckStackIDFunctor_vftable, auiStackID};
     ModifyStackCount writeControl = {{BGSInventoryItem_ModCountFunctor_vftable, false, false}, aiDelta};
-    InventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
     if (pitem)
     {
         const ReferenceHandle owner = {BSUntypedPointerHandle_21_5_hNull};
@@ -814,17 +812,17 @@ void BGSInventoryInterface::ToggleFavorite(void* arHandleID, unsigned int auiSta
 
 // @f4 0x1401a3f20  shared/misc/BGSInventoryInterface.cpp:547
 namespace ns_BGSInventoryInterface_ForceMergeStacks {
-struct Inventory;
-struct InventoryEntry;
+struct BGSInventoryInterface;
+struct BGSInventoryItem;
 struct InventoryHandle;
 
-InventoryEntry* BGSInventoryInterface_RequestInventoryItem(Inventory* inventory, const InventoryHandle& handle);
-uint32_t BGSInventoryItem_GetStackCount(const InventoryEntry* entry);
-void BGSInventoryItem_MergeStacks(InventoryEntry* entry);
+BGSInventoryItem* BGSInventoryInterface_RequestInventoryItem(BGSInventoryInterface* inventory, const InventoryHandle& handle);
+uint32_t BGSInventoryItem_GetStackCount(const BGSInventoryItem* entry);
+void BGSInventoryItem_MergeStacks(BGSInventoryItem* entry);
 
-bool BGSInventoryInterface_ForceMergeStacks(Inventory* inventory, const InventoryHandle& arHandleID)
+bool BGSInventoryInterface_ForceMergeStacks(BGSInventoryInterface* inventory, const InventoryHandle& arHandleID)
 {
-    InventoryEntry* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
+    BGSInventoryItem* pitem = BGSInventoryInterface_RequestInventoryItem(inventory, arHandleID);
     if (pitem)
     {
         const uint32_t uibefore = BGSInventoryItem_GetStackCount(pitem);
@@ -1669,14 +1667,14 @@ struct LockTarget_1401a5420 {
     BSReadWriteLock ExtraRWLock;
 };
 
-struct Arg3_1401a5420 {
+struct BGSInventoryItem_Stack {
     uint8_t unk00[0x18];
     LockTarget_1401a5420* spExtra;
 };
 
 extern "C" void BaseExtraList_RemoveExtra_uchar(void* p, uint8_t flag);
 
-void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, Arg3_1401a5420* arg3) {
+void RemoveExtraFunctor_WriteDataImpl(Obj_1401a5420* self, void*, BGSInventoryItem_Stack* arg3) {
     LockTarget_1401a5420* t = arg3->spExtra;
     uint8_t flag = self->flag10;
     AutoWriteLock guard(&t->ExtraRWLock);
@@ -1869,7 +1867,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -1886,7 +1884,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b59580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryInterface()
 {
@@ -1894,7 +1892,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventor
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSInventoryInterface
 
 // @f4 0x142b59590
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventoryInterface()
 {
@@ -1902,7 +1900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSInventory
 
 // @f4 0x142b595a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSInventoryInterface()
 {

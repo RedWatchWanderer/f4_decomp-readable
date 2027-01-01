@@ -381,8 +381,7 @@ extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_InitializeFactories()
 {
-    uint8_t value1 = GameScript_bDelayFunctorFactoriesInitialized;
-    if (value1 == 0) {
+    if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }
@@ -465,7 +464,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunc
 
 // @f4 0x142bf6e90
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);
@@ -474,7 +473,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor() { BS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptDelayFunctor
 
 // @f4 0x142bf6ea0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);
@@ -483,7 +482,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptDelayFunctor() { BS
 
 // @f4 0x142bf6eb0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);
@@ -493,7 +492,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSGameScriptDelayFunctor() { BSFix
 
 // @f4 0x142bf6ec0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);
@@ -503,7 +502,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSGameScriptDelayFunctor() { BSFi
 
 // @f4 0x142bf6ed0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSGameScriptDelayFunctor;
 void BSFixedString_dtor(void *object);

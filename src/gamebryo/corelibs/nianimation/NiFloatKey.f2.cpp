@@ -102,8 +102,8 @@ float NiFloatKey_GenInterpDefault(float fTime, const char* pkKeys, int eType, un
         const KeyF* end = (const KeyF*)(pkKeys + last);
         if (fTime > end->time)
             return end->value;
-        unsigned tmp = 0;
-        return NiFloatKey_GenInterp(last, pkKeys, eType, uiNumKeys, &tmp, ucSize);
+        unsigned uiLastIdx = 0;
+        return NiFloatKey_GenInterp(last, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
     }
     return NiFloatKey_ms_fDefault;
 }

@@ -20,7 +20,7 @@
 
 // @f4 0x141cfb6d0  bsmain/BSReference.cpp:66
 // The load stream (virtual 0x48 registers a loaded object).
-class BSReference_LoadBinary_Stream
+class NiStream
 {
 public:
     virtual void Unk00(); virtual void Unk01(); virtual void Unk02(); virtual void Unk03();
@@ -35,14 +35,14 @@ public:
 // Reasoned: a node that loads its base data and a link to another object.
 struct BSReference_LoadBinary_Node
 {
-    void NiObject_LoadBinary(BSReference_LoadBinary_Stream* stream); // the base load
-    void BSReference_LoadBinary(BSReference_LoadBinary_Stream* stream);
+    void NiObject_LoadBinary(NiStream* stream); // the base load
+    void BSReference_LoadBinary(NiStream* stream);
 
     uint8_t unk00[0x10];
     void*   pName; // 0x10
 };
 
-void BSReference_LoadBinary_Node::BSReference_LoadBinary(BSReference_LoadBinary_Stream* stream)
+void BSReference_LoadBinary_Node::BSReference_LoadBinary(NiStream* stream)
 {
     NiObject_LoadBinary(stream);
     stream->NiStream_LoadCString(&pName);
@@ -74,7 +74,7 @@ extern "C" {
 
 void BSReference_SaveBinary(void* self, void* arStream) {
     NiObject_SaveBinary(self);
-    void* arg_rdx = *(void* *)&((fields::BSReference *)self)->pName;
+    void* arg_rdx = *&((fields::BSReference *)self)->pName;
     NiStream_SaveCString(arStream, arg_rdx);
 }
 
@@ -84,11 +84,11 @@ uint64_t NiObject_IsEqual();
 bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 {
     const uint64_t callResult1 = NiObject_IsEqual();
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->pName);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apObject + 0x10);
-            if (!(value3 == 0)) {
+            if (value3 != 0) {
                 const uint32_t callResult2 = static_cast<uint32_t>(_stricmp(reinterpret_cast<const char*>(value2), reinterpret_cast<const char*>(value3)));
                 return callResult2 == 0;
             }
@@ -168,7 +168,7 @@ void BSNodeReferences_LoadBinary(void* apArg1, void* apArg2)
 
 // @f4 0x141cfb950  bsmain/BSReference.cpp:179
 namespace ns_BSNodeReferences_LinkObject {
-struct ObjectStream;
+struct NiStream;
 struct SceneObject;
 struct SceneNode;
 
@@ -192,15 +192,15 @@ struct BSNodeReferences
     uint32_t m_uiRefCount;
     NodeReferenceStorage RefNodeA;
 
-    void BSNodeReferences_LinkObject(ObjectStream* stream);
+    void BSNodeReferences_LinkObject(NiStream* stream);
 };
 
-void NiObject_LinkObject(BSNodeReferences* references, ObjectStream* stream);
-uint32_t NiStream_GetNumberOfLinkIDs(ObjectStream* stream);
+void NiObject_LinkObject(BSNodeReferences* references, NiStream* stream);
+uint32_t NiStream_GetNumberOfLinkIDs(NiStream* stream);
 void NiTArray_NiAVObject_NiTMallocInterface_NiAVObject_SetSize(NodeReferenceStorage* references, uint32_t count);
-void* NiStream_GetObjectFromLinkID(ObjectStream* stream);
+void* NiStream_GetObjectFromLinkID(NiStream* stream);
 
-void BSNodeReferences::BSNodeReferences_LinkObject(ObjectStream* arStream)
+void BSNodeReferences::BSNodeReferences_LinkObject(NiStream* arStream)
 {
     NiObject_LinkObject(this, arStream);
     const uint32_t linkCount = NiStream_GetNumberOfLinkIDs(arStream);
@@ -229,7 +229,6 @@ void NiObject_RegisterStreamables();
 void BSNodeReferences_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cfb9f0  bsmain/BSReference.cpp:220
@@ -442,23 +441,21 @@ bool BSNodeReferences::AddParentRef(BSStream& arStream, NiObject* apObject) {
 }   // namespace ns_BSNodeReferences_AddParentRef
 
 // @f4 0x141cfbc30  bsmain/BSReference.cpp:54
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSReference::Create
 void BSReference_CreateObject();
 
 void CreateNS_BSReference_Create(void)
 {
     BSReference_CreateObject();
-    return;
 }
 
 // @f4 0x141cfbc40  bsmain/BSReference.cpp:154
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSNodeReferences::Create
 void BSNodeReferences_CreateObject();
 
 void CreateNS_BSNodeReferences_Create(void)
 {
     BSNodeReferences_CreateObject();
-    return;
 }
 
 // @f4 0x141cfbc50  bsmain/BSReference.h:54

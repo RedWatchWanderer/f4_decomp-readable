@@ -196,7 +196,7 @@ unsigned int MountInteraction_QExpectedSitSleepState(const MountInteraction*)
 }   // namespace ns_MountInteraction_QExpectedSitSleepState
 
 // @f4 0x140e93a40  game/ai/Interactions.cpp:71
-struct Self {
+struct MountInteraction {
     void* f00;
     void* f08;
     int hActor;
@@ -204,7 +204,7 @@ struct Self {
 };
 
 // src: reasoned — copies the field at 0x14 through an out pointer
-int* MountInteraction_GetTargetActorHandle(Self* self, int* out)
+int* MountInteraction_GetTargetActorHandle(MountInteraction* self, int* out)
 {
     *out = self->hTargetRefr;
     return out;
@@ -466,7 +466,6 @@ void MountInteraction_EndMountState();
 void MountInteraction_EndInteractionFinalizeImpl(void)
 {
     MountInteraction_EndMountState();
-    return;
 }
 
 // @f4 0x140e93ea0  game/ai/Interactions.cpp:165
@@ -1637,11 +1636,10 @@ uint64_t ActorCopyGraphVariableChannel_Actor_int_operator_call(uint64_t, uint64_
 
 void BSTAnimationGraphDataChannel_PollChannelUpdateImpl_int_ActorCopyGraphVariableChannel(uint64_t self, uint64_t abAllowEventQueuesC)
 {
-    uint32_t outputValue1;
+    uint32_t val;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value3;
+    ActorCopyGraphVariableChannel_Actor_int_operator_call((self + 0x20), self + 0x10, static_cast<uint32_t>(static_cast<uint8_t>(abAllowEventQueuesC)), value1, reinterpret_cast<uintptr_t>(&val));
+    *reinterpret_cast<uint32_t*>(self + 0x18) = val;
 }
 
 // @f4 0x140e957f0  bsanimation/BSAnimationGraphChannel.h:119
@@ -1947,7 +1945,7 @@ struct HandleTableEntry
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];
 
 // Drops the table's reference to every object, last slot first, deleting those that reach zero.
-// src: reasoned name (exit-time release of every reference held by the handle table)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time release of every reference held by the handle table)
 void ReleaseHandleTableObjects()
 {
     int slot = 0x1fffff;
@@ -1967,7 +1965,7 @@ void ReleaseHandleTableObjects()
 
 // @f4 0x142be0180
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interactions()
 {
@@ -1976,7 +1974,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Interaction
 
 // @f4 0x142be0190
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions()
 {
@@ -1984,7 +1982,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Interactions
 
 // @f4 0x142be01a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions()
 {
@@ -1992,7 +1990,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Interactions()
 
 // @f4 0x142be01b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 {
@@ -2001,7 +1999,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Interactions()
 
 // @f4 0x142be0200
 namespace ns_atexit_registerMountInteraction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerMountInteraction'
 
 extern char IBSTCreator_RefrInteraction_vftable;
 extern void* registerMountInteraction;

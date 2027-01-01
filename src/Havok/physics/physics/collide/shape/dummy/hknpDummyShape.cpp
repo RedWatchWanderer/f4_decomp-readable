@@ -164,12 +164,11 @@ float hknpDummyShape_calcAabb(__int64 obj, __int64 value, __int64 obj2)
     __m128 value2 = _mm_load_ss((float*)(obj + 0x14));
     __m128 value3 = *(__m128*)obj2;
     __m128 value4 = _mm_shuffle_ps(value2, value2, 0);
-    __m128 value5 = value4;
     __m128 value6 = _mm_sub_ps(value3, value4);
-    __m128 value7 = _mm_add_ps(value5, *(__m128*)(obj2 + 0x10));
+    __m128 value7 = _mm_add_ps(value4, *(__m128*)(obj2 + 0x10));
     *(__m128*)obj2 = value6;
     *(__m128*)(obj2 + 0x10) = value7;
-    return (float)_mm_cvtss_f32(value7);
+    return _mm_cvtss_f32(value7);
 }
 
 // @f4 0x141e252a0  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:23
@@ -268,7 +267,7 @@ void hknpDummyShape_castRayImpl() {
 
 // @f4 0x141e25370  Havok/physics/physics/collide/shape/dummy/hknpDummyShape.h:51
 // An object whose word at 0x50 is handed out by address.
-struct Word50Holder
+struct hknpDummyShape
 {
     uint64_t unk00; // 000
     uint64_t unk08; // 008
@@ -283,7 +282,7 @@ struct Word50Holder
     uint64_t unk50; // 050
 };
 
-uint64_t* hknpDummyShape_getMutationSignals(Word50Holder* object)
+uint64_t* hknpDummyShape_getMutationSignals(hknpDummyShape* object)
 {
     return &object->unk50;
 }

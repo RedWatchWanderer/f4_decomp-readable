@@ -362,7 +362,6 @@ void TESObjectDOOR_dtor(uint64_t *self)
   BSFixedStringCS_dtor((uint64_t)(self + 0xe));
   self[0xd] = reinterpret_cast<uint64_t>(BaseFormComponent_vftable);
   TESBoundAnimObject_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_TESObjectDOOR_dtor
 
@@ -1241,7 +1240,6 @@ struct TESBoundObject;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1413,28 +1411,25 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	if (apItemActivated)
 	{
 	unsigned __int64 teleport = TESObjectREFR_GetTeleport(apItemActivated);
-	unsigned __int64 v2;
-	v2 = teleport;
+	unsigned __int64 v2 = teleport;
 	if (!teleport)
 	{
-	if (!(unsigned char)((unsigned char)abSnap))
+	if (!(unsigned char)abSnap)
 	{
 	if (apThis->u50)
 	{
 	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer);
-	if (!(unsigned char)sleepingorResting)
+	if (!sleepingorResting)
 	{
 	TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, apThis->u50);
 	}
 	}
 	}
 	unsigned __int64 r3 = apItemActivated->Get3D();
-	unsigned __int64 v1;
-	v1 = r3;
+	unsigned __int64 v1 = r3;
 	if (r3)
 	{
-	unsigned __int64 v0;
-	v0 = (unsigned __int64)apItemActivated->data_pObjectReference;
+	unsigned __int64 v0 = (unsigned __int64)apItemActivated->data_pObjectReference;
 	if (!((unsigned char)(apItemActivated->data_pObjectReference->iFormFlags >> 4) & 1))
 	{
 	unsigned __int64 setDoorIDOpen = BSPrecomputedVisibility_DoorStateData_SetDoorIDOpen(apItemActivated->iFormID, 1);
@@ -1973,9 +1968,9 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
         DoorTeleportData* ptel = TESObjectREFR_GetTeleport(apDoor);
         if (ptel != 0)
         {
-            int value2 = ptel->hLinkedDoor;
+            int linkedDoorHandle = ptel->hLinkedDoor;
             splinkDoor = 0;
-            tmp2 = value2;
+            tmp2 = linkedDoorHandle;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &splinkDoor);
             Object2* value6 = (Object2*)splinkDoor;
             if (splinkDoor != 0)
@@ -1988,8 +1983,8 @@ void TESObjectDOOR_BreakTeleportLink(TESObjectREFR* apDoor)
             if (value6 != 0)
             {
                 NiRefObject* sub = (NiRefObject*)&value6->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -2139,11 +2134,11 @@ extern "C" void BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(void* self
 
 extern "C" uint8_t HasKeyframedDoorLayer(NiAVObject* apAV)
 {
-    uint8_t result = 0;
+    uint8_t bretval = 0;
     if (apAV != nullptr) {
-        void* ptr = &result;
+        void* ptr = &bretval;
         BSVisit_TraverseScenegraphNPCollision_lambda_1c064025(apAV, &ptr);
-        return result;
+        return bretval;
     }
     return 0;
 }
@@ -2212,14 +2207,13 @@ uint32_t TESObjectDOOR_lambda_2be1e6d6_operator_call(lambda_2be1e6d6* self, uint
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pform);
     TESObjectDOOR* value3 = self->__this;
     *reinterpret_cast<uint32_t*>(value1) = value2;
-    if (!(value2 == 0)) {
-        if (!(value3 == 0)) {
+    if (value2 != 0) {
+        if (value3 != 0) {
             const uint64_t callResult1 = TESForm_GetFile(reinterpret_cast<uint64_t>(value3), (static_cast<uint32_t>(pform) | 0xffffffffu));
             TESForm_AddCompileIndex(value1, callResult1);
-            const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value1);
-            const uint64_t callResult3 = TESForm_GetFormByNumericID(value7);
+            const uint64_t callResult3 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(value1));
             *reinterpret_cast<uint64_t*>(pform) = callResult3;
-            if (!(callResult3 != 0)) {
+            if (callResult3 == 0) {
                 *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(1);
                 return BSContainer::Continue;
             }
@@ -2618,7 +2612,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
     rot.ToEulerAnglesXYZ(newrot.x, newrot.y, newrot.z);
 
     NiAVObject* p3D = Methods(&arMoveRef).Get3D(&arMoveRef);
-    bool b3D = p3D != 0;
+    bool bupdate3D = p3D != 0;
     Actor* pact = arMoveRef.cFormType == 0x41 ? static_cast<Actor*>(&arMoveRef) : 0; // 0x41: FORM_TYPE_ACHR
     bool bUpdate3D = true;
     if (pact)
@@ -2633,7 +2627,7 @@ void MoveRefToLinkedCell(const NiMatrix3& arDeltaRot, TESObjectREFR& arHereDoor,
         TESObjectREFR_SetLocationOnReference(&arMoveRef, newpos);
         TESObjectREFR_SetAngleOnReference(&arMoveRef, newrot);
     }
-    if (bUpdate3D && b3D)
+    if (bUpdate3D && bupdate3D)
     {
         p3D->m_kLocal.m_Translate = newpos;
         const NiMatrix3& orientation = TESObjectREFR_GetOrientation(&arMoveRef, rot);
@@ -5368,7 +5362,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5377,21 +5371,21 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectDOOR);
 }
 
 // @f4 0x1429c5d70  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectDOOR(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c5d80  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5407,8 +5401,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESOb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR
 
@@ -5441,8 +5435,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryD
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR
 
@@ -5604,10 +5598,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR {
 extern float fHk2BSScaleSC_TESObjectDOOR;
 extern float fBS2HkScaleSC_TESObjectDOOR;
 
-float init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR()
+void init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR()
 {
     fBS2HkScaleSC_TESObjectDOOR = 1.0f / fHk2BSScaleSC_TESObjectDOOR;
-    return 1.0f / fHk2BSScaleSC_TESObjectDOOR;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESObjectDOOR
 
@@ -5715,7 +5708,7 @@ extern "C" float vBS2HkScaleSC_TESObjectDOOR;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESObjectDOOR;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESObjectDOOR;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESObjectDOOR()
 {
     float v = fBS2HkScaleSC_TESObjectDOOR;
@@ -5732,7 +5725,7 @@ extern "C" float vHk2BSScaleSC_TESObjectDOOR;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESObjectDOOR;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESObjectDOOR;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR()
 {
     float v = fHk2BSScaleSC_TESObjectDOOR;
@@ -5745,7 +5738,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESObjectDOOR()
 // @f4 0x142b65150
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5760,7 +5753,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b651b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDOOR()
 {
@@ -5769,7 +5762,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectDO
 
 // @f4 0x142b651c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESObjectDOOR()
 {
@@ -5778,7 +5771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESOb
 
 // @f4 0x142b651d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOOR()
 {
@@ -5787,7 +5780,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectDOO
 
 // @f4 0x142b651e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::Data *,BSResource::En...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR()
 {
@@ -5795,7 +5788,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Data_TESObjectDOOR
 
 // @f4 0x142b651f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR()
 {
@@ -5803,7 +5796,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectDOOR()
 
 // @f4 0x142b65200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSCombinedCellGeometryDB::ModelDB::DBTraits::St...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_ModelDB_TESObjectDOOR()
 {
@@ -5812,7 +5805,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSCombinedCellGeometryDB_Mode
 
 // @f4 0x142b65210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR()
 {
@@ -5821,7 +5814,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESObjectDOOR(
 
 // @f4 0x142b65220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR()
 {
@@ -5830,7 +5823,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectDOOR()
 
 // @f4 0x142b65230
 namespace ns_atexit_KeywordNoPackageLockUnlockDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'KeywordNoPackageLockUnlockDO_SC'
 
 extern char KeywordNoPackageLockUnlockDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5840,7 +5833,7 @@ void atexit_KeywordNoPackageLockUnlockDO_SC() { BGSDefaultObject_dtor(&KeywordNo
 
 // @f4 0x142b65240
 namespace ns_atexit_TransitionCellBoundObject {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TransitionCellBoundObject'
 
 extern char TransitionCellBoundObject;
 void BGSDefaultObject_dtor(void *object);
@@ -5850,7 +5843,7 @@ void atexit_TransitionCellBoundObject() { BGSDefaultObject_dtor(&TransitionCellB
 
 // @f4 0x142b65250
 namespace ns_atexit_TransitionCellEnterEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TransitionCellEnterEffect'
 
 extern char TransitionCellEnterEffect;
 void BGSDefaultObject_dtor(void *object);
@@ -5860,7 +5853,7 @@ void atexit_TransitionCellEnterEffect() { BGSDefaultObject_dtor(&TransitionCellE
 
 // @f4 0x142b65260
 namespace ns_atexit_TransitionCellExitEffect {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TransitionCellExitEffect'
 
 extern char TransitionCellExitEffect;
 void BGSDefaultObject_dtor(void *object);

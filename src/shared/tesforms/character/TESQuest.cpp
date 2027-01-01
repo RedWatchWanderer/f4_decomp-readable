@@ -31,8 +31,6 @@
 #include "BSScrapArray.h"
 #include <cstdint>
 #include <type_traits>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BlockTree.h"
 #include "shared/CountedList.h"
 #include "shared/DispatchSink.h"
@@ -61,7 +59,6 @@
 #include "BSTSingletonImplicit.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "NiPointer.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/TESDataHandler.h"
 #include "shared/HandleManager.h"
@@ -129,6 +126,8 @@
 #include "layout/BSTArray_BSPointerHandle_TESObjectREFR.h"
 #include "layout/BSTTuple_BGSLocationRefType.h"
 #include "layout/TESQuest.h"
+#include "BSTScatterTable.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -788,20 +787,24 @@ void TESQuest_ClearData(TESQuest* apArg1)
         Object2* value11 = apArg1->pTextGlobalA;
         if (apArg1->pTextGlobalA->m0 != 0)
         {
-            Object2* value9 = apArg1->pTextGlobalA;
+            Object2* textGlobal = apArg1->pTextGlobalA;
             BSTArrayHeapAllocator_Deallocate(apArg1->pTextGlobalA);
-            value9->iSize = 0;
-            value11 = value9;
+            textGlobal->iSize = 0;
+            value11 = textGlobal;
         }
         BSTArrayBase_dtor(&value11->iSize);
         BSTArrayHeapAllocator_dtor(value11);
-        MemoryManager::Instance().Deallocate(value11, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
         apArg1->pTextGlobalA = 0;
         value16 = value11;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -809,9 +812,9 @@ void TESQuest_ClearData(TESQuest* apArg1)
     void* value22 = apArg1->pStartEventData;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value20 = apArg1->pStartEventData;
+        void* startEventData = apArg1->pStartEventData;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value22 = value20;
+        value22 = startEventData;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value22, 0);
     apArg1->pStartEventData = 0;
@@ -821,6 +824,12 @@ void TESQuest_ClearData(TESQuest* apArg1)
 
 // @f4 0x1405d4a70  shared/tesforms/character/TESQuest.cpp:286
 namespace ns_TESQuest_InitSDM {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state) throw();
+
+
 // Stand-in for a stored BSFixedString; its assignment is BSFixedString_operator_assign.
 class StoredName_BSFixedString_operator_assign
 {
@@ -843,7 +852,9 @@ BGSRefAlias* BGSRefAlias_ctor_TESQuest_uint(BGSRefAlias* self, int a, uint32_t b
 
 void TESQuest_InitSDM()
 {
-	void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x48, 0, false);
 	if (memory)
 		TESQuest_pPlayerDefaultAlias = BGSRefAlias_ctor_TESQuest_uint((BGSRefAlias*)memory, 0, 0xfffffffe);
 	else
@@ -1041,7 +1052,6 @@ void TESQuest_GetQuestDataFile();
 void TESQuest_GetRevertFile(void)
 {
     TESQuest_GetQuestDataFile();
-    return;
 }
 }   // namespace ns_TESQuest_GetRevertFile
 
@@ -1882,65 +1892,6 @@ public:
 
 // src: PC_PDB_2019 (BSTObjectArenaScrapAlloc)
 
-// Objects stored in pages of PAGE_SIZE, each page ending with the link to the next.
-// src: PC_PDB_2019 (BSTObjectArena<T, Allocator, PAGE_SIZE>)
-template <class T, class Allocator, int PAGE_SIZE>
-class BSTObjectArena : public Allocator
-{
-public:
-    struct Page
-    {
-        Page() : pNext(0) {}
-
-        char* Begin() { return cBuffer; }
-        char* End() { return cBuffer + sizeof(T) * PAGE_SIZE; }
-
-        char cBuffer[sizeof(T) * PAGE_SIZE];
-        Page* pNext;
-    };
-
-    // Takes a free page, or allocates one, and links it at the tail.
-    __forceinline Page* NewPage()
-    {
-        void* pMemory = pAvail;
-        if (pMemory)
-            pAvail = pAvail->pNext;
-        else
-            pMemory = this->Allocate(sizeof(Page));
-        Page* pPage = new (pMemory) Page;
-        if (pPage)
-        {
-            *ppTail = pPage;
-            ppTail = &pPage->pNext;
-        }
-        return pPage;
-    }
-
-    __forceinline void push_back(const T& arItem)
-    {
-        if (!pCurr || pCurrAddPos == pCurr->End())
-        {
-            Page* pPage = NewPage();
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        char* pPos = pCurrAddPos;
-        ++Size;
-        pCurrAddPos = pPos + sizeof(T);
-        if (pPos)
-            new (pPos) T(arItem);
-    }
-
-    Page* pHead;          // 0x08
-    Page** ppTail;        // 0x10
-    Page* pCurr;          // 0x18
-    Page* pAvail;         // 0x20
-    char* pCurrAddPos;    // 0x28
-    char* pCurrHeadPos;   // 0x30
-    unsigned int Size;    // 0x38
-};
 
 // src: PC_PDB_2019 (BSTSmallIndexScatterTable<...TESQuest::ListObjectivesAccess...>, 32 bytes: a slot per index hash,
 // each holding the objective's position in its high half and the next slot of the chain in its low half, 0xffff
@@ -2012,7 +1963,7 @@ void TESQuest::GetObjectiveORBlock(BSTObjectArena<BGSQuestObjective*, BSTObjectA
         do
         {
             BGSQuestObjective** ppObjectives = m_listObjectives.pBuffer;
-            arArray.push_back(ppObjectives[uiStart]);
+            arArray.Add(ppObjectives[uiStart]);
             ++uiStart;
         } while (uiStart < uiend);
     }
@@ -2107,7 +2058,7 @@ void TESQuest::AddScene(BGSScene* apScene)
 	etMemContextS = 0x6c;
 	apScene->pParentQuest = this;
 	AddUnique_BGSScene_BSTArrayHeapAllocator(&ScenesA, &apScene);
-	data_usFlags = data_usFlags | 0x8000;
+	data_usFlags |= 0x8000;
 	etMemContextS = v0;
 }
 }   // namespace ns_TESQuest_AddScene
@@ -2201,15 +2152,15 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 void TESQuest_SetWantDormant(layout::TESQuest* self, uint64_t abVal)
 {
-    const uint16_t value91 = self->data.usFlags;
-    if (!(static_cast<uint8_t>(abVal) == (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value91)))) >> 14)) & 1))) {
-        if (!(static_cast<uint8_t>(abVal) == 0)) {
-            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(value91)) | static_cast<uint16_t>(0x4000));
+    const uint16_t flags = self->data.usFlags;
+    if (static_cast<uint8_t>(abVal) != (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(flags)))) >> 14)) & 1)) {
+        if (static_cast<uint8_t>(abVal) != 0) {
+            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(flags)) | static_cast<uint16_t>(0x4000));
             const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
             BGSStoryTeller_HandleGoDormant(value511, self);
         } else {
             const uint8_t value651 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xf4);
-            if (!((value651 & 1) == 0)) {
+            if ((value651 & 1) != 0) {
                 TESQuest_LoadAllChildData(self);
                 const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
                 BGSStoryTeller_AddQuestToTopicArrays(value821, self);
@@ -2375,17 +2326,17 @@ uint64_t PlayerCharacter_OnQuestCompleted(uint64_t, layout::TESQuest*);
 
 extern uint64_t pPlayer;
 
-uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
+void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
 {
     struct LocalHelperState1 {
         uint32_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint16_t value61 = self->data.usFlags;
-    if (!(abCompleted == 0)) {
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) != 0)) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) | 2)));
+    const uint16_t oldFlags = self->data.usFlags;
+    if (abCompleted != 0) {
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) == 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 2)));
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<TESForm*>(self)->AddChange(2);
             localState1.value1 = 0;
@@ -2395,7 +2346,7 @@ uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             const uint64_t value851 = pPlayer;
             PlayerCharacter_OnQuestCompleted(value851, self);
             const uint8_t value1001 = self->data.ucQuestType;
-            if (!(value1001 == 6)) {
+            if (value1001 != 6) {
                 localState1.value1 = 0;
                 localState1.value2 = reinterpret_cast<uint64_t>(self);
                 self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xf7ff));
@@ -2404,8 +2355,8 @@ uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             }
         }
     } else {
-        if (!((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) == 0)) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) & static_cast<uint16_t>(0xfffd))));
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) != 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfffd))));
             const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self);
             reinterpret_cast<DispatchInterface_b8*>(self)->AddChange(2);
         }
@@ -2413,8 +2364,7 @@ uint64_t TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
     localState1.value1 = 1;
     localState1.value2 = reinterpret_cast<uint64_t>(self);
     const uint64_t callResult2001 = TESQuestEvent_QEventSource();
-    const uint64_t callResult2131 = BSTEventSource_TESQuestEvent_Event_Notify(callResult2001, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult2131;
+    BSTEventSource_TESQuestEvent_Event_Notify(callResult2001, reinterpret_cast<uintptr_t>(&localState1));
 }
 }   // namespace ns_TESQuest_SetCompleted
 
@@ -3130,9 +3080,9 @@ bool TESQuest::IsStageDone(uint16_t ausIndex)
 // @f4 0x1405d7420  shared/tesforms/character/TESQuest.cpp:5693
 namespace ns_TESQuest_GetQuestLog {
 class TESQuestStageItem;typedef BSSimpleList<TESQuestStageItem*>List;
-struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};
-inline void Free(void*p){MemoryManager::Instance().Deallocate(p,false);}
-inline void*Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
+extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
+inline void Free(void*p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}
+inline void*Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
 class TESQuest{public:unsigned char unknown00[0xf4];unsigned char flags;static void GetQuestLog(List*,TESQuest*,bool,bool,bool);};
 class TESQuestStageItem{public:unsigned char unknown00[0x16];bool m_bHasLogEntry;TESQuest*m_pOwner;};
 struct Player{unsigned char unknown00[0x7c8];List questLog;};extern Player*pPlayer;
@@ -3696,7 +3646,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_QuestTargetArray
 
@@ -3720,7 +3670,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_BSScrapArray
 
@@ -3985,7 +3935,6 @@ void TESQuest_ClearUnneededChildData();
 void TESQuest_PostLoadGame(void)
 {
     TESQuest_ClearUnneededChildData();
-    return;
 }
 
 // @f4 0x1405d9430  shared/tesforms/character/TESQuest.cpp:6227
@@ -4023,8 +3972,8 @@ void TESQuest_ClearUnneededChildData()
         Actor* actor = *it;
         if (actor) {
             uint16_t f = actor->flags;
-            if (((uint8_t)(f >> 15) & 1)) {
-                if (!(((uint8_t)(f >> 14) & 1))) {
+            if ((uint8_t)(f >> 15) & 1) {
+                if (!((uint8_t)(f >> 14) & 1)) {
                     if (BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, actor)) {
                         continue;
                     }
@@ -4064,6 +4013,14 @@ void TESQuest_SaveGameStaticData(unsigned __int64 apSaveGameBuffer)
 
 // @f4 0x1405d9520  shared/tesforms/character/TESQuest.cpp:5808
 namespace ns_TESQuest_LoadGameStaticData {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
@@ -4352,6 +4309,30 @@ bool TESQuest::UpdateCurrentInstanceGlobal(TESGlobal* apGlobal)
 namespace ns_TESQuest_FreeCurrentInstanceData {
 // Frees the instance data of the quest's current instance and removes it from the quest's instance list.
 
+// The engine heap.  src: PC_PDB_2019 (MemoryManager)
+class MemoryManager {
+public:
+    static MemoryManager& Instance();
+
+    // src: PC_PDB_2019 0x141b0f2e0
+    void Deallocate(void* memory, bool aligned);
+
+protected:
+    // src: PC_PDB_2019 0x141b0f450
+    static void UpdateInitState(char* manager, uint32_t* state);
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& MemoryManager::Instance()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
+
 // The data one quest instance keeps.
 class ArrayPair {
 public:
@@ -4617,10 +4598,8 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
 {
   uint32_t uint;
   int64_t *value2;
-  int64_t *value3;
-  int64_t *value4;
 
-  value3 = (int64_t *)0x0;
+  int64_t *value3 = nullptr;
   if (aiAliasID == -2) {
     value3 = (int64_t *)TESQuest_pPlayerDefaultAlias;
   }
@@ -4630,14 +4609,14 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
       value3 = *(int64_t **)(*(int64_t *)&((fields::TESQuest *)self)->pAliasesA_pBuffer + (uint64_t)uint * 8);
     }
   }
-  value4 = (int64_t *)0x0;
-  if (value3 != (int64_t *)0x0) {
+  int64_t *result = nullptr;
+  if (value3 != nullptr) {
     value2 = (int64_t *)(uint64_t)(&((BGSBaseAlias *)value3)->QType());
     if (*value2 == BGSLocAlias_Type) {
-      value4 = value3;
+      result = value3;
     }
   }
-  return value4;
+  return result;
 }
 }   // namespace ns_TESQuest_GetLocAlias
 
@@ -5005,7 +4984,6 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     int href;
     int tmp3;
     Object5* value9;
-    unsigned int uiindex;
     BGSBaseAlias* value18;
     BGSBaseAlias* sub;
     Object3* result2;
@@ -5020,11 +4998,11 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     void* result11;
     void* result12;
     void* result13;
-    uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+    unsigned int uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (uiindex != -1)
     {
-        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]);
-        if ((((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]) != 0 && apRef != 0)
+        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[uiindex]);
+        if ((((void**)pAliasesA_pBuffer)[uiindex]) != 0 && apRef != 0)
         {
             sub = value18;
             result2 = sub->QType();
@@ -5553,22 +5531,21 @@ extern uint32_t TESQuest_IsFormReserved(uint64_t);
 bool TESQuest_CanRefBeAlias_SpecialRefData(SpecialRefData* aSpecialRefData,bool abAllowDead,bool abAllowDisabled,bool abAllowReserved,bool abAllowDestroyed)
 {
   char value1;
-  bool value2;
 
-  value2 = true;
-  if ((abAllowReserved == '\0') && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
+  bool value2 = true;
+  if (!abAllowReserved && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
     return false;
   }
-  if (abAllowDead == '\0') {
+  if (!abAllowDead) {
     value1 = BGSLocation_IsRefDead((uint64_t)(aSpecialRefData->RefData.iRefID));
     value2 = value1 == '\0';
   }
   if (value2) {
-    if (abAllowDisabled == '\0') {
+    if (!abAllowDisabled) {
       value1 = BGSLocation_IsRefDisabled((uint64_t)(aSpecialRefData->RefData.iRefID));
       value2 = value1 == '\0';
     }
-    if (value2 && (abAllowDestroyed == '\0')) {
+    if (value2 && !abAllowDestroyed) {
       value1 = BGSLocation_IsRefDestroyed((uint64_t)(aSpecialRefData->RefData.iRefID));
       return value1 == '\0';
     }
@@ -5644,6 +5621,8 @@ bool TESQuest_IsFormReserved(uint32_t auiFormID)
 
 // @f4 0x1405dbe80  shared/tesforms/character/TESQuest.cpp:2014
 namespace ns_TESQuest_ReleaseAllReservedForms {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1405dbe80
 
 template <class K> struct BSTScatterTableDefaultHashPolicy {};
@@ -5981,9 +5960,13 @@ namespace ns_TESQuest_GetAliasTestCharacter {
 class TESObjectREFR;
 
 extern __declspec(thread) int32_t etMemContextS;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern TESObjectREFR* TESQuest_pAliasTestCharacter;
 extern uint32_t TESQuest_hAliasTestCharacter;
 
+void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
+void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 TESObjectREFR* Actor_ctor(void* memory, bool flag);
 void TESForm_SetTemporary(TESObjectREFR* form);
 uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* outHandle);
@@ -6006,7 +5989,11 @@ struct MemoryContextScope
 
 inline void* AllocateAlignedMemory(uint64_t size, uint32_t alignment)
 {
-    return MemoryManager::Instance().Allocate(size, alignment, true);
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, true);
 }
 
 class TESQuest
@@ -6362,34 +6349,36 @@ extern uint64_t BGSQuestInstanceText_GetJournalText(uint64_t, uint64_t, uint64_t
 void TESQuest_GetJournalTextForInstance(int64_t self,uint64_t arOutString,unsigned int auiInstance)
 {
   int *instanceDataA_pBuffer;
-  int *value2;
-  uint32_t index;
   int64_t index2;
 
-  value2 = (int *)0x0;
-  index = 0;
+  int *value2 = nullptr;
+  uint32_t index = 0;
   if (((fields::TESQuest *)self)->InstanceDataA_iSize != 0) {
     index2 = 0;
     do {
-      if (value2 != (int *)0x0) goto finish;
+      if (value2 != nullptr) goto finish;
       instanceDataA_pBuffer = *(int **)(index2 + *(int64_t *)&((fields::TESQuest *)self)->InstanceDataA_pBuffer);
-      if ((instanceDataA_pBuffer != (int *)0x0) && (*instanceDataA_pBuffer == auiInstance)) {
+      if ((instanceDataA_pBuffer != nullptr) && (*instanceDataA_pBuffer == auiInstance)) {
         value2 = instanceDataA_pBuffer;
       }
-      index = index + 1;
-      index2 = index2 + 8;
+      ++index;
+      index2 += 8;
     } while (index < ((fields::TESQuest *)self)->InstanceDataA_iSize);
-    if (value2 != (int *)0x0) {
+    if (value2 != nullptr) {
 finish:
-      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), (uint64_t)(arOutString));
+      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), arOutString);
     }
   }
-  return;
 }
 }   // namespace ns_TESQuest_GetJournalTextForInstance
 
 // @f4 0x1405dd850  shared/tesforms/character/TESQuest.cpp:7788
 namespace ns_TESQuest_GetJournalTextForStageItem {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 // A text buffer: its characters, length and capacity.
 struct DD850Text {
     char* data;          // 00
@@ -6417,7 +6406,10 @@ struct DD850Text {
                 *reinterpret_cast<uint32_t*>(&length) = 0;
             }
             if (old != data && old) {
-                MemoryManager::Instance().Deallocate(old, false);
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                MemoryManager_Instance_cbuffer.Deallocate(old, false);
             }
         }
     }
@@ -6627,6 +6619,8 @@ bool TESQuest::GetAllMatchingInfos(DIALOGUE_TYPE aeType, DIALOGUE_SUBTYPE aeSubt
 
 // @f4 0x1405ddba0  shared/tesforms/character/TESQuest.cpp:7171
 namespace ns_TESQuest_GetAllMatchingInfos_GetAllMatchingInfosFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1405ddba0
 
 namespace BSContainer
@@ -6932,6 +6926,8 @@ void TESQuest::LoadAllChildDataFromFile(TESFile* apFile, BSScrapArray<TESForm*>&
 
 // @f4 0x1405df8a0  shared/tesforms/character/TESQuest.cpp:7240
 namespace ns_TESQuest_AddTopic {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -7259,6 +7255,8 @@ void TESQuest::AddTopic(TESTopic* apTopic)
 
 // @f4 0x1405dfa80  shared/tesforms/character/TESQuest.cpp:7323
 namespace ns_TESQuest_RemoveTopic {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -7539,6 +7537,8 @@ void TESQuest::RemoveTopic(TESTopic* apTopic)
 
 // @f4 0x1405dfbe0  shared/tesforms/character/TESQuest.cpp:7355
 namespace ns_TESQuest_AddBranch {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -7871,12 +7871,13 @@ void TESQuest::RemoveBranch(int32_t aeType, BGSDialogueBranch* key)
         previous = entry;
         entry = entry->next;
     } while (entry != map->sentinel);
-    return;
 }
 }   // namespace ns_TESQuest_RemoveBranch
 
 // @f4 0x1405dfe60  shared/tesforms/character/TESQuest.cpp:7385
 namespace ns_TESQuest_GetTopicArray {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -9462,6 +9463,11 @@ int TESQuest_ClearAllSaidOnceInfosFunctor_operator_call(void* apArg1, void* apTo
 // @f4 0x1405e2d30  shared/tesforms/character/TESQuest.cpp:7671
 namespace ns_TESQuest_ClearArraysFunctor_operator_call {
 
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 void BSTArrayHeapAllocator_Deallocate(void* allocator) throw();   // frees an array's heap buffer
 void BSTArrayBase_dtor(uint32_t* size) throw();    // the array base's destructor
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();   // the heap allocator's destructor
@@ -9536,7 +9542,10 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, BGSDialogueBran
         delete apBranch;
         if (apArray) {
             apArray->~E2D30List();
-            MemoryManager::Instance().Deallocate(apArray, false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Instance_cbuffer.Deallocate(apArray, false);
         }
     }
     return BSContainer::Continue;
@@ -9723,7 +9732,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -9744,7 +9752,7 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 plink = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = plink;
@@ -9765,7 +9773,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -9786,7 +9793,7 @@ unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10347,8 +10354,8 @@ uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
     if (apAlias == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
-    if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
+    if ((static_cast<uint8_t>((flags >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
@@ -10513,22 +10520,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_7d47fbdd_operator_call(void*, TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_operator_call
 
 // @f4 0x1405e4440  shared/tesforms/character/TESQuest.cpp:6516
 namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
 
 unsigned int TESQuest_lambda_7d47fbdd_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_7d47fbdd_helper_func_cdecl
@@ -10549,22 +10554,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_47d8dd0d_operator_call(void*, BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_operator_call
 
 // @f4 0x1405e44b0  shared/tesforms/character/TESQuest.cpp:6523
 namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
 
 unsigned int TESQuest_lambda_47d8dd0d_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_47d8dd0d_helper_func_cdecl
@@ -10585,22 +10588,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_58211eaf_operator_call(void*, TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_operator_call
 
 // @f4 0x1405e4520  shared/tesforms/character/TESQuest.cpp:6580
 namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, TESTopicInfo*);
 
 unsigned int TESQuest_lambda_58211eaf_helper_func_cdecl(TESTopicInfo* apInfo)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apInfo);
-	apInfo->iFormFlags = apInfo->iFormFlags & 0xffdfffff;
+	apInfo->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_58211eaf_helper_func_cdecl
@@ -10621,22 +10622,20 @@ void BGSSaveLoadGame_LoadForm(unsigned __int64);
 unsigned int TESQuest_lambda_64fa20a5_operator_call(void*, BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_operator_call
 
 // @f4 0x1405e4590  shared/tesforms/character/TESQuest.cpp:6587
 namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl {
-
-
 extern unsigned __int64 pSaveLoadGame;
 void BGSSaveLoadGame_LoadForm(unsigned __int64, BGSScene*);
 
 unsigned int TESQuest_lambda_64fa20a5_helper_func_cdecl(BGSScene* apScene)
 {
 	BGSSaveLoadGame_LoadForm(pSaveLoadGame, apScene);
-	apScene->iFormFlags = apScene->iFormFlags & 0xffdfffff;
+	apScene->iFormFlags &= 0xffdfffff;
 	return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_lambda_64fa20a5_helper_func_cdecl
@@ -10728,7 +10727,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -10749,7 +10747,7 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10770,7 +10768,6 @@ class BGSBaseAlias;
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -10791,7 +10788,7 @@ unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(BGSBaseAlias* apAlias)
 {
 	if (apAlias)
 	{
-	if (((unsigned char)(apAlias->uiFlags >> 0x14) & 1))
+	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
 	unsigned __int64 v0 = r0;
@@ -10819,8 +10816,8 @@ uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, BGSScene* apScene
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -10851,8 +10848,8 @@ uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(BGSScene* apScene)
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -11091,18 +11088,18 @@ uint32_t TESQuest_lambda_2b5bf754_operator_call(lambda_2b5bf754* self, layout::B
     const uint32_t value271 = arNewData->Second;
     SpecialRefData* value301 = self->tempdata;
     value301->RefData.iRefID = value271;
-    FindUnloadedSpecialRefsForRefTypeVisitor* value371 = self->aVisitor;
+    FindUnloadedSpecialRefsForRefTypeVisitor* visitor = self->aVisitor;
     SpecialRefData* value411 = self->tempdata;
-    const BGSLocationRefType* value441 = value371->pRefType;
+    const BGSLocationRefType* value441 = visitor->pRefType;
     BGSLocationRefType* value481 = value411->pType;
-    if (!(value481 != value441)) {
-        const uint8_t value531 = value371->bAllowDestroyed;
-        const uint8_t value571 = value371->bAllowReserved;
-        const uint8_t value621 = value371->bAllowDisabled;
-        const uint8_t value671 = value371->bAllowDead;
-        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(value671), static_cast<uint32_t>(value621), static_cast<uint32_t>(value571), static_cast<uint8_t>(static_cast<uint32_t>(value531)));
-        if (!(static_cast<uint8_t>(callResult781) == 0)) {
-            BSTArray_SpecialRefData* value871 = value371->pGoodDataArray;
+    if (value481 == value441) {
+        const uint8_t allowDestroyed = visitor->bAllowDestroyed;
+        const uint8_t allowReserved = visitor->bAllowReserved;
+        const uint8_t allowDisabled = visitor->bAllowDisabled;
+        const uint8_t allowDead = visitor->bAllowDead;
+        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(allowDead), static_cast<uint32_t>(allowDisabled), static_cast<uint32_t>(allowReserved), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
+        if (static_cast<uint8_t>(callResult781) != 0) {
+            BSTArray_SpecialRefData* value871 = visitor->pGoodDataArray;
             BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value871, value411);
         }
     }
@@ -11485,7 +11482,6 @@ void TESQuest_lambda_662347f5_operator_call(uint64_t self, uint64_t arData)
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     reinterpret_cast<HelperCallback_48>(value9)(value8, value7, callResult1);
-    return;
 }
 }   // namespace ns_TESQuest_lambda_662347f5_operator_call
 
@@ -12053,7 +12049,12 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
 void BGSQuestInstanceText_dtor(Element* element);
+void MemoryManager_UpdateInitState(char* heap, int* state);
+void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12061,7 +12062,9 @@ void ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(ElementList* arArray,
     for (Element* element : *arArray) {
         if (element) {
             BGSQuestInstanceText_dtor(element);
-            MemoryManager::Instance().Deallocate(element, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12084,7 +12087,12 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
 void BGSQuestObjective_dtor(Element* element);
+void MemoryManager_UpdateInitState(char* heap, int* state);
+void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12092,7 +12100,9 @@ void ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(ElementList* arArray, bo
     for (Element* element : *arArray) {
         if (element) {
             BGSQuestObjective_dtor(element);
-            MemoryManager::Instance().Deallocate(element, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12115,7 +12125,12 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+
 void TESQuestStage_dtor(Element* element);
+void MemoryManager_UpdateInitState(char* heap, int* state);
+void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_TESQuestStage_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12123,7 +12138,9 @@ void ClearArray_TESQuestStage_BSTArrayHeapAllocator(ElementList* arArray, bool a
     for (Element* element : *arArray) {
         if (element) {
             TESQuestStage_dtor(element);
-            MemoryManager::Instance().Deallocate(element, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12333,203 +12350,16 @@ void Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_BGSScene
 
 // @f4 0x1405e6210  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_BGSLocation_ptr
-{
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* previous = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->Value;
-                    BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* pfree = pentry->pNext;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->pNext = table->pTerminator;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSLocation_AlwaysMatchExtractValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, BGSLocation*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, BGSLocation*>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, BGSLocation*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x1405e62e0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch {
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterTableEntry* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, ScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* arKey, uint64_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        ScatterTableEntry* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* previous = 0;
-            do {
-                if (pentry->key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->value;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->next = table->pTerminator;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSDialogueBranch
+template bool BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, BGSDialogueBranch* const&, BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x1405e63c0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor {
-struct BSTScatterTableEntry_unsigned_int_unsigned_int
-{
-    uint32_t Key;
-    BSTScatterTableEntry_unsigned_int_unsigned_int* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry_unsigned_int_unsigned_int* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_unsigned_int* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_unsigned_int* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_unsigned_int_unsigned_int* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry_unsigned_int_unsigned_int* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTScatterTableDefaultKVStorage_AlwaysMatchFunctor
+template bool BSTDefaultScatterTable<unsigned int, unsigned int>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, unsigned int>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, unsigned int>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x1405e6480  bscore/BSTScatterTable.h:606
-// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_TESQuest_ptr_TESFile_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry64* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    ScatterTableEntry64* pfree = pentry->next;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->next = table->sentinel;
-                        }
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
-                        pfree->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableEntry*, unsigned int, const TESQuest* const&, BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x1405e6760  bscore/BSTArray.inl:1352
 // Copy constructor of the 24-byte tail member (placeholder, callee of this function).
@@ -13145,6 +12975,20 @@ template unsigned int FindFirstGreaterEqualSorted<BGSQuestObjective*, QuestObjec
 
 // @f4 0x1405e7280  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_SharedConditionCache {
+class MemoryManager {
+public:
+    void Deallocate(void* memory, bool aligned);
+
+protected:
+    static void UpdateInitState(char* manager, uint32_t* state);
+
+    template <class T>
+    friend struct HeapObject;
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -13153,7 +12997,9 @@ template <class T>
 struct HeapObject {
     static void operator delete(void* memory)
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
     }
 };
 
@@ -13233,6 +13079,18 @@ namespace ns_BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+
+static inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
 class Item;
 
 void BGSQuestInstanceText_dtor(Item* item);
@@ -13254,7 +13112,7 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* it
         if (item)
         {
             BGSQuestInstanceText_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            GetMemoryManager().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -13263,6 +13121,11 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* it
 
 // @f4 0x1405e7410  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSQuestObjective {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+
 // Stand-in for the element type; its destructor is BGSQuestObjective_dtor.
 class Element_BGSQuestObjective_dtor
 {
@@ -13271,7 +13134,9 @@ public:
 
     static void operator delete(void* memory)
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
     }
 
     char data[8];
@@ -13308,6 +13173,18 @@ namespace ns_BSTArray_ForEach_TESQuestStage {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+
+static inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
 class Item;
 
 void TESQuestStage_dtor(Item* item);
@@ -13329,7 +13206,7 @@ uint32_t BSTArray_ForEach_TESQuestStage(ItemArray* items)
         if (item)
         {
             TESQuestStage_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            GetMemoryManager().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -14567,8 +14444,8 @@ int BSTArray_ForEach_lambda_efb4f767(BSTArray* apArg1, Object4* functor)
                 Object5* value9 = (Object5*)tmp;
                 TESQuest_lambda_eee2d8e3_operator_call(functor->reserver, tmp->m14);
                 NiRefObject* sub = (NiRefObject*)&value9->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -16333,7 +16210,26 @@ void FormRegistry::TESDataHandler_ForEachFormOfType_LocationUnloadedUniqueActorF
 
 // @f4 0x1405e9650  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2c04837f {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+    void Deallocate(void* memory, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -16569,6 +16465,7 @@ void DialogueBranchTable::ForEachImpl(const UnloadTopicInfos& aFunctor) const
 
 // @f4 0x1405e99e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_5b4d7653 {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 
 class BGSSaveGameBuffer
 {
@@ -16693,7 +16590,26 @@ template void BSTScatterTableBase<LocationTraits>::ForEachImpl(const lambda_5b4d
 
 // @f4 0x1405e9c20  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfce8604 {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+    void Deallocate(void* memory, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -16806,6 +16722,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_cfce8604<SaveCo
 
 // @f4 0x1405e9d10  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ClearAllSaidOnceInfosFunctor {
+struct BSTScatterTableDefaultKVStorage {};
 
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -16986,6 +16903,7 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 
 // @f4 0x1405e9df0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
+struct BSTScatterTableDefaultKVStorage {};
 
 // src: RTTI
 class TESFullName {
@@ -17166,6 +17084,14 @@ void BSTScatterTableBase<BranchTopicTraits>::ForEachImpl(
 
 // @f4 0x1405e9ee0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsKeywordDialogueFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSContainer
 {
     enum ForEachResult
@@ -17367,6 +17293,7 @@ template void BSTScatterTableBase<BSTScatterTableTraits<BGSDialogueBranch*, BSTA
 
 // @f4 0x1405e9fe0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_GetAllMatchingInfosFunctor {
+struct BSTScatterTableDefaultKVStorage {};
 // BSTScatterTableBase<..BGSDialogueBranch*, BSTArray<TESTopic*>*..>::ForEachImpl<TESQuest::ForEachTopicFunctor<TESQuest::GetAllMatchingInfosFunctor>>
 // src: PC_PDB_2019 0x1405e9fe0
 
@@ -17997,21 +17924,21 @@ struct ForEachReferenceFunc {
 struct TES {
     char pad[0x18];
     GridCellArray* pGridCellA;
-    int ForEachLoadedCell(ForEachReferenceFunc& arFunc);
+    int ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell);
 };
 
 extern "C" void* tes;
-extern "C" int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(void* apGrid, ForEachReferenceFunc& arFunc);
+extern "C" int GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(void* apGrid, ForEachReferenceFunc& arFunc, TESObjectCELL*);
 extern "C" TESObjectCELL* TES_GetSkyCell(const TES* apTES);
 extern "C" int TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(TESObjectCELL* apCell, ForEachReferenceFunc aFunc);
 
-int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc) {
+int TES::ForEachLoadedCell(ForEachReferenceFunc& arFunc, TESObjectCELL* apStartCell) {
     int result;
     TESObjectCELL* pInterior = *(TESObjectCELL**)((char*)tes + 0x58);
     if (pInterior) {
         result = TESObjectCELL_ForEachReference_CheckRefAgainstConditionsFunc(pInterior, arFunc);
     } else {
-        result = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(pGridCellA, arFunc);
+        result = GridCellArray_ForEachAttachedCell_CheckRefAgainstConditionsFunc(pGridCellA, arFunc, apStartCell);
         if (result == 1) {
             TESObjectCELL* pskyCell = TES_GetSkyCell(this);
             if (pskyCell && pskyCell->cCellState == TESObjectCELL::CS_ATTACHED)
@@ -18429,8 +18356,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
     SpecialRefData tempdata;
     StackObj48 tmp3;
     eres = BSContainer::Continue;
-    int value;
-    value = SpecialRefsA_iSize;
+    int value = SpecialRefsA_iSize;
     if (value != 0)
     {
         unsigned __int64 cur = (unsigned int)value;
@@ -18450,7 +18376,7 @@ int BGSLocation::ForEachSpecialRef(FindUnloadedSpecialRefsForRefTypeVisitor* aVi
             }
             eres = BSContainer::Continue;
             cur2 = 0x18 + cur2;
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
     tempdata.pType = 0;
@@ -18518,6 +18444,14 @@ void TESQuest::ForEachTopicArray(void* functor)
 
 // @f4 0x1405eacb0  shared/tesforms/character/TESQuest.h:997
 namespace ns_TESQuest_ForEachTopicArray_ContainsDialogueOfSubtypeFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESFile;
 class TESGlobal;
 
@@ -18814,6 +18748,14 @@ void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<ContainsKeywordDi
 
 // @f4 0x1405eae60  shared/tesforms/character/TESQuest.h:997
 namespace ns_TESQuest_ForEachTopicArray_HasGreetingsFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1405eae60
 
 namespace BSContainer
@@ -18927,6 +18869,14 @@ template void TESQuest::ForEachTopicArray<TESQuest::ForEachTopicFunctor<TESQuest
 
 // @f4 0x1405eaf20  shared/tesforms/character/TESQuest.h:997
 namespace ns_TESQuest_ForEachTopicArray_HasHellosFunctor {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1405eaf20
 
 namespace BSContainer
@@ -19174,152 +19124,16 @@ void BGSLocation::ForEachUniqueNPC(void* aVisitor)
 }   // namespace ns_BGSLocation_ForEachUniqueNPC_FindUnloadedUniqueNPCRefsForAliasVisitor
 
 // @f4 0x1405eb510  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_TESQuest {
-struct BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_TESQuest(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESQuest
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSBaseAlias const*, unsigned int>::TableEntry*, unsigned int, const BGSBaseAlias* const&, unsigned int&) const;
 
 // @f4 0x1405eb580  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest {
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct BSTScatterTableEntry {
-    void* Key;        // 0x00
-    void* Value;      // 0x08
-    BSTScatterTableEntry* pNext;  // 0x10
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;       // 0x00
-    uint32_t uiSize; // 0x04
-    uint32_t uiFree;       // 0x08
-    uint32_t uiLastFree;       // 0x0c
-    BSTScatterTableEntry* pTerminator;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, void** aKey, void** aValue)
-{
-    BSTScatterTableEntry* found = 0;
-    if (apTable != 0) {
-        BSTScatterTableEntry* entry = &apTable[(table->uiSize - 1) & auiHashValue];
-        if (entry != 0 && entry->pNext != 0) {
-            void* wanted = *aKey;
-            do {
-                if (entry->Key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *aValue = found->Value;
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSDialogueBranch_BSTArray_TESQuest
+template bool BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, BGSDialogueBranch* const&, BSTArray<TESTopic*, BSTArrayHeapAllocator>*&) const;
 
 // @f4 0x1405eb5f0  bscore/BSTScatterTable.h:342
-struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* pNext;
-};
-
-struct BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Table {
-    uint32_t reserved;
-    uint32_t uiSize;
-    uint64_t pad;
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* pTerminator;
-};
-
-// Looks the key up in its hash chain and copies the found value to the output; false when absent.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest(BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Table* table, BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* entries, uint32_t hash, const uint64_t* key, uint64_t* value)
-{
-    BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* result = 0;
-    if (entries) {
-        BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_TESFile_TESQuest_Entry* entry = &entries[(table->uiSize - 1) & hash];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *key) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    bool found = result != 0;
-    if (found) {
-        *value = result->Value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableEntry*, unsigned int, const TESQuest* const&, TESFile*&) const;
 
 // @f4 0x1405eb660  bscore/BSTScatterTable.h:342
-
-struct HashTableHeader
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* entries, unsigned int hash, const unsigned long long* key)
-{
-    HashEntry* found = 0;
-    if (entries) {
-        HashEntry* entry = &entries[hash & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *key) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
+template bool BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableEntry*, unsigned int, const TESQuest* const&, BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x1405eb6f0  bscore/bstbtree.h:531
 namespace ns_BSTBTreePolicy_InsertEntry_TESQuest_PreviousValueInvokedDetect {
@@ -19811,66 +19625,10 @@ bool IsInArray_BGSInstancedQuestObjective(BSTArray_BGSInstancedQuestObjective* a
 }   // namespace ns_IsInArray_BGSInstancedQuestObjective
 
 // @f4 0x1405ec010  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSDialogueBranch {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_BGSDialogueBranch(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSDialogueBranch
+template void BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableBase::KillTable(void (&)(BGSDialogueBranch* const&, BSTArray<TESTopic*, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x1405ec0d0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TESQuest_TESFile {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_TESQuest_TESFile(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESQuest_TESFile
+template void BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableBase::KillTable(void (&)(const TESQuest* const&, TESFile* const&), bool);
 
 // @f4 0x1405ec190  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator {
@@ -19962,8 +19720,8 @@ uint64_t RandomElement(layout::BSTArray_BSPointerHandle_TESObjectREFR* arArray)
 {
     const uint32_t value1 = arArray->iSize;
     const uint64_t callResult1 = BSRandom_UnsignedInt_uint(value1);
-    const uint64_t value3 = reinterpret_cast<uint64_t>(arArray->pBuffer);
-    return value3 + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arArray->pBuffer);
+    return buffer + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
 }
 
 // @f4 0x1405ec330  bscore/bstarrayalg.h:409
@@ -20103,93 +19861,16 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TES
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor
 
 // @f4 0x1405ec580  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSBaseAlias_BSTArray(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableEntry*, unsigned int, const BGSBaseAlias* const&, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405ec6f0  bscore/BSTScatterTable.h:438
-
-
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESQuest_TESFile(HashTable* table, HashEntry* entries);
-
-
 inline void Fill(HashEntry* entry, HashEntry* next, const uint64_t* key, const uintptr_t* value)
 {
     entry->key = *key;
     entry->value = *value;
     entry->next = next;
 }
-
 bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashTable* table, HashEntry* entries, uint32_t hash, const uint64_t* key, const uintptr_t* value)
 {
     bool inserted = false;
@@ -20234,6 +19915,7 @@ bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(HashT
     }
     return inserted;
 }
+template bool BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::SetAt(BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableEntry*, unsigned int, const TESQuest* const&, TESFile* const&, BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405ec870  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor {
@@ -20246,83 +19928,13 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor(void* first, void
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_TESQuest_NoOpFunctor
 
 // @f4 0x1405ec890  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel {
-// Scatter table insert: hashes the key with CRC32, then keeps growing the table until the insert at that hash
-// succeeds.
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& a_hash, uint64_t a_key, uint32_t a_seed);
-
-struct KeyHash
-{
-	uint32_t operator()(uint64_t a_key) const
-	{
-		uint32_t hash;
-		BSCRC32_GenerateCRC_uint64(hash, a_key, 0);
-		return hash;
-	}
-};
-
-struct HashTableEntry
-{
-	uint64_t Key;  // 00
-};
-
-struct HashTable
-{
-	bool BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(HashTableEntry* a_entries, uint32_t a_hash, const uint64_t& a_key,
-		const void* a_value, const void* a_extra);
-	void BSTScatterTableBase_Rehash_BGSDialogueBranch();
-	void BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel(const uint64_t& a_key, const void* a_value, const void* a_extra);
-
-	uint64_t m_flags;                     // 00
-	uint32_t capacity;                  // 08
-	uint32_t freeCount;                 // 0C
-	uint32_t freeOffset;                // 10
-	uint32_t unk14;                     // 14
-	HashTableEntry* sentinel;  // 18
-	HashTableEntry* entries;   // 20
-};
-
-void HashTable::BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel(const uint64_t& aKey, const void* aValue, const void* arPreviousValue)
-{
-	uint32_t hash = KeyHash()(aKey);
-	while (!BSTScatterTableKernel_SetAt_BGSDialogueBranch_BSTArray_TESTopic_NoOpPreviousValueFunctor(entries, hash, aKey, aValue, arPreviousValue))
-		BSTScatterTableBase_Rehash_BGSDialogueBranch();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSDialogueBranch_BSTArray_TESTopic_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableBase::SetAtImpl(BGSDialogueBranch* const&, BSTArray<TESTopic*, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<BGSDialogueBranch*, BSTArray<TESTopic*, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405ec920  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSBaseAlias_BSTArray(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSBaseAlias_BSTArray_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSBaseAlias_BSTArray(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSBaseAlias_BSTArray_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableBase::SetAtImpl(const BGSBaseAlias* const&, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>* const&, BSTDefaultScatterTable<BGSBaseAlias const*, BSTArray<BGSBaseAlias*, BSTArrayHeapAllocator>*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405ec9b0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel {
-extern bool BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(void* table, void* entries, uint32_t hash, const uint64_t* key, void* v1, void* v2);
-extern void BSTScatterTableBase_Rehash_TESQuest_TESFile(void* table);
-
-void BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel(void* table, const uint64_t* aKey, void* aValue, void* arPreviousValue)
-{
-    uint8_t* base = static_cast<uint8_t*>(table);
-    uint32_t hash = static_cast<uint32_t>(*aKey >> 3);
-    while (!BSTScatterTableKernel_SetAt_TESQuest_TESFile_NoOpPreviousValueFunctor(table, *reinterpret_cast<void**>(base + 0x20), hash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TESQuest_TESFile(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESQuest_TESFile_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableBase::SetAtImpl(const TESQuest* const&, TESFile* const&, BSTDefaultScatterTable<TESQuest const*, TESFile*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405eca50  bscore/bstarrayalg.inl:336
 class SortedArray;
@@ -21713,32 +21325,4 @@ BlockPool* BlockPool::BSTHashMapBase_ctor_BSPointerHandle_TESQuest(unsigned int 
 }   // namespace ns_BSTHashMapBase_ctor_BSPointerHandle_TESQuest
 
 // @f4 0x1405edaf0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BGSRefAlias_BSTObjectArenaScrapAlloc_128_ctor
+template BSTObjectArena<BGSRefAlias*, BSTObjectArenaScrapAlloc, 128>::BSTObjectArena();

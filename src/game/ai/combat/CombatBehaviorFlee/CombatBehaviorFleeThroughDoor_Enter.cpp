@@ -206,8 +206,7 @@ template <class T> struct DoorArena {
   T *pCurrAddPos, *pCurrHeadPos;
   unsigned Size;
   DoorArena() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~DoorArena() { BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop(); }
-  void BSTObjectArena_TESObjectREFR_BSTObjectArenaScrapAlloc_32_dtor_Workshop();
+  ~DoorArena();
   Iterator end() const {
     T *limit = pCurrAddPos;
     if (pCurr && limit >= pCurr->cBuffer + 32 && pCurr->pNext)

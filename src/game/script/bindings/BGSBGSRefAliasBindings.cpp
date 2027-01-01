@@ -56,7 +56,7 @@ bool BGSBGSRefAliasBindings_lambda_3763db3e_operator_call(void*** self, void** o
 
 // @f4 0x1413b1930  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -67,7 +67,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, Closable21e* apAlias)
+int BGSBGSRefAliasBindings_lambda_c7d8e5cc_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -116,8 +116,8 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
     uint64_t l18[2];
     uint64_t h20[1];
     uint64_t handle;
-    if ((arg1 != (uint64_t)0)) {
-        if (((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if (arg1 != (uint64_t)0) {
+        if ((uint8_t)((uint8_t)(((fields::BGSRefAlias *)apSelf)->uiFlags >> (uint8_t)0x16) & (uint8_t)0x1) != (uint8_t)0x0) {
             handle = TESObjectREFR_GetHandle(arg1, ((uint8_t*)h20));
             BGSRefAlias_ApplyToRef(apSelf, handle, 0);
             return;
@@ -127,7 +127,7 @@ void GameScript_mem_ReferenceAlias_ApplyToRef(uint64_t apVM, uint32_t auiStackID
         }
     } else {
         BSScript_ICachedErrorMessage_ctor(((uint8_t*)l28));
-        *(uint64_t*)(l28) = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
+        *l28 = (uint64_t)BSScript_Internal_CachedErrorMessageImpl_char_vftable;
         *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)"Cannot apply alias to None reference";
         BSFixedString_ctor(((uint8_t*)l18));
         ((BSScript::IVirtualMachine *)apVM)->PostCachedErrorToLogger(*(const BSScript::ICachedErrorMessage *)l28, auiStackID, (BSScript::ErrorLogger::Severity)2);
@@ -242,13 +242,13 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
-    if (!(arg1 == 0)) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
-        if (!(value1 == 0)) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
-            if (!((value2 & 1) == 0)) {
+    if (arg1 != 0) {
+        const uint64_t owningQuest = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
+        if (owningQuest != 0) {
+            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(owningQuest + 0xf4);
+            if ((value2 & 1) != 0) {
                 const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
-                return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
+                return TESQuest_ForceRefIntoAlias(owningQuest, value3, arg1);
             }
             const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
             return callResult1;
@@ -1364,7 +1364,7 @@ void init_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings()
 
 // @f4 0x142ad7a50  bsscript/bsscriptconstants.h:42
 // Dynamic initializer: builds a global fixed string from "" and schedules its release at exit.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'BSScript::Constants::sEmptyStateNameC'. src: reasoned name: a placeholder.
 
 extern uint8_t sEmptyStateNameC_BGSBGSRefAliasBindings[];
 
@@ -1453,7 +1453,7 @@ struct RecordSlot {
 // src: global handle table at 0x1438cd038 (2^21 slots of 16 bytes).
 extern "C" RecordSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[];
 
-// src: reasoned name - sweeps the global handle table, dropping one use per live record and notifying on 1024-use boundaries.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name - sweeps the global handle table, dropping one use per live record and notifying on 1024-use boundaries.
 void ReleaseAllHandleRecords()
 {
     int i = 0x1fffff;
@@ -1471,7 +1471,7 @@ void ReleaseAllHandleRecords()
 
 // @f4 0x142bf8e40
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1481,7 +1481,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefAliasBindings() { BSFix
 
 // @f4 0x142bf8e50
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1491,7 +1491,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings() { BSFix
 
 // @f4 0x142bf8e60
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1500,7 +1500,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefAliasBindings
 
 // @f4 0x142bf8e70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1509,7 +1509,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefAliasBindings() { BSFixed
 
 // @f4 0x142bf8e80
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1519,7 +1519,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefAliasBindin
 
 // @f4 0x142bf8e90
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSRefAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSRefAliasBindings;
 void BSFixedString_dtor(void *object);

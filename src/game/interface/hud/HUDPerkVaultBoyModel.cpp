@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -97,11 +98,9 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
 {
     uint8_t* zero = 0;
     void* vftable = HUDPerkVaultBoyModel_vftable;
-    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena;
-    void* eventSource;
 
     self->vftable = vftable;
-    arena = &self->DisplayDataA;
+    BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* arena = &self->DisplayDataA;
     arena->pHead = zero;
     arena->ppTail = arena;
     arena->pCurr = zero;
@@ -118,7 +117,7 @@ HUDPerkVaultBoyModel* HUDPerkVaultBoyModel_ctor(HUDPerkVaultBoyModel* self)
     self->CooldownTimer.IsActive = (uint8_t)zero;
     (&self->DataLock.m0)[0] = (uint32_t)zero;
     (&self->DataLock.m4)[0] = (uint32_t)zero;
-    eventSource = (void*)self->DataLock.both;
+    void* eventSource = (void*)self->DataLock.both;
     eventSource = BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
     if (!eventSource)
     {
@@ -4108,14 +4107,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDPerkVaultBoySwfDisplayEvent;
 class BSTEventSource_HUDPerkVaultBoySwfDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDPerkVaultBoySwfDisplayEvent* event, BSTEventSource_HUDPerkVaultBoySwfDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4128,12 +4127,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const HUDPerkVaultBoySwfDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDPerkVaultBoySwfDisplayEvent::BSTEventSource_HUDPerkVaultBoySwfDisplayEvent_Notify(const HUDPerkVaultBoySwfDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4817,84 +4816,10 @@ template void BSTArray<BSTEventSink<ShowingDialogueSpeechChallengeAnim>*, BSTArr
 template void BSTArray<BSTEventSink<ShowingVATSCritAnim>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140a80b40  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_Page {
-    char cBuffer[0x300];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory) {
-    BSTObjectArena_Page* h = q->pHead;
-    BSTObjectArena_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_HUDPerkVaultBoyData
+template void BSTObjectArena<HUDPerkVaultBoyData, BSTObjectArenaHeapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140a80bc0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve {
-extern "C" void* BSTObjectArenaHeapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x300];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x300) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaHeapAlloc_Allocate(q, 0x308);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x18;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAlloc_32_Reserve
+template void* BSTObjectArena<HUDPerkVaultBoyData, BSTObjectArenaHeapAlloc, 32>::Reserve();
 
 // @f4 0x140a80c50  bscore/BSTValueEvent.h:367
 namespace ns_BSTValueEventSource_HUDPerkVaultBoySwfDisplayEvent_SetValue {
@@ -5099,7 +5024,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a80500  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -5144,7 +5069,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDPerkVaultBoyModel()
 // @f4 0x142bca800
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5158,7 +5083,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bca860
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaultBoyModel()
 {
@@ -5166,7 +5091,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDPerkVaul
 
 // @f4 0x142bca870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDPerkVaultBoyModel()
 {

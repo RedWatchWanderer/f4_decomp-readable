@@ -109,15 +109,13 @@ void SitWaitMenu_dtor(SitWaitMenu* apArg1)
         void* value7 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -146,8 +144,7 @@ void SitWaitMenu_OnMenuStackChanged(char* self)
     SitWaitMenu_UpdateSitWaitVisibility(self);
     uint8_t value4 = *((self + 0x61));
     if (value2 != value4) {
-        char* value5 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_SetInputContext(value5, UserEvents::ICI_SITWAIT, value4);
+        ControlMap_SetInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_SITWAIT, value4);
         uint8_t value7 = *((self + 0x61));
         uint32_t value8 = value7 != 0 ? 0x12 : 0x22;
         *reinterpret_cast<uint32_t*>((self + 0x68)) = value8;
@@ -628,7 +625,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct SitWaitMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SitWaitMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SitWaitMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -646,7 +643,7 @@ void *SitWaitMenu::SitWaitMenu_scalar_deleting_dtor(unsigned int flag)
 // @f4 0x1412b09b0  bsmenu/tmenufactory.h:49
 namespace ns_TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu {
 struct SitWaitMenu;
-struct MenuCreationContext;
+struct UIMessage;
 struct ScaleformHeap;
 
 struct HeapDispatch
@@ -663,7 +660,7 @@ struct ScaleformHeap
 extern __declspec(thread) int32_t etMemContextS;
 extern ScaleformHeap* Scaleform_Memory_pGlobalHeap;
 
-SitWaitMenu* SitWaitMenu_ctor(void* storage, const MenuCreationContext* context);
+SitWaitMenu* SitWaitMenu_ctor(void* storage, const UIMessage* context);
 
 struct AllocationContextScope
 {
@@ -681,7 +678,7 @@ struct AllocationContextScope
     }
 };
 
-SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const MenuCreationContext* arMessage)
+SitWaitMenu* TMenuFactory_SitWaitMenu_g_pSitWaitMenuNameA_CreateMenu(const UIMessage* arMessage)
 {
     AllocationContextScope scope;
     scope.Enter(0x42);
@@ -846,7 +843,7 @@ struct HandleTableEntry {
 
 extern HandleTableEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[0x200000];   // the handle table
 
-// src: reasoned name (exit-time destructor: releases every handle table slot, last to first)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (exit-time destructor: releases every handle table slot, last to first)
 void DestroyHandleTable()
 {
     int remaining = 0x200000 - 1;

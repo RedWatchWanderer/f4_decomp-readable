@@ -885,12 +885,12 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             }
             else
             {
-                PackageTarget* pTarget = pPack->pPackTarg;
+                PackageTarget* ppackTarg = pPack->pPackTarg;
                 ObjectRefHandle result;
-                const ObjectRefHandle& hPackTarget = *pTarget->GetTargReference(&result);
+                const ObjectRefHandle& hPackTarget = *ppackTarg->GetTargReference(&result);
                 NiPointer<TESObjectREFR> sppacktarget;
                 ObjectRefHandleManager::GetSmartPointer(hPackTarget, sppacktarget);
-                if (pTarget && sppacktarget && sppacktarget == sptarget)
+                if (ppackTarg && sppacktarget && sppacktarget == sptarget)
                     ProcessActivate_MiddleHigh(apActor, true);
                 else
                 {

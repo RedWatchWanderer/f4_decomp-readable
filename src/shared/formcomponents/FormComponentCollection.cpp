@@ -223,14 +223,14 @@ struct LinkedComponent
     virtual void Copy(LinkedComponent* source);
 };
 
-struct ComponentSlotSet
+struct FormComponentCollection
 {
     LinkedComponent* pFCArray[46];
-    void CopyAllComponents(ComponentSlotSet* source);
+    void CopyAllComponents(FormComponentCollection* source);
 };
 
 // description (ours): copies 46 optional component slots and relinks each to the destination root.
-void ComponentSlotSet::CopyAllComponents(ComponentSlotSet* apFCC)
+void FormComponentCollection::CopyAllComponents(FormComponentCollection* apFCC)
 {
     if (apFCC) {
         LinkedComponent** source = apFCC->pFCArray;

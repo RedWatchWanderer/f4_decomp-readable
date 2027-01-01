@@ -28,7 +28,7 @@ struct ClipPlane {
     return *this;
   }
 };
-struct ClipVolume {
+struct NiFrustumPlanes {
   ClipPlane m_akCullingPlanes[6];
   unsigned m_uiActivePlanes;
 };
@@ -47,13 +47,13 @@ static inline float edgeLength(__m128 difference) {
       _mm_and_ps(_mm_cmp_ps(DirectX_g_XMInfinity, length, _CMP_NEQ_UQ), length));
 }
 
-void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &aPlanes, const ClipVector *apFrustumCorners,
+void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, NiFrustumPlanes &aPlanes, const ClipVector *apFrustumCorners,
                    const unsigned *pHullSegmentIndices, unsigned auiHullIndexCount,
                    const ClipVector &arProjectionDir, const ClipVector &arCameraPosition,
                    unsigned auiMaxDepthIndex) {
   aPlanes.m_uiActivePlanes = NVAPI_INACTIVE;
   float fpsegmentlength[5];
-  unsigned shortest = 0;
+  unsigned uishortestsegment = 0;
   ClipPlane plane;
   unsigned i = 0;
   for (; i < auiHullIndexCount; ++i) {
@@ -61,21 +61,21 @@ void BSShadowDirectionalLight_ComputeCullingPlanesFromHull(void *, ClipVolume &a
     unsigned uiplane = i;
     float length =
         edgeLength(apFrustumCorners[pHullSegmentIndices[i]] - apFrustumCorners[pHullSegmentIndices[(i + 1) % auiHullIndexCount]]);
-    if (i > 4 && length > fpsegmentlength[shortest]) {
-      fpsegmentlength[shortest] = length;
-      uiplane = shortest;
-      shortest = 0;
+    if (i > 4 && length > fpsegmentlength[uishortestsegment]) {
+      fpsegmentlength[uishortestsegment] = length;
+      uiplane = uishortestsegment;
+      uishortestsegment = 0;
       for (unsigned uishortiter = 1; uishortiter < i; ++uishortiter) {
         if (uishortiter >= 5)
           break;
-        if (fpsegmentlength[uishortiter] < fpsegmentlength[shortest])
-          shortest = uishortiter;
+        if (fpsegmentlength[uishortiter] < fpsegmentlength[uishortestsegment])
+          uishortestsegment = uishortiter;
       }
     }
     if (uiplane < 5) {
       fpsegmentlength[uiplane] = length;
-      if (length < fpsegmentlength[shortest])
-        shortest = uiplane;
+      if (length < fpsegmentlength[uishortestsegment])
+        uishortestsegment = uiplane;
 
       aPlanes.m_akCullingPlanes[uiplane] =
           *NiPlane_ctor_NiPoint3_2(&plane, apFrustumCorners[pHullSegmentIndices[i]] + arCameraPosition,

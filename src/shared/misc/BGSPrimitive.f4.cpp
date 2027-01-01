@@ -153,8 +153,8 @@ BGSPrimitiveEllipsoid* BGSPrimitive_CreateEllipsoid(NiPoint3 const& aSize, NiCol
     float scale = 0.5f;
     size.x = aSize.x;
     size.z = aSize.z;
-    size.x = size.x * scale;
-    size.z = size.z * scale;
+    size.x *= scale;
+    size.z *= scale;
     size.y = aSize.y * scale;
 
     result->eType = 5;

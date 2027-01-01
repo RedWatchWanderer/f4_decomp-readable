@@ -174,6 +174,7 @@ unsigned int fieldac;
 Objects* objects;
  bool IsKindOf(const Type* want)const{for(const Type* t=GetType();t;t=t->base)if(t==want)return true;return false;}
 };
+
 struct BSPSysSimpleColorModifierCand {
 unsigned int field0;
 unsigned int field4;
@@ -190,160 +191,82 @@ unsigned int field2c;
 MyColorA m_kColor1,m_kColor2,m_kColor3;float m_fFadeInPercent,m_fFadeOutPercent,m_fColor1End,m_fColor2Start,m_fColor2End,m_fColor3Start;bool dirty;
  void BSPSysSimpleColorModifier_EnsureUniqueMaterials();bool BSPSysSimpleColorModifier_Update(float,NiPSysData*);
 };
+
 bool BSPSysSimpleColorModifierCand::BSPSysSimpleColorModifier_Update(float fTime, NiPSysData* pkData)
-
 {
-
-    unsigned short usNumParticlesTmp;
-
-    MyColorA* pparticleColors;
-
-    float fcolor2FadeDuration;
-
-    float fcolor1FadeDuration;
-
     unsigned short us;
-
     float fNormAge3;
-
     NiParticleInfo* pcurrentParticle;
-
     float kFLerp1;
-
     float fLerp4;
-
     float fFadeOutLerpA;
-
     float fFadeInLerp3;
-
     NiParticleInfo* pkParticleInfo3;
-
-    pparticleColors = pkData->m_pkParticleColors;
+    MyColorA* pparticleColors = pkData->m_pkParticleColors;
 
     if (!pparticleColors)
-
         return true;
-
     if(dirty){BSPSysSimpleColorModifier_EnsureUniqueMaterials();dirty=false;}
-    fcolor1FadeDuration = m_fColor2Start - m_fColor1End;
-
-    fcolor2FadeDuration = m_fColor3Start - m_fColor2End;
-
-    usNumParticlesTmp = pkData->m_usNumParticles;
-
+    float fcolor1FadeDuration = m_fColor2Start - m_fColor1End;
+    float fcolor2FadeDuration = m_fColor3Start - m_fColor2End;
+    unsigned short usNumParticlesTmp = pkData->m_usNumParticles;
     for (us = 0; us < usNumParticlesTmp; us++)
-
     {
-
         pkParticleInfo3 = pkData->m_pkParticleInfo;
-
         pcurrentParticle = &pkParticleInfo3[us];
-
         fNormAge3 = pcurrentParticle->m_fAge / pcurrentParticle->m_fLifeSpan;
-
         if (fcolor1FadeDuration != 0.0 && fNormAge3 < m_fColor2Start)
-
         {
-
             if (fNormAge3 < m_fColor1End)
-
             {
-
                 pparticleColors[us].r = m_kColor1.r;
-
                 pparticleColors[us].g = m_kColor1.g;
-
                 pparticleColors[us].b = m_kColor1.b;
-
             }
-
             else
-
             {
-
                 kFLerp1 = (fNormAge3 - m_fColor1End) / fcolor1FadeDuration;
-
                 pparticleColors[us].r = m_kColor1.r + (m_kColor2.r - m_kColor1.r) * kFLerp1;
-
                 pparticleColors[us].g = m_kColor1.g + (m_kColor2.g - m_kColor1.g) * kFLerp1;
-
                 pparticleColors[us].b = m_kColor1.b + (m_kColor2.b - m_kColor1.b) * kFLerp1;
-
             }
-
         }
-
         else if (fcolor2FadeDuration != 0.0 && fNormAge3 > m_fColor2End)
-
         {
-
             if (fNormAge3 > m_fColor3Start)
-
             {
-
                 pparticleColors[us].r = m_kColor3.r;
-
                 pparticleColors[us].g = m_kColor3.g;
-
                 pparticleColors[us].b = m_kColor3.b;
-
             }
-
             else
-
             {
-
                 fLerp4 = (fNormAge3 - m_fColor2End) / fcolor2FadeDuration;
-
                 pparticleColors[us].r = m_kColor2.r + (m_kColor3.r - m_kColor2.r) * fLerp4;
-
                 pparticleColors[us].g = m_kColor2.g + (m_kColor3.g - m_kColor2.g) * fLerp4;
-
                 pparticleColors[us].b = m_kColor2.b + (m_kColor3.b - m_kColor2.b) * fLerp4;
-
             }
-
         }
-
         else
-
         {
-
             pparticleColors[us].r = m_kColor2.r;
-
             pparticleColors[us].g = m_kColor2.g;
-
             pparticleColors[us].b = m_kColor2.b;
-
         }
-
         if (m_fFadeOutPercent != 0.0 && fNormAge3 > m_fFadeOutPercent)
-
         {
-
             fFadeOutLerpA = (fNormAge3 - m_fFadeOutPercent) / (1.0f - m_fFadeOutPercent);
-
             pparticleColors[us].a = m_kColor2.a + (m_kColor3.a - m_kColor2.a) * fFadeOutLerpA;
-
         }
-
         else if (m_fFadeInPercent != 0.0 && fNormAge3 < m_fFadeInPercent)
-
         {
-
             float alpha=m_kColor1.a;float change=m_kColor2.a-alpha;fFadeInLerp3=fNormAge3/m_fFadeInPercent;change*=fFadeInLerp3;pparticleColors[us].a=alpha+change;
         }
-
         else
-
         {
-
             pparticleColors[us].a = m_kColor2.a;
-
         }
-
     }
-
     if(!pkData->IsKindOf(&NiMeshPSysData_ms_RTTI))return true;
     {
         for(unsigned short i=0;i<usNumParticlesTmp;++i)pkData->objects->data[i]->BSShaderUtil_SetMaterialAlpha(pparticleColors[i].a,false);

@@ -24,7 +24,7 @@ uint64_t hclOutputConvertOperator_ctor(uint8_t* self)
     hkStringPtr_ctor_char((self + 0x10), 0);
     ((fields::hclOutputConvertOperator *)self)->m_type_m_storage = 0xf;
     ((uint64_t*)(self))[0] = (uint64_t)hclOutputConvertOperator_vftable;
-    *(uint32_t*)((uint8_t*)(self + 0x20) + 4) = (uint32_t)0x0; ((fields::hclOutputConvertOperator *)self)->m_userBufferIndex = (uint32_t)0x0;
+    *(uint32_t*)((self + 0x20) + 4) = (uint32_t)0x0; ((fields::hclOutputConvertOperator *)self)->m_userBufferIndex = (uint32_t)0x0;
     hkStringPtr_operator_assign_char((self + 0x10), str_Convert_Output_Operator);
     return (uint64_t)self;
 }

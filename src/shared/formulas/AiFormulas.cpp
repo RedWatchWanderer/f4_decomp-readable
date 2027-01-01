@@ -86,35 +86,35 @@ public:
 float AiFormulas::GetSpeechChallengeChance(float afCharisma, CHARISMA_CHALLENGE_DIFFICULTY challengeLevel,
                                             TESObjectREFR* apRefTarget)
 {
-    float chance;
+    float freturn;
     switch (challengeLevel) {
     case CC_CHALLENGE_ALWAYS_SUCCEEDS:
-        chance = 100.0f;
+        freturn = 100.0f;
         break;
     case CC_CHALLENGE_EASY:
     case CC_CHALLENGE_EASY_REPEATABLE:
-        chance = fAVDCharismaMultEasy.uValue.f * afCharisma + fAVDCharismaBaseEasy.uValue.f;
+        freturn = fAVDCharismaMultEasy.uValue.f * afCharisma + fAVDCharismaBaseEasy.uValue.f;
         break;
     case CC_CHALLENGE_MEDIUM:
     case CC_CHALLENGE_MEDIUM_REPEATABLE:
-        chance = fAVDCharismaMultMedium.uValue.f * afCharisma + fAVDCharismaBaseMedium.uValue.f;
+        freturn = fAVDCharismaMultMedium.uValue.f * afCharisma + fAVDCharismaBaseMedium.uValue.f;
         break;
     case CC_CHALLENGE_HARD:
     case CC_CHALLENGE_HARD_REPEATABLE:
-        chance = fAVDCharismaMultHard.uValue.f * afCharisma + fAVDCharismaBaseHard.uValue.f;
+        freturn = fAVDCharismaMultHard.uValue.f * afCharisma + fAVDCharismaBaseHard.uValue.f;
         break;
     default:
         goto useMinimum;
     }
-    if (!(chance > fAVDCharismaMin.uValue.f)) {
+    if (!(freturn > fAVDCharismaMin.uValue.f)) {
     useMinimum:
-        chance = fAVDCharismaMin.uValue.f;
+        freturn = fAVDCharismaMin.uValue.f;
     }
-    if (chance >= fAVDCharismaMax.uValue.f)
-        chance = fAVDCharismaMax.uValue.f;
+    if (freturn >= fAVDCharismaMax.uValue.f)
+        freturn = fAVDCharismaMax.uValue.f;
     BGSObjectInstance instance(apRefTarget, nullptr);
-    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer, &instance, &chance);
-    return chance;
+    BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kModSpeechChallengeChance, pPlayer, &instance, &freturn);
+    return freturn;
 }
 }   // namespace ns_AiFormulas_GetSpeechChallengeChance
 

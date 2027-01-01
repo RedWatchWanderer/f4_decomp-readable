@@ -270,7 +270,7 @@ void hknpCharacterContext::update(const hknpCharacterInput& input, hknpCharacter
 
         output.m_velocity = output.m_inputVelocity;
 
-        if (ca > 1.0f && !(m_currentState == hknpCharacterState::HK_CHARACTER_JUMPING))
+        if (ca > 1.0f && m_currentState != hknpCharacterState::HK_CHARACTER_JUMPING)
         {
             output.m_velocity.addMul(hkSimdFloat32::fromFloat(m_gain * input.m_stepInfo.m_deltaTime / ca), currentAcceleration);
         }

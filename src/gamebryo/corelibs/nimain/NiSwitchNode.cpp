@@ -78,7 +78,7 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 {
 	NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize(&pkDest->k150, m_kChildRevID_m_usSize);
 	NiNode_CopyMembers(this, pkDest, kCloning);
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned int u1442 = m_iIndex;
 	pkDest->m_iIndex = u1442;
 }
@@ -106,7 +106,6 @@ void NiNode_LinkObject();
 void NiSwitchNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x141ba73f0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:413
@@ -115,7 +114,6 @@ void NiNode_RegisterStreamables();
 void NiSwitchNode_RegisterStreamables(void)
 {
     NiNode_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141ba7400  gamebryo/corelibs/nimain/NiSwitchNode.cpp:418
@@ -453,9 +451,8 @@ public:
 
 uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7680_15*>(value41 + 0x1e0))(self, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -465,7 +462,6 @@ uint64_t NiSwitchNode_DetachChild(uint64_t self, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -488,9 +484,8 @@ public:
 
 uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7800_15*>(value41 + 0x1f0))(self, i, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -500,7 +495,6 @@ uint64_t NiSwitchNode_DetachChildAt(uint64_t self, uint64_t i)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -602,9 +596,8 @@ public:
 
 uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
 {
-    uint64_t spobject;
     const uint64_t value41 = *reinterpret_cast<const uint64_t*>(self);
-    spobject = 0;
+    uint64_t spobject = 0;
     const uint64_t callResult211 = (*reinterpret_cast<const MemberCallback141ba7960_15*>(value41 + 0x200))(self, i, pkChild, reinterpret_cast<uintptr_t>(&spobject));
     const uint64_t value271 = spobject;
     if (value271 == 0) {
@@ -614,7 +607,6 @@ uint64_t NiSwitchNode_SetAt(uint64_t self, uint64_t i, uint64_t pkChild)
         if (atomicValue371 != 0) {
             return callResult211;
         } else {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value271);
             const uint64_t callResult461 = reinterpret_cast<NiRefObject*>(value271)->DeleteThis();
             return callResult461;
         }
@@ -1374,7 +1366,7 @@ void NiSwitchNode_UpdateWorldBound(NiSwitchNode* node)
 
 // @f4 0x141ba7fb0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:275
 namespace ns_NiSwitchNode_OnVisible {
-struct UpdateTarget;
+struct NiCullingProcess;
 struct NiUpdateData
 {
     float fTime;
@@ -1416,9 +1408,9 @@ struct NiSwitchNode
 };
 
 void NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(NiTPrimitiveArray_unsigned_int* versions, uint32_t index, const uint32_t& version);
-void NiAVObject_Cull(NiAVObject* animation, UpdateTarget* target);
+void NiAVObject_Cull(NiAVObject* animation, NiCullingProcess* target);
 
-void NiSwitchNode_OnVisible(NiSwitchNode* controller, UpdateTarget* kCuller)
+void NiSwitchNode_OnVisible(NiSwitchNode* controller, NiCullingProcess* kCuller)
 {
     uint32_t index = controller->m_iIndex;
     if (static_cast<int32_t>(index) < 0)
@@ -1570,7 +1562,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiSwitchNode>>(NiBinaryStream& os, Ni
 
 // @f4 0x141ba80f0  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_int_NiStream {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1588,7 +1580,7 @@ void NiStream::NiStreamLoadBinary_int_NiStream(void* value)
 
 // @f4 0x141ba8120  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -1606,7 +1598,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiSwitchNode(void* val
 
 // @f4 0x141ba8150  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_int_NiSwitchNode {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1624,7 +1616,7 @@ void NiStream::NiStreamSaveBinary_int(void* value)
 
 // @f4 0x141ba8180  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiSwitchNode {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -1649,8 +1641,7 @@ extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftab
 uint64_t NiSwitchNode_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self + 0x150) = reinterpret_cast<uintptr_t>(NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x158);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x158));
     return NiNode_dtor(self);
 }
 
@@ -1713,7 +1704,7 @@ unsigned int NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_GetSize(UnkOb
 
 // @f4 0x141ba82c0  gamebryo/corelibs/nimain/NiSwitchNode.inl:63
 namespace ns_NiSwitchNode_GetUpdateControllers {
-// An object with packed flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1803,7 +1794,7 @@ void NiSwitchNode_SetBit(uint16_t* fields, bool bVal, uint16_t uMask) {
 
 // @f4 0x141ba8380  gamebryo/corelibs/nimain/NiSwitchNode.inl:58
 namespace ns_NiSwitchNode_SetUpdateControllers {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;
@@ -1823,7 +1814,7 @@ void NiSwitchNode::NiSwitchNode_SetUpdateControllers(bool bUpdateControllers)
 
 // @f4 0x141ba83a0  gamebryo/corelibs/nimain/NiSwitchNode.inl:47
 namespace ns_NiSwitchNode_UpdateOnlyActiveChild {
-// An object with 16-bit flags at +0x140.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiSwitchNode {
     char unknown000[0x140];
     uint16_t m_uFlags;

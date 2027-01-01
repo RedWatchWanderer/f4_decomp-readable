@@ -415,7 +415,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, bhkNPCollisionObjectBase>>(NiBinarySt
 
 // @f4 0x141d82500  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -433,7 +433,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBa
 
 // @f4 0x141d82530  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_bhkNPCollisionObjectBase {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -617,7 +617,7 @@ struct VisitContext;
 int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject, VisitContext* visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         CollisionObject* pcolObj = apAVObject->m_spCollisionObject;
@@ -627,14 +627,14 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(NiAVObject* apAVObject
         if (pnode)
         {
             uint32_t icount = pnode->m_kChildren_m_usSize;
-            for (; i < icount && result != 1; ++i)
+            for (; i < icount && econtrol != 1; ++i)
             {
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b43810d0
 
@@ -705,7 +705,7 @@ bhkNPCollisionObject::bhkNPCollisionObject()
     m_uFlags_Flags = 0;
     ((void**)this)[0] = bhkNPCollisionObject_vftable;
     spSystem.unk00 = 0;
-    uiSystemBodyIdx = (unsigned int)0xffffffff;
+    uiSystemBodyIdx = 0xffffffff;
 }
 
 // @f4 0x141d82a00  bshavok/bhkNPCollisionObject.h:93
@@ -813,21 +813,21 @@ void bhkNPCollisionProxyObject_dtor(bhkNPCollisionProxyObject* self) {
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct bhkPhysicsSystem {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    bhkPhysicsSystem* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_bhkPhysicsSystem_operator_assign_bhkNPCollisionObject(RefCell42a* self, bhkPhysicsSystem* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    bhkPhysicsSystem* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

@@ -17,12 +17,9 @@ extern float MultiBoundMarkerData_DefHalfExtents_z;
 
 MultiBoundMarkerData* MultiBoundMarkerData_ctor(MultiBoundMarkerData* self)
 {
-    const float value1 = MultiBoundMarkerData_DefHalfExtents;
-    self->HalfExtents.x = value1;
-    const float value3 = MultiBoundMarkerData_DefHalfExtents_y;
-    self->HalfExtents.y = value3;
-    const float value5 = MultiBoundMarkerData_DefHalfExtents_z;
-    self->HalfExtents.z = value5;
+    self->HalfExtents.x = MultiBoundMarkerData_DefHalfExtents;
+    self->HalfExtents.y = MultiBoundMarkerData_DefHalfExtents_y;
+    self->HalfExtents.z = MultiBoundMarkerData_DefHalfExtents_z;
     return self;
 }
 
@@ -173,21 +170,21 @@ void* BSMultiBoundAABB_operator_new(uint64_t blocksize)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSMultiBoundShape {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSMultiBoundShape* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSMultiBoundShape_operator_assign(RefCell42a* self, BSMultiBoundShape* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSMultiBoundShape* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -330,7 +327,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;
@@ -347,7 +344,7 @@ void ReleaseObjectHandleTable()
 
 // @f4 0x142b55210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MultiBoundMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MultiBoundMarkerData()
 {
@@ -356,7 +353,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MultiBoundM
 
 // @f4 0x142b55220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MultiBoundMarkerData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MultiBoundMarkerData()
 {

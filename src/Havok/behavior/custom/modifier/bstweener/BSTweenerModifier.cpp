@@ -150,13 +150,11 @@ extern "C" void BSTweenerModifier_activate(void* self, BSTweenerModifier_activat
     BSTweenerModifier_activate_Inner* inner = mid->m_tracks;
     int16_t off = inner->offset;
     uint8_t* base = reinterpret_cast<uint8_t*>(inner) + off;
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(base));
-    _mm_store_ps(reinterpret_cast<float*>(p + 0x90), v0);
+    _mm_store_ps(reinterpret_cast<float*>(p + 0x90), _mm_load_ps(reinterpret_cast<const float*>(base)));
     __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(base + 0x10));
     std::atomic_signal_fence(std::memory_order_seq_cst);
     _mm_store_ps(reinterpret_cast<float*>(p + 0xA0), v1);
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(base + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(p + 0xB0), v2);
+    _mm_store_ps(reinterpret_cast<float*>(p + 0xB0), _mm_load_ps(reinterpret_cast<const float*>(base + 0x20)));
     *reinterpret_cast<uint32_t*>(p + 0xC0) = 0;
     *reinterpret_cast<uint32_t*>(p + 0x80) = 0;
 }

@@ -144,8 +144,6 @@ public:
         pCurrHeadPos(0), Size(0) {}
   ~ArmorQueue();
 };
-extern void BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor(ArmorQueue *);
-inline ArmorQueue::~ArmorQueue() { BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_dtor(this); }
 namespace BGSCharacterMorph {
 struct Transform {
   NiPoint3 kPosition, kRotation, kScale;

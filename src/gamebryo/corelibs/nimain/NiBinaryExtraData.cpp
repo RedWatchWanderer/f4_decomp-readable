@@ -92,13 +92,11 @@ void NiExtraData_LoadBinary(NiBinaryExtraData*, NiStream*);  // NiExtraData::Loa
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiBinaryExtraData::LoadBinary(NiStream& kStream)
 {
-    NiBinaryStream* entry;
-    int64_t value;
     void* object;
 
     NiExtraData_LoadBinary(this, &kStream);
-    entry = kStream.m_pkIstr;
-    value = entry->Read(&this->m_uiSize, 4);
+    NiBinaryStream* entry = kStream.m_pkIstr;
+    int64_t value = entry->Read(&this->m_uiSize, 4);
     if (this->m_uiSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiSize);
@@ -114,7 +112,6 @@ void NiExtraData_LinkObject();
 void NiBinaryExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bcffb0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:70
@@ -123,7 +120,6 @@ void NiExtraData_RegisterStreamables();
 void NiBinaryExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bcffc0  gamebryo/corelibs/nimain/NiBinaryExtraData.cpp:75

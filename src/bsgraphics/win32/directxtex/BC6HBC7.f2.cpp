@@ -27,10 +27,12 @@ struct BC6HModeInfo {
     uint8_t indexPrecision;
     uint8_t colorPrecisions[2][2][4];
 };
-struct BC6HEncoder;
+namespace DirectX {
+struct D3DX_BC6H;
+}
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
-extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*,
+extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const DirectX::D3DX_BC6H*, const DirectX_D3DX_BC6H_EncodeParams*,
                          const BC6HEndpointPair&, BC6HIntegerColor*) throw();
 
 static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
@@ -41,7 +43,7 @@ static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
     return red * red + green * green + blue * blue;
 }
 
-float DirectX_D3DX_BC6H_MapColorsQuantized(const BC6HEncoder* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
+float DirectX_D3DX_BC6H_MapColorsQuantized(const DirectX::D3DX_BC6H* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
                     const BC6HIntegerColor* aColors, size_t np,
                     const BC6HEndpointPair& endPts) throw()
 {
@@ -163,10 +165,12 @@ namespace ns_DirectX_D3DX_BC6H_AssignIndices {
 struct BC6HIntegerColor {
     int channels[3];
 };
-struct BC6HEndpointPair {
+namespace DirectX {
+struct INTEndPntPair {
     BC6HIntegerColor A;
     BC6HIntegerColor B;
 };
+}
 struct DirectX_D3DX_BC6H_EncodeParams {
     float fBestErr;
     bool bSigned;
@@ -182,12 +186,14 @@ struct BC6HModeInfo {
     uint8_t indexPrecision;
     uint8_t colorPrecisions[2][2][4];
 };
-struct BC6HEncoder;
+namespace DirectX {
+struct D3DX_BC6H;
+}
 
 extern const BC6HModeInfo DirectX_D3DX_BC6H_ms_aInfo[];
 extern const uint8_t g_aPartitionTable[3][64][16];
-extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const BC6HEncoder*, const DirectX_D3DX_BC6H_EncodeParams*,
-                         const BC6HEndpointPair&, BC6HIntegerColor*) throw();
+extern void DirectX_D3DX_BC6H_GeneratePaletteQuantized(const DirectX::D3DX_BC6H*, const DirectX_D3DX_BC6H_EncodeParams*,
+                         const DirectX::INTEndPntPair&, BC6HIntegerColor*) throw();
 
 static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
 {
@@ -198,8 +204,8 @@ static float ColorDistance(const BC6HIntegerColor& a, const BC6HIntegerColor& b)
 }
 
 
-void DirectX_D3DX_BC6H_AssignIndices(const BC6HEncoder* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
-                    const BC6HEndpointPair* aEndPts, size_t* aIndices, float* aTotErr) throw()
+void DirectX_D3DX_BC6H_AssignIndices(const DirectX::D3DX_BC6H* encoder, const DirectX_D3DX_BC6H_EncodeParams* pEP,
+                    const DirectX::INTEndPntPair* aEndPts, size_t* aIndices, float* aTotErr) throw()
 {
     const uint8_t partitions = DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].partitions;
     const uint8_t paletteSize = 1 << DirectX_D3DX_BC6H_ms_aInfo[pEP->uMode].indexPrecision;
@@ -1474,7 +1480,6 @@ extern const float pD4_BC6HBC7[];   // pD4
 
 namespace DirectX
 {
-
 struct HDRColorA
 {
     float r, g, b, a;
@@ -1548,8 +1553,7 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, 
         Pt.g = (pPoints[pIndex[iPoint]].g - Mid.g) * Dir.g;
         Pt.b = (pPoints[pIndex[iPoint]].b - Mid.b) * Dir.b;
 
-        float f;
-        f = Pt.r + Pt.g + Pt.b; fDir[0] += f * f;
+        float f = Pt.r + Pt.g + Pt.b; fDir[0] += f * f;
         f = Pt.r + Pt.g - Pt.b; fDir[1] += f * f;
         f = Pt.r - Pt.g + Pt.b; fDir[2] += f * f;
         f = Pt.r - Pt.g - Pt.b; fDir[3] += f * f;
@@ -1670,7 +1674,6 @@ float OptimizeRGB(const HDRColorA* const pPoints, HDRColorA* pX, HDRColorA* pY, 
     pY->r = Y.r; pY->g = Y.g; pY->b = Y.b;
     return fError;
 }
-
 }
 }   // namespace ns_DirectX_OptimizeRGB_BC6HBC7
 
@@ -1682,7 +1685,6 @@ extern "C" const float pC4_BC6HBC7[4];
 extern "C" const float pD4_BC6HBC7[4];
 
 namespace DirectX {
-
 class HDRColorA {
 public:
     float r, g, b, a;
@@ -1771,8 +1773,7 @@ float OptimizeRGBA(
         Pt.b = (pPoints[pIndex[iPoint]].b - Mid.b) * Dir.b;
         Pt.a = (pPoints[pIndex[iPoint]].a - Mid.a) * Dir.a;
 
-        float f;
-        f = Pt.r + Pt.g + Pt.b + Pt.a; fDir[0] += f * f;
+        float f = Pt.r + Pt.g + Pt.b + Pt.a; fDir[0] += f * f;
         f = Pt.r + Pt.g + Pt.b - Pt.a; fDir[1] += f * f;
         f = Pt.r + Pt.g - Pt.b + Pt.a; fDir[2] += f * f;
         f = Pt.r + Pt.g - Pt.b - Pt.a; fDir[3] += f * f;
@@ -1875,7 +1876,6 @@ float OptimizeRGBA(
         *pY = Y;
     return FLT_MAX;
 }
-
 } // namespace DirectX
 }   // namespace ns_DirectX_OptimizeRGBA
 

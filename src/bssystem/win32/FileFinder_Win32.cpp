@@ -87,11 +87,10 @@ bool FileFinder_PlatformGetFileTime(const char* apFileName, _FILETIME* arFileTim
 const unsigned long BASE=65521UL;
 const unsigned int NMAX=5552;
 unsigned long adler32_2(unsigned long adler, const unsigned char* buf, unsigned int len) {
-    unsigned long sum2;
     unsigned n;
 
     /* split Adler-32 into component sums */
-    sum2 = (adler >> 16) & 0xffff;
+    unsigned long sum2 = (adler >> 16) & 0xffff;
     adler &= 0xffff;
 
     /* in case user likes doing a byte at a time, keep it fast */
@@ -1163,8 +1162,6 @@ local uLong adler32_combine_ (uLong adler1, uLong adler2, z_off64_t len2);
 uLong adler32_combine_(uLong adler1, uLong adler2, z_off64_t len2)
 
 {
-    unsigned long sum1;
-    unsigned long sum2;
     unsigned rem;
 
     if (len2 < 0)
@@ -1172,8 +1169,8 @@ uLong adler32_combine_(uLong adler1, uLong adler2, z_off64_t len2)
 
     MOD63(len2);
     rem = (unsigned)len2;
-    sum1 = adler1 & 0xffff;
-    sum2 = rem * sum1;
+    unsigned long sum1 = adler1 & 0xffff;
+    unsigned long sum2 = rem * sum1;
     MOD(sum2);
     sum1 += (adler2 & 0xffff) + BASE - 1;
     sum2 += ((adler1 >> 16) & 0xffff) + ((adler2 >> 16) & 0xffff) + BASE - rem;
@@ -2300,7 +2297,7 @@ unsigned long ZEXPORT crc32(unsigned long crc, const unsigned char FAR *buf, uIn
             return crc32_big(crc, buf, len);
     }
 #endif
-    crc = crc ^ 0xffffffffUL;
+    crc ^= 0xffffffffUL;
     while (len >= 8) {
         DO8;
         len -= 8;
@@ -2357,9 +2354,7 @@ local unsigned long crc32_big(unsigned long crc, const unsigned char FAR *buf, u
 
 local unsigned long gf2_matrix_times(unsigned long *mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -2380,7 +2375,6 @@ local void gf2_matrix_square(unsigned long *square, unsigned long *mat)
 local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
 {
     int n;
-    unsigned long row;
     unsigned long even[GF2_DIM];
     unsigned long odd[GF2_DIM];
 
@@ -2388,7 +2382,7 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         return crc1;
 
     odd[0] = 0xedb88320UL;
-    row = 1;
+    unsigned long row = 1;
     for (n = 1; n < GF2_DIM; n++) {
         odd[n] = row;
         row <<= 1;
@@ -2399,7 +2393,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
     gf2_matrix_square(odd, even);
 
     do {
-
         gf2_matrix_square(even, odd);
         if (len2 & 1)
             crc1 = gf2_matrix_times(even, crc1);
@@ -2412,7 +2405,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         if (len2 & 1)
             crc1 = gf2_matrix_times(odd, crc1);
         len2 >>= 1;
-
     } while (len2 != 0);
 
     crc1 ^= crc2;
@@ -3563,9 +3555,7 @@ unsigned long crc32_big(unsigned long crc, const unsigned char FAR *buf, unsigne
 
 local unsigned long gf2_matrix_times(unsigned long *mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -3586,7 +3576,6 @@ local void gf2_matrix_square(unsigned long *square, unsigned long *mat)
 local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
 {
     int n;
-    unsigned long row;
     unsigned long even[GF2_DIM];
     unsigned long odd[GF2_DIM];
 
@@ -3594,7 +3583,7 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         return crc1;
 
     odd[0] = 0xedb88320UL;
-    row = 1;
+    unsigned long row = 1;
     for (n = 1; n < GF2_DIM; n++) {
         odd[n] = row;
         row <<= 1;
@@ -3605,7 +3594,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
     gf2_matrix_square(odd, even);
 
     do {
-
         gf2_matrix_square(even, odd);
         if (len2 & 1)
             crc1 = gf2_matrix_times(even, crc1);
@@ -3618,7 +3606,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         if (len2 & 1)
             crc1 = gf2_matrix_times(odd, crc1);
         len2 >>= 1;
-
     } while (len2 != 0);
 
     crc1 ^= crc2;
@@ -4777,9 +4764,7 @@ local unsigned long crc32_big(unsigned long crc, const unsigned char FAR *buf, u
 
 local unsigned long gf2_matrix_times(unsigned long *mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -4801,7 +4786,6 @@ uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
 
 {
     int n;
-    unsigned long row;
     unsigned long even[GF2_DIM];
     unsigned long odd[GF2_DIM];
 
@@ -4809,7 +4793,7 @@ uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         return crc1;
 
     odd[0] = 0xedb88320UL;
-    row = 1;
+    unsigned long row = 1;
     for (n = 1; n < GF2_DIM; n++) {
         odd[n] = row;
         row <<= 1;
@@ -4820,7 +4804,6 @@ uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
     gf2_matrix_square(odd, even);
 
     do {
-
         gf2_matrix_square(even, odd);
         if (len2 & 1)
             crc1 = gf2_matrix_times(even, crc1);
@@ -4833,7 +4816,6 @@ uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         if (len2 & 1)
             crc1 = gf2_matrix_times(odd, crc1);
         len2 >>= 1;
-
     } while (len2 != 0);
 
     crc1 ^= crc2;
@@ -6015,9 +5997,7 @@ local unsigned long crc32_big(unsigned long crc, const unsigned char FAR *buf, u
 
 local unsigned long gf2_matrix_times(unsigned long *mat, unsigned long vec)
 {
-    unsigned long sum;
-
-    sum = 0;
+    unsigned long sum = 0;
     while (vec) {
         if (vec & 1)
             sum ^= *mat;
@@ -6038,7 +6018,6 @@ local void gf2_matrix_square(unsigned long *square, unsigned long *mat)
 local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
 {
     int n;
-    unsigned long row;
     unsigned long even[GF2_DIM];
     unsigned long odd[GF2_DIM];
 
@@ -6046,7 +6025,7 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         return crc1;
 
     odd[0] = 0xedb88320UL;
-    row = 1;
+    unsigned long row = 1;
     for (n = 1; n < GF2_DIM; n++) {
         odd[n] = row;
         row <<= 1;
@@ -6057,7 +6036,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
     gf2_matrix_square(odd, even);
 
     do {
-
         gf2_matrix_square(even, odd);
         if (len2 & 1)
             crc1 = gf2_matrix_times(even, crc1);
@@ -6070,7 +6048,6 @@ local uLong crc32_combine_(uLong crc1, uLong crc2, z_off64_t len2)
         if (len2 & 1)
             crc1 = gf2_matrix_times(odd, crc1);
         len2 >>= 1;
-
     } while (len2 != 0);
 
     crc1 ^= crc2;

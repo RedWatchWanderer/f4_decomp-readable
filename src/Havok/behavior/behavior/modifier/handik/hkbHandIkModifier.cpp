@@ -369,7 +369,7 @@ public:
 
 struct hkArray_hkbHandIkModifier_Hand
 {
-    hkArray_hkbHandIkModifier_Hand() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbHandIkModifier_Hand() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -386,7 +386,7 @@ struct hkEnum_enum_hkbBlendCurveUtils_BlendCurve_signed_8c21
 
 struct hkArray_hkbHandIkModifier_InternalHandData
 {
-    hkArray_hkbHandIkModifier_InternalHandData() : m_data(0), m_size(0), m_capacityAndFlags((uint32_t)0x80000000) {}
+    hkArray_hkbHandIkModifier_InternalHandData() : m_data(0), m_size(0), m_capacityAndFlags(0x80000000) {}
 
     uint64_t m_data;   // 00
     uint32_t m_size;   // 08
@@ -600,15 +600,12 @@ extern void hkbHandIkModifier_ctor(uint64_t, uint64_t);
 
 void hkbHandIkModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x80);
   if (value1 == 0) {
     return;
   }
-  hkbHandIkModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbHandIkModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbHandIkModifier_cloneNode
 
@@ -1085,7 +1082,7 @@ void* hkbHandIkModifier_InternalHandData_dtor(InternalHandData* apArg1)
 
 // @f4 0x141ee46f0  Havok/behavior/behavior/modifier/handik/hkbHandIkModifier.h:35
 namespace ns_hkbHandIkModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1120,13 +1117,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbHandIkModifier_InternalHandData_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x80);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x80);
   }
-  return;
 }
 }   // namespace ns_hkbHandIkModifier_InternalHandData_operator_delete
 
@@ -1153,18 +1149,18 @@ uint8_t* hkStringPtr_operator_assign(uint8_t*, uint8_t*);
 uint8_t* hkbHandIkModifier_Hand_operator_assign(uint8_t* self, uint8_t* a1)
 {
     *(__m128*)(self) = *(__m128*)(a1);
-    *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x48) = *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x48);
-    *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x38) = *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x38);
-    *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x28) = *(__m128*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x28);
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x18) = *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x18);
-    *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x14) = *(uint32_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x14);
-    *(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x10) = (uint16_t)*(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x10);
-    *(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xe) = (uint16_t)*(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xe);
-    *(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xc) = (uint16_t)*(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xc);
-    *(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xa) = (uint16_t)*(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xa);
-    *(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x8) = (uint16_t)*(uint16_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x8);
-    *(uint8_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x6) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x6);
-    *(uint8_t*)((uint8_t*)(uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x5) = (uint8_t)*(uint8_t*)((uint8_t*)(uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x5);
+    *(__m128*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x48) = *(__m128*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x48);
+    *(__m128*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x38) = *(__m128*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x38);
+    *(__m128*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x28) = *(__m128*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x28);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x18) = *(uint32_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x18);
+    *(uint32_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x14) = *(uint32_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x14);
+    *(uint16_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x10) = *(uint16_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x10);
+    *(uint16_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xe) = *(uint16_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xe);
+    *(uint16_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xc) = *(uint16_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xc);
+    *(uint16_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0xa) = *(uint16_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0xa);
+    *(uint16_t*)((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x8) = *(uint16_t*)((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x8);
+    *((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x6) = *((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x6);
+    *((uint8_t*)((uint64_t)self + (uint64_t)0x58) - 0x5) = *((uint8_t*)((uint64_t)a1 + (uint64_t)0x58) - 0x5);
     hkStringPtr_operator_assign((uint8_t*)((uint64_t)self + (uint64_t)0x58), (uint8_t*)((uint64_t)a1 + (uint64_t)0x58));
     return self;
 }

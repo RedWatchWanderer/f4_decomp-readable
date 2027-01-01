@@ -162,7 +162,6 @@ extern void hknpConvexPolytopeShape_calcConvexPolytopeShapeSize(uint64_t, uint64
 void hknpCapsuleShape_calcSize(void)
 {
   hknpConvexPolytopeShape_calcConvexPolytopeShapeSize((uint64_t)(8), (uint64_t)(6), (uint64_t)(0x18), (uint64_t)(0x70));
-  return;
 }
 
 // @f4 0x141658570  Havok/physics/physics/collide/shape/convex/capsule/hknpCapsuleShape.cpp:66

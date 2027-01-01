@@ -110,8 +110,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result4 = BSFixedString_QString(&arRolloverParams->m8);
             ButtonHintData_SetButtonVisible(&m3e0, 1);
-            void* result6 = BSFixedStringCS_ctor_char(&tmp, result4);
-            ButtonHintData_SetButtonText(&m3e0, result6);
+            ButtonHintData_SetButtonText(&m3e0, BSFixedStringCS_ctor_char(&tmp, result4));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m3e0, (arRolloverParams->ActivateButtonEnabled == 0));
         }
@@ -134,8 +133,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
         {
             void* result19 = BSFixedString_QString(&arRolloverParams->m10);
             ButtonHintData_SetButtonVisible(&m478, 1);
-            void* result21 = BSFixedStringCS_ctor_char(&tmp, result19);
-            ButtonHintData_SetButtonText(&m478, result21);
+            ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, result19));
             BSFixedStringCS_dtor(&tmp);
             ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->SecondaryButtonEnabled == 0));
         }
@@ -144,8 +142,7 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
             if (arRolloverParams->Holotape != 0)
             {
                 ButtonHintData_SetButtonVisible(&m478, 1);
-                void* result26 = BSFixedStringCS_ctor_char(&tmp, "$PLAY");
-                ButtonHintData_SetButtonText(&m478, result26);
+                ButtonHintData_SetButtonText(&m478, BSFixedStringCS_ctor_char(&tmp, "$PLAY"));
                 BSFixedStringCS_dtor(&tmp);
                 ButtonHintData_SetButtonDisabled(&m478, (arRolloverParams->ActivateButtonEnabled == 0));
             }
@@ -154,13 +151,13 @@ void HUDRollover::ShowRollover(ShowRolloverParameters* arRolloverParams)
                 ButtonHintData_SetButtonVisible(&m478, 0);
             }
         }
-        uint8_t value35 = arRolloverParams->Legendary;
+        uint8_t legendary = arRolloverParams->Legendary;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m280);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value35);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, legendary);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
-        uint8_t value39 = arRolloverParams->TaggedForSearch;
+        uint8_t taggedForSearch = arRolloverParams->TaggedForSearch;
         BSGFxDisplayObjectScopedUpdate_ctor(tmp2, &m330);
-        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, value39);
+        BSGFxDisplayObjectScopedUpdate_SetVisible(tmp2, taggedForSearch);
         BSGFxDisplayObjectScopedUpdate_dtor(tmp2);
     }
     BSGFxObject_Invoke(&m8, "AdjustRolloverPositions", 0);
@@ -1670,12 +1667,11 @@ uint64_t ShowRolloverParameters_operator_assign();
 
 BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_assign(BSTOptional_ShowRolloverParameters* self, BSTOptional_ShowRolloverParameters* arRHS)
 {
-    BSTOptional_ShowRolloverParameters* result;
-    if (!(arRHS == self)) {
+    if (arRHS != self) {
         const uint8_t value141 = arRHS->hasValue;
-        if (!(value141 == 0)) {
+        if (value141 != 0) {
             const uint8_t value201 = self->hasValue;
-            if (!(value201 == 0)) {
+            if (value201 != 0) {
                 ShowRolloverParameters_operator_assign();
             } else {
                 ShowRolloverParameters_ctor_HUDRollover();
@@ -1683,7 +1679,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
             }
         } else {
             const uint8_t value581 = self->hasValue;
-            if (!(value581 == 0)) {
+            if (value581 != 0) {
                 BSFixedString_dtor((reinterpret_cast<uint64_t>(self) + 16));
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x8);
                 BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
@@ -1691,7 +1687,7 @@ BSTOptional_ShowRolloverParameters* BSTOptional_ShowRolloverParameters_operator_
             }
         }
     }
-    result = self;
+    BSTOptional_ShowRolloverParameters* result = self;
     return result;
 }
 }   // namespace ns_BSTOptional_ShowRolloverParameters_operator_assign
@@ -2058,14 +2054,14 @@ struct OptionalPlacedF28 {
     bool present;       // 28
 };
 
-void ShowRolloverParameters_ctor_HUDRollover(OptionalPlacedF28* optional);  // constructs the value in place
+void ShowRolloverParameters_ctor_HUDRollover(OptionalPlacedF28* optional, const ShowRolloverParameters&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional emplace template, written out). Constructs the value in place
 // (the placement new skips a null target) and marks it held.
-void BSTOptional_ShowRolloverParameters_Create(OptionalPlacedF28* optional)
+void BSTOptional_ShowRolloverParameters_Create(OptionalPlacedF28* optional, const ShowRolloverParameters& arValue)
 {
     if (optional) {
-        ShowRolloverParameters_ctor_HUDRollover(optional);
+        ShowRolloverParameters_ctor_HUDRollover(optional, arValue);
     }
     optional->present = true;
 }
@@ -2761,7 +2757,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a81450  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2825,7 +2821,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bcafe0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover()
 {
@@ -2834,7 +2830,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDRollover
 
 // @f4 0x142bcaff0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDRollover()
 {

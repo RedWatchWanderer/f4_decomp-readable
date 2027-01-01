@@ -43,7 +43,7 @@ extern uint64_t NiAnimationKey_ms_inserts_15;
 uint32_t NiTCBRotKey_RegisterLoader()
 {
     const uint8_t value1 = bRegistered_NiTCBRotKey;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         return 0;
     }
     bRegistered_NiTCBRotKey = 1;
@@ -451,24 +451,24 @@ void NiTCBRotKey::CalculateDVals(const NiTCBRotKey* pPrev, const NiTCBRotKey* pN
     NiQuaternion logNext = NiQuaternion::Log(NiQuaternion::UnitInverse(m_quat) * pNext->m_quat);
 
     // the tension, continuity and bias factors
-    float inverseSpan = 1.0f / (pNext->m_fTime - pPrev->m_fTime);
+    float fInv = 1.0f / (pNext->m_fTime - pPrev->m_fTime);
     float mt = 1.0f - m_fTension;
     float mc = 1.0f - m_fContinuity;
     float pc = 1.0f + m_fContinuity;
-    float biasLess = 1.0f - m_fBias;
-    float biasMore = 1.0f + m_fBias;
+    float mb = 1.0f - m_fBias;
+    float pb = 1.0f + m_fBias;
 
     // the outgoing tangent and the control quaternion after this key
-    float adjVal = (m_fTime - pPrev->m_fTime) * inverseSpan;
-    float d0 = adjVal * mt * pc * biasMore;
-    float d1 = adjVal * mt * mc * biasLess;
+    float adjVal = (m_fTime - pPrev->m_fTime) * fInv;
+    float d0 = adjVal * mt * pc * pb;
+    float d1 = adjVal * mt * mc * mb;
     NiQuaternion Tout = d1 * logNext + d0 * logPrev;
     m_A = m_quat * NiQuaternion::Exp(0.5f * (Tout - logNext));
 
     // the incoming tangent and the control quaternion before this key
-    adjVal = (pNext->m_fTime - m_fTime) * inverseSpan;
-    d0 = adjVal * mt * mc * biasMore;
-    d1 = adjVal * mt * pc * biasLess;
+    adjVal = (pNext->m_fTime - m_fTime) * fInv;
+    d0 = adjVal * mt * mc * pb;
+    d1 = adjVal * mt * pc * mb;
     NiQuaternion Tin = d1 * logNext + d0 * logPrev;
     m_B = m_quat * NiQuaternion::Exp(0.5f * (logPrev - Tin));
 }

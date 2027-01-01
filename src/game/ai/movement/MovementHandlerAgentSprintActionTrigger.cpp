@@ -175,7 +175,7 @@ void* MovementHandlerAgentSprintActionTrigger_GetAgentType()
 {
     if ((S2_MovementHandlerAgentSprintActionTrigger & 1) == 0)
     {
-        S2_MovementHandlerAgentSprintActionTrigger = S2_MovementHandlerAgentSprintActionTrigger | 1;
+        S2_MovementHandlerAgentSprintActionTrigger |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSprintActionTrigger, "Sprint Action Trigger");
         atexit_atonexit(atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString);
     }
@@ -195,7 +195,7 @@ void* MovementHandlerAgentSprintActionTrigger_QClassAgentType()
 {
     if ((S2_MovementHandlerAgentSprintActionTrigger & 1) == 0)
     {
-        S2_MovementHandlerAgentSprintActionTrigger = S2_MovementHandlerAgentSprintActionTrigger | 1;
+        S2_MovementHandlerAgentSprintActionTrigger |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentSprintActionTrigger, "Sprint Action Trigger");
         atexit_atonexit(atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString);
     }
@@ -289,7 +289,7 @@ void MovementHandlerAgentSprintActionTrigger_UnregisterWithController(MovementHa
     {
         if ((IMovementSetSprinting_QClassType_local_static_guard & 1) == 0)
         {
-            IMovementSetSprinting_QClassType_local_static_guard = IMovementSetSprinting_QClassType_local_static_guard | 1;
+            IMovementSetSprinting_QClassType_local_static_guard |= 1;
             BSFixedString_ctor_char(IMovementSetSprinting_QClassType_typeString, "IMovementSetSprinting");
             atexit_atonexit(atexit_IMovementSetSprinting_QClassType_typeString);
         }
@@ -341,7 +341,6 @@ struct MovementHandlerAgentSprintActionTrigger
 
 class IMovementState
 {
-
 public:
 	virtual void V0();
 	virtual unsigned int DoGetNumericID();
@@ -370,8 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = (unsigned int)r0;
-	apThis->MyID = (unsigned int)r0;
+	unsigned int v0 = r0;
+	apThis->MyID = r0;
 	TESForm* pform = TESForm_GetFormByNumericID(v0);
 	if (pform)
 	{
@@ -435,7 +434,7 @@ void MovementHandlerAgentSprintActionTrigger_SetCrippled(MovementHandlerAgentSpr
 
 // @f4 0x140f39dd0  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:305
 namespace ns_MovementHandlerAgentSprintActionTrigger_GetIsSprinting {
-// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls virtual function 31 of the object held at +0x10.
+// MovementHandlerAgentSprintActionTrigger_GetIsSprinting: calls DoGetSprinting of the object held at +0x10.
 // src: reasoned (name unknown)
 class IMovementState {
 public:
@@ -1225,10 +1224,10 @@ struct TargetVtbl {
     virtual bool FindClosestPointOnPath(void* a, float* b, void* c, void* d) {}
 };
 
-void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
+bool IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
-    float zero = 0.0f;
-    self->FindClosestPointOnPath(arLocation, &zero, arRetPointOnPath, arRetTangent);
+    float fignore = 0.0f;
+    return self->FindClosestPointOnPath(arLocation, &fignore, arRetPointOnPath, arRetTangent);
 }
 
 // @f4 0x140f3a740  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:284
@@ -1447,7 +1446,7 @@ void init_bhkConvert_vHk2BSScaleSC_MovementHandlerAgentSprintActionTrigger()
 // @f4 0x142be5250
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1462,7 +1461,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be52b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1471,7 +1470,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MovementHan
 
 // @f4 0x142be52c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1480,7 +1479,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MovementHand
 
 // @f4 0x142be52d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSprintActionTrigger {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgentSprintActionTrigger()
 {
@@ -1489,7 +1488,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MovementHandlerAgent
 
 // @f4 0x142be52e0
 namespace ns_atexit_autoRegisterMovementHandlerAgentSprintActionTrigger {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentSprintActionTrigger'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentSprintActionTrigger;
@@ -1502,7 +1501,7 @@ void atexit_autoRegisterMovementHandlerAgentSprintActionTrigger()
 
 // @f4 0x142be53b0
 namespace ns_atexit_MovementHandlerAgentSprintActionTrigger_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentSprintActionTrigger::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentSprintActionTrigger;
 void BSFixedString_dtor(void *object);

@@ -58,9 +58,8 @@ struct vc0 {
 
 void BSCacheDriveSystemUtility_Destroy(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoDestroy();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoDestroy();
 }
 
 // @f4 0x14292d3b0  bssystemutilities/BSCacheDriveSystemUtility.cpp:60

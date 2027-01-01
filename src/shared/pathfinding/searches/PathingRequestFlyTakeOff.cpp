@@ -42,14 +42,14 @@ VtableObject* PathingRequestFlyTakeOff_ctor_2(VtableObject* object)
 }   // namespace ns_PathingRequestFlyTakeOff_ctor_2
 
 // @f4 0x140796100  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:34
-struct Virtual3
+struct PathingRequestFlyTakeOff
 {
 	virtual void F0();
 	virtual void F1();
 	virtual void CopyTo(void* apOut);
 };
 
-void* PathingRequestFlyTakeOff_operator_assign(void* apOut, Virtual3* arRequest)
+void* PathingRequestFlyTakeOff_operator_assign(void* apOut, PathingRequestFlyTakeOff* arRequest)
 {
 	arRequest->CopyTo(apOut);
 	return apOut;
@@ -61,7 +61,6 @@ void PathingRequestFly_CopyTo();
 void PathingRequestFlyTakeOff_CopyTo(void)
 {
     PathingRequestFly_CopyTo();
-    return;
 }
 
 // @f4 0x140796140  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:49
@@ -98,7 +97,6 @@ void PathingRequestFly_Write();
 void PathingRequestFlyTakeOff_Write(void)
 {
     PathingRequestFly_Write();
-    return;
 }
 
 // @f4 0x1407961d0  shared/pathfinding/searches/PathingRequestFlyTakeOff.cpp:72
@@ -107,7 +105,6 @@ void PathingRequestFly_Read();
 void PathingRequestFlyTakeOff_Read(void)
 {
     PathingRequestFly_Read();
-    return;
 }
 
 // @f4 0x1407961e0  bssystem/bstcreatefactory.h:124
@@ -443,7 +440,7 @@ void init_autoRegisterPathingRequestFlyTakeOff()
 
 // @f4 0x142bbe580
 namespace ns_atexit_autoRegisterPathingRequestFlyTakeOff {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFlyTakeOff'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFlyTakeOff;

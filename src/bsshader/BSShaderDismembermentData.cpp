@@ -61,10 +61,10 @@ void* BSDismember_BSShaderDismembermentExtraData_ctor_Blade(BSShaderDismembermen
     BSTArrayBase_ctor(&sub->m10);
     apArg1->bSeveredLimb = 0;
     NiExtraData_SetName(apArg1, BSDismember_BSShaderDismembermentExtraData_sTag);
-    int value6 = sub->iAllocSize;
+    int allocSize = sub->iAllocSize;
     tmp.m8 = sub;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, value6, 0xe0);
+    int result5 = BSTArrayBase_AddUninitialized(&sub->m10, &tmp, allocSize, 0xe0);
     if (result5 != -1)
     {
         BSTArray_ConstructItems_Blade(sub, result5, 1, arHitData);
@@ -434,7 +434,7 @@ void InitializeDISFixedString()
 
 // @f4 0x142c09490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 {
@@ -442,7 +442,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderDismembermentData
 
 // @f4 0x142c094a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDismember::BSShaderDismembermentExtraData::sTag'
 
 extern char BSDismember_BSShaderDismembermentExtraData_sTag;
 void BSFixedString_dtor(void *object);

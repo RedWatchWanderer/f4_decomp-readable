@@ -80,9 +80,9 @@ void BSResource_RegisterArchiveMemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveMemoryCacheList
@@ -96,9 +96,9 @@ void BSResource_RegisterArchive2MemoryCacheList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_427b6610((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_427b6610(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchive2MemoryCacheList
@@ -112,9 +112,9 @@ void BSResource_RegisterArchiveRetainFileNameList(__int64 apNameTextList)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSResource_TraverseNameTextList_lambda_31941621((__int64)((__int64)(apNameTextList)), (__int64)(v1001));
+    BSResource_TraverseNameTextList_lambda_31941621(apNameTextList, v1001);
     return;
 }
 }   // namespace ns_BSResource_RegisterArchiveRetainFileNameList
@@ -1059,28 +1059,27 @@ void BSResource_Archive2_ReaderStream_DestroyStandardContext(int64_t self)
 {
   uint64_t value1;
 
-  inflateEnd_2((uint64_t)(*(uint64_t *)(self + 0x18)));
+  inflateEnd_2(*(uint64_t *)(self + 0x18));
   if ((*(uint32_t *)(self + 0x3c) >> 10 & 1) != 0) {
-    BSResource_ReadBuffer_Deallocate((uint64_t)(*(uint64_t *)(self + 0x18)));
+    BSResource_ReadBuffer_Deallocate(*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   if ((*(uint32_t *)(self + 0x3c) >> 0xb & 1) != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-    ScrapHeap_Deallocate((uint64_t)(value1),(uint64_t)(*(uint64_t *)(self + 0x18)));
+    value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+    ScrapHeap_Deallocate(value1,*(uint64_t *)(self + 0x18));
     *(uint64_t *)(self + 0x18) = 0;
     return;
   }
   value1 = *(uint64_t *)(self + 0x18);
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),value1,(uint64_t)(0));
   *(uint64_t *)(self + 0x18) = 0;
-  return;
 }
 }   // namespace ns_BSResource_Archive2_ReaderStream_DestroyStandardContext
 
@@ -3149,7 +3148,13 @@ bool IsInArray(BSTEventSinkBSResource_Archive2_StreamOpenedEventPtrArray& arArra
 // @f4 0x141b73980  bssystem/BSTBTreeFile.h:784
 namespace ns_BSBTreeFile_BPTree_ctor_Archive2 {
 // src: reasoned name
-struct Owner;
+namespace BSResource {
+namespace Archive2 {
+struct Index {
+struct Pager;
+};
+}
+}
 
 // A 0x1000-byte block whose last dword holds flags.  src: reasoned name
 struct Block {
@@ -3157,7 +3162,7 @@ struct Block {
     uint32_t flags;
 };
 
-bool BSBTreeFile_MemoryPager_AcquireRoot(Owner* owner, Block** block, void** cursor, uint32_t* isNew);
+bool BSBTreeFile_MemoryPager_AcquireRoot(BSResource::Archive2::Index::Pager* owner, Block** block, void** cursor, uint32_t* isNew);
 
 // The walk position.  src: reasoned name
 struct WalkState {
@@ -3168,15 +3173,15 @@ struct WalkState {
 
 // Walks an owner's blocks.  src: reasoned name
 struct BSBTreeFile_BPTree {
-    Owner* pFPol;
+    BSResource::Archive2::Index::Pager* pFPol;
     WalkState state;
     uint32_t uiActive;
     uint32_t uiDepth;
 
-    BSBTreeFile_BPTree(Owner* owner);
+    BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner);
 };
 
-BSBTreeFile_BPTree::BSBTreeFile_BPTree(Owner* owner)
+BSBTreeFile_BPTree::BSBTreeFile_BPTree(BSResource::Archive2::Index::Pager* owner)
     : pFPol(owner), uiActive(0), uiDepth(0)
 {
     state.cursor = 0;
@@ -4587,15 +4592,13 @@ Manager::~Manager()
         void* value12 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            int value7 = sub2->m10;
-            void* value8 = sub2->m0;
-            void* cur = value8;
-            unsigned __int64 cur2 = (unsigned int)value7;
+            void* cur = sub2->m0;
+            unsigned __int64 cur2 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value12 = cur;
         }
@@ -4649,7 +4652,7 @@ extern "C" void BSResource_Archive2_DataReader_StringLoader_dtor(StringLoader* s
             expected = old;
             next = old - 0x1000;
         }
-        while ((old = _InterlockedCompareExchange((long*)&object->uiFlags, next, old)) != expected);
+        while ((old = _InterlockedCompareExchange(&object->uiFlags, next, old)) != expected);
 
         if ((next & 0xfffff000) == 0)
             delete (BSResource::Stream *)object;
@@ -5904,11 +5907,11 @@ uint64_t BSTObjectArena_RemoveHeadPage_Archive2(BSTObjectArena*, uint32_t);
 
 void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0xe);
-    if (!(value2 != 0)) {
-        const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x18);
-        const uint64_t callResult2 = BSFixedString_dtor(value1 + 0x20);
+    const uint64_t oldCurrHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(oldCurrHeadPos + 0xe);
+    if (value2 == 0) {
+        const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x18);
+        const uint64_t callResult2 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
         Page* value5 = self->pHead;
         self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
         const uint64_t value7 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
@@ -5920,7 +5923,7 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         self->Size = (self->Size - 1);
         return;
     }
-    const uint64_t callResult1 = BSFixedString_dtor(value1 + 0x20);
+    const uint64_t callResult1 = BSFixedString_dtor(oldCurrHeadPos + 0x20);
     Page* value4 = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 0x28);
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
@@ -5930,7 +5933,6 @@ void BSTObjectArena_ClearFront_Archive2(BSTObjectArena* self, uint8_t abFreeMemo
         return;
     }
     self->Size = (self->Size - 1);
-    return;
 }
 }   // namespace ns_BSTObjectArena_ClearFront_Archive2
 
@@ -5947,9 +5949,8 @@ public:
 
 uint64_t BSResource_Location_CreateAsyncStream(uint64_t self, uint64_t apPath, uint64_t arpResult, uint64_t abWritable, uint64_t apTraverser)
 {
-    uint64_t pdummy;
-    pdummy = 0;
-    if (!(apPath == 0)) {
+    uint64_t pdummy = 0;
+    if (apPath != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult1 = reinterpret_cast<Location*>(self)->DoCreateAsyncStream(apPath, arpResult, reinterpret_cast<uintptr_t>(&pdummy), static_cast<uint8_t>(abWritable), apTraverser);
         return callResult1;
@@ -6212,7 +6213,7 @@ struct BSBTreeFile_BPTree
 bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTree_Cursor& arCursor, const ResourceId& arKey)
 {
     bool bresult = false;
-    uint32_t depth = 0;
+    uint32_t uidepth = 0;
     if (arCursor.PageA[0].node != root.node)
     {
         arCursor.PageA[0].node = root.node;
@@ -6221,29 +6222,29 @@ bool BSBTreeFile_BPTree::BSBTreeFile_BPTree_CursorGoto_Archive2(BSBTreeFile_BPTr
 
     do
     {
-        const uint32_t level = depth;
+        const uint32_t level = uidepth;
         ResourceNode* node = arCursor.PageA[level].node;
         ResourceNode* branch = node->Branch();
         if (branch)
         {
             const uint32_t index = BSBTreeFile_PageBasics_BSResource_ID_4096_QPosForKey(branch, arKey);
-            ++depth;
+            ++uidepth;
             arCursor.uiPosA[level] = index;
             ResourceNode* const& child = branch->Child(index);
-            if (arCursor.PageA[depth].cached != child)
+            if (arCursor.PageA[uidepth].cached != child)
             {
-                arCursor.PageA[depth].node = child;
-                arCursor.PageA[depth].cached = child;
+                arCursor.PageA[uidepth].node = child;
+                arCursor.PageA[uidepth].cached = child;
             }
         }
         else
         {
             bresult = BSBTreeFile_PGFSEDL_Search_Archive2(node, arKey, &arCursor.uiPosA[level]);
-            ++depth;
+            ++uidepth;
         }
-    } while (depth < uiDepth);
+    } while (uidepth < uiDepth);
 
-    arCursor.uiDepth = depth;
+    arCursor.uiDepth = uidepth;
     return bresult;
 }
 }   // namespace ns_BSBTreeFile_BPTree_CursorGoto_Archive2
@@ -6421,7 +6422,7 @@ void BSBTreeFile_BPTree_CursorInsertAt_Archive2(unsigned __int64, CursorWithEntr
 
 void BSResource_Archive2_Index_CursorInsertAt(unsigned __int64 auiArg0, CursorWithEntry* arCursor, unsigned __int64 arEntry, bool abKeyFound)
 {
-	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)((unsigned char)abKeyFound));
+	BSBTreeFile_BPTree_CursorInsertAt_Archive2(auiArg0 + 0x1c38, arCursor, arEntry, &arCursor->E, (unsigned char)abKeyFound);
 }
 }   // namespace ns_BSResource_Archive2_Index_CursorInsertAt
 
@@ -7874,7 +7875,7 @@ bool BSTSmallIndexScatterTable_BaseInsert_BSResource(BSTSmallIndexScatterTable* 
 void BSTSmallIndexScatterTable_Resize_BSResource(BSTSmallIndexScatterTable* table, const IndexedHashEntries* entries);
 
 // src: reasoned name from initializing empty buckets and retrying insertion after a grow.
-bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
+void InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiIndex, const IndexedHashEntries* arContainer)
 {
     if (table->pTableA == BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         int32_t* buckets = BSTSmallIndexScatterTableUtil_NewTable(2);
@@ -7883,12 +7884,12 @@ bool InsertHashIndexWithGrowth(BSTSmallIndexScatterTable* table, uint32_t auiInd
     } else {
         const bool inserted = BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
         if (inserted) {
-            return inserted;
+            return;
         }
         BSTSmallIndexScatterTable_Resize_BSResource(table, arContainer);
     }
 
-    return BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
+    BSTSmallIndexScatterTable_BaseInsert_BSResource(table, auiIndex, arContainer);
 }
 }   // namespace ns_BSTSmallIndexScatterTable_Insert_BSResource
 
@@ -8066,10 +8067,10 @@ void BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft(Vec3* apNode, uint32_t a
     if (auiCount == 0)
         return;
     uint32_t bytes12 = auiCount * sizeof(Vec3);
-    uint32_t bytes8 = auiCount * sizeof(uint64_t);
+    uint32_t uipageIndexMoveSize = auiCount * sizeof(uint64_t);
     memmove_s(apNode + auiDest, bytes12, apNode + auiStart, bytes12);
     uint64_t* second = (uint64_t*)apNode;
-    memmove_s(second + ((uint64_t)auiDest + 0x133), bytes8, second + ((uint64_t)auiStart + 0x133), bytes8);
+    memmove_s(second + ((uint64_t)auiDest + 0x133), uipageIndexMoveSize, second + ((uint64_t)auiStart + 0x133), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveLeft
 
@@ -8110,10 +8111,10 @@ void BSBTreeFile::PageBasics<BSResource::ID, 4096>::MoveRight(InteriorNode* apNo
     unsigned int start = auiStart;
     unsigned int dest = auiDest;
     unsigned int keyBytes = auiCount * sizeof(BSResource::ID);
-    unsigned int indexBytes = auiCount * sizeof(uint64_t);
+    unsigned int uipageIndexMoveSize = auiCount * sizeof(uint64_t);
 
     ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)(apNode->KeyA + dest, keyBytes, apNode->KeyA + start, keyBytes);
-    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), indexBytes, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), indexBytes);
+    ((void* (__cdecl*)(void*, size_t, const void*, size_t))imp_memmove_s)((uint8_t*)apNode + 2456 + dest * sizeof(uint64_t), uipageIndexMoveSize, (uint8_t*)apNode + 2456 + start * sizeof(uint64_t), uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveRight
 
@@ -8441,14 +8442,13 @@ void PageBasics<BSResource::ID, 4096>::MoveToNode(InteriorNode* __restrict apDes
 }   // namespace ns_BSBTreeFile_PageBasics_BSResource_ID_4096_MoveToNode
 
 // @f4 0x141b79620  bssystem/BSTBTreeFile.h:1619
-uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t);
+uint64_t BSBTreeFile_MemoryPager_AllocatePage(uint64_t, uint64_t, unsigned __int64&);
 
-uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult)
+uint64_t BSBTreeFile_BPTree_NewPage_Archive2(uint64_t self, uint64_t arResult, unsigned __int64& aruiPageIndex)
 {
-    uint64_t outputValue1;
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    outputValue1 = 0;
-    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    uint64_t    outputValue1 = 0;
+    const uint64_t callResult1 = BSBTreeFile_MemoryPager_AllocatePage(value1, reinterpret_cast<uintptr_t>(&outputValue1), aruiPageIndex);
     const uint64_t value4 = outputValue1;
     *reinterpret_cast<uint64_t*>(arResult) = value4;
     return callResult1;
@@ -8706,11 +8706,11 @@ namespace BSBTreeFile
     unsigned int PageBasics<Key, PAGE_SIZE>::QPosForKey(const InteriorNode* apNode, const Key& arKey)
     {
         const InteriorPage* pPage = (const InteriorPage*)apNode;
-        unsigned int uiLow = 0;
+        unsigned int uileft = 0;
         unsigned int uiright = pPage->uiCount;
-        while (uiLow < uiright)
+        while (uileft < uiright)
         {
-            unsigned int uiindex = (uiLow + uiright) >> 1;
+            unsigned int uiindex = (uileft + uiright) >> 1;
             const Key& rKey = apNode->KeyA[uiindex];
             if (arKey == rKey)
             {
@@ -8720,7 +8720,7 @@ namespace BSBTreeFile
             if (arKey < rKey)
                 uiright = uiindex;
             else
-                uiLow = uiindex + 1;
+                uileft = uiindex + 1;
         }
         return uiright;
     }
@@ -8982,14 +8982,14 @@ struct KeyedTable {
 // Binary-searches the table; stores the insertion index and returns whether key exists.
 bool KeyedTable::BSBTreeFile_PGFSEDL_Search_Archive2(const ID& arKey, uint32_t* aruiPos) {
     uint32_t uiactive = count & 0x7fffffff;
-    uint32_t low = 0;
+    uint32_t uileft = 0;
     uint32_t uiright = uiactive;
-    while (low < uiright) {
-        uint32_t uiindex = (uiright + low) >> 1;
+    while (uileft < uiright) {
+        uint32_t uiindex = (uiright + uileft) >> 1;
         if (!KeyGreater(arKey, entries[uiindex].NameID)) {
             uiright = uiindex;
         } else {
-            low = uiindex + 1;
+            uileft = uiindex + 1;
         }
     }
     *aruiPos = uiright;

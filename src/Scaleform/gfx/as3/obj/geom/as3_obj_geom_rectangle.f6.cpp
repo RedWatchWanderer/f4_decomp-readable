@@ -3046,9 +3046,9 @@ public:
     void Normalize()
     {
         T length = Magnitude();
-        x = x / length;
-        y = y / length;
-        z = z / length;
+        x /= length;
+        y /= length;
+        z /= length;
     }
 
     T Dot(const Point3& pt) const { return x * pt.x + y * pt.y + z * pt.z; }

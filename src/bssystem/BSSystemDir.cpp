@@ -36,7 +36,6 @@ void BSSystemDir_DoClose();
 void BSSystemDir_dtor(void)
 {
     BSSystemDir_DoClose();
-    return;
 }
 
 // @f4 0x141b56a50  bssystem/BSSystemDir.cpp:33

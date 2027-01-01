@@ -15,7 +15,6 @@
 namespace ns_hkDisplayCylinder_ctor {
 struct hkDisplayCylinder;
 struct hkVector4f;
-struct Object3;
 
 struct hkDisplayCylinder
 {
@@ -42,10 +41,6 @@ struct hkVector4f
     __m128 m_quad; // +0x0
 };
 
-struct Object3
-{
-    __m128 m_quad; // +0x0
-};
 
 
 extern __m128 g_vectorfConstants_29_m128_f32_0;
@@ -54,7 +49,7 @@ extern __m128 g_vectorfConstants_31_m128_f32_0;
 extern unsigned char hkDisplayGeometry_vftable[];
 extern unsigned char hkDisplayCylinder_vftable[];
 
-hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVector4f& top, Object3* bottom, float radius, int numSides, int numHeightSegments)
+hkDisplayCylinder* hkDisplayCylinder_ctor(hkDisplayCylinder* apThis, const hkVector4f& top, hkVector4f* bottom, float radius, int numSides, int numHeightSegments)
 {
     apThis->m_memSizeAndRefCount = 0xffff0001;
     apThis->m_geometry = 0;
@@ -147,10 +142,10 @@ void hkDisplayCylinder_buildGeometry(hkDisplayCylinder* apArg1)
     {
         value3 = 0;
     }
-    int value4 = apArg1->m_numSides;
-    float value5 = apArg1->m_radius;
+    int numSides = apArg1->m_numSides;
+    float radius = apArg1->m_radius;
     apArg1->m_geometry = value3;
-    hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, value5, value4, apArg1->m_numHeightSegments, value3);
+    hkGeometryUtils_createCylinderGeometry(&apArg1->m70, &apArg1->m80, radius, numSides, apArg1->m_numHeightSegments, value3);
 }
 }   // namespace ns_hkDisplayCylinder_buildGeometry
 
@@ -165,7 +160,6 @@ void hkDisplayGeometry_dtor();
 void hkDisplayCylinder_dtor(void)
 {
     hkDisplayGeometry_dtor();
-    return;
 }
 
 // @f4 0x141aabe50  Havok/common/visualize/shape/hkDisplayCylinder.h:17

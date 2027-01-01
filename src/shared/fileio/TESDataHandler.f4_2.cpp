@@ -319,7 +319,7 @@ template <class T> struct FormArray {
     }
 };
 static_assert(sizeof(TESForm) == 0x20, "Form layout");
-struct DataHandler {
+struct TESDataHandler {
     uint8_t formLists[0x758];
     FormArray<TESForm *> worlds;
 };
@@ -348,7 +348,7 @@ inline void *Allocate(size_t size) {
     return MemoryManager::Instance().Allocate(size, 0, false);
 }
 TESForm *TESForm_GetFormByNumericID(uint32_t);
-void TESDataHandler_AddFormToDataHandler(DataHandler *, TESForm *);
+void TESDataHandler_AddFormToDataHandler(TESDataHandler *, TESForm *);
 void *BSTSingletonImplicit_ActorValue_QInstance();
 void ActorValue_RegisterActorValues(void *);
 void ActorValue_AddHardcodedActorValuesToDataHandler();
@@ -397,7 +397,7 @@ Initializer *BSTSingletonImplicit_NavMeshObstacleCoverManager_QInstance();
 Initializer *BSTSingletonImplicit_BGSObjectVisibilityManager_QInstance();
 extern StoryTree *BSTSingletonSDMBase_pinstanceS_BGSStoryManager;
 extern FormArray<TESForm *> *BGSDefaultObject_pAllObjectsA;
-extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+extern TESDataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class BGSExplosion : public TESForm {};
 class BGSKeyword : public TESForm {};
 class TESEyes : public TESForm {};
@@ -513,7 +513,7 @@ class BGSStoryManagerBranchNode : public BGSStoryManagerNodeBase {
     NodeArray children;
 };
 // src: creates and registers default forms including GameYear, DefaultWaterExplosion and Root.
-void InitializeDefaultForms(DataHandler *handler) {
+void InitializeDefaultForms(TESDataHandler *handler) {
     AllocationContext context;
     pDoorMarker = 0;
     pBoundMarker = 0;

@@ -423,7 +423,6 @@ namespace ns_Scaleform_HashSetBase_add_Resource {
 extern void Scaleform_HashSetBase_setRawCapacity_Resource(void* self, void* pmemAddr, size_t newSize);
 
 namespace Scaleform {
-
 struct Entry {
     intptr_t EntryCount;
     uint64_t SizeMask;
@@ -462,7 +461,7 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
             blankIndex = (blankIndex + 1) & pTable->SizeMask;
         } while (E(blankIndex).EntryCount != -2);
         Entry* pblank = &E(blankIndex);
-        size_t naturalIndex = (((size_t)pe->SizeMask >> 6) ^ (size_t)pe->SizeMask) & pTable->SizeMask;
+        size_t naturalIndex = ((pe->SizeMask >> 6) ^ pe->SizeMask) & pTable->SizeMask;
         if (naturalIndex == hashValue) {
             new (pblank) Entry(*pe);
             pe->SetValue(key);
@@ -479,7 +478,6 @@ void HashSetBase::add(void* pmemAddr, const uint64_t& key, size_t hashValue) {
         }
     }
 }
-
 } // namespace Scaleform
 }   // namespace ns_Scaleform_HashSetBase_add_Resource
 
@@ -1226,21 +1224,17 @@ struct Vol_20_uint8_t
 
 uint64_t Scaleform_GFx_ResourceLib_ctor(ResourceLib* self, bool debug)
 {
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
     uint8_t* r4;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self) = (uint64_t)Scaleform_GFx_ResourceLib_vftable;
     ((Vol_18_uint64_t*)(self))->f = (uint64_t)0;
     ((Vol_20_uint8_t*)(self))->f = debug;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50))(t0, 0x50, 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x50);
-    if ((r2 != (uint64_t)0)) {
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x50))(t0, 0x50, 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x50);
+    if (r2 != (uint64_t)0) {
         r4 = Scaleform_GFx_ResourceWeakLib_ctor((uint8_t*)r2, self);
         self->pWeakLib = reinterpret_cast<ResourceWeakLib*>(r4);
         return (uint64_t)self;
@@ -3364,11 +3358,8 @@ extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint6
 
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
 {
-  uint64_t bernsteinHashFunction;
-  uint64_t *value2;
-
-  value2 = (uint64_t *)(*(uint64_t *)(self + 0x20) & 0xfffffffffffffffc);
-  bernsteinHashFunction = Scaleform_String_BernsteinHashFunction((uint64_t)((int64_t)value2 + 0xc), (uint64_t)(*value2 & 0x7fffffffffffffff), (uint64_t)(0x1505));
+  uint64_t *value2 = (uint64_t *)(*(uint64_t *)(self + 0x20) & 0xfffffffffffffffc);
+  uint64_t bernsteinHashFunction = Scaleform_String_BernsteinHashFunction((uint64_t)((int64_t)value2 + 0xc), *value2 & 0x7fffffffffffffff, (uint64_t)(0x1505));
   return bernsteinHashFunction ^ (int64_t)*(int *)(self + 0x10);
 }
 
@@ -3569,18 +3560,16 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_
 void Scaleform_ArrayBase_PushBack_Resource(ArrayBase* self,Scaleform_Ptr_Scaleform_GFx_Resource* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Data.Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) + -1) * 8);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data.Data) + (static_cast<int64_t>(self->Data.Size) - 1) * 8);
+  if (value2 != nullptr) {
     if (val->pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->pObject) + 8);
 _InterlockedExchangeAdd((long *)(value1), 1);
     }
     *value2 = reinterpret_cast<int64_t>(val->pObject);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayBase_PushBack_Resource
 
@@ -3595,18 +3584,16 @@ extern void Scaleform_ArrayDataBase_ResizeNoConstruct_Resource(uint64_t, uint64_
 void Scaleform_ArrayData_PushBack_Resource(ArrayData* self,Scaleform_Ptr_Scaleform_GFx_Resource* val)
 {
   int *value1;
-  int64_t *value2;
 
   Scaleform_ArrayDataBase_ResizeNoConstruct_Resource((uint64_t)(self), (uint64_t)(self), (uint64_t)(static_cast<int64_t>(self->Size) + 1));
-  value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) + -1) * 8);
-  if (value2 != (int64_t *)0x0) {
+  int64_t *value2 = (int64_t *)(reinterpret_cast<int64_t>(self->Data) + (static_cast<int64_t>(self->Size) - 1) * 8);
+  if (value2 != nullptr) {
     if (val->pObject != 0) {
       value1 = (int *)(reinterpret_cast<int64_t>(val->pObject) + 8);
 _InterlockedExchangeAdd((long *)(value1), 1);
     }
     *value2 = reinterpret_cast<int64_t>(val->pObject);
   }
-  return;
 }
 }   // namespace ns_Scaleform_ArrayData_PushBack_Resource
 

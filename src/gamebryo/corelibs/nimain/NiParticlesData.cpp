@@ -31,7 +31,6 @@ void NiObject_RegisterStreamables();
 void NiParticlesData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd2b50  gamebryo/corelibs/nimain/NiParticlesData.cpp:485
@@ -772,14 +771,14 @@ void NiParticlesData_CalculateNormals(NiParticlesData*)
 template void BSTArray<unsigned short, BSScrapArrayAllocator>::ConstructDefaultItems(unsigned int, unsigned int);
 
 // @f4 0x141bd3a00  gamebryo/corelibs/nimain/NiParticlesData.inl:101
-struct UnkObject {
+struct NiParticlesData {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
     uint16_t m_usActive;
 };
 
-unsigned int NiParticlesData_GetActiveVertexCount(UnkObject* self) {
+unsigned int NiParticlesData_GetActiveVertexCount(NiParticlesData* self) {
     return self->m_usActive;
 }
 

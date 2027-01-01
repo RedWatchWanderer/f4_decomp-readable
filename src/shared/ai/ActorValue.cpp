@@ -1674,9 +1674,9 @@ void ActorValueInfo::ClearData()
 // @f4 0x14069f5f0  shared/ai/ActorValue.cpp:976
 void ActorValueInfo_AddEnumeration(layout::ActorValueInfo* self, uint64_t acName)
 {
-    const uint32_t value1 = self->uiEnumCount;
-    if (!(static_cast<uint32_t>(static_cast<uint64_t>(value1) + 0x1) >= 10)) {
-        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 8) + 0x110) = acName;
+    const uint32_t oldEnumCount = self->uiEnumCount;
+    if (!(static_cast<uint32_t>(static_cast<uint64_t>(oldEnumCount) + 0x1) >= 10)) {
+        *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldEnumCount) * 8) + 0x110) = acName;
         self->uiEnumCount = (self->uiEnumCount + 1);
     }
 }
@@ -2919,12 +2919,11 @@ typedef uint64_t (*HelperCallback_35)(uint64_t, uint64_t, float, float, uint64_t
 
 void std_Callable_fun_ApplyX(uint64_t self, uint64_t _V0, uint64_t _V1, uint64_t _V2, uint64_t _V3, uint64_t _V4)
 {
-    const float value111 = *reinterpret_cast<const float*>(_V2);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(_V4);
     const uint64_t value301 = *reinterpret_cast<const uint64_t*>(_V0);
     const float value411 = *reinterpret_cast<const float*>(_V3);
     const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
-    reinterpret_cast<HelperCallback_35>(value451)(value301, _V1, value111, value411, value191);
+    reinterpret_cast<HelperCallback_35>(value451)(value301, _V1, *reinterpret_cast<const float*>(_V2), value411, value191);
 }
 }   // namespace ns_std_Callable_fun_ApplyX
 
@@ -3832,12 +3831,11 @@ typedef uint64_t (*HelperCallback_36)(uint64_t, uint64_t, float, float, uint64_t
 
 void std_Func_impl_Do_call_Actor(uint64_t self, uint64_t _V0, uint64_t _V1, uint64_t _V2, uint64_t _V3, uint64_t _V4)
 {
-    const float value111 = *reinterpret_cast<const float*>(_V2);
     const uint64_t value191 = *reinterpret_cast<const uint64_t*>(_V4);
     const uint64_t value301 = *reinterpret_cast<const uint64_t*>(_V0);
     const float value411 = *reinterpret_cast<const float*>(_V3);
     const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    reinterpret_cast<HelperCallback_36>(value451)(value301, _V1, value111, value411, value191);
+    reinterpret_cast<HelperCallback_36>(value451)(value301, _V1, *reinterpret_cast<const float*>(_V2), value411, value191);
 }
 }   // namespace ns_std_Func_impl_Do_call_Actor
 
@@ -4262,7 +4260,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorValue()
 // @f4 0x142bb8090
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

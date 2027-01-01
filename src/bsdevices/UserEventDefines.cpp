@@ -22,8 +22,7 @@ extern "C" int __cdecl atexit(void (*)());
 
 bool UserEvents_FlagToString(int aeFlag, void* arsString)
 {
-    int initState;
-    initState = S1_UserEventDefines;
+    int initState = S1_UserEventDefines;
     if ((initState & 1) == 0)
     {
         S1_UserEventDefines = initState | 1;
@@ -51,7 +50,7 @@ bool UserEvents_FlagToString(int aeFlag, void* arsString)
 }   // namespace ns_UserEvents_FlagToString
 
 // @f4 0x142bfd6e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::FlagToString::sUnknownFlagC'
 
 extern char sUnknownFlagC_UserEventDefines;
 void BSFixedString_dtor(void *object);

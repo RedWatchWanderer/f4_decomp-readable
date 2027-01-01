@@ -144,9 +144,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfSupportVertices();
+    return apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
@@ -300,9 +300,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfFaces();
+    return apArg1->m_coreShape->getNumberOfFaces();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 
@@ -988,15 +988,15 @@ struct Geometry {
     unsigned int version;
 };
 
-struct SurfaceShape {
+struct hknpScaledConvexShapeBase {
     unsigned int unused;
 };
 
-extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const SurfaceShape* shape,
+extern int hknpShapeUtil_createConvexHullGeometry(const BuildConfig* config, const hknpScaledConvexShapeBase* shape,
                          unsigned int version, unsigned int extra, int sentinel);
 
 // src: PC_PDB_2019 0x1416e2a40
-BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(SurfaceShape* self, const BuildConfig* config,
+BuildConfig* hknpScaledConvexShapeBase_buildSurfaceGeometry(hknpScaledConvexShapeBase* self, const BuildConfig* config,
                            const Geometry* geometryOut, unsigned int extra)
 {
     hknpShapeUtil_createConvexHullGeometry(config, self, geometryOut->version, extra, 0xffff);
@@ -1342,13 +1342,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpScaledConvexShapeScaleAndTransformCollector_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x60);
   }
-  return;
 }
 }   // namespace ns_hknpScaledConvexShapeScaleAndTransformCollector_operator_delete
 
@@ -1418,12 +1417,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpScaledConvexShapeScaleAndTransformCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x60);
   }
   return argument1;
 }

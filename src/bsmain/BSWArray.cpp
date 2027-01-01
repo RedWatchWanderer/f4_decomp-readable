@@ -28,7 +28,6 @@ void NiIntegersExtraData_CopyMembers();
 void BSWArray_CopyMembers(void)
 {
     NiIntegersExtraData_CopyMembers();
-    return;
 }
 
 // @f4 0x141cfcd20  bsmain/BSWArray.cpp:72
@@ -37,7 +36,6 @@ void NiIntegersExtraData_LoadBinary();
 void BSWArray_LoadBinary(void)
 {
     NiIntegersExtraData_LoadBinary();
-    return;
 }
 
 // @f4 0x141cfcd30  bsmain/BSWArray.cpp:79
@@ -46,7 +44,6 @@ void NiIntegersExtraData_LinkObject();
 void BSWArray_LinkObject(void)
 {
     NiIntegersExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cfcd40  bsmain/BSWArray.cpp:89
@@ -64,7 +61,6 @@ void NiIntegersExtraData_SaveBinary();
 void BSWArray_SaveBinary(void)
 {
     NiIntegersExtraData_SaveBinary();
-    return;
 }
 
 // @f4 0x141cfcd70  bsmain/BSWArray.cpp:104
@@ -73,7 +69,6 @@ void NiIntegersExtraData_IsEqual();
 void BSWArray_IsEqual(void)
 {
     NiIntegersExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cfcd80  bsmain/BSWArray.cpp:113
@@ -89,10 +84,14 @@ struct Object
     void* m20; // +0x20
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSWArray_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSWArray_TagS[];
+Object* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_ctor(Object*);
 void* NiExtraData_SetName(Object*, void*);
@@ -101,29 +100,33 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 Object* BSWArray_CreateObject()
 {
-    Object* result2 = (Object*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
-    Object* value6;
-    if (result2 != 0)
+    if (MemoryManager_Instance_uiinitFence != 2)
     {
-        NiExtraData_ctor(result2);
-        result2->m0 = BSWArray_vftable;
-        result2->m20 = 0;
-        result2->m18 = 0;
-        NiExtraData_SetName(result2, BSWArray_TagS);
-        value6 = result2;
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    Object* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
+    Object* result;
+    if (memory != 0)
+    {
+        NiExtraData_ctor(memory);
+        memory->m0 = BSWArray_vftable;
+        memory->m20 = 0;
+        memory->m18 = 0;
+        NiExtraData_SetName(memory, BSWArray_TagS);
+        result = memory;
     }
     else
     {
-        value6 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value6, BSFixedString_QEmptyString_empty);
-    return value6;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_BSWArray_CreateObject
 
@@ -255,13 +258,12 @@ BSWArray* BSWArray_Find(NiObjectNET* apObject)
 
 // @f4 0x141cfcfb0  bsmain/BSWArray.cpp:120
 namespace ns_CreateNS_BSWArray_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSWArray::Create
 void BSWArray_CreateObject();
 
 void CreateNS_BSWArray_Create(void)
 {
     BSWArray_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSWArray_Create
 
@@ -347,7 +349,7 @@ void init_BSWArray_ms_RTTI()
 
 // @f4 0x142bfec40
 namespace ns_atexit_BSWArray_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSWArray::TagS'
 
 extern char BSWArray_TagS;
 void BSFixedString_dtor(void *object);

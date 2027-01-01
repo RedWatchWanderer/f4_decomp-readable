@@ -1,4 +1,5 @@
 // Functions of shared/fileio/ModelLoader in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "IKeywordFormBase.h"
@@ -34,7 +35,6 @@
 #include "shared/BSStringT.h"
 #include "shared/BSStaticStringT.h"
 #include "shared/IOTask.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/QueuedFile.h"
 #include "TESFileContainer.h"
 #include "types/BGSKeyword.h"
@@ -61,6 +61,7 @@
 #include "enums/RESET_3D_FLAGS.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1400e1500  shared/fileio/ModelLoader.cpp:600
 namespace ns_QueuedReference_GetRequestedHandle3D {
@@ -268,7 +269,7 @@ inline bool ResolveHandle(const unsigned int* apHandle, SmartPtr& arSmartPointer
         uint32_t uiEntryMeta = pEntry->m_uiNextFreeEntry;
         if (((uiEntryMeta >> 26) & 1) == 0 ||
             (uiEntryMeta & 0x3e00000) != uiAge ||
-            (static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != uiIndex)
+            (arSmartPointer.m_pObject->m_uiRefCount >> 11) != uiIndex)
         {
             arSmartPointer = 0;
         }
@@ -4552,7 +4553,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else
@@ -5093,37 +5094,7 @@ namespace
 }   // namespace ns_UpdateSecondaryQueueCallback
 
 // @f4 0x1400e7130  bscore/BSTObjectArena.h:195
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char {
-// Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
-
-class BSFixedString
-{
-public:
-    BSFixedString(const char* a_string);
-
-    void* data;
-};
-
-struct FixedStringArrayOwner
-{
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    BSTArrayHeapAllocator stringsAllocator;
-    BSTArrayBase Size;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(FixedStringArrayOwner* a_owner);
-
-int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char(FixedStringArrayOwner* a_owner, const char* aP0)
-{
-    void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Reserve(a_owner);
-    new (slot) BSFixedString(aP0);
-    return a_owner->Size.size - 1;
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_Add_char
+template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::Add<char const*>(const char*);
 
 // @f4 0x1400e7490  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_QueuedReference {
@@ -5568,132 +5539,7 @@ template BSTObjectArena<CancelRefData, BSTObjectArenaScrapAlloc, 128>::~BSTObjec
 }   // namespace ns_BSTObjectArena_CancelRefData_BSTObjectArenaScrapAlloc_128_dtor
 
 // @f4 0x1400ea2f0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_dtor {
-// The scrap heap: a fast per-thread heap for short-lived blocks.  src: RTTI
-class ScrapHeap {
-public:
-    // ScrapHeap::Deallocate  // src: PC_PDB_2019 0x141b14580
-    void Deallocate(void* block);
-};
-
-// The base of the scrap-heap page allocators: holds the heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAllocBase::~BSTObjectArenaScrapAllocBase  // src: PC_PDB_2019 0x141b13890
-    ~BSTObjectArenaScrapAllocBase();
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-// The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
-struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
-    // BSTObjectArenaScrapAlloc::Deallocate  // src: PC_PDB_2019 0x141b138c0
-    void Deallocate(void* block) const;
-};
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: PC_PDB_2019 (class name)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T items[N];
-        Page* next;
-    };
-
-    typedef T value_type;
-
-    ~BSTObjectArena();
-
-    void ClearFront(bool freePages);
-    void Clear(bool freePages);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* head;
-    Page** tail;
-    Page* last;
-    Page* freePages;
-    T* back;
-    T* front;
-    uint32_t size;
-};
-
-// Removes the front item; frees its page when it was the page's last item.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::ClearFront(bool freePages)
-{
-    front->~T();
-    ++front;
-    Page* page = head;
-    Page** link = &page->next;
-    if (front >= reinterpret_cast<T*>(link)) {
-        Page* next = *link;
-        if (page == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(page);
-            head = next;
-        } else {
-            *link = this->freePages;
-            this->freePages = head;
-            head = next;
-        }
-    }
-    --size;
-}
-
-// Removes every item and page; with freePages, also frees the pages kept for reuse.  src: PC_PDB_2019 (method name)
-template <class T, class Allocator, uint32_t N>
-inline void BSTObjectArena<T, Allocator, N>::Clear(bool freePages)
-{
-    while (size) {
-        ClearFront(freePages);
-    }
-    while (head) {
-        Page* next = head->next;
-        if (head == last) {
-            back = 0;
-            front = 0;
-            tail = &head;
-            last = 0;
-        } else {
-            front = next->items;
-        }
-        if (freePages) {
-            this->Deallocate(head);
-        } else {
-            head->next = this->freePages;
-            this->freePages = head;
-        }
-        head = next;
-    }
-    last = 0;
-    back = 0;
-    front = 0;
-    tail = &head;
-    if (freePages) {
-        while (this->freePages) {
-            Page* next = this->freePages->next;
-            this->Deallocate(this->freePages);
-            this->freePages = next;
-        }
-    }
-}
-
-// Frees every item and page.  src: PC_PDB_2019 0x1400ea2f0
-template <>
-BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::~BSTObjectArena()
-{
-    Clear(true);
-}
-}   // namespace ns_BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_6_dtor
+template BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 6>::~BSTObjectArena();
 
 // @f4 0x1400eaa30
 namespace ns_BSFaceGenPendingHeadData_dtor {
@@ -7928,22 +7774,22 @@ bool QueuedHead::TryCompleteTask()
 {
     ScopedMemoryContext scope(0x4d);
     BSPointerHandleSmartPointer<RefManager> spref(hRef);
-    TESNPC* pBaseNPC = pNPC;
-    if (spref.getPtr() && pBaseNPC)
+    TESNPC* pnpc = pNPC;
+    if (spref.getPtr() && pnpc)
     {
         if (!bGeneticsApplied)
         {
-            if (pBaseNPC->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
+            if (pnpc->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
             {
                 TESNPC* pMale = PlayerSpouseFemale_pForm;
                 TESNPC* pFemale = PlayerSpouseMale_pForm;
-                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
+                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pnpc);
                 if (pMale && pFemale && pFaceNPC)
                 {
                     if (pPlayer->GetSex() == SEX_MALE)
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     else
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     bFaceChanged = true;
                 }
             }
@@ -7951,7 +7797,7 @@ bool QueuedHead::TryCompleteTask()
         }
         if (!bCustomMorphsApplied)
         {
-            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pBaseNPC))
+            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pnpc))
                 bFaceChanged = true;
             bCustomMorphsApplied = true;
         }

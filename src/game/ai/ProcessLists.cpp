@@ -1,4 +1,6 @@
 // Functions of game/ai/ProcessLists in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
@@ -91,6 +93,7 @@
 #include "layout/ProcessLists.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1011,13 +1014,12 @@ void ProcessLists_UpdateLowList(uint64_t self, uint64_t arg2)
     }
     _InterlockedIncrement(&LowListIndex_Active);
     const uint64_t value3 = LowListIndex_StartEvent;
-    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), static_cast<BOOL>(0)));
+    static_cast<uint32_t>(WaitForSingleObjectEx(reinterpret_cast<void*>(value3), static_cast<DWORD>((static_cast<uint32_t>(arg2) | 0xffffffffu)), 0));
     ProcessLists_UpdateMiddleLowList(self, 0);
     ProcessLists_DoUpdateLowList(self, 0);
     _InterlockedDecrement(&LowListIndex_Active);
     const uint64_t value8 = LowListIndex_EndEvent;
     static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value8)));
-    return;
 }
 }   // namespace ns_ProcessLists_UpdateLowList
 
@@ -2549,28 +2551,28 @@ extern uint64_t pPlayer;
 
 void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
-    if (!(apActor == 0)) {
+    if (apActor != 0) {
         const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
         CombatManager_StopCombatWithActor(value271);
         const uint64_t value461 = TESObjectREFR_pPlayerRefr;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value461)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value461) {
             ProcessLists_StopCombatandAlarmonPlayerTeammates(self);
         }
         AIProcess* pprocess = apActor->pCurrentProcess;
-        if (!(pprocess == 0)) {
+        if (pprocess != 0) {
             AIProcess_SetNumberGuardsArresting(pprocess, 0);
         }
         const uint64_t value821 = pPlayer;
-        if (!(reinterpret_cast<uint64_t>(apActor) != value821)) {
+        if (reinterpret_cast<uint64_t>(apActor) == value821) {
             *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
             const uint64_t value1051 = pPlayer;
             *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
             const uint64_t value1221 = pPlayer;
             PlayerCharacter_SetEscaping(value1221, 0, 0);
         }
-        if (!(static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) != 0)) {
+        if (static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) == 0) {
             AIProcess* value1411 = apActor->pCurrentProcess;
-            if (!(value1411 == 0)) {
+            if (value1411 != 0) {
                 AIProcess_SetEndAlarm(value1411, 1);
             }
         }
@@ -3207,15 +3209,15 @@ Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t aeType, unsi
     if ((uint32_t)aeType <= PackageNS::CRIME_TYPE_COUNT)
     {
         Node* node = lists[aeType];
-        Crime* result = 0;
-        while (node && node->item && !result)
+        Crime* preturncrime = 0;
+        while (node && node->item && !preturncrime)
         {
             Crime* pcrime = node->item;
             node = node->next;
             if (pcrime && pcrime->iCrimeNumber == aiCrime)
-                result = pcrime;
+                preturncrime = pcrime;
         }
-        return result;
+        return preturncrime;
     }
     return 0;
 }
@@ -3345,8 +3347,8 @@ void ProcessLists_ResetJobs(void)
                         value = ((NiRefObject*)ptr2)->DeleteThis();
                     }
                 }
-                cursor = cursor + 16;
-                count = count - 1;
+                cursor += 16;
+                --count;
             } while (count != 0);
         }
         *(int*)ProcessListJobs_ActorProcessDataA_iSize = 0;
@@ -3366,8 +3368,8 @@ void ProcessLists_ResetJobs(void)
                         ((VObject2*)ptr3)->DeleteThis();
                     }
                 }
-                cursor2 = cursor2 + 8;
-                count2 = count2 - 1;
+                cursor2 += 8;
+                --count2;
             } while (count2 != 0);
         }
         *(int*)ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
@@ -4909,12 +4911,12 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     BSSimpleList<Crime*>** ppList = GlobalCrimeListArray;
     BSSimpleList<Crime*>** const ppEnd = ppList + 7;
     for (; ppList != ppEnd; ++ppList) {
-        const BSSimpleList<Crime*>* pList = *ppList;
+        const BSSimpleList<Crime*>* pglobalList = *ppList;
         uint32_t isaveGameCount = 0;
         const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
-        for (const BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
-            if (pNode->m_item) {
-                pNode->m_item->SaveGame(apSaveGameBuffer);
+        for (const BSSimpleList<Crime*>* plist = pglobalList; plist; plist = plist->m_pkNext) {
+            if (plist->m_item) {
+                plist->m_item->SaveGame(apSaveGameBuffer);
                 ++isaveGameCount;
             }
         }
@@ -5019,7 +5021,6 @@ void ProcessLists_CalculateAliveActorList();
 void ProcessLists_InitLoadGame(void)
 {
     ProcessLists_CalculateAliveActorList();
-    return;
 }
 
 // @f4 0x140f0faa0  game/ai/ProcessLists.cpp:4981
@@ -5382,7 +5383,7 @@ struct ReferenceArray
     }
 };
 
-struct ReferenceSearch;
+struct ProcessLists;
 struct Point3;
 struct ReferenceFilter;
 struct CollectReferences
@@ -5391,10 +5392,10 @@ struct CollectReferences
     ReferenceFilter* rFilter;
 };
 
-void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ReferenceSearch* search, const Point3& center, float radius,
+void ProcessLists_GetActorsWithinRangeOfPoint_GetActorsAsREFRsbyPtrFunctorFilter(ProcessLists* search, const Point3& center, float radius,
                   const CollectReferences& visitor);
 
-void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ReferenceSearch* search, const Point3& arCenter, float afRadius,
+void ProcessLists_GetActorsWithinRangeOfPointFilter_TESObjectREFR(ProcessLists* search, const Point3& arCenter, float afRadius,
                   ReferenceArray* aRetArray, ReferenceFilter* arFilter)
 {
     aRetArray->Clear();
@@ -5551,7 +5552,7 @@ BSTSmartPointer_MovementControllerNPC* Actor_QMovementControllerNPC(Actor*);
 
 void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned int aID, IMovementControllerFunctor& arFunctor)
 {
-    Actor* result = (Actor*)(TESForm_GetFormByNumericID(aID, aID, &arFunctor));
+    Actor* result = TESForm_GetFormByNumericID(aID, aID, &arFunctor);
     if (result != 0 && result->cFormType == 0x41)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
@@ -5572,8 +5573,8 @@ void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned 
             }
         }
         NiRefObject* sub = (NiRefObject*)&result->m20;
-        long result5 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result5) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -6380,8 +6381,8 @@ void ProcessListJobs::Clear(bool abTF)
                 if (v4 != 0) {
                     DecRefCount((uint8_t *)(v4 + 0x20));
                 }
-                v6 = v6 + 2;
-                v7 = v7 - 1;
+                v6 += 2;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6401,12 +6402,12 @@ void ProcessListJobs::Clear(bool abTF)
             v6 = (int64_t *)(ProcessListJobs_RagdollVelUpdateDataA);
             do {
                 v5 = (int64_t *)*v6;
-                if (v5 != (int64_t *)0x0) {
+                if (v5 != nullptr) {
                     v2 = v5 + 1;
                     decref_38(v2, v5);
                 }
-                v6 = v6 + 1;
-                v7 = v7 - 1;
+                ++v6;
+                --v7;
             } while (v7 != 0);
         }
         if (abTF) {
@@ -6414,7 +6415,6 @@ void ProcessListJobs::Clear(bool abTF)
         }
         ProcessListJobs_RagdollVelUpdateDataA_iSize = 0;
     }
-    return;
 }
 }   // namespace ns_ProcessListJobs_Clear
 
@@ -6928,9 +6928,9 @@ uint64_t BSClothExtraData_HasWorld(uint64_t);
 
 bool ProcessLists_lambda_6a25d20a_operator_call(lambda_6a25d20a* self, uint64_t apClothExtra)
 {
-    if (!(apClothExtra == 0)) {
+    if (apClothExtra != 0) {
         const uint64_t callResult171 = BSClothExtraData_HasWorld(apClothExtra);
-        if (!(static_cast<uint8_t>(callResult171) == 0)) {
+        if (static_cast<uint8_t>(callResult171) != 0) {
             const uint64_t value261 = reinterpret_cast<uint64_t>(self->addUpdateJob);
             *reinterpret_cast<uint8_t*>(value261) = 1;
         }
@@ -7275,28 +7275,26 @@ uint32_t ProcessLists_lambda_298eee52_operator_call(uint64_t self, uint8_t* peff
     uint64_t h20;
     uint64_t v0;
     uint8_t* v1;
-    uint64_t t0;
-    uint64_t r2;
     uint64_t t3;
     uint64_t t4;
-    t0 = *(uint64_t*)(peffect);
-    r2 = ((BSTempEffect *)t0)->GetType();
-    if (((uint32_t)r2 == 4)) {
+    uint64_t t0 = *(uint64_t*)(peffect);
+    uint64_t r2 = ((BSTempEffect *)t0)->GetType();
+    if ((uint32_t)r2 == 4) {
         t3 = *(uint64_t*)(peffect);
-        if ((t3 != (uint64_t)0)) {
-            if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)self)))) {
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30) != (uint64_t)0)) {
-                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x30), (uint8_t)0x1);
+        if (t3 != (uint64_t)0) {
+            if (*(uint64_t*)((uint8_t*)t3 + 0x98) == *(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)self))) {
+                if (*(uint64_t*)((uint8_t*)t3 + 0x30) != (uint64_t)0) {
+                    ((void (*)(uint64_t, uint8_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)*(uint64_t*)((uint8_t*)t3 + 0x30)) + 0x168))(*(uint64_t*)((uint8_t*)t3 + 0x30), (uint8_t)0x1);
                 }
-                *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x18) = (uint64_t)0;
+                *(uint64_t*)((uint8_t*)t3 + 0x18) = (uint64_t)0;
                 h20 = t3;
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+                _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
                 DeferredDeleter_Add_BSTempEffect((uint8_t*)&h20);
                 t4 = h20;
-                if ((t4 != (uint64_t)0)) {
+                if (t4 != (uint64_t)0) {
                     ((NiRefObject *)t4)->DecRefCount();
                 }
-                *(uint8_t*)((uint8_t*)(uint8_t*)abRemove) = (uint8_t)0x1;
+                *(uint8_t*)abRemove = (uint8_t)0x1;
             }
             v0 = t3;
         } else {
@@ -7320,13 +7318,13 @@ uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(BSTA
 uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layout::NiPointer_BSTempEffect* aspTempEffect)
 {
     BSTempEffect* value131 = aspTempEffect->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetType();
-    if (!(static_cast<uint32_t>(callResult221) != 5)) {
-        BSTempEffect* value331 = aspTempEffect->m_pObject;
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
-        if (!(value361 == 0)) {
-            const uint64_t callResult451 = reinterpret_cast<uint64_t>(reinterpret_cast<BSTempEffect*>(value331)->Get3D());
-            if (!(callResult451 == 0)) {
+    const uint64_t callResult221 = value131->GetType();
+    if (static_cast<uint32_t>(callResult221) == 5) {
+        BSTempEffect* tempEffect = aspTempEffect->m_pObject;
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(tempEffect) + 0x42);
+        if (value361 != 0) {
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(tempEffect->Get3D());
+            if (callResult451 != 0) {
                 BSTArray* value561 = self->ar1stPersonObjects;
                 BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
             }
@@ -8074,15 +8072,12 @@ uint64_t DeferredDeleter_Add_BSTempEffect(layout::NiPointer_BSTempEffect*);
 
 uint32_t ProcessLists_lambda_c12dc436_operator_call(lambda_c12dc436* self, layout::NiPointer_BSTempEffect* peffect, uint64_t abRemove)
 {
-    UpdateAndRemoveFunctor* value1 = self->functor;
-    BSTempEffect* value2 = peffect->m_pObject;
-    const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(value1, value2);
+    const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(self->functor, peffect->m_pObject);
     *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(callResult1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    BSTempEffect* value5 = peffect->m_pObject;
-    if (value5 == 0) {
+    if (peffect->m_pObject == 0) {
         return BSContainer::Continue;
     }
     DeferredDeleter_Add_BSTempEffect(peffect);
@@ -8877,7 +8872,6 @@ void BSTArray<PackageLocationsAwaitingPaths, BSTArrayHeapAllocator>::Conditional
 
 // @f4 0x140f155f0  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_lambda_c12dc436 {
-
 // src: PC_PDB_2019 0x140f155f0
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -8923,7 +8917,6 @@ public:
 
     // src: PC_PDB_2019 0x140188550
     void Remove(uint32_t index, uint32_t count);
-
 };
 
 typedef BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator> EffectArray;
@@ -8950,7 +8943,7 @@ void BSTArray_ConditionalRemove_lambda_c12dc436(EffectArray* effects, const Effe
     {
         if (aFunctor(*curr))
         {
-            if ((*curr))
+            if (*curr)
                 DeferredDeleter_Add_BSTempEffect(*curr);
 
             if (abRemoveFast)
@@ -10196,7 +10189,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_4ce17ca0(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -10539,7 +10532,7 @@ struct ScopedLock
     BSSpinLock* m_pLock;
 };
 
-// Reloads the owner's body under its lock.  src: reasoned name
+// Reloads the owner's body under its lock.  src: PDB 1.10.155 (name)
 void ProcessLists::ForEachGlobalEffect(void* aVisitor)
 {
     ScopedLock guard(&GlobalEffectsLock);
@@ -10715,7 +10708,7 @@ void LoadedReferenceMap::LoadedReferenceMap_ForEachRef_lambda_8375d86d(EntryVisi
 
 // @f4 0x140f16cb0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_918b3694 {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -10723,7 +10716,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_d8eb4181(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -11366,35 +11359,7 @@ Obj* BSTArray_ctor_SyncQueueObj(Obj* self)
 }   // namespace ns_BSTArray_ctor_SyncQueueObj
 
 // @f4 0x140f17e70  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_BSPointerHandle {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_BSPointerHandle(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_BSPointerHandle
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140f18070
 namespace ns_BSTLocklessQueue_ObjMultiProdCons_ctor_Actor {
@@ -11457,9 +11422,9 @@ ChangeProcessLevelFunctor* ChangeProcessLevelFunctor_ctor(ChangeProcessLevelFunc
 	apThis->ActorForTempchange_pBuffer = 0;
 	apThis->ActorForTempchange_uiAllocSize = 0;
 	BSTArrayBase_ctor(&apThis->k18);
-	apThis->bForceLastTimeSeen = (unsigned char)((unsigned char)abForceLastSeenTime);
+	apThis->bForceLastTimeSeen = (unsigned char)abForceLastSeenTime;
 	apThis->bStartOver = 0;
-	apThis->bChangeLevel = (unsigned char)((unsigned char)abChangeLevel);
+	apThis->bChangeLevel = (unsigned char)abChangeLevel;
 	return apThis;
 }
 }   // namespace ns_ChangeProcessLevelFunctor_ctor
@@ -11495,7 +11460,7 @@ char* LowListIndex_ctor_float(char* thisPtr, float aTimeout, float aHour, bool a
     LowListIndex_Timer_uiUpdateCount = 0;
     LowListIndex_Timer_bStopped = 0;
     LowListIndex_Timer = BSPrecisionTimer_GetTimer();
-    LowListIndex_Timer_iTargetTime = (__int64)(float)(BSPrecisionTimer_fFrequencyMS * aTimeout);
+    LowListIndex_Timer_iTargetTime = (__int64)(BSPrecisionTimer_fFrequencyMS * aTimeout);
     _InterlockedIncrement(&LowListIndex_Active);
 
     unsigned int start = LowListIndex_Wrapper_Start;
@@ -11865,73 +11830,7 @@ void Array::BSTArray_dtor_SyncQueueObj()
 }   // namespace ns_BSTArray_dtor_SyncQueueObj
 
 // @f4 0x140f18ae0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_BSPointerHandle(BSTObjectArena* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140f18c70
 namespace ns_ChangeProcessLevelFunctor_dtor {
@@ -12035,7 +11934,7 @@ uint64_t GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call(
         return callResult261;
     } else {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspActor);
-        if (!(value331 == 0)) {
+        if (value331 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value331)->value);
         }
         const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
@@ -12197,7 +12096,6 @@ struct NiPointer_BSTempEffect
 
 class BSTempEffect
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -12255,7 +12153,7 @@ struct Object
 unsigned int CountSavedTempEffectsVisitor_operator_call(Object* apThis, NiPointer_BSTempEffect* arItem)
 {
 	unsigned char r0 = arItem->m_pObject->GetManagerHandlesSaveLoad();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	++apThis->uiCount;
 	}
@@ -12295,23 +12193,22 @@ extern "C" int DetachTempEffectFunctor_operator_call(DetachTempEffectFunctor* se
 
 // @f4 0x140f192f0  game/ai/ProcessLists.cpp:363
 namespace ns_FindTempEffectFunctor_operator_call {
-
 uint64_t FindTempEffectFunctor_operator_call(uint64_t arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint32_t value211 = *reinterpret_cast<const uint32_t*>(arg1);
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(apEffect + 0x28);
-        if (!(value231 != value211)) {
+        if (value231 == value211) {
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
         } else {
             const uint64_t callResult401 = reinterpret_cast<BSTempEffect*>(apEffect)->GetType();
-            if (!(static_cast<uint32_t>(callResult401) != 9)) {
+            if (static_cast<uint32_t>(callResult401) == 9) {
                 const uint32_t value511 = *reinterpret_cast<const uint32_t*>(arg1 + 0x4);
                 const uint32_t value541 = *reinterpret_cast<const uint32_t*>(apEffect + 0x38);
-                if (!(value541 != value511)) {
+                if (value541 == value511) {
                     const uint64_t value591 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
                     const uint64_t value631 = *reinterpret_cast<const uint64_t*>(apEffect + 0xb8);
-                    if (!(value631 != value591)) {
+                    if (value631 == value591) {
                         *reinterpret_cast<uint64_t*>(arg1 + 0x10) = apEffect;
                     }
                 }
@@ -12390,12 +12287,12 @@ struct PushMatchingEffectsFunctor { BSTempEffect* pEffect; };   // the members u
 
 uint32_t PushMatchingEffectsFunctor_operator_call(PushMatchingEffectsFunctor* arg1, uint64_t apEffect)
 {
-    if (!(apEffect == 0)) {
+    if (apEffect != 0) {
         const uint64_t callResult271 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackable();
-        if (!(static_cast<uint8_t>(callResult271) == 0)) {
+        if (static_cast<uint8_t>(callResult271) != 0) {
             BSTempEffect* value401 = arg1->pEffect;
-            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(reinterpret_cast<BSTempEffect*>(value401));
-            if (!(static_cast<uint8_t>(callResult461) == 0)) {
+            const uint64_t callResult461 = reinterpret_cast<BSTempEffect*>(apEffect)->GetStackableMatch(value401);
+            if (static_cast<uint8_t>(callResult461) != 0) {
                 reinterpret_cast<BSTempEffect*>(apEffect)->Push();
             }
         }
@@ -12417,8 +12314,8 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
 {
     uint32_t outputValue1;
     BSTempEffect* value131 = arg2->m_pObject;
-    const uint64_t callResult221 = reinterpret_cast<BSTempEffect*>(value131)->GetManagerHandlesSaveLoad();
-    if (!(static_cast<uint8_t>(callResult221) == 0)) {
+    const uint64_t callResult221 = value131->GetManagerHandlesSaveLoad();
+    if (static_cast<uint8_t>(callResult221) != 0) {
         BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
         const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
@@ -12427,8 +12324,8 @@ uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout
         BGSSaveGameBuffer_SaveDataEndian(value441, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
         BSTempEffect* value781 = arg2->m_pObject;
         const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value781);
-        BGSSaveGameBuffer* value841 = arg1->pSaveGameBuffer;
-        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(value841));
+        BGSSaveGameBuffer* saveGameBuffer = arg1->pSaveGameBuffer;
+        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(saveGameBuffer));
     }
     return BSContainer::Continue;
 }
@@ -12578,14 +12475,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char IMovementFormIDManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: IMovementFormIDManager::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* IMovementFormIDManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = IMovementFormIDManager_vftable;
     BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -12660,10 +12556,10 @@ void* PackageLocationsAwaitingPaths_scalar_deleting_dtor(PackageLocationsAwaitin
     }
     if (apArg1->spRequest_pPtr != 0)
     {
-        PathingRequestClosePoint* value2 = apArg1->spRequest_pPtr;
+        PathingRequestClosePoint* request = apArg1->spRequest_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spRequest_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            request->vf0(1);
         }
     }
     if ((apArg2 & 1) != 0)
@@ -12861,19 +12757,7 @@ uint32_t BSTArray_Add_SyncQueueObj(CountedArray* array, Counted** aValue) {
 template unsigned int BSTArray<NiPointer<BSTempEffect>, BSTArrayHeapAllocator>::Add(const NiPointer<BSTempEffect>&);
 
 // @f4 0x140f19e90  bscore/BSTObjectArena.h:185
-void* BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(void*, void*);
-
-int BSTObjectArena_Add_ProcessLists(layout::BSTObjectArena_BSPointerHandle_TESObjectREFR_BSTObjectArenaScrapAlloc* apArg1, void* amValue)
-{
-    void* result = BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(apArg1, amValue);
-    if (result != 0)
-    {
-        *(int*)result = *(int*)amValue;
-    }
-    int value = apArg1->Size;
-    value--;
-    return value;
-}
+template unsigned int BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Add(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>&&);
 
 // @f4 0x140f19ec0  bscore/bstlocklessqueue.h:218
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Add_Actor {
@@ -13241,33 +13125,7 @@ bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_Actor(BSTLocklessQueue_ObjQue
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_Actor
 
 // @f4 0x140f1a460  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_Begin_BSPointerHandle_TESObjectREFR {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_Begin_BSPointerHandle_TESObjectREFR
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x140f1a4d0  game/ai/ProcessLists.cpp:769
 namespace ns_LowListIndex_CheckTime {
@@ -13434,78 +13292,7 @@ void BSTArray_Clear_SyncQueueObj(RefCountedArray* array, bool freeMemory)
 }
 
 // @f4 0x140f1a6f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-typedef uint32_t ArenaSlot;
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR(BSTObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140f1a840  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_Actor {
@@ -13713,11 +13500,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_Actor(void*, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >*);
 
-void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle(Object* apArg1, BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8);
+    BSTLocklessQueue_PtrMultiProdCons_Add_Actor(&apArg1->m8, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_FreeObject_BSPointerHandle
 
@@ -13953,18 +13740,10 @@ bool LowListIndex_Next(uint32_t& arIndex)
 }   // namespace ns_LowListIndex_Next
 
 // @f4 0x140f1b0c0  bscore/BSTObjectArena.h:66
-// src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEnd_BSPointerHandle(void* apPage)
-{
-    return (char*)apPage + 0x80;
-}
+template const char* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140f1b0d0  bscore/BSTObjectArena.h:68
-// src: reasoned - address of subobject at 0x80
-void* BSTObjectArena_PageEndT_BSPointerHandle(void* apPage)
-{
-    return (char*)apPage + 0x80;
-}
+template const BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140f1b0e0  game/ai/ProcessLists.cpp:1412
 namespace ns_ProcessListJobs_ActorProcessData_Process {
@@ -13976,12 +13755,11 @@ struct ActorProcessData
 	Actor* spActor;
 	float fDelta;
 	unsigned char bRunMovement;
-    Actor* Process(unsigned int auiArg1);
+    void Process(unsigned int auiArg1);
 };
 
 class Actor
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -14154,7 +13932,7 @@ void Actor_UpdatePickNodes(Actor*);
 void ProcessLists_RunActorUpdate(unsigned __int64, Actor*, unsigned int, float);
 Actor* Actor_UpdateMagic(Actor*, float);
 
-Actor*ActorProcessData::Process(unsigned int auiArg1)
+void ActorProcessData::Process(unsigned int auiArg1)
 {
 	Actor* v0 = spActor;
 	if (v0)
@@ -14164,17 +13942,16 @@ Actor*ActorProcessData::Process(unsigned int auiArg1)
 	{
 	if (bRunMovement)
 	{
-	AIProcess_SetBumped(u3002, (unsigned int)auiArg1 | 0xffffffff);
+	AIProcess_SetBumped(u3002, auiArg1 | 0xffffffff);
 	Actor_UpdateMovement(spActor, fDelta);
 	}
 	spActor->UpdateAnimation(fDelta);
 	Actor_UpdatePickNodes(spActor);
 	ProcessLists_RunActorUpdate(BSTSingletonSDMBase_pinstanceS_ProcessLists, spActor, 0, 0.0f);
-	return Actor_UpdateMagic(spActor, 0.0f);
-
+	Actor_UpdateMagic(spActor, 0.0f);
+	return;
 	}
 	}
-	return v0;
 }
 }   // namespace ns_ProcessListJobs_ActorProcessData_Process
 
@@ -14193,8 +13970,8 @@ __int64 DeferredDeleter_Add_MuzzleFlash(__int64);
 __int64 MuzzleFlash_Update(__int64, float, __int64);
 static __forceinline void Help_1(unsigned int& v1052, __int64& t9, __int64& v1051, __int64& v1029)
 {
-    v1052 = (unsigned int)((int)(-1));
-    t9 = (__int64)((__int64)&*(int*)((char*)(v1051) + 8));
+    v1052 = (unsigned int)(-1);
+    t9 = (__int64)&*(int*)((char*)(v1051) + 8);
     v1029 = (unsigned int)_InterlockedDecrement((long*)(t9));
 }
 
@@ -14203,7 +13980,7 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     MuzzleFlash* v1003;
 
     __int64 v1005;
-    unsigned int v1006;
+    unsigned int parentReferenceHandleBits;
 
     int v_lh0;
     __int64 v1007;
@@ -14221,36 +13998,36 @@ __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
     v1003 = self->pFlash;
     MFJobData* v1004;
     v1004 = self;
-    v1005 = (__int64)((__int64)&v_lh0);
-    v1006 = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
+    v1005 = (__int64)&v_lh0;
+    parentReferenceHandleBits = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
     {
       __int64 pparentref;
-    pparentref = (__int64)((__int64)0);
-    v_lh0 = (int)(v1006);
-    v1007 = (__int64)((__int64)&pparentref);
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2((__int64)(v1005), (__int64)(v1007));
-    v1021 = (__int64)(pparentref);
+    pparentref = (__int64)0;
+    v_lh0 = (int)(parentReferenceHandleBits);
+    v1007 = (__int64)&pparentref;
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1005, v1007);
+    v1021 = pparentref;
     }
     v1022 = v1004->pFlash;
-    float v1023;
-    v1023 = (float)(v1004->fDeltaTime);
-    v1024 = (__int64)(v1021);
-    v1029 = (__int64)MuzzleFlash_Update((__int64)(v1022), (float)(v1023), (__int64)(v1024));
+    float deltaTime;
+    deltaTime = v1004->fDeltaTime;
+    v1024 = v1021;
+    v1029 = MuzzleFlash_Update((__int64)(v1022), deltaTime, v1024);
     if ((unsigned char)v1004->bRemoved != (unsigned char)0) {
         v1038 = v1004->pFlash;
-        v1029 = (__int64)DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
+        v1029 = DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
     }
     if (v1021 != (__int64)0) {
         __int64 t9;
-        v1051 = (__int64)(v1021 + (__int64)32);
+        v1051 = v1021 + (__int64)32;
         Help_1(v1052, t9, v1051, v1029);
-        t11 = (unsigned int)((int)(v1029) & (unsigned int)1023);
+        t11 = (int)(v1029) & (unsigned int)1023;
         if (t11 == (unsigned int)0) {
-            v1054 = (__int64)(*(__int64*)((char*)(v1051)));
-            v1029 = (__int64)((NiRefObject*)(v1051))->DeleteThis();
+            v1054 = *(__int64*)((char*)(v1051));
+            v1029 = ((NiRefObject*)(v1051))->DeleteThis();
         }
     }
-    return (__int64)(v1029);
+    return v1029;
 }
 }   // namespace ns_ProcessListJobs_MFJobData_Process
 
@@ -14901,111 +14678,10 @@ void BSSimpleList<BSPointerHandle<Actor> >::RemoveHead(DeallocateFunction apDeal
 }   // namespace ns_BSSimpleList_RemoveHead_Actor
 
 // @f4 0x140f1bda0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-struct Node
-{
-    uint8_t unknown000[0x80];
-    Node* parent;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    Node* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node** headLink = &object->pHead;
-    Node* head = *headLink;
-    Node* parent = head->parent;
-    if (head == object->pCurr)
-    {
-        object->ppTail = headLink;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = parent;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, head);
-        *headLink = parent;
-    }
-    else
-    {
-        Node* stored = object->pAvail;
-        head->parent = stored;
-        Node* previousHead = *headLink;
-        *headLink = parent;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140f1be20  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc {
-// One 32-entry block of a ChunkedQueue.
-struct ChunkedQueueBlock {
-    uint32_t items[32];
-    ChunkedQueueBlock* next;
-};
-
-// The block allocator at the start of the queue.
-struct ChunkedQueueAllocator {
-    void* BSTObjectArenaScrapAlloc_Allocate(size_t size);
-
-    char unknown00[0x10];
-};
-
-// A queue of 4-byte entries stored in linked fixed-size blocks, with a free list of recycled blocks.
-struct BSTObjectArena {
-    ChunkedQueueAllocator allocator;
-    ChunkedQueueBlock** ppTail;
-    ChunkedQueueBlock* pCurr;
-    ChunkedQueueBlock* pAvail;
-    uint32_t* pCurrAddPos;
-    ChunkedQueueBlock* pCurrHeadPos;
-    uint32_t Size;
-
-    uint32_t* AddEntry();
-};
-
-// src: reasoned name (reserves the next entry, starting a new block when the current one is full)
-uint32_t* BSTObjectArena::AddEntry()
-{
-    if (!pCurr || pCurrAddPos == pCurr->items + 32) {
-        ChunkedQueueBlock* block;
-        if (pAvail) {
-            block = pAvail;
-            pAvail = block->next;
-        } else {
-            block = static_cast<ChunkedQueueBlock*>(allocator.BSTObjectArenaScrapAlloc_Allocate(sizeof(ChunkedQueueBlock)));
-        }
-        if (block) {
-            block->next = 0;
-            *ppTail = block;
-            ppTail = &block->next;
-        }
-        pCurr = block;
-        pCurrAddPos = block->items;
-        if (!pCurrHeadPos)
-            pCurrHeadPos = block;
-    }
-    ++Size;
-    return pCurrAddPos++;
-}
-}   // namespace ns_BSTObjectArena_Reserve_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSTObjectArenaScrapAlloc
+template void* BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140f1bed0  game/ai/ProcessLists.cpp:728
 namespace ns_LowListIndex_Reset {
@@ -15096,79 +14772,10 @@ void BSTArrayInternal_SwapItems_BSTTuple_Actor_float_16_Swap(Arg* apItem1, Arg* 
 }   // namespace ns_BSTArrayInternal_SwapItems_BSTTuple_Actor_float_16_Swap
 
 // @f4 0x140f1c2b0  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSPointerHandle_Actor {
-struct ChunkedQueueOwner;
-
-// Position in a chunked queue; a position without an owner is a raw chunk cursor.
-struct ChunkedQueueCursor {
-    explicit ChunkedQueueCursor(uint8_t* position) : position(position), owner(nullptr) {}
-    ChunkedQueueCursor(uint8_t* position, ChunkedQueueOwner* owner) : position(owner ? position : nullptr), owner(owner) {}
-    ChunkedQueueCursor(const ChunkedQueueCursor& other) : position(other.position), owner(other.owner) {}
-
-    uint8_t* position;
-    ChunkedQueueOwner* owner;
-};
-
-struct BSTObjectArena {
-    ChunkedQueueCursor Begin();
-
-    // The read position; at the end of the first chunk it moves on to the linked chunk.
-    uint8_t* HeadPosition() const
-    {
-        uint8_t* position = pCurrAddPos;
-        if (pCurr) {
-            uint8_t** link = reinterpret_cast<uint8_t**>(pCurr + 0x80);
-            if (position >= reinterpret_cast<uint8_t*>(link) && *link) {
-                position = *link;
-            }
-        }
-        return position;
-    }
-
-    uint8_t unknown00[0x8];
-    ChunkedQueueOwner* pHead;
-    uint8_t unknown10[0x8];
-    uint8_t* pCurr;
-    uint8_t unknown20[0x8];
-    uint8_t* pCurrAddPos;
-    uint8_t* pCurrHeadPos;
-};
-
-// src: reasoned name (cursor at the queue's current position; when empty, steps past a full first chunk)
-ChunkedQueueCursor BSTObjectArena::Begin()
-{
-    return pCurrHeadPos == pCurrAddPos ? ChunkedQueueCursor(HeadPosition()) : ChunkedQueueCursor(pCurrHeadPos, pHead);
-}
-}   // namespace ns_BSTObjectArena_begin_BSPointerHandle_Actor
+template BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x140f1c320  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_begin_BSPointerHandle_TESObjectREFR {
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
-    const uintptr_t end = fields[6];
-    uintptr_t current = fields[5];
-    uint64_t empty[2];
-    uint64_t occupied[2];
-    const uint64_t* selected;
-    if (end == current) {
-        const uintptr_t chunk = fields[3];
-        if (chunk && current >= chunk + 0x80) {
-            const uintptr_t next = *reinterpret_cast<const uintptr_t*>(chunk + 0x80);
-            current = next ? next : current;
-        }
-        empty[0] = current;
-        empty[1] = 0;
-        selected = empty;
-    } else {
-        occupied[1] = fields[1];
-        occupied[0] = occupied[1] ? end : 0;
-        selected = occupied;
-    }
-    result[0] = selected[0];
-    result[1] = selected[1];
-    return result;
-}
-}   // namespace ns_BSTObjectArena_begin_BSPointerHandle_TESObjectREFR
+template BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x142aad120  game/ai/ProcessLists.cpp:803
 namespace ns_init_LowListIndex_EndEvent {
@@ -15596,7 +15203,7 @@ void atexit_LowListIndex_EndEvent()
 // @f4 0x142be44c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -15679,7 +15286,7 @@ void DestroyActorProcessDataA()
 
 // @f4 0x142be4620
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_ProcessLists {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_ProcessLists;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -15774,9 +15381,8 @@ void atexit_ProcessListJobs_RagdollVelUpdateDataA()
         if (ProcessListJobs_RagdollVelUpdateDataA_iSize != 0)
         {
             void* value = ProcessListJobs_RagdollVelUpdateDataA;
-            int value2 = ProcessListJobs_RagdollVelUpdateDataA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)ProcessListJobs_RagdollVelUpdateDataA_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -15789,7 +15395,7 @@ void atexit_ProcessListJobs_RagdollVelUpdateDataA()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

@@ -111,14 +111,18 @@ struct BSPathingRequest
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMovementSetPathFollowing_vftable[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_MovementAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementPathManagerAgent[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementQueryPathFollowing[];
 extern unsigned char MovementAgentPathFollowerVirtual_vftable_IMovementSetPathFollowing[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char IMovementSetPathFollowing_TypeString[];
 extern unsigned char IMovementQueryPathFollowing_TypeString[];
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(void*);
 void* IMovementInterface_dtor(void*);
@@ -141,20 +145,24 @@ void MovementAgentPathFollowerVirtual_dtor(MovementAgentPathFollowerVirtual* apA
     void* value7 = apArg1->spPath;
     if (apArg1->spPath != 0)
     {
-        void* value3 = apArg1->spPath;
+        void* oldPath = apArg1->spPath;
         if (_InterlockedDecrement((long*)&apArg1->spPath->uiRefCount) == 0)
         {
-            BSPathingSolution_dtor(value3);
-            MemoryManager::Instance().Deallocate(value3, false);
+            BSPathingSolution_dtor(oldPath);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
         }
-        value7 = value3;
+        value7 = oldPath;
     }
     if (apArg1->spRequest != 0)
     {
-        BSPathingRequest* value8 = apArg1->spRequest;
+        BSPathingRequest* request = apArg1->spRequest;
         if (_InterlockedDecrement((long*)&apArg1->spRequest->uiRefCount) == 0)
         {
-            value8->vf0(1);
+            request->vf0(1);
         }
     }
     apArg1->m30 = IMovementSetPathFollowing_vftable;
@@ -266,7 +274,7 @@ void* MovementAgentPathFollowerVirtual_GetAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -285,7 +293,7 @@ void* MovementAgentPathFollowerVirtual_QClassAgentType()
 {
     if ((S4_MovementAgentPathFollowerVirtual & 1) == 0)
     {
-        S4_MovementAgentPathFollowerVirtual = S4_MovementAgentPathFollowerVirtual | 1;
+        S4_MovementAgentPathFollowerVirtual |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentPathFollowerVirtual, "Virtual Path Follower");
         atexit_atonexit(atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString);
     }
@@ -782,11 +790,10 @@ struct vc0 {
 };
 
 
-void MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
+bool MovementAgentPathFollowerVirtual_IsMoving(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->IsPathing();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->IsPathing();
 }
 
 // @f4 0x142542e60  bspathfinding/MovementAgentPathFollowerVirtual.cpp:609
@@ -996,15 +1003,14 @@ uint64_t MovementAgentPathFollowerVirtual_LoadGame(uint64_t self, uint64_t arStr
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value351 = outputValue1;
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value351;
+    *reinterpret_cast<uint32_t*>(self + 0x40) = outputValue1;
     reinterpret_cast<DispatchInterface_34*>(arStream)->DoReadPathingRequest(self + 0x48);
     const uint64_t callResult651 = reinterpret_cast<DispatchInterface_41*>(arStream)->DoReadPathingSolution(self + 0x50);
-    const uint64_t value681 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (value681 == 0) {
+    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (path == 0) {
         return callResult651;
     } else {
-        const uint64_t callResult771 = BSPathingSolution_IsValid(value681);
+        const uint64_t callResult771 = BSPathingSolution_IsValid(path);
         if (static_cast<uint8_t>(callResult771) != 0) {
             return callResult771;
         } else {
@@ -1283,12 +1289,12 @@ void BSTDerivedCreator_MovementAgentPathFollowerVirtual_MovementAgent_Destroy(vo
 #pragma pop_macro("MovementAgent_DESTRUCTOR_DECLARED")
 
 // @f4 0x142543b30  bspathfinding/BSPathingRequest.h:227
-struct Obj {
+struct BSPathingRequest {
     char m_pad_0x0[0xd8];
     unsigned ActorAttributes_uiData;
 };
 
-unsigned BSPathingRequest_GetWaitIfPlayerWaits(Obj* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
+unsigned BSPathingRequest_GetWaitIfPlayerWaits(BSPathingRequest* self) { return (self->ActorAttributes_uiData >> 7) & 1; }
 
 // @f4 0x142543b40  bspathfinding/BSPathingActorAttributes.h:165
 struct Record
@@ -1358,7 +1364,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual(
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementAgentPathFollowerVirtual
 
 // @f4 0x142c03630
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentPathFollowerVirtual'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentPathFollowerVirtual;
@@ -1370,7 +1376,7 @@ void atexit_autoRegisterMovementAgentPathFollowerVirtual()
 
 // @f4 0x142c03640
 namespace ns_atexit_MovementAgentPathFollowerVirtual_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentPathFollowerVirtual::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentPathFollowerVirtual;
 void BSFixedString_dtor(void *object);

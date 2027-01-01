@@ -26,7 +26,7 @@ void AbstractHeap_InitHeap(MemoryHeap*);
 
 MemoryHeap* MemoryHeap_ctor_bool(MemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)abSupportsSwapping, (unsigned char)abAllowDecommits);
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
@@ -170,7 +170,6 @@ void AbstractHeap_GetHeapStats();
 void MemoryHeap_GetHeapStats(void)
 {
     AbstractHeap_GetHeapStats();
-    return;
 }
 
 // @f4 0x141b1a340  bscore/MemoryHeap.cpp:212
@@ -353,7 +352,7 @@ void AbstractHeap_InitHeap(UnitTestMemoryHeap*);
 
 UnitTestMemoryHeap* UnitTestMemoryHeap_ctor(UnitTestMemoryHeap* apThis, unsigned __int64 aiSize, unsigned __int64 aiInitialSize, unsigned __int64 apName, bool abSupportsSwapping, bool abAllowDecommits)
 {
-	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)((unsigned char)abSupportsSwapping), (unsigned char)((unsigned char)abAllowDecommits));
+	AbstractHeap_ctor(apThis, aiSize, aiInitialSize, apName, 0x10000, (unsigned char)abSupportsSwapping, (unsigned char)abAllowDecommits);
 	apThis->bDeletingHeap = 0;
 	apThis->pVtable = MemoryHeap_vftable;
 	AbstractHeap_InitHeap(apThis);
@@ -573,7 +572,7 @@ extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestM
 
 // @f4 0x141b1a9c0  bscore/AbstractHeap.h:60
 // src: reasoned layout: a block base at +0x80 and its size at +0x48
-struct Heap_141b1a9c0 {
+struct AbstractHeap {
     char unk00[0x48];
     unsigned long long MemHeapSize;  // 48
     char unk50[0x30];
@@ -581,7 +580,7 @@ struct Heap_141b1a9c0 {
 };
 
 // src: reasoned; true when the address lies inside the block. Name unknown.
-bool AbstractHeap_PointerInHeap(const Heap_141b1a9c0* heap, const char* address)
+bool AbstractHeap_PointerInHeap(const AbstractHeap* heap, const char* address)
 {
     return address >= heap->pMemHeap && address < heap->pMemHeap + heap->MemHeapSize;
 }

@@ -111,9 +111,8 @@ struct vc0 {
 
 void BGSZoomData_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearData();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearData();
 }
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77
@@ -128,23 +127,20 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void BGSZoomData_InitItemImpl(uint64_t self, uint64_t arg2)
 {
-    uint32_t outputValue1;
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
     if ((static_cast<uint8_t>((value1 >> 3)) & 1) != 0) {
         return;
     }
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x38);
-    outputValue1 = value2;
+    uint32_t outputValue1 = value2;
     if (value2 == 0) {
         return;
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult1);
-    const uint32_t value6 = outputValue1;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value6);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(outputValue1);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x38) = callResult4;
-    return;
 }
 }   // namespace ns_BGSZoomData_InitItemImpl
 
@@ -204,11 +200,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -290,7 +290,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -362,7 +362,7 @@ bool BGSZoomData::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;

@@ -316,10 +316,10 @@ extern char autoRegisterPathBuilderClosePointPath[];
 extern char atexit_autoRegisterPathBuilderClosePointPath[];
 }
 
-int init_autoRegisterPathBuilderClosePointPath() {
+void init_autoRegisterPathBuilderClosePointPath() {
     int typeId = PathingRequestClosePoint_GetClassType();
     AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(autoRegisterPathBuilderClosePointPath, typeId);
-    return atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
+    atexit_atonexit(atexit_autoRegisterPathBuilderClosePointPath);
 }
 }   // namespace ns_init_autoRegisterPathBuilderClosePointPath
 
@@ -357,7 +357,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderClosePoint
 
 // @f4 0x142bbe5f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathBuilderClosePointPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterPathBuilderClosePointPath;

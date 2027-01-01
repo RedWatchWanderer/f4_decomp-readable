@@ -170,9 +170,9 @@ void Block::BSBTreeFile_PageBasics_MoveLeft(uint32_t auiDest, uint32_t auiStart,
     if (auiStart == auiDest) return;
     if (auiCount == 0) return;
     uint32_t bytes = auiCount << 4;
-    uint32_t bytes8 = auiCount * 8;
+    uint32_t uipageIndexMoveSize = auiCount * 8;
     memmove_s((char*)this + (uint64_t)auiDest * 16, bytes, (char*)this + (uint64_t)auiStart * 16, bytes);
-    memmove_s((char*)this + 0xaa8 + (uint64_t)auiDest * 8, bytes8, (char*)this + 0xaa8 + (uint64_t)auiStart * 8, bytes8);
+    memmove_s((char*)this + 0xaa8 + (uint64_t)auiDest * 8, uipageIndexMoveSize, (char*)this + 0xaa8 + (uint64_t)auiStart * 8, uipageIndexMoveSize);
 }
 }   // namespace ns_BSBTreeFile_PageBasics_MoveLeft
 #pragma pop_macro("memmove_s")

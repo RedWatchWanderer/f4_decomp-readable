@@ -74,7 +74,8 @@ void BSScript_Array_dtor(Array* self)
 }   // namespace ns_BSScript_Array_dtor
 
 // @f4 0x142718290  bsscript/BSScriptArray.cpp:111
-class SaveVisitor {
+namespace BSScript {
+class IVMSaveLoadInterface {
 public:
     virtual void v00();
     virtual void v01();
@@ -98,11 +99,12 @@ public:
     virtual void v13();
     virtual void* GetWritableStringTable();
 };
+}
 
 void BSScript_Internal_WritableStringTable_AddToStringTable(void* writer, void* data);
 
 struct Child {
-    void BSScript_Variable_PreSave(SaveVisitor* visitor);
+    void BSScript_Variable_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint8_t unk00[0x10];
 };
@@ -150,7 +152,7 @@ struct Node {
         return it;
     }
 
-    void BSScript_Array_PreSave(SaveVisitor* visitor);
+    void BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor);
 
     uint64_t unk00;
     Header header;
@@ -161,7 +163,7 @@ struct Node {
 };
 
 // Saves the node and its children.
-void Node::BSScript_Array_PreSave(SaveVisitor* visitor) {
+void Node::BSScript_Array_PreSave(BSScript::IVMSaveLoadInterface* visitor) {
     int32_t eelementRawType = header.BSScript_TypeInfo_GetRawType();
     Item* item = 0;
     if (eelementRawType == 1) {
@@ -201,17 +203,15 @@ int BSScript_Array_SaveArray(Array* obj, __int64 arStorage, __int64 aSaveLoadInt
         __int64 seventh;
         __int64 eighth;
     } uicurElement;
-    unsigned int value3;
-    bool bretVal;
     __int64 value4;
     __int64 third2;
     __int64 sixth2;
     __int64 fifth2;
-    value3 = 0;
-    bretVal = true;
+    unsigned int value3 = 0;
+    bool bretVal = true;
     uicurElement.first = value3;
     again:
-    if (value3 < (unsigned int)obj->ElementsA.iSize) {
+    if (value3 < obj->ElementsA.iSize) {
         if (bretVal &&
                 BSScript_Variable_WriteVariable(((__int64)value3 << 4) + reinterpret_cast<__int64>(obj->ElementsA.pBuffer), arStorage, aSaveLoadInterface) != 0) {
             bretVal = true;
@@ -1152,7 +1152,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1162,11 +1162,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_abf18b61_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (sub->pData == BSFixedString_QEmptyString_empty)
         {
-            Object3* value4 = apArg1->Functor;
-            void* result3 = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->apArrayToLoad->m0);
-            BSsprintf_char_uint64(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", value4->uicurElement->m0, result3);
+            Object3* functor = apArg1->Functor;
+            void* saveHandle = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->apArrayToLoad->m0);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to read element data for element %u in array 0x%016llX from save", functor->uicurElement->m0, saveHandle);
             BSFixedString_operator_shl(sub, tmp);
-            value8 = value4;
+            value8 = functor;
         }
     }
     BSFixedString_operator_assign(arMessage, sub);
@@ -1232,7 +1232,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -1242,11 +1242,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_b13012d6_GetErrorMsg(Object
         unsigned char tmp[1024];
         if (sub->pData == BSFixedString_QEmptyString_empty)
         {
-            Object3* value4 = apArg1->Functor;
-            void* result3 = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->__this);
-            BSsprintf_char_uint64(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", value4->uicurElement->m0, result3);
+            Object3* functor = apArg1->Functor;
+            void* saveHandle = apArg1->Functor->aSaveLoadInterface->GetSaveHandleForArray(apArg1->Functor->__this);
+            BSsprintf_char_uint64(tmp, 0x400, "Failed to write element %u on array 0x%016llX to save game", functor->uicurElement->m0, saveHandle);
             BSFixedString_operator_shl(sub, tmp);
-            value8 = value4;
+            value8 = functor;
         }
     }
     BSFixedString_operator_assign(arMessage, sub);
@@ -1549,7 +1549,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray()
 
 // @f4 0x142c07840
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1559,7 +1559,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07850
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1569,7 +1569,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptArray() { BSFixedString_
 
 // @f4 0x142c07860
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1579,7 +1579,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptArray() { BSFixedString_dto
 
 // @f4 0x142c07870
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);
@@ -1589,7 +1589,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptArray() { BSFixedString_dt
 
 // @f4 0x142c07880
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptArray {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptArray;
 void BSFixedString_dtor(void *object);

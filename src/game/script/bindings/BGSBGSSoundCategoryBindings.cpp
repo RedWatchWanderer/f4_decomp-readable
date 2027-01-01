@@ -33,11 +33,11 @@ struct EventSource {
     uint64_t unk00;
 };
 
-struct SourceOwner : SourceOwnerBase, EventSource {
+struct BGSSoundCategory : SourceOwnerBase, EventSource {
 };
 
 // Opens a scope on owner's event source and fires it with no arguments.
-void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, SourceOwner* owner) {
+void GameScript_mem_SoundCategory_Pause(void* apVM, void* auiStackID, BGSSoundCategory* owner) {
     BSSoundCategoryHandle catHandle;
     BSSoundCategoryHandle_ctor(&catHandle, owner);
     BSSoundCategoryHandle_Pause(&catHandle, 0, 0);
@@ -157,7 +157,7 @@ struct Target {
     void* vtbl;
 };
 
-struct Holder {
+struct BGSSoundCategory {
     char pad00[0x30];
     Target target;
 };
@@ -172,7 +172,7 @@ struct TargetHandle {
 
 // Wraps the holder's target in a handle (none for a null holder) and passes the value to it.
 // src: reasoned (FUN_ placeholder until the owning class is known)
-void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, Holder* holder, float arg1)
+void GameScript_mem_SoundCategory_SetFrequency(void* apVM, void* auiStackID, BGSSoundCategory* holder, float arg1)
 {
     TargetHandle handle;
     handle.BSSoundCategoryHandle_ctor(holder ? &holder->target : 0);
@@ -777,7 +777,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBin
 
 // @f4 0x142bf90e0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSoundCategoryBindings;
 void BSFixedString_dtor(void *object);
@@ -787,7 +787,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundCategoryBindings() { 
 
 // @f4 0x142bf90f0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSoundCategoryBindings;
 void BSFixedString_dtor(void *object);
@@ -797,7 +797,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundCategoryBindings() { 
 
 // @f4 0x142bf9100
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategoryBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSoundCategoryBindings;
 void BSFixedString_dtor(void *object);
@@ -807,7 +807,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundCategoryBindings() { BSF
 
 // @f4 0x142bf9110
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSoundCategoryBindings;
 void BSFixedString_dtor(void *object);
@@ -817,7 +817,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundCategoryBindings() { BS
 
 // @f4 0x142bf9120
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSoundCategoryBindings;
 void BSFixedString_dtor(void *object);

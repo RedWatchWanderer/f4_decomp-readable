@@ -720,9 +720,9 @@ void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
 {
     BSReadWriteLock_LockForRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
     ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
-    const ImageSpaceBaseData* value3 = self->pOverRideBaseData;
-    if (value3 != 0) {
-        const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value3));
+    const ImageSpaceBaseData* overRideBaseData = self->pOverRideBaseData;
+    if (overRideBaseData != 0) {
+        const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(overRideBaseData));
         const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
         const uint32_t value6 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
         *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value6;
@@ -730,8 +730,8 @@ void ImageSpaceManager_ResetToBaseData(layout::ImageSpaceManager* self)
         BSReadWriteLock_UnlockRead(reinterpret_cast<uintptr_t>(ImageSpaceManager_kBaseDataLock));
         return;
     }
-    const ImageSpaceBaseData* value4 = self->pBaseData;
-    const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(value4));
+    const ImageSpaceBaseData* baseData = self->pBaseData;
+    const uint64_t callResult3 = ImageSpaceData_SetBaseData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData), reinterpret_cast<uint64_t>(baseData));
     const uint64_t callResult4 = ImageSpaceData_ClearModData(reinterpret_cast<uint64_t>(&self->kCurrentEOFData));
     const uint32_t value7 = *reinterpret_cast<uint32_t*>(&self->MotionBlurIntensity);
     *reinterpret_cast<uint32_t*>(&self->kCurrentEOFData.kModData.fDataA[19]) = value7;
@@ -1933,10 +1933,10 @@ public:
 void ImageSpaceManager::ShutdownEffects()
 {
     for (int i = 0; i < 232; ++i) {
-        ImageSpaceEffect* effect = effects[i];
-        if (effect != 0) {
-            effect->Shutdown();
-            delete effect;
+        ImageSpaceEffect* peffect = effects[i];
+        if (peffect != 0) {
+            peffect->Shutdown();
+            delete peffect;
             effects.SetAt(i, 0);
         }
     }
@@ -1977,31 +1977,31 @@ struct ImageSpaceManager {
 
 void ImageSpaceManager::ShutdownGeometry()
 {
-    const uint64_t value131 = spScreenTriShape;
-    if (!(value131 == 0)) {
+    const uint64_t oldScreenTriShape = spScreenTriShape;
+    if (oldScreenTriShape != 0) {
         spScreenTriShape = 0;
-        const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
-        if (!(atomicValue301 != 0)) {
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<NiRefObject*>(value131)->DeleteThis();
+        const uint32_t atomicValue301 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldScreenTriShape)->value));
+        if (atomicValue301 == 0) {
+            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(oldScreenTriShape);
+            reinterpret_cast<NiRefObject*>(oldScreenTriShape)->DeleteThis();
         }
     }
-    const uint64_t value421 = spPartialScreenTriShape;
-    if (!(value421 == 0)) {
+    const uint64_t oldPartialScreenTriShape = spPartialScreenTriShape;
+    if (oldPartialScreenTriShape != 0) {
         spPartialScreenTriShape = 0;
-        const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value));
-        if (!(atomicValue591 != 0)) {
-            const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value421);
-            reinterpret_cast<DispatchInterface_44*>(value421)->DeleteThis();
+        const uint32_t atomicValue591 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldPartialScreenTriShape)->value));
+        if (atomicValue591 == 0) {
+            const uint64_t value651 = *reinterpret_cast<const uint64_t*>(oldPartialScreenTriShape);
+            reinterpret_cast<DispatchInterface_44*>(oldPartialScreenTriShape)->DeleteThis();
         }
     }
-    const uint64_t value711 = spDynamicScreenTriShape;
-    if (!(value711 == 0)) {
+    const uint64_t oldDynamicScreenTriShape = spDynamicScreenTriShape;
+    if (oldDynamicScreenTriShape != 0) {
         spDynamicScreenTriShape = 0;
-        const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value711)->value));
-        if (!(atomicValue881 != 0)) {
-            const uint64_t value941 = *reinterpret_cast<const uint64_t*>(value711);
-            reinterpret_cast<DispatchInterface_61*>(value711)->DeleteThis();
+        const uint32_t atomicValue881 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldDynamicScreenTriShape)->value));
+        if (atomicValue881 == 0) {
+            const uint64_t value941 = *reinterpret_cast<const uint64_t*>(oldDynamicScreenTriShape);
+            reinterpret_cast<DispatchInterface_61*>(oldDynamicScreenTriShape)->DeleteThis();
         }
     }
 }
@@ -2034,17 +2034,17 @@ void ImageSpaceManager_PrepareEndOfFrameEffects(uint64_t self)
     for (;;) {
         const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x18);
         const uint64_t value521 = *reinterpret_cast<const uint64_t*>(loopValue2 + value481);
-        if (!(value521 == 0)) {
+        if (value521 != 0) {
             const uint64_t value611 = *reinterpret_cast<const uint64_t*>(value521);
             const uint64_t callResult641 = reinterpret_cast<ImageSpaceEffect*>(value521)->IsActive();
-            if (!(static_cast<uint8_t>(callResult641) == 0)) {
+            if (static_cast<uint8_t>(callResult641) != 0) {
                 ImageSpaceManager_iActiveEffectsCount = (ImageSpaceManager_iActiveEffectsCount + 1);
                 ImageSpaceManager_iLastEffect = loopValue1;
             }
         }
         loopValue1 = (loopValue1 + 1);
         loopValue2 = (loopValue2 + 8);
-        if (static_cast<int32_t>(loopValue1) <= static_cast<int32_t>(0x15)) {
+        if (static_cast<int32_t>(loopValue1) <= 0x15) {
             continue;
         } else {
             return;
@@ -11540,17 +11540,15 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurHigh *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
-    __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
+    BSTArrayBase_SetAllocSize(ptr + 16, value6, value5, value8, 8);
     unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
-    __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(ptr + 16, value10, value9, 8);
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
@@ -11559,10 +11557,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     }
     unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
-    __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(ptr + 16, value14, value13, 8);
     if (addUninitialized2 != -1) {
         ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
@@ -11572,10 +11569,9 @@ __int64 BSImagespaceShaderRadialBlurHigh_ctor(__int64 obj)
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
     unsigned int value18 = *(int*)(ptr4 + 8);
-    __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(ptr4 + 16, value17, value18, 8);
     if (addUninitialized3 != -1) {
         ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
@@ -11622,17 +11618,15 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     unsigned int pixelConstantNamesA_iAllocSize = *(int *)&((fields::BSImagespaceShaderRadialBlurMedium *)obj)->PixelConstantNamesA_iAllocSize;
     unsigned int value5 = *(int*)(ptr + 8);
     __int64 value6 = (__int64)&locals;
-    __int64 value7 = ptr + 16;
     unsigned int value8 = pixelConstantNamesA_iAllocSize > value3 ? pixelConstantNamesA_iAllocSize : value3;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    BSTArrayBase_SetAllocSize(value7, value6, value5, value8, 8);
+    BSTArrayBase_SetAllocSize(ptr + 16, value6, value5, value8, 8);
     unsigned int value9 = *(int*)(ptr + 8);
     __int64 value10 = (__int64)&locals;
-    __int64 value11 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(value11, value10, value9, 8);
+    unsigned int addUninitialized = BSTArrayBase_AddUninitialized(ptr + 16, value10, value9, 8);
     if (addUninitialized != -1) {
         ptr2 = *(__int64*)ptr + ((__int64)addUninitialized << 3);
         if (ptr2 != 0) {
@@ -11641,10 +11635,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     }
     unsigned int value13 = *(int*)(ptr + 8);
     __int64 value14 = (__int64)&locals;
-    __int64 value15 = ptr + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr;
-    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(value15, value14, value13, 8);
+    unsigned int addUninitialized2 = BSTArrayBase_AddUninitialized(ptr + 16, value14, value13, 8);
     if (addUninitialized2 != -1) {
         ptr3 = *(__int64*)ptr + ((__int64)addUninitialized2 << 3);
         if (ptr3 != 0) {
@@ -11654,10 +11647,9 @@ __int64 BSImagespaceShaderRadialBlurMedium_ctor(__int64 obj)
     __int64 ptr4 = obj + 528;
     __int64 value17 = (__int64)&locals;
     unsigned int value18 = *(int*)(ptr4 + 8);
-    __int64 value19 = ptr4 + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     locals.second = ptr4;
-    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(value19, value17, value18, 8);
+    unsigned int addUninitialized3 = BSTArrayBase_AddUninitialized(ptr4 + 16, value17, value18, 8);
     if (addUninitialized3 != -1) {
         ptr5 = *(__int64*)ptr4 + ((__int64)addUninitialized3 << 3);
         if (ptr5 != 0) {
@@ -14353,7 +14345,7 @@ void* BSImagespaceShaderAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int 
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_scalar_deleting_dtor {
 void BSImagespaceShader_dtor(void* object);
 
-// src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
+// Original: BSImagespaceShaderAmbientOcclusionBlur::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
 void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSImagespaceShader_dtor(object);
@@ -17046,32 +17038,32 @@ void BSImagespaceShaderCopy_CopyRenderTarget(uint8_t* self, int32_t aDest, int32
     BSBatchRenderer_BeginPass(0, self);
     BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(BSGraphics_gRenderTargetManager, 0, aSrc, false);
     BSGraphics_Renderer_DrawTriShape_BSGraphicsRenderer(BSGraphics_gRenderer, (uint8_t*)ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->pRendererData, 0, ImageSpaceManager_pInstance->spScreenTriShape.m_pObject->TriangleCount);
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v0 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v0 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) != (uint64_t)0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = (*(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) | 1);
-        *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x3e0) = (uint64_t)0;
+    if (*(uint64_t*)((uint8_t*)v0 + 0x3e0) != (uint64_t)0) {
+        *(uint32_t*)((uint8_t*)v0 + 0x14) = (*(uint32_t*)((uint8_t*)v0 + 0x14) | 1);
+        *(uint64_t*)((uint8_t*)v0 + 0x3e0) = (uint64_t)0;
     }
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v1 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v1 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) != 1)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1) = (*(uint32_t*)((uint8_t*)(uint8_t*)v1) | 0x10);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v1 + 0xd0) = 1;
+    if (*(uint32_t*)((uint8_t*)v1 + 0xd0) != 1) {
+        *(uint32_t*)((uint8_t*)v1) = (*(uint32_t*)((uint8_t*)v1) | 0x10);
+        *(uint32_t*)((uint8_t*)v1 + 0xd0) = 1;
     }
-    if ((*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0)) {
+    if (*(uint64_t*)(BSGraphics_pCurContext) != (uint64_t)0) {
         v2 = (*(uint64_t*)(BSGraphics_pCurContext) + (uint64_t)0x1b70);
     } else {
         v2 = (BSGraphics_pDefaultContext + (uint64_t)0x1b70);
     }
-    if ((*(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) != 3)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)v2) = (*(uint32_t*)((uint8_t*)(uint8_t*)v2) | 4);
-        *(uint32_t*)((uint8_t*)(uint8_t*)v2 + 0xa8) = 3;
+    if (*(uint32_t*)((uint8_t*)v2 + 0xa8) != 3) {
+        *(uint32_t*)((uint8_t*)v2) = (*(uint32_t*)((uint8_t*)v2) | 4);
+        *(uint32_t*)((uint8_t*)v2 + 0xa8) = 3;
     }
     BSShader_EndTechnique(self);
     BSBatchRenderer_EndPass();
@@ -17129,13 +17121,13 @@ void BSGraphics_Renderer_FlushConstantGroup(uint64_t self, ConstantGroup* apCons
 {
     BSGraphics_CheckCurrentThread();
     ID3D11Buffer* value261 = apConstantGroup1->pBuffer;
-    if (!(value261 == 0)) {
+    if (value261 != 0) {
         const uint64_t value611 = BSGraphics_pContext;
         const uint64_t value651 = *reinterpret_cast<const uint64_t*>(value611);
         reinterpret_cast<ID3D11DeviceContext*>(value611)->Unmap(reinterpret_cast<uint64_t>(value261), 0);
     }
     ID3D11Buffer* value711 = apConstantGroup2->pBuffer;
-    if (!(value711 == 0)) {
+    if (value711 != 0) {
         const uint64_t value951 = BSGraphics_pContext;
         const uint64_t value991 = *reinterpret_cast<const uint64_t*>(value951);
         reinterpret_cast<DispatchInterface_66*>(value951)->Unmap(reinterpret_cast<uint64_t>(value711), 0);
@@ -17280,10 +17272,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur13;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur13_GetImagespaceFXMacros(BSImagespaceShaderBlur13* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_13;
@@ -17306,10 +17298,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur15;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur15_GetImagespaceFXMacros(BSImagespaceShaderBlur15* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_15;
@@ -17355,10 +17347,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur5;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur5_GetImagespaceFXMacros(BSImagespaceShaderBlur5* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_5;
@@ -17381,10 +17373,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBlur7;
 
 // Describes the "TEXTAP" entry.  src: STRING "TEXTAP"
-Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBlur7_GetImagespaceFXMacros(BSImagespaceShaderBlur7* describer, Descriptor* apMacros)
 {
     apMacros->name = "TEXTAP";
     apMacros->table = &str_7;
@@ -17666,10 +17658,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass2;
 
 // Describes the "HORIZONTAL_BLUR" entry.  src: STRING "HORIZONTAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass2_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass2* describer, Descriptor* apMacros)
 {
     apMacros->name = "HORIZONTAL_BLUR";
     apMacros->table = &str_empty;
@@ -17692,10 +17684,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass3;
 
 // Describes the "VERTICAL_BLUR" entry.  src: STRING "VERTICAL_BLUR"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass3_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass3* describer, Descriptor* apMacros)
 {
     apMacros->name = "VERTICAL_BLUR";
     apMacros->table = &str_empty;
@@ -17718,10 +17710,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderBokehDepthOfFieldPass4;
 
 // Describes the "COMPOSITE" entry.  src: STRING "COMPOSITE"
-Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderBokehDepthOfFieldPass4_GetImagespaceFXMacros(BSImagespaceShaderBokehDepthOfFieldPass4* describer, Descriptor* apMacros)
 {
     apMacros->name = "COMPOSITE";
     apMacros->table = &str_empty;
@@ -18116,10 +18108,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyScaleBias;
 
 // Describes the "SCALE_BIAS" entry.  src: STRING "SCALE_BIAS"
-Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyScaleBias_GetImagespaceFXMacros(BSImagespaceShaderCopyScaleBias* describer, Descriptor* apMacros)
 {
     apMacros->name = "SCALE_BIAS";
     apMacros->table = &str_empty;
@@ -18142,10 +18134,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyShadowMapToArray;
 
 // Describes the "COPY_DEPTH" entry.  src: STRING "COPY_DEPTH"
-Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyShadowMapToArray_GetImagespaceFXMacros(BSImagespaceShaderCopyShadowMapToArray* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_DEPTH";
     apMacros->table = &str_empty;
@@ -18168,10 +18160,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyStencil;
 
 // Describes the "COPY_STENCIL" entry.  src: STRING "COPY_STENCIL"
-Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyStencil_GetImagespaceFXMacros(BSImagespaceShaderCopyStencil* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_STENCIL";
     apMacros->table = &str_empty;
@@ -18194,10 +18186,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyVisAlpha;
 
 // Describes the "VIS_ALPHA" entry.  src: STRING "VIS_ALPHA"
-Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyVisAlpha_GetImagespaceFXMacros(BSImagespaceShaderCopyVisAlpha* describer, Descriptor* apMacros)
 {
     apMacros->name = "VIS_ALPHA";
     apMacros->table = &str_empty;
@@ -18220,10 +18212,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderCopyWaterMask;
 
 // Describes the "COPY_STENCIL_AND_WATER_MAT_ID" entry.  src: STRING "COPY_STENCIL_AND_WATER_MAT_ID"
-Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderCopyWaterMask_GetImagespaceFXMacros(BSImagespaceShaderCopyWaterMask* describer, Descriptor* apMacros)
 {
     apMacros->name = "COPY_STENCIL_AND_WATER_MAT_ID";
     apMacros->table = &str_empty;
@@ -18263,10 +18255,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDepthOfFieldFogged;
 
 // Describes the "FOGGED" entry.  src: STRING "FOGGED"
-Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDepthOfFieldFogged_GetImagespaceFXMacros(BSImagespaceShaderDepthOfFieldFogged* describer, Descriptor* apMacros)
 {
     apMacros->name = "FOGGED";
     apMacros->table = &str_empty;
@@ -18297,10 +18289,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDistantBlur;
 
 // Describes the "DISTANT" entry.  src: STRING "DISTANT"
-Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDistantBlur_GetImagespaceFXMacros(BSImagespaceShaderDistantBlur* describer, Descriptor* apMacros)
 {
     apMacros->name = "DISTANT";
     apMacros->table = &str_empty;
@@ -18354,10 +18346,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderDownsampleDepth;
 
 // Describes the "DOWNSAMPLE_DEPTH" entry.  src: STRING "DOWNSAMPLE_DEPTH"
-Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderDownsampleDepth_GetImagespaceFXMacros(BSImagespaceShaderDownsampleDepth* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE_DEPTH";
     apMacros->table = &str_empty;
@@ -18399,10 +18391,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGammaCorrectLUT;
 
 // Describes the "LUT" entry.  src: STRING "LUT"
-Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGammaCorrectLUT_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrectLUT* describer, Descriptor* apMacros)
 {
     apMacros->name = "LUT";
     apMacros->table = &str_empty;
@@ -18425,10 +18417,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGammaCorrectResize;
 
 // Describes the "RESIZE" entry.  src: STRING "RESIZE"
-Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGammaCorrectResize_GetImagespaceFXMacros(BSImagespaceShaderGammaCorrectResize* describer, Descriptor* apMacros)
 {
     apMacros->name = "RESIZE";
     apMacros->table = &str_empty;
@@ -18466,10 +18458,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderGreyScale;
 
 // Describes the "GREYSCALE" entry.  src: STRING "GREYSCALE"
-Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderGreyScale_GetImagespaceFXMacros(BSImagespaceShaderGreyScale* describer, Descriptor* apMacros)
 {
     apMacros->name = "GREYSCALE";
     apMacros->table = &str_empty;
@@ -18544,10 +18536,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample16;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample16_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample16* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_16;
@@ -18669,10 +18661,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample4;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample4_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample4* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_4_2;
@@ -18695,10 +18687,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRDownSample4CS;
 
 // Describes the "DOWNSAMPLE" entry.  src: STRING "DOWNSAMPLE"
-Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRDownSample4CS_GetImagespaceFXMacros(BSImagespaceShaderHDRDownSample4CS* describer, Descriptor* apMacros)
 {
     apMacros->name = "DOWNSAMPLE";
     apMacros->table = &str_4_2;
@@ -18825,10 +18817,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHDRTonemapBlendCinematic;
 
 // Describes the "BLEND" entry.  src: STRING "BLEND"
-Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHDRTonemapBlendCinematic_GetImagespaceFXMacros(BSImagespaceShaderHDRTonemapBlendCinematic* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLEND";
     apMacros->table = &str_4_2;
@@ -18874,10 +18866,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassBlurX;
 
 // Describes the "BLURX" entry.  src: STRING "BLURX"
-Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassBlurX_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassBlurX* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLURX";
     apMacros->table = &str_empty;
@@ -18900,10 +18892,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassBlurY;
 
 // Describes the "BLURY" entry.  src: STRING "BLURY"
-Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassBlurY_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassBlurY* describer, Descriptor* apMacros)
 {
     apMacros->name = "BLURY";
     apMacros->table = &str_empty;
@@ -18926,10 +18918,10 @@ struct Descriptor {
     void* second;
 };
 
-struct Describer;
+struct BSImagespaceShaderHUDGlassClear;
 
 // Describes the "CLEAR" entry.  src: STRING "CLEAR"
-Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(Describer* describer, Descriptor* apMacros)
+Descriptor* BSImagespaceShaderHUDGlassClear_GetImagespaceFXMacros(BSImagespaceShaderHUDGlassClear* describer, Descriptor* apMacros)
 {
     apMacros->name = "CLEAR";
     apMacros->table = &str_empty;

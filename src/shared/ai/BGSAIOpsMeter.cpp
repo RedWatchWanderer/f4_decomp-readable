@@ -73,19 +73,19 @@ BGSAIOperationsMeter* BGSAIOperationsMeter_ctor(BGSAIOperationsMeter* self)
 {
     BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = reinterpret_cast<uint64_t>(self);
     self->uiPathRequestsAllowedThisFrame = 0;
-    const uint32_t value3 = iPathRequestsAllowedPerFrame_uValue_str;
+    const uint32_t pathRequestsAllowedPerFrame = iPathRequestsAllowedPerFrame_uValue_str;
     self->uiPathRequestsDeniedTotal = 0;
     self->uiMaxPathRequestsAllowed = 0;
-    self->uiPathRequestsAllowedPerFrame = value3;
+    self->uiPathRequestsAllowedPerFrame = pathRequestsAllowedPerFrame;
     self->uiPathRequestsDeniedThisFrame = 0;
     self->uiEnumRefsAllowedThisFrame = 0;
-    const uint32_t value8 = iEnumRefsAllowedPerFrame_uValue_str;
+    const uint32_t enumRefsAllowedPerFrame = iEnumRefsAllowedPerFrame_uValue_str;
     self->uiEnumRefsDeniedThisFrame = 0;
     self->uiEnumRefsDeniedTotal = 0;
-    self->uiEnumRefsAllowedPerFrame = value8;
-    const uint32_t value11 = iUpdateDetectionsAllowedPerFrame_uValue_str;
+    self->uiEnumRefsAllowedPerFrame = enumRefsAllowedPerFrame;
+    const uint32_t updateDetectionsAllowedPerFrame = iUpdateDetectionsAllowedPerFrame_uValue_str;
     self->uiUpdateDetectionsAllowedThisFrame = 0;
-    self->uiUpdateDetectionsAllowedPerFrame = value11;
+    self->uiUpdateDetectionsAllowedPerFrame = updateDetectionsAllowedPerFrame;
     self->uiWanderRequestsMade = 0;
     self->uiWanderExpensiveRequestsMade = 0;
     self->uiWanderPointsTried = 0;
@@ -502,7 +502,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSAIOpsMeter()
 // @f4 0x142bb8200
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -517,7 +517,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb8260
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter()
 {
@@ -525,7 +525,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMet
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIOpsMeter
 
 // @f4 0x142bb8270
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMeter()
 {
@@ -533,7 +533,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIOpsMete
 
 // @f4 0x142bb8280
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIOpsMeter()
 {

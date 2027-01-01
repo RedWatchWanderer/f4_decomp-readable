@@ -59,7 +59,6 @@ void NiFloatInterpController_LoadBinary();
 void NiLightRadiusController_LoadBinary(void)
 {
     NiFloatInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c3ce60  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:84
@@ -68,7 +67,6 @@ void NiFloatInterpController_LinkObject();
 void NiLightRadiusController_LinkObject(void)
 {
     NiFloatInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c3ce70  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:92
@@ -77,7 +75,6 @@ void NiFloatInterpController_RegisterStreamables();
 void NiLightRadiusController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c3ce80  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:99
@@ -86,7 +83,6 @@ void NiFloatInterpController_SaveBinary();
 void NiLightRadiusController_SaveBinary(void)
 {
     NiFloatInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c3ce90  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:107
@@ -95,7 +91,6 @@ void NiFloatInterpController_IsEqual();
 void NiLightRadiusController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x141c3cea0  gamebryo/corelibs/nianimation/NiLightRadiusController.cpp:15
@@ -219,13 +214,13 @@ struct Data_141c3d110 {
     unsigned int value;  // 138
 };
 
-struct Object_141c3d110 {
+struct NiLightRadiusController {
     char unk00[0x38];
     Data_141c3d110* m_pkTarget;  // 38
 };
 
 // src: reasoned; copies the data +0x138 value into *arfValue when there is data. Name unknown.
-void NiLightRadiusController_GetTargetFloatValue(const Object_141c3d110* object, unsigned int* arfValue)
+void NiLightRadiusController_GetTargetFloatValue(const NiLightRadiusController* object, unsigned int* arfValue)
 {
     Data_141c3d110* plight = object->m_pkTarget;
     if (plight) {
@@ -239,7 +234,6 @@ void NiLightRadiusController_CreateObject();
 void CreateNS_NiLightRadiusController_Create(void)
 {
     NiLightRadiusController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3d140

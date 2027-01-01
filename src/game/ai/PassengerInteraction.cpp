@@ -422,19 +422,17 @@ uint64_t PassengerInteraction_DetermineSeatKeyword(uint64_t arRider, uint64_t ar
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    uint64_t pseatKeyword;
-    pseatKeyword = 0;
+    uint64_t pseatKeyword = 0;
     const uint64_t callResult241 = reinterpret_cast<uint64_t>(reinterpret_cast<TESObjectREFR*>(arMount)->Get3D());
-    if (!(callResult241 == 0)) {
+    if (callResult241 != 0) {
         const uint64_t callResult451 = NiObjectNET_GetExtraData(callResult241, reinterpret_cast<uintptr_t>(BSConnectPoint_Parents_TagS));
-        if (!(callResult451 == 0)) {
+        if (callResult451 != 0) {
             localState1.value1 = arRider;
             localState1.value2 = reinterpret_cast<uintptr_t>(&pseatKeyword);
             BSTArray_ForEach_lambda_6e953b57(callResult451 + 0x18, reinterpret_cast<uintptr_t>(&localState1));
         }
     }
-    const uint64_t value841 = pseatKeyword;
-    return value841;
+    return pseatKeyword;
 }
 }   // namespace ns_PassengerInteraction_DetermineSeatKeyword
 
@@ -1175,9 +1173,8 @@ void* ExtraDataList_RemoveInteractionByRider(void*, void*);
 
 void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BSTSmartPointer_RefrInteraction* arspInteraction)
 {
-    Object3* sptarget;
     int tmp2;
-    sptarget = 0;
+    Object3* sptarget = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&apArg1->m14, &sptarget);
     void* value12 = sptarget;
     if (sptarget != 0)
@@ -1198,8 +1195,8 @@ void PassengerInteraction_AssignInteractionImpl(PassengerInteraction* apArg1, BS
         }
         value7->AddChange(0x80000000);
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -1285,9 +1282,7 @@ void PassengerInteraction::BeginMountState()
 {
     union { Object3* tmp2; unsigned char pad_1[4]; };
 
-    void* spactor;
-
-    spactor = 0;
+    void* spactor = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&m10, &spactor);
     tmp2 = 0;
 
@@ -1317,8 +1312,8 @@ void PassengerInteraction::BeginMountState()
         if (tmp2 != 0)
         {
             NiRefObject* sub = (NiRefObject*)&tmp2->m20;
-            long result8 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-            if (0 == ((result8) & 0x3ff))
+            long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+            if (0 == ((refCount) & 0x3ff))
             {
                 sub->DeleteThis();
             }
@@ -1522,15 +1517,15 @@ void PassengerInteraction_lambda_0511b069_operator_call(void* owner, void* apChi
 // @f4 0x1409c6960  game/ai/PassengerInteraction.cpp:114
 namespace ns_PassengerInteraction_lambda_0511b069_helper_func_cdecl {
 class EventSource;
-class EventSink;
+class NiNode;
 class EventManager;
 
 extern EventManager* TaskQueueInterface_pInstance;  // the manager singleton
 
-void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, EventSink* sink, bool add, bool flag);
+void TaskQueueInterface_QueueNodeAttach(EventManager* manager, EventSource* source, NiNode* sink, bool add, bool flag);
 
 // src: reasoned name. Registers the sink for the source with the manager (add = true, flag = false).
-void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild, EventSink* apParent)
+void PassengerInteraction_lambda_0511b069_helper_func_cdecl(EventSource* apChild, NiNode* apParent)
 {
     TaskQueueInterface_QueueNodeAttach(TaskQueueInterface_pInstance, apChild, apParent, true, false);
 }
@@ -2115,7 +2110,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_6b1d99af(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c7060 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2478,7 +2473,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_dbc67aaa(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c72a0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2654,7 +2649,7 @@ struct ExtraInteraction {
 
 void BSTArray_ForEach_lambda_e152ac11(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x1409c73e0 on the part at +0x18 with the argument while
 // holding the shared lock.
 void ExtraInteraction::ForEach(void* arFunctor)
 {
@@ -2961,30 +2956,30 @@ uint32_t PassengerInteraction_lambda_1f95e83f_operator_call(Visitor* visitor, Ni
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = PassengerInteraction_lambda_1f95e83f_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = PassengerInteraction_lambda_1f95e83f_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_1f95e83f(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1f95e83f
 
@@ -3297,9 +3292,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -3598,7 +3593,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_P
 // @f4 0x142a73e00  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3818,7 +3813,7 @@ void init_bhkConvert_vHk2BSScaleSC_PassengerInteraction()
 // @f4 0x142bc6270
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3833,7 +3828,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc62d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerInteraction()
 {
@@ -3842,7 +3837,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PassengerIn
 
 // @f4 0x142bc62e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInteraction()
 {
@@ -3851,7 +3846,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PassengerInt
 
 // @f4 0x142bc62f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteraction()
 {
@@ -3860,7 +3855,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_PassengerInteract
 
 // @f4 0x142bc6300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction()
 {
@@ -3868,7 +3863,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PassengerInteraction
 
 // @f4 0x142bc6310
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<enum RefrInteraction::INTERACT_METHOD,IBSTCreator<RefrInteraction>,2,BSTSingle...'
 
 extern char instance_at_8_PassengerInteraction;
 void BSTScatterTableBase_dtor_RefrInteraction(void *object);
@@ -3877,7 +3872,7 @@ void atexit_BSTSingletonImplicit_instance_RefrInteraction() { BSTScatterTableBas
 
 // @f4 0x142bc6320
 namespace ns_atexit_registerPassengerInteraction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPassengerInteraction'
 
 extern char IBSTCreator_RefrInteraction_vftable;
 extern void* registerPassengerInteraction;

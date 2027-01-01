@@ -36,6 +36,7 @@
 #include "types/TESConditionItem.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSPropertySheet.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1406189c0  shared/tesforms/character/TESTopic.cpp:467
 namespace ns_TESTopic_ctor {
@@ -828,17 +829,17 @@ void TESTopic::InitSDM()
         struct { char *f0; uint32_t f1; } csettingName;
         csettingName.f0 = 0;
         csettingName.f1 = 0;
-        FormatBSString((BSString *)((uint8_t *)&csettingName.f0), (char const *)("sTopicSubtypeText%s%s"), table[idx * 2], prefix);
+        FormatBSString((BSString *)((uint8_t *)&csettingName.f0), "sTopicSubtypeText%s%s", table[idx * 2], prefix);
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        uint8_t *self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint8_t *self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
         char *str = csettingName.f0;
         e->fs = self ? BSFixedString_ctor_char(self,str ? str : (char *)"") : 0;
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        obj = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+        obj = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
         if (obj != 0) {
             char *q = ((char *)(((BSFixedString *)(e->fs))->QString()));
             uint64_t pf = e->prefix;
@@ -849,9 +850,9 @@ void TESTopic::InitSDM()
             uint8_t *coll = SettingT_GameSettingCollection_pCollection;
             if (coll == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                uint8_t *mem = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x138, 0, false)));
+                uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x138, 0, false)));
                 SettingT_GameSettingCollection_pCollection = mem ? (uint8_t *)GameSettingCollection_ctor(mem) : 0;
                 coll = SettingT_GameSettingCollection_pCollection;
             }
@@ -862,9 +863,9 @@ void TESTopic::InitSDM()
         e->obj = obj;
         if (str != 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
             csettingName.f0 = 0;
         }
         ++e;
@@ -1186,65 +1187,6 @@ TESTopicInfo *TESTopic::GetMatchingInfoHelper(TESQuest *apQuest, bool &abDisposi
 // @f4 0x14061ba30  shared/tesforms/character/TESTopic.cpp:1585
 namespace ns_TESTopic_GetAllMatchingInfosHelper {
 class TESTopicInfo;
-template <class T, class Allocator, unsigned N> class BSTObjectArena {
-public:
-  struct Chunk {
-    T entries[N];
-    Chunk *next;
-  };
-  struct Iterator {
-    T *entry;
-    Chunk *block;
-    Iterator(T *p, Chunk *c) : entry(p), block(c) {}
-    T &operator*() const { return *entry; }
-    bool operator!=(const Iterator &other) const { return entry != other.entry; }
-    Iterator &operator++() {
-      if (++entry >= block->entries + N) {
-        block = block->next;
-        if (block)
-          entry = block->entries;
-      }
-      return *this;
-    }
-  };
-  Allocator allocator;
-  Chunk *pHead, **ppTail, *tail, *pAvail;
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), tail(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-  ~BSTObjectArena();
-  __forceinline void Push(T value) {
-    if (!tail || pCurrAddPos == tail->entries + N) {
-      Chunk *page = pAvail;
-      if (page)
-        pAvail = page->next;
-      else
-        page = static_cast<Chunk *>(allocator.Allocate(sizeof(Chunk)));
-      if (page) {
-        page->next = 0;
-        *ppTail = page;
-        ppTail = &page->next;
-        tail = page;
-      } else
-        tail = 0;
-      pCurrAddPos = reinterpret_cast<T *>(tail);
-      if (!pCurrHeadPos)
-        pCurrHeadPos = pCurrAddPos;
-    }
-    T *slot = pCurrAddPos++;
-    ++Size;
-    if (slot)
-      new (slot) T(value);
-  }
-  Iterator end() const {
-    T *limit = pCurrAddPos;
-    if (tail && limit >= tail->entries + N && tail->next)
-      limit = tail->next->entries;
-    return Iterator(limit, 0);
-  }
-  Iterator begin() const { return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead); }
-};
 
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -1366,7 +1308,7 @@ bool TESTopic::GetAllMatchingInfosHelper(InfoArray *apAddToArray, bool &abDispos
             if (info->Flag(5))
               done = true;
           if ((m_Data.cFlags & 1) && info->Flag(15))
-            sayallA.Push(info);
+            sayallA.Add(info);
           else {
             if (!apAddToArray->size || info->Flag(1) || info->Flag(5))
               apAddToArray->Add(info);

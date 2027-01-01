@@ -105,7 +105,6 @@ void NiPSysFieldModifier_LinkObject();
 void NiPSysVortexFieldModifier_LinkObject(void)
 {
     NiPSysFieldModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c7bc90  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:254
@@ -114,11 +113,10 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysVortexFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c7bca0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:259
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -130,14 +128,14 @@ struct Owner {
     char unknown000[0x50];
     Member member;
 
-    void NiPSysVortexFieldModifier_SaveBinary(Arg* kStream);
+    void NiPSysVortexFieldModifier_SaveBinary(NiStream* kStream);
 };
 
-void NiPSysFieldModifier_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
+void NiPSysFieldModifier_SaveBinary(Owner* owner, NiStream* arg);
+void NiPoint3_SaveBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::NiPSysVortexFieldModifier_SaveBinary(Arg* kStream)
+void Owner::NiPSysVortexFieldModifier_SaveBinary(NiStream* kStream)
 {
     NiPSysFieldModifier_SaveBinary(this, kStream);
     NiPoint3_SaveBinary(&member, kStream);
@@ -244,23 +242,19 @@ NiPSysVortexFieldModifier* NiPSysVortexFieldModifier_ctor(NiPSysVortexFieldModif
 {
     NiPSysFieldModifier_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysVortexFieldModifier_vftable);
-    const float value3 = NiPoint3_ZERO;
-    self->m_kDirection.x = value3;
-    const float value5 = NiPoint3_ZERO_y;
-    self->m_kDirection.y = value5;
-    const float value7 = NiPoint3_ZERO_z;
-    self->m_kDirection.z = value7;
+    self->m_kDirection.x = NiPoint3_ZERO;
+    self->m_kDirection.y = NiPoint3_ZERO_y;
+    self->m_kDirection.z = NiPoint3_ZERO_z;
     return self;
 }
 
 // @f4 0x141c7cef0  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:238
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysVortexFieldModifier::Create
 void NiPSysVortexFieldModifier_CreateObject();
 
 void CreateNS_NiPSysVortexFieldModifier_Create(void)
 {
     NiPSysVortexFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c7cf10

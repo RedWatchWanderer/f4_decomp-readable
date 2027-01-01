@@ -168,11 +168,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -255,7 +259,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -379,7 +383,7 @@ bool TESShout::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -808,12 +812,12 @@ void TESShout_Preload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Preload(value191);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -828,12 +832,12 @@ void TESShout_Unload(uint64_t self)
     uint64_t loopValue2 = static_cast<uint64_t>(3);
     for (;;) {
         const uint64_t value191 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value191 == 0)) {
+        if (value191 != 0) {
             MagicItem_Unload(value191, 1);
         }
         loopValue1 = (loopValue1 + 0x18);
         loopValue2 = (loopValue2 - 1);
-        if (!(loopValue2 != 0)) {
+        if (loopValue2 == 0) {
             break;
         }
     }
@@ -1275,6 +1279,12 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
 
 // @f4 0x140559640
 namespace ns_TESShout_scalar_deleting_dtor {
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+extern "C" int MemoryManager_Instance_uiinitFence;
+
+// Prepares the memory manager before its first use.  Original: TESShout::scalar deleting destructor. src: reasoned name
+extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
+
 // The vtables the shout's subobjects point at.  src: RTTI
 extern "C" char TESShout_vftable_TESForm[];  // ??_7TESShout@@6B@
 extern "C" char TESShout_vftable_TESFullName[];  // ??_7TESShout@@6BTESFullName@@@
@@ -1322,7 +1332,9 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(self, false);
     }
 
     return self;
@@ -1569,7 +1581,7 @@ void init_sShoutFactory()
 }   // namespace ns_init_sShoutFactory
 
 // @f4 0x142b6cc40
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 {
@@ -1577,7 +1589,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESShout()
 
 // @f4 0x142b6cc50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESShout()
 {

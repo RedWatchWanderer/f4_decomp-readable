@@ -588,12 +588,12 @@ public:
             if ((arEntry.uiFlags & (1 << 26)) == 0 || (arEntry.uiFlags & 0x3e00000) != uiAge || arSmartPointer->QHandleEntryIndex() != uiIndex)
             {
                 arHandle = 0;
-                arSmartPointer = (T*)0;
+                arSmartPointer = nullptr;
             }
         }
         else
         {
-            arSmartPointer = (T*)0;
+            arSmartPointer = nullptr;
         }
         return arSmartPointer != 0;
     }

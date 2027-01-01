@@ -46,7 +46,6 @@
 
 // @f4 0x1410ae1c0  game/ai/combat/CombatUtilities.cpp:140
 namespace ns_CombatUtilities_GetFacingTarget {
-
 // One entry of the handle manager's table. src: reasoned from GetSmartPointer.
 struct HandleEntry
 {
@@ -79,7 +78,7 @@ public:
             uint32_t uiEntryFlags = rEntry.uiFlags;
             if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
             {
-                if ((static_cast<uint32_t>(arSmartPointer->m_uiRefCount) >> 11) == uiIndex)
+                if ((arSmartPointer->m_uiRefCount >> 11) == uiIndex)
                 {
                     return arSmartPointer != 0;
                 }

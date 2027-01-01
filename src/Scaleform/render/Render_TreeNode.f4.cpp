@@ -827,7 +827,7 @@ namespace Scaleform
             template <class S>
             const S* GetState() const
             {
-                return (const S*)GetReadOnlyData()->States.GetState(State_UserData);
+                return GetReadOnlyData()->States.GetState(State_UserData);
             }
 
             void SetRendererFloat(float f);

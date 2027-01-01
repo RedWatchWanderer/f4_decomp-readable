@@ -60,6 +60,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
@@ -146,20 +147,20 @@ void BaseExtraList::RemoveAllDefault(bool abDelete)
 {
     ScopedMemoryContext scope(0x5e);
     BSExtraData** ppiter = &pHead;
-    while (BSExtraData* pExtra = *ppiter) {
-        unsigned char ucType = pExtra->cEtype;
+    while (BSExtraData* pwork = *ppiter) {
+        unsigned char ucType = pwork->cEtype;
         switch (ucType) {
         case 0x10: case 0x2d: case 0x37: case 0x4e: case 0x51: case 0x53: case 0x61:
         case 0x6d: case 0x74: case 0x75: case 0x77: case 0x79: case 0x80: case 0x91:
         case 0xa2: case 0xa5: case 0xaa: case 0xad: case 0xd4:
-            ppiter = &pExtra->pNext;
+            ppiter = &pwork->pNext;
             break;
         default:
-            if (&pExtra->pNext == ppTail)
+            if (&pwork->pNext == ppTail)
                 ppTail = ppiter;
-            *ppiter = pExtra->pNext;
+            *ppiter = pwork->pNext;
             if (abDelete)
-                delete pExtra;
+                delete pwork;
             if (pFlags) {
                 unsigned int uiIndex = ucType >> 3;
                 if (uiIndex < 0x1b)
@@ -2575,13 +2576,23 @@ void ExtraDataList::SetCount(short aiCount)
 // @f4 0x140087090  shared/extradata/ExtraDataList.cpp:6826
 namespace ns_ExtraDataList_SetTimeLeft {
 class ExtraDataList;
+class MemoryManager;
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
     void SetTimeLeft(float afTimeLeft);
 };
+class MemoryManager {
+    friend class ExtraDataList;
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraTimeLeft_ctor(uint8_t *, float);
@@ -2596,26 +2607,28 @@ public:
 void ExtraDataList::SetTimeLeft(float afTimeLeft)
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v3;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v3 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
-    if (v3 != (uint8_t *)0x0) {
-        *(float *)(v3 + 0x18) = afTimeLeft;
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
+    if (extraData != nullptr) {
+        *(float *)(extraData + 0x18) = afTimeLeft;
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
-        v3 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        extraData = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : extraData)));
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetTimeLeft
 
 // @f4 0x140087230  shared/extradata/ExtraDataList.cpp:6851
 namespace ns_ExtraDataList_SetSoul {
 class ExtraDataList;
+class MemoryManager;
 enum SOUL_LEVEL {};
 class ExtraDataList {
 public:
@@ -2623,7 +2636,16 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
     void SetSoul(SOUL_LEVEL aeVal);
 };
+class MemoryManager {
+    friend class ExtraDataList;
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraSoul_ctor(uint8_t *, uint32_t);
@@ -2639,20 +2661,21 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
 {
     uint8_t *self = (uint8_t *)this;
     uint32_t a1 = (uint32_t)aeVal;
-    uint8_t *v2;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
-    if (v2 != (uint8_t *)0x0) {
-        v2[0x18] = ((uint8_t)(a1));
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
+    if (extraData != nullptr) {
+        extraData[0x18] = ((uint8_t)(a1));
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x20, 0, false)));
-        v2 = (uint8_t *)0x0;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != (uint8_t *)0x0 ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+        extraData = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : extraData)));
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetSoul
 
@@ -3913,16 +3936,16 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
     MemoryContextScope ctx0(0x5e);
     if (ahChild->iBits != 0) {
         v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('7')));
-        if (v2 != (uint8_t *)0x0) {
-            BSSimpleList_Remove((uint8_t *)(v2 + 0x18),ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
+        if (v2 != nullptr) {
+            BSSimpleList_Remove(v2 + 0x18,ahChild, (vfunc_t *)0x0,(uint8_t *)0x0);
             if ((*(int64_t *)(v2 + 0x20) == 0) && (*(int *)(v2 + 0x18) == 0)) {
-                w_this_00.v = (uint8_t *)(self + 0x20);
+                w_this_00.v = self + 0x20;
                 ((BSReadWriteLock *)(w_this_00.v))->LockForWrite();
-                v2 = ((uint8_t *)(((BaseExtraList *)((uint8_t *)(self + 8)))->UnlinkExtra((uint8_t)v2[0x12])));
-                if (v2 != (uint8_t *)0x0) {
+                v2 = ((uint8_t *)(((BaseExtraList *)(self + 8))->UnlinkExtra(v2[0x12])));
+                if (v2 != nullptr) {
                     delete (::BSExtraData *)v2;
                 }
-                if (w_this_00.v != (uint8_t *)0x0) {
+                if (w_this_00.v != nullptr) {
                     ((BSReadWriteLock *)(w_this_00.v))->UnlockWrite();
                 }
             }
@@ -3931,7 +3954,6 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
         }
         return;
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_RemoveEnableStateChild
 
@@ -4982,11 +5004,11 @@ struct ObjectExtra {
     BSMultiBoundRoom* object;
 };
 
-struct ExtraList;
-ObjectExtra* ExtraDataList_GetExtraData(ExtraList* list, uint8_t type) throw();
+struct ExtraDataList;
+ObjectExtra* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type) throw();
 
 // The object of the list's extra of type 0x75, or null when the list has no such extra.
-BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraList* list)
+BSMultiBoundRoom* ExtraDataList_GetRoom(ExtraDataList* list)
 {
     ObjectExtra* pextra = ExtraDataList_GetExtraData(list, EXTRA_ROOM);
     return pextra ? CountedPointer(pextra->object) : CountedPointer();
@@ -7246,7 +7268,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -7532,7 +7554,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -7700,13 +7722,23 @@ namespace ns_ExtraDataList_SetAddGrassTask {
 typedef uint64_t vfunc_t(...);
 
 class ExtraDataList;
+class MemoryManager;
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
 };
+class MemoryManager {
+    friend void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraCellGrassData_ctor(uint8_t *);
@@ -7729,34 +7761,34 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
     uint8_t *v1;
-    uint8_t *v3;
-    uint8_t *v4;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x20);
-    v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
-    if (v4 == (uint8_t *)0x0) {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x38, 0, false)));
-        if (this_00 != (uint8_t *)0x0) {
+    uint8_t *v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
+    if (v4 == nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
+        if (this_00 != nullptr) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }
         else {
-            v4 = (uint8_t *)0x0;
+            v4 = nullptr;
         }
         ((ExtraDataList *)(self))->AddExtra((BSExtraData *)(v4));
     }
-    v3 = *(uint8_t **)(v4 + 0x30);
+    uint8_t *v3 = *(uint8_t **)(v4 + 0x30);
     if (v3 != apTask) {
-        if (apTask != (uint8_t *)0x0) {
+        if (apTask != nullptr) {
             _InterlockedIncrement((long *)&((fields::AddCellGrassTask *)apTask)->iRefCount);
         }
         *(uint8_t **)(v4 + 0x30) = apTask;
-        if (v3 != (uint8_t *)0x0) {
+        if (v3 != nullptr) {
             v1 = v3 + 0x30;
             decref_28(v1, v3);
         }
     }
-    return;
 }
 }   // namespace ns_ExtraDataList_SetAddGrassTask
 
@@ -8776,9 +8808,8 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
     struct { int64_t v; } w_v5;
     bool v6;
     uint8_t *this_00;
-    int64_t spref;
 
-    spref = 0;
+    int64_t spref = 0;
     ResolveHandle((unsigned int const *)((uint32_t *)(arLink + 1)), *(SmartPtr *)((uint8_t *)&spref));
     w_v5.v = spref;
     if (spref != 0) {
@@ -8788,7 +8819,7 @@ uint64_t ExtraDataList_lambda_64c9473d_operator_call(uint64_t *a1,uint64_t *arLi
             v4 = (uint8_t *)*arLink;
             MemoryContextScope ctx0(0x5e);
             this_00 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('P')));
-            if (this_00 != (uint8_t *)0x0) {
+            if (this_00 != nullptr) {
                 ((ExtraLinkedRef *)(this_00))->SetLinkedRef((BGSKeyword *)(v4), (TESObjectREFR *)((uint8_t *)0x0), false);
             }
         }
@@ -8823,55 +8854,6 @@ struct SubGraphData {
 };
 
 
-template <class T, class Alloc, int N>
-class BSTObjectArena : public Alloc {
-public:
-    struct Page {
-        Page() : pNext(0) {}
-
-        char data[N * sizeof(T)];
-        Page* pNext;
-    };
-
-    __forceinline Page* AllocatePage()
-    {
-        Page* pMem = pAvail;
-        if (pMem)
-            pAvail = pMem->pNext;
-        else
-            pMem = static_cast<Page*>(this->Allocate(sizeof(Page)));
-        Page* pPage = new (pMem) Page;
-        if (pPage) {
-            *ppTail = pPage;
-            ppTail = &pPage->pNext;
-        }
-        return pPage;
-    }
-
-    __forceinline void Add(const T& arValue)
-    {
-        if (!pCurr || pCurrAddPos == pCurr->data + sizeof(pCurr->data)) {
-            Page* pPage = AllocatePage();
-            pCurr = pPage;
-            pCurrAddPos = reinterpret_cast<char*>(pPage);
-            if (!pCurrHeadPos)
-                pCurrHeadPos = reinterpret_cast<char*>(pPage);
-        }
-        char* pPos = pCurrAddPos;
-        ++uiSize;
-        pCurrAddPos = pPos + sizeof(T);
-        new (pPos) T(arValue);
-    }
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int uiSize;
-};
-
 template <unsigned int N>
 class BSTSmallArrayHeapAllocator {
 public:
@@ -8898,7 +8880,7 @@ public:
     __forceinline const T* data() const { return static_cast<const T*>(this->QBuffer()); }
 
     template <class U, class Alloc, int N>
-    bool AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectArena) const;
+    bool AppendTo(BSTObjectArena<U, BSTObjectArenaScrapAlloc, 32>& arDestObjectArena) const;
 
     __forceinline const T* begin() const
     {
@@ -8916,7 +8898,7 @@ public:
 
 template <class T, class Allocator>
 template <class U, class Alloc, int N>
-bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, Alloc, N>& arDestObjectArena) const
+bool BSTArray<T, Allocator>::AppendTo(BSTObjectArena<U, BSTObjectArenaScrapAlloc, 32>& arDestObjectArena) const
 {
     for (BSTArrayConstIterator<T> it = begin(), itEnd = end(); it != itEnd; ++it)
         arDestObjectArena.Add(*it);

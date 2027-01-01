@@ -1,4 +1,5 @@
 // Functions of game/ai/combat/CombatController in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -30,9 +31,6 @@
 #include "Setting.h"
 #include "MemoryManager.h"
 #include <stdlib.h>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/ChainTarget.h"
 #include "shared/CombatPathController.h"
 #include "shared/CountedList.h"
@@ -104,6 +102,8 @@
 #include "layout/CombatViewController.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_Actor.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1091,7 +1091,7 @@ namespace ns_CombatController_RemoveTarget {
 struct Part;
 void CombatGroup_RemoveTarget_Actor(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1112,7 +1112,7 @@ namespace ns_CombatController_IsActoraCombatTarget {
 struct Part;
 bool CombatGroup_IsTarget(Part* part);
 
-// An object with an optional part at +0x40.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x40];
     Part* pCombatGroup;
@@ -1172,9 +1172,9 @@ struct Counter {
     uint64_t unk00;
 };
 
-struct CounterOwner;
+struct CombatController;
 
-inline Counter* GetCounter(CounterOwner* owner) {
+inline Counter* GetCounter(CombatController* owner) {
     return *reinterpret_cast<Counter**>(reinterpret_cast<char*>(owner) + 0x40);
 }
 
@@ -1183,7 +1183,7 @@ inline uint32_t GetCount(Counter* counter) {
 }
 
 // True when the owner has a counter that is above zero.
-bool CombatController_IsSearching(CounterOwner* owner) {
+bool CombatController_IsSearching(CombatController* owner) {
     Counter* counter = GetCounter(owner);
     bool result = false;
     if (counter) {
@@ -1374,7 +1374,7 @@ struct CombatTargetSelector {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x118.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatController {
     char unknown000[0x118];
     CombatTargetSelector* spDefaultTargetSelector;
@@ -2176,30 +2176,23 @@ struct StackPair3
 
 int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
 {
-    int tmp;
     StackPair3 spattacker;
     char tmp4;
-    void* value;
-    Object2* sub;
-    int value3;
-    Object4* value5;
-    void* value6;
     void* result;
-    void* result2;
     unsigned char result3;
     unsigned char result4;
     NiRefObject* sub2;
-    long result5;
+    long oldRefCount;
     void* result6;
-    tmp = hAttacker_iBits;
-    value = spCachedAttacker_m_pObject;
+    int tmp = hAttacker_iBits;
+    void* value = spCachedAttacker_m_pObject;
     spattacker.tmp2.m10 = value;
-    sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
-    value3 = sub->m0;
+    Object2* sub = (Object2*)(value != 0 ? (void*)(BSUntypedPointerHandle_21_5_hNull) : (void*)(&tmp));
+    int value3 = sub->m0;
     spattacker.tmp2.m0 = 0;
     spattacker.tmp3 = value3;
-    value5 = 0;
-    value6 = value;
+    Object4* value5 = 0;
+    void* value6 = value;
     if (value3 != 0)
     {
         result = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&spattacker.tmp3, &spattacker.tmp2, arTargetLocation, value3);
@@ -2207,11 +2200,11 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
         value6 = spattacker.tmp2.m0;
     }
     spattacker.tmp2.m8 = value6;
-    result2 = Actor_GetFullStance(value6, &tmp4);
+    void* result2 = Actor_GetFullStance(value6, &tmp4);
     unsigned char value10;
     if ((&pActiveAimController)[0] != 0)
     {
-        if ((((uint8_t)(pActiveAimController->Flags >> 11) & 1)) == 0)
+        if (((uint8_t)(pActiveAimController->Flags >> 11) & 1) == 0)
         {
             goto L_9a;
         }
@@ -2227,8 +2220,8 @@ int CombatController::CheckAim(void* arLocation, void* arTargetLocation)
     if (value5 != 0)
     {
         sub2 = (NiRefObject*)&value5->m20;
-        result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-        if (((result5 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result6 = sub2->DeleteThis();
         }
@@ -2557,7 +2550,11 @@ class CombatController {
     void AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLocation &arWorldLocation, float afRadius);
 };
 extern unsigned char CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
 extern void CombatController_RemoveCombatArea(CombatController *, unsigned);
+extern void MemoryManager_UpdateInitState(char *, unsigned *);
+extern void *MemoryManager_Allocate(MemoryManager *, unsigned __int64, unsigned, bool);
 extern CombatArea *CombatAreaReference_ctor(void *, CombatController *, TESObjectREFR *, const GenericShape &);
 extern CombatArea *CombatAreaShape_ctor(void *, CombatController *, void *, const GenericShape &);
 
@@ -2575,12 +2572,16 @@ void CombatController::AddDebugCombatArea(TESObjectREFR *apRef, const BGSWorldLo
     DebugSphere sphere = {0, CombatMathUtilities_ShapeT_CombatMathUtilities_Sphere_uiShapeType, 0, arWorldLocation.Point, afRadius};
     CombatArea *area = 0;
     if (apRef) {
-        void *storage = MemoryManager::Instance().Allocate(232, 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void *storage = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), 232, 0, false);
         if (storage) {
             area = CombatAreaReference_ctor(storage, this, apRef, sphere);
         }
     } else {
-        void *storage = MemoryManager::Instance().Allocate(216, 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void *storage = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), 216, 0, false);
         if (storage) {
             area = CombatAreaShape_ctor(storage, this, arWorldLocation.pSpace, sphere);
         }
@@ -3417,7 +3418,7 @@ uint64_t BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGS
 void CombatController_CacheActorHandles(CombatController* self)
 {
     const uint32_t value61 = self->uiCacheCount;
-    if (!(value61 != 0)) {
+    if (value61 == 0) {
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((reinterpret_cast<uint64_t>(&self->hAttacker)), reinterpret_cast<uint64_t>(&self->spCachedAttacker));
         BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(reinterpret_cast<uint64_t>(&self->hTarget), reinterpret_cast<uint64_t>(&self->spCachedTarget));
     }
@@ -3598,6 +3599,14 @@ void HashTable_SetValue(CombatController* owner, const uint64_t* arTreeName, uin
 
 // @f4 0x1408a2600  game/ai/combat/CombatController.cpp:2150
 namespace ns_CombatController_ClearBehaviorTree {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1408a2600
 // Game/AI/Combat/CombatController.cpp
 
@@ -3762,7 +3771,6 @@ void CombatController::ClearBehaviorTree(const BSFixedString& arTreeName)
 
 // @f4 0x1408a2680  game/ai/combat/CombatController.cpp:2064
 namespace ns_CombatController_StartBehaviorController {
-
 struct CombatBehaviorTree
 {
     uint8_t pad0[0x10];
@@ -3813,12 +3821,11 @@ void CombatController::StartBehaviorController()
 {
     Actor* __restrict spattacker;
     {
-        uint32_t handle;
         AttackerScratch scratch;
         BSFixedString combat;
         BSFixedString lowCombat;
 
-        handle = hAttacker;
+        uint32_t handle = hAttacker;
         scratch.cached = spCachedAttacker;
         const uint32_t* selected = spCachedAttacker != 0 ? &BSUntypedPointerHandle_21_5_hNull : &handle;
         uint32_t value = *selected;
@@ -4759,18 +4766,18 @@ int CombatController_lambda_af896bd3_operator_call(Object2* apArg1, StaticAvoidN
     if ((arAvoidNode->m10 & 1) != 0)
     {
         float value = arAvoidNode->Location_x;
-        float value2 = arAvoidNode->Location_y;
-        Object3* value3 = apArg1->apRequest;
+        float locationY = arAvoidNode->Location_y;
+        Object3* request = apArg1->apRequest;
         tmp.eType = 5;
         tmp.Point1_x = value;
-        float value4 = arAvoidNode->Location_z;
-        tmp.Point1_y = value2;
-        float value5 = arAvoidNode->fRadius;
-        tmp.Point1_z = value4;
+        float locationZ = arAvoidNode->Location_z;
+        tmp.Point1_y = locationY;
+        float radius = arAvoidNode->fRadius;
+        tmp.Point1_z = locationZ;
         float value6 = fCombatPathingObstacleAvoidNodeCost_uValue_str;
-        tmp.fRadius = value5;
+        tmp.fRadius = radius;
         tmp.fCost = value6;
-        CombatPathingRequest_AddAvoidNode(value3->m0, &tmp);
+        CombatPathingRequest_AddAvoidNode(request->m0, &tmp);
     }
     return BSContainer::Continue;
 }
@@ -6195,6 +6202,7 @@ uint32_t BGSEquipSlot_ForEachBaseSlot_lambda_eef5db3b_lambda_64be11b9(BGSEquipSl
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_882714d8 {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 
@@ -6482,7 +6490,26 @@ template void BSTScatterTableBase<AvoidNodeTraits>::ForEachImpl(const lambda_882
 
 // @f4 0x1408a4f50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_CombatBehaviorTree {
+// The game's heap.  src: modding community (Buffout 4 PDB)
+class MemoryManager {
+public:
+    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
+    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+    void Deallocate(void* memory, bool aligned);
+};
+
+// The MemoryManager singleton.  src: reasoned
+extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+inline MemoryManager& GetMemoryManager()
+{
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    return MemoryManager_Instance_cbuffer;
+}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -6614,50 +6641,7 @@ extern "C" int BSTArray_ForEachReverse_CombatViewController(Cls* self)
 }   // namespace ns_BSTArray_ForEachReverse_CombatViewController
 
 // @f4 0x1408a5080  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_CombatController {
-struct ScatterTable
-{
-    uint32_t entryCount;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeHint;
-    ScatterEntry* endOfChain;
-
-    ScatterEntry* Find(ScatterEntry* entries, uint32_t hash, const uint64_t& key) const
-    {
-        ScatterEntry* result = 0;
-        if (entries)
-        {
-            ScatterEntry* entry = entries + (size_t(capacity - 1) & size_t(hash));
-            if (entry && entry->next)
-            {
-                do
-                {
-                    if (entry->key == key)
-                    {
-                        result = entry;
-                        break;
-                    }
-                    entry = entry->next;
-                }
-                while (entry && entry != endOfChain);
-            }
-        }
-        return result;
-    }
-
-    bool BSTScatterTableKernel_GetAt_CombatController(ScatterEntry* entries, uint32_t hash, const uint64_t& key, uint64_t& value) const;
-};
-
-bool ScatterTable::BSTScatterTableKernel_GetAt_CombatController(ScatterEntry* apTable, uint32_t auiHashValue, const uint64_t& aKey, uint64_t& aValue) const
-{
-    const ScatterEntry* entry = Find(apTable, auiHashValue, aKey);
-    const bool found = entry != 0;
-    if (found)
-        aValue = entry->value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_CombatController
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*, unsigned int, const BSFixedString&, const CombatBehaviorTree*&) const;
 
 // @f4 0x1408a51d0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_CombatDelegateBase_ArrayEqualFunctor_BSTSmallArrayHeapAllocator_48 {
@@ -6762,66 +6746,7 @@ bool ConditionKeyArray::IsInArray_CombatDelegateBase(const ConditionKey& key) co
 }
 
 // @f4 0x1408a5690  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2 {
-struct TableKey { uint64_t value; };
-struct TableValue { void* object; };
-
-struct BSTScatterTableEntry
-{
-    TableKey key;
-    TableValue Value;
-    BSTScatterTableEntry* pNext;
-};
-
-inline void FreeEntries(BSTScatterTableEntry* entries)
-{
-    MemoryManager::Instance().Deallocate(entries, false);
-}
-
-struct ScatterTable
-{
-    uint32_t capacityLimit;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    BSTScatterTableEntry* chainEnd;
-    MemoryManager* allocator;
-    BSTScatterTableEntry* entries;
-
-    void BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2(void (*dispose)(TableKey&, TableValue&), bool releaseStorage);
-};
-
-void ScatterTable::BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2(void (*aFunctor)(TableKey&, TableValue&), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = entries;
-    if (pentry)
-    {
-        uint32_t uisize = capacity;
-        while (uisize)
-        {
-            --uisize;
-            if (pentry->pNext)
-            {
-                aFunctor(pentry->key, pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            FreeEntries(entries);
-            capacity = 0;
-            entries = 0;
-        }
-    }
-    else
-    {
-        capacity = 0;
-    }
-    freeCount = capacity;
-    nextFree = capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_BSTSmallArray_CombatDelegateBase_2
+template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableBase::KillTable(void (&)(const unsigned int&, BSTSmallArray<CombatDelegateBase, 2>* const&), bool);
 
 // @f4 0x1408a5750  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_CombatController {
@@ -6841,7 +6766,11 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -6858,7 +6787,9 @@ void BSTScatterTableBase_KillTable_CombatController(BSTScatterTableBase* contain
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6888,7 +6819,11 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -6905,7 +6840,9 @@ void BSTScatterTableBase_KillTable_CombatController_2(BSTScatterTableBase* conta
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6967,12 +6904,18 @@ struct BucketTable
     void BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase_2_BSContainer(void*, bool releaseBuckets);
 };
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
+void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 void BSTSmallArrayHeapAllocatorCore_Deallocate(ArrayStorageMode*);
 void BSTArrayBase_dtor(BSTArrayBase*);
 
 inline void FreeTableMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
 inline void DestroyBucketValue(BSTSmallArray_CombatDelegateBase_2* value)
@@ -7022,13 +6965,13 @@ void BucketTable::BSTScatterTableBase_KillTable_BSTSmallArray_CombatDelegateBase
 
 // @f4 0x1408a59f0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatAimController {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatObject_CombatAimController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatObject_CombatAimController(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -7080,13 +7023,13 @@ void CombatObjectT_Load_CombatObject_NiPointer(void* apLoadGameBuffer, CountedRe
 
 // @f4 0x1408a5a90  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatObject_CombatTargetSelector {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatObject_CombatTargetSelector(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatObject_CombatTargetSelector(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -7116,13 +7059,13 @@ void CombatObjectT_Load_CombatTargetSelector_NiPointer(void* apLoadGameBuffer, C
 
 // @f4 0x1408a5af0  game/ai/combat/CombatObject.h:46
 namespace ns_CombatObjectT_Load_CombatViewController {
-class ResultSource;
+class BGSLoadGameBuffer;
 class ResultValue;
 
-ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(ResultSource* source);  // computes the value
+ResultValue* CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(BGSLoadGameBuffer* source);  // computes the value
 
 // src: reasoned name (one instance of an out-parameter getter template). Stores the computed value into *out.
-void CombatObjectT_Load_CombatViewController(ResultSource* apLoadGameBuffer, ResultValue** arpCombatObject)
+void CombatObjectT_Load_CombatViewController(BGSLoadGameBuffer* apLoadGameBuffer, ResultValue** arpCombatObject)
 {
     *arpCombatObject = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
 }
@@ -7532,22 +7475,7 @@ bool ScatterTablea6850::BSTScatterTableKernel_SetAt_CombatController(BSTScatterT
 }   // namespace ns_BSTScatterTableKernel_SetAt_CombatController
 
 // @f4 0x1408a69c0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatController {
-void BSTScatterTableBase_Rehash_CombatController(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_CombatController(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_CombatController(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatController(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_CombatController(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatController
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::SetAtImpl(const BSFixedString&, const CombatBehaviorTree* const&, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1408a6a70  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSPathingStart_ctor {
@@ -8172,50 +8100,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384::BSTArray_Combat
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_dtor
 
 // @f4 0x1408a7700  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_CombatDelegateBase {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_CombatDelegateBase(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_CombatDelegateBase
+template BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1408a77c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatController {
@@ -8240,10 +8125,17 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_CombatController(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
+void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
+void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
+
+extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
+extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -8280,6 +8172,11 @@ void BSTScatterTableBase_dtor_CombatController(BSTScatterTableBase* table)
 
 // @f4 0x1408a7890  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatController_2 {
+// Memory manager's instance storage and its initialization fence. // src: PDB 1.10.155
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
+
+
 // A key/value node in a scatter-table bucket chain. // src: PDB 1.10.155
 struct BSTScatterTableEntry
 {
@@ -8302,6 +8199,12 @@ struct BSTScatterTableBase
 // Destroys one node's key and value without freeing the node. // src: PDB 1.10.155
 extern void BSTScatterTableKernel_NoOpFunctor_CombatController_2(BSFixedString* aKey, CombatBehaviorTree const** aValue);
 
+// Returns a block to the game's memory manager. // src: PDB 1.10.155
+extern void MemoryManager_Deallocate(unsigned char* aPool, void* aBlock, bool aDiscard);
+
+// Brings the memory manager's initialization state up to date. // src: PDB 1.10.155
+extern void MemoryManager_UpdateInitState(unsigned char* aPool, unsigned int* aFence);
+
 // Releases a fixed string's reference. // src: PDB 1.10.155
 extern void BSFixedString_dtor(BSFixedString* aString);
 
@@ -8322,7 +8225,9 @@ void BSTScatterTableBase_dtor_CombatController_2(BSTScatterTableBase* thisTable)
             }
         }
         BSTScatterTableEntry* pAllocated = thisTable->pTable;
-        MemoryManager::Instance().Deallocate(pAllocated, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pAllocated, false);
         thisTable->uiSize = 0;
         thisTable->uiFree = 0;
         thisTable->pTable = nullptr;
@@ -8492,6 +8397,9 @@ NiPointer* NiPointer_CombatTargetSelector_operator_assign(NiPointer* self, NiRef
 
 // @f4 0x1408a7fb0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_BSTSmallArray {
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
 struct BSTSmallArray_CombatDelegateBase_2
 {
     uint32_t flags;
@@ -8512,6 +8420,8 @@ struct BSTSmallArray_CombatDelegateBase_2
 
 void BSTSmallArrayHeapAllocatorCore_Deallocate(BSTSmallArray_CombatDelegateBase_2* block);
 void BSTArrayBase_dtor(uint32_t* size);
+void MemoryManager_UpdateInitState(void* allocator, int* lockState);
+void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* unused2, BSTSmallArray_CombatDelegateBase_2* apItem)
 {
@@ -8531,7 +8441,10 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
 
         BSTArrayBase_dtor(&apItem->iSize);
 
-        MemoryManager::Instance().Deallocate(apItem, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
 
     return BSContainer::Continue;
@@ -8540,7 +8453,13 @@ int BSContainer_HashMapDeleter_operator_call_BSTSmallArray(void* unused, void* u
 
 // @f4 0x1408a8040
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_384 {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_384(PolymorphicObject* object, uint32_t flags)
@@ -8549,7 +8468,12 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
 
     return object;
@@ -8558,6 +8482,10 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
 // @f4 0x1408a8090
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatController {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, int apArg2)
@@ -8566,7 +8494,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8574,6 +8506,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController(void* apArg1, i
 
 // @f4 0x1408a80f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2 {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2(void* apArg1, int apArg2)
@@ -8582,7 +8518,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatController_2(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8604,7 +8544,12 @@ struct NiPointer {
     NiRefObject* m_pObject;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: NiPointer<CombatArea>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -8614,7 +8559,10 @@ NiPointer* NiPointer_CombatArea_scalar_deleting_dtor(NiPointer* holder, uint32_t
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -8636,7 +8584,12 @@ struct NiPointer {
     NiRefObject* m_pObject;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: NiPointer<CombatObject>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -8646,7 +8599,10 @@ NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -8654,6 +8610,10 @@ NiPointer* NiPointer_CombatObject_scalar_deleting_dtor(NiPointer* holder, uint32
 
 // @f4 0x1408a8230
 namespace ns_BSPathingStart_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -8661,7 +8621,11 @@ void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8669,6 +8633,12 @@ void* BSPathingStart_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1408a8290
 namespace ns_CombatArea_scalar_deleting_dtor {
+struct MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
 struct CombatArea;
 void CombatArea_dtor(CombatArea* area);
 
@@ -8682,35 +8652,53 @@ CombatArea* CombatArea::CombatArea_scalar_deleting_dtor(uint32_t deletionFlags)
     CombatArea_dtor(this);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
     }
     return this;
 }
 }   // namespace ns_CombatArea_scalar_deleting_dtor
 
 // @f4 0x1408a82f0
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatArea_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatAreaShape_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatArea_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
 
 // @f4 0x1408a8350
 namespace ns_CombatBehaviorController_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorController_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorController_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBehaviorController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8719,6 +8707,12 @@ void* CombatBehaviorController_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x1408a83b0
 namespace ns_CombatBlackboard_scalar_deleting_dtor {
 struct HeapManager;
+
+extern HeapManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
+void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 struct CombatBlackboard
 {
@@ -8732,7 +8726,9 @@ CombatBlackboard* CombatBlackboard::CombatBlackboard_scalar_deleting_dtor(uint32
     CombatBlackboard_dtor();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
     }
     return this;
 }
@@ -8740,14 +8736,22 @@ CombatBlackboard* CombatBlackboard::CombatBlackboard_scalar_deleting_dtor(uint32
 
 // @f4 0x1408a8410
 namespace ns_CombatInventory_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatInventory_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatInventory_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatInventory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -8758,13 +8762,22 @@ namespace ns_CombatState_scalar_deleting_dtor {
 struct CombatState; // src: PDB 1.10.155
 
 extern void CombatState_dtor(CombatState *thisPtr); // CombatState::~CombatState // src: PDB 1.10.155
+extern void MemoryManager_UpdateInitState(unsigned char *param1, unsigned int *param2); // MemoryManager::UpdateInitState // src: PDB 1.10.155
+extern void MemoryManager_Deallocate(void *param1, CombatState *thisPtr, bool param3); // MemoryManager::Deallocate // src: PDB 1.10.155
+
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
 
 CombatState *CombatState_scalar_deleting_dtor(CombatState *thisPtr, int isDeallocate) // src: PDB 1.10.155
 {
     CombatState_dtor(thisPtr);
     if (isDeallocate & 1)
     {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
     }
     return thisPtr;
 }
@@ -9002,15 +9015,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Allocate(BSTArrayAl
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Allocate
 
 // @f4 0x1408a8840  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatController {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_CombatController(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatController
+template BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1408a8950  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_Clear {
@@ -9311,7 +9316,7 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384::BSTArray_Combat
 // @f4 0x1408a8b90  game/ai/combat/CombatArea.h:76
 void CombatArea_ClearCombatController(void* rcx)
 {
-    *(void* *)&((fields::CombatArea *)rcx)->pCombatController = nullptr;
+    *&((fields::CombatArea *)rcx)->pCombatController = nullptr;
 }
 
 // @f4 0x1408a8ba0  bscore/BSTArray.inl:1313
@@ -9439,20 +9444,10 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate(BSTArray
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_384_Deallocate
 
 // @f4 0x1408a8ce0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController {
-void BSTScatterTableHeapAllocator_Deallocate_CombatController(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1408a8d20  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController_2 {
-void BSTScatterTableHeapAllocator_Deallocate_CombatController_2(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatController_2
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, CombatBehaviorTree const*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1408a8dc0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_NiPointer_CombatArea_BSTArrayHeapAllocator_DestructItems {
@@ -9569,84 +9564,10 @@ void BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems(BSTArray_BSPath
 }   // namespace ns_BSTArray_BSPathingStart_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x1408a8fb0  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_CombatController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_CombatController_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry* BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1408a9010  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_CombatController {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
-
-// src: modding community (BSTScatterTable entry: key, value, next link).
-struct BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr {
-    uint64_t Key;            // 00
-    void* Value;             // 08
-    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pNext;   // 10  null for an empty slot
-};
-
-// src: modding community (BSTScatterTable / BSTHashMap with eight-byte keys and pointer values).
-struct BSTScatterTableBase {
-    uint32_t unk00;              // 00
-    uint32_t uiSize;           // 04  a power of two
-    uint32_t uiFree;               // 08
-    uint32_t uiLastFree;              // 0C
-    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTerminator;   // 10  ends every chain
-    void* unk18;                 // 18
-    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* pTable;    // 20
-};
-
-// src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
-// the key up; when it is there, copies its value out and returns true.
-bool BSTScatterTableBase_GetAtImpl_CombatController(BSTScatterTableBase* table, const BSFixedString* aKey, void** aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* found = 0;
-    if (table->pTable) {
-        BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* entry = &table->pTable[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_CombatController
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::GetAtImpl(const BSFixedString&, const CombatBehaviorTree*&) const;
 
 // @f4 0x1408a90b0  game/ai/combat/CombatArea.h:221
 namespace ns_CombatAreaHoldPosition_GetClassType {
@@ -9665,40 +9586,7 @@ uint32_t CombatAreaHoldPosition_GetClassType()
 }   // namespace ns_CombatAreaHoldPosition_GetClassType
 
 // @f4 0x1408a9130  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, CombatBehaviorTree*>: one slot of the hash table.
-struct BSFixedStringCombatBehaviorTreeEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringCombatBehaviorTreeEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values CombatBehaviorTree*: the counts of a hash table.
-struct BSFixedStringCombatBehaviorTreeEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringCombatBehaviorTreeEntry* GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringCombatBehaviorTreeEntry* BSFixedStringCombatBehaviorTreeEntryKernel::GetNewEntry(BSFixedStringCombatBehaviorTreeEntry* apTable)
-{
-    BSFixedStringCombatBehaviorTreeEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry* BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*);
 
 // @f4 0x1408a9290  game/ai/combat/CombatGroup.h:449
 namespace ns_CombatGroup_IsSearching {
@@ -9783,28 +9671,13 @@ void BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_MoveItems(PointerArra
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_MoveItems
 
 // @f4 0x1408a9390  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatDelegateBase
+template void BSTDefaultScatterTable<unsigned int, BSTSmallArray<CombatDelegateBase, 2>*>::TableKernel::NoOpFunctor(const unsigned int&, BSTSmallArray<CombatDelegateBase, 2>* const&);
 
 // @f4 0x1408a93a0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatController()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController
+template void BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree*>::TableKernel::NoOpFunctor(const BSFixedString&, CombatBehaviorTree* const&);
 
 // @f4 0x1408a93b0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_CombatController_2(const BSFixedString&, const CombatBehaviorTree* const&)
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_CombatController_2
+template void BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::NoOpFunctor(const BSFixedString&, const CombatBehaviorTree* const&);
 
 // @f4 0x1408a93c0  game/ai/combat/CombatAimController.h:70
 // A holder of package-style state. Only the state at +0x34 is read here, and it is read two ways:
@@ -9834,13 +9707,13 @@ bool CombatAimController_QActive(const StateHolder* holder)
 
 // @f4 0x1408a93e0  game/ai/combat/CombatArea.h:70
 // src: reasoned name. An object with a uint8_t field at +0x2d.
-struct FieldHolder_u8_2d {
+struct CombatArea {
     char unk00[0x2d];
     uint8_t bActive;  // 2d
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-uint8_t CombatArea_QActive(const FieldHolder_u8_2d* holder)
+uint8_t CombatArea_QActive(const CombatArea* holder)
 {
     return holder->bActive;
 }
@@ -9870,13 +9743,13 @@ void* CombatController_QActiveAimController(const FieldHolder_ptr_b0* holder)
 
 // @f4 0x1408a9420  shared/tesforms/character/TESRace.h:552
 // src: reasoned name. An object with a float field at +0x1c8.
-struct FieldHolder_f32_1c8 {
+struct TESRace {
     char unk00[0x1c8];
     float Data_fAimAngleTolerance;  // 1c8
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-float TESRace_QAimAngleTolerance(const FieldHolder_f32_1c8* holder)
+float TESRace_QAimAngleTolerance(const TESRace* holder)
 {
     return holder->Data_fAimAngleTolerance;
 }
@@ -9922,13 +9795,13 @@ bool CombatAimController::QAimEnabled()
 
 // @f4 0x1408a9460  game/ai/combat/CombatAimController.h:68
 // src: reasoned name. An owner with an embedded member at +0x18.
-struct MemberOwner18 {
+struct CombatAimController {
     char unk00[0x18];
     char member[1];  // 18
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatAimController_QAimLocation(MemberOwner18* owner)
+void* CombatAimController_QAimLocation(CombatAimController* owner)
 {
     return owner->member;
 }
@@ -9994,13 +9867,13 @@ Handle CombatController::CombatController_QAttackerHandle()
 
 // @f4 0x1408a94b0  game/ai/combat/CombatGroup.h:278
 // src: reasoned name. An owner with an embedded member at +0x30.
-struct MemberOwner30 {
+struct CombatCluster {
     char unk00[0x30];
     char member[1];  // 30
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatCluster_QBox(MemberOwner30* owner)
+void* CombatCluster_QBox(CombatCluster* owner)
 {
     return owner->member;
 }
@@ -10255,13 +10128,15 @@ uint8_t CombatState_QFleeing(const FieldHolder_u8_6d* holder)
 
 // @f4 0x1408a95a0  game/ai/combat/CombatMathUtilities.h:282
 // src: reasoned name. An owner with an embedded member at +0x4c.
-struct MemberOwner4c {
+namespace CombatMathUtilities {
+struct Box {
     char unk00[0x4c];
     char member[1];  // 4c
 };
+}
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* CombatMathUtilities_Box_QHalfExtents(MemberOwner4c* owner)
+void* CombatMathUtilities_Box_QHalfExtents(CombatMathUtilities::Box* owner)
 {
     return owner->member;
 }
@@ -10392,80 +10267,7 @@ void BSTSmallArrayHeapAllocator_384_Reallocate(BlockStore* store, void* auiMinNe
 }   // namespace ns_BSTSmallArrayHeapAllocator_384_Reallocate
 
 // @f4 0x1408a9980  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_CombatController {
-// src: modding community
-// src: reasoned
-// src: reasoned
-// src: reasoned
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-// src: reasoned
-
-// src: modding community
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_CombatController_2(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_CombatController();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_CombatController() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_CombatController_2(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_CombatController
+template void BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::Rehash();
 
 // @f4 0x1408a9af0  bscore/BSTArray.inl:1040
 void BSTArray_CombatAimController_BSTArrayHeapAllocator_Remove(void* storage, uint32_t first, uint32_t count)
@@ -10599,88 +10401,13 @@ void NiPointerCombatObjectArray::Remove(uint32_t aiIndex, uint32_t aiHowMany)
 }   // namespace ns_BSTArray_NiPointer_CombatObject_BSTArrayHeapAllocator_Remove
 
 // @f4 0x1408a9dd0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_CombatBehaviorTree {
-// BSTHashMapBase_RemoveAt_CombatBehaviorTree: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_CombatBehaviorTree(void* const& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_CombatBehaviorTree(void* const& aKey, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_CombatBehaviorTree
+template bool BSTHashMap<BSFixedString, CombatBehaviorTree const*>::MapBase::RemoveAt(const BSFixedString&, const CombatBehaviorTree*&);
 
 // @f4 0x1408a9e30  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_CombatBehaviorTree(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_CombatBehaviorTree
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::RemoveAt(BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*, unsigned int, const BSFixedString&, const CombatBehaviorTree*&);
 
 // @f4 0x1408a9e60  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree {
-// BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree(void* const& aKey, void* a_value)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorTree(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_CombatBehaviorTree
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::RemoveAtImpl(const BSFixedString&, const CombatBehaviorTree*&);
 
 // @f4 0x1408a9ed0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize {
@@ -10716,83 +10443,10 @@ void BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize(Sma
 }   // namespace ns_BSTArray_CombatDelegateBase_BSTSmallArrayHeapAllocator_384_SetAllocSize
 
 // @f4 0x1408a9f20  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_CombatController_2 {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_CombatController_2(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_CombatController(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_CombatController_2(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_CombatController(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_CombatController_2
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableEntry*);
 
 // @f4 0x1408aa070  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_CombatController_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_CombatController(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_CombatController(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_CombatController_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_CombatController(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_CombatController(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_CombatController_2
+template bool BSTDefaultScatterTable<BSFixedString, CombatBehaviorTree const*>::TableBase::SetAtImpl(const BSFixedString&, const CombatBehaviorTree* const&);
 
 // @f4 0x1408aa200  bscore/BSTArray.inl:380
 namespace ns_BSTArray_CombatAimController_BSTArrayHeapAllocator_SetSize {
@@ -11246,7 +10900,7 @@ extern int32_t CombatEvent_GenerateEventID_uiEventTypeCounter;
 extern int32_t CombatEventT_CombatAreaChangedEvent_uiEventID;
 
 // Snapshots the global counter and advances it by one.
-// src: reasoned name from behaviour (post-increment of a global counter)
+// Original: dynamic initializer for 'CombatEventT<CombatAreaChangedEvent>::uiEventID'. src: reasoned name from behaviour (post-increment of a global counter)
 void AdvanceGlobalCounter() {
     int32_t previous = CombatEvent_GenerateEventID_uiEventTypeCounter;
     CombatEventT_CombatAreaChangedEvent_uiEventID = previous;
@@ -11467,7 +11121,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142bc5710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatController()
 {
@@ -11476,7 +11130,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatContr
 
 // @f4 0x142bc5720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_CombatController()
 {
@@ -11485,7 +11139,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Comba
 
 // @f4 0x142bc5730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatController()
 {
@@ -11494,7 +11148,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatContro
 
 // @f4 0x142bc5740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController()
 {
@@ -11503,7 +11157,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatController(
 
 // @f4 0x142bc5750
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatController()
 {
@@ -11512,7 +11166,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_CombatControll
 
 // @f4 0x142bc5760
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController()
 {
@@ -11521,7 +11175,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatController()
 
 // @f4 0x142bc5770
 namespace ns_atexit_CombatCanTunnelBlackboardFlag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatCanTunnelBlackboardFlag'
 
 extern char CombatCanTunnelBlackboardFlag;
 void BSFixedString_dtor(void *object);
@@ -11530,7 +11184,7 @@ void atexit_CombatCanTunnelBlackboardFlag() { BSFixedString_dtor(&CombatCanTunne
 }   // namespace ns_atexit_CombatCanTunnelBlackboardFlag
 
 // @f4 0x142bc5900
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::chargingMovement'
 
 extern char chargingMovement;
 void BSFixedString_dtor(void *object);
@@ -11539,7 +11193,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_chargingMovement() { BSFix
 
 // @f4 0x142bc5910
 namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_closeMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::closeMovement'
 
 extern char closeMovement;
 void BSFixedString_dtor(void *object);
@@ -11549,7 +11203,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_closeMovement() { BSFixedS
 
 // @f4 0x142bc5920
 namespace ns_atexit_CombatController_UpdateCurrentCombatStyle_flankingMovement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatController::UpdateCurrentCombatStyle::flankingMovement'
 
 extern char flankingMovement;
 void BSFixedString_dtor(void *object);
@@ -11559,7 +11213,7 @@ void atexit_CombatController_UpdateCurrentCombatStyle_flankingMovement() { BSFix
 
 // @f4 0x142bc5930
 namespace ns_atexit_BSTSingletonImplicit_instance_CombatBehaviorTreeManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<CombatBehaviorTreeManager>::QInstance::instance'
 
 extern char instance_at_8_CombatController;
 void BSTScatterTableBase_dtor_CombatController(void *object);

@@ -874,13 +874,13 @@ void atexit_TESLevCharacter_iLevCharLevelDifferenceMax();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLevCharLevelDifferenceMax; registers the game setting and its exit handler.
-int RegisterILevCharLevelDifferenceMax() {
+void RegisterILevCharLevelDifferenceMax() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(TESLevCharacter_iLevCharLevelDifferenceMax);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_TESLevCharacter_iLevCharLevelDifferenceMax);
+    atexit_atonexit(atexit_TESLevCharacter_iLevCharLevelDifferenceMax);
 }
 }   // namespace ns_init_TESLevCharacter_iLevCharLevelDifferenceMax
 

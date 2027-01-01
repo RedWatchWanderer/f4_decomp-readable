@@ -278,20 +278,19 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
-void ValueModifierEffect_ctor();
+void ValueModifierEffect_ctor(char*, Actor*, MagicItem*, EffectItem*);
 layout::EffectSetting* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
-char* ImmunityEffect_ctor(char* self)
+char* ImmunityEffect_ctor(char* self, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor();
+    ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
-    layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
-    TESForm* pform = result2->data.pAssociatedForm;
+    layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(self);
+    TESForm* pform = effectSetting->data.pAssociatedForm;
     if (pform != 0) {
-        uint8_t value4 = pform->cFormType;
-        if (value4 == 0xC) {
+        if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));
             *reinterpret_cast<char**>((self + 0x98)) = value5;
         }
@@ -564,7 +563,7 @@ void init_bhkConvert_vHk2BSScaleSC_ImmunityEffect()
 // @f4 0x142bd51a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -579,7 +578,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEffect()
 {
@@ -588,7 +587,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ImmunityEff
 
 // @f4 0x142bd5210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffect()
 {
@@ -597,7 +596,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ImmunityEffe
 
 // @f4 0x142bd5220
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ImmunityEffect()
 {

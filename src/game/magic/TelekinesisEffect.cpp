@@ -505,7 +505,6 @@ void TelekinesisEffect_RemoveSpring();
 void TelekinesisEffect_Finish(void)
 {
     TelekinesisEffect_RemoveSpring();
-    return;
 }
 }   // namespace ns_TelekinesisEffect_Finish
 
@@ -933,7 +932,7 @@ static __forceinline void Help_1(Spring**& end, Manager*& manager)
 
 inline char Cond_1(int64_t& self, Spring** current)
 {
-    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call((int64_t*)&self, (((int64_t*)current))) != BSContainer::Continue;
+    return (uint32_t)TelekinesisEffect_RemoveSpringFunctor_operator_call(&self, (((int64_t*)current))) != BSContainer::Continue;
 }
 __forceinline bool Cond_2(Spring** current, Spring** end)
 {
@@ -943,7 +942,6 @@ __forceinline bool Cond_2(Spring** current, Spring** end)
 void TelekinesisEffect_RemoveSpring(uint64_t a1)
 {
     {
-
         Spring** end;
         int64_t self = a1;
         union { Manager* manager; unsigned char pad_1[4]; }; manager = (Manager*)pPlayer;
@@ -1238,7 +1236,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Tel
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TelekinesisEffect
 
 // @f4 0x142bd6430
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TelekinesisEffect()
 {
@@ -1246,7 +1244,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Telekinesis
 
 // @f4 0x142bd6440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TelekinesisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TelekinesisEffect()
 {
@@ -1255,7 +1253,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Telek
 
 // @f4 0x142bd6450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TelekinesisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TelekinesisEffect()
 {
@@ -1264,7 +1262,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TelekinesisE
 
 // @f4 0x142bd6460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffect()
 {
@@ -1272,7 +1270,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEff
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TelekinesisEffect
 
 // @f4 0x142bd6470
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TelekinesisEffect()
 {

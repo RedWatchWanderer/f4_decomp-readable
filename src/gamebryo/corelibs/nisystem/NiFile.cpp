@@ -13,7 +13,6 @@ extern void (*NiFile_ms_pfnFileCreateFunc)(void);
 void NiFile_GetFile(void)
 {
     NiFile_ms_pfnFileCreateFunc();
-    return;
 }
 }   // namespace ns_NiFile_GetFile
 
@@ -40,7 +39,6 @@ extern void (*NiFile_ms_pfnFileAccessFunc)(void);
 void NiFile_Access(void)
 {
     NiFile_ms_pfnFileAccessFunc();
-    return;
 }
 }   // namespace ns_NiFile_Access
 
@@ -63,7 +61,6 @@ extern void (*NiFile_ms_pfnCreateDirFunc)(void);
 void NiFile_CreateDirectoryA(void)
 {
     NiFile_ms_pfnCreateDirFunc();
-    return;
 }
 }   // namespace ns_NiFile_CreateDirectoryA
 
@@ -74,7 +71,6 @@ extern void (*NiFile_ms_pfnDirExistsFunc)(void);
 void NiFile_DirectoryExists(void)
 {
     NiFile_ms_pfnDirExistsFunc();
-    return;
 }
 }   // namespace ns_NiFile_DirectoryExists
 
@@ -131,15 +127,15 @@ bool NiFile_CreateDirectoryRecursive(const char* pcFullPath)
     unsigned int uiStart=0;
     if(acFullPathCopy[1]==':')uiStart=2;
     while(uiStart<0x104 && (acFullPathCopy[uiStart]=='\\' || acFullPathCopy[uiStart]=='/'))++uiStart;
-    for(unsigned int i=uiStart;i<0x104;++i)
+    for(unsigned int ui=uiStart;ui<0x104;++ui)
     {
-        char cCurChar=acFullPathCopy[i];
+        char cCurChar=acFullPathCopy[ui];
         if(cCurChar=='/' || cCurChar=='\\')
         {
-            acFullPathCopy[i]=0;
+            acFullPathCopy[ui]=0;
             if(!NiFile_ms_pfnDirExistsFunc(acFullPathCopy))
                 if(!NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return false;
-            acFullPathCopy[i]=cCurChar;
+            acFullPathCopy[ui]=cCurChar;
         }
     }
     if(NiFile_ms_pfnDirExistsFunc(acFullPathCopy) || NiFile_ms_pfnCreateDirFunc(acFullPathCopy))return true;

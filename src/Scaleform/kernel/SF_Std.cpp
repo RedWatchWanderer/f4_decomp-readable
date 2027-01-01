@@ -69,7 +69,6 @@ void stricmp();
 void Scaleform_SFstricmp(void)
 {
     stricmp();
-    return;
 }
 
 // @f4 0x14210fdb0  Scaleform/kernel/SF_Std.cpp:63

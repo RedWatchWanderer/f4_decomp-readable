@@ -475,10 +475,8 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStra
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
     return reinterpret_cast<char*>(self);
 }
@@ -1465,8 +1463,7 @@ extern char CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestHo
 char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatSharedPathT_CombatPath_ctor_Actor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
-    *reinterpret_cast<char**>((self + 0x98)) = value2;
+    *reinterpret_cast<char**>((self + 0x98)) = *reinterpret_cast<char**>(arRequest);
     char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
@@ -2110,10 +2107,8 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath_
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
     return reinterpret_cast<char*>(self);
 }
@@ -2298,10 +2293,8 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStandard_Co
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -2499,10 +2492,8 @@ char* CombatPathT_ctor_CombatSharedPathT_CombatPath_CombatPathRequestStraightPat
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
     return reinterpret_cast<char*>(self);
 }
@@ -4178,10 +4169,8 @@ char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathD
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -4345,10 +4334,8 @@ char* CombatPathT_ctor_CombatCoveredPath_CombatPathRequestStandard_CombatPathDes
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -5388,14 +5375,12 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatP
 char* CombatPathT_ctor_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
-    *reinterpret_cast<char**>((self + 0x40)) = value2;
+    *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(arRequest);
     char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
     }
-    uint32_t value5 = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
-    *reinterpret_cast<uint32_t*>((self + 0x48)) = value5;
+    *reinterpret_cast<uint32_t*>((self + 0x48)) = *reinterpret_cast<uint32_t*>((arRequest + 0x8));
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone;
     return self;
 }
@@ -5489,8 +5474,7 @@ extern char CombatPathT_vftable_CombatPath_CombatPathRequestHover_CombatPathDest
 char* CombatPathT_ctor_CombatPath_CombatPathRequestHover_CombatPathDestinationNone_Actor(char* self, char* apActor, char* arRequest, char* aParameters)
 {
     CombatPath_ctor(self, apActor, aParameters);
-    char* value2 = *reinterpret_cast<char**>(arRequest);
-    *reinterpret_cast<char**>((self + 0x40)) = value2;
+    *reinterpret_cast<char**>((self + 0x40)) = *reinterpret_cast<char**>(arRequest);
     char* value3 = *reinterpret_cast<char**>(arRequest);
     if (value3 != 0) {
         long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>((value3 + 0x8)));
@@ -6143,10 +6127,8 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestRotatePath_CombatPathDestinat
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -6341,10 +6323,8 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestStandard_CombatPathDestinatio
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -6527,10 +6507,8 @@ char* CombatPathT_ctor_CombatPath_CombatPathRequestStraightPath_CombatPathDestin
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.y) = v3;
     uint32_t v4 = *reinterpret_cast<uint32_t*>(&arDestination->Destination.Point.z);
     *reinterpret_cast<uint32_t*>(&self->Destination.Point.z) = v4;
-    TESForm* v5 = arDestination->Destination.pSpace;
-    self->Destination.pSpace = v5;
-    uint32_t v6 = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
-    *reinterpret_cast<uint32_t*>(&self->fRadius) = v6;
+    self->Destination.pSpace = arDestination->Destination.pSpace;
+    *reinterpret_cast<uint32_t*>(&self->fRadius) = *reinterpret_cast<uint32_t*>(&arDestination->fRadius);
     *reinterpret_cast<char**>(self) = CombatPathT_vftable_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation;
     return reinterpret_cast<char*>(self);
 }
@@ -7408,39 +7386,24 @@ void BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities(char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 CombatPathingGoalPolicyFollow* CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities(CombatPathingGoalPolicyFollow* self, CombatPathingGoalPolicyFollow* arg1)
 {
-    CombatNavmeshSearch* value1 = arg1->pSearch;
-    self->pSearch = value1;
-    BSNavmesh* value2 = arg1->Goal.pNavMesh;
-    self->Goal.pNavMesh = value2;
-    uint16_t value3 = arg1->Goal.usTriangle;
-    self->Goal.usTriangle = value3;
-    uint32_t value4 = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.x);
-    *reinterpret_cast<uint32_t*>(&self->Goal.Location.x) = value4;
-    uint32_t value5 = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.y);
-    *reinterpret_cast<uint32_t*>(&self->Goal.Location.y) = value5;
-    uint32_t value6 = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.z);
-    *reinterpret_cast<uint32_t*>(&self->Goal.Location.z) = value6;
-    uint32_t value7 = arg1->hTarget.iBits;
-    self->hTarget.iBits = value7;
-    uint32_t value8 = *reinterpret_cast<uint32_t*>(&arg1->fTargetAimHeading);
-    *reinterpret_cast<uint32_t*>(&self->fTargetAimHeading) = value8;
-    uint32_t value9 = *reinterpret_cast<uint32_t*>(&arg1->fTargetRadius);
-    *reinterpret_cast<uint32_t*>(&self->fTargetRadius) = value9;
-    uint32_t value10 = *reinterpret_cast<uint32_t*>(&arg1->fDistance);
-    *reinterpret_cast<uint32_t*>(&self->fDistance) = value10;
+    self->pSearch = arg1->pSearch;
+    self->Goal.pNavMesh = arg1->Goal.pNavMesh;
+    self->Goal.usTriangle = arg1->Goal.usTriangle;
+    *reinterpret_cast<uint32_t*>(&self->Goal.Location.x) = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.x);
+    *reinterpret_cast<uint32_t*>(&self->Goal.Location.y) = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.y);
+    *reinterpret_cast<uint32_t*>(&self->Goal.Location.z) = *reinterpret_cast<uint32_t*>(&arg1->Goal.Location.z);
+    self->hTarget.iBits = arg1->hTarget.iBits;
+    *reinterpret_cast<uint32_t*>(&self->fTargetAimHeading) = *reinterpret_cast<uint32_t*>(&arg1->fTargetAimHeading);
+    *reinterpret_cast<uint32_t*>(&self->fTargetRadius) = *reinterpret_cast<uint32_t*>(&arg1->fTargetRadius);
+    *reinterpret_cast<uint32_t*>(&self->fDistance) = *reinterpret_cast<uint32_t*>(&arg1->fDistance);
     BSTArray_ctor_BSTTuple3_uint_float_CombatPathUtilities((reinterpret_cast<char*>(&self->GoalLocationArray)), (reinterpret_cast<char*>(&arg1->GoalLocationArray)));
-    uint32_t value12 = arg1->uiDesiredGoalIndex;
-    self->uiDesiredGoalIndex = value12;
-    uint32_t value13 = arg1->uiCurrentGoalIndex;
-    self->uiCurrentGoalIndex = value13;
-    layout::BSPathingSolution* value14 = arg1->TargetPath.spPath.pPtr;
-    self->TargetPath.spPath.pPtr = value14;
-    layout::BSPathingSolution* value15 = arg1->TargetPath.spPath.pPtr;
-    if (value15 != 0) {
-        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(value15));
+    self->uiDesiredGoalIndex = arg1->uiDesiredGoalIndex;
+    self->uiCurrentGoalIndex = arg1->uiCurrentGoalIndex;
+    self->TargetPath.spPath.pPtr = arg1->TargetPath.spPath.pPtr;
+    if (arg1->TargetPath.spPath.pPtr != 0) {
+        long interlockedIncrement = _InterlockedIncrement(reinterpret_cast<long*>(arg1->TargetPath.spPath.pPtr));
     }
-    uint32_t value17 = *reinterpret_cast<uint32_t*>(&arg1->TargetPath.fPosition);
-    *reinterpret_cast<uint32_t*>(&self->TargetPath.fPosition) = value17;
+    *reinterpret_cast<uint32_t*>(&self->TargetPath.fPosition) = *reinterpret_cast<uint32_t*>(&arg1->TargetPath.fPosition);
     return self;
 }
 }   // namespace ns_CombatPathingGoalPolicyFollow_ctor_CombatPathUtilities
@@ -9083,7 +9046,7 @@ void CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_Co
     this_->vftable_MultiGoal = CombatPathT_vftable_57;
     this_->vftable_DestRefs = CombatPathT_vftable_58;
 
-    if ((unsigned int)(this_->eState - 1) <= 3)
+    if ((this_->eState - 1) <= 3)
         CombatPath_Fail(this_);
 
     if (this_->ReferenceArray_allocator.data != nullptr)

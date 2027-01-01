@@ -314,7 +314,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderSafeStraightLine()
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_PathBuilderSafeStraightLine
 
 // @f4 0x142bbe810
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderSafeStraightLine::autoRegisterPathBuilderSafeStraightLinePath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderSafeStraightLine_autoRegisterPathBuilderSafeStraightLinePath;

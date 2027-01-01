@@ -528,14 +528,12 @@ void hkJobQueue_processAllJobs(void*, unsigned char);
 
 void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& threadPool)
 {
-    Object2* tls;
     Object3* entry;
     uint64_t stamp;
-    unsigned char more;
 
     m_previousTimestep = deltaTime;
 
-    tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
+    Object2* tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
     if (tls->m8 < tls->m18)
     {
         entry = tls->m8;
@@ -559,7 +557,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
     }
 
     int count = 0;
-    more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
+    unsigned char more = hkbWorld_getMoreJobsMultithreaded(this, jobQueue);
     if (more != 0)
     {
         void* stage2 = "Ststage2";
@@ -569,7 +567,7 @@ void hkbWorld::stepMultithreaded(float deltaTime, void* jobQueue, hkThreadPool& 
             threadPool.processJobQueue(jobQueue, 15);
             hkJobQueue_processAllJobs(jobQueue, 1);
             threadPool.waitForCompletion();
-            count = count + 1;
+            ++count;
             if (count == 1)
             {
                 tls = (Object2*)((void* (*)(int))imp_TlsGetValue[0])(hkMonitorStream_m_instance);
@@ -1241,13 +1239,13 @@ void hkbWorld_updateCharacter(float deltaTime, void* context, hkbCharacter& char
     {
         hkbRagdollDriver_preGenerate(character.m_ragdollDriver, context, 0.0f);
     }
-    Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result8->m8 < result8->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value14 = result8->m8;
-        result8->m8->m0 = "Et";
+        Object2* value14 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value14->m8 = (int)__rdtsc();
-        result8->m8 = (Object2*)&value14->m10;
+        monitorStream->m8 = (Object2*)&value14->m10;
     }
 }
 }   // namespace ns_hkbWorld_updateCharacter
@@ -2290,7 +2288,7 @@ template<class T, class I, class A> struct hkLocalPointerMap {
 typedef hkLocalPointerMap<const hkbCharacter*, int, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    int n = (m_numData + 0x7f) & 0xffffff80;
     void* p = m_data;
     hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
@@ -2327,7 +2325,7 @@ template<class T, class I, class A> struct hkLocalPointerMap {
 typedef hkLocalPointerMap<const hkbCharacter*, hkbEventQueue*, hkContainerHeapAllocator> Map;
 Map::~hkLocalPointerMap() {
     hkMapBase_clearAndDeallocate_uint64(this, hkContainerHeapAllocator_s_alloc);
-    int n = ((int)m_numData + 0x7f) & 0xffffff80;
+    int n = (m_numData + 0x7f) & 0xffffff80;
     void* p = m_data;
     hkLifoAllocator* a = (hkLifoAllocator*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int rounded = (n + 0xf) & 0xfffffff0;
@@ -2528,7 +2526,7 @@ void hkbSharedEventQueue_dtor(hkbSharedEventQueue* buffer)
 
 // @f4 0x1418c5490  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:60
 namespace ns_hkbAttachmentFixupSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2563,17 +2561,14 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkbAttachmentManager_operator_new
 
 // @f4 0x1418c54f0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:45
 namespace ns_hkbAttachmentSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2603,7 +2598,7 @@ void hkbAttachmentSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5520  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:94
 namespace ns_hkbCharacterControllerSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2633,7 +2628,7 @@ void hkbCharacterControllerSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5560  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:143
 namespace ns_hkbDockingSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2663,7 +2658,7 @@ void hkbDockingSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5590  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:113
 namespace ns_hkbFootIkSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2693,7 +2688,7 @@ void hkbFootIkSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c55c0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:133
 namespace ns_hkbHandIkFixupSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2723,7 +2718,7 @@ void hkbHandIkFixupSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c55f0  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:123
 namespace ns_hkbHandIkSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2753,7 +2748,7 @@ void hkbHandIkSceneModifier_operator_new(unsigned long long nbytes)
 
 // @f4 0x1418c5620  Havok/behavior/behavior/utils/hkbSceneModifierUtils.h:76
 namespace ns_hkbRagdollSceneModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -2788,11 +2783,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_new(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
-  return;
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x38);
 }
 }   // namespace ns_hkbSharedEventQueue_operator_new
 
@@ -2833,13 +2825,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
-  return;
 }
 }   // namespace ns_hkbAttachmentManager_operator_delete
 
@@ -2850,13 +2841,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbContext_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x60);
   }
-  return;
 }
 }   // namespace ns_hkbContext_operator_delete
 
@@ -2946,13 +2936,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x38);
   }
-  return;
 }
 }   // namespace ns_hkbSharedEventQueue_operator_delete
 
@@ -3000,13 +2989,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkbBehaviorGraph_GenerateWorkingData_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x60);
   }
   return argument1;
 }
@@ -3284,18 +3273,18 @@ extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 void* hkbSharedEventQueue_scalar_deleting_dtor(hkbSharedEventQueue* apArg1, int apArg2)
 {
     DeleteCriticalSection(apArg1->m_criticalSection, apArg2);
-    int value2 = apArg1->m_queue_m_capacityAndFlags;
+    int oldQueueCapacityAndFlags = apArg1->m_queue_m_capacityAndFlags;
     apArg1->m_queue_m_size = 0;
-    if (value2 >= 0)
+    if (oldQueueCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_queue_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_queue_m_data, ((oldQueueCapacityAndFlags & 0x3fffffff) + (oldQueueCapacityAndFlags & 0x3fffffff) * 4) * 8);
     }
     apArg1->m_queue_m_data = 0;
     apArg1->m_queue_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(apArg1, 0x38);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x38);
     }
     return apArg1;
 }

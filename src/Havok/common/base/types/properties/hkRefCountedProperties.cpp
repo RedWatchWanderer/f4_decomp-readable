@@ -34,7 +34,6 @@ extern "C" TargetStruct* hkRefCountedProperties_ctor(TargetStruct* self)
 // @f4 0x1414d7370  Havok/common/base/types/properties/hkRefCountedProperties.cpp:28
 namespace ns_hkRefCountedProperties_ctor_2 {
 struct hkRefCountedProperties;
-struct Arg1;
 
 struct hkRefCountedProperties
 {
@@ -43,16 +42,11 @@ struct hkRefCountedProperties
 	unsigned int m_entries_m_capacityAndFlags;
 };
 
-struct Arg1
-{
-	unsigned __int64 m_entries_m_data;
-	unsigned int m_entries_m_size;
-};
 
 extern char hkContainerHeapAllocator_s_alloc[];
 void hkArrayBase_hkRefCountedProperties_Entry_append(hkRefCountedProperties*, void*, unsigned __int64, unsigned int);
 
-hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, Arg1* other)
+hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* apThis, hkRefCountedProperties* other)
 {
 	apThis->m_entries_m_capacityAndFlags = 0x80000000;
 	apThis->m_entries_m_data = 0;
@@ -63,7 +57,7 @@ hkRefCountedProperties* hkRefCountedProperties_ctor_2(hkRefCountedProperties* ap
 }   // namespace ns_hkRefCountedProperties_ctor_2
 
 // @f4 0x1414d73b0  Havok/common/base/types/properties/hkRefCountedProperties.cpp:37
-// Same code as 0x1400d9fc0 (matched). Original name unknown.
+// Same code as 0x1400d9fc0 (matched). Original: hkRefCountedProperties::hkRefCountedProperties
 void* hkRefCountedProperties_ctor_hkFinishLoadedObjectFlag(void* value)
 {
     return value;
@@ -240,39 +234,35 @@ static inline void HkRemoveReference(void* p)
 
 void hkRefCountedProperties_replaceProperty(int64_t *self,short propertyKey,int64_t newPropertyObject)
 {
-
   int64_t l2;
   int64_t *pl3;
-  int i4;
-  uint64_t u5;
-  int64_t l6;
   int64_t l7;
 
   uint8_t s238 [32];
   uint8_t s218 [512];
 
-  i4 = (int)self[1] + -1;
-  l6 = (int64_t)i4;
+  int i4 = (int)self[1] - 1;
+  int64_t l6 = (int64_t)i4;
   if (i4 >= 0) {
     l7 = l6 << 4;
     do {
       l2 = *self;
       if (*(short *)(l2 + 8 + l7) == propertyKey) {
-        if ((newPropertyObject != 0)) {
+        if (newPropertyObject != 0) {
           HkAddReference((void *)newPropertyObject);
         }
         pl3 = *(int64_t **)(l2 + l7);
-        if ((pl3 != (int64_t *)0x0)) {
+        if (pl3 != nullptr) {
           HkRemoveReference(pl3);
         }
         *(int64_t *)(l2 + l7) = newPropertyObject;
       }
-      l7 = l7 + -0x10;
-      l6 = l6 + -1;
+      l7 -= 0x10;
+      --l6;
     } while (l6 >= 0);
   }
   hkErrStream_ctor((uint64_t *)(s238),(int64_t)(s218),0x200);
-  u5 = hkOstream_operator_shl_char_2((int64_t)(s238),(uint64_t)("Failed to locate key "));
+  uint64_t u5 = hkOstream_operator_shl_char_2((int64_t)(s238),(uint64_t)("Failed to locate key "));
   u5 = hkOstream_operator_shl_ushort(u5,propertyKey);
   hkOstream_operator_shl_char_2(u5,(uint64_t)(" among the existing properties!"));
   hkError_messageWarning(0x1d11daed,(uint64_t)(s218),(uint64_t)("Types\\Properties\\hkRefCountedProperties.cpp"),0x70);

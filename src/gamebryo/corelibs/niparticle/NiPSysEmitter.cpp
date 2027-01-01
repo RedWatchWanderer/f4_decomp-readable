@@ -144,7 +144,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysEmitter_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c62ea0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:233
@@ -153,7 +152,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysEmitter_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c62eb0  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:238
@@ -290,8 +288,7 @@ void* NiPSysEmitter_ctor_char(NiPSysEmitter* apArg1, const char* pcName, uint32_
     apArg1->m_kInitialColor_r = kInitialColor->r;
     apArg1->m_kInitialColor_g = kInitialColor->g;
     apArg1->m_kInitialColor_b = kInitialColor->b;
-    int value4;
-    value4 = kInitialColor->a;
+    int value4 = kInitialColor->a;
     apArg1->m_fScale = 0x3f800000;
     apArg1->m_fInitialRadius = fInitialRadius;
     apArg1->m_fRadiusVar = fRadiusVar;

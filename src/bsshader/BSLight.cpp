@@ -1085,38 +1085,38 @@ struct FadeNodeListT   // the members used here
 
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_t arIter)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
+    const uint64_t oldIter = *reinterpret_cast<const uint64_t*>(arIter);
     NiTListItem* value61 = self->m_pkHead;
-    if (!(value1 != reinterpret_cast<uint64_t>(value61))) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1);
+    if (oldIter == reinterpret_cast<uint64_t>(value61)) {
+        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(oldIter);
         *reinterpret_cast<uint64_t*>(arIter) = value111;
         NiTListItem* value171 = self->m_pkHead;
         NiTListItem* value201 = value171->m_pkNext;
         self->m_pkHead = value201;
-        if (!(value201 == 0)) {
+        if (value201 != 0) {
             value201->m_pkPrev = nullptr;
         } else {
             self->m_pkTail = nullptr;
         }
     } else {
         NiTListItem* value491 = self->m_pkTail;
-        if (!(value1 != reinterpret_cast<uint64_t>(value491))) {
+        if (oldIter == reinterpret_cast<uint64_t>(value491)) {
             *reinterpret_cast<uint64_t*>(arIter) = static_cast<uint64_t>(0);
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
             self->m_pkTail = reinterpret_cast<NiTListItem*>(value601);
-            if (!(value601 == 0)) {
+            if (value601 != 0) {
                 *reinterpret_cast<uint64_t*>(value601) = static_cast<uint64_t>(0);
             } else {
                 self->m_pkHead = nullptr;
             }
         } else {
-            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value1);
+            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
+            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldIter);
             *reinterpret_cast<uint64_t*>(arIter) = value911;
-            if (!(value871 == 0)) {
+            if (value871 != 0) {
                 *reinterpret_cast<uint64_t*>(value871) = value911;
             }
-            if (!(value911 == 0)) {
+            if (value911 != 0) {
                 *reinterpret_cast<uint64_t*>(value911 + 0x8) = value871;
             }
         }
@@ -1465,68 +1465,67 @@ uint8_t* NiTPointerListBase_RemovePos_NiPointer(uint8_t* self, uint8_t* a1, uint
     uint64_t v2;
     uint64_t v3;
     uint64_t v4;
-    uint64_t t0;
     uint64_t t1;
     uint64_t t2;
     uint64_t t3;
     uint64_t t4;
     int32_t interlockedDecrement;
     int32_t interlockedDecrement2;
-    t0 = *(uint64_t*)(a2);
-    if ((t0 == *(uint64_t*)(self))) {
-        *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+    uint64_t t0 = *(uint64_t*)(a2);
+    if (t0 == *(uint64_t*)(self)) {
+        *(uint64_t*)(a2) = *(uint64_t*)((uint8_t*)t0);
         NiTPointerListBase_RemoveHead_NiPointer();
         return a1;
     } else {
-        if ((t0 == *(uint64_t*)(self + 0x8))) {
+        if (t0 == *(uint64_t*)(self + 0x8)) {
             *(uint64_t*)(a2) = (uint64_t)0;
             NiTPointerListBase_RemoveTail_NiPointer();
             return a1;
         } else {
-            t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x8);
-            t2 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+            t1 = *(uint64_t*)((uint8_t*)t0 + 0x8);
+            t2 = *(uint64_t*)((uint8_t*)t0);
             *(uint64_t*)(a2) = t2;
-            if ((t1 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t1) = t2;
+            if (t1 != (uint64_t)0) {
+                *(uint64_t*)((uint8_t*)t1) = t2;
                 v0 = t1;
             } else {
                 v0 = (uint64_t)0;
             }
-            if ((t2 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t2 + 0x8) = v0;
+            if (t2 != (uint64_t)0) {
+                *(uint64_t*)((uint8_t*)t2 + 0x8) = v0;
                 v1 = t2;
             } else {
                 v1 = (uint64_t)0;
             }
-            t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-            if ((t3 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t3 + 0x8));
+            t3 = *(uint64_t*)((uint8_t*)t0 + 0x10);
+            if (t3 != (uint64_t)0) {
+                _InterlockedIncrement((long*)((uint8_t*)t3 + 0x8));
                 v2 = t3;
             } else {
                 v2 = (uint64_t)0;
             }
-            t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10);
-            if ((t4 != (uint64_t)0)) {
-                *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x10) = (uint64_t)0;
-                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
-                if ((interlockedDecrement == 0)) {
-                    ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t4) + 0x8))();
+            t4 = *(uint64_t*)((uint8_t*)t0 + 0x10);
+            if (t4 != (uint64_t)0) {
+                *(uint64_t*)((uint8_t*)t0 + 0x10) = (uint64_t)0;
+                interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t4 + 0x8));
+                if (interlockedDecrement == 0) {
+                    ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t4) + 0x8))();
                 }
             }
             BSPointerAllocator_Deallocate((self + 0x10), (uint8_t*)t0);
             *(uint32_t*)(self + 0x10) = (*(uint32_t*)(self + 0x10) - 1);
             *(uint64_t*)(a1) = v2;
-            if ((v2 != (uint64_t)0)) {
-                _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)v2 + 0x8));
+            if (v2 != (uint64_t)0) {
+                _InterlockedIncrement((long*)((uint8_t*)v2 + 0x8));
                 v3 = v2;
             } else {
                 v3 = (uint64_t)0;
             }
             *(uint64_t*)(a1) = v3;
-            if ((v3 != (uint64_t)0)) {
-                interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)v3 + 0x8));
-                if ((interlockedDecrement2 == 0)) {
-                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)v3) + 0x8))(v3);
+            if (v3 != (uint64_t)0) {
+                interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)v3 + 0x8));
+                if (interlockedDecrement2 == 0) {
+                    ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)v3) + 0x8))(v3);
                 }
                 v4 = v3;
             } else {
@@ -1600,10 +1599,10 @@ struct BSMultiBoundRoom {
     char listState[0x40];
     SceneLinks<BSLight> kLights;
 };
-struct SceneFilter;
-void* BSPortalGraphEntry_GetVisibilityFromMap(SceneFilter*, BSPortalSharedNode*);
+struct BSPortalGraphEntry;
+void* BSPortalGraphEntry_GetVisibilityFromMap(BSPortalGraphEntry*, BSPortalSharedNode*);
 
-void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, SceneFilter* apPortalGraphEntry, BSMultiBoundRoom* apRoom)
+void BSLight_RemoveLightFromRoomAndPortals(BSLight* owner, BSPortalGraphEntry* apPortalGraphEntry, BSMultiBoundRoom* apRoom)
 {
     int ownerIndex = apRoom->kLights.find(owner);
     if (ownerIndex != -1)

@@ -27,24 +27,31 @@
 
 // @f4 0x140265b30  shared/nvflex/DebrisNode.cpp:37
 namespace ns_NVFlex_DebrisNode_CreateClone {
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NVFlex_DebrisNode_ctor(unsigned __int64);
 void BSNiNode_CopyMembers(unsigned __int64, unsigned __int64, unsigned __int64);
 
 unsigned __int64 NVFlex_DebrisNode_CreateClone(unsigned __int64 auiArg0, unsigned __int64 cloneData)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x150, 0x10, true);
-	unsigned __int64 v0;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true);
+	unsigned __int64 result;
 	if (r1)
 	{
 	unsigned __int64 r2 = NVFlex_DebrisNode_ctor(r1);
-	v0 = r2;
+	result = r2;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSNiNode_CopyMembers(auiArg0, v0, cloneData);
-	return v0;
+	BSNiNode_CopyMembers(auiArg0, result, cloneData);
+	return result;
 }
 }   // namespace ns_NVFlex_DebrisNode_CreateClone
 
@@ -149,7 +156,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 void NVFlex_DebrisNode_DetachRigidBody(uint64_t self, uint64_t node)
 {
-    if (!(node == 0)) {
+    if (node != 0) {
         const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x140);
         NVFlex_DebrisInstanceManager_RemoveDebrisInstance(value101);
         const uint64_t value251 = TaskQueueInterface_pInstance;
@@ -204,13 +211,13 @@ struct Object {
 };
 
 // The argument holding the object reference.  src: reasoned name
-struct Holder {
+struct BSGeometry {
     uint8_t pad000[0x138];
     Object* object;  // 0x138
 };
 
 // Marks the referenced object when it is of the expected kind.  src: reasoned name
-int DebrisNode_lambda_16cc9d12_operator_call(void* self, Holder* geom)
+int DebrisNode_lambda_16cc9d12_operator_call(void* self, BSGeometry* geom)
 {
     Object* prop = geom->object;
     if (prop != NULL) {
@@ -474,8 +481,8 @@ void Object::NiPointer_NVFlex_DebrisInstanceManager_Release(DebrisInstanceManage
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode);
 }
 
 // @f4 0x1429bd5a0  bsresource/bsresourcestreamer.h:162
@@ -483,8 +490,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode
 
@@ -503,7 +510,7 @@ void RegisterType_DebrisNode()
 
 // @f4 0x142b60cd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode()
 {
@@ -511,7 +518,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Debri
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_DebrisNode
 
 // @f4 0x142b60ce0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_DebrisNode()
 {

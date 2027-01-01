@@ -441,8 +441,7 @@ BGSStoryManagerTreeVisitor::VisitControl BGSStoryManagerQuestFinder::VisitQuestN
                                   ++uinumQuestsStarted;
                                   {
                                       mapValue = uinumQuestsStarted;
-                                      uint32_t hash;
-                                      hash = HashKey(node);
+                                      uint32_t hash = HashKey(node);
                                       uint8_t inserted;
                                       while (!BSTScatterTableKernel_SetAt_BGSStoryManagerQuestNode_NoOpPreviousValueFunctor(&NumQuestsStarted, NumQuestsStarted.entries, hash, &aNode, &mapValue, &inserted))
                                           BSTScatterTableBase_Rehash_BGSStoryManagerQuestNode(&NumQuestsStarted);

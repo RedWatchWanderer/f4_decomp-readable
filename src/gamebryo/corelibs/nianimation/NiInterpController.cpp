@@ -16,7 +16,6 @@ void NiTimeController_CopyMembers();
 void NiInterpController_CopyMembers(void)
 {
     NiTimeController_CopyMembers();
-    return;
 }
 
 // @f4 0x141c1b600  gamebryo/corelibs/nianimation/NiInterpController.cpp:135
@@ -25,7 +24,6 @@ void NiTimeController_LoadBinary();
 void NiInterpController_LoadBinary(void)
 {
     NiTimeController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c1b610  gamebryo/corelibs/nianimation/NiInterpController.cpp:140
@@ -34,7 +32,6 @@ void NiTimeController_LinkObject();
 void NiInterpController_LinkObject(void)
 {
     NiTimeController_LinkObject();
-    return;
 }
 
 // @f4 0x141c1b620  gamebryo/corelibs/nianimation/NiInterpController.cpp:145
@@ -43,7 +40,6 @@ void NiTimeController_RegisterStreamables();
 void NiInterpController_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c1b630  gamebryo/corelibs/nianimation/NiInterpController.cpp:150
@@ -52,7 +48,6 @@ void NiTimeController_SaveBinary();
 void NiInterpController_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c1b640  gamebryo/corelibs/nianimation/NiInterpController.cpp:155
@@ -61,7 +56,6 @@ void NiTimeController_IsEqual();
 void NiInterpController_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 
 // @f4 0x141c1b650  gamebryo/corelibs/nianimation/NiInterpController.cpp:41
@@ -381,7 +375,7 @@ Object* NiInterpController_ctor(Object* apThis)
 {
 	NiTimeController_ctor();
 	apThis->pVtable = NiInterpController_vftable;
-	apThis->m_uFlags = apThis->m_uFlags & 0xffdf;
+	apThis->m_uFlags &= 0xffdf;
 	return apThis;
 }
 

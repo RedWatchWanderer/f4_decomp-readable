@@ -68,7 +68,6 @@ void NiObject_LinkObject();
 void NiRotData_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c446e0  gamebryo/corelibs/nianimation/NiRotData.cpp:142
@@ -77,7 +76,6 @@ void NiObject_RegisterStreamables();
 void NiRotData_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c446f0  gamebryo/corelibs/nianimation/NiRotData.cpp:147
@@ -96,7 +94,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -104,14 +102,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -119,7 +117,7 @@ inline void PairSaveBinary(PairStream& stream, const T& value)
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)
 struct NiRotDataSaveKey;
-typedef void (*NiRotDataKeySave)(PairStream& stream, NiRotDataSaveKey* keys, unsigned int count);
+typedef void (*NiRotDataKeySave)(NiStream& stream, NiRotDataSaveKey* keys, unsigned int count);
 
 extern NiRotDataKeySave NiAnimationKey_ms_saves_12[];  // the save function for each key type
 
@@ -133,11 +131,11 @@ struct NiRotDataSaveView {
     int m_eType;              // 20
 };
 
-void NiObject_SaveBinary(NiRotDataSaveView* data, PairStream& stream);  // NiObject::SaveBinary
+void NiObject_SaveBinary(NiRotDataSaveView* data, NiStream& stream);  // NiObject::SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiRotData) and RTTI. Saves the key count and,
 // when there are keys, the key type and the keys themselves.
-void SaveBinary(NiRotDataSaveView* data, PairStream& stream)
+void SaveBinary(NiRotDataSaveView* data, NiStream& stream)
 {
     NiObject_SaveBinary(data, stream);
     PairSaveBinary(stream, data->m_uiNumKeys);
@@ -384,12 +382,12 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
+        int numKeys = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::ROTKEY, value4, value3, numKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiRotData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
@@ -430,13 +428,12 @@ void NiRotData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiRo
 }   // namespace ns_NiRotData_GetSequenceData
 
 // @f4 0x141c44be0  gamebryo/corelibs/nianimation/NiRotData.cpp:108
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiRotData::Create
 void NiRotData_CreateObject();
 
 void CreateNS_NiRotData_Create(void)
 {
     NiRotData_CreateObject();
-    return;
 }
 
 // @f4 0x141c44bf0

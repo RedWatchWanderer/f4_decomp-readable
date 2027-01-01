@@ -5695,40 +5695,40 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
     if (aID == (uint64_t)-1) {
         return 0;
     }
-    AsyncModRequest* request;
+    AsyncModRequest* pnewRequest;
     switch (aType) {
     case ART_CATEGORY_REFRESH:
-        request = new CategorySearchRequest(aType, aID, aAffectedContent);
+        pnewRequest = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
     case ART_GET_BUNDLE_CHILDREN:
-        request = new BundleChildrenRequest(aType, aID, aAffectedContent);
+        pnewRequest = new BundleChildrenRequest(aType, aID, aAffectedContent);
         break;
     case ART_PURCHASE_MOD:
     case ART_UPDATE_MOD_AFTER_PURCHASE:
     case ART_GET_CREATION:
     case ART_GET_DOWNLOADED_CREATION_INFO:
-        request = new GetCreationRequest(aType, aID, aAffectedContent);
+        pnewRequest = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
     case ART_UPDATE_WALLET:
     case ART_ACCEPT_LEGAL_DOC:
     case ART_CLOSE_CREDIT_SCREEN:
-        request = new GetIntRequest(aType, aID, aAffectedContent);
+        pnewRequest = new GetIntRequest(aType, aID, aAffectedContent);
         break;
     case ART_CREATE_QUICK_ACCT:
-        request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
+        pnewRequest = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
     case ART_GET_EMAIL:
-        request = new StringStringRequest(aType, aID, aAffectedContent);
+        pnewRequest = new StringStringRequest(aType, aID, aAffectedContent);
         break;
     case ART_DOWNLOAD_CREATION:
-        request = new DownloadCreationRequest(aType, aID, aAffectedContent);
+        pnewRequest = new DownloadCreationRequest(aType, aID, aAffectedContent);
         break;
     default:
-        request = new AsyncModRequest(aType, aID, aAffectedContent);
+        pnewRequest = new AsyncModRequest(aType, aID, aAffectedContent);
         break;
     }
-    AddAsyncRequest_NoCreate(request);
-    return request;
+    AddAsyncRequest_NoCreate(pnewRequest);
+    return pnewRequest;
 }
 }   // namespace ns_CreationClub_AddAsyncRequest
 #pragma pop_macro("SF_INLINE")

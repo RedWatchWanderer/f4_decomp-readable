@@ -22,8 +22,7 @@ void TESObjectCELL_SetCantTravelFrom(char*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_EnableFastTravel(char* apVM, char* auiStackID, char* apSelf, uint8_t arg1)
 {
-    bool value1 = arg1 == 0;
-    TESObjectCELL_SetCantTravelFrom(apSelf, value1);
+    TESObjectCELL_SetCantTravelFrom(apSelf, arg1 == 0);
 }
 }   // namespace ns_GameScript_mem_Cell_EnableFastTravel
 
@@ -95,13 +94,11 @@ extern char* tes;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_mem_Cell_Reset(char* apVM, uint32_t auiStackID, char* apSelf)
 {
-    char* value1 = tes;
-    uint8_t result2 = TES_IsCellLoaded(value1, apSelf, 0);
+    uint8_t result2 = TES_IsCellLoaded(tes, apSelf, 0);
     if (result2 != 0) {
         GameScript_LogFormError_TESForm(apSelf, "is loaded or buffered to be loaded - resetting will be postponed and odd things may happen", apVM, auiStackID, BSScript::ErrorLogger::ERR_WARNING);
     }
-    uint32_t value5 = auiStackID | 0xffffffff;
-    TESObjectCELL_SetDetachTime_uint(apSelf, value5, 0);
+    TESObjectCELL_SetDetachTime_uint(apSelf, auiStackID | 0xffffffff, 0);
 }
 }   // namespace ns_GameScript_mem_Cell_Reset
 
@@ -446,7 +443,7 @@ void GameScript_BindTESObjectCELLToScript_mem_Cell_SetFactionOwner_Cell_SetFacti
 // @f4 0x1413f85d0  game/script/bindings/BGSTESObjectCELLBindings.cpp:166
 namespace ns_GameScript_BindTESObjectCELLToScript_mem_Cell_SetFogPower_Cell_SetFogPower {
 class TESObjectCELL;
-// Same code as 0x1413f1340 (matched). Original name unknown.
+// Same code as 0x1413f1340 (matched). Original: GameScript::BindTESObjectCELLToScript::mem_Cell_SetFogPower::Cell_SetFogPower
 
 void TESObjectCELL_SetDataFogPower(void* a_target, float a_value);
 
@@ -1835,7 +1832,7 @@ bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(LocalVaria
 // @f4 0x1413fa200  bsscript/bsscripttypetraitsobject.inl:318
 namespace ns_BSScript_TypeTraits_TESObjectCELL_ExtractFromVariable {
 // The component handed between the validation calls.  src: reasoned name
-struct ValidationComponent {
+struct BSScript_Object {
     uint64_t unknown;
 };
 
@@ -1863,8 +1860,8 @@ struct IObjectHandlePolicy {
 };
 
 extern "C" int32_t BSScript_TypeInfo_GetRawType(ValidationTarget* target);
-extern "C" ValidationComponent** BSScript_Variable_AsObjectReference(ValidationTarget* target);
-extern "C" uint64_t BSScript_Object_GetHandle(ValidationComponent* component);
+extern "C" BSScript_Object** BSScript_Variable_AsObjectReference(ValidationTarget* target);
+extern "C" uint64_t BSScript_Object_GetHandle(BSScript_Object* component);
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 // Runs the target through the manager's validation steps.  src: reasoned name
@@ -1873,7 +1870,7 @@ void* ValidationTarget_Validate(ValidationTarget* akVar)
     bool valid = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
     if (valid)
     {
-        ValidationComponent* component = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* component = *BSScript_Variable_AsObjectReference(akVar);
         if (component != 0)
         {
             if (!BSScript_Object_pHandlePolicy->HandleIsType(0x3f, BSScript_Object_GetHandle(component)))
@@ -2317,7 +2314,9 @@ template bool NativeFunction0<TESObjectCELL, void>::MarshallAndDispatch(
 
 // @f4 0x1413fa4d0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch {
-struct CallContext;
+namespace BSScript {
+struct Variable;
+}
 struct VirtualMachine;
 struct ScriptObject;
 struct ScriptValue;
@@ -2336,10 +2335,10 @@ struct StackFrame {
 
 extern "C" {
     uint32_t BSScript_Stack_GetPageForFrame(ScriptStack*, StackFrame*);
-    bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(CallContext*, NativeCallback, VirtualMachine*, uint32_t, ScriptValue*);
+    bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectCELL_bool(BSScript::Variable*, NativeCallback, VirtualMachine*, uint32_t, ScriptValue*);
 }
 
-bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const BSScript_NativeFunction0_TESObjectCELL_bool* target, CallContext* arSelf, VirtualMachine* arVM,
+bool BSScript_NativeFunction0_TESObjectCELL_bool_MarshallAndDispatch(const BSScript_NativeFunction0_TESObjectCELL_bool* target, BSScript::Variable* arSelf, VirtualMachine* arVM,
                    uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -2439,7 +2438,9 @@ namespace ns_BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL {
 struct VirtualMachine;
 struct ScriptValue;
 struct ScriptObject;
-struct CallContext;
+namespace BSScript {
+struct Variable;
+}
 struct BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr
 {
     virtual ~BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr();
@@ -2472,10 +2473,10 @@ uint32_t BSScript_Stack_GetPageForFrame(void* storage, StackFrame* arguments);
 ScriptValue* BSScript_Stack_GetStackFrameVariable(void* storage, StackFrame* arguments, uint32_t index, uint32_t cursor);
 inline ScriptValue& StackFrame::GetVariable(uint32_t auiIndex, uint32_t auiPageHint) { return *BSScript_Stack_GetStackFrameVariable(rkParent, this, auiIndex, auiPageHint); }
 ScriptObject* BSScript_TypeTraits_TESFaction_ExtractFromVariable(ScriptValue* value, VirtualMachine* machine);
-bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(CallContext* context, void* binding, ScriptObject* object,
+bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectCELL_TESFaction(BSScript::Variable* context, void* binding, ScriptObject* object,
     VirtualMachine* machine, uint32_t stackId, ScriptValue* result);
 
-bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr* target, CallContext* arSelf, VirtualMachine* arVM,
+bool BSScript_NativeFunction1_MarshallAndDispatch_TESObjectCELL(BSScript_NativeFunction1_TESObjectCELL_void_TESFaction_ptr* target, BSScript::Variable* arSelf, VirtualMachine* arVM,
     uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
 {
     const uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
@@ -3061,7 +3062,7 @@ void init_ScriptShared_sUserFlagConditional_BGSTESObjectCELLBindings()
 
 // @f4 0x142bfa550
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3070,7 +3071,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings() { BSF
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa560
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3079,7 +3080,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESObjectCELLBindings() { BSF
 
 // @f4 0x142bfa570
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3089,7 +3090,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESObjectCELLBindings() { BSFixe
 
 // @f4 0x142bfa580
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3099,7 +3100,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESObjectCELLBindings() { BSFix
 
 // @f4 0x142bfa590
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);
@@ -3108,7 +3109,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBind
 }   // namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESObjectCELLBindings
 
 // @f4 0x142bfa5a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESObjectCELLBindings;
 void BSFixedString_dtor(void *object);

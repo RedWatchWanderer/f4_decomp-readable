@@ -76,13 +76,13 @@ void hknpQueryAabbNmpUtil_clearNmp(__m128* nmp)
 
 // @f4 0x1417c46a0  Havok/physics/internal/collide/query/hknpQueryAabbNmpUtil.cpp:38
 namespace ns_hknpQueryAabbNmpUtil_calcTIMWithNmp {
-struct Vec
+struct hkAabb
 {
     __m128 m_min;
     __m128 m_max;
 };
 
-__m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const Vec* innerAabb, const Vec* nmpOuterAabb)
+__m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const hkAabb* innerAabb, const hkAabb* nmpOuterAabb)
 {
     __m128* out = result;
     __m128 xmm0 = nmpOuterAabb->m_max;
@@ -104,13 +104,13 @@ __m128* hknpQueryAabbNmpUtil_calcTIMWithNmp(__m128* result, const Vec* innerAabb
 
 // @f4 0x1417c46e0  Havok/common/base/types/geometry/aabb/hkAabbUtil.inl:173
 namespace ns_hkAabbUtil_calcMinGap {
-struct Vec
+struct hkAabb
 {
     __m128 m_min;
     __m128 m_max;
 };
 
-__m128* hkAabbUtil_calcMinGap(__m128* result, const Vec* innerAabb, const Vec* outerAabb)
+__m128* hkAabbUtil_calcMinGap(__m128* result, const hkAabb* innerAabb, const hkAabb* outerAabb)
 {
     __m128* out = result;
     __m128 ma = outerAabb->m_max;

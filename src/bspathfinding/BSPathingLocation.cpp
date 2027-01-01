@@ -41,25 +41,15 @@
 
 // @f4 0x142488da0  bspathfinding/BSPathingLocation.cpp:47
 uint32_t * BSPathingLocation_ctor(uint32_t *self)
-
 {
-
   *self = 0x7f7fffff;
-
   self[1] = 0x7f7fffff;
-
   self[2] = 0x7f7fffff;
-
   *(uint64_t *)(self + 4) = 0;
-
   *(uint64_t *)(self + 6) = 0;
-
   *(uint64_t *)(self + 8) = 0;
-
   self[10] = 0xffff;
-
   return self;
-
 }
 
 // @f4 0x142488de0  bspathfinding/BSPathingLocation.cpp:66
@@ -509,54 +499,32 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
 layout::BSPathingLocation* BSPathingLocation_ctor_NiPoint3(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc)
-
 {
-
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-
   *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-
   *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
-
   self->pNavMesh = nullptr;
-
   self->pNavMeshes = nullptr;
-
   self->spCell.pPtr = nullptr;
-
   reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
-
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8));
-
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),arHintLoc,BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8);
   return self;
-
 }
 
 // @f4 0x142489170  bspathfinding/BSPathingLocation.cpp:190
 void BSPathingLocation_SetupData_FindTriangleForLocationFilter(uint64_t, uint64_t, uint64_t);
 
 layout::BSPathingLocation* BSPathingLocation_ctor_FindTriangleForLocationFilter(layout::BSPathingLocation* self,uint32_t *arLocation,uint64_t arHintLoc,uint64_t arFilter)
-
 {
-
   *reinterpret_cast<uint32_t*>(&self->Location.x) = *arLocation;
-
   *reinterpret_cast<uint32_t*>(&self->Location.y) = arLocation[1];
-
   *reinterpret_cast<uint32_t*>(&self->Location.z) = arLocation[2];
-
   self->pNavMesh = nullptr;
-
   self->pNavMeshes = nullptr;
-
   self->spCell.pPtr = nullptr;
-
   reinterpret_cast<uint32_t*>(self)[10] = 0xffff;
-
-  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),(uint64_t)(arHintLoc),(uint64_t)(arFilter));
-
+  BSPathingLocation_SetupData_FindTriangleForLocationFilter((uint64_t)(self),arHintLoc,arFilter);
   return self;
-
 }
 
 // @f4 0x1424891c0  bspathfinding/BSPathingLocation.cpp:52
@@ -822,33 +790,33 @@ void* BSPathingLocation::SetLocationAndCell(const NiPoint3& arLocation, BSTSmart
             }
         }
     }
-    BSTArray_BSNavmeshInfo_ptr* result2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetPotentialNavMeshInfoForLocation(aspCell->pPtr);
-    pNavMeshes = result2;
-    if (result2 != 0 && result2->iSize == 1)
+    BSTArray_BSNavmeshInfo_ptr* potentialNavMeshInfo = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS->GetPotentialNavMeshInfoForLocation(aspCell->pPtr);
+    pNavMeshes = potentialNavMeshInfo;
+    if (potentialNavMeshInfo != 0 && potentialNavMeshInfo->iSize == 1)
     {
-        void* value7 = result2->pBuffer;
-        void* value8 = result2->pBuffer->m0;
+        void* potentialNavMeshInfoBuffer = potentialNavMeshInfo->pBuffer;
+        void* value8 = potentialNavMeshInfo->pBuffer->m0;
         uiFlags |= 1;
         pNavMeshes = 0;
         pNavMesh = value8;
-        return value7;
+        return potentialNavMeshInfoBuffer;
     }
     uiFlags &= -2;
     pNavMesh = 0;
-    return result2;
+    return potentialNavMeshInfo;
 }
 }   // namespace ns_BSPathingLocation_SetLocationAndCell
 
 // @f4 0x142489760  bspathfinding/BSPathingLocation.cpp:447
 uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (!(value1 != 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-        if (!(value2 == 0)) {
-            const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x2a);
-            if (!((value3 & 1) == 0)) {
-                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
+    const uint64_t navMesh = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (navMesh == 0) {
+        const uint64_t navMeshes = *reinterpret_cast<const uint64_t*>(self + 0x18);
+        if (navMeshes != 0) {
+            const uint8_t flags = *reinterpret_cast<const uint8_t*>(self + 0x2a);
+            if ((flags & 1) != 0) {
+                const uint64_t value4 = *reinterpret_cast<const uint64_t*>(navMeshes);
                 const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
                 return value5;
             }
@@ -856,7 +824,7 @@ uint64_t BSPathingLocation_GetBestNavMeshInfo(uint64_t self)
         }
         return static_cast<uint64_t>(0);
     }
-    return value1;
+    return navMesh;
 }
 
 // @f4 0x142489830  bspathfinding/BSPathingLocation.cpp:491
@@ -1079,7 +1047,7 @@ void BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(void* se
 // src: reasoned - sets field +0x28 to 0xffff then tail-calls BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter
 void BSPathingLocation_ForceResolveNavMeshInfo(void* self)
 {
-    *(unsigned short *)&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
+    *&((fields::BSPathingLocation *)self)->usTriangle = 0xffff;
     BSPathingLocation_ResolveNavMeshInfo_FindTriangleForLocationFilter(self);
 }
 
@@ -1428,7 +1396,7 @@ public:
         T* old = pPtr;
         pPtr = v;
         if (old) {
-            if (_InterlockedDecrement((long*)&old->refs) == 0) {
+            if (_InterlockedDecrement(&old->refs) == 0) {
                 delete (::BSNavmesh *)old;
             }
         }
@@ -1450,7 +1418,7 @@ float BSPathingLocation::GetNavMeshHeightOffset() {
     float fresult = FLT_MAX;
     SmartPtr spnavmesh; spnavmesh.pPtr = 0;
     if (ResolveNavMeshInfo(*(FindTriangleForLocationFilter*)(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 8)) && pNavMesh && pNavMesh->pNavMesh && usTriangle != 0xffff) {
-        if (spnavmesh) spnavmesh = (BSNavmesh*)0;
+        if (spnavmesh) spnavmesh = nullptr;
         if (pNavMesh) pNavMesh->GetNavMesh(spnavmesh);
         if (spnavmesh.pPtr && spnavmesh.pPtr->ComputeTriangleZForLocation(usTriangle, Location, fresult))
             fresult = Location.z - fresult;
@@ -1458,7 +1426,7 @@ float BSPathingLocation::GetNavMeshHeightOffset() {
     __m128 resultVec = _mm_load_ss(&fresult);
     if (spnavmesh.pPtr) {
         BSNavmesh* old = spnavmesh.pPtr;
-        if (_InterlockedDecrement((long*)&old->refs) == 0) {
+        if (_InterlockedDecrement(&old->refs) == 0) {
             void** vt = *(void***)old;
             ((void (__fastcall *)(BSNavmesh*, int))vt[0])(old, 1);
         }
@@ -1480,8 +1448,8 @@ extern uint64_t BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstance
 
 uint64_t BSPathingLocation_IsCloseTo(uint64_t self, uint64_t aOtherLoc, float afTolerance)
 {
-    const uint64_t value1 = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
-    const uint64_t callResult1 = reinterpret_cast<BSPathingCellManager*>(value1)->IsCloseTo(self, self + 0x20, aOtherLoc, aOtherLoc + 0x20, afTolerance);
+    const uint64_t instanceS = BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
+    const uint64_t callResult1 = reinterpret_cast<BSPathingCellManager*>(instanceS)->IsCloseTo(self, self + 0x20, aOtherLoc, aOtherLoc + 0x20, afTolerance);
     return callResult1;
 }
 }   // namespace ns_BSPathingLocation_IsCloseTo

@@ -418,9 +418,7 @@ uint64_t BSFixedString_QLength(uint64_t);
 uint64_t FindUIMessageFunc_operator_call(FindUIMessageFunc* argument1,std_unique_ptr_UIMessage* apMessage)
 
 {
-  int length;
-
-  length = (int)(BSFixedString_QLength((uint64_t)(argument1->rMenuName)));
+  int length = (int)(BSFixedString_QLength((uint64_t)(argument1->rMenuName)));
   if (((length == 0) || (apMessage->_Myptr->Menu.pData == argument1->rMenuName->pData)) &&
      (apMessage->_Myptr->eType == argument1->eType)) {
     argument1->bFound = true;

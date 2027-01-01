@@ -73,7 +73,6 @@ void NiParticlesData_LinkObject();
 void NiPSysData_LinkObject(void)
 {
     NiParticlesData_LinkObject();
-    return;
 }
 
 // @f4 0x141c63f50  gamebryo/corelibs/niparticle/NiPSysData.cpp:324
@@ -82,7 +81,6 @@ void NiParticlesData_RegisterStreamables();
 void NiPSysData_RegisterStreamables(void)
 {
     NiParticlesData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c63f60  gamebryo/corelibs/niparticle/NiPSysData.cpp:329
@@ -90,27 +88,13 @@ namespace ns_NiPSysData_SaveBinary {
 void NiParticlesData_SaveBinary();
 
 void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   uint8_t bHasRotationSpeeds [8];
-
   NiParticlesData_SaveBinary();
-
   bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
-
-  value1 = *(int64_t **)(kStream + 0x3a0);
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
-  return;
-
+  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
+  ostr[1] += value2;
 }
 }   // namespace ns_NiPSysData_SaveBinary
 
@@ -191,17 +175,14 @@ extern void NiParticlesData_dtor(uint64_t);
 
 void NiPSysData_dtor(NiPSysData* self)
 {
-  NiParticleInfo* value1;
-
-  value1 = self->m_pkParticleInfo;
+  NiParticleInfo* oldParticleInfo = self->m_pkParticleInfo;
   *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(oldParticleInfo), (uint64_t)(0));
   NiFree_NiMemoryDefines((uint64_t)(self->m_pfRotationSpeeds));
   NiParticlesData_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_NiPSysData_dtor
 
@@ -229,8 +210,7 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 void NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    NiFree_NiMemoryDefines(value1);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x98));
     *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
 }
 
@@ -446,13 +426,12 @@ NiPSysData* NiPSysData_ctor(NiPSysData* apThis)
 
 // @f4 0x141c645e0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_CreateNS_NiPSysData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysData::Create
 void NiPSysData_CreateObject();
 
 void CreateNS_NiPSysData_Create(void)
 {
     NiPSysData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_NiPSysData_Create
 

@@ -1,4 +1,5 @@
 // Functions of bssystem/BSSystemFileStreamer in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <windows.h>
@@ -26,6 +27,10 @@
 #include "layout/BSTAtomicValue_unsigned_int64.h"
 #include "layout/ControlRequestTree_Node.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+
+namespace BSSystemFileStreamer { struct ControlRequest; }
+namespace BSSystemFileStreamer { struct PhysicalRequest; }
 
 // @f4 0x141b48000  bssystem/BSSystemFileStreamer.cpp:2690
 namespace ns_BSSystemFileStreamer_Enable {
@@ -537,12 +542,9 @@ void BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint6
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1a8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
     *reinterpret_cast<uint64_t*>(aHit) = (value2 - value3);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
-    *reinterpret_cast<uint64_t*>(aMiss) = value5;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b8);
-    *reinterpret_cast<uint64_t*>(aPinHit) = value7;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1c0);
-    *reinterpret_cast<uint64_t*>(aPinMiss) = value9;
+    *reinterpret_cast<uint64_t*>(aMiss) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b0);
+    *reinterpret_cast<uint64_t*>(aPinHit) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1b8);
+    *reinterpret_cast<uint64_t*>(aPinMiss) = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1c0);
 }
 
 // @f4 0x141b48620  bssystem/BSSystemFileStreamer.cpp:2851
@@ -646,7 +648,6 @@ void BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 void BSSystemFileStreamer_SetThreadAffinityEnabled(void)
 {
     BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
-    return;
 }
 }   // namespace ns_BSSystemFileStreamer_SetThreadAffinityEnabled
 
@@ -1993,41 +1994,7 @@ int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_BSFixedString_unsigned_
 }   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer
 
 // @f4 0x141b49a10  bscore/BSTScatterTable.h:1098
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, uint64_t a_key, uint32_t a_seed);
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;     // 00
-    uint32_t uiSize;  // 04
-    uint64_t unk08;     // 08
-    void* pTerminator;     // 10
-    uint64_t unk18;     // 18
-    void* pTable;      // 20
-
-    int BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(void* a_entries, uint32_t a_hash, void** a_key, void* a_value, void* a_extra);
-    void BSTScatterTableBase_Rehash_BSFixedString_uint();
-    static uint32_t CalculateHash(void* a_key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)a_key, 0);
-        return hash;
-    }
-
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void** a_key, void* a_value, void* a_extra);
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint(void** aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t hash = CalculateHash(*aKey);
-    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(pTable, hash, aKey, aValue, arPreviousValue);
-    while (iresult == 0) {
-        BSTScatterTableBase_Rehash_BSFixedString_uint();
-        iresult = BSTScatterTableKernel_SetAtIfNotPresent_BSSystemFileStreamer(pTable, hash, aKey, aValue, arPreviousValue);
-    }
-    return iresult == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_BSFixedString_uint
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableBase::SetAtIfNotPresentImpl(const BSFixedString&, const unsigned int&, unsigned int&);
 
 // @f4 0x141b49b60  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_ctor {
@@ -2812,15 +2779,7 @@ void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(BSTLocklessQueu
 }   // namespace ns_BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer
 
 // @f4 0x141b4ad10  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSSystemFileStreamer
+template BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141b4add0  bscore/bstlocklessqueue.h:202
 namespace ns_BSTLocklessQueue_PtrMultiProdCons_Clear_BSSystemFileStreamer {
@@ -2876,12 +2835,7 @@ extern "C" void BSTScatterTableKernel_ConstructEntry_BSFixedString_uint(BSFixedS
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSFixedString_uint
 
 // @f4 0x141b4af20  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint {
-void BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSFixedString_uint
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x141b4b560  bssystem/BSSystemFileStreamer.cpp:1303
 namespace ns_BSSystemFileStreamer_Streamer_FindBestRequest {
@@ -3268,40 +3222,7 @@ void* Streamer::GetFileVersion(uint32_t auiID)
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetFileVersion
 
 // @f4 0x141b4baa0  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, uint>: one slot of the hash table.
-struct BSFixedStringUintEntry {
-    void* Key;
-    uint32_t Value;
-    BSFixedStringUintEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values uint: the counts of a hash table.
-struct BSFixedStringUintEntryKernel {
-    uint32_t pad00;
-    uint32_t capacity;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringUintEntry* GetNewEntry(BSFixedStringUintEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringUintEntry* BSFixedStringUintEntryKernel::GetNewEntry(BSFixedStringUintEntry* apTable)
-{
-    BSFixedStringUintEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = capacity - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry* BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*);
 
 // @f4 0x141b4bb10  bscore/bstintrusiverbtree.h:381
 // src: PDB 1.10.155 name BSTIntrusiveRBTree::GetSuccessor; description (ours): finds the neighboring node in tree order, ignoring the tagged parent color.
@@ -3353,16 +3274,7 @@ void* Streamer::GetThreadEventFlag() const
 }   // namespace ns_BSSystemFileStreamer_Streamer_GetThreadEventFlag
 
 // @f4 0x141b4bb90  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSFixedString_BSTScatterTableHeapAllocator(void* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+template BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry* BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::HashToEntry(BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int);
 
 // @f4 0x141b4bbb0  bscore/bscoremath.h:144
 // src: reasoned; atomically increments the 64-bit counter and returns the new value. Name unknown.
@@ -3372,27 +3284,7 @@ long long BSTAtomicValue_unsigned_int64_Increment(volatile long long* counter)
 }
 
 // @f4 0x141b4bbc0  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BSFixedString_uint(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+template void BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::InitializeTable(BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*);
 
 // @f4 0x141b4bbe0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_FileKey {
@@ -3645,7 +3537,6 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
     unsigned __int64 k = ((unsigned __int64)apInsertNode->uiPriority << 32) | apInsertNode->ArrivalID;
     bool found = false;
     BSSystemFileStreamer::ControlRequest* pparent;
-    BSSystemFileStreamer::ControlRequest* parent;
     while (true)
     {
         unsigned __int64 kn = ((unsigned __int64)pRight->uiPriority << 32) | pRight->ArrivalID;
@@ -3665,7 +3556,7 @@ void BSTIntrusiveRBTree_Insert_PrioAccess(BSSystemFileStreamer::ControlRequest*&
             return;
     }
 
-    parent = pparent;
+    BSSystemFileStreamer::ControlRequest* parent = pparent;
     if (!found)
     {
         BSSystemFileStreamer::ControlRequest* pcurrent = apInsertNode;
@@ -3840,12 +3731,7 @@ void* BSTLocklessQueue_PtrSingleProdCons_Next_BSSystemFileStreamer(Ring* ring)
 }
 
 // @f4 0x141b4c110  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint
+template void BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::NoOpFunctor(const BSFixedString&, const unsigned int&);
 
 // @f4 0x141b4c120  bscore/bstlocklessqueue.h:354
 namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest {
@@ -3857,11 +3743,11 @@ struct Object
     unsigned char m130000; // +0x130000
 };
 
-void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void*);
+void BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(void*, BSSystemFileStreamer::ControlRequest*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest(Object* apArg1, BSSystemFileStreamer::ControlRequest* apObj)
 {
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&apArg1->m130000);
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(&apArg1->m130000, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_ControlRequest
 
@@ -3875,27 +3761,29 @@ struct Object
     unsigned char m100; // +0x100
 };
 
-void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(void*);
+void BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(void*, BSSystemFileStreamer::PhysicalRequest*);
 
-void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1)
+void BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons(Object* apArg1, BSSystemFileStreamer::PhysicalRequest* apObj)
 {
-    BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(&apArg1->m100);
+    BSTLocklessQueue_PtrSingleProdCons_Add_BSSystemFileStreamer(&apArg1->m100, apObj);
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_Produce_PtrSingleProdCons
 
 // @f4 0x141b4c140  bssystem/BSSystemFileStreamer.h:98
-struct UnkObject {
+namespace BSSystemFileStreamer {
+struct AsyncParams {
     uint64_t pEventFlag;
     void* uiRead;
 };
+}
 
-void* BSSystemFileStreamer_AsyncParams_QBytesRead(UnkObject* self) {
+void* BSSystemFileStreamer_AsyncParams_QBytesRead(BSSystemFileStreamer::AsyncParams* self) {
     return self->uiRead;
 }
 
 // @f4 0x141b4c150  bssystem/BSSystemFileStreamer.h:96
 // src: reasoned layout: two 32-bit positions
-struct Queue {
+struct BSSystemFileStreamer_AsyncParams {
     char unk00[0x10];
     volatile unsigned int uiSignal;   // 10
     unsigned int uiPriority;  // 14
@@ -3903,7 +3791,7 @@ struct Queue {
 };
 
 // src: reasoned; true when the two positions are equal (empty). Name unknown.
-bool BSSystemFileStreamer_AsyncParams_QCompleted(const Queue* queue)
+bool BSSystemFileStreamer_AsyncParams_QCompleted(const BSSystemFileStreamer_AsyncParams* queue)
 {
     return queue->uiSignal == queue->uiSignalsToWait;
 }
@@ -3981,8 +3869,8 @@ void BSSystemFile::ReadAt(unsigned __int64 apvBuffer, unsigned __int64 auiBytes,
 {
 	unsigned __int64 doReadAt = BSSystemFile_DoReadAt(this, apvBuffer, auiBytes, auiPos, auiRead);
 	unsigned __int64 v0 = doReadAt;
-	uiFlags = uiFlags & 0x80000000;
-	uiFlags = uiFlags | (unsigned int)v0;
+	uiFlags &= 0x80000000;
+	uiFlags |= (unsigned int)v0;
 }
 }   // namespace ns_BSSystemFile_ReadAt
 
@@ -4006,9 +3894,7 @@ void BSSystemFileStreamer_Streamer_WaitOnSignalCount(void*, uint8_t*, uint32_t, 
 
 bool BSSystemFileStreamer_Streamer_ReadAt(void* object, void* apFile, void* arID, void* apBuffer, uint64_t aSize, uint64_t aOffset, AsyncParams* arParams)
 {
-    bool bresult;
-
-    bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
+    bool bresult = BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(object, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, arParams->unknown010, &arParams->uiSignalsToWait, arParams->unknown008, arParams->bCache, arParams->pEventFlag);
     if (bresult)
     {
         BSSystemFileStreamer_Streamer_WaitOnSignalCount(object, arParams->unknown010, arParams->uiSignalsToWait, arParams->bCache, arParams->pEventFlag);
@@ -4088,75 +3974,7 @@ bool Streamer::ReadAtAsync(BSSystemFile const* apFile, ID const& arID, void* apB
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReadAtAsync_uint
 
 // @f4 0x141b4c7d0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint {
-// Key/value storage plus overflow chain of a scatter-table entry. // src: PDB 1.10.155
-struct BSTScatterTableEntry_BSFixedString_unsigned_int
-{
-    unsigned __int64 Key;
-    unsigned int Value;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pNext;
-};
-
-// Layout of the scatter table up to its table pointer. // src: PDB 1.10.155
-struct BSTScatterTableBase
-{
-    char Reserved[4];
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    void* pTerminator;
-    char Gap18[8];
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pTable;
-};
-
-// CRC and insertion helpers. // src: PDB 1.10.155
-void BSCRC32_GenerateCRC_uint64(unsigned int* aCrcOut, unsigned __int64 aKey, int aArg3);
-void BSTScatterTableKernel_SetAt_BSSystemFileStreamer(void* aSelf, BSTScatterTableEntry_BSFixedString_unsigned_int* aNewTable, unsigned int aCrc, BSTScatterTableEntry_BSFixedString_unsigned_int* aEntry);
-
-// Rehash the scatter table into a larger slot array, reinserting live entries.
-// src: PDB 1.10.155
-void BSTScatterTableBase_Rehash_BSFixedString_uint(BSTScatterTableBase* aTable)
-{
-    unsigned int uioldsize = aTable->uiSize;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* poldTable = aTable->pTable;
-    unsigned int newSize = uioldsize ? 2 * uioldsize : 8;
-
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pNewTable =
-        (BSTScatterTableEntry_BSFixedString_unsigned_int*)MemoryManager::Instance().Allocate((unsigned __int64)newSize * 24, 0, false);
-
-    aTable->uiSize = newSize;
-    aTable->uiFree = newSize;
-    aTable->pTable = pNewTable;
-    aTable->uiLastFree = newSize;
-
-    if (pNewTable != nullptr && newSize != 0)
-    {
-        BSTScatterTableEntry_BSFixedString_unsigned_int** pNext = &pNewTable->pNext;
-        do
-        {
-            *pNext = nullptr;
-            pNext += 3;
-            --newSize;
-        } while (newSize != 0);
-    }
-
-    if (poldTable != nullptr)
-    {
-        for (BSTScatterTableEntry_BSFixedString_unsigned_int* pentry = poldTable; uioldsize != 0; pentry += 1)
-        {
-            --uioldsize;
-            if (pentry->pNext != nullptr)
-            {
-                unsigned int crc;
-                BSCRC32_GenerateCRC_uint64(&crc, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSSystemFileStreamer(aTable, aTable->pTable, crc, pentry);
-            }
-        }
-
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSFixedString_uint
+template void BSTDefaultScatterTable<BSFixedString, unsigned int>::TableBase::Rehash();
 
 // @f4 0x141b4c8f0  bssystem/BSSystemFileStreamer.cpp:1631
 namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest {
@@ -4165,9 +3983,8 @@ __int64 BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(__int64, __in
 
 __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreamer_Streamer* self, __int64 apReq)
 {
-
     __int64 v1005;
-    __int64 v1006;
+    __int64 req;
 
     __int64 v1009;
     __int64 v1014;
@@ -4175,33 +3992,33 @@ __int64 BSSystemFileStreamer_Streamer_ReleaseRequest(layout::BSSystemFileStreame
     __int64 v1024;
     __int64 v1004;
     auto t1 = reinterpret_cast<__int64>(self->pControlRequestQueue);
-    v1004 = (__int64)(t1);
-    v1005 = (__int64)((__int64)(apReq));
-    v1006 = (__int64)(*(__int64*)((char*)((__int64)(apReq))));
+    v1004 = t1;
+    v1005 = apReq;
+    req = *(__int64*)((char*)(apReq));
     __int64 v1007;
-    v1007 = (__int64)(*(__int64*)((char*)(v1006) + 112));
+    v1007 = *(__int64*)((char*)(req) + 112);
     {
       __int64 v1008;
-    v1008 = (__int64)(*(__int64*)((char*)(v1006) + 64));
-    v1009 = (__int64)(v1004 + (__int64)1376768);
-    v1014 = (__int64)BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer((__int64)(v1009), (__int64)(v1006));
+    v1008 = *(__int64*)((char*)(req) + 64);
+    v1009 = v1004 + (__int64)1376768;
+    v1014 = BSTLocklessQueue_PtrMultiProdCons_Add_BSSystemFileStreamer(v1009, req);
     if (v1007 != (__int64)0) {
         uival = (unsigned int)(*(int*)((char*)(v1007)));
         {
               __int64& v1014_in1 = v1014;
               unsigned int& v1023_in1 = uival;
               __int64& v1007_in1 = v1007;
-              v1014_in1 = (unsigned int)(v1023_in1 + (unsigned int)1);
+              v1014_in1 = v1023_in1 + (unsigned int)1;
               *(int*)((char*)(v1007_in1)) = (int)((unsigned int)(v1014_in1));
           }
     }
     if (v1008 != (__int64)0) {
-        v1024 = (__int64)(*(__int64*)((char*)(v1008)));
-        v1014 = (__int64)((__int64 (*)(__int64))((__int64)(*(__int64*)imp_SetEvent)))((__int64)(v1024));
+        v1024 = *(__int64*)((char*)(v1008));
+        v1014 = ((__int64 (*)(__int64))(*(__int64*)imp_SetEvent))(v1024);
     }
     }
-    *(__int64*)((char*)(v1005)) = (__int64)((__int64)0);
-    return (__int64)(v1014);
+    *(__int64*)((char*)(v1005)) = (__int64)0;
+    return v1014;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_ReleaseRequest
 
@@ -4567,7 +4384,7 @@ void BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(unsigned __int6
 
 void BSSystemFileStreamer_Streamer_Request_AsyncParams(unsigned __int64 auiArg0, unsigned __int64 apFile, unsigned __int64 arID, unsigned __int64 apBuffer, unsigned __int64 aSize, unsigned __int64 aOffset, AsyncParams* arParams)
 {
-	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, (unsigned char)arParams->bCache, arParams->pEventFlag);
+	BSSystemFileStreamer_Streamer_Request_uint_bool_BSEventFlag(auiArg0, apFile, arID, apBuffer, aSize, aOffset, arParams->uiPriority, &arParams->uiSignal, &arParams->uiSignalsToWait, &arParams->uiRead, arParams->bCache, arParams->pEventFlag);
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_Request_AsyncParams
 
@@ -5553,19 +5370,19 @@ void Streamer::RunPhysicalRead() {
     unsigned completedReads = 0;
     for (PhysicalRequest *entry = pPhysicalRequestQueue->Queued.pop(); entry;
          entry = pPhysicalRequestQueue->Queued.pop()) {
-      Entry *chunk = entry->pEntry;
+      Entry *pentry = entry->pEntry;
       void *stream = entry->uiOffset;
       ControlRequest *preadReq = entry->pReq;
       BSSystemFile *pfile = entry->pFile;
       entry->pEntry = 0;
       pPhysicalRequestQueue->Free.push(entry);
-      if (chunk) {
-        unsigned ec = BSSystemFile_DoReadAt(pfile, chunk->pBuffer, 0x10000, stream,
-                                        &chunk->uiTotalBytes);
+      if (pentry) {
+        unsigned ec = BSSystemFile_DoReadAt(pfile, pentry->pBuffer, 0x10000, stream,
+                                        &pentry->uiTotalBytes);
         pfile->uiFlags &= 0x80000000;
         pfile->uiFlags |= ec;
-        chunk->uiBusy = 0;
-        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(pCompletedPhysicalQueue, chunk);
+        pentry->uiBusy = 0;
+        BSTLocklessQueue_PtrSingleProdCons_BSSystemFileStreamer_Entry_8192_Add(pCompletedPhysicalQueue, pentry);
       } else {
         unsigned __int64 uiread = 0;
         unsigned ec = BSSystemFile_DoReadAt(pfile, preadReq->pDest, preadReq->uiSize,
@@ -5868,7 +5685,7 @@ bool BSSystemFileStreamer::Streamer::ServiceRequestFromCache(
         char* pDest = apReq->pDest;
         if (pDest)
         {
-            memcpy_s(pDest, (size_t)uitocopy, (char*)apEntry->pBuffer + off, (size_t)uitocopy);
+            memcpy_s(pDest, uitocopy, (char*)apEntry->pBuffer + off, uitocopy);
             apReq->pDest += uitocopy;
         }
     }
@@ -5946,7 +5763,6 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 {
     unsigned int result = 0;
     ControlRequest* pWaiting = apEntry->pWaiting;
-    ControlRequest* found;
     ControlRequest* preq = pWaiting;
 
     for (; pWaiting != nullptr; preq = pWaiting)
@@ -5964,7 +5780,7 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
     FileKey key;
     key.Offset = pageKey;
     key.FileID = fileID;
-    found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
+    ControlRequest* found = BSTIntrusiveRBTree_Search_BSSystemFileStreamer(pFileTree, &key);
     preq = found;
 
     while (found != nullptr)
@@ -6024,54 +5840,7 @@ unsigned int Streamer::ServiceRequestsFromCache(Entry* apEntry)
 }   // namespace ns_BSSystemFileStreamer_Streamer_ServiceRequestsFromCache
 
 // @f4 0x141b4e3b0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BSSystemFileStreamer(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_BSFixedString_uint(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSSystemFileStreamer
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*);
 
 // @f4 0x141b4e680  bscore/BSTArray.inl:380
 template bool BSTArray<unsigned __int64, BSTArrayHeapAllocator>::SetSize(unsigned int);
@@ -6362,12 +6131,11 @@ void BSSystemFileStreamer_Streamer_UpdateFileVersion(layout::BSSystemFileStreame
     value1 = reinterpret_cast<int64_t>(&self->FileVersionProtect);
     BSReadWriteLock_LockForRead((uint64_t)(value1));
     value2 = (int64_t *)(reinterpret_cast<int64_t>(self->FileVersionA.pBuffer) + (uint64_t)arFileID->uiID * 8);
-_InterlockedIncrement64((__int64 *)(value2));
+_InterlockedIncrement64(value2);
     if (value1 != 0) {
       BSReadWriteLock_UnlockRead((uint64_t)(value1));
     }
   }
-  return;
 }
 }   // namespace ns_BSSystemFileStreamer_Streamer_UpdateFileVersion
 
@@ -6503,7 +6271,7 @@ void InitializeSystemFileStreamerFixedString()
 }   // namespace ns_init_BSSystemFileStreamer_AllocNameC
 
 // @f4 0x142bfdd60
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSystemFileStreamer::AllocNameC'
 
 extern char AllocNameC_BSSystemFileStreamer;
 void BSFixedString_dtor(void *object);
@@ -6512,7 +6280,7 @@ void atexit_BSSystemFileStreamer_AllocNameC() { BSFixedString_dtor(&AllocNameC_B
 
 // @f4 0x142bfdd70
 namespace ns_atexit_BSTSingletonImplicit_instance_BSSystemFileStreamer {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSSystemFileStreamer::Streamer>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance_instance;
 void BSSystemFileStreamer_Streamer_dtor(void *object);

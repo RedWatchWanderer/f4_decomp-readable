@@ -129,14 +129,16 @@ void BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNot
 
 // @f4 0x14256cfa0  bsplatform/BSUserContent.cpp:85
 namespace ns_BSPlatform_BSUserContent_ctor_bnet {
-struct Content;
+namespace bnet {
+struct UgcContent;
+}
 struct BSPlatform_BSUserContent_ctor_bnet;
 
 
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, const char*, uint64_t);
 void BSTArrayHeapAllocator_ctor(void*);
 void BSTArrayBase_ctor(void*);
-void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const Content&);
+void BSPlatform_BSUserContent_SetContent(BSPlatform_BSUserContent_ctor_bnet*, const bnet::UgcContent&);
 
 struct Text
 {
@@ -230,10 +232,10 @@ struct BSPlatform_BSUserContent_ctor_bnet
     ContentList<4> entries;
     ContentList<5> records;
 
-    BSPlatform_BSUserContent_ctor_bnet(const Content& content);
+    BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& content);
 };
 
-BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const Content& arContent)
+BSPlatform_BSUserContent_ctor_bnet::BSPlatform_BSUserContent_ctor_bnet(const bnet::UgcContent& arContent)
     : ready(false),
       name(),
       title(),
@@ -423,12 +425,11 @@ void BSUserContent::RemovePlatform(int aPlatform)
 {
     void* it;
     __int64 tmp2;
-    void* value3;
     void* value;
     Object3* cur;
     BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent(&me0, &it);
-    value3 = it;
-    if (it != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0))
+    void* value3 = it;
+    if (it != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0)
     {
         value = it;
         cur = (Object3*)value;
@@ -442,7 +443,7 @@ void BSUserContent::RemovePlatform(int aPlatform)
                 return;
             }
             cur = (Object3*)((uint8_t*)cur + 0x4);
-        } while (((void*)(cur)) != (void*)((BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0));
+        } while (((void*)(cur)) != (BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_BSUserContent(&me0, &tmp2))->m0);
         return;
     }
 }
@@ -1816,19 +1817,21 @@ void BSCreation::BSPlatform_BSCreation_SetContentIdString(const char* apContentI
 }   // namespace ns_BSPlatform_BSCreation_SetContentIdString
 
 // @f4 0x14256eec0  bsplatform/BSUserContent.cpp:930
-struct Unknown
+namespace BSPlatform {
+struct BSCreation
 {
     uint8_t unknown000[0xd8];
-    uint32_t unknown0d8;
-    uint32_t unknown0dc;
+    uint32_t iProjectId;
+    uint32_t iBranchId;
     uint8_t unknown0e0[8];
-    uint64_t unknown0e8;
+    uint64_t uiFileSize;
 };
+}
 
-bool BSPlatform_BSCreation_IsDownloadable(Unknown* object)
+bool BSPlatform_BSCreation_IsDownloadable(BSPlatform::BSCreation* object)
 {
     bool bdownloadable = false;
-    if (object->unknown0d8 != -1 && object->unknown0dc != -1 && object->unknown0e8 > 0)
+    if (object->iProjectId != -1 && object->iBranchId != -1 && object->uiFileSize > 0)
         bdownloadable = true;
     return bdownloadable;
 }
@@ -2391,10 +2394,8 @@ void BSSearchParams::ClearCategories()
         Object3* value6 = (Object3*)Categories_pBuffer;
         if (sub->m10 != 0)
         {
-            void* value2 = Categories_pBuffer;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)Categories_pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)
@@ -2403,7 +2404,7 @@ void BSSearchParams::ClearCategories()
                     cur->m0 = 0;
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x10);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -3400,7 +3401,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, voi
 void BNetImage::Clear()
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
-	unsigned __int64 v0 = set;
 	u10 = 0;
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear
@@ -3491,13 +3491,17 @@ void BSTArray_ConstructDefaultItems_DLC()
 
 // @f4 0x1425707b0  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:138
 // The holder whose second pointer field this accessor returns.
-struct Holder {
+namespace bnet {
+namespace VCCS {
+struct Price {
     void* unk00;
     void* m_amount;
 };
+}
+}
 
 // Return the pointer stored at offset 8 of the holder.
-void* bnet_VCCS_Price_GetAmount(Holder* self)
+void* bnet_VCCS_Price_GetAmount(bnet::VCCS::Price* self)
 {
     return self->m_amount;
 }
@@ -3550,7 +3554,7 @@ namespace ns_bnet_UgcContent_GetCategories {
     struct UgcContent { char m_pad[1];
     UgcContent* GetCategories();
 };
-UgcContent* UgcContent::GetCategories() { return (UgcContent*)(this + 0x420); }
+UgcContent* UgcContent::GetCategories() { return this + 0x420; }
 }   // namespace ns_bnet_UgcContent_GetCategories
 
 // @f4 0x142570800  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:54
@@ -3878,8 +3882,8 @@ const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCu
 const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCurrencyId)
 {
     const Price* price = priceArray.m_array;
-    const Price* end = price + priceArray.m_size;
-    for (; price != end; ++price)
+    const Price* itEnd = price + priceArray.m_size;
+    for (; price != itEnd; ++price)
     {
         if (price->GetCurrencyInfo() && bnet_impl_StringUtil_AsciiCaseCompare(price->GetCurrencyInfo()->GetExternalId(), externalCurrencyId) == 0)
             return price;
@@ -3918,15 +3922,15 @@ uint32_t bnet_UgcContent_IsCreationClubContent(const layout::bnet_UgcContent* se
 }
 
 // @f4 0x142570e90  sdk/bethesdanet/bnet-sdk-cpp/include/vccs/vccstype.h:148
-struct FlagByteView
+struct bnet_VCCS_Price
 {
     void *field00;
-    void *field08;
-    void *field10;
+    void *m_amount;
+    void *m_originalAmount;
     uint8_t value;
 };
 
-uint8_t bnet_VCCS_Price_IsOnSale(const FlagByteView *object)
+uint8_t bnet_VCCS_Price_IsOnSale(const bnet_VCCS_Price *object)
 {
     return object->value;
 }
@@ -4589,7 +4593,7 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x142571610
 bool Arr::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
@@ -4601,14 +4605,14 @@ bool Arr::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSStr));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSStr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSStr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSStr));
         }
-        if (ok) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4616,10 +4620,10 @@ bool Arr::SetSize(uint32_t aiNewSize) {
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSStringT
 
@@ -4663,21 +4667,21 @@ private:
 template <>
 bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             DestructItems(0, size);
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BNetImage));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BNetImage));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BNetImage));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BNetImage));
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         } else if (aiNewSize < size) {
             DestructItems(aiNewSize, size - aiNewSize);
@@ -4685,9 +4689,9 @@ bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(uint32_t ai
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetSize
 
@@ -4720,7 +4724,7 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x142571830
 bool Arr::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
@@ -4736,14 +4740,14 @@ bool Arr::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReleaseNote));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReleaseNote));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReleaseNote));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReleaseNote));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4751,10 +4755,10 @@ bool Arr::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSPlatform
 
@@ -4775,24 +4779,24 @@ struct BSPlatform_BNetPlatformArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSPlatform_BNetPlatformArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetSize
 
@@ -4813,24 +4817,24 @@ struct BSPlatform_BSUserContent_DLCArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSPlatform_BSUserContent_DLCArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetSize
 
@@ -5193,10 +5197,10 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
-        return ((value1 * 0x4f0) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((value1 * 0x4f0) + myfirst);
     }
     return (((value1 * 0x4f0) + 0x20) + self);
 }
@@ -5206,10 +5210,10 @@ namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
 uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value2 == value3)) {
-        return ((value1 * 0x330) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((value1 * 0x330) + myfirst);
     }
     return (((value1 * 0x330) + 0x20) + self);
 }
@@ -5460,12 +5464,11 @@ extern "C" uint64_t* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_end_
     if (self->unk10 == 0) {
         *dest = 0;
     } else {
-
         uint32_t count = self->unk10;
         uintptr_t* base = (uintptr_t*)self;
         uintptr_t first_element = base[0];
 
-        *dest = (uint64_t)(first_element + (uint64_t)count * 4);
+        *dest = first_element + (uint64_t)count * 4;
     }
 
     return dest;

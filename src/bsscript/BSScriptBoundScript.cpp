@@ -713,8 +713,8 @@ bool BoundScript::operator==(const BoundScript& arOther) const
         for (unsigned ui = 0; bretVal && ui < uicount; ++ui) {
             bool bfound = false;
             const PropertySetting& property = properties()[ui];
-            for (unsigned j = 0; !bfound && j < uicount; ++j) {
-                const PropertySetting& other = arOther.properties()[j];
+            for (unsigned uiother = 0; !bfound && uiother < uicount; ++uiother) {
+                const PropertySetting& other = arOther.properties()[uiother];
                 if (property.name.pData == other.name.pData) {
                     bfound = true;
                     bretVal = property.value == other.value;
@@ -768,12 +768,12 @@ void* BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
 void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int auiPropIndex)
 {
-    if ((unsigned int)auiPropIndex < ((unsigned int)((unsigned int)apArg1->m10 >> 3)))
+    if (auiPropIndex < ((unsigned int)apArg1->m10 >> 3))
     {
-        if (((unsigned int)(auiPropIndex + 1)) < ((unsigned int)((unsigned int)apArg1->m10 >> 3)))
+        if ((auiPropIndex + 1) < ((unsigned int)apArg1->m10 >> 3))
         {
-            Object2* sub = (Object2*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
-            Object3* sub2 = (Object3*)((uint8_t*)apArg1 + (((unsigned __int64)(unsigned int)auiPropIndex) << 5));
+            Object2* sub = (Object2*)((uint8_t*)apArg1 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
+            Object3* sub2 = (Object3*)((uint8_t*)apArg1 + (((unsigned __int64)auiPropIndex) << 5));
             BSFixedString_operator_assign(&sub2->m18, &sub->m18, auiPropIndex);
             void* p1 = &sub->m20;
             void* p2 = &sub2->m20;
@@ -786,8 +786,8 @@ void BSScript_BoundScript_RemoveProperty(Object* apArg1, unsigned int auiPropInd
                 }
             }
             unsigned __int64 value6 = ((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5;
-            BSScript_BoundScript_SimpleValue_DestructValue((uint8_t*)&apArg1->m20 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
-            BSFixedString_dtor((uint8_t*)&apArg1->m18 + value6);
+            BSScript_BoundScript_SimpleValue_DestructValue(&apArg1->m20 + (((unsigned __int64)(((unsigned int)apArg1->m10 >> 3) - 1)) << 5));
+            BSFixedString_dtor(&apArg1->m18 + value6);
         }
         apArg1->m10 = (((unsigned int)apArg1->m10 >> 3) * 8 - 8) | (apArg1->m10 & 7);
     }
@@ -833,10 +833,10 @@ void BSScript_BoundScript_SimpleValue_DestructValue(void*);
 
 unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, void* asNewPropName, Object3* aNewPropValue)
 {
-    bool value10 = ((unsigned int)auiPropToReplaceIndex < ((unsigned int)((unsigned int)m10 >> 3)));
+    bool value10 = (auiPropToReplaceIndex < ((unsigned int)m10 >> 3));
     if (value10 != 0)
     {
-        Object2* rproperty = (Object2*)((uint8_t*)this + (((unsigned __int64)(unsigned int)auiPropToReplaceIndex) << 5));
+        Object2* rproperty = (Object2*)((uint8_t*)this + (((unsigned __int64)auiPropToReplaceIndex) << 5));
         BSFixedString_operator_assign(&rproperty->m18, asNewPropName, asNewPropName, aNewPropValue);
         int value3 = rproperty->m20;
         rproperty->m20 = aNewPropValue->m0;
@@ -2722,11 +2722,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
@@ -2736,7 +2735,6 @@ void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BoundScript
 
@@ -2750,11 +2748,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
@@ -2764,7 +2761,6 @@ void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWh
         return;
     }
     BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(aValue, (reinterpret_cast<uint64_t>(&value3->Value)));
-    return;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_SimpleValue
 
@@ -2918,14 +2914,11 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 void BSTBTreePolicy_Node_SetFromAccum_BSFixedString_BSTScrapSet(int64_t self,uint32_t auiIndex,layout::BSTBTreePolicy_EntryAccum* arAccum)
 
 {
-  int64_t value1;
-
-  value1 = self + (uint64_t)auiIndex * 8;
+  int64_t value1 = self + (uint64_t)auiIndex * 8;
   if (value1 != 0) {
     BSFixedString_ctor_2((uint64_t)(value1),(uint64_t)(arAccum));
   }
   *(uint64_t *)(self + 0x30 + (uint64_t)(auiIndex + 1) * 8) = reinterpret_cast<uint64_t>(arAccum->pNode);
-  return;
 }
 
 // @f4 0x142701960  bscore/bstbtree.h:883
@@ -3018,7 +3011,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptBoundScript()
 
 // @f4 0x142c07490
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);
@@ -3027,7 +3020,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript() { BSFixedS
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BSScriptBoundScript
 
 // @f4 0x142c074a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);
@@ -3036,7 +3029,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BSScriptBoundScript() { BSFixedS
 
 // @f4 0x142c074b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);
@@ -3046,7 +3039,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BSScriptBoundScript() { BSFixedStri
 
 // @f4 0x142c074c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BSScriptBoundScript {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);
@@ -3056,7 +3049,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BSScriptBoundScript() { BSFixedStr
 
 // @f4 0x142c074d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BSScriptBoundScript {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BSScriptBoundScript;
 void BSFixedString_dtor(void *object);

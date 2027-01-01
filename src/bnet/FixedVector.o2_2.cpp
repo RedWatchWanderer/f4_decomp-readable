@@ -265,7 +265,7 @@ struct DynArray {
 
 void DynArray::MigrateToDynamic(size_t newCap) {
     if (static_cast<size_t>(m_end - m_first) < newCap) {
-        if (newCap > static_cast<size_t>(0xffffffffffffffffULL)) {
+        if (newCap > 0xffffffffffffffffULL) {
             std::_Xlength_error("vector<T> too long");
         }
         std_vector_unsigned_char_bnet_impl_StdAllocator_unsigned_char_Reallocate(this, newCap);

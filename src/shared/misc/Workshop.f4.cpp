@@ -3387,7 +3387,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -3636,7 +3636,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -4326,7 +4326,7 @@ public:
         arOut = obj;
         uint32_t flags = entry.m_flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (static_cast<uint32_t>(arOut.m_pObject->m_uiRefCount) >> 11) != index) {
+            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
             arHandle.m_handle.m_handle = 0;
             arOut = 0;
         }
@@ -4354,11 +4354,9 @@ extern uint32_t Workshop_Budget_TriangleCount;
 extern BSPointerHandle<TESObjectREFR> Workshop_hCurrentWorkshop;
 
 namespace Workshop {
-
 bool IsMannequin(const TESObjectREFR* apObject);
 
 namespace Budget {
-
 // src: PC_PDB_2019 0x1402050f0
 void AddObject(TESObjectREFR& arObject) {
     Actor* actor = (arObject.cFormType == ACHR_ID) ? static_cast<Actor*>(&arObject) : 0;
@@ -4393,7 +4391,6 @@ void AddObject(TESObjectREFR& arObject) {
         }
     }
 }
-
 } // namespace Budget
 } // namespace Workshop
 }   // namespace ns_Workshop_Budget_AddObject
@@ -6109,7 +6106,6 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(PowerUtils_PowerGrid* apGrid)
         SetT poweredBeforeSet;
         FnObj functor;
         void* form;
-        void* func;
         for (uint32_t id : *apGrid)
         {
             form = TESForm_GetFormByNumericID(id);
@@ -6135,7 +6131,7 @@ int Lambda::Workshop_lambda_9dd53f43_operator_call(PowerUtils_PowerGrid* apGrid)
         void* node = poweredBeforeSet.m10;
         functor.m0 = &poweredAfterSet;
         functor.m8 = &form;
-        func = &functor;
+        void* func = &functor;
         if (node != 0)
         {
             BSTBTreePolicy_IterateNode_lambda_da5f5823(node, &func);
@@ -7135,7 +7131,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -10361,7 +10357,6 @@ void ExtraDataList::ForEachLinkedRefChild(void* arFunc, uint64_t apKeyword)
 
 // @f4 0x140226860  shared/extradata/ExtraDataList.h:1193
 namespace ns_ExtraDataList_ForEachLinkedRefChild_RunBedChecksLinkedRefChildVisitor {
-
 template <uint32_t Bits1 = 21, uint32_t Bits2 = 5>
 class BSUntypedPointerHandle {
 public:
@@ -10432,7 +10427,7 @@ public:
         arOut = obj;
         uint32_t flags = entry.m_flags;
         if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (static_cast<uint32_t>(arOut.m_pObject->m_uiRefCount) >> 11) != index) {
+            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
             arHandle.m_handle.m_handle = 0;
             arOut = 0;
         }
@@ -10496,7 +10491,6 @@ public:
 
 
 namespace Workshop {
-
 void CheckBed(TESObjectREFR& arBed);
 
 class RunBedChecksLinkedRefChildVisitor {
@@ -10505,7 +10499,6 @@ public:
         CheckBed(arRef);
     }
 };
-
 } // namespace Workshop
 
 class ExtraDataList {
@@ -11510,7 +11503,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -12504,7 +12497,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;

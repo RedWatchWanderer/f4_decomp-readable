@@ -1708,7 +1708,7 @@ Segment*hknpPhysicsSceneData::getBodySystem(layout::hknpBodyId* offset) const
             }
             ++i;
             base += length;
-            entry = entry + 1;
+            ++entry;
         } while (i < count);
     }
     return 0;
@@ -1848,7 +1848,7 @@ hkArray<hkRefPtr<hknpPhysicsSystemData>, hkContainerHeapAllocator>::~hkArray()
 
 // @f4 0x141f94100  Havok/physics/physics/extensions/physicssystem/hknpPhysicsSceneData.h:22
 namespace ns_hknpRefWorldCinfo_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

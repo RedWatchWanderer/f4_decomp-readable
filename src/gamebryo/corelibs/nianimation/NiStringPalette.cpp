@@ -29,13 +29,11 @@ void NiObject_LoadBinary(NiStringPalette*, NiStream*);  // NiObject::LoadBinary 
 // src: PDB 1.10.155 (function name, parameter names, class names, member names)
 void NiStringPalette::LoadBinary(NiStream& stream)
 {
-    NiBinaryStream* entry;
-    int64_t value;
     void* object;
 
     NiObject_LoadBinary(this, &stream);
-    entry = stream.m_pkIstr;
-    value = entry->Read(&this->m_uiAllocatedSize, 4);
+    NiBinaryStream* entry = stream.m_pkIstr;
+    int64_t value = entry->Read(&this->m_uiAllocatedSize, 4);
     if (this->m_uiAllocatedSize != 0)
     {
         object = NiMalloc_uint64((uint64_t)this->m_uiAllocatedSize);
@@ -53,7 +51,6 @@ void NiObject_LinkObject();
 void NiStringPalette_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141c464b0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:30
@@ -62,7 +59,6 @@ void NiObject_RegisterStreamables();
 void NiStringPalette_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c464c0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:35
@@ -207,13 +203,12 @@ NiStringPalette* NiStringPalette_CreateObject()
 }   // namespace ns_NiStringPalette_CreateObject
 
 // @f4 0x141c466a0  gamebryo/corelibs/nianimation/NiStringPalette.cpp:27
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiStringPalette::Create
 void NiStringPalette_CreateObject();
 
 void CreateNS_NiStringPalette_Create(void)
 {
     NiStringPalette_CreateObject();
-    return;
 }
 
 // @f4 0x141c466b0  gamebryo/corelibs/nianimation/NiStringPalette.inl:18
@@ -248,8 +243,7 @@ extern volatile long NiRefObject_ms_uiObjects;
 uint64_t NiStringPalette_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiStringPalette_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiRefObject_vftable);
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     return reinterpret_cast<uintptr_t>(NiRefObject_vftable);

@@ -236,7 +236,7 @@ HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layo
     TESObjectREFR* value101 = aspRef->m_pObject;
     self->spRef.m_pObject = value101;
     TESObjectREFR* value221 = aspRef->m_pObject;
-    if (!(value221 == 0)) {
+    if (value221 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value221)->value);
     }
     self->spRef.m_pObject = value221;
@@ -244,11 +244,11 @@ HolotapeChatterEvent* HolotapeChatterEvent_ctor(HolotapeChatterEvent* self, layo
     self->fNumericData = afNumericData;
     TESObjectREFR* value601 = aspTapeRef->m_pObject;
     self->spTapeRef.m_pObject = value601;
-    TESObjectREFR* value671 = aspTapeRef->m_pObject;
-    if (!(value671 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value671)->value);
+    TESObjectREFR* tapeRef = aspTapeRef->m_pObject;
+    if (tapeRef != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(tapeRef)->value);
     }
-    self->spTapeRef.m_pObject = value671;
+    self->spTapeRef.m_pObject = tapeRef;
     self->uiTapeBaseID = static_cast<uint32_t>(auiTapeBaseID);
     self->usTapeUniqueID = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(ausTapeUniqueID)));
     return self;
@@ -263,11 +263,9 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
                       uint32_t auiProjectileFormID,uint64_t arMaterial)
 
 {
-  int64_t value1;
-
   HitData_ctor();
   *(int64_t *)&((fields::TESHitEvent *)self)->spTarget_m_pObject = *aspTarget;
-  value1 = *aspTarget;
+  int64_t value1 = *aspTarget;
   if (value1 != 0) {
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
@@ -278,7 +276,7 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
   *(int64_t *)&((fields::TESHitEvent *)self)->spCause_m_pObject = value1;
-  BSFixedString_ctor_2((uint64_t)(self + 0xf0),(uint64_t)(arMaterial));
+  BSFixedString_ctor_2((uint64_t)(self + 0xf0),arMaterial);
   ((fields::TESHitEvent *)self)->uiProjectileFormID = auiProjectileFormID;
   ((fields::TESHitEvent *)self)->uiSourceFormID = auiSourceFormID;
   *(uint8_t *)&((fields::TESHitEvent *)self)->bUsesHitData = 0;

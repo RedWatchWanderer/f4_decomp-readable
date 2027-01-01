@@ -181,18 +181,18 @@ struct StampScratch {
     uint64_t value;  // 00
 };
 
-class StampedThing;
-const uint64_t* CameraCollisionRigImpl_CalculateAdjustment(StampedThing* thing, StampScratch* scratch);  // the thing's stamp
+class CameraCollisionRigImpl;
+const uint64_t* CameraCollisionRigImpl_CalculateAdjustment(CameraCollisionRigImpl* thing, StampScratch* scratch);  // the thing's stamp
 
 // src: PDB 1.10.155 (name). A handle holding the thing (may be empty).
 struct CameraCollisionRig {
-    StampedThing* pImpl;  // 00
+    CameraCollisionRigImpl* pImpl;  // 00
 };
 
 // src: reasoned name. The held thing's stamp, or now when there is none.
 uint64_t* CameraCollisionRig_CalculateAdjustment(CameraCollisionRig* handle, uint64_t* stamp)
 {
-    StampedThing* thing = handle->pImpl;
+    CameraCollisionRigImpl* thing = handle->pImpl;
     *stamp = NiPoint2_ZERO;
     if (thing) {
         StampScratch scratch;
@@ -683,7 +683,7 @@ void convexVsConvex(hknpCollisionQueryContext* queryContext,
 
 // @f4 0x140825120  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:467
 namespace ns_hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -695,7 +695,7 @@ void hknpClosestPointFuncs_convexVsCompressedMesh_CameraCaster(void* queryContex
 
 // @f4 0x140825140  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:482
 namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsExternMesh
 
 void hknpExternMeshShapeUtil_getClosestPointsToConvex(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -706,7 +706,7 @@ void hknpClosestPointFuncs_convexVsExternMesh_CameraCaster(void* queryContext, v
 }   // namespace ns_hknpClosestPointFuncs_convexVsExternMesh_CameraCaster
 
 // @f4 0x140825160  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:497
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsHeightField
 
 void hknpHeightFieldShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -717,7 +717,7 @@ void hknpClosestPointFuncs_convexVsHeightField_CameraCaster(void* apA, void* apB
 
 // @f4 0x140825180  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:512
 namespace ns_hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsStaticCompound
 
 void hknpStaticCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -729,7 +729,7 @@ void hknpClosestPointFuncs_convexVsStaticCompound_CameraCaster(void* queryContex
 
 // @f4 0x1408251a0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:527
 namespace ns_hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::convexVsDynamicCompound
 
 void hknpDynamicCompoundShape_getClosestPointsImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -741,7 +741,7 @@ void hknpClosestPointFuncs_convexVsDynamicCompound_CameraCaster(void* queryConte
 
 // @f4 0x1408251c0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:542
 namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::compressedMeshVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToCompressedMesh(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -752,7 +752,7 @@ void hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster(void* que
 }   // namespace ns_hknpClosestPointFuncs_compressedMeshVsCompressedMesh_CameraCaster
 
 // @f4 0x1408251e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:557
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsCompressedMesh
 
 void hknpCompressedMeshShapeUtil_getClosestPointsToHeightfield(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -763,7 +763,7 @@ void hknpClosestPointFuncs_heightFieldVsCompressedMesh_CameraCaster(void* apA, v
 
 // @f4 0x140825200  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:572
 namespace ns_hknpClosestPointFuncs_heightFieldVsHeightfield_CameraCaster {
-// Same code as 0x1414c2f30 (matched). Original name unknown.
+// Same code as 0x1414c2f30 (matched). Original: (anonymous namespace)::hknpClosestPointFuncs::heightFieldVsHeightfield
 
 void hknpHeightFieldShape_getClosestPointsToHeightfieldImpl(void* apA, void* apB, void* apC, void* apD, void* apE, void* apF, void* apG, bool abH);
 
@@ -2296,7 +2296,6 @@ struct Arg4
 
 class Type5_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -2309,10 +2308,10 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
 {
 	Localm78 kLocalm78;
-	Type5_0* v0 = apThis->m_filter;
-	if (v0)
+	Type5_0* filter = apThis->m_filter;
+	if (filter)
 	{
-	kLocalm78.u38 = (unsigned short)apThis->m_filterData_m_materialId;
+	kLocalm78.u38 = apThis->m_filterData_m_materialId;
 	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
 	kLocalm78.u40 = apThis->m_filterData_m_userData;
 	kLocalm78.u48 = apArg1->m_body;
@@ -2320,7 +2319,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u58 = apArg1->m_parentShape;
 	kLocalm78.u60 = apArg1->m_shapeKeyPath_m_key;
 	kLocalm78.u68 = apThis->m_shape;
-	kLocalm78.u0 = (unsigned short)apArg3->m_materialId;
+	kLocalm78.u0 = apArg3->m_materialId;
 	kLocalm78.u4 = apArg3->m_collisionFilterInfo;
 	kLocalm78.u8 = apArg3->m_userData;
 	kLocalm78.u10 = apArg4->m_body;
@@ -2328,10 +2327,10 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->m_parentShape;
 	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->isCollisionEnabled(4, !(unsigned char)auiArg5, &kLocalm78.u38, &kLocalm78);
-	if (!(unsigned char)r0)
+	unsigned char r0 = filter->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
+	if (!r0)
 	{
-	return (unsigned char)r0;
+	return r0;
 	}
 	}
 	return 1;
@@ -2489,7 +2488,7 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_compoundVsShape_CameraCaster(
 // @f4 0x1408270e0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:426
 namespace ns_hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster {
 struct Shape;
-struct ShapeInfo;
+struct hknpShapeQueryInfo;
 struct TriangleShape;
 struct Hit;
 
@@ -2631,9 +2630,9 @@ public:
     hknpCollisionQueryCollector* m_childCollector;
 };
 
-void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const ShapeInfo& queryShapeInfo,
+void hknpCompressedMeshShapeUtil_getClosestPointsToConvex(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                    const Shape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
-                   const ShapeInfo& targetShapeInfo, const hkTransformf& queryToTarget,
+                   const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget,
                    bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector);
 
 static inline void SwapTriangles(TriangleShape*& first, TriangleShape*& second)
@@ -2645,9 +2644,9 @@ static inline void SwapTriangles(TriangleShape*& first, TriangleShape*& second)
 
 // Runs a closest-points query with the query shape and the target shape exchanged,
 // reporting the hits through a collector that exchanges them back.
-void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const ShapeInfo& queryShapeInfo,
+void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsCompressedMesh_CameraCaster(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                    const Shape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
-                   const ShapeInfo& targetShapeInfo, const hkTransformf& queryToTarget,
+                   const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget,
                    bool queryAndTargetSwapped, hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
@@ -3231,7 +3230,7 @@ struct hknpClosestPointsQuery {
     hknpBody* m_body;
 };
 
-struct ShapeInfo;
+struct hknpShapeQueryInfo;
 
 // Vector of the largest float the physics code uses, the default distance limit.
 extern __m128 g_vectorfConstants_34_m128_f32_0;
@@ -3285,17 +3284,17 @@ struct hknpCollisionQueryContext {
     hknpTriangleShape* m_targetTriangle;
 };
 
-void hknpStaticCompoundShape_getClosestPointsImpl(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query, const ShapeInfo& queryShapeInfo,
+void hknpStaticCompoundShape_getClosestPointsImpl(hknpCollisionQueryContext* context, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                    const hknpShape* targetShape, const hknpQueryFilterData& targetFilterData,
-                   const ShapeInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool swapped,
+                   const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool swapped,
                    hknpCollisionQueryCollector* collector);
 
 // Runs the closest-points query with the query and target shapes exchanged: the
 // query is rebuilt around the target shape, the transform inverted, the context's
 // side buffers swapped for the call, and hits go through a flipping collector.
-void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const ShapeInfo& queryShapeInfo,
+void hknpClosestPointFuncs_getClosestPointsFlipped_convexVsStaticCompound_CameraCaster(hknpCollisionQueryContext* queryContext, const hknpClosestPointsQuery& query, const hknpShapeQueryInfo& queryShapeInfo,
                    const hknpShape* targetShape, const hknpQueryFilterData& targetShapeFilterData,
-                   const ShapeInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
+                   const hknpShapeQueryInfo& targetShapeInfo, const hkTransformf& queryToTarget, bool queryAndTargetSwapped,
                    hknpCollisionQueryCollector* collector)
 {
     hkTransformf targetToQuery;
@@ -5819,11 +5818,11 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
   if (eSampleState == CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_READY) {
     NiPoint2 adjustment = NiPoint2_ZERO;
     float ftotalSampleWeight = 0.0f;
-    for (unsigned row = 0; row < 4; ++row) {
+    for (unsigned uirow = 0; uirow < 4; ++uirow) {
       for (unsigned column = 0; column < 5; ++column) {
-        if (!(SampleHitFractions[row][column] < 1.0f)) {
+        if (!(SampleHitFractions[uirow][column] < 1.0f)) {
           adjustment.x += CameraCollisionRigImpl_fStartColOffsetRad + CameraCollisionRigImpl_fColSpreadRad * column;
-          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * row;
+          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * uirow;
           ftotalSampleWeight += 1.0f;
         }
       }
@@ -6843,7 +6842,7 @@ void init_bhkConvert_vHk2BSScaleSC_CameraCaster()
 // @f4 0x142bc2bc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

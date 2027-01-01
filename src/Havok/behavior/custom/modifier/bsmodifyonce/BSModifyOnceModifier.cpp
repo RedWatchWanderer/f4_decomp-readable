@@ -451,11 +451,10 @@ extern uint32_t hkMemoryRouter_s_memoryRouter;
 
 uint64_t BSModifyOnceModifier_cloneNode(uint64_t self, uint64_t arRootBehavior)
 {
-    const uint32_t value1 = hkMemoryRouter_s_memoryRouter;
-    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(value1)));
+    const uint64_t callResult1 = reinterpret_cast<uintptr_t>(TlsGetValue(static_cast<DWORD>(hkMemoryRouter_s_memoryRouter)));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x58);
     const uint64_t callResult2 = reinterpret_cast<hkMemoryAllocator*>(value3)->blockAlloc(0x80);
-    if (!(callResult2 == 0)) {
+    if (callResult2 != 0) {
         return BSModifyOnceModifier_ctor_hkbBehaviorGraph(callResult2, self, arRootBehavior);
     }
     return callResult2;
@@ -570,7 +569,6 @@ struct Arg1
 
 class hkbModifier
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -592,7 +590,6 @@ public:
 
 class hkbNode
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -620,7 +617,7 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 {
 	hkbNode_ctor();
 	apThis->pVtable = hkbModifier_vftable;
-	apThis->m_enable = (unsigned char)arToCopy->m_enable;
+	apThis->m_enable = arToCopy->m_enable;
 	apThis->pVtable = BSModifyOnceModifier_vftable;
 	hkbModifier* p602 = arToCopy->m_pOnActivateModifier;
 	unsigned __int64 v1;
@@ -635,14 +632,13 @@ BSModifyOnceModifier* BSModifyOnceModifier_ctor_hkbBehaviorGraph(BSModifyOnceMod
 	}
 	apThis->m_pOnActivateModifier = v1;
 	hkbNode* p702 = arToCopy->m_pOnDeactivateModifier;
-	unsigned __int64 v3;
-	v3 = 0;
+	unsigned __int64 v3 = 0;
 	if (p702)
 	{
 	unsigned __int64 r2 = p702->cloneNode(arRootBehavior);
 	v3 = r2;
 	}
-	apThis->m_userData = apThis->m_userData | 3;
+	apThis->m_userData |= 3;
 	apThis->m_pOnDeactivateModifier = v3;
 	return apThis;
 }

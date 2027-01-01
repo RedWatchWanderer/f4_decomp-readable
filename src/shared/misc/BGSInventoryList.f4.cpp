@@ -42,7 +42,7 @@ void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 void TESContainer_ForEachContainerObject_lambda_3e19872c(void* target, void** owner);
 
-struct Holder_1401ab350 {
+struct BGSInventoryList {
     char unk00[0x78];
     void* RWLock;
 };
@@ -62,7 +62,7 @@ struct ScopedWriteLock_1401ab350 {
     }
 };
 
-void BGSInventoryList_BuildFromContainer(Holder_1401ab350* holder, void* target)
+void BGSInventoryList_BuildFromContainer(BGSInventoryList* holder, void* target)
 {
     ScopedWriteLock_1401ab350 guard(&holder->RWLock);
     void* owner = holder;
@@ -1753,7 +1753,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

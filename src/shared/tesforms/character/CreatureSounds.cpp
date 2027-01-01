@@ -86,7 +86,7 @@ public:
 bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdvance)
 {
     bool bResult = true;
-    bool bUnknownChunk = false;
+    bool bchunkError = false;
     int chunk = arFile.GetTESChunk();
     ConsciousLoopsA.Clear();
     unsigned uiarraySize = 0;
@@ -114,7 +114,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
             localCreatureSound.pFilterKeyword = reinterpret_cast<BGSKeyword*>(static_cast<size_t>(uikeywordID));
             break;
         default:
-            bUnknownChunk = true;
+            bchunkError = true;
             bResult = false;
             bDone = true;
             break;
@@ -127,7 +127,7 @@ bool CreatureSounds::LoadCreatureSoundV2(TESFile& arFile, bool& arbSkipChunkAdva
         StopLoopWhenUnconscious = temp != 0;
         bFound = true;
     }
-    arbSkipChunkAdvance = !bFound || bUnknownChunk;
+    arbSkipChunkAdvance = !bFound || bchunkError;
     return bResult;
 }
 }   // namespace ns_CreatureSounds_LoadCreatureSoundV2
@@ -660,7 +660,7 @@ void init_awakeTagC()
 }   // namespace ns_init_awakeTagC
 
 // @f4 0x142b6e160
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::awakeTagC'
 
 extern char awakeTagC;
 void BSFixedString_dtor(void *object);

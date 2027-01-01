@@ -37,17 +37,17 @@
 uint32_t WeatherUtils_AverageColors(uint32_t auiColor1, uint32_t auiColor2)
 {
     uint32_t result = 0;
-    uint32_t shift = 24;
+    uint32_t uishift = 24;
     uint32_t uimask;
 
     for (uimask = 0xff000000; uimask != 0; uimask >>= 8)
     {
-        uint32_t uisrc1 = (auiColor1 & uimask) >> shift;
-        uint32_t uisrc2 = (auiColor2 & uimask) >> shift;
+        uint32_t uisrc1 = (auiColor1 & uimask) >> uishift;
+        uint32_t uisrc2 = (auiColor2 & uimask) >> uishift;
         uint32_t averaged = (uisrc1 + uisrc2) >> 1;
 
         result = (result << 8) | averaged;
-        shift -= 8;
+        uishift -= 8;
     }
 
     return result;
@@ -153,7 +153,7 @@ void SpellData::LoadFrom(ScrapStreamer* arStreamer)
 uint64_t TESWeather_CheckApplySpell(uint64_t self, uint64_t aeContext, float afData)
 {
     uint64_t result;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeContext)) >= static_cast<int32_t>(2))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeContext)) >= 2)) {
         const float value181 = *reinterpret_cast<const float*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb) * 8));
         if (!(!(afData >= value181))) {
             const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext))))) * 8) + 0xda8);
@@ -1211,7 +1211,7 @@ int TESFile::GetChunkDataStructArrayStream(void* apData, int auiCount)
         {
             TESWeather_SpellData_LoadFrom(cur, &streamer);
             cur = (uint8_t*)cur + 0x10;
-            cur2 = cur2 - 1;
+            --cur2;
         } while ((cur2) != 0);
         value8 = cur;
     }

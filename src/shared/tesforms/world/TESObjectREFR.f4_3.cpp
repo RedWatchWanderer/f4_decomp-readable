@@ -9,6 +9,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "ENUM_FORM_ID.h"
 #include "NiPoint3.h"
+#include "BSTObjectArena.h"
 extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToComparison_TESObjectREFR[16 * 4]; }
 
 // @f4 0x1403f05d0  shared/tesforms/world/TESObjectREFR.cpp:3354
@@ -101,54 +102,6 @@ public:
 };
 class BGSSaveFormBuffer : public BGSSaveGameBuffer {};
 
-struct BSTObjectArenaScrapAlloc : BSTObjectArenaScrapAllocBase {};
-
-template <class T, class Alloc, unsigned N>
-class BSTObjectArena : public Alloc {
-public:
-  struct Page {
-    T cBuffer[N];
-    Page *pNext;
-  };
-  struct iterator {
-    T *cur;
-    Page *page;
-    iterator() {}
-    iterator(const iterator &it) : cur(it.cur), page(it.page) {}
-    iterator(T *c, Page *p) : cur(c), page(p) {}
-    bool operator!=(const iterator &o) const { return cur != o.cur; }
-    T &operator*() const { return *cur; }
-    void operator++() {
-      ++cur;
-      if (cur >= page->cBuffer + N) {
-        page = page->pNext;
-        if (page)
-          cur = page->cBuffer;
-      }
-    }
-  };
-  Page *pHead, **ppTail, *pCurr, *pAvail;
-  T *pCurrAddPos, *pCurrHeadPos;
-  unsigned Size;
-  BSTObjectArena()
-      : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0), pCurrAddPos(0), pCurrHeadPos(0),
-        Size(0) {}
-  ~BSTObjectArena();
-  T *EndCursor() {
-    T *e = pCurrAddPos;
-    if (pCurr && e >= pCurr->cBuffer + N) {
-      Page *n = pCurr->pNext;
-      if (n)
-        e = n->cBuffer;
-    }
-    return e;
-  }
-  iterator end() { return iterator(EndCursor(), 0); }
-  iterator begin() {
-    return pCurrHeadPos == pCurrAddPos ? iterator(EndCursor(), 0)
-                         : iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-};
 
 struct BGSHavokSaveData {
   BSTObjectArena<bhkNPCollisionObject *, BSTObjectArenaScrapAlloc, 32> TraversedCollisionObjectsA;

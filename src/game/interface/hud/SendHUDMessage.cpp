@@ -526,10 +526,10 @@ extern "C" void SendHUDMessage_ShowDiscoveryNotification(void* arMarkerData, voi
 
 // @f4 0x140ae2570  game/interface/hud/SendHUDMessage.cpp:280
 namespace ns_SendHUDMessage_SetInsideMemoryHUDMode {
-struct HUDMode;
-HUDMode* HUDMode_QInsideMemory();
-HUDMode* HUDMode_QInvalid();
-void GenerateHUDMessage_SendHUDMessage(void* aGlobal, bool aInsideMemory, HUDMode* aMode);
+struct HUDModeType;
+HUDModeType* HUDMode_QInsideMemory();
+HUDModeType* HUDMode_QInvalid();
+void GenerateHUDMessage_SendHUDMessage(void* aGlobal, bool aInsideMemory, HUDModeType* aMode);
 
 extern unsigned char HUDCRC32_HDT_SET_MODE;
 
@@ -548,8 +548,8 @@ namespace SendHUDMessage {
 void SetInsideMemoryHUDMode(bool aInsideMemory)
 {
     pPlayer->SetInsideMemory(aInsideMemory);
-    HUDMode* mode = HUDMode_QInsideMemory();
-    HUDMode* invalid = HUDMode_QInvalid();
+    HUDModeType* mode = HUDMode_QInsideMemory();
+    HUDModeType* invalid = HUDMode_QInvalid();
     if (*reinterpret_cast<void* const*>(mode) != *reinterpret_cast<void* const*>(invalid)) {
         GenerateHUDMessage_SendHUDMessage(&HUDCRC32_HDT_SET_MODE, aInsideMemory, mode);
     }
@@ -667,10 +667,10 @@ extern float HUDMarkerData_fMarkerFullAlphaDistanceSqr;
 void HUDMenuUtils_InitializeMarkerDistances()
 {
     int a = iMapMarkerFadeStartDistance_uValue_str;
-    a = a * a;
+    a *= a;
     HUDMarkerData_fMarkerRevealDistSqr = (float)a;
     int b = iMapMarkerFullAlphaDistance_uValue_str;
-    b = b * b;
+    b *= b;
     HUDMarkerData_fMarkerFullAlphaDistanceSqr = (float)b;
 }
 }   // namespace ns_HUDMenuUtils_InitializeMarkerDistances
@@ -1642,7 +1642,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a81e40  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1801,7 +1801,7 @@ void init_bhkConvert_vHk2BSScaleSC_SendHUDMessage()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SendHUDMessage {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1817,7 +1817,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcb520
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMessage()
 {
@@ -1826,7 +1826,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SendHUDMess
 
 // @f4 0x142bcb530
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage()
 {
@@ -1834,7 +1834,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessa
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SendHUDMessage
 
 // @f4 0x142bcb540
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SendHUDMessage()
 {

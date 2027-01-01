@@ -229,9 +229,9 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinX()
 {
-    float m = FLT_MAX;
+    float fCurMinX = FLT_MAX;
     float b = Minimums_y;
-    if (!(b >= m))
+    if (!(b >= fCurMinX))
         return b;
     TESRegionPointList* pcurrent = this;
     while (pcurrent) {
@@ -239,11 +239,11 @@ float TESRegionPointList::GetMinX()
         if (!n)
             break;
         float v = n->Point_x;
-        if (!(v >= m))
-            m = v;
+        if (!(v >= fCurMinX))
+            fCurMinX = v;
         pcurrent = pcurrent->m_pkNext;
     }
-    return m;
+    return fCurMinX;
 }
 }   // namespace ns_TESRegionPointList_GetMinX
 
@@ -252,19 +252,19 @@ namespace ns_TESRegionPointList_GetMaxX {
 // src: reasoned cached maximum over an optional chain of scalar entries.
 float GetMaximumLinkedScalar(const void *owner) {
   const uint8_t *pcurrent = static_cast<const uint8_t *>(owner);
-  float maximum = -FLT_MAX;
+  float fCurMaxX = -FLT_MAX;
   float cached = *reinterpret_cast<const float *>(pcurrent + 0x24);
-  if (cached > maximum)
+  if (cached > fCurMaxX)
     return cached;
   while (pcurrent) {
     const float *value = *reinterpret_cast<const float *const *>(pcurrent);
     if (!value)
       break;
-    if (*value > maximum)
-      maximum = *value;
+    if (*value > fCurMaxX)
+      fCurMaxX = *value;
     pcurrent = *reinterpret_cast<const uint8_t *const *>(pcurrent + 8);
   }
-  return maximum;
+  return fCurMaxX;
 }
 }   // namespace ns_TESRegionPointList_GetMaxX
 
@@ -286,9 +286,9 @@ struct TESRegionPointList {
 
 float TESRegionPointList::GetMinY()
 {
-    float m = FLT_MAX;
+    float fCurMinY = FLT_MAX;
     float b = bound;
-    if (!(b >= m))
+    if (!(b >= fCurMinY))
         return b;
     TESRegionPointList* pcurrent = this;
     while (pcurrent) {
@@ -296,11 +296,11 @@ float TESRegionPointList::GetMinY()
         if (!n)
             break;
         float v = n->y;
-        if (!(v >= m))
-            m = v;
+        if (!(v >= fCurMinY))
+            fCurMinY = v;
         pcurrent = pcurrent->next;
     }
-    return m;
+    return fCurMinY;
 }
 }   // namespace ns_TESRegionPointList_GetMinY
 
@@ -324,9 +324,9 @@ struct TESRegionPointList
 
 float TESRegionPointList::GetMaxY()
 {
-    float best = -FLT_MAX;
+    float fCurMaxY = -FLT_MAX;
     float value = unknown028;
-    if (value > best)
+    if (value > fCurMaxY)
         return value;
     TESRegionPointList* pcurrent = this;
     do
@@ -335,11 +335,11 @@ float TESRegionPointList::GetMaxY()
         if (!node)
             break;
         float item = node->Point_y;
-        if (item > best)
-            best = item;
+        if (item > fCurMaxY)
+            fCurMaxY = item;
         pcurrent = pcurrent->unknown008;
     } while (pcurrent);
-    return best;
+    return fCurMaxY;
 }
 }   // namespace ns_TESRegionPointList_GetMaxY
 

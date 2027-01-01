@@ -14,7 +14,6 @@ void NiTimeController_LoadBinary();
 void NiPSysUpdateCtlr_LoadBinary(void)
 {
     NiTimeController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c67630  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:129
@@ -23,7 +22,6 @@ void NiTimeController_LinkObject();
 void NiPSysUpdateCtlr_LinkObject(void)
 {
     NiTimeController_LinkObject();
-    return;
 }
 
 // @f4 0x141c67640  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:134
@@ -32,7 +30,6 @@ void NiTimeController_RegisterStreamables();
 void NiPSysUpdateCtlr_RegisterStreamables(void)
 {
     NiTimeController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c67650  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:139
@@ -41,7 +38,6 @@ void NiTimeController_SaveBinary();
 void NiPSysUpdateCtlr_SaveBinary(void)
 {
     NiTimeController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c67660  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:144
@@ -50,7 +46,6 @@ void NiTimeController_IsEqual();
 void NiPSysUpdateCtlr_IsEqual(void)
 {
     NiTimeController_IsEqual();
-    return;
 }
 
 // @f4 0x141c67720  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:25
@@ -187,13 +182,12 @@ bool NiPSysUpdateCtlr_TargetIsRequiredType(const NiPSysUpdateCtlr* object)
 }   // namespace ns_NiPSysUpdateCtlr_TargetIsRequiredType
 
 // @f4 0x141c679b0  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:121
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysUpdateCtlr::Create
 void NiPSysUpdateCtlr_CreateObject();
 
 void CreateNS_NiPSysUpdateCtlr_Create(void)
 {
     NiPSysUpdateCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c679d0

@@ -49,7 +49,7 @@ void BSGraphics_Utility_CreateTriShape(unsigned int, unsigned __int64, unsigned 
 
 void BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2(void*, unsigned int auiNumTriangles, unsigned __int64 auiNumVertices, unsigned __int64 apPositions, unsigned __int64 apTexCoords, unsigned __int64 apColors, unsigned __int64 apIndices)
 {
-	BSGraphics_Utility_CreateTriShape((unsigned int)auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
+	BSGraphics_Utility_CreateTriShape(auiNumTriangles, apIndices, auiNumVertices, apPositions, apTexCoords, 0, 0, 0, 0, apColors, 0, 0, 0, 0, 0, 0);
 }
 }   // namespace ns_BSShaderResourceManager_CreateTriShape_NiPoint3_NiPoint2
 
@@ -880,13 +880,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
     unsigned int& aruiOldLevel, void* apUserData0, void* apUserData1)
 {
     BSGraphics::Texture* pbsgtex = apTexture->pRendererTexture;
-    unsigned int uiDesiredLevel = apTexture->DesiredDegradeLevel;
+    unsigned int uidesiredDegradeLevel = apTexture->DesiredDegradeLevel;
     unsigned int uidegradeLevel = pbsgtex->uiDegradeLevel;
     bool bresult = false;
 
-    if (uidegradeLevel > uiDesiredLevel) {
+    if (uidegradeLevel > uidesiredDegradeLevel) {
         BSGraphics::Texture* pnewbsgtex = NULL;
-        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uiDesiredLevel,
+        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uidesiredDegradeLevel,
             ((apTexture->uiFlags >> 7) & 1) != 0, pnewbsgtex,
             (BSTextureStreamer::ChunkDesc*)apUserData0,
             *(BSTextureStreamer::ChunkReadDesc*)apUserData1);
@@ -897,13 +897,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
         }
         if (!bresult)
             apTexture->uiFlags &= ~NiTexture::STREAMING_PENDING;
-    } else if (uidegradeLevel < uiDesiredLevel) {
-        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uiDesiredLevel, false);
+    } else if (uidegradeLevel < uidesiredDegradeLevel) {
+        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uidesiredDegradeLevel, false);
         if (pnewbsgtex != pbsgtex) {
             apTexture->pRendererTexture = pnewbsgtex;
             BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        bresult = pbsgtex->uiDegradeLevel == uiDesiredLevel;
+        bresult = pbsgtex->uiDegradeLevel == uidesiredDegradeLevel;
         if (!bresult)
             apTexture->uiFlags |= NiTexture::STREAMING_PENDING;
         else
@@ -930,7 +930,6 @@ void BSShaderResourceManager_FinishStreamingTextureUpgade(uint64_t self, layout:
     }
     BSGraphics_Renderer_FinishStreamingTextureUpgrade(reinterpret_cast<uintptr_t>(BSGraphics_gRenderer), ptex);
     apTexture->uiFlags = (apTexture->uiFlags & 0xffffffefu);
-    return;
 }
 }   // namespace ns_BSShaderResourceManager_FinishStreamingTextureUpgade
 
@@ -1995,7 +1994,7 @@ void init_Umbra_shrinkBoxMask_xz()
 
 // @f4 0x142c0bc30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 {
@@ -2004,7 +2003,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderResourceManager()
 
 // @f4 0x142c0bc40
 namespace ns_atexit_gShaderResourceManagerInstance {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'gShaderResourceManagerInstance'
 
 extern char gShaderResourceManagerInstance;
 void IRendererResourceManager_dtor(void *object);

@@ -5,8 +5,8 @@
 
 // @f4 0x1407241c0  shared/ai/PackageDataUseWeapon.cpp:116
 
-class UseWeaponData;
-void PackageTarget_dtor(UseWeaponData* data);
+class PackageTarget;
+void PackageTarget_dtor(PackageTarget* data);
 
 
 // Package data base.  src: RTTI
@@ -20,12 +20,12 @@ class TESUseWeaponPackageData : public TESPackageData {
 public:
     virtual ~TESUseWeaponPackageData();
 
-    UseWeaponData* pAttackTarget;
+    PackageTarget* pAttackTarget;
     PackageLocation* pTargetLocation;
 };
 
 TESUseWeaponPackageData::~TESUseWeaponPackageData() {
-    if (UseWeaponData* data = pAttackTarget) {
+    if (PackageTarget* data = pAttackTarget) {
         PackageTarget_dtor(data);
         MemoryManager::Instance().Deallocate(data, false);
     }

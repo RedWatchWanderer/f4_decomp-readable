@@ -1063,19 +1063,19 @@ bool TESFile::AddMasters(BSSimpleList<TESFile*>* apFileList)
             if (!pNode->m_pkNext && !pNode->m_item) {
                 break;
             }
-            TESFile* pFile = pNode->m_item;
-            if ((pFile->m_Flags & 1) && pFile != this) {
+            TESFile* pmaster = pNode->m_item;
+            if ((pmaster->m_Flags & 1) && pmaster != this) {
                 BSSimpleList<const char*>* pMaster = &listMasters;
                 bool bFound = false;
                 while (pMaster && (pMaster->m_pkNext || pMaster->m_item)) {
-                    if (_stricmp(pMaster->m_item, pFile->fileName) == 0) {
+                    if (_stricmp(pMaster->m_item, pmaster->fileName) == 0) {
                         bFound = true;
                         break;
                     }
                     pMaster = pMaster->m_pkNext;
                 }
                 if (!bFound) {
-                    AddMaster(pFile->fileName);
+                    AddMaster(pmaster->fileName);
                     bAdded = true;
                 }
             }

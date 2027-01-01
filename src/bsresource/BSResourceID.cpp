@@ -253,7 +253,7 @@ void BSResource_ID_GenerateFromPath(ID& aResult, const char* __restrict apPath)
                     end = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pext));
                 }
                 BSCRC32_GenerateCRC_char_uint64(uifile, ppath,
-                    static_cast<uint32_t>(end - static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ppath))),
+                    end - static_cast<uint32_t>(reinterpret_cast<uintptr_t>(ppath)),
                     premap, 0);
             }
 

@@ -181,17 +181,17 @@ uint64_t GameScript_TimerEventHandler_dtor(uint64_t self)
     BSTArray_dtor_TimerEventHandler(self + 0x58);
     BSTArray_dtor_TimerEventHandler(self + 0x40);
     const uint64_t callResult5 = BSTArray_dtor_TimerEventHandler(self + 0x28);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value7 == 0) {
+    const uint64_t vm = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint32_t atomicValue8 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value7 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue8 = reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue8 != 0) {
         BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
         return callResult5;
     }
-    const uint64_t callResult6 = reinterpret_cast<IVirtualMachine*>(value7)->Invoke(1);
+    const uint64_t callResult6 = reinterpret_cast<IVirtualMachine*>(vm)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TimerEventHandler = 0;
     return callResult6;
 }
@@ -1072,15 +1072,13 @@ extern uint8_t * BSTSingletonSDMBase_pinstanceS_GameVM;
 
 uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a2)
 {
-    int64_t v1;
     int64_t *v2;
     uint32_t v3;
-    uint32_t retVal;
     float home_10;
     uint32_t home_18;
 
-    v1 = *a2;
-    retVal = 1;
+    int64_t v1 = *a2;
+    uint32_t retVal = 1;
     if ((v1 != 0) && (*(int64_t *)(v1 + 0x10) == *a1)) {
         if ((char)a1[2] != '\0') {
             v3 = ((GameVM *)(BSTSingletonSDMBase_pinstanceS_GameVM))->GetCurrentVMGameTime();
@@ -1092,8 +1090,7 @@ uint32_t GameScript_ScriptTimerRelayFunctor_operator_call(int64_t *a1,int64_t *a
         }
         home_18 = *(uint32_t *)(*a2 + 8);
         v2 = *(int64_t **)(a1[1] + 0x18);
-        if (v2 == (int64_t *)0x0) {
-
+        if (v2 == nullptr) {
             std::_Xbad_function_call();
         }
         retVal = (*(uint32_t (**)(int64_t *, uint32_t *, float *))(*v2 + 0x10))(v2,&home_18,&home_10);
@@ -1918,12 +1915,12 @@ int BGSGameScriptTimerEventHandler_lambda_0319b62d_operator_call(Object2_46fa70*
     {
         GameScript_TimerEventHandler* value = apArg1->__this;
         tmp = apArg2;
-        IVirtualMachine* value2 = value->pVM;
+        IVirtualMachine* vm = value->pVM;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_7b9ecf76_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->PostCachedErrorToLogger(&tmp2, 0);
+        vm->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -2041,12 +2038,12 @@ int BGSGameScriptTimerEventHandler_lambda_be1fd3be_operator_call(Object2* apArg1
     {
         GameScript_TimerEventHandler* value = apArg1->__this;
         tmp = apArg2;
-        IVirtualMachine* value2 = value->pVM;
+        IVirtualMachine* vm = value->pVM;
         BSScript_ICachedErrorMessage_ctor(&tmp2, apArg2);
         tmp2.m0 = BSScript_Internal_CachedErrorMessageImpl_lambda_2f99d02b_vftable;
         tmp2.m8 = &tmp;
         BSFixedString_ctor(tmp3);
-        value2->PostCachedErrorToLogger(&tmp2, 0);
+        vm->PostCachedErrorToLogger(&tmp2, 0);
         BSFixedString_dtor(tmp3);
         BSScript_ICachedErrorMessage_dtor(&tmp2);
     }
@@ -6236,10 +6233,10 @@ unsigned int BSTArray_Add_TimerEventHandler(Object* apThis, WaitingTimer* aValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->u0 = aValue->uiTargetTime;
@@ -7153,7 +7150,7 @@ uint32_t BSTBinaryHeap<BSTSmartPointer<GameScript::Internal::ScriptTimer>, GameS
                 BSTSmartPointer<GameScript::Internal::ScriptTimer>* const pRight = &HeapArray[ichildIndex + 1];
                 GameScript::Internal::ScriptTimer* const pLeft = HeapArray[ichildIndex].m_pObject;
                 if (pLeft == nullptr || pRight->m_pObject == nullptr || pLeft->m_uiFireTime > pRight->m_pObject->m_uiFireTime)
-                    ichildIndex = ichildIndex + 1;
+                    ++ichildIndex;
             }
 
             GameScript::Internal::ScriptTimer* const pChild = HeapArray[ichildIndex].m_pObject;
@@ -7437,27 +7434,27 @@ public:
 
 uint8_t BSTBinaryHeap_PeekImpl_WaitingTimer(uint64_t self, uint64_t arElement)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (!(value41 != 0)) {
+    const uint32_t heapArraySize = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (heapArraySize == 0) {
         return 0;
     } else {
-        const uint64_t value171 = *reinterpret_cast<const uint64_t*>(self);
-        const uint32_t value201 = *reinterpret_cast<const uint32_t*>(value171);
+        const uint64_t heapArrayBuffer = *reinterpret_cast<const uint64_t*>(self);
+        const uint32_t value201 = *reinterpret_cast<const uint32_t*>(heapArrayBuffer);
         *reinterpret_cast<uint32_t*>(arElement) = value201;
-        const uint32_t value241 = *reinterpret_cast<const uint32_t*>(value171 + 0x4);
+        const uint32_t value241 = *reinterpret_cast<const uint32_t*>(heapArrayBuffer + 0x4);
         *reinterpret_cast<uint32_t*>(arElement + 0x4) = value241;
-        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value171 + 0x8);
-        const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
-        if (!(value301 == value341)) {
-            if (!(value301 == 0)) {
+        const uint64_t value301 = *reinterpret_cast<const uint64_t*>(heapArrayBuffer + 0x8);
+        const uint64_t oldVm = *reinterpret_cast<const uint64_t*>(arElement + 0x8);
+        if (value301 != oldVm) {
+            if (value301 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value301)->value);
             }
             *reinterpret_cast<uint64_t*>(arElement + 0x8) = value301;
-            if (!(value341 == 0)) {
-                const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(value341)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
-                if (!((atomicValue641 - 1) != 0)) {
-                    const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value341);
-                    delete reinterpret_cast<DispatchInterface_51*>(value341);
+            if (oldVm != 0) {
+                const uint32_t atomicValue641 = static_cast<uint32_t>(_InterlockedExchangeAdd(&reinterpret_cast<InterlockedWord4At8*>(oldVm)->value, static_cast<long>((static_cast<uint32_t>(value301) | 0xffffffffu))));
+                if ((atomicValue641 - 1) == 0) {
+                    const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldVm);
+                    delete reinterpret_cast<DispatchInterface_51*>(oldVm);
                 }
             }
         }
@@ -7947,7 +7944,11 @@ void BSTArray_Swap_GameScript(BSTArray_GameScript_TimerEventHandler_WaitingTimer
 
 // @f4 0x1414747f0  bscore/BSTArray.inl:1231
 namespace ns_BSTArrayInternal_SwapItems_Swap_GameScript {
-struct Arg;
+namespace GameScript {
+struct TimerEventHandler {
+struct WaitingTimer;
+};
+}
 
 // The helper's scratch space.  src: reasoned name
 struct Scratch {
@@ -7955,10 +7956,10 @@ struct Scratch {
     void* extra;
 };
 
-void BSTArrayInternal_SwapElements(Arg* a, Arg* b, Scratch* scratch, uint32_t count);
+void BSTArrayInternal_SwapElements(GameScript::TimerEventHandler::WaitingTimer* a, GameScript::TimerEventHandler::WaitingTimer* b, Scratch* scratch, uint32_t count);
 
 // Forwards both arguments with scratch space and a fixed count.
-void BSTArrayInternal_SwapItems_Swap_GameScript(Arg* apItem1, Arg* apItem2)
+void BSTArrayInternal_SwapItems_Swap_GameScript(GameScript::TimerEventHandler::WaitingTimer* apItem1, GameScript::TimerEventHandler::WaitingTimer* apItem2)
 {
     Scratch tempBuffer;
     BSTArrayInternal_SwapElements(apItem1, apItem2, &tempBuffer, 16);

@@ -21,6 +21,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/HUDMarkerData.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140a3bcd0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDMarkerUtils_lambda_3917b636_operator_call {
@@ -835,7 +837,7 @@ struct PlayerCharacter {
 
 void BSTArray_ForEach_lambda_67e68ebd(void* part, void* argument) throw();  // the work done under the lock
 
-// src: reasoned name (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
+// src: PDB 1.10.155 (name) (one instance of a template). Runs 0x140a3d2f0 on the part at +0xc80 with the argument while
 // holding the object's lock.
 void PlayerCharacter::ForEachActorToDisplayOnTheHUD(void* arFunc)
 {
@@ -865,73 +867,7 @@ void QuickSort_unsigned_int_CompassLocationComparator_BSTArrayHeapAllocator(Coun
 }
 
 // @f4 0x140a3d540  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor {
-struct Slot {
-    uint64_t f0, f1, f2, f3, f4, f5, f6;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
-    Slot cBuffer[48];
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
-    Slot* pCurrAddPos;
-    Slot* pCurrHeadPos;
-    uint32_t Size;
-
-    void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* blk);
-    void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor();
-};
-
-// src: reasoned name (BlockQueue destructor)
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor() {
-    while (Size != 0) {
-        ++pCurrHeadPos;
-        Slot* end = reinterpret_cast<Slot*>(&pHead->pNext);
-        if (pCurrHeadPos >= end) {
-            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = *reinterpret_cast<BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page**>(end);
-            if (pHead == pCurr) {
-                pCurrAddPos = 0;
-                pCurrHeadPos = 0;
-                ppTail = &pHead;
-                pCurr = 0;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            BSTObjectArenaHeapAlloc_Deallocate(pHead);
-            pHead = next;
-        }
-        --Size;
-    }
-    while (pHead) {
-        BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pHead->pNext;
-        if (pHead == pCurr) {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        } else {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(pHead);
-        pHead = next;
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    while (pAvail) {
-        BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(pAvail);
-        pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_dtor
+template BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::~BSTObjectArena();
 
 // @f4 0x140a3d640  bscore/BSTObjectArena.h:185
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add {
@@ -984,74 +920,7 @@ int BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add(BSTObjectArena_H
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Add
 
 // @f4 0x140a3d6d0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Clear {
-struct QueueElem {
-    uint64_t payload[7];
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
-    QueueElem cBuffer[48];
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
-    QueueElem* pCurrAddPos;
-    QueueElem* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* queue, BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* page);
-
-inline void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* q, bool abFreeMemory) {
-    while (q->Size != 0) {
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 48) {
-            q->ReleaseHeadPage(abFreeMemory);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(abFreeMemory);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    if (abFreeMemory) {
-        while (q->pAvail != 0) {
-            BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pnext = q->pAvail->pNext;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Clear
+template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Clear(bool);
 
 // @f4 0x140a3d800  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront {
@@ -1125,99 +994,10 @@ void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront(BSTObjec
 }   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_ClearFront
 
 // @f4 0x140a3d970  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage {
-extern "C" void BSTObjectArenaHeapAlloc_Deallocate(void* q, void* blk);
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page {
-    char cBuffer[0xa80];
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pNext;
-};
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48 {
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pHead;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page** ppTail;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pCurr;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-};
-void BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage(BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48* q, bool abFreeMemory) {
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* h = q->pHead;
-    BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Page* pnext = h->pNext;
-    if (h == q->pCurr) {
-        q->ppTail = &q->pHead;
-        q->pCurrAddPos = 0;
-        q->pCurrHeadPos = 0;
-        q->pCurr = 0;
-    } else {
-        q->pCurrHeadPos = (char*)pnext;
-    }
-    if (abFreeMemory) {
-        BSTObjectArenaHeapAlloc_Deallocate(q, h);
-        q->pHead = pnext;
-    } else {
-        h->pNext = q->pAvail;
-        q->pAvail = q->pHead;
-        q->pHead = pnext;
-    }
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_RemoveHeadPage
+template void BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::RemoveHeadPage(bool);
 
 // @f4 0x140a3d9f0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve {
-struct Record
-{
-    uint64_t storage[7];
-};
-
-struct RecordBlock
-{
-    Record records[48];
-    RecordBlock* next;
-};
-
-struct BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48
-{
-    void* pHead;
-    RecordBlock** ppTail;
-    RecordBlock* pCurr;
-    RecordBlock* pAvail;
-    Record* pCurrAddPos;
-    RecordBlock* pCurrHeadPos;
-    uint32_t Size;
-
-    RecordBlock* BSTObjectArenaHeapAlloc_Allocate(size_t size);
-    Record* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve();
-};
-
-Record* BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48::BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve()
-{
-    if (!pCurr ||
-        pCurrAddPos == reinterpret_cast<Record*>(&pCurr->next))
-    {
-        RecordBlock* block = pAvail;
-        if (block)
-            pAvail = block->next;
-        else
-            block = BSTObjectArenaHeapAlloc_Allocate(sizeof(RecordBlock));
-
-        if (block)
-        {
-            block->next = 0;
-            *ppTail = block;
-            ppTail = &block->next;
-        }
-
-        pCurr = block;
-        pCurrAddPos = reinterpret_cast<Record*>(block);
-        if (!pCurrHeadPos)
-            pCurrHeadPos = block;
-    }
-
-    Record* presult = pCurrAddPos;
-    ++Size;
-    ++pCurrAddPos;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_HUDMarkerData_BSTObjectArenaHeapAlloc_48_Reserve
+template void* BSTObjectArena<HUDMarkerData, BSTObjectArenaHeapAlloc, 48>::Reserve();
 
 // @f4 0x142a7a8f0  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils {
@@ -1251,7 +1031,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a7a930  bscore/BSTScatterTable.h:163
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1391,7 +1171,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDMarkerUtils()
 // @f4 0x142bc9500
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1406,7 +1186,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc9560
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils()
 {
@@ -1414,7 +1194,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUt
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMarkerUtils
 
 // @f4 0x142bc9570
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUtils()
 {
@@ -1422,7 +1202,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMarkerUti
 
 // @f4 0x142bc9580
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMarkerUtils()
 {

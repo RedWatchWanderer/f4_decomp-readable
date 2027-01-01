@@ -59,9 +59,9 @@ int Geometry::Clear()
         void* value5 = pTriIndices;
         if (MemoryManager_Instance_uiinitFence != 2)
         {
-            void* value3 = pTriIndices;
+            void* triIndices = pTriIndices;
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            value5 = value3;
+            value5 = triIndices;
         }
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 0);
         NiGeometryData_DeallocateColors(&VertColors);
@@ -232,15 +232,23 @@ void BSProceduralGeometry_Lightning_GenerationParams_LoadBinary(uint64_t self, N
 }   // namespace ns_BSProceduralGeometry_Lightning_GenerationParams_LoadBinary
 
 // @f4 0x141cdabb0  bsmain/BSProceduralGeometry.cpp:1041
-struct Arg1;
+namespace BSProceduralGeometry {
+namespace Lightning {
+struct GenerationParams;
+}
+}
 struct Object;
 
-struct Arg1
+namespace BSProceduralGeometry {
+namespace Lightning {
+struct GenerationParams
 {
 	unsigned short usSubdivisions;
 	unsigned short usNumBranches;
 	unsigned short usNumBranchesVar;
 };
+}
+}
 
 struct Object
 {
@@ -249,14 +257,14 @@ struct Object
 	unsigned short usNumBranchesVar;
 };
 
-unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, Arg1* arParam2)
+unsigned char BSProceduralGeometry_Lightning_operator_eq_GenerationParams(Object* apThis, BSProceduralGeometry::Lightning::GenerationParams* arParam2)
 {
-	if (apThis->usSubdivisions == (unsigned short)arParam2->usSubdivisions)
+	if (apThis->usSubdivisions == arParam2->usSubdivisions)
 	{
-	if (apThis->usNumBranches == (unsigned short)arParam2->usNumBranches)
+	if (apThis->usNumBranches == arParam2->usNumBranches)
 	{
 	unsigned short v0 = arParam2->usNumBranchesVar;
-	if (apThis->usNumBranchesVar == (unsigned short)v0)
+	if (apThis->usNumBranchesVar == v0)
 	{
 	return 1;
 	}
@@ -1117,13 +1125,13 @@ Value Geometry::BSProceduralGeometry_Geometry_QNormals() const
 }   // namespace ns_BSProceduralGeometry_Geometry_QNormals
 
 // @f4 0x141cdd110  bsmain/BSProceduralGeometry.h:47
-struct C {
+struct BSProceduralGeometry_Geometry {
     unsigned char pad00;
     unsigned char pad01;
     unsigned short usNumTris;
 };
 
-unsigned short BSProceduralGeometry_Geometry_QNumTris(C* self)
+unsigned short BSProceduralGeometry_Geometry_QNumTris(BSProceduralGeometry_Geometry* self)
 {
     return self->usNumTris;
 }
@@ -1269,7 +1277,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry()
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry
 
 // @f4 0x142bfe740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSProceduralGeometry()
 {

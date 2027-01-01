@@ -56,7 +56,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysGravityStrengthCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c73600  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:81
@@ -65,7 +64,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysGravityStrengthCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c73610  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:86
@@ -74,7 +72,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysGravityStrengthCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c73620  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:91
@@ -83,7 +80,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysGravityStrengthCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c73630  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:96
@@ -92,16 +88,15 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysGravityStrengthCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c736f0  gamebryo/corelibs/niparticle/NiPSysGravityStrengthCtlr.cpp:25
 extern const char NiPSysGravityStrengthCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysGravityStrengthCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysGravityStrengthCtlr_vftable;
     return self;
 }
@@ -216,7 +211,6 @@ void NiPSysGravityStrengthCtlr_CreateObject();
 void CreateNS_NiPSysGravityStrengthCtlr_Create(void)
 {
     NiPSysGravityStrengthCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c73820
@@ -225,7 +219,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysGravityStrengthCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c73830

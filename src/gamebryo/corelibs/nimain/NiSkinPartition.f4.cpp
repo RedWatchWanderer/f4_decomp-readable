@@ -183,7 +183,6 @@ NiObject* NiSkinPartition::CreateObject()
 
 // @f4 0x141bcad50  gamebryo/corelibs/nimain/NiSkinPartition.cpp:816
 namespace ns_NiSkinPartition_Partition_LoadBinary {
-
 class NiStream {
 public:
     char streamHeader[8];
@@ -194,9 +193,15 @@ public:
     template<class T> void Read(T& value) { m_pkIstr->Read(&value, sizeof(T)); }
 };
 
+class ScrapHeap;
+extern char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* NiMalloc_uint64(size_t stSizeInBytes);
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
+extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* self);
 extern void* ScrapHeap_Allocate(ScrapHeap* self, size_t aSize, size_t aAlignment);
 extern void ScrapHeap_Deallocate(ScrapHeap* self, void* apMem);
+extern void* MemoryManager_Allocate(MemoryManager* self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
 struct BSGeometrySegmentData;
 struct NiObjectMethods {
@@ -212,7 +217,9 @@ struct BSGeometrySegmentData {
     BSGeometrySegmentData();
     void EnableAllSegments();
     static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
     }
 };
 
@@ -324,14 +331,18 @@ void NiSkinPartition::Partition::LoadBinary(NiStream& kStream, void* apVB, bool 
             uiVertexDesc |= 0x2000000000ULL;
         }
 
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         unsigned short* pusIndices = static_cast<unsigned short*>(
-            ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
-                          (int)(m_usTriangles * 3) * sizeof(unsigned short), 8));
+            ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)),
+                          (m_usTriangles * 3) * sizeof(unsigned short), 8));
         unsigned uiNumTriIndices = m_usTriangles * 3;
         kStream.Read(pusIndices, uiNumTriIndices * sizeof(unsigned short));
         pRendererData = IRendererResourceManager_pInstance->methods->createGeometry(IRendererResourceManager_pInstance, apVB, uiVertexDesc, pusIndices,
                                                               m_usTriangles * 3);
-        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pusIndices);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)), pusIndices);
     }
 
     if (kStream.m_uiNifFileVersion >= 0x66) {

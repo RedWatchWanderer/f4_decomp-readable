@@ -412,8 +412,14 @@ BSLimbIKModifierUtility* BSLimbIKModifierUtility::BSLimbIKModifierUtility_scalar
 namespace ns_BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor {
 // The v stamped on this object.  src: RTTI (??_7BSLimbIKModifierUtilityCastInfo@@6B@)
 extern "C" char BSLimbIKModifierUtilityCastInfo_vftable;
+// The shared scrap heap and its one-time initialisation state.  Original: BSLimbIKModifierUtilityCastInfo::scalar deleting destructor. src: reasoned name
+// (the lazy singleton and heap helpers used across this family).
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void BSLimbIKModifierCastInfo_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
+extern "C" void MemoryManager_Deallocate(void* heap, void* self, uint32_t zero);
 
 // BSLimbIKModifierUtilityCastInfo.  src: RTTI
 struct BSLimbIKModifierUtilityCastInfo {
@@ -427,7 +433,9 @@ void* BSLimbIKModifierUtilityCastInfo_scalar_deleting_dtor(BSLimbIKModifierUtili
     self->vtable = &BSLimbIKModifierUtilityCastInfo_vftable;
     BSLimbIKModifierCastInfo_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
     }
     return self;
 }
@@ -615,7 +623,7 @@ void init_bhkConvert_vHk2BSScaleSC_BSLimbIKModifierUtility()
 // @f4 0x142bc2a40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -630,7 +638,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc2aa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKModifierUtility()
 {
@@ -639,7 +647,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSLimbIKMod
 
 // @f4 0x142bc2ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLimbIKModifierUtility()
 {
@@ -648,7 +656,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BSLim
 
 // @f4 0x142bc2ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility()
 {
@@ -656,7 +664,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModi
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSLimbIKModifierUtility
 
 // @f4 0x142bc2ad0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifierUtility()
 {
@@ -664,7 +672,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BSLimbIKModifi
 
 // @f4 0x142bc2ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSLimbIKModifierUtility()
 {

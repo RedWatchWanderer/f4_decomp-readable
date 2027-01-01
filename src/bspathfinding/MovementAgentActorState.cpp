@@ -73,11 +73,15 @@ extern float NiPoint3_INFINITY_POINT3_z;
 extern float DefaultRotationSpeedMultS_MovementAgentActorState;
 extern float DefaultRotationSpeedMultS_y_MovementAgentActorState;
 extern float DefaultRotationSpeedMultS_z_MovementAgentActorState;
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementParameters_vftable[];
 extern unsigned char MovementAgentActorState_vftable_MovementAgent[];
 extern unsigned char MovementAgentActorState_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementAgentActorState_vftable_IMovementSetState[];
 extern unsigned char MovementAgentActorState_vftable_IMovementQueryState[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+Object2* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 Object3* BSReadWriteLock_ctor(void*);
 void* MovementPlannerAgent_ctor(void*);
 
@@ -98,7 +102,11 @@ void* MovementAgentActorState::MovementAgentActorState_ctor()
     apArg1->m48 = 0x7f7fffff;
     apArg1->pRegisterInterface = 0;
     apArg1->eState = 1;
-    Object2* result3 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x30, 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    Object2* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
     Object2* value4;
     if (result3 != 0)
     {
@@ -329,7 +337,7 @@ void* MovementAgentActorState_QClassAgentType()
 {
     if ((S4_MovementAgentActorState & 1) == 0)
     {
-        S4_MovementAgentActorState = S4_MovementAgentActorState | 1;
+        S4_MovementAgentActorState |= 1;
         BSFixedString_ctor_char(typeString_MovementAgentActorState, "Actor State");
         atexit_atonexit(atexit_MovementAgentActorState_QClassAgentType_typeString);
     }
@@ -412,7 +420,7 @@ char* MovementAgentActorState_QFaceTarget(MovementAgentActorState* object)
 
 // @f4 0x142502e00  bspathfinding/MovementAgentActorState.cpp:285
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
-class MovementSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -442,11 +450,11 @@ struct MovementAgentActorStateView {
     uint32_t ePriority;            // 70
 };
 
-void BSPathingFaceTarget_Write(void* value, MovementSaveStream* stream);   // saves the member at +0x30
+void BSPathingFaceTarget_Write(void* value, BSPathingStreamWrite* stream);   // saves the member at +0x30
 
 // src: RTTI (slot 11 of MovementAgentActorState's vtable). Saves the member at
 // +0x30, the data's point and speed, then the values at +0x58 and +0x70.
-void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, MovementSaveStream* stream)
+void MovementAgentActorState_SaveGame(MovementAgentActorStateView* state, BSPathingStreamWrite* stream)
 {
     BSPathingFaceTarget_Write(state->unk30, stream);
     MovementActorData* data = state->spParameters;
@@ -937,7 +945,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementAgentActorState()
 
 // @f4 0x142c027a0
 namespace ns_atexit_IMovementQueryState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryState::TypeString'
 
 extern char IMovementQueryState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -947,7 +955,7 @@ void atexit_IMovementQueryState_TypeString() { BSFixedString_dtor(&IMovementQuer
 
 // @f4 0x142c027b0
 namespace ns_atexit_IMovementSetState_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetState::TypeString'
 
 extern char IMovementSetState_TypeString;
 void BSFixedString_dtor(void *object);
@@ -956,7 +964,7 @@ void atexit_IMovementSetState_TypeString() { BSFixedString_dtor(&IMovementSetSta
 }   // namespace ns_atexit_IMovementSetState_TypeString
 
 // @f4 0x142c027c0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentActorState'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentActorState;
@@ -967,7 +975,7 @@ void atexit_autoRegisterMovementAgentActorState()
 }
 
 // @f4 0x142c02810
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentActorState::QClassAgentType::typeString'
 
 extern char typeString_MovementAgentActorState;
 void BSFixedString_dtor(void *object);

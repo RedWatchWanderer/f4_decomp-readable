@@ -10,7 +10,6 @@ extern "C" void hkUFloat8_operator_assign_float(void* self, float* value);
 
 void hkUFloat8_operator_assign_double(void* self, double* value)
 {
-    float v;
-    v = static_cast<float>(value[0]);
+    float v = static_cast<float>(value[0]);
     hkUFloat8_operator_assign_float(self, &v);
 }

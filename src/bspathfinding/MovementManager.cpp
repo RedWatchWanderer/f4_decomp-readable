@@ -99,7 +99,6 @@ struct BSPathingSolution
 
 class IMovementPlayIdleResult
 {
-
 public:
 	virtual ~IMovementPlayIdleResult();
 	virtual void OnPlayIdleResult();
@@ -109,7 +108,6 @@ public:
 
 class MovementMessageBlocked
 {
-
 public:
 	virtual ~MovementMessageBlocked();
 	volatile long uiRefCount;
@@ -117,7 +115,6 @@ public:
 
 class MovementArbitrationMaxWeightParameters
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightParameters();
 	volatile long uiRefCount;
@@ -125,7 +122,6 @@ public:
 
 class MovementArbitrationMaxWeightPoint
 {
-
 public:
 	virtual ~MovementArbitrationMaxWeightPoint();
 	volatile long uiRefCount;
@@ -133,7 +129,6 @@ public:
 
 class MovementArbitrationAverageFloat
 {
-
 public:
 	virtual ~MovementArbitrationAverageFloat();
 	volatile long uiRefCount;
@@ -141,7 +136,6 @@ public:
 
 class MovementArbitrationVectorAdd
 {
-
 public:
 	virtual ~MovementArbitrationVectorAdd();
 	volatile long uiRefCount;
@@ -165,7 +159,7 @@ void MovementManager_dtor(MovementManager* apThis)
 	if (p282)
 	{
 	unsigned int r3 = p282->SelectIdleResultDecRef();
-	if (!(unsigned int)r3)
+	if (!r3)
 	{
 	delete p282;
 	}
@@ -679,7 +673,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementManager()
 
 // @f4 0x142c02aa0
 namespace ns_atexit_MovementManager_CurrentMovementStateInterfaceName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementManager::CurrentMovementStateInterfaceName'
 
 extern char MovementManager_CurrentMovementStateInterfaceName;
 void BSFixedString_dtor(void *object);

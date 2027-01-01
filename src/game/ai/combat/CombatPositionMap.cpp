@@ -797,12 +797,12 @@ struct Actor
 };
 
 
-struct SaveWriter;
+struct BGSSaveGameBuffer;
 struct CombatPositionTracker;
 
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const ActorHandle* handle, Actor** actor);
-void BGSSaveGameBuffer_SaveFormID_TESForm(SaveWriter* writer, Actor* actor, unsigned flags);
-void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, SaveWriter* writer);
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* writer, Actor* actor, unsigned flags);
+void CombatObjectT_SaveGame_CombatObject(CombatPositionTracker* tracker, BGSSaveGameBuffer* writer);
 
 struct CombatPositionTracker
 {
@@ -810,10 +810,10 @@ struct CombatPositionTracker
     uint64_t trackerState;
     ActorHandle hActor;
 
-    void CombatPositionTracker_SaveGame(SaveWriter* writer);
+    void CombatPositionTracker_SaveGame(BGSSaveGameBuffer* writer);
 };
 
-void CombatPositionTracker::CombatPositionTracker_SaveGame(SaveWriter* apSaveGameBuffer)
+void CombatPositionTracker::CombatPositionTracker_SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatObjectT_SaveGame_CombatObject(this, apSaveGameBuffer);
     ActorHandle handle = hActor;
@@ -1169,18 +1169,15 @@ static __forceinline void DecRefCount(uint8_t *obj)
 
 uint64_t CombatPositionMap_lambda_522c9eb8_operator_call(uint64_t *a1,uint32_t *positionKey,uint8_t *position)
 {
-    uint8_t *self;
     struct { uint8_t *v; } w_v3;
-    uint32_t home_8;
-    uint8_t *home_10;
 
-    home_8 = *positionKey;
-    self = *(uint8_t **)*a1;
-    home_10 = (uint8_t *)0x0;
+    uint32_t home_8 = *positionKey;
+    uint8_t *self = *(uint8_t **)*a1;
+    uint8_t *home_10 = nullptr;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange((uint8_t *)&home_8, (uint8_t *)&home_10);
     w_v3.v = home_10;
     ((BGSSaveGameBuffer *)(self))->SaveFormID((TESForm const *)(home_10), 0);
-    if (w_v3.v != (uint8_t *)0x0) {
+    if (w_v3.v != nullptr) {
         DecRefCount(w_v3.v + 0x20);
     }
     ((BGSSaveGameBuffer *)(*(uint8_t **)*a1))->SaveDataEndian((void const *)((uint8_t *)(positionKey + 1)), 4, 4, 0);
@@ -1311,9 +1308,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1408c2780  bscore/BSTScatterTable.h:606
@@ -2329,9 +2326,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* BSTScatterTableKernel_GetNewEntry_CombatPositionMap(BSTScatterTableKernel* t, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable) {
     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -2393,12 +2390,12 @@ void BSTScatterTableKernel_NoOpFunctor_CombatPositionMap()
 
 // @f4 0x1408c3db0  game/ai/combat/CombatEvents.h:137
 // src: reasoned name. An object with a void* field at +0x0.
-struct FieldHolder_ptr_0 {
+struct CombatMovementEvent {
     void* pActor;  // 0
 };
 
 // src: reasoned name (one instance of a field getter). Returns the field.
-void* CombatMovementEvent_QActor(const FieldHolder_ptr_0* holder)
+void* CombatMovementEvent_QActor(const CombatMovementEvent* holder)
 {
     return holder->pActor;
 }
@@ -2462,10 +2459,9 @@ void BSTHashMapBase_QContainsKey_CombatPositionMap(Object* apArg1)
 // @f4 0x1408c3df0  bscore/BSTScatterTable.h:360
 unsigned char BSTScatterTableKernel_QContainsKey_CombatPositionMap(__int64 obj, __int64 value, int value2, __int64 obj2)
 {
-    __int64 value3;
     __int64 ptr;
     unsigned int value4;
-    value3 = 0;
+    __int64 value3 = 0;
     if (value != 0) {
         ptr = (((__int64)((unsigned int)*(int*)(obj + 4) - 1) & (unsigned int)value2) << 5) + value;
         if (ptr != 0 && *(__int64*)(ptr + 0x18) != value3) {
@@ -2511,8 +2507,7 @@ char BSTScatterTableBase_QContainsKeyImpl_CombatPositionMap(BSTScatterTableBase*
 {
     uint32_t hash[2];
     BSCRC32_GenerateCRC_uint64(hash, *(uint64_t*)aKey, 0);
-    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* found;
-    found = nullptr;
+    BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* found = nullptr;
     if (map->pTable)
     {
         BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* e = (BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition*)(map->pTable + (((uint64_t)hash[0] & (uint64_t)(map->uiSize - 1)) << 5));
@@ -3003,7 +2998,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPositionMap()
 // @f4 0x142bc5b30
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3018,7 +3013,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc5b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPositionMap()
 {
@@ -3027,7 +3022,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPosit
 
 // @f4 0x142bc5ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositionMap()
 {
@@ -3036,7 +3031,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPositi
 
 // @f4 0x142bc5bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 {
@@ -3045,7 +3040,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPositionMap()
 
 // @f4 0x142bc5c00
 namespace ns_atexit_registerCombatPositionTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPositionTracker'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPositionTracker;

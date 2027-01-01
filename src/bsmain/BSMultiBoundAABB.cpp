@@ -22,7 +22,7 @@
 // @f4 0x141cab970  bsmain/BSMultiBoundAABB.cpp:51
 namespace ns_BSMultiBoundAABB_CreateClone {
 extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct Clone;struct Transform {unsigned x,y,z,w;};
+struct NiCloningProcess;struct Transform {unsigned x,y,z,w;};
 struct BSMultiBoundAABB {
 virtual void slot0();
 virtual void DeleteThis();
@@ -72,8 +72,8 @@ virtual void WithinFrustum();
 virtual void CompletelyWithinFrustum();
 virtual void GetNiBound();
 virtual void GetPointWithin();
-virtual void SetTransform(const Transform*);void* field8;void* field10;void* field18;Transform transform;unsigned HalfExtents_x,HalfExtents_y,HalfExtents_z;BSMultiBoundAABB* BSMultiBoundAABB_ctor();void BSMultiBoundShape_CopyMembers(BSMultiBoundAABB*,Clone*);BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(Clone*);};
-BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(Clone* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->HalfExtents_x=HalfExtents_x;result->HalfExtents_y=HalfExtents_y;result->HalfExtents_z=HalfExtents_z;return result;}
+virtual void SetTransform(const Transform*);void* field8;void* field10;void* field18;Transform transform;unsigned HalfExtents_x,HalfExtents_y,HalfExtents_z;BSMultiBoundAABB* BSMultiBoundAABB_ctor();void BSMultiBoundShape_CopyMembers(BSMultiBoundAABB*,NiCloningProcess*);BSMultiBoundAABB* BSMultiBoundAABB_CreateClone(NiCloningProcess*);};
+BSMultiBoundAABB* BSMultiBoundAABB::BSMultiBoundAABB_CreateClone(NiCloningProcess* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);BSMultiBoundAABB* result=(BSMultiBoundAABB*)MemoryManager_Instance_cbuffer.Allocate(0x40,16,true);if(result)result=result->BSMultiBoundAABB_ctor();else result=0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetTransform(&transform);result->HalfExtents_x=HalfExtents_x;result->HalfExtents_y=HalfExtents_y;result->HalfExtents_z=HalfExtents_z;return result;}
 }   // namespace ns_BSMultiBoundAABB_CreateClone
 
 // @f4 0x141caba20  bsmain/BSMultiBoundAABB.cpp:63
@@ -147,7 +147,6 @@ void BSMultiBoundShape_LinkObject();
 void BSMultiBoundAABB_LinkObject(void)
 {
     BSMultiBoundShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cabac0  bsmain/BSMultiBoundAABB.cpp:103
@@ -240,8 +239,7 @@ BSMultiBoundAABB* BSMultiBoundAABB_ctor(BSMultiBoundAABB* apThis)
 	apThis->Center_y = NiPoint3_ZERO_y;
 	apThis->Center_z = NiPoint3_ZERO_z;
 	apThis->HalfExtents_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->HalfExtents_y = v0;
+	apThis->HalfExtents_y = NiPoint3_ZERO_y;
 	apThis->HalfExtents_z = NiPoint3_ZERO_z;
 	return apThis;
 }
@@ -426,32 +424,32 @@ bool BSMultiBoundAABB::WithinFrustum(const NiFrustumPlanes& aPlanes) const
     kboxpoints[7].y = loY;
     kboxpoints[7].z = loZ;
 
-    bool inside = true;
-    int step = 1;
+    bool bresult = true;
+    int jstride = 1;
     int iplaneActiveFlag = 1;
     int jstart = 0;
     unsigned int heightBits;
     memcpy(&heightBits, &HalfExtents.z, sizeof(heightBits));
     if (heightBits == 0) {
-        step = 2;
+        jstride = 2;
         jstart = 1;
     }
 
-    for (int i = 0; i < 6 && inside; ++i, iplaneActiveFlag <<= 1) {
+    for (int i = 0; i < 6 && bresult; ++i, iplaneActiveFlag <<= 1) {
         if (aPlanes.m_uiActivePlanes & iplaneActiveFlag) {
-            bool allBehind = true;
-            for (int j = jstart; j < 8 && allBehind; j += step) {
+            bool ballneg = true;
+            for (int j = jstart; j < 8 && ballneg; j += jstride) {
                 const NiPoint3& point = kboxpoints[j];
                 const NiPlane& plane = aPlanes.m_akCullingPlanes[i];
                 const NiPoint3& normal = plane.m_kNormal;
                 const float distance = point.x * normal.x + point.y * normal.y + point.z * normal.z - plane.m_fConstant;
                 const int side = !(distance >= 0.0f) ? 2 : (distance > 0.0f ? 1 : 0);
-                allBehind = side == 2;
+                ballneg = side == 2;
             }
-            inside = !allBehind;
+            bresult = !ballneg;
         }
     }
-    return inside;
+    return bresult;
 }
 }   // namespace ns_BSMultiBoundAABB_WithinFrustum
 

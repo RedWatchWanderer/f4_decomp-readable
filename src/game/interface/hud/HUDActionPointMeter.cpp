@@ -95,12 +95,12 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   self[10] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable_BSTEventSink);
   self[0x81] = reinterpret_cast<uint64_t>(HUDActionPointMeter_vftable);
   if (BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent != 0) {
-    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10), (uint64_t)(self + 0x81));
+    BSTEventSource_MeleeAttackJustReleasedEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent + 0x10, (uint64_t)(self + 0x81));
   }
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x85));
   self[0x82] = reinterpret_cast<uint64_t>(BSTValueEventSink_ShowingWideSubtitleEvent_vftable);
   if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent != 0) {
-    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink((uint64_t)(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10), (uint64_t)(self + 0x82));
+    BSTEventSource_ShowingWideSubtitleEvent_UnregisterSink(BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent + 0x10, (uint64_t)(self + 0x82));
   }
   if (*(char *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue != '\0') {
     *(uint8_t *)&((fields::HUDActionPointMeter *)self)->ShowingWideSubtitle_EventDataStruct_OptionalValue_hasValue = 0;
@@ -112,7 +112,6 @@ void HUDActionPointMeter_dtor(uint64_t *self)
   BSFixedString_dtor((uint64_t)(self + 0x7c));
   BSGFxShaderFXTarget_dtor((uint64_t)(self + 0x66));
   HUDMeterBase_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDActionPointMeter_dtor
 
@@ -319,17 +318,17 @@ void HUDActionPointMeter::OnBeginFlashingMeter()
 }   // namespace ns_HUDActionPointMeter_OnBeginFlashingMeter
 
 // @f4 0x140a03a20  game/interface/hud/HUDActionPointMeter.cpp:79
-struct ActionPointMeter;
+struct HUDActionPointMeter;
 struct ActionPointSource {
     void* owner;
     void* values;
 };
 
-extern ActionPointSource* BSTSingletonImplicit_ActorValue_QInstance(ActionPointMeter*);
+extern ActionPointSource* BSTSingletonImplicit_ActorValue_QInstance(HUDActionPointMeter*);
 extern float HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(void* values);
-extern void HUDMeter_SetPercent(ActionPointMeter*, bool);
+extern void HUDMeter_SetPercent(HUDActionPointMeter*, bool);
 
-void HUDActionPointMeter_SetPercent(ActionPointMeter* meter, bool forceVisible)
+void HUDActionPointMeter_SetPercent(HUDActionPointMeter* meter, bool forceVisible)
 {
     bool shouldShowMeter = forceVisible || !(HUDMenuUtils_CalculatePercentRelativeToAdjustedMaximumValue(BSTSingletonImplicit_ActorValue_QInstance(meter)->values) >= 100.0f);
     HUDMeter_SetPercent(meter, shouldShowMeter);
@@ -594,16 +593,18 @@ int32_t Find_BSTEventSink_ShowingWideSubtitleEvent(const PointerArray* arArray, 
 namespace ns_BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, aArg1);
@@ -615,16 +616,18 @@ void BSTSingletonSDM_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, aArg1);
@@ -636,16 +639,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyA
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, aArg1);
@@ -657,16 +662,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_ShowingWideSubtitleEvent(LazyArgumen
 namespace ns_BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent) {
         BSTSingletonSDMBase_pinstanceS_MeleeAttackJustReleasedEvent = BSTGlobalEvent_EventSource_MeleeAttackJustReleasedEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_MeleeAttackJustReleasedEvent, aArg1);
@@ -678,16 +685,18 @@ void BSTSingletonSDMBase_InitSDM_MeleeAttackJustReleasedEvent(LazyArgument* aArg
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ctor_ShowingWideSubtitleEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ShowingWideSubtitleEvent, aArg1);
@@ -698,16 +707,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_ShowingWideSubtitleEvent(L
 // @f4 0x140a04050  bscore/bstsingleton.h:111
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(LazyArgument* argument)
+void BSTSingletonSDMBase_InitSDM_EventSource_ShowingWideSubtitleEvent(BSTGlobalEvent::KillSDMEventSource* argument)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_ShowingWideSubtitleEvent = BSTGlobalEvent_EventSource_ShowingWideSubtitleEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_ShowingWideSubtitleEvent, argument);
@@ -1178,17 +1189,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1196,7 +1206,6 @@ void BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor(BSTArray_HUDModeType* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_HUDModeType_BSTArrayHeapAllocator_dtor
 
@@ -1523,15 +1532,13 @@ void HUDComponentBase_dtor(HUDComponentBase* apArg1)
         void* value6 = sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            void* cur = value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }
@@ -1606,17 +1613,16 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void HUDModes_dtor(HUDModes* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->ValidHUDModesA.pBuffer);
   if (value1 != 0) {
     if (self->ValidHUDModesA.iSize != 0) {
       value2 = (uint64_t)self->ValidHUDModesA.iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 8;
-        value2 = value2 - 1;
+        value1 += 8;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1624,7 +1630,6 @@ void HUDModes_dtor(HUDModes* self)
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_HUDModes_dtor
 
@@ -2504,13 +2509,13 @@ template void BSTArray<BSTEventSink<ShowingWideSubtitleEvent>*, BSTArrayHeapAllo
 
 // @f4 0x140a066b0  game/interface/hud/HUDMeterBase.h:61
 // src: reasoned name. An object with a uint8_t field at +0x32c.
-struct FieldHolder_u8_32c {
+struct HUDMeter {
     char unk00[0x32c];
     uint8_t bForceVisible;  // 32c
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void HUDMeter_SetForceVisible(FieldHolder_u8_32c* holder, uint8_t value)
+void HUDMeter_SetForceVisible(HUDMeter* holder, uint8_t value)
 {
     holder->bForceVisible = value;
 }
@@ -2629,7 +2634,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDActionPointMeter()
 // @f4 0x142bc7db0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

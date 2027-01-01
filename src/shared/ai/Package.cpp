@@ -410,8 +410,7 @@ void TESForm_dtor(TESPackage*);
 void TESPackage_dtor(TESPackage* apThis)
 {
 	apThis->pVtable = TESPackage_vftable;
-	TESDataHandler* v0;
-	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	TESDataHandler* dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData)
 	{
 	++apThis->uiRefCount;
@@ -420,12 +419,12 @@ void TESPackage_dtor(TESPackage* apThis)
 	ProcessLists_NullOutActorsPackage(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis);
 	}
 	--apThis->uiRefCount;
-	v0 = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
+	dataHandler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 	}
-	unsigned char u142 = TESDataHandler_IsFormIDCreated(v0, apThis->iFormID);
-	if ((unsigned char)u142)
+	unsigned char u142 = TESDataHandler_IsFormIDCreated(dataHandler, apThis->iFormID);
+	if (u142)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffff7ff;
+	apThis->PackData_iPackFlags &= 0xfffff7ff;
 	}
 	TESPackage_ClearData(apThis);
 	PackageEventAction_dtor(&apThis->OnChange);
@@ -1011,25 +1010,23 @@ extern float real_3f800000;
 
 float TESPackage_GetDialogueFOV(layout::TESPackage* self)
 {
-    const uint8_t value1 = self->PackData.cPackType;
+    const uint8_t packType = self->PackData.cPackType;
     const float value2 = real_3f800000;
-    if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 15) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(packType)) == 15) {
         const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);
         if (value3 == 0) {
             return value2;
         }
-        const float value4 = *reinterpret_cast<const float*>(value3 + 0x8);
-        return value4;
+        return *reinterpret_cast<const float*>(value3 + 0x8);
     }
-    if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0x1c) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(packType)) != 0x1c) {
         return value2;
     }
     const uint64_t value3 = reinterpret_cast<uint64_t>(self->pPackData);
     if (value3 == 0) {
         return value2;
     }
-    const float value4 = *reinterpret_cast<const float*>(value3 + 0x8);
-    return value4;
+    return *reinterpret_cast<const float*>(value3 + 0x8);
 }
 
 // @f4 0x140718090  shared/ai/Package.cpp:1231
@@ -5737,16 +5734,16 @@ unsigned char TESDataHandler_IsFormIDCreated(unsigned __int64, unsigned int);
 void TESPackage_Revert(TESPackage* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
 	unsigned char u142 = TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, apThis->iFormID);
-	if (!(unsigned char)u142)
+	if (!u142)
 	{
-	if ((apLoadGameBuffer->iOldChangeFlags & 0x80000000))
+	if (apLoadGameBuffer->iOldChangeFlags & 0x80000000)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xffff7fff;
+	apThis->PackData_iPackFlags &= 0xffff7fff;
 	}
 	unsigned int v0 = apLoadGameBuffer->iOldChangeFlags >> 0x1e;
-	if (((unsigned char)(v0) & 1))
+	if ((unsigned char)(v0) & 1)
 	{
-	apThis->PackData_iPackFlags = apThis->PackData_iPackFlags & 0xfffeffff;
+	apThis->PackData_iPackFlags &= 0xfffeffff;
 	}
 	}
 }
@@ -6209,30 +6206,30 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
         ploc = pPackLoc;
     if (ploc) {
         float fRadius = (float)ploc->GetRadius();
-        int iRadius = ploc->GetRadius();
-        if (!iRadius) {
+        int iradius = ploc->GetRadius();
+        if (!iradius) {
             TESObjectREFR* pRef = ploc->GetRunningPackageLocReference(apMobileObject);
             if (pRef) {
                 Actor* pact = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                 if (pRef->IsFurniture())
-                    iRadius = 10;
+                    iradius = 10;
                 else if (pact) {
                     if (pact->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING)
-                        iRadius = 90;
+                        iradius = 90;
                     else
-                        iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
+                        iradius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
                 } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker)
-                    iRadius = 20;
+                    iradius = 20;
                 else
-                    iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
-                if (iRadius < 0)
-                    iRadius = 0;
+                    iradius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
+                if (iradius < 0)
+                    iradius = 0;
             } else if (ploc->GetLocType() == PLT_EDITORLOC) {
-                iRadius = 10;
+                iradius = 10;
             }
         }
-        if (iRadius)
-            fRadius = (float)iRadius;
+        if (iradius)
+            fRadius = (float)iradius;
         else
             fRadius = 100.0f;
         return fRadius;
@@ -6506,31 +6503,31 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
     Actor* apActor = apMobileObject->cFormType == ACHR_ID ? apMobileObject : 0;
     NiPointer<TESObjectREFR> sptargref = GetRefFromHandle(apMobileObject->GetCurrentTarget());
     NiPointer<TESObjectREFR> spref = sptargref;
-    int iRadius = 0;
+    int iradius = 0;
     if (spref.m_pObject) {
         if (spref.m_pObject->IsFurniture()) {
-            iRadius = 10;
+            iradius = 10;
         } else if (spref.m_pObject->pObjectReference->IsHeadingMarker() || spref.m_pObject->pObjectReference == pXMarker) {
-            iRadius = 20;
+            iradius = 20;
         } else {
             TESPackage* pedipack = apActor->pExtraList->GetPackageExtra();
             if (PackData.cPackType == PTYPE_IN_GAME_DIALOGUE && pedipack && pedipack->pPackTarg)
-                iRadius = pedipack->pPackTarg->GetTargValue();
+                iradius = pedipack->pPackTarg->GetTargValue();
             else if (pPackTarg && ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
-                iRadius = pPackTarg->GetTargValue();
-            if (!iRadius) {
+                iradius = pPackTarg->GetTargValue();
+            if (!iradius) {
                 Actor* pTargActor = spref.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
                 if (!pTargActor) {
-                    iRadius = (int)spref.m_pObject->TESObjectREFR_GetModelBoundSize();
+                    iradius = (int)spref.m_pObject->TESObjectREFR_GetModelBoundSize();
                     const int type = spref.m_pObject->pObjectReference->cFormType;
                     if (type != 0x1b && type != 0x1f && type != 0x24 && type != 0x25) {
                         float freach = apActor->GetReach();
-                        iRadius += (int)freach;
+                        iradius += (int)freach;
                         float fHeight = apActor->GetEyeLevel() + apActor->location.z - freach;
                         if (fHeight > spref.m_pObject->location.z) {
                             fHeight -= spref.m_pObject->location.z;
                             if (!(fHeight >= apMobileObject->GetBoundMax().z * 0.5f))
-                                iRadius += (int)(apMobileObject->GetBoundMax().z * 0.5f);
+                                iradius += (int)(apMobileObject->GetBoundMax().z * 0.5f);
                         }
                     }
                 }
@@ -6538,8 +6535,8 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
         }
     }
     float fRadius;
-    if (iRadius)
-        fRadius = (float)iRadius;
+    if (iradius)
+        fRadius = (float)iradius;
     else
         fRadius = 100.0f;
     if (spref.m_pObject)
@@ -6646,7 +6643,7 @@ uint32_t GetObjectbyPackObjTypeFunctor_operator_call(uint64_t arg1, uint64_t arI
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arItem);
     const uint64_t callResult1 = TESPackage_FormMatchesPackageObjectType(value2, value1);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arItem);
         *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value4;
         const uint64_t callResult2 = BGSInventoryItem_SumStackCounts(arItem);
@@ -6680,7 +6677,7 @@ int32_t Package_lambda_5246dfff_operator_call(void** owner)
 
 // @f4 0x14071ebd0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -6691,7 +6688,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int Package_lambda_7c768cf6_operator_call(void* self, Closable21e* apAlias)
+int Package_lambda_7c768cf6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -7554,10 +7551,10 @@ void TESPackage::SandboxSetAllowConversation(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffb;
+	PackData_iPackageSpecificFlags &= 0xfffb;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 4;
+	PackData_iPackageSpecificFlags |= 4;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowConversation
 
@@ -7576,10 +7573,10 @@ void TESPackage::SandboxSetAllowEating(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffe;
+	PackData_iPackageSpecificFlags &= 0xfffe;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 1;
+	PackData_iPackageSpecificFlags |= 1;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowEating
 
@@ -7598,10 +7595,10 @@ void TESPackage::SandboxSetAllowFurniture(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffef;
+	PackData_iPackageSpecificFlags &= 0xffef;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 0x10;
+	PackData_iPackageSpecificFlags |= 0x10;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowFurniture
 
@@ -7620,10 +7617,10 @@ void TESPackage::SandboxSetAllowIdleMarkers(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfff7;
+	PackData_iPackageSpecificFlags &= 0xfff7;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 8;
+	PackData_iPackageSpecificFlags |= 8;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowIdleMarkers
 
@@ -7642,10 +7639,10 @@ void TESPackage::SandboxSetAllowSleeping(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xfffd;
+	PackData_iPackageSpecificFlags &= 0xfffd;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 2;
+	PackData_iPackageSpecificFlags |= 2;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowSleeping
 
@@ -7664,10 +7661,10 @@ void TESPackage::SandboxSetAllowWandering(bool abVal)
 {
 	if ((unsigned char)abVal)
 	{
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags & 0xffdf;
+	PackData_iPackageSpecificFlags &= 0xffdf;
 	return;
 	}
-	PackData_iPackageSpecificFlags = PackData_iPackageSpecificFlags | 0x20;
+	PackData_iPackageSpecificFlags |= 0x20;
 }
 }   // namespace ns_TESPackage_SandboxSetAllowWandering
 
@@ -8705,7 +8702,7 @@ void init_bhkConvert_vHk2BSScaleSC_Package()
 // @f4 0x142bbc7b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8720,7 +8717,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbc810
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package()
 {
@@ -8729,7 +8726,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Package()
 
 // @f4 0x142bbc820
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Package()
 {
@@ -8738,7 +8735,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Packa
 
 // @f4 0x142bbc830
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package()
 {
@@ -8747,7 +8744,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Package()
 
 // @f4 0x142bbc840
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package()
 {
@@ -8756,7 +8753,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Package()
 
 // @f4 0x142bbc850
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 {
@@ -8764,7 +8761,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Package
 
 // @f4 0x142bbc860
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 {
@@ -8772,7 +8769,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Package()
 
 // @f4 0x142bbc870
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureDoneParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes;
 void BSFixedString_dtor(void *object);
@@ -8782,7 +8779,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureDoneParamTypes_Package
 
 // @f4 0x142bbc880
 namespace ns_atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSProcedureTyped<BGSProcedureBase,&kProcedureHoldPositionParamTypes>::ProcedureTypeName'
 
 extern char BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes;
 void BSFixedString_dtor(void *object);
@@ -8792,7 +8789,7 @@ void atexit_BGSProcedureTyped_ProcedureTypeName_kProcedureHoldPositionParamTypes
 
 // @f4 0x142bbc890
 namespace ns_atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureDoneExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeName;
 void BSFixedString_dtor(void *object);
@@ -8802,7 +8799,7 @@ void atexit_BGSTypedItem_BGSProcedureDoneExecState_IProcedureTreeExecState_TypeN
 
 // @f4 0x142bbc8a0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureHoldPositionExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState;
 void BSFixedString_dtor(void *object);
@@ -8812,7 +8809,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureHoldPositionExecState_Package() { 
 
 // @f4 0x142bbc8b0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeProcedure,BGSProcedureTreeConditionalItem>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeProcedure;
 void BSFixedString_dtor(void *object);
@@ -8822,7 +8819,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeProcedure_Package() { BSFixedS
 
 // @f4 0x142bbc8c0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandom,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -8832,7 +8829,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeRandom_BGSProcedureTreeBranch_TypeName_
 
 // @f4 0x142bbc8d0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeRandomExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState;
 void BSFixedString_dtor(void *object);
@@ -8842,7 +8839,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeRandomExecState_Package() { BS
 
 // @f4 0x142bbc8e0
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequence,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -8852,7 +8849,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeSequence_BGSProcedureTreeBranch_TypeNam
 
 // @f4 0x142bbc8f0
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSequenceExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState;
 void BSFixedString_dtor(void *object);
@@ -8862,7 +8859,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSequenceExecState_Package() { 
 
 // @f4 0x142bbc900
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneous,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous;
 void BSFixedString_dtor(void *object);
@@ -8872,7 +8869,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneous_Package() { BSFix
 
 // @f4 0x142bbc910
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeSimultaneousExecState,IProcedureTreeExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState;
 void BSFixedString_dtor(void *object);
@@ -8882,7 +8879,7 @@ void atexit_BGSTypedItem_TypeName_BGSProcedureTreeSimultaneousExecState_Package(
 
 // @f4 0x142bbc920
 namespace ns_atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStacked,BGSProcedureTreeBranch>::TypeName'
 
 extern char BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName;
 void BSFixedString_dtor(void *object);
@@ -8892,7 +8889,7 @@ void atexit_BGSTypedItem_BGSProcedureTreeStacked_BGSProcedureTreeBranch_TypeName
 
 // @f4 0x142bbc930
 namespace ns_atexit_BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState_Package {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSTypedItem<BGSProcedureTreeStackedExecState,BGSProcedureTreeOneChildExecState>::TypeName'
 
 extern char BGSTypedItem_TypeName_BGSProcedureTreeStackedExecState;
 void BSFixedString_dtor(void *object);

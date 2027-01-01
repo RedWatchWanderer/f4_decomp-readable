@@ -147,14 +147,19 @@ bool BSGraphics::Renderer::ReadStreamingTextureData(BSGraphics::Texture* apTextu
 
 // @f4 0x141d35c00  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:929
 namespace ns_BSGraphics_Renderer_Create3DTextureFrom2D_BSResourceNiBinaryStream {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned MemoryManager_Instance_uiinitFence;
 class ID3D11Device;
 extern ID3D11Device* BSGraphics_pDevice;
 
 // Callees.  // src: PDB 1.10.155
+void MemoryManager_UpdateInitState(void* a_buffer, unsigned* a_fence);
+void* MemoryManager_Allocate(void* a_buffer, unsigned __int64 a_size, unsigned int a_align, bool a_clear);
 void* MemoryManager_Instance();
 void* MemoryManager_GetThreadScrapHeap(void* a_manager);
 void* ScrapHeap_Allocate(void* a_heap, unsigned __int64 a_size, unsigned int a_align);
 void ScrapHeap_Deallocate(void* a_heap, void* a_memory);
+void MemoryManager_Deallocate(void* a_buffer, void* a_memory, bool a_clear);
 void* BSGraphics_ResourceCache_BSGraphics_Texture_Get(void* a_cache);
 void BSGraphics_GetSurfaceInfo(unsigned int a_width, unsigned int a_height, int a_format, unsigned int* a_slicePitch, unsigned int* a_pitch);
 
@@ -307,16 +312,18 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
     Texture* pbsgtex = nullptr;
     if (uiTotalSize != 0)
     {
-        void* data = MemoryManager::Instance().Allocate(uiTotalSize, 0, false);
-        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(data, uiTotalSize);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        void* pbuffer = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiTotalSize, 0, false);
+        arStream.m_uiAbsoluteCurrentPos += arStream.DoRead(pbuffer, uiTotalSize);
 
-        unsigned int flags = *(unsigned int*)((char*)data + 0x50);
-        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)data + 0x54) == 0x30315844;
+        unsigned int flags = *(unsigned int*)((char*)pbuffer + 0x50);
+        bool dxt = (flags & 4) != 0 && *(unsigned int*)((char*)pbuffer + 0x54) == 0x30315844;
 
         if ((flags & 0x40) != 0 &&
-            *(unsigned int*)((char*)data + 0x58) == 24 &&
-            *(unsigned int*)((char*)data + 0x10) == 256 &&
-            *(unsigned int*)((char*)data + 0xc) == 16)
+            *(unsigned int*)((char*)pbuffer + 0x58) == 24 &&
+            *(unsigned int*)((char*)pbuffer + 0x10) == 256 &&
+            *(unsigned int*)((char*)pbuffer + 0xc) == 16)
         {
             desc.Depth = 16;
             desc.Width = 16;
@@ -333,7 +340,7 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             void* scratch = ScrapHeap_Allocate(heap, 0x4000, 8);
 
             unsigned int offset = 0x80 + (dxt ? 0x14 : 0);
-            unsigned char* src = (unsigned char*)data + offset;
+            unsigned char* src = (unsigned char*)pbuffer + offset;
             unsigned char* dstBase = (unsigned char*)scratch;
             for (__int64 layer = 16; layer != 0; --layer)
             {
@@ -389,14 +396,18 @@ BSGraphics::Texture* BSGraphics::Renderer::Create3DTextureFrom2D(BSResourceNiBin
             pbsgtex->pTexture2D = (void*)nil;
             pbsgtex->uiMinLOD = (unsigned char)nil;
             device = (D3DDevice*)BSGraphics_pDevice;
-            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, (void**)&pbsgtex->pSRView);
+            device->vtbl->CreateShaderResourceView(device, pD3DTex3D, &SRVDesc, &pbsgtex->pSRView);
             ((Unknown*)pD3DTex3D)->vtbl->Release(pD3DTex3D);
 
-            void* heap2 = MemoryManager::Instance().GetThreadScrapHeap();
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            void* heap2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
             ScrapHeap_Deallocate(heap2, scratch);
         }
 
-        MemoryManager::Instance().Deallocate(data, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pbuffer, false);
     }
     return pbsgtex;
 }
@@ -533,10 +544,10 @@ void BSGraphics::Renderer::LoadUpgradeTextureDataFromStream(BSGraphics::Texture*
     apStream->GetBufferInfo(kfileinfo);
 
     unsigned int uiSize = static_cast<unsigned int>(kfileinfo.uiTotalSize);
-    char* pBuffer = new char[uiSize];
-    apStream->Read(pBuffer, uiSize);
+    char* pbuffer = new char[uiSize];
+    apStream->Read(pbuffer, uiSize);
 
-    const DdsHeader* pHeader = reinterpret_cast<const DdsHeader*>(pBuffer);
+    const DdsHeader* pHeader = reinterpret_cast<const DdsHeader*>(pbuffer);
     unsigned int uiPixelFormatFlags = pHeader->ddspf.dwFlags;
     bool bIsDX10 = ((uiPixelFormatFlags & 4) != 0 && pHeader->ddspf.dwFourCC == 0x30315844);
     if ((uiPixelFormatFlags & 4) != 0 && pHeader->ddspf.dwFourCC == 0x30315844)
@@ -545,11 +556,11 @@ void BSGraphics::Renderer::LoadUpgradeTextureDataFromStream(BSGraphics::Texture*
     unsigned int uiHeaderOffset = 0x80 + (bIsDX10 ? 0x14 : 0);
     BSGraphics::LoadTextureData(
         apTexture,
-        pBuffer + uiHeaderOffset,
+        pbuffer + uiHeaderOffset,
         uiSize - uiHeaderOffset,
         static_cast<unsigned int>(apTexture->usDesiredDegradeLevel));
 
-    delete[] pBuffer;
+    delete[] pbuffer;
 }
 }   // namespace ns_BSGraphics_Renderer_LoadUpgradeTextureDataFromStream
 
@@ -909,13 +920,11 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 3:
     case 4:
         return 128;
-
     case 5:
     case 6:
     case 7:
     case 8:
         return 96;
-
     case 9:
     case 10:
     case 11:
@@ -931,7 +940,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 21:
     case 22:
         return 64;
-
     case 23:
     case 24:
     case 25:
@@ -968,7 +976,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 92:
     case 93:
         return 32;
-
     case 48:
     case 49:
     case 50:
@@ -984,7 +991,6 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 85:
     case 86:
         return 16;
-
     case 60:
     case 61:
     case 62:
@@ -1007,10 +1013,8 @@ size_t BSGraphics_BitsPerPixel(int format)
     case 98:
     case 99:
         return 8;
-
     case 66:
         return 1;
-
     case 70:
     case 71:
     case 72:
@@ -1086,15 +1090,17 @@ void GetMipSizes(unsigned int* apOutSizes, TextureHeader const& aHeader)
 }   // namespace ns_BSGraphics_GetMipSizes
 
 // @f4 0x141d36800  bsgraphics/win32/BSGraphicsRenderer_Resources.cpp:317
-struct BSGraphics_GetChunkSizes_Entry
+namespace BSTextureStreamer {
+struct ChunkDesc
 {
     uint8_t  unk00[0xc];
     uint32_t uiUncompressedSize; // 0x0c
     uint8_t  unk10[8];
 };
+}
 
 // Reasoned: gathers the value of each entry.
-void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSGraphics_GetChunkSizes_Entry* apSrcA, uint32_t auiChunkCount)
+void BSGraphics_GetChunkSizes(uint32_t* apuiOutSizes, const BSTextureStreamer::ChunkDesc* apSrcA, uint32_t auiChunkCount)
 {
     for (uint32_t i = 0; i < auiChunkCount; ++i)
         apuiOutSizes[i] = apSrcA[i].uiUncompressedSize;
@@ -1790,7 +1796,6 @@ void LoadTextureData(Texture *apTexture, const char *apData,
   BSGraphics_FillInitData(apTexture->Header, auiFirstMip, apData + uioffset,
                 auiDataSize - uioffset, srd);
   if (BSGraphics_gState_ImmediateTextureLoads) {
-    ID3D11Texture2D *pnewtex;
     ID3D11ShaderResourceView *pnewsrv;
     desc.Width = apTexture->Header.width >> auiFirstMip;
     desc.Height = apTexture->Header.height >> auiFirstMip;
@@ -1803,7 +1808,7 @@ void LoadTextureData(Texture *apTexture, const char *apData,
     desc.BindFlags = D3D11_BIND_SHADER_RESOURCE;
     desc.CPUAccessFlags = 0;
     desc.MiscFlags = (apTexture->Header.flags & 1) ? D3D11_RESOURCE_MISC_TEXTURECUBE : 0;
-    pnewtex = 0;
+    ID3D11Texture2D *pnewtex = 0;
     BSGraphics_pDevice->methods->CreateTexture2D(BSGraphics_pDevice, &desc, srd, &pnewtex);
     if (pnewtex) {
       BSGraphics_RegisterD3DTexture(pnewtex);

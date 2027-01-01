@@ -83,13 +83,13 @@ Link* ActorPackageLoadFormBuffer_ctor_ActorPackageData(Link* self, void* apBuffe
 
 // @f4 0x140e22b90  game/ai/ActorPackageData.cpp:98
 // Private stand-in (Q5 debt): a two-pointer record.
-struct PairB220 {
+struct ActorPackageLoadFormBuffer {
     void* pBuffer;
     void* pPackage;
 };
 
 // Initializes the record from the two arguments and returns it.
-PairB220* ActorPackageLoadFormBuffer_ctor_TESPackage(PairB220* self, void* apBuffer, void* apPackage)
+ActorPackageLoadFormBuffer* ActorPackageLoadFormBuffer_ctor_TESPackage(ActorPackageLoadFormBuffer* self, void* apBuffer, void* apPackage)
 {
     self->pBuffer = apBuffer;
     self->pPackage = apPackage;
@@ -298,7 +298,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142bdf240
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackageData()
 {
@@ -307,7 +307,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorPackag
 
 // @f4 0x142bdf250
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorPackageData()
 {

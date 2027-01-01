@@ -44,6 +44,8 @@
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
 
+class IMovementParameters;
+
 // @f4 0x1424c1f50  bspathfinding/BSPathingRequest.cpp:140
 namespace ns_BSPathingRequest_ctor {
 extern const NiPoint3 NiPoint3_ZERO;
@@ -267,15 +269,13 @@ BSPathingRequest::~BSPathingRequest()
         void* value7 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
                 cur = (uint8_t*)cur + 0x38;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value7 = cur;
         }
@@ -287,19 +287,19 @@ BSPathingRequest::~BSPathingRequest()
     BSTArrayHeapAllocator_dtor(sub);
     if (this->spDefaultParameters_pPtr != 0)
     {
-        IMovementParameters* value12 = this->spDefaultParameters_pPtr;
+        IMovementParameters* defaultParameters = this->spDefaultParameters_pPtr;
         if (_InterlockedDecrement((long*)&this->spDefaultParameters_pPtr->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            defaultParameters->vf0(1);
         }
     }
     MovementActorAvoidanceParameters_dtor(&this->me0);
     if (this->ActorAttributes_spLockData_pPtr != 0)
     {
-        BSPathingLockData* value15 = this->ActorAttributes_spLockData_pPtr;
+        BSPathingLockData* lockData = this->ActorAttributes_spLockData_pPtr;
         if (_InterlockedDecrement((long*)&this->ActorAttributes_spLockData_pPtr->uiRefCount) == 0)
         {
-            value15->vf0(1);
+            lockData->vf0(1);
         }
     }
     if (this->Restrictions_spAvoidNodeArray_m_pObject != 0)
@@ -880,7 +880,7 @@ void BSPathingRequest::BSPathingRequest_SetActorLockData(const NiPointer<NiRefOb
 
 // @f4 0x1424c28a0  bspathfinding/BSPathingRequest.cpp:294
 struct Obj { char m_pad[1]; };
-Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self + 0xe0); }
+Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return self + 0xe0; }
 
 // @f4 0x1424c28b0  bspathfinding/BSPathingRequest.cpp:301
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
@@ -938,7 +938,6 @@ void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
   reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
   reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
-  return;
 }
 
 // @f4 0x1424c29d0  bspathfinding/BSPathingRequest.cpp:361
@@ -1477,9 +1476,8 @@ Factory* AutoRegisterPathing_ctor_BSPathingRequest(Factory* factory, uint32_t ai
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingRequest_BSTSmartPointerPathingFactoryManager;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -2084,11 +2082,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*);
+void BSTScatterTableBase_GetAtImpl_IMovementParameters(void*, const unsigned int&, const IBSTCreator<IMovementParameters>*&);
 
-void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1)
+void BSTHashMapBase_GetAt_IMovementParameters(Object* apArg1, const unsigned int& aKey, const IBSTCreator<IMovementParameters>*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_IMovementParameters(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_IMovementParameters
 
@@ -2431,7 +2429,7 @@ public:
 
 Iter NodeArray::BSTArray_BSPathingAvoidNode_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(Node));
     if (size == 1) {
         if (data) size = 0;
     } else {
@@ -2677,7 +2675,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingRequest()
 
 // @f4 0x142c021a0
 namespace ns_atexit_autoRegisterBSPathingRequest {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingRequest'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterBSPathingRequest;
@@ -2689,7 +2687,7 @@ void atexit_autoRegisterBSPathingRequest()
 }   // namespace ns_atexit_autoRegisterBSPathingRequest
 
 // @f4 0x142c021b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<NullPathBuilderTracker>::QInstance::instance'
 
 extern char BSTSingletonImplicit_NullPathBuilderTracker_QInstance_instance;
 void NullPathBuilderTracker_dtor(void *object);

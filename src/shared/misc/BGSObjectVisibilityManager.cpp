@@ -1454,46 +1454,35 @@ uint64_t BSTTuple_CombatMathUtilities_Box_float_operator_assign(uint64_t self, u
     if (arOtherPair == self) {
         return self;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arOtherPair);
-    *reinterpret_cast<uint32_t*>(self) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x10);
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arOtherPair);
     const float value4 = *reinterpret_cast<const float*>(arOtherPair + 0x1c);
     const float value5 = *reinterpret_cast<const float*>(arOtherPair + 0x18);
     const float value6 = *reinterpret_cast<const float*>(arOtherPair + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value3;
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x10);
     *reinterpret_cast<float*>(self + 0x14) = value6;
     *reinterpret_cast<float*>(self + 0x18) = value5;
     *reinterpret_cast<float*>(self + 0x1c) = value4;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x20);
     const float value12 = *reinterpret_cast<const float*>(arOtherPair + 0x24);
     const float value13 = *reinterpret_cast<const float*>(arOtherPair + 0x28);
     const float value14 = *reinterpret_cast<const float*>(arOtherPair + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x20);
     *reinterpret_cast<float*>(self + 0x24) = value12;
     *reinterpret_cast<float*>(self + 0x28) = value13;
     *reinterpret_cast<float*>(self + 0x2c) = value14;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x30);
     const float value20 = *reinterpret_cast<const float*>(arOtherPair + 0x34);
     const float value21 = *reinterpret_cast<const float*>(arOtherPair + 0x38);
     const float value22 = *reinterpret_cast<const float*>(arOtherPair + 0x3c);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value19;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x30);
     *reinterpret_cast<float*>(self + 0x34) = value20;
     *reinterpret_cast<float*>(self + 0x38) = value21;
     *reinterpret_cast<float*>(self + 0x3c) = value22;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x40);
-    *reinterpret_cast<uint32_t*>(self + 0x40) = value27;
-    const uint32_t value29 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x44);
-    *reinterpret_cast<uint32_t*>(self + 0x44) = value29;
-    const uint32_t value31 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x48);
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value31;
-    const uint32_t value33 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x4c);
-    *reinterpret_cast<uint32_t*>(self + 0x4c) = value33;
-    const uint32_t value35 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x50);
-    *reinterpret_cast<uint32_t*>(self + 0x50) = value35;
-    const uint32_t value37 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x54);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value37;
-    const uint32_t value39 = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x60);
-    *reinterpret_cast<uint32_t*>(self + 0x60) = value39;
+    *reinterpret_cast<uint32_t*>(self + 0x40) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x40);
+    *reinterpret_cast<uint32_t*>(self + 0x44) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x44);
+    *reinterpret_cast<uint32_t*>(self + 0x48) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x48);
+    *reinterpret_cast<uint32_t*>(self + 0x4c) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x4c);
+    *reinterpret_cast<uint32_t*>(self + 0x50) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x50);
+    *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x54);
+    *reinterpret_cast<uint32_t*>(self + 0x60) = *reinterpret_cast<const uint32_t*>(arOtherPair + 0x60);
     return self;
 }
 
@@ -1552,14 +1541,10 @@ struct Entry
 
 Object* CombatMathUtilities_Box_operator_assign(Object* object, Entry* entry)
 {
-    float amount;
-    float scale;
-    float factor;
-
     object->unknown000 = entry->unknown000;
-    amount = entry->unknown01c;
-    scale = entry->unknown018;
-    factor = entry->unknown014;
+    float amount = entry->unknown01c;
+    float scale = entry->unknown018;
+    float factor = entry->unknown014;
     object->unknown010 = entry->unknown010;
     object->unknown014 = factor;
     object->unknown018 = scale;
@@ -1796,31 +1781,17 @@ void* Allocate144ByteEntries(void*, uint32_t auiCount)
 
 // @f4 0x1401bad90  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_BGSObjectVisibilityManager(uint32_t *apEntry,uint64_t apNext,uint32_t *aKey,uint32_t *aValue)
-
 {
-
-  if (apEntry != (uint32_t *)0x0) {
-
+  if (apEntry != nullptr) {
     *apEntry = *aKey;
-
     apEntry[1] = *aValue;
-
     apEntry[2] = aValue[1];
-
     apEntry[3] = aValue[2];
-
     apEntry[4] = aValue[3];
-
     apEntry[5] = aValue[4];
-
     apEntry[6] = aValue[5];
-
     *(uint64_t *)(apEntry + 8) = apNext;
-
   }
-
-  return;
-
 }
 
 // @f4 0x1401badd0  bscore/BSTScatterTable.h:209
@@ -1854,7 +1825,6 @@ void BSTScatterTableKernel_ConstructEntry_CombatMathUtilities(uint64_t apEntry, 
     *reinterpret_cast<uint32_t*>(apEntry + 0x64) = value22;
     const uint32_t value24 = *reinterpret_cast<const uint32_t*>(aValue + 0x60);
     *reinterpret_cast<uint32_t*>(apEntry + 0x70) = value24;
-    return;
 }
 
 // @f4 0x1401bae40  bscore/BSTScatterTable.h:1666
@@ -1998,10 +1968,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;
@@ -2215,7 +2185,7 @@ void BSTScatterTableKernel_InitializeTable_BGSObjectVisibilityManager(BSTScatter
         do
         {
             cur2->m0 = 0;
-            uisize = uisize - 1;
+            --uisize;
             cur2 = (Object3*)((uint8_t*)cur2 + 0x28);
         } while ((uisize) != 0);
     }

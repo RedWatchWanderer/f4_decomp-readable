@@ -81,15 +81,15 @@ struct Quaternion {
 
 Quaternion RandomQRotation() {
     float s = BSRandom::Float0To1();
-    float s0 = sqrtf(s);
+    float s2 = sqrtf(s);
     float s1 = sqrtf(1.0f - s);
     float theta1 = BSRandom::FloatTwoPi();
     float theta2 = BSRandom::FloatTwoPi();
     Quaternion q;
-    q.w = cosf(theta2) * s0;
+    q.w = cosf(theta2) * s2;
     q.x = sinf(theta1) * s1;
     q.y = cosf(theta1) * s1;
-    q.z = sinf(theta2) * s0;
+    q.z = sinf(theta2) * s2;
     return q;
 }
 
@@ -293,19 +293,19 @@ bool PointSet::BSTScatterTableKernel_GetAt_NiPoint3_NoOpPreviousValueFunctor(Poi
 }
 
 // @f4 0x14027f400  gamebryo/corelibs/nimain/NiQuaternion.inl:231
-struct Quat
+struct NiQuaternion
 {
     float m_fW, m_fX, m_fY, m_fZ;
 };
 
-void NiQuaternion_Normalize(Quat* q)
+void NiQuaternion_Normalize(NiQuaternion* q)
 {
     float len = sqrtf(q->m_fW * q->m_fW + q->m_fX * q->m_fX + q->m_fY * q->m_fY + q->m_fZ * q->m_fZ);
-    float inv = 1.0f / len;
-    q->m_fW = q->m_fW * inv;
-    q->m_fX = q->m_fX * inv;
-    q->m_fY = q->m_fY * inv;
-    q->m_fZ = q->m_fZ * inv;
+    float fInvLength = 1.0f / len;
+    q->m_fW *= fInvLength;
+    q->m_fX *= fInvLength;
+    q->m_fY *= fInvLength;
+    q->m_fZ *= fInvLength;
 }
 
 // @f4 0x14027f540  bscore/BSTScatterTable.h:1138

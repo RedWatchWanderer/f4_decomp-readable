@@ -7,11 +7,14 @@ template<class T0, class T1> struct BSTTuple
     BSTTuple() {}
     BSTTuple(const T0& arFirst, const T1& arSecond) : First(arFirst), Second(arSecond) {}
     BSTTuple(const BSTTuple& arOther) : First(arOther.First), Second(arOther.Second) {}
-    BSTTuple& operator=(const BSTTuple& arOther)
+    BSTTuple& operator=(const BSTTuple& arOther) { Set(arOther); return *this; }
+    void Set(const BSTTuple& arOther)
     {
-        First = arOther.First;
-        Second = arOther.Second;
-        return *this;
+        if (this != &arOther)
+        {
+            First = arOther.First;
+            Second = arOther.Second;
+        }
     }
 
     T0 First;

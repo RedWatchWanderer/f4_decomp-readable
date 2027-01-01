@@ -139,12 +139,12 @@ uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, uint8_t* kExtent, uint8_t* kCenter
     *(uint32_t*)(self + 0x14) = *(uint32_t*)(kXAvis);
     *(uint32_t*)(self + 0x18) = *(uint32_t*)(kXAvis + 0x4);
     *(uint32_t*)(self + 0x1c) = *(uint32_t*)(kXAvis + 0x8);
-    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis);
-    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x4);
-    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)(uint8_t*)kYAvis + 0x8);
-    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis);
-    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x4);
-    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)(uint8_t*)kZAxis + 0x8);
+    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)kYAvis);
+    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)kYAvis + 0x4);
+    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)kYAvis + 0x8);
+    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)kZAxis);
+    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)kZAxis + 0x4);
+    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)kZAxis + 0x8);
     return (uint64_t)self;
 }
 }   // namespace ns_NiBoxBV_ctor_NiPoint3
@@ -575,8 +575,7 @@ NiSegment* NiSegment_ctor(NiSegment* apThis)
 	apThis->m_kOrigin_y = NiPoint3_ZERO_y;
 	apThis->m_kOrigin_z = NiPoint3_ZERO_z;
 	apThis->m_kDirection_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->m_kDirection_y = v0;
+	apThis->m_kDirection_y = NiPoint3_ZERO_y;
 	apThis->m_kDirection_z = NiPoint3_ZERO_z;
 	return apThis;
 }
@@ -613,7 +612,6 @@ void NiIntersector_dtor();
 void NiBoxCapsuleIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 
 // @f4 0x141bec620
@@ -623,7 +621,6 @@ void NiIntersector_dtor();
 void NiBoxSphereIntersector_dtor(void)
 {
     NiIntersector_dtor();
-    return;
 }
 }   // namespace ns_NiBoxSphereIntersector_dtor
 

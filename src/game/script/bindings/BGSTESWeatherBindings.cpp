@@ -2156,14 +2156,14 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
     ScriptObject* object = 0;
-    bool valid = akVar->IsObject();
-    if (valid)
+    bool bisObj = akVar->IsObject();
+    if (bisObj)
     {
         object = akVar->BSScript_Variable_AsObjectReference().object;
         if (!object)
-            valid = false;
+            bisObj = false;
     }
-    if (valid && BSScript_Object_pHandlePolicy->HandleIsType(0x39, object->BSScript_Object_GetHandle()))
+    if (bisObj && BSScript_Object_pHandlePolicy->HandleIsType(0x39, object->BSScript_Object_GetHandle()))
         return true;
     return false;
 }
@@ -2258,7 +2258,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings(
 // @f4 0x142bfb1f0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2273,7 +2273,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bfb270
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);
@@ -2283,7 +2283,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESWeatherBindings() { BSFixe
 
 // @f4 0x142bfb280
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);
@@ -2293,7 +2293,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESWeatherBindings() { BSFixe
 
 // @f4 0x142bfb290
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);
@@ -2302,7 +2302,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESWeatherBindings
 
 // @f4 0x142bfb2a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);
@@ -2311,7 +2311,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESWeatherBindings() { BSFixedS
 
 // @f4 0x142bfb2b0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESWeatherBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESWeatherBindings;
 void BSFixedString_dtor(void *object);

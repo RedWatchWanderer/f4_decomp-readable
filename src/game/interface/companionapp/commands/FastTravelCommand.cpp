@@ -98,6 +98,7 @@ void FastTravelCommand_Init(FastTravelCommand* record, void* arParams)
 namespace ns_FastTravelCommand_DoValidate {
 class BSString;
 class FastTravelCommand;
+class MemoryManager;
 namespace SendHUDMessage { void ShowHUDMessage(char const *, char const *, bool, bool); }
 namespace nsPipboyMenu { bool CheckHardcoreFastTravel(unsigned int); }
 class BSString {
@@ -108,8 +109,18 @@ class FastTravelCommand {
 public:
     virtual PipboyCommandResult const * DoValidate() const;
 };
+class MemoryManager {
+    friend class FastTravelCommand;
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+    void Deallocate(void *, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
 extern uint8_t * sNoFastTravelSurvivalMode_uValue_str;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * pPlayer;
 
 uint64_t FastTravelCommandResult_ctor(uint8_t *, uint32_t, bool, bool, uint8_t *);
@@ -120,16 +131,13 @@ bool PlayerCharacter_CanFastTravel(uint8_t *, uint32_t, uint8_t *);
 PipboyCommandResult const * FastTravelCommand::DoValidate() const
 {
     uint8_t *self = (uint8_t *)this;
-    bool bcanFastTravel;
-    uint8_t *this_00;
-    uint8_t *v2;
     char *v3;
     struct { char *f0; uint32_t f1; } fastTravelFailureMessage;
 
-    v2 = (uint8_t *)0x0;
-    fastTravelFailureMessage.f0 = (char *)0x0;
+    uint8_t *v2 = nullptr;
+    fastTravelFailureMessage.f0 = nullptr;
     fastTravelFailureMessage.f1 = 0;
-    bcanFastTravel = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
+    bool bcanFastTravel = nsPipboyMenu::CheckHardcoreFastTravel(*(uint32_t *)(self + 0x28));
     if (!bcanFastTravel) {
         ((BSString *)((uint8_t *)&fastTravelFailureMessage.f0))->Set((char const *)((char *)(sNoFastTravelSurvivalMode_uValue_str)), 0);
     }
@@ -138,18 +146,24 @@ PipboyCommandResult const * FastTravelCommand::DoValidate() const
         if (bcanFastTravel) goto LAB;
     }
     v3 = "";
-    if (fastTravelFailureMessage.f0 != (char *)0x0) {
+    if (fastTravelFailureMessage.f0 != nullptr) {
         v3 = fastTravelFailureMessage.f0;
     }
     SendHUDMessage::ShowHUDMessage((char const *)(v3), (char const *)((char *)0x0), true, true);
 LAB:
-    this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x28, 0, false)));
-    if (this_00 != (uint8_t *)0x0) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    uint8_t *this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+    if (this_00 != nullptr) {
         v2 = (uint8_t *) FastTravelCommandResult_ctor (this_00,*(uint32_t *)(self + 8),bcanFastTravel,bcanFastTravel, (uint8_t *)&fastTravelFailureMessage.f0);
     }
     v3 = fastTravelFailureMessage.f0;
-    if (fastTravelFailureMessage.f0 != (char *)0x0) {
-        MemoryManager::Instance().Deallocate((void *)((uint8_t *)(v3)), false);
+    if (fastTravelFailureMessage.f0 != nullptr) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+        }
+        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v3)), false);
     }
     return (PipboyCommandResult const *)(v2);
 }
@@ -456,7 +470,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_FastTravelCommand()
 
 // @f4 0x142a760c0  bshavok/bhkconvert.h:61
 // Fills a three-float global (x, y, z) with one value from another global.
-// src: reasoned name unknown; kept as the placeholder.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name: a placeholder.
 
 extern float fBS2HkScaleSC_FastTravelCommand;
 extern float vBS2HkScaleSC_FastTravelCommand;
@@ -510,7 +524,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Fas
 
 // @f4 0x142bc7370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand()
 {
@@ -518,7 +532,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelC
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FastTravelCommand
 
 // @f4 0x142bc7380
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCommand()
 {
@@ -526,7 +540,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FastTravelCo
 
 // @f4 0x142bc7390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FastTravelCommand()
 {

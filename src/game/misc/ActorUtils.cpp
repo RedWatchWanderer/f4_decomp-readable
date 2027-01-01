@@ -60,6 +60,8 @@
 #include "layout/TESObjectARMO_InstanceData.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140ca5280  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActorUtils_lambda_3917b636_operator_call {
@@ -194,13 +196,12 @@ uint8_t ActorUtils_PlayerCanStimpak(layout::TESObjectREFR* arActor)
 
 {
   uint64_t instanceData;
-  int64_t value2;
   char value3;
 
-  value2 = KeywordPlayerCanStimpak_pForm;
+  int64_t form = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(form), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
@@ -220,16 +221,15 @@ uint64_t ExtraDataList_GetInstanceData(uint64_t);
 uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 
 {
-  int64_t value1;
   uint64_t instanceData;
-  char value3;
+  char hasKeyword;
 
-  value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
+  int64_t value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
-    if (value3 != '\0') {
+    hasKeyword = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    if (hasKeyword != '\0') {
       return 1;
     }
   }
@@ -372,14 +372,13 @@ inline uint8_t * acc_0x300_1(uint8_t *r) { return *(uint8_t * *)(r + 0x300); }
 bool ActorUtils::PlayerCanCommandHealTarget(Actor const & arActor)
 {
     uint8_t * a1 = (uint8_t *)&arActor;
-    bool v1;
     uint32_t CVar2;
 
-    v1 = ActorUtils::PlayerHasHealObjectForTargetActor(*(Actor const *)(a1));
+    bool v1 = ActorUtils::PlayerHasHealObjectForTargetActor(*(Actor const *)(a1));
     if ((v1) && ((*(uint32_t *)(a1 + 0x130) >> 0x11 & 0xf) - 7 <= 1)) {
         v1 = ((Actor *)(a1))->GetCanDoFavor(true);
         if ((v1) || (bit_26(*(uint32_t *)(a1 + 0x2d0)))) {
-            v1 = ((PlayerCharacter *)(pPlayer))->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
+            v1 = pPlayer->CloseEnoughForPlayerToActivate((TESObjectREFR const *)(a1));
             if (v1) {
                 CVar2 = ((uint32_t)(((AIProcess *)(acc_0x300_1((uint8_t *)(pPlayer))))->QCommandType()));
                 if (CVar2 == 0) {
@@ -814,10 +813,9 @@ void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFirst, bool abTarget)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
-    if (result2 != 0) {
-        char* result3 = Actor_GetBodyPartData(arActor);
-        ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arePart, abTarget);
+    char* p3d = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
+    if (p3d != 0) {
+        ActorUtils_GetBodyPart3D_BGSBodyPartData(Actor_GetBodyPartData(arActor), p3d, arePart, abTarget);
     }
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
@@ -1840,21 +1838,17 @@ namespace ns_ActorUtils_lambda_006c0694_operator_call {
 uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 {
     if (apKeyword != 0) {
-        char* result2 = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
-        if (result2 != 0) {
+        char* formEditorID = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
+        if (formEditorID != 0) {
             char* value3 = *reinterpret_cast<char**>(self);
-            char* value4 = *reinterpret_cast<char**>((value3 + 0x50));
             uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), apKeyword, 0);
             if (result5 != 0) {
-                char* value6 = *reinterpret_cast<char**>((self + 0x8));
-                *reinterpret_cast<char**>(value6) = apKeyword;
+                *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8))) = apKeyword;
             }
         }
     }
-    char* value9 = *reinterpret_cast<char**>((self + 0x8));
-    char* value10 = *reinterpret_cast<char**>(value9);
-    bool value11 = value10 == 0;
-    return value11;
+    char* value10 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
+    return value10 == 0;
 }
 }   // namespace ns_ActorUtils_lambda_006c0694_operator_call
 
@@ -1914,7 +1908,6 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
     char* value1 = *reinterpret_cast<char**>(self);
     float value2 = *reinterpret_cast<float*>((arData + 0x8));
     char* value3 = *reinterpret_cast<char**>(arData);
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x58));
     (*reinterpret_cast<void (***)(char*, char*, float, void*)>((value1 + 0x58)))[5]((value1 + 0x58), value3, value2, arg3);
     return 1;
 }
@@ -2260,19 +2253,19 @@ uint64_t BGSTypedFormValuePair_ForEachPair_ResistanceCollection(uint64_t, uint64
 uint32_t ActorUtils_lambda_b7a29f16_operator_call(uint64_t self, uint64_t arItem)
 {
     const uint64_t callResult211 = BGSInventoryItem_IsEquipped(arItem, 0);
-    if (!(static_cast<uint8_t>(callResult211) == 0)) {
+    if (static_cast<uint8_t>(callResult211) != 0) {
         const uint64_t value301 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t value381 = *reinterpret_cast<const uint64_t*>(arItem);
-        if (!(value381 == 0)) {
+        if (value381 != 0) {
             const uint8_t value461 = *reinterpret_cast<const uint8_t*>(value381 + 0x1a);
-            if (!(value461 != 0x1d)) {
+            if (value461 == 0x1d) {
                 const uint64_t callResult571 = BGSInventoryItem_GetInstanceData(arItem, 0);
                 if (callResult571 != 0) {
                     const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult571 + 0x30);
                     const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
                 } else {
                     const uint64_t callResult731 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(value381)->GetBaseInstanceData());
-                    if (!(callResult731 == 0)) {
+                    if (callResult731 != 0) {
                         const uint64_t value841 = *reinterpret_cast<const uint64_t*>(callResult731 + 0x30);
                         const uint64_t callResult911 = BGSTypedFormValuePair_ForEachPair_ResistanceCollection(value301, value841);
                     }
@@ -2407,26 +2400,7 @@ uint32_t ActorUtils_lambda_cc3b6c6f_operator_call(Functor* self, Form** arEquipp
 }   // namespace ns_ActorUtils_lambda_cc3b6c6f_operator_call
 
 // @f4 0x140ca7f30  bscore/BSTObjectArena.h:207
-namespace ns_BSTObjectArena_Add_ActorValueInfo {
-struct BSTObjectArena { char pad00[0x38]; unsigned int Size; };   // the members used here
-
-extern "C" void* BSTObjectArena_Reserve_ActorValueInfo(void* self);
-
-struct Node {
-    void* unk00;
-    float unk08;
-};
-
-extern "C" uint32_t BSTObjectArena_Add_ActorValueInfo(BSTObjectArena* self, void* aP0, float aP1)
-{
-    Node* node = static_cast<Node*>(BSTObjectArena_Reserve_ActorValueInfo(self));
-    if (node != nullptr) {
-        node->unk08 = aP1;
-        node->unk00 = aP0;
-    }
-    return self->Size - 1;
-}
-}   // namespace ns_BSTObjectArena_Add_ActorValueInfo
+template unsigned int BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Add<ActorValueInfo const&, float>(const ActorValueInfo&, float);
 
 // @f4 0x140ca7f70  bscore/BSCRC32.h:107
 extern "C" {
@@ -3495,7 +3469,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_acc8e3ff(Lambda const& arFunc, BST
                 float scaled = (float)value * factor;
                 ((ActorValueOwner *)((char*)obj + 0x58))->ModActorValue((ACTOR_VALUE_MODIFIER)1, *(const ActorValueInfo *)form, scaled);
             }
-            it = it + 1;
+            ++it;
         } while (it != end);
     }
 }
@@ -3811,35 +3785,7 @@ InitObject* BSTHashMapBase_ctor_BGSDamageType(InitObject* self)
 }   // namespace ns_BSTHashMapBase_ctor_BGSDamageType
 
 // @f4 0x140ca9440  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_ctor_ActorValueInfo {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* pHead;
-    void* ppTail;
-    void* field3;
-    void* field4;
-    void* pCurrAddPos;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_ctor_ActorValueInfo(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->pHead = nullptr;
-    obj->ppTail = (uint8_t*)apArg1 + 8;
-    obj->pCurrAddPos = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_ctor_ActorValueInfo
+template BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x140ca9480  bscore/BSTScatterTable.h:1004
 namespace ns_BSTScatterTableBase_ctor_BGSDamageType {
@@ -3926,8 +3872,7 @@ char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arA
 {
     self->pCondition = reinterpret_cast<const ActorValueInfo*>(arInfo);
     self->fTotalResistance = 0.0f;
-    AIProcess* value1 = arActor->pCurrentProcess;
-    if (value1 != 0) {
+    if (arActor->pCurrentProcess != 0) {
         TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(reinterpret_cast<char*>(arActor), self);
     }
     return reinterpret_cast<char*>(self);
@@ -3935,73 +3880,7 @@ char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arA
 }   // namespace ns_DamageResistanceCollector_ctor
 
 // @f4 0x140ca9780  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_dtor_ActorValueInfo {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-void BSTObjectArenaScrapAllocBase_dtor(BSTObjectArena* arena);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->pHead = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_dtor_ActorValueInfo(BSTObjectArena* arena)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    while (arena->pAvail) {
-        BSTObjectArena_Page* next = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_dtor_ActorValueInfo
+template BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140ca98a0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSDamageType {
@@ -4085,7 +3964,7 @@ extern "C" int DamageResistanceCollector_operator_call(Cls* self, BGSInventoryIt
                 v = pobj->unk2a4;
             }
             float f = static_cast<float>(static_cast<int>(v));
-            f = f + self->fTotalResistance;
+            f += self->fTotalResistance;
             self->fTotalResistance = f;
             if (inner != nullptr) {
                 TESObjectARMO_InstanceData_ForEachDamageType_DamageResistanceCollector(inner, self);
@@ -4254,17 +4133,17 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
     {
         ScatterTable* table = &resistances;
         BGSDamageType const* const pdamageType = reinterpret_cast<BGSDamageType const*>(apForm);
-        int resistance = 0;
+        int ivalue = 0;
         {
             unsigned int hash;
             BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(apForm), 0);
 
             BSTScatterTableEntry_BGSDamageType_ptr_int const* found = table->GetAt(table->entries, hash, apForm);
             if (found)
-                resistance = found->Value;
+                ivalue = found->Value;
         }
 
-        const int value = resistance + static_cast<int>(auiValue);
+        const int value = ivalue + static_cast<int>(auiValue);
         const unsigned int insertHash = Hash(apForm);
         table->SetAt(insertHash, pdamageType, value);
     }
@@ -4289,78 +4168,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint3
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType
 
 // @f4 0x140ca9db0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_Clear_ActorValueInfo {
-typedef uint64_t ArenaSlot[2];
-
-// One block of the arena: 32 slots, then the link to the next block.
-struct BSTObjectArena_Page
-{
-    ArenaSlot cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena
-{
-    void* pScrapHeap;
-    BSTObjectArena_Page* pHead;        // 08: oldest block
-    BSTObjectArena_Page** ppTail;   // 10
-    BSTObjectArena_Page* pCurr;     // 18: block being filled
-    BSTObjectArena_Page* pAvail;   // 20
-    ArenaSlot* pCurrAddPos;        // 28
-    ArenaSlot* pCurrHeadPos;         // 30
-    uint32_t Size;         // 38
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* arena, BSTObjectArena_Page* page);
-
-inline void ReleaseHead(BSTObjectArena* arena, BSTObjectArena_Page* page, BSTObjectArena_Page* next, bool release)
-{
-    if (page == arena->pCurr) {
-        arena->pCurrAddPos = 0;
-        arena->pCurrHeadPos = 0;
-        arena->ppTail = &arena->pHead;
-        arena->pCurr = 0;
-    } else {
-        arena->pCurrHeadPos = next->cBuffer;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->pNext = arena->pAvail;
-        arena->pAvail = arena->pHead;
-    }
-    arena->pHead = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_Clear_ActorValueInfo(BSTObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->Size) {
-        BSTObjectArena_Page* page = arena->pHead;
-        ++arena->pCurrHeadPos;
-        if (arena->pCurrHeadPos >= page->cBuffer + 32) {
-            BSTObjectArena_Page* next = page->pNext;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->Size;
-    }
-    while (arena->pHead) {
-        BSTObjectArena_Page* next = arena->pHead->pNext;
-        ReleaseHead(arena, arena->pHead, next, abFreeMemory);
-    }
-    arena->pCurr = 0;
-    arena->pCurrAddPos = 0;
-    arena->pCurrHeadPos = 0;
-    arena->ppTail = &arena->pHead;
-    if (abFreeMemory) {
-    while (arena->pAvail) {
-        BSTObjectArena_Page* pnext = arena->pAvail->pNext;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->pAvail);
-        arena->pAvail = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_Clear_ActorValueInfo
+template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x140ca9f00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
@@ -4597,16 +4405,16 @@ bool BSTScatterTableBase_GetAtImpl_BGSDamageType(uint8_t* self, const uint64_t* 
 
 // @f4 0x140caa2a0  game/ai/AIProcess.h:1372
 namespace ns_AIProcess_GetEquippedItems_ActorUtils {
-struct AIProcess_GetEquippedItems_ActorUtils_Owner;
+struct AIProcess;
 struct AIProcess_GetEquippedItems_ActorUtils_Target;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
-AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess_GetEquippedItems_ActorUtils_Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+AIProcess_GetEquippedItems_ActorUtils_Target* AIProcess_GetEquippedItemArray(AIProcess* owner);
 void BSSpinLock_Lock(BSSpinLock* lock, int spins);
 void BSTArray_CopyTo_EquippedItem(AIProcess_GetEquippedItems_ActorUtils_Target* target, void* argument);
 
 // Forwards the argument to the owner's target while holding the owner's lock, when it has one.
-void AIProcess_GetEquippedItems_ActorUtils(AIProcess_GetEquippedItems_ActorUtils_Owner* owner, void* arEquippedItemArray)
+void AIProcess_GetEquippedItems_ActorUtils(AIProcess* owner, void* arEquippedItemArray)
 {
     BSSpinLock* lock = AIProcess_GetEquippedItemArrayLock(owner);
     if (lock) {
@@ -4632,11 +4440,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];
@@ -4737,18 +4545,10 @@ void BSTScatterTableKernel_NoOpFunctor_BGSDamageType(const BGSDamageType* const&
 }
 
 // @f4 0x140caa4b0  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_PageEnd_ActorValueInfo(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
+template const char* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140caa4c0  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_ActorValueInfo {
-void* BSTObjectArena_PageEndT_ActorValueInfo(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x200);
-}
-}   // namespace ns_BSTObjectArena_PageEndT_ActorValueInfo
+template const BSTTuple<ActorValueInfo const&, float>* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x140caa4d0  game/misc/ActorUtils.h:112
 namespace ns_ActorUtils_ArmorRatingVisitorBase_PostProcess {
@@ -4780,21 +4580,7 @@ int32_t BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize(BSTArray_Equipped
 }   // namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_QAllocSize
 
 // @f4 0x140caa4f0  bscore/BSTObjectArena.h:157
-namespace ns_BSTObjectArena_QEmpty_ActorValueInfo {
-class NiAVObject {
-public:
-    bool BSTObjectArena_QEmpty_ActorValueInfo();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_QEmpty_ActorValueInfo()
-{
-    return Size == 0;
-}
-}   // namespace ns_BSTObjectArena_QEmpty_ActorValueInfo
+template bool BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x140caa500  shared/ai/ActorValue.h:323
 namespace ns_ActorValue_QIGNORE_PLAYER_WHILE_FRENZIED {
@@ -4870,99 +4656,10 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BGSDamageType()
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSDamageType
 
 // @f4 0x140caa660  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo {
-struct Node
-{
-    uint8_t unknown000[0x200];
-    Node* pNext;
-};
-
-struct BSTObjectArena
-{
-    uint8_t unknown000[0x08];
-    Node* pHead;
-    Node** ppTail;
-    Node* pCurr;
-    Node* pAvail;
-    void* pCurrAddPos;
-    Node* pCurrHeadPos;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena* object, Node* node);
-
-void BSTObjectArena_RemoveHeadPage_ActorValueInfo(BSTObjectArena* object, bool abFreeMemory)
-{
-    Node* node = object->pHead;
-    Node* next = node->pNext;
-    if (node == object->pCurr)
-    {
-        object->ppTail = &object->pHead;
-        object->pCurrAddPos = NULL;
-        object->pCurrHeadPos = NULL;
-        object->pCurr = NULL;
-    }
-    else
-    {
-        object->pCurrHeadPos = next;
-    }
-    if (abFreeMemory)
-    {
-        BSTObjectArenaScrapAlloc_Deallocate(object, node);
-        object->pHead = next;
-    }
-    else
-    {
-        node->pNext = object->pAvail;
-        Node* previousHead = object->pHead;
-        object->pHead = next;
-        object->pAvail = previousHead;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_ActorValueInfo
+template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x140caa6e0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_Reserve_ActorValueInfo {
-extern "C" void* BSTObjectArenaScrapAlloc_Allocate(void*, uint32_t sz);
-struct BSTObjectArena_Page {
-    char cBuffer[0x200];
-    BSTObjectArena_Page* pNext;
-};
-struct BSTObjectArena {
-    uint64_t pScrapHeap;
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    uint32_t Size;
-};
-void* BSTObjectArena_Reserve_ActorValueInfo(BSTObjectArena* q) {
-    BSTObjectArena_Page* t = q->pCurr;
-    if (!t || q->pCurrAddPos == (char*)t + 0x200) {
-        BSTObjectArena_Page* blk = q->pAvail;
-        if (blk) {
-            q->pAvail = blk->pNext;
-        } else {
-            blk = (BSTObjectArena_Page*)BSTObjectArenaScrapAlloc_Allocate(q, 0x208);
-        }
-        if (blk) {
-            blk->pNext = 0;
-            *q->ppTail = blk;
-            q->ppTail = &blk->pNext;
-        }
-        q->pCurr = blk;
-        q->pCurrAddPos = (char*)blk;
-        if (!q->pCurrHeadPos) {
-            q->pCurrHeadPos = (char*)blk;
-        }
-    }
-    void* presult = q->pCurrAddPos;
-    q->Size++;
-    q->pCurrAddPos += 0x10;
-    return presult;
-}
-}   // namespace ns_BSTObjectArena_Reserve_ActorValueInfo
+template void* BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x140caa770  bscore/BSTArray.inl:451
 namespace ns_BSTArray_EquippedItem_BSScrapArrayAllocator_SetAllocSize {
@@ -5414,7 +5111,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorUtils()
 namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils {
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -5429,7 +5126,7 @@ void DestroyNiPtrArray() {
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorUtils
 
 // @f4 0x142bd7480
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils()
 {
@@ -5437,7 +5134,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorUtils(
 
 // @f4 0x142bd7490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils()
 {
@@ -5446,7 +5143,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorUtils()
 
 // @f4 0x142bd74a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 {
@@ -5455,7 +5152,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorUtils()
 
 // @f4 0x142bd74b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorUtils()
 {

@@ -104,7 +104,7 @@ public:
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& aHandle, NiPointer<T>& apOut)
 {
-    apOut = (T*)0;
+    apOut = nullptr;
     if (aHandle.iBits == 0)
         return false;
     LocalHandleManager* mgr = instance_pObjectArray_258;

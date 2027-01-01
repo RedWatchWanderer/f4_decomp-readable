@@ -455,11 +455,11 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
 
     uint32_t subStringLength = (uint32_t)strlen(apSubString);
     char* plastString = buffer;
-    char* match = BSstristr_TESDataHandler(plastString, apSubString);
+    char* pstring = BSstristr_TESDataHandler(plastString, apSubString);
 
-    while (match != 0)
+    while (pstring != 0)
     {
-        *match = 0;
+        *pstring = 0;
         if (abAllowEmptyFields || *plastString != 0)
         {
             BSString temp;
@@ -495,8 +495,8 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
                 }
             }
         }
-        plastString = match + subStringLength;
-        match = BSstristr_TESDataHandler(plastString, apSubString);
+        plastString = pstring + subStringLength;
+        pstring = BSstristr_TESDataHandler(plastString, apSubString);
     }
 
     if (abAllowEmptyFields || *plastString != 0)

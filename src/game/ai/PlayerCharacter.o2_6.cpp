@@ -28,9 +28,9 @@
 #include "types/TESObjectCELL.h"
 #include "types/TESFullName.h"
 #include "types/PositionPlayerEvent.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/GridCell.h"
 #include "enums/BSContainer.h"
+#include "BSTScatterTable.h"
 #include "MemoryManager.h"
 
 // @f4 0x140ed0030  bscore/BSTScatterTable.h:1505
@@ -598,6 +598,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_be787e3e(EffectTargetMap* apTable) /
 
 // @f4 0x140ed0730  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_CheckForQuestTargetsUpdateFunctor {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class TESQuest : public TESForm {};
 
 
@@ -964,13 +965,13 @@ extern "C" void Actor_ForEachMagicCaster_Show1stPersonMagicCasterVisitor(void* s
 extern "C" void AIProcess_ForEachEquippedItem_lambda_bb364c99(void* pReceiver, char cTag, void*** ppValue);
 
 // The object a value is forwarded for.  src: reasoned name
-struct ValueReceiver
+struct AIProcess
 {
     uint8_t m_uiUnk000[0x10];
 };
 
 // Forwards a value to the receiver tagged '+'.  src: reasoned name
-void ForwardValue(ValueReceiver* pReceiver, void* pValue)
+void ForwardValue(AIProcess* pReceiver, void* pValue)
 {
     void* pLocal = pValue;
     void** ppLocal = &pLocal;
@@ -990,7 +991,7 @@ void AIProcess_ForEachMuzzleFlash_lambda_53935fb6(void* owner, void* value)
 
 // @f4 0x140ed0e80  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_b9221fcd {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -998,7 +999,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_8e9c9783(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -1015,7 +1016,7 @@ void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
 
 // @f4 0x140ed0ec0  shared/tesforms/world/BGSLoadedReferenceCollection.h:59
 namespace ns_LoadedReferenceMap_ForEachRef_lambda_e51f56fd {
-class LockedKeyCollection;
+class LoadedReferenceMap;
 class KeyTable;
 
 void BSReadWriteLock_LockForRead(BSSpinLock* lock);
@@ -1023,7 +1024,7 @@ void BSReadWriteLock_UnlockRead(BSSpinLock* lock);
 void BSTScatterTableBase_ForEachImpl_lambda_e15454ee(KeyTable* table, const uintptr_t* key);
 
 // src: reasoned name from protecting the key-table operation with a read lock.
-void AccessLockedKeyTable(LockedKeyCollection* collection, uintptr_t arFunctor)
+void AccessLockedKeyTable(LoadedReferenceMap* collection, uintptr_t arFunctor)
 {
     BSSpinLock* lock = reinterpret_cast<BSSpinLock*>(collection);
     BSReadWriteLock_LockForRead(lock);
@@ -1135,42 +1136,5 @@ template void PlayerCharacter::ForEachRune<FindReplacementSlotFunctor>(FindRepla
 }   // namespace ns_PlayerCharacter_ForEachRune_FindReplacementSlotFunctor
 
 // @f4 0x140ed0fb0  bscore/BSTScatterTable.h:342
-// Hash lookup: walks one bucket chain of 24-byte entries and hands back the
-// value of the entry whose key matches.
-// src: reasoned name (hash bucket lookup)
-
-struct HashEntry {
-    void* Key;        // 0x00
-    void* Value;      // 0x08
-    HashEntry* pNext;  // 0x10
-};
-
-struct HashTable {
-    uint32_t unk00;       // 0x00
-    uint32_t uiSize; // 0x04
-    uint32_t uiFree;       // 0x08
-    uint32_t uiLastFree;       // 0x0c
-    HashEntry* end;       // 0x10
-};
-
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESQuest_QuestTargetArray_PlayerCharacter(HashTable* table, HashEntry* buckets, uint32_t hash, void** key, void** out)
-{
-    HashEntry* found = 0;
-    if (buckets != 0) {
-        HashEntry* entry = &buckets[(table->uiSize - 1) & hash];
-        if (entry != 0 && entry->pNext != 0) {
-            void* wanted = *key;
-            do {
-                if (entry->Key == wanted) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry != 0 && entry != table->end);
-        }
-    }
-    bool ok = found != 0;
-    if (ok)
-        *out = found->Value;
-    return ok;
-}
+class QuestTargetArray;
+template bool BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableEntry*, unsigned int, TESQuest* const&, QuestTargetArray*&) const;

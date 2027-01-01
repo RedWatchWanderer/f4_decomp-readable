@@ -229,7 +229,7 @@ bool dualGJK_iteration(const hkVector4f& x0, const hkVector4f* __restrict planes
 	negRevLambdas.setPermutation<hkVectorPermutation::ZYXW>(negLambdas);
 	int ix = 2 - negRevLambdas.getIndexOfMaxComponent<3>();
 	activePlanesInOut[ix].setSelect(addOne, maxPlane, activePlanesInOut[ix]);
-	numActiveInOut = numActiveInOut + ((addOne.getMask() & 1) & (numActiveInOut < 3));
+	numActiveInOut += ((addOne.getMask() & 1) & (numActiveInOut < 3));
 	return !addOne.anyIsSet() && !removeOne.anyIsSet();
 }
 }   // namespace ns_dualGJK_iteration

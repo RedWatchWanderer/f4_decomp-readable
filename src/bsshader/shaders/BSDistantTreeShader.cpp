@@ -73,7 +73,6 @@ void BSShader_EndTechnique();
 void BSDistantTreeShader_RestoreTechnique(void)
 {
     BSShader_EndTechnique();
-    return;
 }
 
 // @f4 0x1428899a0  bsshader/shaders/BSDistantTreeShader.cpp:206
@@ -239,7 +238,6 @@ void BSShader_DeleteShaders();
 void BSDistantTreeShader_Shutdown(void)
 {
     BSShader_DeleteShaders();
-    return;
 }
 
 // @f4 0x142889c20  bsmain/BSQueuedResourceCollection.h:216
@@ -320,7 +318,7 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
 
 // @f4 0x142b4e350  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
-// src: reasoned name (thin registration thunk: forwards the address of a
+// Original: dynamic initializer for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'. src: reasoned name (thin registration thunk: forwards the address of a
 // callback object/function to a registrar)
 void atexit_atonexit(void (*callback)());
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader();
@@ -333,7 +331,7 @@ void init_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader()
 
 // @f4 0x142c0aea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSDistantTreeShader()
 {

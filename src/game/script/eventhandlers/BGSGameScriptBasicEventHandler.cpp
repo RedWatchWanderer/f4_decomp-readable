@@ -137,7 +137,7 @@ bool BGSGameScriptBasicEventHandler_lambda_4b841932_operator_call(void* context,
 
 // @f4 0x141457330  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -148,7 +148,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSGameScriptBasicEventHandler_lambda_80556829_operator_call(void* self, Closable21e* apAlias)
+int BGSGameScriptBasicEventHandler_lambda_80556829_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -2424,9 +2424,9 @@ bool Object::BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call(BSScra
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
     Variable tmp;
     BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, arEvt->pObject, __this->pVM);
-    Variable* value2 = arArgs->pBuffer;
-    std::swap(tmp.VarType, value2->VarType);
-    std::swap(tmp.uiValue, value2->uiValue);
+    Variable* argsBuffer = arArgs->pBuffer;
+    std::swap(tmp.VarType, argsBuffer->VarType);
+    std::swap(tmp.uiValue, argsBuffer->uiValue);
     return true;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call
@@ -13748,7 +13748,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfb4e0
 namespace ns_atexit_PickPocketFailedEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PickPocketFailedEventC'
 
 extern char PickPocketFailedEventC;
 void BSFixedString_dtor(void *object);
@@ -13758,7 +13758,7 @@ void atexit_PickPocketFailedEventC() { BSFixedString_dtor(&PickPocketFailedEvent
 
 // @f4 0x142bfb4f0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13768,7 +13768,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb500
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSGameScriptBasicEventHandler;
 void BSFixedString_dtor(void *object);
@@ -13778,7 +13778,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSGameScriptBasicEventHandler()
 
 // @f4 0x142bfb510
 namespace ns_atexit_sOnActivateEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnActivateEventC'
 
 extern char sOnActivateEventC;
 void BSFixedString_dtor(void *object);
@@ -13788,7 +13788,7 @@ void atexit_sOnActivateEventC() { BSFixedString_dtor(&sOnActivateEventC); }
 
 // @f4 0x142bfb520
 namespace ns_atexit_sOnAliasInitEventC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::sOnAliasInitEventC'
 
 extern char sOnAliasInitEventC;
 void BSFixedString_dtor(void *object);

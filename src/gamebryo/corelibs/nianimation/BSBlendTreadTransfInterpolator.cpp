@@ -13,7 +13,6 @@ void NiBlendInterpolator_LoadBinary();
 void BSBlendTreadTransfInterpolator_LoadBinary(void)
 {
     NiBlendInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c2b5d0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:57
@@ -22,7 +21,6 @@ void NiBlendInterpolator_LinkObject();
 void BSBlendTreadTransfInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c2b5e0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:67
@@ -31,7 +29,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void BSBlendTreadTransfInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2b5f0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:76
@@ -40,7 +37,6 @@ void NiBlendInterpolator_SaveBinary();
 void BSBlendTreadTransfInterpolator_SaveBinary(void)
 {
     NiBlendInterpolator_SaveBinary();
-    return;
 }
 
 // @f4 0x141c2b600  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:86
@@ -49,7 +45,6 @@ void NiBlendInterpolator_IsEqual();
 void BSBlendTreadTransfInterpolator_IsEqual(void)
 {
     NiBlendInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c2b7a0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:97
@@ -58,14 +53,14 @@ struct BSBlendTreadTransfInterpolator
 {
     uint8_t unknown000[0x48];
     uint32_t fCurrLerp;
-    void CopyMembers(BSBlendTreadTransfInterpolator* source);
+    void CopyMembers(BSBlendTreadTransfInterpolator* source, NiCloningProcess& kCloning);
 };
 
-void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source);
+void NiBlendInterpolator_CopyMembers(BSBlendTreadTransfInterpolator* object, BSBlendTreadTransfInterpolator* source, NiCloningProcess&);
 
-void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* pkDest)
+void BSBlendTreadTransfInterpolator::CopyMembers(BSBlendTreadTransfInterpolator* pkDest, NiCloningProcess& kCloning)
 {
-    NiBlendInterpolator_CopyMembers(this, pkDest);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
     pkDest->fCurrLerp = fCurrLerp;
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_CopyMembers
@@ -157,23 +152,22 @@ namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType {
 struct BSBlendTreadTransfInterpolator {
     uint64_t unk00;  // 00
 
-    void BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool BSBlendTreadTransfInterpolator::BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_BSBlendTreadTransfInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c2bbe0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:40
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBlendTreadTransfInterpolator::Create
 void BSBlendTreadTransfInterpolator_CreateObject();
 
 void CreateNS_BSBlendTreadTransfInterpolator_Create(void)
 {
     BSBlendTreadTransfInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c2bbf0
@@ -217,13 +211,13 @@ const NiRTTI* BSBlendTreadTransfInterpolator::GetRTTI() const
 }   // namespace ns_BSBlendTreadTransfInterpolator_GetRTTI
 
 // @f4 0x141c2bc60  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.h:74
-struct Self {
+struct BSTreadTransfInterpolator {
     void* f000; void* f008; void* f010; void* Links; void* f020;
     float fDiffLerp;
 };
 
 // src: reasoned - float accessor at offset 0x28
-float BSTreadTransfInterpolator_QDiffLerp(Self* self)
+float BSTreadTransfInterpolator_QDiffLerp(BSTreadTransfInterpolator* self)
 {
     return self->fDiffLerp;
 }
@@ -234,7 +228,6 @@ void NiInterpolator_Update();
 void BSBlendTreadTransfInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c2bc80  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:54
@@ -243,7 +236,6 @@ void NiInterpolator_Update_NiColorA();
 void BSBlendTreadTransfInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c2bc90  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:53
@@ -252,7 +244,6 @@ void NiInterpolator_Update_NiPoint3();
 void BSBlendTreadTransfInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c2bca0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:55
@@ -261,7 +252,6 @@ void NiInterpolator_Update_NiQuaternion();
 void BSBlendTreadTransfInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c2bcb0  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.h:51
@@ -270,7 +260,6 @@ void NiInterpolator_Update_bool();
 void BSBlendTreadTransfInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1040  gamebryo/corelibs/nianimation/BSBlendTreadTransfInterpolator.cpp:24

@@ -371,14 +371,14 @@ extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
     ScriptEffect_LoadGame(self);
     uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0xc) {
-        uint32_t out = 0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);
-        self->CurrUpdateStatus = out;
+        uint32_t uistatus = 0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uistatus, 4, 4);
+        self->CurrUpdateStatus = uistatus;
     }
 }
 
 // @f4 0x140c83450  game/magic/SlowTimeEffect.cpp:69
-// Same code as 0x140043c10 (matched). Original name unknown.
+// Same code as 0x140043c10 (matched). Original: SlowTimeEffect::GetNoRecastString
 
 extern void* sMagicSlowTimeNoRecast_uValue_str;
 
@@ -650,15 +650,13 @@ unsigned __int64 MagicTarget_GetTargetAsActor(unsigned __int64);
 
 unsigned char TargetIsPlayer(Object* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 targetAsActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (targetAsActor)
 	{
 	unsigned __int64 r1 = MagicTarget_GetTargetAsActor(arArgs->pTarget);
-	unsigned __int64 v1 = r1;
-	if (v1 == TESObjectREFR_pPlayerRefr)
+	if (r1 == TESObjectREFR_pPlayerRefr)
 	{
 	return 1;
 	}
@@ -864,7 +862,7 @@ void init_bhkConvert_vHk2BSScaleSC_SlowTimeEffect()
 // @f4 0x142bd5ff0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -879,7 +877,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd6050
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEffect()
 {
@@ -888,7 +886,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SlowTimeEff
 
 // @f4 0x142bd6060
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect()
 {
@@ -896,7 +894,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SlowTimeEffect
 
 // @f4 0x142bd6070
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SlowTimeEffect()
 {

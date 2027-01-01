@@ -19,15 +19,15 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 {
     if (auiModifier >= 17 || !apData)
         return;
-    float* dst = pOldModifierTranslationTable[aeSex][auiModifier].values;
-    float* pend = dst + 54;
-    for (; dst != pend; ++dst, ++apData) {
+    float* pdest = pOldModifierTranslationTable[aeSex][auiModifier].values;
+    float* pend = pdest + 54;
+    for (; pdest != pend; ++pdest, ++apData) {
         float v = *apData;
         if (v < 1.0f)
             v = v < 0.0f ? 0.0f : v;
         else
             v = 1.0f;
-        *dst = v;
+        *pdest = v;
     }
 }
 }   // namespace ns_LipSynchUtility_UpdateOldModifier
@@ -126,7 +126,7 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
                 float fnextFrame[LIP_OLD_MODIFIER_COUNT];
                 memcpy_s(fnextFrame, sizeof(fnextFrame), ppModifiers[uiframe + 1], sizeof(fnextFrame));
                 for (unsigned int i = 0; i < LIP_OLD_MODIFIER_COUNT; ++i) {
-                    fmodifierValueForCurrentTime[i] = fmodifierValueForCurrentTime[i] + (fnextFrame[i] - fmodifierValueForCurrentTime[i]) * fblend;
+                    fmodifierValueForCurrentTime[i] += (fnextFrame[i] - fmodifierValueForCurrentTime[i]) * fblend;
                 }
             }
             LipSynchUtility::TranslateFrameFromOldLipModifierToNewMorphs(fmodifierValueForCurrentTime, apDest, uitargetCount, aeSex);

@@ -355,8 +355,6 @@ struct BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 : BSTObjectAr
   }
   ~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32();
 };
-extern void BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32 *);
-inline BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32::~BSTObjectArena_PipboyObject_ptr_BSTObjectArenaScrapAlloc_32() { BSTObjectArena_PipboyObject_BSTObjectArenaScrapAlloc_32_dtor(this); }
 extern void PipboyDataGroup_LockDataGroup(PipboyDataGroup *);
 extern void PipboyDataGroup_UnlockDataGroup(PipboyDataGroup *);
 namespace PlayerCharacterQuestEvent {

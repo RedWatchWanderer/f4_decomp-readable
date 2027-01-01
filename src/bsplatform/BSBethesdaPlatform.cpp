@@ -509,8 +509,7 @@ void* bnet_impl_UniquePtrFactory_Create_BSPlatform_BSTerminatedCallback(void*, B
 
 void* bnet_CallbackFactory_Create_BSTerminatedCallback(void* apArg1, Object* arg1, void* apArg3, void* apArg4)
 {
-    BSPlatform_BSTerminatedCallback* result;
-    result = (BSPlatform_BSTerminatedCallback*)(bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0));
+    BSPlatform_BSTerminatedCallback* result = bnet_impl_Memory_s_allocator(0x458, arg1, apArg3, apArg4, 0);
     BSPlatform_BSTerminatedCallback* value4;
     if (0 != result) {
         void* value2 = (&arg1->m0)[0];
@@ -1195,7 +1194,7 @@ std_pair* std_Tree_insert_uint64(unsigned __int64 auiArg0, std_pair* apArg1, uns
 	std__Tree_node* uint = std_Tree_buy_Buynode_uint64(auiArg0, _Val);
 	Result1* uint2 = std_Tree_Insert_nohint_uint64(auiArg0, &kLocalm18, 0, &uint->k20, uint);
 	unsigned __int64 v0 = uint2->first;
-	apArg1->second = (unsigned char)uint2->second;
+	apArg1->second = uint2->second;
 	apArg1->first = v0;
 	return apArg1;
 }
@@ -3724,16 +3723,26 @@ void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uin
 
 // @f4 0x142579f20
 namespace ns_BSPlatform_BSBNetAccountManager_scalar_deleting_dtor {
-struct CallbackOwner;
+namespace BSPlatform {
+struct BSBNetAccountManager;
+}
+struct MemoryManager;
 
-void BSPlatform_BSBNetAccountManager_dtor(CallbackOwner* object);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
 
-CallbackOwner* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(CallbackOwner* object, unsigned flags)
+void BSPlatform_BSBNetAccountManager_dtor(BSPlatform::BSBNetAccountManager* object);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
+BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(BSPlatform::BSBNetAccountManager* object, unsigned flags)
 {
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
 }
@@ -3847,13 +3856,12 @@ void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
 }   // namespace ns_bnet_BaseCallback_scalar_deleting_dtor
 
 // @f4 0x14257a1b0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:56
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Allocate
 extern void (*bnet_impl_Memory_s_allocator)(void);
 
 void bnet_impl_Memory_Allocate(void)
 {
     bnet_impl_Memory_s_allocator();
-    return;
 }
 
 // @f4 0x14257a1c0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:562
@@ -4360,13 +4368,12 @@ BSPlatform::BSBethesdaPlatform* BSTSingletonSDMOpStaticBuffer<BSPlatform::BSBeth
 
 // @f4 0x14257ab30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/memory/Memory.h:63
 namespace ns_bnet_impl_Memory_Deallocate {
-// Same code as 0x140011710 (matched). Original name unknown.
+// Same code as 0x140011710 (matched). Original: bnet::_impl::Memory::Deallocate
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void);
 
 void bnet_impl_Memory_Deallocate(void)
 {
     bnet_impl_detail_ToValue_ctor_helper();
-    return;
 }
 }   // namespace ns_bnet_impl_Memory_Deallocate
 
@@ -5467,19 +5474,19 @@ struct std__Tree
 
 void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 {
-    std__Tree_node* promoted = _Wherenode->_Left;
-    _Wherenode->_Left = promoted->_Right;
-    if (!promoted->_Right->_Isnil)
-        promoted->_Right->_Parent = _Wherenode;
-    promoted->_Parent = _Wherenode->_Parent;
+    std__Tree_node* _Pnode = _Wherenode->_Left;
+    _Wherenode->_Left = _Pnode->_Right;
+    if (!_Pnode->_Right->_Isnil)
+        _Pnode->_Right->_Parent = _Wherenode;
+    _Pnode->_Parent = _Wherenode->_Parent;
     if (_Wherenode == _Myhead->_Parent)
-        _Myhead->_Parent = promoted;
+        _Myhead->_Parent = _Pnode;
     else if (_Wherenode == _Wherenode->_Parent->_Right)
-        _Wherenode->_Parent->_Right = promoted;
+        _Wherenode->_Parent->_Right = _Pnode;
     else
-        _Wherenode->_Parent->_Left = promoted;
-    promoted->_Right = _Wherenode;
-    _Wherenode->_Parent = promoted;
+        _Wherenode->_Parent->_Left = _Pnode;
+    _Pnode->_Right = _Wherenode;
+    _Wherenode->_Parent = _Pnode;
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 
@@ -6803,7 +6810,7 @@ void init_sBNetEnvironment()
 
 // @f4 0x142c04140
 namespace ns_atexit_std_Error_objects_int_Iostream_object_BSBethesdaPlatform {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;

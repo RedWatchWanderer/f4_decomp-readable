@@ -91,9 +91,9 @@ bool ImageSpaceEffectTemporalAA::UpdateParams(ImageSpaceEffectParam *__formal) {
   unsigned texWidth = BSGraphics_gRenderTargetManager[renderDest].uiWidth;
   unsigned texHeight = BSGraphics_gRenderTargetManager[renderDest].uiHeight;
   float width = float(texWidth);
-  float invWidth = 1.0f / width;
+  float invTexelSizeX = 1.0f / width;
   float height = float(texHeight);
-  float invHeight = 1.0f / height;
+  float invTexelSizeY = 1.0f / height;
 
   float pixelShiftX = ceilf(BSGraphics_gState_fOffsetX) > 0.5f ? -1.0f : 1.0f;
   float pixelShiftY = ceilf(BSGraphics_gState_fOffsetY) > 0.5f ? -1.0f : 1.0f;
@@ -135,11 +135,11 @@ bool ImageSpaceEffectTemporalAA::UpdateParams(ImageSpaceEffectParam *__formal) {
   float dynWidth = float(scaledWidth) / float(texWidth);
   float dynHeight = float(scaledHeight) / float(texHeight);
 
-  pparam->SetPixelConstant(0, invWidth, invHeight, dynWidth, dynHeight);
+  pparam->SetPixelConstant(0, invTexelSizeX, invTexelSizeY, dynWidth, dynHeight);
   pparam->SetPixelConstant(1, BSGraphics_gState_fOffsetX * 0.5f, BSGraphics_gState_fOffsetY * 0.5f, 0.0f,
                           0.0f);
   pparam->SetPixelConstant(2, weights[0], weights[1], weights[2], weights[3]);
-  pparam->SetPixelConstant(3, pixelShiftX * invWidth, pixelShiftY * invHeight, 0.0f,
+  pparam->SetPixelConstant(3, pixelShiftX * invTexelSizeX, pixelShiftY * invTexelSizeY, 0.0f,
                           0.0f);
   pparam->SetPixelConstant(4, ImageSpaceEffectTemporalAA_LowFreqS, ImageSpaceEffectTemporalAA_HighFreqS, ImageSpaceEffectTemporalAA_PostSharpenS,
                           ImageSpaceEffectTemporalAA_PostOverlayS);
@@ -148,7 +148,7 @@ bool ImageSpaceEffectTemporalAA::UpdateParams(ImageSpaceEffectParam *__formal) {
                           PreviousDynamicHeightRatio / dynHeight);
   PreviousDynamicWidthRatio = dynWidth;
   PreviousDynamicHeightRatio = dynHeight;
-  PreviousInvTexSizeX = invWidth;
-  PreviousInvTexSizeY = invHeight;
+  PreviousInvTexSizeX = invTexelSizeX;
+  PreviousInvTexSizeY = invTexelSizeY;
   return true;
 }

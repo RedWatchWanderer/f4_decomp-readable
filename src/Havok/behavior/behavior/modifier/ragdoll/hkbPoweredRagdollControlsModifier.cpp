@@ -429,15 +429,12 @@ extern void hkbPoweredRagdollControlsModifier_ctor(uint64_t, uint64_t);
 
 void hkbPoweredRagdollControlsModifier_cloneNode(uint64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xa0);
   if (value1 == 0) {
     return;
   }
-  hkbPoweredRagdollControlsModifier_ctor((uint64_t)(value1), (uint64_t)(self));
-  return;
+  hkbPoweredRagdollControlsModifier_ctor((uint64_t)(value1), self);
 }
 }   // namespace ns_hkbPoweredRagdollControlsModifier_cloneNode
 
@@ -497,7 +494,7 @@ hkbPoweredRagdollControlsModifier::hkbPoweredRagdollControlsModifier(hkFinishLoa
 
 // @f4 0x141ef2060  Havok/behavior/behavior/modifier/ragdoll/hkbPoweredRagdollControlsModifier.h:28
 namespace ns_hkbPoweredRagdollControlsModifier_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

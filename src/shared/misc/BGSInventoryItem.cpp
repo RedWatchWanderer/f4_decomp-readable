@@ -334,12 +334,20 @@ struct Object10_1401a5760
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSInventoryItem_Stack_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+Object_1401a5760* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 // src: PC_PDB_2019 0x1401a5760
 void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) const
 {
-    Object_1401a5760* result2 = (Object_1401a5760*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    Object_1401a5760* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     Object_1401a5760* value5;
     if (result2 != 0)
     {
@@ -364,9 +372,9 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
         BGSInventoryItem_Stack* value7 = arspOutCopy->pPtr;
         if (value5 != 0)
         {
-            void* value6 = arspOutCopy->pPtr;
+            void* outCopy = arspOutCopy->pPtr;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BGSInventoryItem_Stack*)value6;
+            value7 = (BGSInventoryItem_Stack*)outCopy;
         }
         arspOutCopy->pPtr = (BGSInventoryItem_Stack*)value5;
         if (value7 != 0)
@@ -382,7 +390,11 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
     Object6_1401a5760* psourceStack = sub;
     while (psourceStack->m0 != 0)
     {
-        Object_1401a5760* result5 = (Object_1401a5760*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        Object_1401a5760* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
         Object_1401a5760* value17;
         if (result5 != 0)
         {
@@ -929,17 +941,17 @@ struct BSTSmartPointer_BGSInventoryItem_Stack
 
 void BGSInventoryItem_Stack_MakeDeepCopy(const Stack* source, BSTSmartPointer_BGSInventoryItem_Stack* result);
 
-struct InventoryItem
+struct BGSInventoryItem
 {
     InventoryForm* pObject;
     BSTSmartPointer_BGSInventoryItem_Stack spStackData;
 
-    InventoryItem& BGSInventoryItem_operator_assign(const InventoryItem& source);
+    BGSInventoryItem& BGSInventoryItem_operator_assign(const BGSInventoryItem& source);
 };
 
-InventoryItem& InventoryItem::BGSInventoryItem_operator_assign(const InventoryItem& arRhs)
+BGSInventoryItem& BGSInventoryItem::BGSInventoryItem_operator_assign(const BGSInventoryItem& arRhs)
 {
-    InventoryItem copy = {arRhs.pObject, {nullptr}};
+    BGSInventoryItem copy = {arRhs.pObject, {nullptr}};
     BGSInventoryItem_Stack_MakeDeepCopy(arRhs.spStackData.pPtr, &copy.spStackData);
 
     Stack* replacement = copy.spStackData.pPtr;
@@ -1934,7 +1946,6 @@ void BGSInventoryItem_MergeStacks();
 void BGSInventoryItem_FinishLoadGame(void)
 {
     BGSInventoryItem_MergeStacks();
-    return;
 }
 }   // namespace ns_BGSInventoryItem_FinishLoadGame
 
@@ -2145,8 +2156,7 @@ uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotAr
     localState1.value2 = arEquipSlotArray;
     localState1.value1 = self;
     BGSInventoryItem_ForEachStack_lambda_5cf4822e(self, reinterpret_cast<uintptr_t>(&localState1));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
-    return value4;
+    return *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
 }
 
 // @f4 0x1401a6cd0  shared/misc/BGSInventoryItem.cpp:370
@@ -2748,10 +2758,10 @@ int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
         int i1 = BGSInventoryItemUtils_GetInventoryValue(p[0], *(uint64_t*)(l2 + 0x18));
         if (scale != 0)
         {
-            i1 = i1 * *(int32_t*)(l2 + 0x20);
+            i1 *= *(int32_t*)(l2 + 0x20);
         }
         l2 = *(uint64_t*)(l2 + 0x10);
-        ivalue = ivalue + i1;
+        ivalue += i1;
     }
     return ivalue;
 }
@@ -3461,9 +3471,9 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
   Stack *current = hold(stackData.pPtr);
   while (current) {
     Stack *other = hold(current->nextStack.pPtr);
-    bool restart = false;
+    bool brestart = false;
     if (!current->uiCount) {
-      restart = RemoveStack(current);
+      brestart = RemoveStack(current);
     } else {
       if (current->usFlags & 7)
         equipped.reset(current);
@@ -3477,14 +3487,14 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
           if (cQKIndex != 0xfe)
             current->extra->SetFavorite(cQKIndex);
           if (RemoveStack(other)) {
-            restart = true;
+            brestart = true;
             break;
           }
         }
         assign(other, other->nextStack.pPtr);
       }
     }
-    assign(current, (restart ? stackData : current->nextStack).pPtr);
+    assign(current, (brestart ? stackData : current->nextStack).pPtr);
     drop(other);
   }
   if (equipped.pPtr && stackData.pPtr != equipped.pPtr) {
@@ -3521,7 +3531,7 @@ bool CheckStackIDFunctor::BGSInventoryItem_CheckStackIDFunctor_CompareData()
 }   // namespace ns_BGSInventoryItem_CheckStackIDFunctor_CompareData
 
 // @f4 0x1401a7fa0  shared/misc/BGSInventoryItem.cpp:1497
-struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
+struct BGSInventoryItem_Stack
 {
     uint8_t unk00[0x18];
     void*   spExtra; // 0x18
@@ -3530,13 +3540,13 @@ struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other
 // Reasoned: whether the other object has this one's key.
 struct BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object
 {
-    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const;
+    bool BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const;
 
     uint64_t unk00;
     void*    key; // 0x08
 };
 
-bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_CheckExtraDataFunctor_CompareData_Other* other) const
+bool BGSInventoryItem_CheckExtraDataFunctor_CompareData_Object::BGSInventoryItem_CheckExtraDataFunctor_CompareData(const BGSInventoryItem_Stack* other) const
 {
     return key == other->spExtra;
 }
@@ -3562,10 +3572,9 @@ unsigned char ExtraDataList_CompareListForContainer(unsigned __int64, unsigned _
 
 unsigned char BGSInventoryItem_CompareExtraDataFunctor_CompareData(CompareExtraDataFunctor* apThis, Stack* arStack)
 {
-	unsigned __int64 v0 = apThis->pExtra;
-	if (v0)
+	if (apThis->pExtra)
 	{
-	unsigned char u182 = ExtraDataList_CompareListForContainer(v0, arStack->spExtra);
+	unsigned char u182 = ExtraDataList_CompareListForContainer(apThis->pExtra, arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	if ((unsigned char)v1)
 	{
@@ -3726,7 +3735,7 @@ struct BGSInventoryItem_Stack
 
 void BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl(void*, void*, BGSInventoryItem_Stack* arStack)
 {
-	arStack->usFlags = arStack->usFlags & 0xfff0;
+	arStack->usFlags &= 0xfff0;
 }
 }   // namespace ns_BGSInventoryItem_ClearEquipFlagsFunctor_WriteDataImpl
 
@@ -3852,10 +3861,9 @@ void TaskQueueInterface_QueueInventoryItemStackUpdated(uint8_t *, uint8_t *, uin
 bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,bool abManualMerge, uint8_t *ahListOwner)
 {
     char v1;
-    bool v2;
-    int64_t pstack;
+    bool result;
 
-    pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
+    int64_t pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
     do {
         if (pstack == 0) {
 LAB:
@@ -3866,15 +3874,15 @@ LAB:
             if (pstack != 0) {
 LocalLAB:
                 BGSInventoryItem_WriteStackData(self,RefHandle(pstack),(uint8_t *)(arWriteFunc));
-                if ((abManualMerge == '\0') && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
+                if (!abManualMerge && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
                     TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
-                v2 = true;
+                result = true;
             }
             else {
-                v2 = false;
+                result = false;
             }
-            return v2;
+            return result;
         }
         v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,pstack);
         if (v1 != '\0') {
@@ -4274,8 +4282,7 @@ void BGSInventoryItemEvent_NotifyOfItemStackUpdated(BSPointerHandle_TESObjectREF
         event.hOwner = apThis->iBits;
         InventoryInterface_Handle_ctor_BGSInventoryInterface(&event.hItem, result);
         InventoryInterface_Handle_dtor(result);
-        void* result4 = BGSInventoryItemEvent_QEventSource();
-        BSTEventSource_BGSInventoryItemEvent_Event_Notify(result4, &event);
+        BSTEventSource_BGSInventoryItemEvent_Event_Notify(BGSInventoryItemEvent_QEventSource(), &event);
         InventoryInterface_Handle_dtor(&event.hItem);
     }
     InventoryInterface_Handle_dtor(ahItem);
@@ -5546,11 +5553,11 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSInventoryItem_2(RefObject* ot
 namespace ns_GetItemOwnershipFunctor_operator_call {
 struct GetItemOwnershipFunctor { TESForm* pOwnershipForm; };   // the members used here
 
-struct GetItemOwnershipFunctor_operator_call_Key;
-void* ExtraDataList_GetOwner(GetItemOwnershipFunctor_operator_call_Key* key);
+struct ExtraDataList;
+void* ExtraDataList_GetOwner(ExtraDataList* key);
 
 // Reasoned: looks the key up into the result; returns whether nothing was found.
-int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, GetItemOwnershipFunctor_operator_call_Key* arExtra)
+int32_t GetItemOwnershipFunctor_operator_call(GetItemOwnershipFunctor* result, ExtraDataList* arExtra)
 {
     void* found = ExtraDataList_GetOwner(arExtra);
     result->pOwnershipForm = reinterpret_cast<TESForm*>(found);
@@ -5624,7 +5631,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
-	apThis->iValue = apThis->iValue + ((unsigned int)formValue * u202);
+	apThis->iValue += (formValue * u202);
 	return BSContainer::Continue;
 }
 }   // namespace ns_GetValueFunctor_operator_call
@@ -5855,15 +5862,15 @@ unsigned char ExtraDataList_GetQuickkeyIndex(__int64);
 
 static __forceinline void Help_1(__int64& v1027, __int64& v1005, __int64& v1028, __int64& v1004, __int64& v1029, unsigned char& v1034)
 {
-    v1027 = (__int64)(*(__int64*)((char*)(v1005) + 16));
-    v1028 = (__int64)(*(__int64*)((char*)(v1004) + 24));
-    v1029 = (__int64)(*(__int64*)((char*)(v1027) + 24));
-    v1034 = (unsigned char)ExtraDataList_GetQuickkeyIndex((__int64)(v1029));
+    v1027 = *(__int64*)((char*)(v1005) + 16);
+    v1028 = *(__int64*)((char*)(v1004) + 24);
+    v1029 = *(__int64*)((char*)(v1027) + 24);
+    v1034 = ExtraDataList_GetQuickkeyIndex(v1029);
 }
 static __forceinline void Help_2(__int64& a2, unsigned int& v1007, __int64& v1008, __int64& a0)
 {
-    *(unsigned short*)((char*)((__int64)(a2)) + 36) = (unsigned short)((unsigned short)(v1007));
-    v1008 = (__int64)(((*(__int64*)((char*)((__int64)(a0)) + 16))));
+    *(unsigned short*)((char*)(a2) + 36) = (unsigned short)(v1007);
+    v1008 = (*(__int64*)((char*)(a0) + 16));
 }
 
 static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned short& v1010, unsigned short& v1011, unsigned int& v1007, __int64& a2)
@@ -5879,7 +5886,7 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     __int64 v1003;
     __int64 v1004;
     __int64 v1005;
-    unsigned int v1006;
+    unsigned int flags;
 
     __int64 v1008;
     unsigned int v1009;
@@ -5895,14 +5902,14 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     __int64 v1043;
     unsigned int v1044;
     unsigned char t1;
-    v1003 = (__int64)(*(__int64*)((char*)((__int64)(self)) + 16));
-    v1004 = (__int64)((__int64)(arStack));
-    t1 = (unsigned char)((unsigned char)*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = (__int64)((__int64)(self));
+    v1003 = *(__int64*)((char*)(self) + 16);
+    v1004 = arStack;
+    t1 = (unsigned char)(*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
+    v1005 = self;
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
-        v1006 = (unsigned int)(*(unsigned short*)((char*)((__int64)(arStack)) + 36));
-        v1007 = (unsigned int)(v1006 & (unsigned int)(-8));
+        flags = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
+        v1007 = flags & (unsigned int)(-8);
         Help_2(arStack, v1007, v1008, self);
         {
             unsigned int& v1009_in1 = v1009;
@@ -5914,19 +5921,19 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
             v1009_in1 = (unsigned int)(*(unsigned short*)((char*)(v1008_in1) + 36));
             v1010_in1 = (unsigned short)((unsigned short)(v1009_in1) & (unsigned short)7);
             v1011_in1 = (unsigned short)((unsigned short)(v1007_in1) | v1010_in1);
-            *(unsigned short*)((char*)((__int64)(a2_in1)) + 36) = (unsigned short)(v1011_in1);
+            *(unsigned short*)((char*)(a2_in1) + 36) = v1011_in1;
         }
     }
-    v1012 = (__int64)(*(__int64*)((signed char*)((__int64)(self)) + 16));
-    __int64 v1013;
-    v1013 = (__int64)(*(__int64*)((char*)(v1012) + 24));
-    favorite = (unsigned char)ExtraDataList_IsFavorite((__int64)(v1013));
+    v1012 = *(__int64*)((signed char*)(self) + 16);
+    __int64 extra;
+    extra = *(__int64*)((char*)(v1012) + 24);
+    favorite = ExtraDataList_IsFavorite(extra);
     __int64 v1029;
     if (favorite != (unsigned char)0) {
         Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
-        v1043 = (__int64)(v1028);
+        v1043 = v1028;
         v1044 = (unsigned int)(v1034);
-        ExtraDataList_SetFavorite((__int64)(v1043), (int)((int)(v1044)));
+        ExtraDataList_SetFavorite(v1043, (int)(v1044));
     }
     return;
 }
@@ -5982,7 +5989,9 @@ void SetEnchantmentFunctor_WriteDataImpl(SetEnchantmentFunctor* apThis, void*, A
 // @f4 0x1401aaf10  shared/misc/BGSInventoryItem.cpp:1044
 namespace ns_SetFavoriteFunctor_WriteDataImpl {
 struct SetFavoriteFunctor;
-struct Arg2;
+struct BGSInventoryItem {
+struct Stack;
+};
 
 struct SetFavoriteFunctor
 {
@@ -5990,7 +5999,7 @@ struct SetFavoriteFunctor
 	unsigned char cIndex;
 };
 
-struct Arg2
+struct BGSInventoryItem::Stack
 {
 	char pad00[0x18];
 	unsigned __int64 spExtra;
@@ -5998,7 +6007,7 @@ struct Arg2
 
 void ExtraDataList_SetFavorite(unsigned __int64, unsigned int);
 
-void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, Arg2* arStack)
+void SetFavoriteFunctor_WriteDataImpl(SetFavoriteFunctor* apThis, void*, BGSInventoryItem::Stack* arStack)
 {
 	ExtraDataList_SetFavorite(arStack->spExtra, apThis->cIndex);
 }
@@ -6150,7 +6159,7 @@ extern "C" float vBS2HkScaleSC_BGSInventoryItem;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSInventoryItem;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSInventoryItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSInventoryItem()
 {
     float v = fBS2HkScaleSC_BGSInventoryItem;
@@ -6167,7 +6176,7 @@ extern "C" float vHk2BSScaleSC_BGSInventoryItem;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSInventoryItem;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSInventoryItem;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSInventoryItem()
 {
     float v = fHk2BSScaleSC_BGSInventoryItem;
@@ -6195,7 +6204,7 @@ struct ObjectHandleSlot {
 const int objectHandleSlotCount = 1 << 21;
 extern ObjectHandleSlot BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject[objectHandleSlotCount];
 
-// src: reasoned name from releasing every object reference in the global handle table.
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name from releasing every object reference in the global handle table.
 void ReleaseObjectHandleTable()
 {
     const long referenceCountMask = 0x3ff;

@@ -20,7 +20,15 @@
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
-struct CloneContext;
+struct MemoryManager;
+struct NiCloningProcess;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
 
 class SceneProperty;
 void NiObjectNET_ctor(SceneProperty* property) throw();
@@ -50,17 +58,19 @@ struct NiAlphaProperty : SceneProperty
         m_ucAlphaTestRef = 0;
     }
 
-    NiAlphaProperty* CreateClone(CloneContext* context) const;
+    NiAlphaProperty* CreateClone(NiCloningProcess* context) const;
 };
 
-void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, CloneContext* context);
+void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, NiCloningProcess* context);
 
 inline void* AllocateProperty(uint32_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
-NiAlphaProperty* NiAlphaProperty::CreateClone(CloneContext* kCloning) const
+NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const
 {
     NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
@@ -95,9 +105,9 @@ void NiProperty_CopyMembers();
 void NiAlphaProperty::CopyMembers(Arg1* pkDest)
 {
 	NiProperty_CopyMembers();
-	pkDest->m_uFlags = (unsigned short)m_uFlags;
+	pkDest->m_uFlags = m_uFlags;
 	unsigned char u2a2 = m_ucAlphaTestRef;
-	pkDest->m_ucAlphaTestRef = (unsigned char)u2a2;
+	pkDest->m_ucAlphaTestRef = u2a2;
 }
 }   // namespace ns_NiAlphaProperty_CopyMembers
 
@@ -155,7 +165,6 @@ void NiProperty_LinkObject();
 void NiAlphaProperty_LinkObject(void)
 {
     NiProperty_LinkObject();
-    return;
 }
 
 // @f4 0x141bab100  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:65
@@ -164,7 +173,6 @@ void NiProperty_RegisterStreamables();
 void NiAlphaProperty_RegisterStreamables(void)
 {
     NiProperty_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bab110  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:70
@@ -330,37 +338,35 @@ void NiAlphaProperty_SDMInit()
     uint8_t* v0;
     uint8_t* v1;
     uint8_t* v2;
-    uint8_t* allocate;
-    uint64_t t1;
     int32_t interlockedDecrement;
-    if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
     }
-    allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x30), 0, false);
-    if (((uint64_t)allocate != (uint64_t)0)) {
+    uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x30), 0, false);
+    if ((uint64_t)allocate != (uint64_t)0) {
         NiObjectNET_ctor(allocate);
         *(uint64_t*)(allocate) = (uint64_t)NiAlphaProperty_vftable;
         *(uint16_t*)(allocate + 0x28) = (uint16_t)0xec;
-        ((uint8_t*)(allocate + 0x2a))[0] = (uint8_t)0x0;
+        (allocate + 0x2a)[0] = (uint8_t)0x0;
         v0 = allocate;
         v1 = (uint8_t*)0xec;
     } else {
         v0 = 0;
         v1 = 0;
     }
-    t1 = NiAlphaProperty_ms_spDefault;
-    if ((t1 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
+    uint64_t t1 = NiAlphaProperty_ms_spDefault;
+    if (t1 != (uint64_t)v0) {
+        if ((uint64_t)v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(v0 + 0x8));
             v2 = v0;
         } else {
             v2 = 0;
         }
         NiAlphaProperty_ms_spDefault = (uint64_t)v2;
-        if ((t1 != (uint64_t)0)) {
+        if (t1 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement(&((NiAlphaProperty*)t1)->m_uiRefCount);
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t1) + 0x8))();
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t1) + 0x8))();
                 return;
             } else {
                 return;
@@ -402,7 +408,6 @@ void NiAlphaProperty_CreateObject();
 void CreateNS_NiAlphaProperty_Create(void)
 {
     NiAlphaProperty_CreateObject();
-    return;
 }
 
 // @f4 0x141bab3e0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
@@ -483,7 +488,7 @@ void NiBinaryStreamSave<NiTFlags<uint16_t, NiProperty>>(NiBinaryStream& os, NiTF
 
 // @f4 0x141bab420  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_unsigned_char_NiStream {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -501,7 +506,7 @@ void NiStream::NiStreamLoadBinary_unsigned_char_NiStream(void* value)
 
 // @f4 0x141bab450  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty {
-// The reader's stream sits at +0x398.  src: reasoned name
+// The reader's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
@@ -519,7 +524,7 @@ void NiStream::NiStreamLoadBinary_NiTFlags_unsigned_short_NiProperty(void* value
 
 // @f4 0x141bab480  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_unsigned_char_NiStream {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
@@ -537,7 +542,7 @@ void NiStream::NiStreamSaveBinary_unsigned_char_NiStream(void* value)
 
 // @f4 0x141bab4b0  gamebryo/corelibs/nimain/NiStream.inl:48
 namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_short_NiProperty {
-// The reader's stream sits at +0x3a0.  src: reasoned name
+// The reader's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;

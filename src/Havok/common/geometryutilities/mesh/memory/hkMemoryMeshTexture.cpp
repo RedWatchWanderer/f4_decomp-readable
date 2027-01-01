@@ -82,7 +82,7 @@ uint64_t * hkMemoryMeshTexture_Sampler_ctor(uint64_t *self,uint64_t imgFilename)
 {
   hkMeshTexture_Sampler_ctor();
   *self = reinterpret_cast<uint64_t>(hkMemoryMeshTexture_Sampler_vftable);
-  hkStringPtr_ctor_2((uint64_t)(self + 2), (uint64_t)(imgFilename));
+  hkStringPtr_ctor_2((uint64_t)(self + 2), imgFilename);
   return self;
 }
 
@@ -327,15 +327,12 @@ extern void hkMemoryMeshTexture_Sampler_ctor(uint64_t, uint64_t);
 
 void hkMemoryMeshTexture_createSampler(int64_t self)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
   if (value1 == 0) {
     return;
   }
   hkMemoryMeshTexture_Sampler_ctor((uint64_t)(value1), (uint64_t)(self + 0x10));
-  return;
 }
 }   // namespace ns_hkMemoryMeshTexture_createSampler
 
@@ -425,18 +422,16 @@ void* hkMemoryMeshTexture_getClassType()
 void hkArrayUtil_constructWithArray_unsigned_char(uint8_t *t,int n,int64_t tcopy)
 {
   uint8_t *value1;
-  int64_t value2;
 
-  value2 = (int64_t)n;
+  int64_t value2 = (int64_t)n;
   if (0 < n) {
     value1 = t;
     do {
       *value1 = value1[tcopy - (int64_t)t];
-      value2 = value2 + -1;
-      value1 = value1 + 1;
+      --value2;
+      ++value1;
     } while (value2 != 0);
   }
-  return;
 }
 
 // @f4 0x141f5d7b0  Havok/common/base/types/hkBaseTypes.h:753
@@ -511,7 +506,7 @@ void* hkMemoryMeshTexture_Sampler_dtor(Sampler* apArg1)
 
 // @f4 0x141f5d840  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.h:27
 namespace ns_hkMemoryMeshTexture_Sampler_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -11,22 +11,19 @@ extern void hkTrackerLayoutCalculator_getReferencesRecursive(uint64_t, uint64_t,
 
 void hkTrackerJobQueueLayoutHandler_getReferences(uint64_t self,uint64_t curBlock,int64_t curData,uint64_t curType, int64_t layoutCalc,uint64_t newBlocks)
 {
-  uint64_t typeCache_m_pntr;
   uint32_t *value2;
   int strCmp;
-  int64_t layout;
   uint32_t *value5;
   uint64_t *value6;
-  int index;
   int64_t index2;
 
-  typeCache_m_pntr = *(uint64_t *)&((fields::hkTrackerLayoutCalculator *)layoutCalc)->m_typeCache_m_pntr;
-  layout = hkTrackerLayoutCalculator_getLayout((uint64_t)(layoutCalc), (uint64_t)(curType));
-  index = 0;
+  uint64_t typeCache_m_pntr = *(uint64_t *)&((fields::hkTrackerLayoutCalculator *)layoutCalc)->m_typeCache_m_pntr;
+  int64_t layout = hkTrackerLayoutCalculator_getLayout((uint64_t)(layoutCalc), curType);
+  int index = 0;
   if (0 < *(int *)(layout + 0x20)) {
     index2 = 0;
     do {
-      value5 = (uint32_t *)hkTrackerTypeTreeCache_newNode((uint64_t)(typeCache_m_pntr), (uint64_t)(0x13));
+      value5 = (uint32_t *)hkTrackerTypeTreeCache_newNode(typeCache_m_pntr, (uint64_t)(0x13));
       value6 = (uint64_t *)(*(int64_t *)(layout + 0x18) + index2);
       value2 = (uint32_t *)*value6;
       *value5 = *value2;
@@ -35,22 +32,21 @@ void hkTrackerJobQueueLayoutHandler_getReferences(uint64_t self,uint64_t curBloc
       value5[6] = value2[6];
       *(uint64_t *)(value5 + 8) = *(uint64_t *)(value2 + 8);
       *(uint64_t *)(value5 + 10) = *(uint64_t *)(value2 + 10);
-      strCmp = (int)hkString_strCmp((uint64_t)(value6[2]), (uint64_t)("m_queueSemaphores"));
+      strCmp = (int)hkString_strCmp(value6[2], (uint64_t)("m_queueSemaphores"));
       if (strCmp == 0) {
         value5[6] = 5;
       }
       else {
-        strCmp = (int)hkString_strCmp((uint64_t)(value6[2]), (uint64_t)("m_jobFuncs"));
+        strCmp = (int)hkString_strCmp(value6[2], (uint64_t)("m_jobFuncs"));
         if (strCmp == 0) {
           value5[6] = 0xf;
         }
       }
-      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), (uint64_t)(curBlock), (uint64_t)((uint64_t)*(uint16_t *)(value6 + 1) + curData), (uint64_t)(value5), (uint64_t)(newBlocks));
-      index = index + 1;
-      index2 = index2 + 0x20;
+      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), curBlock, (uint64_t)*(uint16_t *)(value6 + 1) + curData, (uint64_t)(value5), newBlocks);
+      ++index;
+      index2 += 0x20;
     } while (index < *(int *)(layout + 0x20));
   }
-  return;
 }
 
 // @f4 0x141ac6030  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:53
@@ -80,22 +76,19 @@ extern void hkTrackerLayoutCalculator_getReferencesRecursive(uint64_t, uint64_t,
 
 void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint64_t curBlock,int64_t curData,uint64_t curType, int64_t layoutCalc,uint64_t newBlocks)
 {
-  uint64_t typeCache_m_pntr;
   int64_t value2;
   uint32_t *value3;
   int strCmp;
-  int64_t layout;
   uint32_t *value6;
   int64_t index2;
-  int index;
 
-  typeCache_m_pntr = *(uint64_t *)&((fields::hkTrackerLayoutCalculator *)layoutCalc)->m_typeCache_m_pntr;
-  layout = hkTrackerLayoutCalculator_getLayout((uint64_t)(layoutCalc), (uint64_t)(curType));
-  index = 0;
+  uint64_t typeCache_m_pntr = *(uint64_t *)&((fields::hkTrackerLayoutCalculator *)layoutCalc)->m_typeCache_m_pntr;
+  int64_t layout = hkTrackerLayoutCalculator_getLayout((uint64_t)(layoutCalc), curType);
+  int index = 0;
   if (0 < *(int *)(layout + 0x20)) {
     index2 = 0;
     do {
-      value6 = (uint32_t *)hkTrackerTypeTreeCache_newNode((uint64_t)(typeCache_m_pntr), (uint64_t)(0x13));
+      value6 = (uint32_t *)hkTrackerTypeTreeCache_newNode(typeCache_m_pntr, (uint64_t)(0x13));
       value2 = *(int64_t *)(layout + 0x18);
       value3 = *(uint32_t **)(value2 + index2);
       *value6 = *value3;
@@ -104,16 +97,15 @@ void hkTrackerJobQueueDynamicDataLayoutHandler_getReferences(uint64_t self,uint6
       value6[6] = value3[6];
       *(uint64_t *)(value6 + 8) = *(uint64_t *)(value3 + 8);
       *(uint64_t *)(value6 + 10) = *(uint64_t *)(value3 + 10);
-      strCmp = (int)hkString_strCmp((uint64_t)(*(uint64_t *)(value2 + 0x10 + index2)), (uint64_t)("m_jobQueue"));
+      strCmp = (int)hkString_strCmp(*(uint64_t *)(value2 + 0x10 + index2), (uint64_t)("m_jobQueue"));
       if (strCmp == 0) {
         value6[6] = 0x14;
       }
-      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), (uint64_t)(curBlock), (uint64_t)((uint64_t)*(uint16_t *)(value2 + 8 + index2) + curData), (uint64_t)(value6), (uint64_t)(newBlocks));
-      index = index + 1;
-      index2 = index2 + 0x20;
+      hkTrackerLayoutCalculator_getReferencesRecursive((uint64_t)(layoutCalc), curBlock, (uint64_t)*(uint16_t *)(value2 + 8 + index2) + curData, (uint64_t)(value6), newBlocks);
+      ++index;
+      index2 += 0x20;
     } while (index < *(int *)(layout + 0x20));
   }
-  return;
 }
 
 // @f4 0x141ac6160  Havok/common/base/memory/tracker/layoutcalculator/handler/hkTrackerJobQueueLayoutHandler.cpp:93

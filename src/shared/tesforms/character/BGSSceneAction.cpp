@@ -219,9 +219,9 @@ bool BGSSceneAction::Load(TESFile* apFile)
         case CHUNK_NAM0:
             break;
         case CHUNK_ALID: {
-            uint32_t actorID;
-            result = apFile->GetChunkData(&actorID, 4);
-            iActorID = actorID;
+            uint32_t iid;
+            result = apFile->GetChunkData(&iid, 4);
+            iActorID = iid;
             break;
         }
         case CHUNK_FNAM:
@@ -306,8 +306,8 @@ struct Arg1
 void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apCopy)
 {
 	apThis->iActorID = apCopy->iActorID;
-	apThis->iStartPhase = (unsigned short)apCopy->iStartPhase;
-	apThis->iEndPhase = (unsigned short)apCopy->iEndPhase;
+	apThis->iStartPhase = apCopy->iStartPhase;
+	apThis->iEndPhase = apCopy->iEndPhase;
 	unsigned int u102 = apCopy->iFlags;
 	apThis->iFlags = u102;
 }
@@ -353,11 +353,11 @@ extern void BGSLoadGameBuffer_LoadDataEndian(void* a3, uint8_t* out, uint32_t a,
 
 // src: reasoned from disassembly
 void BGSSceneAction_LoadGame(Obj* obj, int unused, void* apLoadGameBuffer) {
-    uint8_t v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit0 = v;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    obj->bit1 = v;
+    uint8_t btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit0 = btemp;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &btemp, 1, 1);
+    obj->bit1 = btemp;
 }
 
 // @f4 0x140597830  shared/tesforms/character/BGSSceneAction.cpp:212
@@ -481,7 +481,6 @@ class BGSSceneAction;
 
 class BGSSceneAction
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -510,7 +509,7 @@ public:
 
 void BGSSceneAction_ResetActionData(BGSSceneAction* apThis)
 {
-	apThis->u14 = apThis->u14 & 0xfc;
+	apThis->u14 &= 0xfc;
 	apThis->CleanUpActionActor();
 }
 }   // namespace ns_BGSSceneAction_ResetActionData
@@ -621,7 +620,7 @@ void BGSSceneAction::UpdateAction()
 
 // @f4 0x1405979a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -632,7 +631,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSSceneAction_lambda_38999ae0_operator_call(void* self, Closable21e* apAlias)
+int BGSSceneAction_lambda_38999ae0_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -917,7 +916,6 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     uint64_t v5;
     uint64_t v6;
     uint64_t v7;
-    uint64_t t0;
     uint32_t t1;
     uint32_t t2;
     uint64_t t3;
@@ -925,41 +923,40 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     uint64_t t5;
     uint64_t t6;
     uint32_t decRef;
-    uint64_t t8;
     uint32_t decRef2;
     *(uint64_t*)(self) = (uint64_t)BGSSceneActionDialogue_vftable;
     BSCRC32_GenerateCRC_uint64((uint8_t*)&h8, (uint64_t)self, 0);
-    t0 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTable;
+    if (t0 != (uint64_t)0) {
         t1 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
         t2 = h8;
-        if ((*(uint64_t*)(((uint8_t*)(uint8_t*)t0 + (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0)) {
+        if (*(uint64_t*)(((uint8_t*)t0 + (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0) {
             v0 = 0;
             v1 = (t0 + ((((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * (uint64_t)8));
             t3 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTerminator;
             do {
-                t4 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
-                if ((*(uint64_t*)((uint8_t*)(uint8_t*)v1) == (uint64_t)self)) {
-                    t5 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
-                    if ((t5 == t3)) {
-                        if ((v0 != (uint64_t)0)) {
-                            *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = t3;
+                t4 = *(uint64_t*)((uint8_t*)v1 + 0x10);
+                if (*(uint64_t*)((uint8_t*)v1) == (uint64_t)self) {
+                    t5 = *(uint64_t*)((uint8_t*)v1 + 0x10);
+                    if (t5 == t3) {
+                        if (v0 != (uint64_t)0) {
+                            *(uint64_t*)((uint8_t*)v0 + 0x10) = t3;
                             v2 = v0;
                         } else {
                             v2 = (uint64_t)0;
                         }
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                     } else {
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                         ((void (*)(uint64_t, uint32_t, uint64_t, uint32_t))imp_memcpy_s)(v1, 0x18, t5, 0x18);
-                        *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)t5 + 0x10) = (uint64_t)0;
                     }
                     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree = (BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree + 1);
                     t6 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;
-                    if ((t6 != (uint64_t)0)) {
+                    if (t6 != (uint64_t)0) {
                         decRef = BSInputEnableLayer_DecRef((uint8_t*)t6);
-                        if ((decRef == 0)) {
-                            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+                        if (decRef == 0) {
+                            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                             }
                             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t6, false);
@@ -968,7 +965,7 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
                     } else {
                         v3 = (uint64_t)0;
                     }
-                    if ((*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0)) {
+                    if (*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0) {
                         BSTArrayHeapAllocator_Deallocate((self + 0x30));
                         ((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_iSize = 0;
                     }
@@ -979,7 +976,7 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
                 }
                 v0 = v1;
                 v1 = t4;
-            } while ((v1 != t3));
+            } while (v1 != t3);
             v4 = v0;
             v5 = t3;
         } else {
@@ -990,11 +987,11 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     } else {
         v6 = (uint64_t)0;
     }
-    t8 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;
-    if ((t8 != (uint64_t)0)) {
+    uint64_t t8 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;
+    if (t8 != (uint64_t)0) {
         decRef2 = BSInputEnableLayer_DecRef((uint8_t*)t8);
-        if ((decRef2 == 0)) {
-            if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+        if (decRef2 == 0) {
+            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
             }
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t8, false);
@@ -1003,7 +1000,7 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     } else {
         v7 = (uint64_t)0;
     }
-    if ((*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_pBuffer != (uint64_t)0) {
         BSTArrayHeapAllocator_Deallocate((self + 0x30));
         ((fields::BGSSceneActionDialogue *)self)->iHeadTrackTargetA_iSize = 0;
     }
@@ -1279,8 +1276,8 @@ bool BSTScatterTableBase_RemoveImpl_BGSSceneActionDialogue(BSTScatterTableBase* 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction);
 }
 
 // @f4 0x1429d4ec0  bsresource/bsresourcestreamer.h:162
@@ -1288,8 +1285,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSce
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction
 
@@ -1304,7 +1301,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSSceneAction()
 
 // @f4 0x142b6de40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction()
 {
@@ -1312,7 +1309,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSceneAction
 
 // @f4 0x142b6de50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSceneAction()
 {

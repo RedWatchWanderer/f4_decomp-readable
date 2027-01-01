@@ -1,4 +1,5 @@
 // Functions of shared/misc/BGSLocalizedString in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRINGCS_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -24,10 +25,9 @@
 #include "shared/TableEntry.h"
 #include "shared/ScatterEntry.h"
 #include "Setting.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x1401b2cf0  shared/misc/BGSLocalizedString.cpp:2334
 namespace ns_BGSLocalizedString_ctor {
@@ -43,7 +43,7 @@ void* BGSLocalizedString_ctor(BGSLocalizedString* apArg1)
 {
     if ((BSFixedStringCS_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedStringCS_QEmptyString_local_static_guard = BSFixedStringCS_QEmptyString_local_static_guard | 1;
+        BSFixedStringCS_QEmptyString_local_static_guard |= 1;
         BSFixedStringCS_ctor_char(BSFixedStringCS_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedStringCS_QEmptyString_empty);
     }
@@ -396,11 +396,11 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
 }   // namespace ns_BGSLocalizedString_LoadChunk
 
 // @f4 0x1401b3370  shared/misc/BGSLocalizedString.cpp:2770
-struct Integer {
+struct BGSLocalizedStringDL {
     int uiID;
 };
 
-Integer* BGSLocalizedStringDL_ctor(Integer* integer)
+BGSLocalizedStringDL* BGSLocalizedStringDL_ctor(BGSLocalizedStringDL* integer)
 {
     integer->uiID = 0;
     return integer;
@@ -485,8 +485,17 @@ void BGSLocalizedStrings_InitSDM()
 
 // @f4 0x1401b3bb0  shared/misc/BGSLocalizedString.cpp:2521
 namespace ns_BGSLocalizedStrings_KillSDM {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+extern unsigned MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer[];
+extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
+extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired) throw();
+
 static __forceinline void Free(void* p) throw() {
-    MemoryManager::Instance().Deallocate(p, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), p, false);
 }
 
 class BSFixedString {
@@ -727,12 +736,12 @@ extern "C" __declspec(dllimport) int __cdecl strcpy_s(char*, size_t, const char*
 BGSLocalizedStrings_ScrapStringBuffer* ErrorScrapString(BGSLocalizedStrings_ScrapStringBuffer* apThis)
 {
 	unsigned int length = BSFixedStringCS_QLength(ErrorStringC);
-	unsigned int uierrorSize = (unsigned int)length + 1;
+	unsigned int uierrorSize = length + 1;
 	unsigned __int64 string = BSFixedStringCS_QString(ErrorStringC);
 	MemoryManager_AutoScrapBuffer_ctor_uint64(apThis, uierrorSize, 8);
-	unsigned __int64 v1 = apThis->Buffer;
+	unsigned __int64 buffer = apThis->Buffer;
 	apThis->Offset = 0;
-	strcpy_s((char*)v1, uierrorSize, (const char*)string);
+	strcpy_s((char*)buffer, uierrorSize, (const char*)string);
 	return apThis;
 }
 }   // namespace ns_ErrorScrapString
@@ -772,9 +781,9 @@ void GetStringsFilePath(char* apBuffer, uint32_t auiBufSize, const char* apTESFi
     const char* pfilename = apTESFilename;
     if (pext)
     {
-        size_t length = pext - apTESFilename;
-        strncpy_s(localNameCopy, length + 1, apTESFilename, length);
-        localNameCopy[length] = 0;
+        size_t uinameLen = pext - apTESFilename;
+        strncpy_s(localNameCopy, uinameLen + 1, apTESFilename, uinameLen);
+        localNameCopy[uinameLen] = 0;
         pfilename = localNameCopy;
     }
     if (abPrependData)
@@ -1457,30 +1466,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOp
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_NoOpPreviousValueFunctor
 
 // @f4 0x1401b51d0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BGSLocalizedString(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BGSLocalizedString(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_BSFixedStringCS(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableBase::SetAtImpl(const unsigned int&, const BSFixedStringCS&, BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1401b5260  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableKernel {
@@ -2151,26 +2137,7 @@ void* StringFileInfo_scalar_deleting_dtor(void* object, uint32_t flags)
 }   // namespace ns_StringFileInfo_scalar_deleting_dtor
 
 // @f4 0x1401b6a50  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString {
-// BSTScatterTableEntry<uint, BSFixedStringCS>: one slot of the hash table.
-struct UintBSFixedStringCSEntry {
-    uint32_t key;
-    void* value;
-    UintBSFixedStringCSEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, BSFixedStringCS>>
-struct UintBSFixedStringCSEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* UintBSFixedStringCSEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString(uint32_t auiCount)
-{
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(UintBSFixedStringCSEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSLocalizedString
+template BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1401b6aa0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo {
@@ -2273,12 +2240,7 @@ void BSTScatterTableKernel_ConstructEntry_StringFileInfo(ChainTarget* apEntry, v
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo
 
 // @f4 0x1401b6c30  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS {
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSFixedStringCS
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1401b6c70  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo {
@@ -2327,41 +2289,7 @@ unsigned int ExtractID(const char* apString)
 }   // namespace ns_ExtractID
 
 // @f4 0x1401b6de0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_4 {
-struct BSTScatterTableEntry_unsigned_int_BSFixedStringCS {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pTerminator;
-
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel_GetAt_BGSLocalizedString_4(BSTScatterTableEntry_unsigned_int_BSFixedStringCS* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSLocalizedString_4(BSTScatterTableEntry_unsigned_int_BSFixedStringCS* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_4
+template const BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry* BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x1401b6e40  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSLocalizedString_5 {
@@ -2582,60 +2510,25 @@ struct SortedArray {
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
     int iindex = -1;
     if (uiNumEntries) {
-        uint32_t low = 0;
+        uint32_t uilow = 0;
         uint32_t uihigh = uiNumEntries;
         do {
-            uint32_t uimid = (uihigh + low) >> 1;
+            uint32_t uimid = (uihigh + uilow) >> 1;
             uint32_t current = pEntryArray[uimid].uiID;
             if (auiID < current) {
                 uihigh = uimid;
             } else if (auiID > current) {
-                low = uimid + 1;
+                uilow = uimid + 1;
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == -1);
+        } while (uilow < uihigh && iindex == -1);
     }
     return iindex;
 }
 
 // @f4 0x1401b7140  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS {
-// BSTScatterTableEntry<uint, BSFixedStringCS>: one slot of the hash table.
-struct BSTScatterTableEntry_unsigned_int_BSFixedStringCS {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values BSFixedStringCS: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS(BSTScatterTableEntry_unsigned_int_BSFixedStringCS* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_unsigned_int_BSFixedStringCS* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS(BSTScatterTableEntry_unsigned_int_BSFixedStringCS* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_BSFixedStringCS* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS
+template BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry* BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry*);
 
 // @f4 0x1401b71a0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_PersistentStringInfo {
@@ -2662,9 +2555,9 @@ BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* BSFixedStringAnonymo
 {
     BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2700,9 +2593,9 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 {
     BSFixedStringAnonymous_namespace_StringFileInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2723,12 +2616,7 @@ bool HasLocalizationIdPrefix(const char* apString)
 }
 
 // @f4 0x1401b73e0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS(const unsigned int&, const BSFixedStringCS&)
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS
+template void BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableKernel::NoOpFunctor(const unsigned int&, const BSFixedStringCS&);
 
 // @f4 0x1401b73f0  bscore/BSTScatterTable.h:148
 // Does nothing (an empty override or callback).
@@ -2756,52 +2644,9 @@ void PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID,
 // @f4 0x1401b7540  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_uint_BSFixedStringCS {
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_BGSLocalizedString_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_BGSLocalizedString_2(table, entries, hash, slot->item);
-            }
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_BSFixedStringCS
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableBase::Rehash();
 
 // @f4 0x1401b7650  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
@@ -2904,50 +2749,7 @@ void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
 
 // @f4 0x1401b7880  bscore/BSTScatterTable.h:1030
-namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedStringCS {
-struct Slot {
-    uint64_t field_00;
-    uint64_t field_08;
-    uint64_t link;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t field_18;
-    Slot* pTable;
-};
-
-// Allocates the slot array of an empty table, sized to a power of two of at least the requested count.
-void BSTScatterTableBase_ReserveImpl_BSFixedStringCS(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    if (auiSize == 0)
-        return;
-    if (table->pTable != 0 || table->uiSize != 0)
-        return;
-    uint32_t size = 1;
-    uint32_t steps = 31;
-    while (size < auiSize) {
-        if (steps-- == 0)
-            break;
-        size += size;
-    }
-    Slot* slots = static_cast<Slot*>(MemoryManager::Instance().Allocate(size * sizeof(Slot), 0, false));
-    table->pTable = slots;
-    if (!slots)
-        return;
-    table->uiSize = size;
-    table->uiFree = size;
-    table->uiLastFree = size;
-    for (; size != 0; --size) {
-        slots->link = 0;
-        ++slots;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ReserveImpl_BSFixedStringCS
+template void BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableBase::ReserveImpl(unsigned int);
 
 // @f4 0x1401b7940  shared/misc/BGSLocalizedString.cpp:1834
 namespace ns_PersistentStringInfo_ResolveID {
@@ -2976,31 +2778,31 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
     __int64 v1052;
     __int64 v1053;
     unsigned char t2;
-    v1002 = (__int64)((__int64)(arString));
-    if ((unsigned int)(auiID) == (unsigned int)0) {
-        v1003 = (unsigned int)((int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard));
+    v1002 = arString;
+    if (auiID == (unsigned int)0) {
+        v1003 = (unsigned int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard);
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
-            v1004 = (unsigned int)(v1003 | (unsigned int)1);
-            v1005 = (__int64)((__int64)"");
-            v1006 = (__int64)((__int64)BSFixedStringCS_QEmptyString_empty);
+            v1004 = v1003 | (unsigned int)1;
+            v1005 = (__int64)"";
+            v1006 = (__int64)BSFixedStringCS_QEmptyString_empty;
             *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1004);
-            BSFixedStringCS_ctor_char((__int64)(v1006), (__int64)(v1005));
-            v1020 = (__int64)((__int64)atexit_BSFixedStringCS_QEmptyString_empty);
-            atexit_atonexit((__int64)(v1020));
+            BSFixedStringCS_ctor_char(v1006, v1005);
+            v1020 = (__int64)atexit_BSFixedStringCS_QEmptyString_empty;
+            atexit_atonexit(v1020);
         }
-        v1034 = (__int64)((__int64)BSFixedStringCS_QEmptyString_empty);
-        v1035 = (__int64)(v1002);
-        BSFixedStringCS_operator_assign((__int64)(v1035), (__int64)(v1034));
+        v1034 = (__int64)BSFixedStringCS_QEmptyString_empty;
+        v1035 = v1002;
+        BSFixedStringCS_operator_assign(v1035, v1034);
         return;
     }
-    v1037 = (__int64)((__int64)&auiID);
-    v1038 = (__int64)((__int64)(self) + (__int64)8);
-    bSFixedStringCS = (unsigned char)BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS((__int64)(v1038), (void*)((__int64)(v1037)));
+    v1037 = (__int64)&auiID;
+    v1038 = self + (__int64)8;
+    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(v1038, (void*)(v1037));
     if (bSFixedStringCS == (unsigned char)0) {
-        v1052 = (__int64)((__int64)ErrorStringC);
-        v1053 = (__int64)(v1002);
-        BSFixedStringCS_operator_assign((__int64)(v1053), (__int64)(v1052));
+        v1052 = (__int64)ErrorStringC;
+        v1053 = v1002;
+        BSFixedStringCS_operator_assign(v1053, v1052);
         return;
     }
     return;
@@ -3008,55 +2810,7 @@ void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 ar
 }   // namespace ns_PersistentStringInfo_ResolveID
 
 // @f4 0x1401b81a0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_2 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_BGSLocalizedString_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_BSFixedStringCS(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSLocalizedString_2
+template bool BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableEntry*);
 
 // @f4 0x1401b82f0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
@@ -3135,28 +2889,7 @@ bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHea
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator
 
 // @f4 0x1401b8590  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSLocalizedString(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_uint_BSFixedStringCS(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BGSLocalizedString(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_uint_BSFixedStringCS(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSFixedStringCS_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableBase::SetAtImpl(const unsigned int&, const BSFixedStringCS&);
 
 // @f4 0x1401b8620  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator {
@@ -3309,7 +3042,7 @@ void InitINISetting_bReconstructIDTags_General()
 }   // namespace ns_init_bReconstructIDTags
 
 // @f4 0x142b59830
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::DLInfoMap'
 
 extern char DLInfoMap_at_8;
 void BSTScatterTableBase_dtor_StringFileInfo(void *object);
@@ -3318,7 +3051,7 @@ void atexit_DLInfoMap() { BSTScatterTableBase_dtor_StringFileInfo(&DLInfoMap_at_
 
 // @f4 0x142b59840
 namespace ns_atexit_ErrorStringC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ErrorStringC'
 
 extern char ErrorStringC;
 void BSFixedStringCS_dtor(void *object);
@@ -3328,7 +3061,7 @@ void atexit_ErrorStringC() { BSFixedStringCS_dtor(&ErrorStringC); }
 
 // @f4 0x142b59850
 namespace ns_atexit_ILInfoMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ILInfoMap'
 
 extern char ILInfoMap_at_8;
 void BSTScatterTableBase_dtor_StringFileInfo(void *object);
@@ -3338,7 +3071,7 @@ void atexit_ILInfoMap() { BSTScatterTableBase_dtor_StringFileInfo(&ILInfoMap_at_
 
 // @f4 0x142b59860
 namespace ns_atexit_PLInfoMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PLInfoMap'
 
 extern char PLInfoMap_at_8;
 void BSTScatterTableBase_dtor_PersistentStringInfo(void *object);

@@ -61,22 +61,20 @@ unsigned __int64 ActorUtils_GetBodyPart3D_BGSBodyPartData(unsigned __int64, unsi
 
 unsigned __int64 ActorUtils_GetBodyPart3D_TESObject(Object* apThis, unsigned __int64 auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3)
 {
-	unsigned __int64 v2;
-	v2 = 0;
+	unsigned __int64 result = 0;
 	if (apThis->cFormType == 0x2d)
 	{
 	unsigned __int64 u1b82 = apThis->u1b8;
-	unsigned __int64 v1;
-	v1 = 0;
+	unsigned __int64 v1 = 0;
 	if (u1b82)
 	{
 	unsigned __int64 bodyPartData = TESRace_GetBodyPartData(u1b82);
 	v1 = bodyPartData;
 	}
-	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, auiArg1, auiArg2, (unsigned char)((unsigned char)auiArg3));
-	v2 = bGSBodyPartData;
+	unsigned __int64 bGSBodyPartData = ActorUtils_GetBodyPart3D_BGSBodyPartData(v1, auiArg1, auiArg2, auiArg3);
+	result = bGSBodyPartData;
 	}
-	return v2;
+	return result;
 }
 
 // @f4 0x1401e6c30  shared/misc/TESActorUtils.cpp:86
@@ -465,7 +463,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_TESActorUtils()
 
 // @f4 0x142b5b430
 namespace ns_atexit_CompanionDisableMenuAllDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CompanionDisableMenuAllDO_SC'
 
 extern char CompanionDisableMenuAllDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -474,7 +472,7 @@ void atexit_CompanionDisableMenuAllDO_SC() { BGSDefaultObject_dtor(&CompanionDis
 }   // namespace ns_atexit_CompanionDisableMenuAllDO_SC
 
 // @f4 0x142b5b440
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CompanionDisableMenuCommandDO_SC'
 
 extern char CompanionDisableMenuCommandDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -483,7 +481,7 @@ void atexit_CompanionDisableMenuCommandDO_SC() { BGSDefaultObject_dtor(&Companio
 
 // @f4 0x142b5b450
 namespace ns_atexit_CompanionDisableMenuDialogueDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CompanionDisableMenuDialogueDO_SC'
 
 extern char CompanionDisableMenuDialogueDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -493,7 +491,7 @@ void atexit_CompanionDisableMenuDialogueDO_SC() { BGSDefaultObject_dtor(&Compani
 
 // @f4 0x142b5b460
 namespace ns_atexit_CompanionDisableMenuDismissDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CompanionDisableMenuDismissDO_SC'
 
 extern char CompanionDisableMenuDismissDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -503,7 +501,7 @@ void atexit_CompanionDisableMenuDismissDO_SC() { BGSDefaultObject_dtor(&Companio
 
 // @f4 0x142b5b470
 namespace ns_atexit_CompanionDisableMenuTradeDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CompanionDisableMenuTradeDO_SC'
 
 extern char CompanionDisableMenuTradeDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -513,7 +511,7 @@ void atexit_CompanionDisableMenuTradeDO_SC() { BGSDefaultObject_dtor(&CompanionD
 
 // @f4 0x142b5b480
 namespace ns_atexit_FastTravelFlightLandingLinkedRefKeyword_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'FastTravelFlightLandingLinkedRefKeyword_DO'
 
 extern char FastTravelFlightLandingLinkedRefKeyword_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -523,7 +521,7 @@ void atexit_FastTravelFlightLandingLinkedRefKeyword_DO() { BGSDefaultObject_dtor
 
 // @f4 0x142b5b490
 namespace ns_atexit_PassengerMountCanFastTravel_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PassengerMountCanFastTravel_DO'
 
 extern char PassengerMountCanFastTravel_DO;
 void BGSDefaultObject_dtor(void *object);

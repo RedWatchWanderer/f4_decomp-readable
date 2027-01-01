@@ -1379,7 +1379,11 @@ struct Self_141437f20;
 struct Param_141437f20;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141437f20;
-struct VirtualMachine_141437f20;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1449,7 +1453,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BSFixedString(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_141437f20*, unsigned int, Self_141437f20*, const Param_141437f20&), const Param_141437f20& p1,
-	VirtualMachine_141437f20* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141437f20* self = reinterpret_cast<Self_141437f20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1480,7 +1484,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_141437ff0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_141437ff0;
@@ -1545,7 +1553,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 bool BSScript_NativeFunction2_StubHandler_CallStub_bool_BSFixedString(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_141437ff0*, Param2_141437ff0*),
 	Param1_141437ff0* p1, Param2_141437ff0* p2,
-	VirtualMachine_141437ff0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -1566,7 +1574,11 @@ struct Self_1414387d0;
 struct Param_1414387d0;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_1414387d0;
-struct VirtualMachine_1414387d0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1636,7 +1648,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_Actor(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_1414387d0*, unsigned int, Self_1414387d0*, const Param_1414387d0&), const Param_1414387d0& p1,
-	VirtualMachine_1414387d0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_1414387d0* self = reinterpret_cast<Self_1414387d0*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1657,7 +1669,11 @@ struct Self_141438c20;
 struct Param_141438c20;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141438c20;
-struct VirtualMachine_141438c20;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1727,7 +1743,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_BGSKeyword(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_141438c20*, unsigned int, Self_141438c20*, const Param_141438c20&), const Param_141438c20& p1,
-	VirtualMachine_141438c20* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141438c20* self = reinterpret_cast<Self_141438c20*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1748,7 +1764,11 @@ struct Self_141439090;
 struct Param_141439090;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141439090;
-struct VirtualMachine_141439090;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -1818,7 +1838,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_BGSLocationRefType(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_141439090*, unsigned int, Self_141439090*, const Param_141439090&), const Param_141439090& p1,
-	VirtualMachine_141439090* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141439090* self = reinterpret_cast<Self_141439090*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -1849,7 +1869,11 @@ struct IVirtualMachine_14139e0e0;
 struct Variable_14139e0e0;
 
 // The virtual machine as the stub handlers receive it; only passed on here.
-struct VirtualMachine_1414394a0;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // The native function's two arguments; only passed on here.
 struct Param1_1414394a0;
@@ -1914,7 +1938,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 bool BSScript_NativeFunction2_StubHandler_CallStub_TESObjectREFR_bool_TESForm(Variable_14139e0e0& arSelf,
 	bool (*apStub)(IVirtualMachine_14139e0e0*, unsigned int, Actor*, Param1_1414394a0*, Param2_1414394a0*),
 	Param1_1414394a0* p1, Param2_1414394a0* p2,
-	VirtualMachine_1414394a0* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Actor* pSelf = BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(arSelf, *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM));
 	bool bSuccess = false;
@@ -1935,7 +1959,11 @@ struct Self_141439570;
 struct Param_141439570;
 // The virtual machine as the native stubs see it; only passed on here.
 struct IVirtualMachine_141439570;
-struct VirtualMachine_141439570;
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 
 // src: RTTI
 class Actor;
@@ -2005,7 +2033,7 @@ Actor* BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(const Variable_1413
 // result in arRetValue. Returns false when the object cannot be resolved.
 bool BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_0_BGSTESObjectREFRBindings_2(BSScript_Variable& arSelf,
 	bool (*apStub)(IVirtualMachine_141439570*, unsigned int, Self_141439570*, const Param_141439570&), const Param_141439570& p1,
-	VirtualMachine_141439570* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
+	BSScript::Internal::VirtualMachine* apVM, unsigned int auiStackID, BSScript_Variable& arRetValue)
 {
 	Self_141439570* self = reinterpret_cast<Self_141439570*>(BSScript_TypeTraits_TESObjectREFR_ExtractFromVariable(*reinterpret_cast<const Variable_14139e0e0*>(&arSelf), *reinterpret_cast<IVirtualMachine_14139e0e0*>(apVM)));
 	bool bSuccess = false;
@@ -4624,7 +4652,7 @@ uint64_t* BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable(
     GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj();
 
     bool isObject = BSScript_TypeInfo_GetRawType(aVar) == BSScript::TypeInfo_RawType::OBJECT;
-    if ((isObject & isObject))
+    if (isObject & isObject)
     {
         Object** reference = BSScript_Variable_AsObjectReference(aVar);
         Object* object = (&*reference)[0];
@@ -4690,7 +4718,7 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_9b68ddba_GetErrorMsg(Object
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
@@ -4990,7 +5018,7 @@ BSScript_TypeTraits_GameScript_RefrOrInventoryObj_GetFromStackFrame(uint64_t *ar
 
   if (auiIndex < aFrame->uiSize) {
     stackFrameVariable = BSScript_Stack_GetStackFrameVariable((uint64_t)(aFrame->rkParent));
-    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),(uint64_t)(stackFrameVariable),(uint64_t)(arVM));
+    value2 = (uint64_t *)BSScript_TypeTraits_GameScript_RefrOrInventoryObj_ExtractFromVariable((uint64_t)(value3),stackFrameVariable,arVM);
   }
   else {
     value2 = (uint64_t *)GameScript_RefrOrInventoryObj_ctor_BGSGameScriptInventoryObj((uint64_t)(value4));
@@ -7992,7 +8020,6 @@ void GameScript_MoveToBaseFunctor_LoadBaseData();
 void GameScript_MoveToNearestNavmeshLocFunctor_LoadImpl(void)
 {
     GameScript_MoveToBaseFunctor_LoadBaseData();
-    return;
 }
 }   // namespace ns_GameScript_MoveToNearestNavmeshLocFunctor_LoadImpl
 
@@ -8621,8 +8648,14 @@ template bool NativeFunction0<TESObjectREFR, unsigned int>::MarshallAndDispatch(
 // @f4 0x14143cdb0  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_float_MarshallAndDispatch {
 struct ScriptFrame;
-struct ScriptResult;
-struct ScriptVM;
+namespace BSScript {
+struct Variable;
+}
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct ScriptTarget;
 
 struct StackFrame
@@ -8630,7 +8663,7 @@ struct StackFrame
     ScriptFrame* rkParent;
 };
 
-typedef float (*ScriptCallback)(ScriptVM* vm, uint32_t stackId, ScriptTarget* target);
+typedef float (*ScriptCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, ScriptTarget* target);
 
 struct BSScript_NativeFunction0_TESObjectREFR_float
 {
@@ -8639,11 +8672,11 @@ struct BSScript_NativeFunction0_TESObjectREFR_float
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptFrame* frame, StackFrame* stack);
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float(ScriptResult* output, ScriptCallback callback, ScriptVM* vm,
-                   uint32_t stackId, ScriptResult* result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float(BSScript::Variable* output, ScriptCallback callback, BSScript::Internal::VirtualMachine* vm,
+                   uint32_t stackId, BSScript::Variable* result);
 
-bool BSScript_NativeFunction0_TESObjectREFR_float_MarshallAndDispatch(BSScript_NativeFunction0_TESObjectREFR_float* call, ScriptResult* arSelf, ScriptVM* arVM,
-                   uint32_t auiStackID, ScriptResult* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction0_TESObjectREFR_float_MarshallAndDispatch(BSScript_NativeFunction0_TESObjectREFR_float* call, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM,
+                   uint32_t auiStackID, BSScript::Variable* arRetVal, StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     return BSScript_NativeFunction0_StubHandler_CallStub_TESObjectREFR_float(arSelf, call->pStub, arVM, auiStackID, arRetVal);
@@ -9019,8 +9052,14 @@ template bool NativeFunction0<TESObjectREFR, TESObjectCELL*>::MarshallAndDispatc
 // @f4 0x14143d050  bsscript/bsscriptnativefunctionimpl.inl:149
 namespace ns_BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_MarshallAndDispatch {
 struct ScriptStack;
-struct ScriptValue;
-struct ScriptVM;
+namespace BSScript {
+struct Variable;
+}
+namespace BSScript {
+namespace Internal {
+struct VirtualMachine;
+}
+}
 struct TESObjectREFR;
 struct TESWorldSpace;
 
@@ -9029,7 +9068,7 @@ struct StackFrame
     ScriptStack* rkParent;
 };
 
-typedef TESWorldSpace* (*NativeCallback)(ScriptVM* vm, uint32_t stackId, TESObjectREFR* object);
+typedef TESWorldSpace* (*NativeCallback)(BSScript::Internal::VirtualMachine* vm, uint32_t stackId, TESObjectREFR* object);
 
 struct BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_ptr
 {
@@ -9038,11 +9077,11 @@ struct BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_ptr
 };
 
 uint32_t BSScript_Stack_GetPageForFrame(ScriptStack* stack, StackFrame* frame);
-bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(ScriptValue* self, NativeCallback callback, ScriptVM* vm,
-                   uint32_t stackId, ScriptValue* result);
+bool BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(BSScript::Variable* self, NativeCallback callback, BSScript::Internal::VirtualMachine* vm,
+                   uint32_t stackId, BSScript::Variable* result);
 
-bool BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_MarshallAndDispatch(BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_ptr* call, ScriptValue* arSelf, ScriptVM* arVM,
-                   uint32_t auiStackID, ScriptValue* arRetVal, StackFrame* arStackFrame)
+bool BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_MarshallAndDispatch(BSScript_NativeFunction0_TESObjectREFR_TESWorldSpace_ptr* call, BSScript::Variable* arSelf, BSScript::Internal::VirtualMachine* arVM,
+                   uint32_t auiStackID, BSScript::Variable* arRetVal, StackFrame* arStackFrame)
 {
     BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);
     return BSScript_NativeFunction0_StubHandler_CallStub_TESWorldSpace(arSelf, call->pStub, arVM, auiStackID, arRetVal);
@@ -11255,7 +11294,7 @@ uint64_t BSScript_NativeFunction1_MarshallAndDispatch_TESObjectREFR_bool(BSScrip
 namespace ns_BSScript_NativeFunction1_TESObjectREFR_bool_float_MarshallAndDispatch {
 struct ScriptFrame;
 struct ScriptTarget;
-struct ScriptReference;
+struct BSScript_Variable;
 struct ScriptResult;
 
 struct ScriptVariable
@@ -11281,7 +11320,7 @@ struct BSScript_NativeFunction1_TESObjectREFR_bool_float
 uint32_t BSScript_Stack_GetPageForFrame(ScriptFrame* frame, StackFrame* stack);
 ScriptVariable* BSScript_Stack_GetStackFrameVariable(ScriptFrame* frame, StackFrame* stack, uint32_t flags, uint32_t index);
 uint32_t BSScript_TypeInfo_GetRawType(ScriptVariable* variable);
-ScriptResult* BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float(ScriptReference* self, ScriptTarget* target, float amount, void* extra,
+ScriptResult* BSScript_NativeFunction1_StubHandler_CallStub_TESObjectREFR_bool_float(BSScript_Variable* self, ScriptTarget* target, float amount, void* extra,
                             uint32_t selector, void* context);
 
 inline float ReadFloatArgument(StackFrame* stack, uint32_t index)
@@ -11295,7 +11334,7 @@ inline float ReadFloatArgument(StackFrame* stack, uint32_t index)
     return 0.0f;
 }
 
-ScriptResult* BSScript_NativeFunction1_TESObjectREFR_bool_float_MarshallAndDispatch(BSScript_NativeFunction1_TESObjectREFR_bool_float* state, ScriptReference* arSelf, void* arVM, uint32_t auiStackID,
+ScriptResult* BSScript_NativeFunction1_TESObjectREFR_bool_float_MarshallAndDispatch(BSScript_NativeFunction1_TESObjectREFR_bool_float* state, BSScript_Variable* arSelf, void* arVM, uint32_t auiStackID,
                             void* arRetVal, StackFrame* arStackFrame)
 {
     uint32_t uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame->rkParent, arStackFrame);

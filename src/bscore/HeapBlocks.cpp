@@ -323,12 +323,11 @@ HeapBlockFreeHead* HeapBlockFreeHead::TreeSearch(HeapBlockFreeHead* node, uint64
 }
 
 // @f4 0x141b1fa50  bscore/HeapBlocks.cpp:861
-void Iterate_RightLeft();
+void Iterate_RightLeft(HeapBlockFreeHead*);
 
-void HeapBlockFreeHead_GetPredecessor(void)
+void HeapBlockFreeHead_GetPredecessor(HeapBlockFreeHead* apNode)
 {
-    Iterate_RightLeft();
-    return;
+    Iterate_RightLeft(apNode);
 }
 
 // @f4 0x141b1fa60  bscore/HeapBlocks.cpp:870
@@ -337,7 +336,6 @@ void Iterate_LeftRight();
 void HeapBlockFreeHead_GetSuccessor(void)
 {
     Iterate_LeftRight();
-    return;
 }
 
 // @f4 0x141b1fa70  bscore/HeapBlocks.cpp:478

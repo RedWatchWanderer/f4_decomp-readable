@@ -515,7 +515,7 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
     (&apExplosion->vt48)[0] = Explosion_vftable_IAnimationGraphManagerHolder;
     apExplosion->vt50 = Explosion_vftable_IKeywordFormBase;
     (&apExplosion->vt58)[0] = Explosion_vftable_ActorValueOwner;
-    hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((((int8_t*)apExplosion)))));
+    hknpClosestUniqueBodyIdHitCollector_ctor(0x110 + (((int8_t*)apExplosion)));
     apExplosion->hExplosionDBHandle = 0;
     apExplosion->fAge = 0;
     apExplosion->f3dLifetime = 0;
@@ -528,7 +528,7 @@ Explosion* Explosion_ctor(Explosion* apExplosion)
     apExplosion->TargetList_m_item = 0;
     (&apExplosion->TargetList_m_pkNext)[0] = 0;
     *(uint32_t*)(0x558 + ((bool*)apExplosion)) = 0x80000000;
-    BSTArrayBase_ctor(0x580 + ((((((uint8_t*)apExplosion))))));
+    BSTArrayBase_ctor(0x580 + (((uint8_t*)apExplosion)));
     apExplosion->spLight = 0;
     (&apExplosion->hOwner)[0] = 0;
     (&apExplosion->hCreatedRef)[0] = 0;
@@ -1576,16 +1576,16 @@ struct FlagSource {
 
 // The step object: a flag source at +0xb8 and the tail dispatch at vtable
 // slot 0x630.  src: reasoned name
-class StepBase;
+class Explosion;
 
 class StepVtable
 {
 public:
     void* m_apSlots[0xc6];                    // 0x000..0x62f
-    void (*Initialize)(StepBase* pSelf);   // 0x630
+    void (*Initialize)(Explosion* pSelf);   // 0x630
 };
 
-class StepBase
+class Explosion
 {
 public:
     StepVtable* m_pVtable;                    // +0x00
@@ -1594,11 +1594,11 @@ public:
 };
 
 // The step's per-frame update.  src: reasoned name
-extern "C" void TESObjectREFR_InitLoadGame(StepBase* pSelf);
+extern "C" void TESObjectREFR_InitLoadGame(Explosion* pSelf);
 
 // Runs the base update, then dispatches unless the object's bit 13 is clear.
 // src: reasoned name
-void Explosion_InitLoadGame(StepBase* pSelf)
+void Explosion_InitLoadGame(Explosion* pSelf)
 {
     TESObjectREFR_InitLoadGame(pSelf);
 
@@ -1660,22 +1660,22 @@ void* Explosion::GetOwnerActor()
 {
     Actor* spowner = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&m590, &spowner);
-    Actor* value6;
+    Actor* result;
     if (spowner != 0)
     {
         NiRefObject* sub = (NiRefObject*)&spowner->m20;
-        value6 = (spowner->cFormType == 0x41 ? spowner : 0);
-        long result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        result = (spowner->cFormType == 0x41 ? spowner : 0);
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
     }
     else
     {
-        value6 = 0;
+        result = 0;
     }
-    return value6;
+    return result;
 }
 }   // namespace ns_Explosion_GetOwnerActor
 
@@ -3934,10 +3934,10 @@ extern "C" uint64_t BSSoundHandle_GetDuration(void* self);
 extern "C" uint32_t Explosion_lambda_6e39fe28_operator_call(lambda_6e39fe28* self, void* arHandle)
 {
     uint64_t v = BSSoundHandle_GetDuration(arHandle);
-    uint64_t* p = reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS);
+    uint64_t* p = self->uisoundLifetimeInMS;
     if (v > *p) {
         uint64_t duration = BSSoundHandle_GetDuration(arHandle);
-        *reinterpret_cast<uint64_t*>(self->uisoundLifetimeInMS) = duration;
+        *self->uisoundLifetimeInMS = duration;
     }
     return BSContainer::Continue;
 }
@@ -5115,13 +5115,15 @@ void BSTBTreePolicy_SetAtImpl_hknpBodyId_NoOpFunctor(Arg* a, Arg* arKey, Arg* ar
 // @f4 0x140fb4880  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_Explosion {
 class SortedArray;
-struct ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+struct Explosion {
+struct ExplodedLimb;
+};
+typedef int (*EntryCompare)(const Explosion::ExplodedLimb& left, const Explosion::ExplodedLimb& right);
 
-extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_Explosion(const SortedArray* entries, const Explosion::ExplodedLimb& entry, EntryCompare compare);
+extern void BSTArray_Explosion_ExplodedLimb_BSTArrayHeapAllocator_Insert(SortedArray* entries, uint32_t index, const Explosion::ExplodedLimb& entry);
 
-int32_t SortedInsert_Explosion(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
+int32_t SortedInsert_Explosion(SortedArray* arArray, const Explosion::ExplodedLimb& arValue, EntryCompare arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_Explosion(arArray, arValue, arFunctor);
     if (index != -1)
@@ -6713,9 +6715,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESImageSpaceModifier_GetExplosionInFace()
 {
-    const uint64_t value1 = TESImageSpaceModifier_pExplosionInFace;
-    if (value1 != 0) {
-        return value1;
+    if (TESImageSpaceModifier_pExplosionInFace != 0) {
+        return TESImageSpaceModifier_pExplosionInFace;
     }
     const uint64_t callResult1 = TESForm_GetFormByNumericID(0x166);
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESImageSpaceModifier_RTTI_Type_Descriptor), 0);
@@ -7033,7 +7034,6 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
-    int tmp4;
     if (apArg1->pRoot == 0)
     {
         Object3* value4;
@@ -7053,29 +7053,29 @@ int BSTBTreePolicy_SetAtImpl_hknpBodyId_BSTScrapSet(BSTBTreePolicy* apArg1, void
         apArg1->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
-    tmp4 = 0;
+    int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, value5, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_hknpBodyId_PreviousValueInvokedDetect(apArg1, root, &tmp4, &tmp3, arKey, arValue, &tmp2, 0);
     if (tmp4 != 0)
     {
         BSTBTreePolicy_Node* value9;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value7 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m20;
-            value9 = (BSTBTreePolicy_Node*)value7;
+            value9 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 8;
-            value9 = (BSTBTreePolicy_Node*)result3;
+            value9 = (BSTBTreePolicy_Node*)memory;
         }
         value9->uiUsedEntries = 1;
-        value9->m20 = value5;
+        value9->m20 = root;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
         apArg1->pRoot = value9;
@@ -7154,7 +7154,7 @@ void BSTBTreePolicy_ShiftRight_hknpBodyId(Object* apNode, uint32_t auiStart, uin
 
 // @f4 0x140fb6b50  game/ai/combat/Explosion.cpp:2100
 // src: reasoned layout from this function: a ray hit (its fraction at +0x20, the hit body's ID at +0x40)
-struct ExplosionRayHit {
+struct hknpCollisionResult {
     uint8_t unk00[0x20];
     float m_fraction;  // 20
     uint8_t unk24[0x1c];
@@ -7183,11 +7183,11 @@ struct ExplosionClosestHitCollectorView {
     void* rWorld;                // A0
 };
 
-void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& hit);  // the base collector's addition
+void hknpClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const hknpCollisionResult& hit);  // the base collector's addition
 
 // src: RTTI (slot 3 of ExplosionClosestHitCollector's vtable). Takes a closer hit
 // unless it belongs to one of the two references the explosion ignores.
-void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const ExplosionRayHit& arHit)
+void ExplosionClosestHitCollector_addHit(ExplosionClosestHitCollectorView* collector, const hknpCollisionResult& arHit)
 {
     if (collector->m_hit_m_fraction > arHit.m_fraction) {
         if (!collector->pExplosion) {
@@ -7468,7 +7468,7 @@ void init_bhkConvert_vHk2BSScaleSC_Explosion()
 // @f4 0x142be8560
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -7483,7 +7483,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be85c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 {
@@ -7492,7 +7492,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Explosion()
 
 // @f4 0x142be85d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explosion()
 {
@@ -7501,7 +7501,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Explo
 
 // @f4 0x142be85e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion()
 {
@@ -7510,7 +7510,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Explosion()
 
 // @f4 0x142be85f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion()
 {
@@ -7519,7 +7519,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_Explosion()
 
 // @f4 0x142be8600
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion()
 {
@@ -7528,7 +7528,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Explosion()
 
 // @f4 0x142be8610
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_Explosion()
 {

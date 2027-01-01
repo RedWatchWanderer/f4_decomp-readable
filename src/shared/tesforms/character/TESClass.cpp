@@ -275,11 +275,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
@@ -362,7 +366,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -467,7 +471,7 @@ bool TESClass::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* objectTemplate = GetObjectTemplate();
+            BGSMod::Template::Items* objectTemplate = GetObjectTemplate();
             if (objectTemplate)
                 objectTemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -512,7 +516,6 @@ void TESForm_SaveGame();
 void TESClass_SaveGame(void)
 {
     TESForm_SaveGame();
-    return;
 }
 
 // @f4 0x1405a3590  shared/tesforms/character/TESClass.cpp:209
@@ -521,7 +524,6 @@ void TESForm_LoadGame();
 void TESClass_LoadGame(void)
 {
     TESForm_LoadGame();
-    return;
 }
 
 // @f4 0x1405a35a0  shared/tesforms/character/TESClass.cpp:216
@@ -530,7 +532,6 @@ void TESForm_Revert();
 void TESClass_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x1405a35b0  shared/tesforms/character/TESClass.cpp:48
@@ -804,7 +805,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, Lambda& arFunc)
             int type = *arFunc.aeType;
             if (type == 0xa || pform->m170 == type)
             {
-                if ((((uint8_t)(pform->m16c >> 1) & 1)) == 0)
+                if (((uint8_t)(pform->m16c >> 1) & 1) == 0)
                 {
                     BGSPropertySheet_SetPropertyValue(&(*arFunc.arFunctor)->m58, pform, 0.0f);
                 }
@@ -1019,8 +1020,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESClass(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESClass
 
@@ -1052,7 +1053,7 @@ void init_sClassFactory()
 
 // @f4 0x142b6e210
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_TESClass()
 {

@@ -19,7 +19,7 @@ void png_free_default(void* apThis, void* apArg1, Tag)
 // @f4 0x142479620
 void png_set_mem_fn(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    if (!(arg1 == 0)) {
+    if (arg1 != 0) {
         *reinterpret_cast<uint64_t*>(arg1 + 0x430) = arg2;
         *reinterpret_cast<uint64_t*>(arg1 + 0x438) = arg3;
         *reinterpret_cast<uint64_t*>(arg1 + 0x440) = arg4;

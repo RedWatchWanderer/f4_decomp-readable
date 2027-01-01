@@ -104,7 +104,7 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     *reinterpret_cast<unsigned short *>(&apScriptLine->pOutput[apScriptLine->uiOutputSize]) = 1;
     apScriptLine->uiOutputSize += 2;
     SCRIPT_WORD messageText;
-    BGSMessage *form = 0;
+    BGSMessage *pmessage = 0;
     int size = 0;
     if (abStringOnly) {
         size = ScriptCompiler_GetNextWord(apCompileData, &messageText, apScriptLine->pLine, apScriptLine->uiOffset, false, false);
@@ -132,8 +132,8 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
                           DiagnosticName(word.pText).text, apParameters->pParamName);
             return false;
         }
-        form = dynamic_cast<BGSMessage *>(static_cast<TESForm *>(word.pForm));
-        if (word.uiVariableID == 0 && form == 0) {
+        pmessage = dynamic_cast<BGSMessage *>(static_cast<TESForm *>(word.pForm));
+        if (word.uiVariableID == 0 && pmessage == 0) {
             ScriptCompiler_ScriptError(apCompileData, "Invalid message '%s' for parameter %s.\r\nCompiled script not saved!",
                           DiagnosticName(word.pText).text, apParameters->pParamName);
             return false;
@@ -148,8 +148,8 @@ bool ScriptCompiler::MessageBoxCompile(unsigned short, const SCRIPT_PARAMETER *a
     const char *text;
     if (abStringOnly) {
         text = messageText.pText;
-    } else if (form) {
-        form->description.GetDescription(messtext, 0);
+    } else if (pmessage) {
+        pmessage->description.GetDescription(messtext, 0);
         text = messtext.pString ? messtext.pString : "";
     } else {
         text = 0;

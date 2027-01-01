@@ -192,18 +192,16 @@ Object* BSFadeNode_FindParentFadeNode(void*, void*);
 
 void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
 {
-    NiRefObject* spobject;
-    void* tmp2;
-    spobject = 0;
+    NiRefObject* spobject = 0;
     Object* result = BSFadeNode_FindParentFadeNode(this, apDecal);
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
         result->m_uFlags &= -0x40000001;
     }
-    int value2 = bSkinnedNode;
-    tmp2 = apDecal;
-    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, value2);
+    int skinnedNode = bSkinnedNode;
+    void* tmp2 = apDecal;
+    RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&m140, &m158, &tmp2, skinnedNode);
     void* result3 = apDecal->Get3D();
     NiNode_DetachChild_NiPointer(this, result3, &spobject);
     if (result != 0)
@@ -234,7 +232,6 @@ struct Local8;
 
 class BSTempEffect
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -304,7 +301,6 @@ struct BGSDecalNode
 
 class Result0
 {
-
 public:
 	virtual void V0();
 	virtual unsigned __int64 DeleteThis();
@@ -329,19 +325,17 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 	if (parentFadeNode)
 	{
 	_InterlockedIncrement(&parentFadeNode->m_uiRefCount);
-	parentFadeNode->m_uFlags = parentFadeNode->m_uFlags & 0xffffffffbfffffff;
+	parentFadeNode->m_uFlags &= 0xffffffffbfffffff;
 	}
 	unsigned char u1702 = bSkinnedNode;
 	kLocal8.pEffect = apDecal;
 	RemoveFromDecalsListsWithFunctor_RemoveDecalFunctor(&DecalA, &DecalCreationFrameA, &kLocal8, u1702);
 	unsigned __int64 r2 = apDecal->Get3D();
 	unsigned __int64 niPointer = NiNode_DetachChild_NiPointer(this, r2, aspAVObject);
-	unsigned __int64 v2;
-	v2 = niPointer;
+	unsigned __int64 v2 = niPointer;
 	if (parentFadeNode)
 	{
-	unsigned __int64 v1;
-	v1 = niPointer;
+	unsigned __int64 v1 = niPointer;
 	if (!_InterlockedDecrement(&parentFadeNode->m_uiRefCount))
 	{
 	unsigned __int64 r4 = parentFadeNode->DeleteThis();
@@ -369,28 +363,28 @@ void BGSDecalNode_OnVisible(uint8_t* self, uint8_t* arCuller)
     uint8_t* v5;
     uint64_t v6;
     uint64_t t0;
-    uint64_t r2;
-    if ((*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0)) {
-        v0 = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
-        decalA_iSize = (((((fields::BGSDecalNode *)self)->DecalA_iSize == 0)) ? (0) : (((fields::BGSDecalNode *)self)->DecalA_iSize));
-        if ((decalA_iSize != 0)) {
+    uint64_t pdecal;
+    if (*(uint32_t *)&((fields::BGSDecalNode *)self)->m_kWorldBound_m_iRadiusAsInt != 0) {
+        v0 = ((((fields::BGSDecalNode *)self)->DecalA_iSize == 0) ? (0) : ((*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer + ((uint64_t)(((fields::BGSDecalNode *)self)->DecalA_iSize + 0xffffffffu) * (uint64_t)8))));
+        decalA_iSize = ((((fields::BGSDecalNode *)self)->DecalA_iSize == 0) ? (0) : (((fields::BGSDecalNode *)self)->DecalA_iSize));
+        if (decalA_iSize != 0) {
             v2 = decalA_iSize;
             v3 = (*(uint64_t *)&((fields::BGSDecalNode *)self)->DecalA_pBuffer - (uint64_t)8);
         } else {
             v2 = 0;
             v3 = 0;
         }
-        if ((v0 != v3)) {
+        if (v0 != v3) {
             v4 = v0;
             v5 = arCuller;
             do {
-                t0 = *(uint64_t*)((uint8_t*)(uint8_t*)v4);
-                r2 = (uint64_t)((BSTempEffect *)t0)->Get3D();
-                if ((r2 != (uint64_t)0)) {
-                    NiAVObject_Cull((uint8_t*)r2, arCuller);
+                t0 = *(uint64_t*)((uint8_t*)v4);
+                pdecal = (uint64_t)((BSTempEffect *)t0)->Get3D();
+                if (pdecal != (uint64_t)0) {
+                    NiAVObject_Cull((uint8_t*)pdecal, arCuller);
                 }
                 v4 = (v4 - (uint64_t)8);
-            } while ((v4 != v3));
+            } while (v4 != v3);
             v6 = v4;
         } else {
             v6 = v0;
@@ -847,11 +841,10 @@ void BSTempEffectGeometryDecal_DetachFromWorld(__int64);
 
 int RemoveTempDecalFunctor_operator_call(__int64 obj, __int64 arEffectPtr, __int64 arbShouldDelete)
 {
-    __int64 ptr;
     __int64 value;
     __int64 ptr2;
     unsigned int value2;
-    ptr = *(__int64*)arEffectPtr;
+    __int64 ptr = *(__int64*)arEffectPtr;
     if (ptr != 0 && ((BSTempEffect*)ptr)->GetRTTI() == (__int64)BSTempEffectGeometryDecal_ms_RTTI) {
         value = *(__int64*)obj;
         ptr2 = *(__int64*)arEffectPtr;

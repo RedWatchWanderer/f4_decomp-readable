@@ -59,7 +59,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysFieldMaxDistanceCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c72490  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:81
@@ -68,7 +67,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysFieldMaxDistanceCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c724a0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:86
@@ -77,7 +75,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysFieldMaxDistanceCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c724b0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:91
@@ -86,7 +83,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysFieldMaxDistanceCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c724c0  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:96
@@ -95,16 +91,15 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysFieldMaxDistanceCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c72580  gamebryo/corelibs/niparticle/NiPSysFieldMaxDistanceCtlr.cpp:25
 extern const char NiPSysFieldMaxDistanceCtlr_vftable[];
-void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self);
+void NiPSysModifierFloatCtlr_ctor_char(DispatchObject* self, const char*);
 
-DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self)
+DispatchObject* NiPSysFieldMaxDistanceCtlr_ctor_char(DispatchObject* self, const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(self);
+    NiPSysModifierFloatCtlr_ctor_char(self, pcModifierName);
     self->dispatch = NiPSysFieldMaxDistanceCtlr_vftable;
     return self;
 }
@@ -240,7 +235,6 @@ void NiPSysFieldMaxDistanceCtlr_CreateObject();
 void CreateNS_NiPSysFieldMaxDistanceCtlr_Create(void)
 {
     NiPSysFieldMaxDistanceCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c726c0
@@ -249,7 +243,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysFieldMaxDistanceCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c726d0

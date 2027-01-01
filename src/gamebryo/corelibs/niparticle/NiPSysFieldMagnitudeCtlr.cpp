@@ -58,7 +58,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysFieldMagnitudeCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c720e0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:81
@@ -67,7 +66,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysFieldMagnitudeCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c720f0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:86
@@ -76,7 +74,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysFieldMagnitudeCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c72100  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:91
@@ -85,7 +82,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysFieldMagnitudeCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c72110  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:96
@@ -94,7 +90,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysFieldMagnitudeCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c721d0  gamebryo/corelibs/niparticle/NiPSysFieldMagnitudeCtlr.cpp:25
@@ -105,15 +100,15 @@ extern const void* const NiPSysFieldMagnitudeCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldMagnitudeCtlr_ctor_char();
+    CombatInventoryItem* NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysFieldMagnitudeCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldMagnitudeCtlr_vftable;
     return this;
 }
@@ -251,7 +246,6 @@ void NiPSysFieldMagnitudeCtlr_CreateObject();
 void CreateNS_NiPSysFieldMagnitudeCtlr_Create(void)
 {
     NiPSysFieldMagnitudeCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c72300
@@ -260,7 +254,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysFieldMagnitudeCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c72310
@@ -293,7 +286,7 @@ const NiRTTI* NiPSysFieldMagnitudeCtlr::GetRTTI() const
 }   // namespace ns_NiPSysFieldMagnitudeCtlr_GetRTTI
 
 // @f4 0x141c72390  gamebryo/corelibs/niparticle/NiPSysFieldModifier.inl:31
-struct ObjectWithFloat38 {
+struct NiPSysFieldModifier {
   void *unk00;
   void *unk08;
   void *m_kName;
@@ -304,7 +297,7 @@ struct ObjectWithFloat38 {
   float m_fMagnitude;
 };
 
-void NiPSysFieldModifier_SetMagnitude(ObjectWithFloat38 *object, float fMagnitude) {
+void NiPSysFieldModifier_SetMagnitude(NiPSysFieldModifier *object, float fMagnitude) {
   object->m_fMagnitude = fMagnitude;
 }
 

@@ -45,7 +45,6 @@ void BGSStoryManagerNodeBase_ClearData();
 void BGSStoryManagerEventNode_ClearData(void)
 {
     BGSStoryManagerNodeBase_ClearData();
-    return;
 }
 }   // namespace ns_BGSStoryManagerEventNode_ClearData
 
@@ -84,8 +83,7 @@ unsigned char BGSStoryManagerEventNode_Load(Object* apThis, unsigned __int64 aui
 	kLocal18.u0 = 0;
 	TESFile_GetChunkData_uint(auiArg1, &kLocal18, 4);
 	TESFile_NextChunk(auiArg1);
-	unsigned int v0 = kLocal18.u0;
-	apThis->pEvent = (unsigned __int64)v0;
+	apThis->pEvent = (unsigned __int64)kLocal18.u0;
 	}
 	return 1;
 }

@@ -88,13 +88,11 @@ struct BSPathingNode {
 extern "C" BSPathingNode* BSPathingNode_ctor_BSPathingLocation_NiPoint3(BSPathingNode* self, void* arLocation, const NiPoint3& arTangent)
 {
     BSPathingLocation_ctor_2(self);
-    uint32_t v0 = arTangent.x;
+    uint32_t tangentX = arTangent.x;
     self->spActionAtNode = nullptr;
-    self->Tangent_x = v0;
-    uint32_t v1 = arTangent.y;
-    self->Tangent_y = v1;
-    uint32_t v2 = arTangent.z;
-    self->Tangent_z = v2;
+    self->Tangent_x = tangentX;
+    self->Tangent_y = arTangent.y;
+    self->Tangent_z = arTangent.z;
     self->Location_uiClientData = 0;
     return self;
 }
@@ -205,7 +203,7 @@ BSPathingNode* BSPathingNode::BSPathingNode_ctor_MovementMessage(const BSPathing
 
 // @f4 0x1424cae30  bspathfinding/BSPathingNode.cpp:87
 namespace ns_BSPathingNode_dtor {
-// An object holding a counted pointer at +0x30.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSPathingNode {
     char unknown000[0x30];
     RefObject* spActionAtNode;
@@ -270,7 +268,7 @@ void BSPathingNode::Read(BSPathingStreamRead& arStream)
 }   // namespace ns_BSPathingNode_Read
 
 // @f4 0x1424caee0  bspathfinding/BSPathingNode.cpp:107
-class SaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void Unk00();
     virtual void WriteFloat(float value);
@@ -284,11 +282,11 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual uint32_t GetType();
-    virtual void Save(SaveStream* stream);
+    virtual void Save(BSPathingStreamWrite* stream);
 };
 
 struct SavedVector {
-    void BSPathingNode_Write(SaveStream* stream);
+    void BSPathingNode_Write(BSPathingStreamWrite* stream);
 
     uint8_t unk00[0x30];
     SavedChild* child;
@@ -297,10 +295,10 @@ struct SavedVector {
     float z;
 };
 
-void BSPathingLocation_Write(SavedVector* object, SaveStream* stream);
+void BSPathingLocation_Write(SavedVector* object, BSPathingStreamWrite* stream);
 
 // Saves the base part, the three components, then the child's type and data (type 0 when there is none).
-void SavedVector::BSPathingNode_Write(SaveStream* stream) {
+void SavedVector::BSPathingNode_Write(BSPathingStreamWrite* stream) {
     BSPathingLocation_Write(this, stream);
     stream->WriteFloat(x);
     stream->WriteFloat(y);
@@ -456,6 +454,10 @@ struct MovementMessage
 };
 
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingLocation_SetLocation(void*, void*);
@@ -467,16 +469,20 @@ void BSPathingNode::SetTeleportDoor(BSTSmartPointer_BSPathingDoor* aspDoor)
     BSPathingLocation_ctor(markerLoc, aspDoor);
     if (aspDoor->pPtr != 0)
     {
-        unsigned char result2 = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
-        if (result2 != 0)
+        unsigned char thisSideDoorLoc = aspDoor->pPtr->GetThisSideDoorLoc(markerLoc);
+        if (thisSideDoorLoc != 0)
         {
             BSPathingLocation_SetLocation(this, markerLoc);
         }
-        void* result5 = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
-        Object4* value7 = (Object4*)result5;
-        if (result5 != 0)
+        if (MemoryManager_Instance_uiinitFence != 2)
         {
-            Object4* result6 = (Object4*)(MovementMessageActivateDoor_ctor(result5, aspDoor));
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+        Object4* value7 = (Object4*)memory;
+        if (memory != 0)
+        {
+            Object4* result6 = MovementMessageActivateDoor_ctor(memory, aspDoor);
             value7 = result6;
         }
         if (value7 != (void*)spActionAtNode)

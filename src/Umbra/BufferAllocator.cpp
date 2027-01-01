@@ -204,7 +204,7 @@ bool Umbra_BufferAllocator_expandBuffer(UmbraSlotPool* pool, UmbraSlotRect* rect
     if (rect->slots == NULL)
     {
         bool ok = Umbra_BufferAllocator_allocateBuffer(pool, rect, bounds, flag);
-        if ((ok & ok))
+        if (ok & ok)
         {
             float* slot = (float*)rect->slots;
             int count = ((rect->bounds[3] - rect->bounds[1]) * (rect->bounds[2] - rect->bounds[0]) + 3) >> 2;

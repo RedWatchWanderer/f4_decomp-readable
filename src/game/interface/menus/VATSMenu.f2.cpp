@@ -537,7 +537,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
 {
     if ((UserEvents_QChangePart_local_static_guard & 1) == 0)
     {
-        UserEvents_QChangePart_local_static_guard = UserEvents_QChangePart_local_static_guard | 1;
+        UserEvents_QChangePart_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QChangePart_ChangePartStr, "ChangePart");
         atexit_atonexit(atexit_UserEvents_QChangePart_ChangePartStr);
     }
@@ -550,7 +550,7 @@ void VATSMenuPrivate_VatsMenuObj_HandleEvent_ThumbstickEvent(VatsMenuObj* apArg1
     }
     if ((UserEvents_QLook_local_static_guard & 1) == 0)
     {
-        UserEvents_QLook_local_static_guard = UserEvents_QLook_local_static_guard | 1;
+        UserEvents_QLook_local_static_guard |= 1;
         BSFixedString_ctor_char(&UserEvents_QLook_LookStr, "Look");
         atexit_atonexit(atexit_UserEvents_QLook_LookStr);
     }

@@ -67,18 +67,17 @@ void BSTriShape_ctor(uint8_t*);
 
 uint64_t BSMultiIndexTriShape_ctor(uint64_t self)
 {
-    uint64_t t0;
     BSTriShape_ctor((uint8_t*)self);
-    *(uint64_t*)((uint8_t*)(uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
+    *(uint64_t*)((uint8_t*)self) = (uint64_t)BSMultiIndexTriShape_vftable;
     ((BSMultiIndexTriShape*)self)->pAltIndexBuffer = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->uiAltPrimCount = 0;
     (&((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty)[0] = (uint64_t)0;
     ((BSMultiIndexTriShape*)self)->bUseAdditionalTriList = (uint8_t)0x0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1cc) = (uint64_t)0;
-    *(uint64_t*)((uint8_t*)(uint8_t*)self + 0x1d4) = (uint64_t)0;
-    ((uint64_t*)((uint8_t*)(uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
-    t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
-    if ((t0 != (uint64_t)0)) {
+    *(uint64_t*)((uint8_t*)self + 0x1cc) = (uint64_t)0;
+    *(uint64_t*)((uint8_t*)self + 0x1d4) = (uint64_t)0;
+    ((uint64_t*)((uint8_t*)self + 0x1dc))[0] = (uint64_t)0;
+    uint64_t t0 = ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty;
+    if (t0 != (uint64_t)0) {
         ((BSMultiIndexTriShape*)self)->spAdditionalShaderProperty = (uint64_t)0;
         ((NiRefObject *)t0)->DecRefCount();
     }
@@ -310,12 +309,12 @@ void BSMultiIndexTriShape::CloneAdditionalShaderProperty(BSShaderProperty* apArg
             void* value12 = apArg2;
             if (m138 != 0)
             {
-                void* result4 = m138->GetRTTI();
+                void* rtti = m138->GetRTTI();
                 void* value11 = apArg2;
-                if (result4 == BSLightingShaderProperty_ms_RTTI)
+                if (rtti == BSLightingShaderProperty_ms_RTTI)
                 {
                     Object4* poriginalprop = m138;
-                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((unsigned __int64)(m138->m30 & 0x2000000000) > 0));
+                    BSShaderProperty_SetFlag(pcloneprop, 0x25, ((m138->m30 & 0x2000000000) > 0));
                     if (poriginalprop->m58->m50 != 0 && pcloneprop->m58->m50 != (void*)poriginalprop->m58->m50)
                     {
                         Object6* value7 = pcloneprop->m58;
@@ -375,7 +374,7 @@ struct BSShaderProperty {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x1c0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
     BSShaderProperty* spAdditionalShaderProperty;
@@ -399,13 +398,13 @@ void BSMultiIndexTriShape::BSMultiIndexTriShape_SetAdditionalShaderProperty(BSSh
 
 // @f4 0x1428be330  bsshader/BSMultiIndexTriShape.cpp:211
 namespace ns_BSMultiIndexTriShape_SetFadeNode {
-// The part's setting at +0x48.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSShaderProperty {
     char unknown000[0x48];
     void* pFadeNode;
 };
 
-// An object with an optional part at +0x1c0.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSMultiIndexTriShape {
     char unknown000[0x1c0];
     BSShaderProperty* spAdditionalShaderProperty;

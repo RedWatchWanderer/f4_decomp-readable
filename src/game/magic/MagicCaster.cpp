@@ -1022,9 +1022,9 @@ void MagicCaster_CastWornEnchantment(MagicCaster* self, char* apSpell, char* apS
     uint32_t uitargetCount;
     if (apSpell != 0) {
         self->pCurrentSpell = reinterpret_cast<MagicItem*>(apSpell);
-        reinterpret_cast<MagicCaster*>(self)->SetCastingTimerForCharge();
+        self->SetCastingTimerForCharge();
         self->eState = 0;
-        reinterpret_cast<MagicCaster*>(self)->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
+        self->SetCurrentSpellImpl(reinterpret_cast<MagicItem*>(apSpell));
         uitargetCount = 0x0;
         MagicCaster_FindTargets_uint(self, 0.0f, &uitargetCount, apSource, abLoadCast, 0x0);
     }
@@ -1186,7 +1186,6 @@ void MagicCaster_InterruptCast(char* self)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x28));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(self);
         (*reinterpret_cast<void (***)(char*)>(self))[9](self);
         char* value4 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value4 + 0x8));
@@ -1194,7 +1193,6 @@ void MagicCaster_InterruptCast(char* self)
         BSSoundHandle_Stop((value6 + 0x10));
         char* value8 = *reinterpret_cast<char**>((self + 0x8));
         BSSoundHandle_Stop((value8 + 0x20));
-        char* value10 = *reinterpret_cast<char**>(self);
         *reinterpret_cast<uint32_t*>((self + 0x30)) = 9;
         (*reinterpret_cast<void (***)(char*, uint32_t, uint32_t, uint32_t)>(self))[10](self, 0, 0, 0);
         MagicCaster_FinishCast(self);
@@ -1786,12 +1784,12 @@ public:
     virtual MagicCaster_GetMagicCasterByNumericID_Target* IsReference(); // 0x198
 };
 
-MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(); // the current holder
+MagicCaster_GetMagicCasterByNumericID_Holder* TESForm_GetFormByNumericID(unsigned int); // the current holder
 
 // Reasoned: value 4 of the current holder's target, or NULL.
-void* MagicCaster_GetMagicCasterByNumericID()
+void* MagicCaster_GetMagicCasterByNumericID(unsigned int aiFormID)
 {
-    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID();
+    MagicCaster_GetMagicCasterByNumericID_Holder* pform = TESForm_GetFormByNumericID(aiFormID);
     if (pform)
     {
         MagicCaster_GetMagicCasterByNumericID_Target* pref = pform->IsReference();
@@ -4028,7 +4026,7 @@ extern "C" uint32_t Find_FindMatchingProjectileFunctor(Cls* self, void* key, uin
 // @f4 0x140c694d0  bscore/BSTArray.h:676
 class Item;
 
-class ItemVisitor
+class MagicCaster_FindTargetsInAreaFunctor
 {
 public:
     uint32_t MagicCaster_FindTargetsInAreaFunctor_operator_call(Item* item);
@@ -4041,7 +4039,7 @@ public:
     Item** begin() const { return empty() ? 0 : pBuffer; }
     Item** end() const { return empty() ? 0 : pBuffer + iSize; }
 
-    uint32_t BSTArray_ForEach_MagicCaster(ItemVisitor* visitor);
+    uint32_t BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor);
 
     uint8_t unknown000[0x8];
     Item** pBuffer;
@@ -4049,7 +4047,7 @@ public:
     uint32_t iSize;
 };
 
-uint32_t ItemArray::BSTArray_ForEach_MagicCaster(ItemVisitor* visitor)
+uint32_t ItemArray::BSTArray_ForEach_MagicCaster(MagicCaster_FindTargetsInAreaFunctor* visitor)
 {
     uint32_t result = 1;
     for (Item* item : *this)
@@ -4206,11 +4204,11 @@ void EffectSetting_ForEachCastingSound_StopSoundFunctor(uint64_t functor)
 {
     uint32_t eid = 0;
     for (;;) {
-        const uint64_t value161 = *reinterpret_cast<const uint64_t*>(functor);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(value161 + 0x8);
-        BSSoundHandle_Stop(value191 + (static_cast<uint64_t>(eid) * 8), value191);
+        const uint64_t caster = *reinterpret_cast<const uint64_t*>(functor);
+        const uint64_t soundsHandleBuffer = *reinterpret_cast<const uint64_t*>(caster + 0x8);
+        BSSoundHandle_Stop(soundsHandleBuffer + (static_cast<uint64_t>(eid) * 8), soundsHandleBuffer);
         eid = (eid + 1);
-        if (static_cast<int32_t>(eid) <= static_cast<int32_t>(4)) {
+        if (static_cast<int32_t>(eid) <= 4) {
             continue;
         } else {
             return;

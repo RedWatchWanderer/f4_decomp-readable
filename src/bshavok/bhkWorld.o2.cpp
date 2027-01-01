@@ -905,8 +905,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
         if (TheadLocalColObjDeferredReleaseA_iSize != 0)
         {
             void* value = TheadLocalColObjDeferredReleaseA;
-            int value2 = TheadLocalColObjDeferredReleaseA_iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)TheadLocalColObjDeferredReleaseA_iSize;
             Object* cur2 = (Object*)value;
             Object2* value11;
             do
@@ -917,10 +916,8 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                     Object2* value10 = (Object2*)cur2->m0;
                     if (cur2->m10 != 0)
                     {
-                        void* value5 = cur2->m0;
-                        int value6 = cur2->m10;
-                        Object2* cur3 = (Object2*)value5;
-                        unsigned __int64 cur4 = (unsigned int)value6;
+                        Object2* cur3 = (Object2*)cur2->m0;
+                        unsigned __int64 cur4 = (unsigned int)cur2->m10;
                         do
                         {
                             if (cur3->m0 != 0)
@@ -933,7 +930,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                                 }
                             }
                             cur3 = (Object2*)((uint8_t*)cur3 + 0x8);
-                            cur4 = cur4 - 1;
+                            --cur4;
                         } while ((cur4) != 0);
                         value10 = cur3;
                     }
@@ -943,7 +940,7 @@ void atexit_TheadLocalColObjDeferredReleaseA()
                 }
                 BSTArrayBase_dtor((uint8_t*)cur2 + 0x10);
                 BSTArrayHeapAllocator_dtor(cur2);
-                cur = cur - 1;
+                --cur;
                 cur2 = (Object*)((uint8_t*)cur2 + 0x18);
             } while ((cur) != 0);
             value12 = cur2;

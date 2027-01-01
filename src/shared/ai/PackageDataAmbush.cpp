@@ -35,10 +35,14 @@ struct PackageLocation
     virtual void* vf0(int);
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESAmbushPackageData_RTTI_Type_Descriptor[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
@@ -55,12 +59,15 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
         void* value8 = 0;
         if (pcopy->pAmbushLocation != 0)
         {
-            void* result4 = MemoryManager::Instance().Allocate(0 + 0x20, 0, false);
-            void* value6 = 0;
-            if (result4 != 0)
+            if (MemoryManager_Instance_uiinitFence != 2)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value6 = result5;
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* value6 = 0;
+            if (memory != 0)
+            {
+                value6 = PackageLocation_ctor(memory);
             }
             apArg1->pAmbushLocation = (PackageLocation*)value6;
             PackageLocation_Copy(value6, pcopy->pAmbushLocation, 0);

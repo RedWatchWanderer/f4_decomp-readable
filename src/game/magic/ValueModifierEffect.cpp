@@ -73,11 +73,9 @@ ValueModifierEffect* ValueModifierEffect_ctor(ValueModifierEffect* self, uint64_
     self->fLastAVDelta = 0.0f;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
     layout::EffectSetting* value4 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    layout::ActorValueInfo* value5 = value4->data.pPrimaryAV;
-    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value5);
+    self->pWhichActorValue = reinterpret_cast<const ActorValueInfo*>(value4->data.pPrimaryAV);
     layout::EffectSetting* value7 = reinterpret_cast<layout::EffectSetting*>(apEffect->pEffectSetting);
-    const uint32_t value8 = value7->data.iFlags;
-    if ((static_cast<uint8_t>((value8 >> 10)) & 1) == 0) {
+    if ((static_cast<uint8_t>((value7->data.iFlags >> 10)) & 1) == 0) {
         return self;
     }
     self->fMagnitude = 1.0f;
@@ -97,9 +95,9 @@ uint64_t ValueModifierEffect_ctor_ActorValueInfo(uint64_t self, uint64_t apCaste
     *reinterpret_cast<uint32_t*>(self + 0xa0) = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ValueModifierEffect_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x98) = arActorValue;
-    const uint64_t value5 = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(value5 + 0x70);
-    if ((static_cast<uint8_t>((value6 >> 10)) & 1) == 0) {
+    const uint64_t effectSetting = reinterpret_cast<uint64_t>(apEffect->pEffectSetting);
+    const uint32_t flags = *reinterpret_cast<const uint32_t*>(effectSetting + 0x70);
+    if ((static_cast<uint8_t>((flags >> 10)) & 1) == 0) {
         return self;
     }
     *reinterpret_cast<uint32_t*>(self + 0x80) = 0x3f800000;
@@ -557,7 +555,7 @@ void ValueModifierEffect_OnAdd(ValueModifierEffect* apThis, unsigned __int64 apO
 	unsigned __int64 u982 = apThis->pWhichActorValue;
 	unsigned __int64 effectSetting = ActiveEffect_QEffectSetting();
 	unsigned char shouldNegateMagnitude = EffectSetting_ShouldNegateMagnitude(effectSetting, u982);
-	if ((unsigned char)shouldNegateMagnitude)
+	if (shouldNegateMagnitude)
 	{
 	float magnitude = ActiveEffect_GetMagnitude(apThis);
 	apThis->fMagnitude = -magnitude;
@@ -1502,7 +1500,7 @@ void ValueModifierEffect_Instantiate();
 void ValueModifierEffect_CheckTarget();
 }
 
-// src: reasoned name -- registers a handler table with the runtime.
+// Original: dynamic initializer for '(anonymous namespace)::valueModifierRegistrar'. src: reasoned name -- registers a handler table with the runtime.
 void RegisterHandlerTable()
 {
     ActiveEffectFactory_AutoAERegistrar_ctor(&valueModifierRegistrar, EffectArchetypes::VALUE_MODIFIER, (void*)&ValueModifierEffect_Instantiate, 0, (void*)&ValueModifierEffect_CheckTarget);
@@ -1511,7 +1509,7 @@ void RegisterHandlerTable()
 // @f4 0x142bd6480
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1526,7 +1524,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd64e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifierEffect()
 {
@@ -1535,7 +1533,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ValueModifi
 
 // @f4 0x142bd64f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifierEffect()
 {
@@ -1544,7 +1542,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ValueModifie
 
 // @f4 0x142bd6500
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect()
 {
@@ -1552,7 +1550,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ValueModifierEffect
 
 // @f4 0x142bd6510
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ValueModifierEffect()
 {

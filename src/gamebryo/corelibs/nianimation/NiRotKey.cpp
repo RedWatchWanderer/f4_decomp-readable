@@ -66,13 +66,13 @@ void NiRotKey_FillDerivedVals();
 
 void NiRotKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiRotKey_Interpolate;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiRotKey_Equal;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiRotKey_FillDerivedVals;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_Interpolate;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_Equal;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiRotKey_FillDerivedVals;
 }
 
 // @f4 0x141c2dd20  gamebryo/corelibs/nianimation/NiRotKey.cpp:196
@@ -102,7 +102,7 @@ void NiRotKey_LoadBinary(UpdateState* state, void* argument)
 }
 
 // @f4 0x141c2dd70  gamebryo/corelibs/nianimation/NiRotKey.cpp:211
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::SaveToStream
 
 void NiRotKey_SaveToStream()
 {
@@ -248,7 +248,7 @@ void* NiRotKeyautoloader_ctor(NiRotKeyautoloader* apArg1)
 }   // namespace ns_NiRotKeyautoloader_ctor
 
 // @f4 0x141c2e440  gamebryo/corelibs/nianimation/NiRotKey.inl:49
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::Copy
 
 void NiRotKey_Copy()
 {
@@ -256,7 +256,7 @@ void NiRotKey_Copy()
 
 // @f4 0x141c2e450  gamebryo/corelibs/nianimation/NiRotKey.inl:55
 namespace ns_NiRotKey_CreateArray {
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiRotKey::CreateArray
 int NiRotKey_CreateArray()
 {
     return 0;
@@ -264,7 +264,7 @@ int NiRotKey_CreateArray()
 }   // namespace ns_NiRotKey_CreateArray
 
 // @f4 0x141c2e460  gamebryo/corelibs/nianimation/NiRotKey.inl:62
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiRotKey::DeleteArray
 
 void NiRotKey_DeleteArray()
 {

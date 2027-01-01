@@ -348,9 +348,8 @@ LAB:
         png_warning(a1,"Compression window is being reset to 512");
         a2 = 9;
     }
-    *(uint32_t *)(a1 + 0x158) = *(uint32_t *)(a1 + 0x158) | 8;
+    *(uint32_t *)(a1 + 0x158) |= 8;
     *(int *)(a1 + 0x1d0) = a2;
-    return;
 }
 
 // @f4 0x14245e6d0
@@ -391,9 +390,8 @@ LAB:
         png_warning(a1,"Text compression window is being reset to 512");
         a2 = 9;
     }
-    *(uint32_t *)(a1 + 0x158) = *(uint32_t *)(a1 + 0x158) | 0x8000000;
+    *(uint32_t *)(a1 + 0x158) |= 0x8000000;
     *(int *)(a1 + 0x1e4) = a2;
-    return;
 }
 
 // @f4 0x14245e7e0

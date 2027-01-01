@@ -65,7 +65,7 @@ void init_NiCollisionConvert_ms_kSphereABV()
 }   // namespace ns_init_NiCollisionConvert_ms_kSphereABV
 
 // @f4 0x142bfe1b0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'NiCollisionConvert::ms_kSphereABV'
 
 extern char NiBoundingVolume_vftable;
 extern void* NiCollisionConvert_ms_kSphereABV;

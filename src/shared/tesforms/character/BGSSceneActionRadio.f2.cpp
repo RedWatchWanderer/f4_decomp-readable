@@ -195,11 +195,11 @@ void BGSSceneActionRadio::UpdateAction(BGSScene *apParentScene) throw() {
   TESObjectREFR *ref = spref.m_pObject;
   if (hquestRef.value == hPlayer || (ref && RadioManager_GetIsAnyoneListening(*ref))) {
     if (!apParentScene->flag(7)) {
-      BGSSoundDescriptorForm *sound = pSound ? pSound : pTopicSound;
-      if (ref && sound && !bSoundDone &&
+      BGSSoundDescriptorForm *psound = pSound ? pSound : pTopicSound;
+      if (ref && psound && !bSoundDone &&
           (!RadioManager_GetIsSceneSoundPlayingNow(apParentScene->formID, *ref) ||
            RadioManager_GetSceneSoundID(apParentScene->formID, *ref) != uiSoundID))
-        RadioManager_RadioSound(apParentScene->formID, *ref, *sound, fSoundDuration);
+        RadioManager_RadioSound(apParentScene->formID, *ref, *psound, fSoundDuration);
       else {
         bSoundDone = true;
         EndAction(apParentScene);

@@ -1472,13 +1472,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_b868380e(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_b868380e
 
@@ -1488,13 +1488,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_d63480f7(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_d63480f7
 
@@ -1591,7 +1591,12 @@ namespace ns_std_Func_class_Reset_alloc_BSExternalServerStatusInfo {
 // src: PDB 1.10.155
 // std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Reset_alloc<<lambda_d63480f72a49d2082d1e27bc3155bb9a>,std::allocator<std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const & __ptr64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil> > >
 
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const unsigned char std_Func_impl_vftable_lambda_d63480f7[];
+
+extern void *MemoryManager_Allocate(void *manager, unsigned int size, unsigned int alignment, unsigned int zeroed); // src: PDB 1.10.155 MemoryManager::Allocate
+extern void MemoryManager_UpdateInitState(void *cbuffer, unsigned int *fence); // src: PDB 1.10.155 MemoryManager::UpdateInitState
 
 namespace std {
 	__declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -1615,9 +1620,11 @@ struct LambdaVal {
 
 void std_Func_class_Reset_alloc_BSExternalServerStatusInfo(std__Func_class *func, LambdaVal *_Val, void *_Ax) // src: PDB 1.10.155
 {
-	FuncImpl *impl;
+	if (MemoryManager_Instance_uiinitFence != 2) {
+		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
 
-	impl = (FuncImpl *)MemoryManager::Instance().Allocate(0x20, 0, false);
+	FuncImpl *impl = (FuncImpl *)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, 0);
 	if (impl == nullptr) {
 		std::_Xbad_alloc();
 		__debugbreak();

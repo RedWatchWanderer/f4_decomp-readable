@@ -75,11 +75,11 @@ hknpBSMouseSpringAction* hknpBSMouseSpringAction_ctor(hknpBSMouseSpringAction* a
     apArg1->m0 = hknpBSMouseSpringAction_vftable;
     __m128 value2 = cInfo->m_grabOffsetTransf_m_rotation_m_col1;
     __m128 value3 = cInfo->m_grabOffsetTransf_m_rotation_m_col2;
-    __m128 value4 = cInfo->m_grabOffsetTransf_m_translation;
+    __m128 translation = cInfo->m_grabOffsetTransf_m_translation;
     apArg1->m_grabOffsetTransf_m_rotation_m_col0 = cInfo->m_grabOffsetTransf_m_rotation_m_col0;
     apArg1->m_grabOffsetTransf_m_rotation_m_col1 = value2;
     apArg1->m_grabOffsetTransf_m_rotation_m_col2 = value3;
-    apArg1->m_grabOffsetTransf_m_translation = value4;
+    apArg1->m_grabOffsetTransf_m_translation = translation;
     apArg1->m_goalRotation_m_col0 = cInfo->m_goalRotation_m_col0;
     apArg1->m_goalRotation_m_col1 = cInfo->m_goalRotation_m_col1;
     apArg1->m_goalRotation_m_col2 = cInfo->m_goalRotation_m_col2;
@@ -147,7 +147,7 @@ struct Float4x4
     Float4 r3;
 };
 
-struct OutputObject
+struct hknpBSMouseSpringAction
 {
     uint64_t unk00;
     uint64_t unk08;
@@ -160,7 +160,7 @@ struct OutputObject
 void hkTransformf_setMul(Float4x4* out, void* third, Float4x4* source);
 void hkMatrix3f_mul(Float4x4* out, void* second);
 
-void hknpBSMouseSpringAction_setGoalRotation(OutputObject* output, void* arUserRotation, void* arUserWorldTransf)
+void hknpBSMouseSpringAction_setGoalRotation(hknpBSMouseSpringAction* output, void* arUserRotation, void* arUserWorldTransf)
 {
     Float4x4 local;
     hkTransformf_setMul(&local, arUserWorldTransf, &output->m_grabOffsetTransf);

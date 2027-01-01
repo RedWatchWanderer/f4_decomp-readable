@@ -12,9 +12,9 @@
 
 // @f4 0x14144e9b0  game/script/bindings/BGSTESTopicBindings.cpp:25
 struct Data { unsigned char unknown[0x20]; unsigned uiFlags; };
-struct Owner { unsigned char unknown[0x38]; Data* pOwnerBranch; };
+struct TESTopic { unsigned char unknown[0x38]; Data* pOwnerBranch; };
 
-void GameScript_mem_Topic_Add(void*, void*, Owner* self)
+void GameScript_mem_Topic_Add(void*, void*, TESTopic* self)
 {
     self->pOwnerBranch->uiFlags |= 1;
 }
@@ -341,7 +341,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings()
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESTopicBindings
 
 // @f4 0x142bfb150
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
@@ -350,7 +350,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESTopicBindings() { BSFixedS
 
 // @f4 0x142bfb160
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
@@ -360,7 +360,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESTopicBindings() { BSFixedS
 
 // @f4 0x142bfb170
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
@@ -370,7 +370,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESTopicBindings() { BSFixedStri
 
 // @f4 0x142bfb180
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);
@@ -379,7 +379,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings() { BSFixedStr
 }   // namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESTopicBindings
 
 // @f4 0x142bfb190
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESTopicBindings;
 void BSFixedString_dtor(void *object);

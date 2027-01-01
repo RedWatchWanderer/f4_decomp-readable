@@ -267,9 +267,9 @@ void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, BSPointerHan
     void* value3 = arspQueued->m_pObject;
     if (arspQueued->m_pObject != 0)
     {
-        void* value2 = arspQueued->m_pObject;
+        void* queued = arspQueued->m_pObject;
         _InterlockedIncrement((long*)&arspQueued->m_pObject->iRefCount);
-        value3 = value2;
+        value3 = queued;
     }
     apArg1->spQueuedAnimObj = value3;
     apArg1->m40 = 0;
@@ -284,45 +284,41 @@ uint8_t* AnimationObject_operator_assign(uint8_t* self, uint8_t* a1)
 {
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t t3;
-    uint64_t t4;
     int32_t interlockedDecrement2;
     *(uint32_t*)(self + 0x1c) = *(uint32_t*)(a1 + 0x1c);
     *(uint64_t*)(self + 0x20) = *(uint64_t*)(a1 + 0x20);
-    t0 = *(uint64_t*)(self + 0x28);
-    t1 = *(uint64_t*)(a1 + 0x28);
-    if ((t0 != t1)) {
-        if ((t1 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t1 + 0x8));
+    uint64_t t0 = *(uint64_t*)(self + 0x28);
+    uint64_t t1 = *(uint64_t*)(a1 + 0x28);
+    if (t0 != t1) {
+        if (t1 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t1 + 0x8));
             v0 = t1;
         } else {
             v0 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x28) = v0;
-        if ((t0 != (uint64_t)0)) {
+        if (t0 != (uint64_t)0) {
             ((NiRefObject *)t0)->DecRefCount();
         }
     }
-    t3 = *(uint64_t*)(self + 0x30);
-    t4 = *(uint64_t*)(a1 + 0x30);
-    if ((t3 != t4)) {
-        if ((t4 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x30));
+    uint64_t t3 = *(uint64_t*)(self + 0x30);
+    uint64_t t4 = *(uint64_t*)(a1 + 0x30);
+    if (t3 != t4) {
+        if (t4 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x30));
             v1 = t4;
         } else {
             v1 = (uint64_t)0;
         }
         *(uint64_t*)(self + 0x30) = v1;
-        if ((t3 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t3 + 0x30));
-            if ((interlockedDecrement2 == 0)) {
+        if (t3 != (uint64_t)0) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t3 + 0x30));
+            if (interlockedDecrement2 == 0) {
                 delete (QueuedAnimationObject *)t3;
             }
         }
     }
-    *(uint8_t*)(self + 0x40) = (uint8_t)*(uint8_t*)(a1 + 0x40);
+    *(self + 0x40) = *(a1 + 0x40);
     return self;
 }
 
@@ -397,7 +393,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	MemoryManager::Instance().Deallocate((void*)u202, false);
 	}
@@ -925,9 +921,9 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
     Cls_arg* rcx = apObj;
     void* result = reinterpret_cast<NiAVObject*>(rcx)->IsLight();
     if (result != nullptr) {
-        void* result2 = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
+        void* light = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
         void* p = *reinterpret_cast<void**>(self->pssn);
-        ShadowSceneNode_RemoveLight_NiLight(p, result2);
+        ShadowSceneNode_RemoveLight_NiLight(p, light);
     }
     return nullptr;
 }
@@ -1586,23 +1582,23 @@ int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, Tr
 int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = node->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140f8f190  bsmain/bsnodevisitation.h:431
@@ -2226,7 +2222,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ani
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_AnimationObjects
 
 // @f4 0x142be7e00
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationObjects()
 {
@@ -2234,7 +2230,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationOb
 
 // @f4 0x142be7e10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObjects()
 {
@@ -2243,7 +2239,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationObj
 
 // @f4 0x142be7e20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationObjects()
 {

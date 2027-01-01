@@ -117,26 +117,24 @@ float NiInterpScalar_Linear(uint64_t, float, float);
 
 void NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, uint64_t pResult)
 {
-    const float value1 = *reinterpret_cast<const float*>(pKey1 + 0x4);
     const float value2 = *reinterpret_cast<const float*>(pKey0 + 0x4);
-    const float callResult1 = NiInterpScalar_Linear(fTime, value2, value1);
+    const float callResult1 = NiInterpScalar_Linear(fTime, value2, *reinterpret_cast<const float*>(pKey1 + 0x4));
     *reinterpret_cast<float*>(pResult) = callResult1;
 }
 }   // namespace ns_NiLinFloatKey_Interpolate
 
 // @f4 0x141c4efb0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:46
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinFloatKey::Equal
 void NiFloatKey_Equal();
 
 void NiLinFloatKey_Equal(void)
 {
     NiFloatKey_Equal();
-    return;
 }
 
 // @f4 0x141c4efc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:40
 namespace ns_NiLinFloatKey_FillDerivedVals {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiLinFloatKey::FillDerivedVals
 
 void NiLinFloatKey_FillDerivedVals()
 {

@@ -230,7 +230,7 @@ void* MovementPlannerArbiter_GetArbiterType()
 {
     if ((S4_MovementPlannerArbiter & 1) == 0)
     {
-        S4_MovementPlannerArbiter = S4_MovementPlannerArbiter | 1;
+        S4_MovementPlannerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerArbiter, "Planner Arbiter");
         atexit_atonexit(atexit_MovementPlannerArbiter_QClassArbiterType_typeString);
     }
@@ -250,7 +250,7 @@ void* MovementPlannerArbiter_QClassArbiterType()
 {
     if ((S4_MovementPlannerArbiter & 1) == 0)
     {
-        S4_MovementPlannerArbiter = S4_MovementPlannerArbiter | 1;
+        S4_MovementPlannerArbiter |= 1;
         BSFixedString_ctor_char(typeString_MovementPlannerArbiter, "Planner Arbiter");
         atexit_atonexit(atexit_MovementPlannerArbiter_QClassArbiterType_typeString);
     }
@@ -1218,14 +1218,12 @@ static __forceinline void Help_2(Object2*& item, void* apArg2, void* apArg3)
 
 uint32_t BSTArray_Add_MovementPlannerAgentReturnDataSmallDelta(BSTArray* apArg1, void* aP0, void* aP1)
 {
-    uint32_t iindex;
-
     Functor functor;
 
     (&functor.m0)[0] = BSTAlignedScrapArrayAllocator_AllocatorFunctor_vftable;
     (&functor.m8)[0] = apArg1;
     uint32_t hoist0 = (&apArg1->iAllocSize)[0];
-    iindex = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
+    uint32_t iindex = BSTArrayBase_AddUninitialized(0x18 + ((uint8_t*)apArg1), &functor, hoist0, 0x80);
     {
       Object2* item;
     if (0xFFFFFFFF != iindex)
@@ -3280,7 +3278,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementPlannerArbiter()
 
 // @f4 0x142c032d0
 namespace ns_atexit_IMovementPlannerAgent_StageString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerAgent::StageString'
 
 extern char IMovementPlannerAgent_StageString;
 void BSFixedString_dtor(void *object);
@@ -3290,7 +3288,7 @@ void atexit_IMovementPlannerAgent_StageString() { BSFixedString_dtor(&IMovementP
 
 // @f4 0x142c032e0
 namespace ns_atexit_IMovementPlannerSetArbitration_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementPlannerSetArbitration::TypeString'
 
 extern char IMovementPlannerSetArbitration_TypeString;
 void BSFixedString_dtor(void *object);
@@ -3299,7 +3297,7 @@ void atexit_IMovementPlannerSetArbitration_TypeString() { BSFixedString_dtor(&IM
 }   // namespace ns_atexit_IMovementPlannerSetArbitration_TypeString
 
 // @f4 0x142c032f0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementPlannerArbiter'
 
 extern char IBSTCreator_MovementArbiter_vftable;
 extern void* autoRegisterMovementPlannerArbiter;
@@ -3311,7 +3309,7 @@ void atexit_autoRegisterMovementPlannerArbiter()
 
 // @f4 0x142c03400
 namespace ns_atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementAgentNullTracker<IMovementPlannerAgent,MovementPlannerAgentReturnDataSmallDelta> >::QIns...'
 
 extern char IMovementAgentDataTracker_vftable_IMovementPlannerAgent;
 extern void* BSTSingletonImplicit_instance_IMovementPlannerAgent;
@@ -3324,7 +3322,7 @@ void atexit_BSTSingletonImplicit_instance_IMovementPlannerAgent()
 
 // @f4 0x142c03410
 namespace ns_atexit_MovementPlannerArbiter_QClassArbiterType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementPlannerArbiter::QClassArbiterType::typeString'
 
 extern char typeString_MovementPlannerArbiter;
 void BSFixedString_dtor(void *object);

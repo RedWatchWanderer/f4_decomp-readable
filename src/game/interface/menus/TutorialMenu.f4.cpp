@@ -303,7 +303,7 @@ public:
 // src: PC_PDB_2019 0x1412b5300
 UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         if (arMessage.QData() && menuObj.IsDisplayObject()) {
@@ -326,14 +326,14 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
                 menuObj.Invoke("ApplyButtonArt", 0, 0, 0);
             }
         } else {
-            result = UIMR_IGNORE;
+            eresult = UIMR_IGNORE;
         }
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TutorialMenu_ProcessMessage
 #pragma pop_macro("SF_INLINE")

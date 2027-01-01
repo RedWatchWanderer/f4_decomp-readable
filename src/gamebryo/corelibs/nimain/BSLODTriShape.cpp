@@ -205,7 +205,6 @@ void NiTriShape_LinkObject();
 void BSLODTriShape_LinkObject(void)
 {
     NiTriShape_LinkObject();
-    return;
 }
 
 // @f4 0x141bd89a0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:58
@@ -214,7 +213,6 @@ void NiTriShape_RegisterStreamables();
 void BSLODTriShape_RegisterStreamables(void)
 {
     NiTriShape_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd89b0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:63
@@ -398,7 +396,6 @@ void NiTriShape_IsEqual();
 void BSLODTriShape_IsEqual(void)
 {
     NiTriShape_IsEqual();
-    return;
 }
 
 // @f4 0x141bd8a10  gamebryo/corelibs/nimain/BSLODTriShape.cpp:43
@@ -523,7 +520,6 @@ void BSLODTriShape_GetNumPrimitivesAtLodMode();
 void BSLODTriShape_GetRenderableTris(void)
 {
     BSLODTriShape_GetNumPrimitivesAtLodMode();
-    return;
 }
 
 // @f4 0x141bd8be0  gamebryo/corelibs/nimain/BSLODTriShape.cpp:179

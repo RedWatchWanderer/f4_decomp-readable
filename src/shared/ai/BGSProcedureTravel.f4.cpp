@@ -532,8 +532,8 @@ extern float fAIMoveDistanceToRecalcTravelPath_uValue_str;
 void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext, bool abRideHorse) {
     Actor *pActor = arContext.rParams->rProcessingActor;
     bNewPackage = false;
-    AIProcess *process = pActor->process;
-    if (!process || !AIProcess_GetPackageThatIsRunning_2(process))
+    AIProcess *pproc = pActor->process;
+    if (!pproc || !AIProcess_GetPackageThatIsRunning_2(pproc))
         return;
     unsigned level = (pActor->flags130 >> 14) & 7;
     if (level == 0 || level == 5) {
@@ -576,7 +576,7 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
             }
         }
         unsigned hFurn;
-        SmartPtr spcurrentFurniture(AIProcess_GetCurrentFurnitureHandle(process, &hFurn));
+        SmartPtr spcurrentFurniture(AIProcess_GetCurrentFurnitureHandle(pproc, &hFurn));
         if (!bAtDestination && !bPathFailed) {
             if (pActor->IsInSittingSleepingState(false)) {
                 pActor->InitiateGetUpPackage();
@@ -588,25 +588,25 @@ void BGSProcedureTravelExecState::ProcessMiddleHigh(BGSProcessContext &arContext
                 pTargetActor = spdestRef.m_pObject->formType == 0x41 ? static_cast<Actor *>(spdestRef.m_pObject) : 0;
             bool bTargetIsActor;
             if (pTargetActor) bTargetIsActor = true; else bTargetIsActor = false;
-            const NiPoint3 &loc = pDestination->GetLocationCoord();
-            const NiPoint3 *last = process->GetLastSeenLocation();
-            float distSq;
+            const NiPoint3 &destCurrentLocation = pDestination->GetLocationCoord();
+            const NiPoint3 *last = pproc->GetLastSeenLocation();
+            float fdistancemoved2;
             if (last) {
-                float dx = last->x - loc.x;
-                float dy = last->y - loc.y;
-                float dz = last->z - loc.z;
-                distSq = dx * dx + dy * dy + dz * dz;
+                float dx = last->x - destCurrentLocation.x;
+                float dy = last->y - destCurrentLocation.y;
+                float dz = last->z - destCurrentLocation.z;
+                fdistancemoved2 = dx * dx + dy * dy + dz * dz;
             } else {
-                distSq = 0.0f;
+                fdistancemoved2 = 0.0f;
             }
             float thresh = bTargetIsActor ? fAIMoveDistanceToRecalcTravelToActor_uValue_str : fAIMoveDistanceToRecalcTravelPath_uValue_str;
-            if (distSq > thresh * thresh ||
+            if (fdistancemoved2 > thresh * thresh ||
                 (pDestination->GetRefDistanceSqFrom(pActor) > fRadius * fRadius && bPathComplete)) {
                 if (!BGSProcedureBase::MountOrDismountHorse(arContext, abRideHorse)) {
                     ScopedMemoryTag tag;
                     spRequest = new PathingRequest;
                     pActor->BuildRequest(spRequest, pDestination->GetLocationCoord(), pDestination->GetParentCell(), pDestination->GetWorldSpace(), fRadius, 0, false);
-                    process->SetLastSeenLocation(loc);
+                    pproc->SetLastSeenLocation(destCurrentLocation);
                     if (pActor->vf2d0() && pDestination->IsAirborne())
                         spRequest.ptr->flags83 |= 0x10;
                     PathingRequest *r = spRequest.ptr; bool soft = GetUseSoftRadius(); r->flags83 &= 0xfc; r->flags83 |= soft ? 1 : 2;

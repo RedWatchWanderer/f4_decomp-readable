@@ -356,12 +356,10 @@ uint64_t BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(uint64_t,
 uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64_t self, uint64_t arManagerC)
 {
     bool breturnVal;
-    uint64_t outputValue2;
-    outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
+    uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
     breturnVal = false;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value4 = breturnVal;
-    return static_cast<uint32_t>(value4);
+    return static_cast<uint32_t>(breturnVal);
 }
 }   // namespace ns_AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager
 
@@ -1129,10 +1127,9 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    bool bsent;
     localState1.value1 = arSendEventA;
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
-    bsent = false;
+    bool bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
     BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
     const uint8_t value6 = bsent;
@@ -2491,41 +2488,22 @@ void LoadingIdleAnimData_dtor(uint64_t);
 void BSTArrayHeapAllocator_Deallocate(uint64_t);
 
 void LoadingHandleQueue_Clear(int64_t *self)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = *self;
+  int64_t value1 = *self;
 
   if (value1 != 0) {
-
     if (*(uint32_t *)(self + 2) != 0) {
-
       value2 = (uint64_t)*(uint32_t *)(self + 2);
-
       do {
-
         LoadingIdleAnimData_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x28;
-
-        value2 = value2 - 1;
-
+        value1 += 0x28;
+        --value2;
       } while (value2 != 0);
-
     }
-
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
-
     *(uint32_t *)(self + 2) = 0;
-
   }
-
-  return;
-
 }
 }   // namespace ns_LoadingHandleQueue_Clear
 
@@ -3182,7 +3160,7 @@ void init_WaitingForEventSendAS()
 
 // @f4 0x142bfc4b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileManagerSingleton {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationFileManagerSingleton()
 {

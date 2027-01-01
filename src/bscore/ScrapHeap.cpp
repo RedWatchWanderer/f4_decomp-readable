@@ -1548,7 +1548,7 @@ void BSTIntrusiveRBTree_Insert_ScrapHeap(FreeTreeNode **arpTreeRoot, FreeTreeNod
         }
         if (IsRed(pParent)) {
             while (true) {
-                FreeTreeNode *pgrandparent = (FreeTreeNode *)((unsigned __int64)pParent->ParentAndBlack & 0xFFFFFFFFFFFFFFFEuLL);
+                FreeTreeNode *pgrandparent = (FreeTreeNode *)(pParent->ParentAndBlack & 0xFFFFFFFFFFFFFFFEuLL);
                 char result;
                 if (pParent == pgrandparent->pLeftNode) {
                     result = BSTIntrusiveRBTree_ResolveInsertUpwards_ScrapHeap_FreeTreeNode_uint64_FreeTreeNodeAccess_LeftRight(arpTreeRoot, &pcurrent, &pparent, pgrandparent);

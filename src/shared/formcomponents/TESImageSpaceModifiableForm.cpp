@@ -123,7 +123,7 @@ void TESImageSpaceModifiableForm_InitComponent(Object* obj, TESForm* apOwner)
 }
 
 // @f4 0x14015b040  shared/formcomponents/TESImageSpaceModifiableForm.cpp:95
-class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* pFormImageSpaceModifying;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* other=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(other)pFormImageSpaceModifying=other->pFormImageSpaceModifying;}
+class TESImageSpaceModifiableForm:public BaseFormComponent{public:void* pFormImageSpaceModifying;void CopyComponent(BaseFormComponent*);};void TESImageSpaceModifiableForm::CopyComponent(BaseFormComponent* apCopyFC){TESImageSpaceModifiableForm* pcopy=dynamic_cast<TESImageSpaceModifiableForm*>(apCopyFC);if(pcopy)pFormImageSpaceModifying=pcopy->pFormImageSpaceModifying;}
 
 // @f4 0x14015b090
 extern char BaseFormComponent_vftable;

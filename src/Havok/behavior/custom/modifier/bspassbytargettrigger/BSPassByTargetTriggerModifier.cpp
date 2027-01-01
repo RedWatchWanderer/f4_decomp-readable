@@ -256,15 +256,15 @@ public:
 	}
 };
 
-struct Holder
+struct BSPassByTargetTriggerModifier
 {
 	char pad00[0x98];
 	Shared* m_triggerEvent_m_payload;   // 0x98
 };
 
-void hkbNode_dtor(Holder* self) throw();
+void hkbNode_dtor(BSPassByTargetTriggerModifier* self) throw();
 
-void BSPassByTargetTriggerModifier_dtor(Holder* self)
+void BSPassByTargetTriggerModifier_dtor(BSPassByTargetTriggerModifier* self)
 {
 	Shared* s = self->m_triggerEvent_m_payload;
 	if (s)

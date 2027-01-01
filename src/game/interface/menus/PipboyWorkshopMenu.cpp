@@ -632,7 +632,7 @@ void init_bhkConvert_vHk2BSScaleSC_PipboyWorkshopMenu()
 // @f4 0x142bcf950
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -647,7 +647,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcf9b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorkshopMenu()
 {
@@ -656,7 +656,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboyWorks
 
 // @f4 0x142bcf9c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu()
 {
@@ -664,7 +664,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorksh
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboyWorkshopMenu
 
 // @f4 0x142bcf9d0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu()
 {
@@ -672,7 +672,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboyWorkshopMenu()
 
 // @f4 0x142bcf9e0
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformMapMarkerIDKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -682,7 +682,7 @@ void atexit_PipboyWorkshopMenu_ScaleformMapMarkerIDKeySC() { BSFixedStringCS_dto
 
 // @f4 0x142bcf9f0
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformRaiderKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformRaiderKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformRaiderKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -692,7 +692,7 @@ void atexit_PipboyWorkshopMenu_ScaleformRaiderKeySC() { BSFixedStringCS_dtor(&Pi
 
 // @f4 0x142bcfa00
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformRatingKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformRatingKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformRatingKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -702,7 +702,7 @@ void atexit_PipboyWorkshopMenu_ScaleformRatingKeySC() { BSFixedStringCS_dtor(&Pi
 
 // @f4 0x142bcfa10
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformRootObjKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformRootObjKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -712,7 +712,7 @@ void atexit_PipboyWorkshopMenu_ScaleformRootObjKeySC() { BSFixedStringCS_dtor(&P
 
 // @f4 0x142bcfa20
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformSanctuaryInfoListKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -722,7 +722,7 @@ void atexit_PipboyWorkshopMenu_ScaleformSanctuaryInfoListKeySC() { BSFixedString
 
 // @f4 0x142bcfa30
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformTextKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformTextKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformTextKeySC;
 void BSFixedStringCS_dtor(void *object);
@@ -732,7 +732,7 @@ void atexit_PipboyWorkshopMenu_ScaleformTextKeySC() { BSFixedStringCS_dtor(&Pipb
 
 // @f4 0x142bcfa40
 namespace ns_atexit_PipboyWorkshopMenu_ScaleformValueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboyWorkshopMenu::ScaleformValueKeySC'
 
 extern char PipboyWorkshopMenu_ScaleformValueKeySC;
 void BSFixedStringCS_dtor(void *object);

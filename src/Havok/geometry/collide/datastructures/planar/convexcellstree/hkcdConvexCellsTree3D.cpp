@@ -133,7 +133,6 @@ uint64_t * hkcdConvexCellsTree3D_ctor_hkcdConvexCellsCollection_bool(uint64_t *s
 // @f4 0x141fd5750  Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdConvexCellsTree3D.cpp:67
 namespace ns_hkcdConvexCellsTree3D_ctor {
 struct hkcdConvexCellsTree3D;
-struct Object2;
 
 struct hkcdConvexCellsTree3D
 {
@@ -148,22 +147,11 @@ struct hkcdConvexCellsTree3D
     unsigned char m_buildCellConnectivity; // +0x40
 };
 
-struct Object2
-{
-    uint8_t pad0[0x28];
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
-    unsigned char m_buildCellConnectivity; // +0x40
-};
 
 extern unsigned char hkcdConvexCellsTree3D_vftable[];
 void hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(void*, void*);
 
-void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, Object2* other)
+void* hkcdConvexCellsTree3D_ctor(hkcdConvexCellsTree3D* apArg1, hkcdConvexCellsTree3D* other)
 {
     hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant_hkcdConvexCellsTree3D(apArg1, other);
     apArg1->m0 = hkcdConvexCellsTree3D_vftable;
@@ -871,17 +859,17 @@ void* hkcdConvexCellsTree_ctor_hkcdConvexCellsCollection_Cell_CellIdDiscriminant
     HkAddReference(geom);
     apArg1->m_mesh = geom;
     Object3* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    hkcdPlanarGeometryPrimitives_Collection_28* result2 = result->m58->blockAlloc(0xd90);
+    hkcdPlanarGeometryPrimitives_Collection_28* memory = result->m58->blockAlloc(0xd90);
     hkcdPlanarGeometryPrimitives_Collection_28* value6;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        result2->m_memSizeAndRefCount = 0xffff0001;
-        result2->m_storage_m_data = 0;
-        result2->m_storage_m_size = 0;
-        result2->m_storage_m_capacityAndFlags = 0x80000000;
-        result2->m0 = hkcdConvexCellsCollection_vftable;
-        hkcdPlanarGeometryPrimitives_Collection_28_clear(result2);
-        value6 = result2;
+        memory->m_memSizeAndRefCount = 0xffff0001;
+        memory->m_storage_m_data = 0;
+        memory->m_storage_m_size = 0;
+        memory->m_storage_m_capacityAndFlags = 0x80000000;
+        memory->m0 = hkcdConvexCellsCollection_vftable;
+        hkcdPlanarGeometryPrimitives_Collection_28_clear(memory);
+        value6 = memory;
     }
     else
     {

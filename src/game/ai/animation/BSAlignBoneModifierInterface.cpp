@@ -660,7 +660,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BSA
 
 // @f4 0x142bc35b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAlignBoneModifierInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAlignBoneModifierInterface()
 {
@@ -668,7 +668,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAlignBone
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAlignBoneModifierInterface
 
 // @f4 0x142bc35c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAlignBoneModifierInterface()
 {
@@ -676,7 +676,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAlignBoneM
 
 // @f4 0x142bc35d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSAlignBoneModifierInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSAlignBoneModifierInterface()
 {
@@ -685,7 +685,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BSAlignBoneModifi
 
 // @f4 0x142bc35e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSAlignBoneModifierInterface {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSAlignBoneModifierInterface()
 {
@@ -694,7 +694,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSAlignBoneModifierI
 
 // @f4 0x142bc35f0
 namespace ns_atexit_WeaponForeGripTargetRootC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WeaponForeGripTargetRootC'
 
 extern char WeaponForeGripTargetRootC;
 void BSFixedString_dtor(void *object);
@@ -704,7 +704,7 @@ void atexit_WeaponForeGripTargetRootC() { BSFixedString_dtor(&WeaponForeGripTarg
 
 // @f4 0x142bc3600
 namespace ns_atexit_WeaponGripTargetRootC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::WeaponGripTargetRootC'
 
 extern char WeaponGripTargetRootC;
 void BSFixedString_dtor(void *object);

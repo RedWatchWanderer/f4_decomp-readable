@@ -280,9 +280,9 @@ void DisguiseEffect::InitiateDetectionCheck()
 	{
 	v0 = 0;
 	}
-	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_ProcessLists;
+	unsigned __int64 processLists = BSTSingletonSDMBase_pinstanceS_ProcessLists;
 	initiateDetection.u0 = (unsigned __int64)v0;
-	ProcessLists_ForHighProcessArray_DisguiseEffect(v1, &initiateDetection);
+	ProcessLists_ForHighProcessArray_DisguiseEffect(processLists, &initiateDetection);
 	DetectionCollector_Start(v0);
 	v0->u30 = 0;
 	Actor* poldIdentity = PlayerCharacter_GetAssumedIdentity(pPlayer);
@@ -562,11 +562,11 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
             if (tmp != 0)
             {
                 Object3* value2 = (Object3*)tmp;
-                void* result2 = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
-                apThis->pDisguiseEffect = (DisguiseEffect*)result2;
+                void* peffect = MagicTarget_FindEffect(&tmp->m110, EffectArchetypes::DISGUISE, 1);
+                apThis->pDisguiseEffect = (DisguiseEffect*)peffect;
                 NiRefObject* sub = (NiRefObject*)&value2->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -576,16 +576,15 @@ void DisguiseEffect_DetectionChecker_DetectionFinished(DetectionChecker* apThis)
     }
     if (apThis->pDisguiseEffect != 0)
     {
-        if ((((uint8_t)(apThis->uiFlags >> 2) & 1)) != 0)
+        if (((uint8_t)(apThis->uiFlags >> 2) & 1) != 0)
         {
             if (apThis->pDisguiseEffect->eState == 1)
             {
                 ActiveEffect_Dispel(apThis->pDisguiseEffect, 0);
             }
             apThis->pDisguiseEffect->eState = 3;
-            void* value10 = pPlayer;
-            int result6 = apThis->pDisguiseEffect->pSpell->GetSpellType();
-            PlayerCharacter_PlayMagicFailureSound(value10, result6);
+            void* player = pPlayer;
+            PlayerCharacter_PlayMagicFailureSound(player, apThis->pDisguiseEffect->pSpell->GetSpellType());
             return;
         }
         apThis->pDisguiseEffect->eState = 2;
@@ -668,10 +667,10 @@ extern uint64_t pPlayer;
 void DisguiseEffect_Finish(DisguiseEffect* self)
 {
     MagicTarget* value41 = self->pTarget;
-    if (!(value41 == 0)) {
-        const uint64_t value181 = pPlayer;
+    if (value41 != 0) {
+        const uint64_t player = pPlayer;
         const uint64_t callResult251 = MagicTarget_GetTargetAsActor(value41);
-        PlayerCharacter_ClearAssumedIdentity(value181, callResult251);
+        PlayerCharacter_ClearAssumedIdentity(player, callResult251);
     }
 }
 }   // namespace ns_DisguiseEffect_Finish
@@ -1179,7 +1178,7 @@ void init_bhkConvert_vHk2BSScaleSC_DisguiseEffect()
 // @f4 0x142bd4ed0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1193,7 +1192,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bd4f30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEffect()
 {
@@ -1201,7 +1200,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisguiseEff
 
 // @f4 0x142bd4f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffect()
 {
@@ -1210,7 +1209,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisguiseEffe
 
 // @f4 0x142bd4f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisguiseEffect()
 {

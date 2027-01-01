@@ -352,13 +352,13 @@ void Destroy(BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformControlle
 }
 
 // @f4 0x140f9a9b0  game/ai/animation/BGShkMatFadeController.cpp:92
-struct UnkObject {
+struct BGShkMatFadeController {
     uint64_t unk00;
     uint64_t unk08;
     void* spTarget;
 };
 
-void* BGShkMatFadeController_QAVObjectTarget(UnkObject* self) {
+void* BGShkMatFadeController_QAVObjectTarget(BGShkMatFadeController* self) {
     return self->spTarget;
 }
 
@@ -369,7 +369,7 @@ struct Self { void* f00; void* f08; void* spTarget; int fLastFade; };
 void BGShkMatFadeController_Reset(Self* self) { self->fLastFade = 0x7f7fffee; }
 
 // @f4 0x142be7f60
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerFadeController'
 
 extern char IBSTCreator_BShkNonTransformController_vftable;
 extern void* registerFadeController;

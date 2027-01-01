@@ -72,10 +72,10 @@ void Actor_RestoreHealth(__int64 obj, float afSecondsElapsed)
             unsigned int value = ((unsigned int)*(int*)(ptr2 + 0x2c) >> 21) & 1;
             if ((unsigned char)value != 0) {
                 if (bdelay == 0) {
-                    __int64 value2 = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
-                    float f = Actor_GetRestoreActorValueRate(obj, value2);
+                    __int64 health = *(__int64*)(BSTSingletonImplicit_ActorValue_QInstance((int)value) + 0xd8);
+                    float f = Actor_GetRestoreActorValueRate(obj, health);
                     if (!(f <= (float)0))
-                        ((Actor*)(obj + 0x58))->RestoreActorValue(value2, f * afSecondsElapsed);
+                        ((Actor*)(obj + 0x58))->RestoreActorValue(health, f * afSecondsElapsed);
                 }
             }
         }
@@ -164,14 +164,14 @@ float Actor_GetRestoreActorValueRate(Actor* actor, ActorValueInfo* requested)
         prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[86];
         fcombatMultiplier = fCombatActionPointsRegenRateMult_uValue_str;
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[60]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatFatigueRate_uValue_str;
+        if (Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) frestoreRate = fEssentialNonCombatFatigueRate_uValue_str;
         else {
             prestoreActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[89];
             prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[90];
             pfullActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[59];
         }
     } else if (requested == BSTSingletonImplicit_ActorValue_QInstance()->entries[58]) {
-        if ((Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr)) frestoreRate = fEssentialNonCombatRadsRate_uValue_str;
+        if (Actor_GetEssential(actor, true) && !actor->InCombat() && actor != TESObjectREFR_pPlayerRefr) frestoreRate = fEssentialNonCombatRadsRate_uValue_str;
         else {
             prestoreActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[87];
             prestoreMultActorValue = BSTSingletonImplicit_ActorValue_QInstance()->entries[88];
@@ -212,16 +212,14 @@ typedef void (*Callback)(__int64, int, __int64, float);
 
 void Actor_RestoreActorValue(__int64 obj, __int64 obj2, float x)
 {
-    float f;
-    f = x;
+    float f = x;
     if (!(f <= (float)0)) {
         if (((VObject*)obj)->GetModifier(2, obj2) < (float)0) goto done;
     }
     if (((unsigned char)((unsigned int)*(int*)(obj2 + 0x16c) >> 26) & 1) == 0) return;
-    f = -(float)fabsf(f);
+    f = -fabsf(f);
     done:
     ((Callback)*(__int64*)((char*)*(__int64*)obj + 0x30))(obj, 2, obj2, f);
-    return;
 }
 
 // @f4 0x140df7140  game/ai/Actor_ActorValueOwner.cpp:433
@@ -305,25 +303,25 @@ void Actor::ModActorValue(ACTOR_VALUE_MODIFIER aeModifier, const ActorValueInfo&
     if (aeModifier == AVM_DAMAGE) {
         afDelta = vtable->CheckClampDamageModifier(this, arInfo, afDelta);
     }
-    float total = afDelta + modifiers->fModifiers[aeModifier];
+    float fnewValue = afDelta + modifiers->fModifiers[aeModifier];
     if (aeModifier == AVM_DAMAGE) {
         if (arInfo.DamageCanBePositive()) {
-            if (total >= 0.0f) {
+            if (fnewValue >= 0.0f) {
                 goto checkEpsilon;
             }
             goto clampModifier;
         }
-        if (total > 0.0f) {
+        if (fnewValue > 0.0f) {
             goto clampModifier;
         }
     }
 checkEpsilon:
-    if (total != 0.0f && !(fabsf(total) > 0.0001f)) {
+    if (fnewValue != 0.0f && !(fabsf(fnewValue) > 0.0001f)) {
     clampModifier:
-        total = 0.0f;
+        fnewValue = 0.0f;
     }
 
-    ModActorValueFunctor procedure = {modifiers, aeModifier, total};
+    ModActorValueFunctor procedure = {modifiers, aeModifier, fnewValue};
     AlterActorValue(arInfo, procedure, apSource);
     if (&arInfo == ActorValue::QInstance().health && afDelta < 0.0f) {
         vtable->HandleHealthDamage(this, apSource, afDelta);

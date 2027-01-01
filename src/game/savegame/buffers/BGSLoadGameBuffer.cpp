@@ -45,11 +45,10 @@ void BGSLoadGameBuffer_dtor(uint64_t *self)
 
 {
   *self = (uint64_t)BGSLoadGameBuffer_vftable;
-  ScrapHeap_Deallocate((uint64_t)(self[2]),(uint64_t)(self[1]));
+  ScrapHeap_Deallocate(self[2],self[1]);
   self[1] = 0;
   self[2] = 0;
   *(uint32_t *)(self + 3) = 0;
-  return;
 }
 
 // @f4 0x140d06a10  game/savegame/buffers/BGSLoadGameBuffer.cpp:37
@@ -104,7 +103,7 @@ void BGSLoadGameBuffer::BGSLoadGameBuffer_Load_uint(BGSSaveLoadFile* apFile, uin
 void BGSLoadGameBuffer_SetBuffer(layout::BGSLoadGameBuffer* self, layout::BGSSaveLoadScrapBuffer* arBuffer, uint32_t aiSize, uint32_t aiPosition)
 {
     char* value1 = arBuffer->pBuffer;
-    self->Buffer.pBuffer = reinterpret_cast<char*>(value1);
+    self->Buffer.pBuffer = value1;
     ScrapHeap* value2 = arBuffer->pScrapHeap;
     self->Buffer.pScrapHeap = value2;
     char* value3 = *reinterpret_cast<char**>((reinterpret_cast<char*>(arBuffer) + 0x10));

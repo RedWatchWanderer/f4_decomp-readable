@@ -441,13 +441,13 @@ struct Actor_GetCombatStyle_Result {
     float unk80;
 };
 
-void CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+float CombatAIFormulas_CalcFallbackChance(float apActor, float b, float c, float d) {
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackChanceMax_uValue_str;
     float factor_unknown = fCombatFallbackChanceMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
-    CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
+    return CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }
 }   // namespace ns_CombatAIFormulas_CalcFallbackChance
 
@@ -516,13 +516,13 @@ struct Actor_GetCombatStyle_Result {
     float unk80;
 };
 
-void CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, float d) {
-    Actor_GetCombatStyle_Result* result = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
+float CombatAIFormulas_CalcFallbackWaitTime(float apActor, float b, float c, float d) {
+    Actor_GetCombatStyle_Result* pcombatStyle = static_cast<Actor_GetCombatStyle_Result*>(Actor_GetCombatStyle());
     float factor_05 = fCombatFallbackWaitTimeMax_uValue_str;
     float factor_unknown = fCombatFallbackWaitTimeMin_uValue_str;
-    float val_from_rax = result->unk80;
+    float val_from_rax = pcombatStyle->unk80;
 
-    CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
+    return CombatAIFormulas_Interpolate(val_from_rax, factor_unknown, factor_05);
 }
 }   // namespace ns_CombatAIFormulas_CalcFallbackWaitTime
 
@@ -543,7 +543,7 @@ float CombatAIFormulas::CalcCircleChance(Actor* object)
 
 
 // @f4 0x14123c400  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:177
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: CombatAIFormulas::CalcBackoffChance
 
 extern float fCombatBackoffChance_uValue_str;
 
@@ -736,8 +736,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas_CalcFlipThrowProbability(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fFlipThrowProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fFlipThrowProbability;
 }
 
 // @f4 0x14123c660  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:271
@@ -749,8 +748,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcSprintChargeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fSprintChargeProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fSprintChargeProbability;
 }
 
 
@@ -763,8 +761,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcSideswipeProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fSideswipeProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fSideswipeProbability;
 }
 
 
@@ -777,8 +774,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 float CombatAIFormulas::CalcDisengageProbability(Actor* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    float v2 = combatStyle->CloseRangeData.fDisengageProbability;
-    return v2;
+    return combatStyle->CloseRangeData.fDisengageProbability;
 }
 
 
@@ -789,8 +785,7 @@ layout::TESCombatStyle* Actor_GetCombatStyle(void* object);
 uint32_t CombatAIFormulas_CalcThrowMaxTargets(void* apActor)
 {
     layout::TESCombatStyle* combatStyle = Actor_GetCombatStyle(apActor);
-    uint32_t v2 = combatStyle->CloseRangeData.iThrowMaxTargets;
-    return v2;
+    return combatStyle->CloseRangeData.iThrowMaxTargets;
 }
 
 // @f4 0x14123c6e0  game/ai/combat/CombatAIFormulas_CloseMovement.cpp:305
@@ -1085,7 +1080,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAIFormulas_CloseMovement()
 // @f4 0x142bedfc0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1100,7 +1095,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bee020
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFormulas_CloseMovement()
 {
@@ -1109,7 +1104,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAIFor
 
 // @f4 0x142bee030
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement()
 {
@@ -1117,7 +1112,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIForm
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAIFormulas_CloseMovement
 
 // @f4 0x142bee040
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAIFormulas_CloseMovement()
 {

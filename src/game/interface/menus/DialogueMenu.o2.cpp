@@ -822,7 +822,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: DialogueMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *DialogueMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -921,7 +921,7 @@ void* UserEvents_QMultiActivateA()
 {
     if ((UserEvents_QMultiActivateA_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateA_local_static_guard = UserEvents_QMultiActivateA_local_static_guard | 1;
+        UserEvents_QMultiActivateA_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateA_MultiActivateAStr, "MultiActivateA");
         atexit_atonexit(atexit_UserEvents_QMultiActivateA_MultiActivateAStr);
     }
@@ -940,7 +940,7 @@ void* UserEvents_QMultiActivateB()
 {
     if ((UserEvents_QMultiActivateB_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateB_local_static_guard = UserEvents_QMultiActivateB_local_static_guard | 1;
+        UserEvents_QMultiActivateB_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateB_MultiActivateBStr, "MultiActivateB");
         atexit_atonexit(atexit_UserEvents_QMultiActivateB_MultiActivateBStr);
     }
@@ -959,7 +959,7 @@ void* UserEvents_QMultiActivateX()
 {
     if ((UserEvents_QMultiActivateX_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateX_local_static_guard = UserEvents_QMultiActivateX_local_static_guard | 1;
+        UserEvents_QMultiActivateX_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateX_MultiActivateXStr, "MultiActivateX");
         atexit_atonexit(atexit_UserEvents_QMultiActivateX_MultiActivateXStr);
     }
@@ -979,7 +979,7 @@ void* UserEvents_QMultiActivateY()
 {
     if ((UserEvents_QMultiActivateY_local_static_guard & 1) == 0)
     {
-        UserEvents_QMultiActivateY_local_static_guard = UserEvents_QMultiActivateY_local_static_guard | 1;
+        UserEvents_QMultiActivateY_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QMultiActivateY_MultiActivateYStr, "MultiActivateY");
         atexit_atonexit(atexit_UserEvents_QMultiActivateY_MultiActivateYStr);
     }
@@ -1328,7 +1328,7 @@ void init_bhkConvert_vHk2BSScaleSC_DialogueMenu()
 // @f4 0x142bf1140
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1343,7 +1343,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf11d0
 namespace ns_atexit_UserEvents_QMultiActivateA_MultiActivateAStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateA::MultiActivateAStr'
 
 extern char UserEvents_QMultiActivateA_MultiActivateAStr;
 void BSFixedString_dtor(void *object);
@@ -1353,7 +1353,7 @@ void atexit_UserEvents_QMultiActivateA_MultiActivateAStr() { BSFixedString_dtor(
 
 // @f4 0x142bf11e0
 namespace ns_atexit_UserEvents_QMultiActivateB_MultiActivateBStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateB::MultiActivateBStr'
 
 extern char UserEvents_QMultiActivateB_MultiActivateBStr;
 void BSFixedString_dtor(void *object);
@@ -1362,7 +1362,7 @@ void atexit_UserEvents_QMultiActivateB_MultiActivateBStr() { BSFixedString_dtor(
 }   // namespace ns_atexit_UserEvents_QMultiActivateB_MultiActivateBStr
 
 // @f4 0x142bf11f0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateX::MultiActivateXStr'
 
 extern char UserEvents_QMultiActivateX_MultiActivateXStr;
 void BSFixedString_dtor(void *object);
@@ -1371,7 +1371,7 @@ void atexit_UserEvents_QMultiActivateX_MultiActivateXStr() { BSFixedString_dtor(
 
 // @f4 0x142bf1200
 namespace ns_atexit_UserEvents_QMultiActivateY_MultiActivateYStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QMultiActivateY::MultiActivateYStr'
 
 extern char UserEvents_QMultiActivateY_MultiActivateYStr;
 void BSFixedString_dtor(void *object);

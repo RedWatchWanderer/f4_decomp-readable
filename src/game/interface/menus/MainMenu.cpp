@@ -501,33 +501,32 @@ uint32_t MainMenu_ProcessEvent(uint8_t *self,uint8_t *arEvent,uint8_t *a2)
 {
     uint8_t MVar1;
     bool v2;
-    uint8_t *v3;
     uint8_t *this_00;
 
-    v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
+    uint8_t *v3 = ((uint8_t *)&(InterfaceStrings::QConsoleNativeUIMenu()));
     if (*(int64_t *)arEvent == *(int64_t *)v3) {
-        MVar1 = *(uint8_t *)(arEvent + 8);
+        MVar1 = *(arEvent + 8);
         self[0x54] = MVar1;
         if (MVar1 == (uint8_t)0x0) {
-            ((MainMenu *)(self + -0x228))->UpdateDLCList(false);
+            ((MainMenu *)(self - 0x228))->UpdateDLCList(false);
             return Continue;
         }
     }
     else {
         v3 = ((uint8_t *)&(InterfaceStrings::QCreationClubMenu()));
         if (*(int64_t *)arEvent == *(int64_t *)v3) {
-            if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self + -0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
+            if ((arEvent[8] != (uint8_t)0x0) && (((MainMenu *)(self - 0x228))->EnableModManagerMusic(true), arEvent[8] != (uint8_t)0x0)) {
                 return Continue;
             }
             this_00 = ((uint8_t *)&(BSSystemUtility::QInstance()));
             v2 = ((BSSystemUtility *)(this_00))->GetUserSignedIn();
             if (v2) {
-                ((MainMenu *)(self + -0x228))->ShowGamerTagAndIcon(true);
-                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self + -0x208)))->Invoke((void *)(*(uint8_t **)(self + -0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), (char const *)("ReturnToMainState"), (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self + -0x200) & 0x8f) == 10);
+                ((MainMenu *)(self - 0x228))->ShowGamerTagAndIcon(true);
+                ((Scaleform::GFx::Value::ObjectInterface *)(*(uint8_t **)(self - 0x208)))->Invoke((void *)(*(uint8_t **)(self - 0x1f8)), (Scaleform::GFx::Value *)((uint8_t *)0x0), "ReturnToMainState", (Scaleform::GFx::Value const *)((uint8_t *)0x0), 0, (*(uint32_t *)(self - 0x200) & 0x8f) == 10);
             }
-            ((BSSoundHandle *)((uint8_t *)&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
+            ((BSSoundHandle *)(&nsMainMenu_hMainMenuMusicHandle))->FadeOutAndRelease(uMainMenuMusicFadeTimeMS_uValue_str);
             nsMainMenu_MusicCategoryApplied = 0;
-            BSStringT_char_260_FixedLengthMemoryManagementPol_Set((uint8_t *)&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
+            BSStringT_char_260_FixedLengthMemoryManagementPol_Set(&nsMainMenu_strMainMenuMusicFilename, (char *)(sMainMenuMusic_uValue_str),0);
             nsMainMenu_MainMusicAttenuation = uMainMenuMusicAttnmB_uValue_str;
             ((BSPlatform::BSBethesdaPlatform *)(BSTSingletonSDMBase_pinstanceS_BSPlatform))->SubmitBizIntClientTrackingEvent((BSPlatform::BizInt::ClientTrackingEventType)(0));
         }
@@ -613,13 +612,10 @@ extern char* StartMenuBase_pMenu_S;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_CreateContinueConfirmation()
 {
-    char* value1 = StartMenuBase_pMenu_S;
-    uint32_t value2 = *reinterpret_cast<uint32_t*>((value1 + 0x28));
-    char* value3 = *reinterpret_cast<char**>((value1 + 0x30));
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x20));
-    uint32_t value5 = value2 & 0x8f;
-    bool value6 = value5 == 0xA;
-    Scaleform_GFx_Value_ObjectInterface_Invoke(value4, value3, 0, "ConfirmContinue", 0, 0, value6);
+    uint32_t value2 = *reinterpret_cast<uint32_t*>((StartMenuBase_pMenu_S + 0x28));
+    char* value3 = *reinterpret_cast<char**>((StartMenuBase_pMenu_S + 0x30));
+    char* value4 = *reinterpret_cast<char**>((StartMenuBase_pMenu_S + 0x20));
+    Scaleform_GFx_Value_ObjectInterface_Invoke(value4, value3, 0, "ConfirmContinue", 0, 0, (value2 & 0x8f) == 0xA);
 }
 }   // namespace ns_MainMenu_CreateContinueConfirmation
 
@@ -650,19 +646,17 @@ void MainMenu::ContinueLastSavedGame()
 {
 	bChoseContinue = 1;
 	unsigned char continueLastSavedGame = UISaveLoadManager_ContinueLastSavedGame(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-	if ((unsigned char)continueLastSavedGame)
+	if (continueLastSavedGame)
 	{
 	eMainMenuExitCondition = ::MainMenu::MMEC_CONTINUE;
 	AppResourceCaching_Pause();
 	unsigned __int64 doBeforeNewOrLoad = Main_DoBeforeNewOrLoad();
-	unsigned __int64 v0 = doBeforeNewOrLoad;
 	Main_bGameSystemsShouldUpdate = 1;
 	return;
 	}
 	unsigned __int64 refreshMenu = InterfaceStrings_QRefreshMenu();
-	unsigned __int64 v1 = refreshMenu;
 	unsigned __int64 mainMenu = InterfaceStrings_QMainMenu();
-	BSUIMessageData_SendUIStringBoolMessage(mainMenu, UIMT_UPDATE, v1, 1);
+	BSUIMessageData_SendUIStringBoolMessage(mainMenu, UIMT_UPDATE, refreshMenu, 1);
 	UISaveLoadManager_ResetSaveList(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
 }
 }   // namespace ns_MainMenu_ContinueLastSavedGame
@@ -875,8 +869,8 @@ extern char MainMenu_ValidateUserFinishedFS[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_UserValidatedCB(bool abOperationResult)
 {
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, abOperationResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_ValidateUserFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_UserValidatedCB
 
@@ -889,8 +883,8 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_LoadSavesCB(bool abOperationResult)
 {
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, abOperationResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, abOperationResult);
 }
 }   // namespace ns_MainMenu_LoadSavesCB
 
@@ -905,13 +899,10 @@ extern char* pPlayer;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MainMenu_SaveSettings_Derived(MainMenu* self)
 {
-    uint8_t value1 = self->CurrentDisplayDifficultyLevel.hasValue;
-    if (value1 != 0) {
-        uint32_t value2 = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
-        char* value3 = pPlayer;
-        PlayerCharacter_SetDifficultyLevel(value3, value2, 0, 0);
-        uint8_t value5 = self->CurrentDisplayDifficultyLevel.hasValue;
-        if (value5 != 0) {
+    if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
+        uint32_t currentDisplayDifficultyLevel = *reinterpret_cast<uint32_t*>(&self->CurrentDisplayDifficultyLevel);
+        PlayerCharacter_SetDifficultyLevel(pPlayer, currentDisplayDifficultyLevel, 0, 0);
+        if (self->CurrentDisplayDifficultyLevel.hasValue != 0) {
             self->CurrentDisplayDifficultyLevel.hasValue = false;
         }
     }
@@ -1051,15 +1042,14 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 bool MainMenu_CheckSaveDevice()
 {
     uint8_t* v0;
-    int32_t eresult;
     uint8_t* allocate;
-    eresult = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
-    if (((uint32_t)eresult == 1)) {
-        if ((*(uint32_t*)MemoryManager_Instance_uiinitFence != 2)) {
+    int32_t eresult = UISaveLoadManager_CanSaveOnCurrentDevice((uint8_t*)BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
+    if ((uint32_t)eresult == 1) {
+        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
         }
         allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)(0 + 0x10), 0, false);
-        if (((uint64_t)allocate != (uint64_t)0)) {
+        if ((uint64_t)allocate != (uint64_t)0) {
             *(uint32_t*)(allocate + 0x8) = 0;
             *(uint64_t*)(allocate) = (uint64_t)nsMainMenu_DeviceSelectCallback_vftable;
             v0 = allocate;
@@ -1069,7 +1059,7 @@ bool MainMenu_CheckSaveDevice()
         MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameDeviceError, v0, WARN_SAVELOAD, false);
         return false;
     } else {
-        if (((uint32_t)eresult == 2)) {
+        if ((uint32_t)eresult == 2) {
             MessageMenuManager_CreateOKMessage((uint8_t*)BSTSingletonSDMBase_pinstanceS_MessageMenuManager, str_empty, str_SaveGameOutOfDiskSpace, 0, WARN_SAVELOAD, false);
         }
         BGSSaveLoadManager_ConvertSaveGames((uint8_t*)pSaveLoadManager);
@@ -1170,7 +1160,7 @@ void MainMenu::ShowEngagementPrompt()
 
 // @f4 0x1412a2d30  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1181,7 +1171,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int MainMenu_lambda_27ab0f2e_operator_call(void* self, Closable21e* apAlias)
+int MainMenu_lambda_27ab0f2e_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1689,11 +1679,11 @@ void LoginFunctions_GetBnetServerStatus()
         void* f18;
     };
     Local20 out1;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
+    char* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_Callable_fun_BSExternalServerStatusInfo;
     out1.f8 = LoginFunctions_BnetServerStatusCallback;
     out1.f18 = &out1;
-    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(value1, &out1);
+    BSPlatform_BSBethesdaPlatform_GetExternalServerStatusAsync(platform, &out1);
 }
 }   // namespace ns_LoginFunctions_GetBnetServerStatus
 
@@ -1888,10 +1878,10 @@ void LoginFunctions_AcceptLegalDocument(int aiLegalDocIndex)
     };
     Local20 out1;
     out1.f8 = aiLegalDocIndex;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPlatform;
+    char* platform = BSTSingletonSDMBase_pinstanceS_BSPlatform;
     out1.f0 = std_Func_impl_vftable_lambda_a83b60c3;
     out1.f18 = &out1;
-    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(value1, aiLegalDocIndex, &out1);
+    BSPlatform_BSBethesdaPlatform_AcceptLegalDocumentAsync(platform, aiLegalDocIndex, &out1);
 }
 }   // namespace ns_LoginFunctions_AcceptLegalDocument
 
@@ -2265,14 +2255,14 @@ void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(unsigned __int64, void*, 
 
 void LoginFunctions_Cleanup()
 {
-	if (((unsigned char)(LoginFunctions_ManagerObj_Type >> 6) & 1))
+	if ((unsigned char)(LoginFunctions_ManagerObj_Type >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(LoginFunctions_ManagerObj, &LoginFunctions_ManagerObj, LoginFunctions_ManagerObj_mValue_IValue);
 	LoginFunctions_ManagerObj = 0;
 	}
 	unsigned int v0 = LoginFunctions_LoginObj_Type;
 	LoginFunctions_ManagerObj_Type = 1;
-	if (((unsigned char)(v0 >> 6) & 1))
+	if ((unsigned char)(v0 >> 6) & 1)
 	{
 	Scaleform_GFx_Value_ObjectInterface_ObjectRelease(LoginFunctions_LoginObj, &LoginFunctions_LoginObj, LoginFunctions_LoginObj_mValue_IValue);
 	LoginFunctions_LoginObj = 0;
@@ -2290,8 +2280,8 @@ extern char MainMenu_LoadSaveListFinishedFS[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void MainMenu_lambda_c9ce6a58_operator_call(char* self, uint8_t aResult)
 {
-    char* result1 = InterfaceStrings_QMainMenu();
-    BSUIMessageData_SendUIStringBoolMessage(result1, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
+    char* mainMenuName = InterfaceStrings_QMainMenu();
+    BSUIMessageData_SendUIStringBoolMessage(mainMenuName, UIMT_USER_EVENT, MainMenu_LoadSaveListFinishedFS, aResult);
 }
 }   // namespace ns_MainMenu_lambda_c9ce6a58_operator_call
 
@@ -2813,13 +2803,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_a83b60c3(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_a83b60c3
 
@@ -2867,13 +2857,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_c917cf2a(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_c917cf2a
 
@@ -3499,7 +3489,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct MainMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: MainMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *MainMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -3544,16 +3534,12 @@ void BSSystemUtility_SetNoUserWarningCallback(char* self, char* val)
     std_function_void_cdecl_void_operator_assign((self + 0xC0));
     char* value2 = *reinterpret_cast<char**>((val + 0x18));
     if (value2 != 0) {
-        char* value3 = *reinterpret_cast<char**>(value2);
-        bool value4 = value2 != val;
-        (*reinterpret_cast<void (***)(char*, bool)>(value2))[4](value2, value4);
+        (*reinterpret_cast<void (***)(char*, bool)>(value2))[4](value2, value2 != val);
         *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
     char* value7 = *reinterpret_cast<char**>((val + 0x18));
     if (value7 != 0) {
-        char* value8 = *reinterpret_cast<char**>(value7);
-        bool value9 = value7 != val;
-        (*reinterpret_cast<void (***)(char*, bool)>(value7))[4](value7, value9);
+        (*reinterpret_cast<void (***)(char*, bool)>(value7))[4](value7, value7 != val);
         *reinterpret_cast<char**>((val + 0x18)) = 0;
     }
 }
@@ -4627,7 +4613,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142acdb20  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -4961,7 +4947,7 @@ void init_bhkConvert_vHk2BSScaleSC_MainMenu()
 // @f4 0x142bf47c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4976,7 +4962,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf4820
 namespace ns_atexit_MainMenu_LaunchDurangoUserSignIn {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LaunchDurangoUserSignIn'
 
 extern char MainMenu_LaunchDurangoUserSignIn;
 void BSFixedString_dtor(void *object);
@@ -4986,7 +4972,7 @@ void atexit_MainMenu_LaunchDurangoUserSignIn() { BSFixedString_dtor(&MainMenu_La
 
 // @f4 0x142bf4830
 namespace ns_atexit_MainMenu_LoadSaveListFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::LoadSaveListFinishedFS'
 
 extern char MainMenu_LoadSaveListFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -4996,7 +4982,7 @@ void atexit_MainMenu_LoadSaveListFinishedFS() { BSFixedString_dtor(&MainMenu_Loa
 
 // @f4 0x142bf4870
 namespace ns_atexit_MainMenu_RefreshUserNameAndIconFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::RefreshUserNameAndIconFS'
 
 extern char MainMenu_RefreshUserNameAndIconFS;
 void BSFixedString_dtor(void *object);
@@ -5006,7 +4992,7 @@ void atexit_MainMenu_RefreshUserNameAndIconFS() { BSFixedString_dtor(&MainMenu_R
 
 // @f4 0x142bf4880
 namespace ns_atexit_MainMenu_UserSignEventFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::UserSignEventFS'
 
 extern char MainMenu_UserSignEventFS;
 void BSFixedString_dtor(void *object);
@@ -5016,7 +5002,7 @@ void atexit_MainMenu_UserSignEventFS() { BSFixedString_dtor(&MainMenu_UserSignEv
 
 // @f4 0x142bf4890
 namespace ns_atexit_MainMenu_ValidateUserFinishedFS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MainMenu::ValidateUserFinishedFS'
 
 extern char MainMenu_ValidateUserFinishedFS;
 void BSFixedString_dtor(void *object);
@@ -5179,7 +5165,7 @@ void atexit_LoginFunctions_strLastUsername()
 }   // namespace ns_atexit_LoginFunctions_strLastUsername
 
 // @f4 0x142bf4e10
-// Same code as 0x142b43e00 (matched). Original name unknown.
+// Same code as 0x142b43e00 (matched). Original: dynamic atexit destructor for 'nsMainMenu::strMainMenuMusicFilename'
 
 extern uint64_t nsMainMenu_strMainMenuMusicFilename_pString;
 

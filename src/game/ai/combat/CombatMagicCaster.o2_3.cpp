@@ -34,6 +34,7 @@
 #include "TESForm.h"
 #include "types/TBO_InstanceData.h"
 #include "types/BGSEquipSlot.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141071b40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMagicCasterRestore_CombatObjectBase {
@@ -3626,7 +3627,7 @@ typedef CombatInventoryItemMagicT<CombatInventoryItemPotion,
 
 void CombatObjectBase_dtor(TargetItem *item);
 
-// src: RTTI class and reasoned name for scalar deleting destruction.
+// Original: CombatInventoryItemMagicT<CombatInventoryItemPotion,CombatMagicCasterCloak>::scalar deleting destructor. src: RTTI class and reasoned name for scalar deleting destruction.
 void *DestroyCombatInventoryItemMagicT(TargetItem *item, unsigned int flags) {
   TBO_InstanceData *caster = item->Item_spInstanceData;
   if (caster) {
@@ -5990,15 +5991,8 @@ void CombatMagicEffectDataManager::AddEffectData(uint64_t auiKey, CombatMagicEff
 }   // namespace ns_CombatMagicEffectDataManager_AddEffectData
 
 // @f4 0x1410761f0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatMagicEffectData
+struct CombatMagicEffectData;
+template BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, CombatMagicEffectData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141076240  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterArmor {
@@ -6132,12 +6126,12 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatM
 
 // @f4 0x141076470  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterOffensive {
-class CheckSubject;
-bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CheckSubject* subject);   // the first check
-bool CombatController_IsFleeing(CheckSubject* subject);                // the check that must fail
+class CombatController;
+bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CombatController* subject);   // the first check
+bool CombatController_IsFleeing(CombatController* subject);                // the check that must fail
 
 // src: the function's name is not known. True when CombatInventoryItemMagic_CheckShouldEquip passes and CombatController_IsFleeing fails for the subject.
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* owner, CheckSubject* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemMagic_CombatMagicCasterOffensive(void* owner, CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(owner, apCombatController) && !CombatController_IsFleeing(apCombatController);
 }
@@ -6440,12 +6434,12 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076960  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterOffensive {
-class CheckSubject;
-bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CheckSubject* subject);   // the first check
-bool CombatController_IsFleeing(CheckSubject* subject);                // the check that must fail
+class CombatController;
+bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CombatController* subject);   // the first check
+bool CombatController_IsFleeing(CombatController* subject);                // the check that must fail
 
 // src: the function's name is not known. True when CombatInventoryItemMagic_CheckShouldEquip passes and CombatController_IsFleeing fails for the subject.
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* owner, CheckSubject* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_CombatMagicCasterOffensive(void* owner, CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(owner, apCombatController) && !CombatController_IsFleeing(apCombatController);
 }
@@ -6629,14 +6623,14 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemPotion_Combat
 
 // @f4 0x141076c20  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterArmor {
-struct CombatItemUser;
+struct CombatController;
 struct CombatInventoryItem;
 
-bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItem* item, CombatItemUser* user);
-bool CombatMagicCasterArmor_CheckShouldEquip(CombatItemUser* user, CombatInventoryItem* item);
+bool CombatInventoryItemMagic_CheckShouldEquip(CombatInventoryItem* item, CombatController* user);
+bool CombatMagicCasterArmor_CheckShouldEquip(CombatController* user, CombatInventoryItem* item);
 
 // The item can be used when the item-side check passes and the user accepts it.
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterArmor(CombatInventoryItem* item, CombatItemUser* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterArmor(CombatInventoryItem* item, CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(item, apCombatController) && CombatMagicCasterArmor_CheckShouldEquip(apCombatController, item);
 }
@@ -6758,12 +6752,12 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_Combat
 
 // @f4 0x141076e50  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterOffensive {
-class CheckSubject;
-bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CheckSubject* subject);   // the first check
-bool CombatController_IsFleeing(CheckSubject* subject);                // the check that must fail
+class CombatController;
+bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CombatController* subject);   // the first check
+bool CombatController_IsFleeing(CombatController* subject);                // the check that must fail
 
 // src: the function's name is not known. True when CombatInventoryItemMagic_CheckShouldEquip passes and CombatController_IsFleeing fails for the subject.
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* owner, CheckSubject* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemScroll_CombatMagicCasterOffensive(void* owner, CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(owner, apCombatController) && !CombatController_IsFleeing(apCombatController);
 }
@@ -7092,12 +7086,12 @@ bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatM
 
 // @f4 0x141077340  game/ai/combat/CombatInventoryItem.h:446
 namespace ns_CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterOffensive {
-class CheckSubject;
-bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CheckSubject* subject);   // the first check
-bool CombatController_IsFleeing(CheckSubject* subject);                // the check that must fail
+class CombatController;
+bool CombatInventoryItemMagic_CheckShouldEquip(void* owner, CombatController* subject);   // the first check
+bool CombatController_IsFleeing(CombatController* subject);                // the check that must fail
 
 // src: the function's name is not known. True when CombatInventoryItemMagic_CheckShouldEquip passes and CombatController_IsFleeing fails for the subject.
-bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* owner, CheckSubject* apCombatController)
+bool CombatInventoryItemMagicT_CheckShouldEquip_CombatInventoryItemStaff_CombatMagicCasterOffensive(void* owner, CombatController* apCombatController)
 {
     return CombatInventoryItemMagic_CheckShouldEquip(owner, apCombatController) && !CombatController_IsFleeing(apCombatController);
 }

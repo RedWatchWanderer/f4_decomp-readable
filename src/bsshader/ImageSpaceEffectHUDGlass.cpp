@@ -168,7 +168,7 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
             }
             (*(void**)((uint8_t*)apArg1->pEffectParamList_m_pBase + (((unsigned __int64)(unsigned int)i) * 8))) = 0;
         }
-        i = i + 1;
+        ++i;
     } while ((i) < 8);
     ImageSpaceEffect_dtor(apArg1);
 }
@@ -773,13 +773,15 @@ struct BSImagespaceShaderHUDGlassCopy {
     void SetupGeometry(uint32_t technique);
 };
 
-struct ShaderBufferLayout {
+namespace BSGraphics {
+struct PixelShader {
     uint8_t GetParameterIndex(uint32_t parameter) const
     {
         const size_t parameterOffset = 0x58;
         return *(reinterpret_cast<const uint8_t*>(this) + parameterOffset + parameter);
     }
 };
+}
 
 struct ShaderBufferSlot {
     GpuBuffer* pBuffer;
@@ -835,7 +837,7 @@ struct GraphicsDevice {
 };
 
 extern __declspec(thread) GraphicsDevice* BSGraphics_pContext;
-extern ShaderBufferLayout* BSShader_pCurrentPixelShader;
+extern BSGraphics::PixelShader* BSShader_pCurrentPixelShader;
 extern Float4 BSGraphics_Renderer_GetShaderConstantPointer_tmp_2;
 struct ShaderPassState;
 extern ShaderPassState BSGraphics_gRenderTargetManager;
@@ -845,12 +847,12 @@ extern uint32_t BSShaderManager_St_uiPipboyScreenTarget;
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c, bool d);
 void BSGraphics_RenderTargetManager_SetTextureRenderTarget_BSGraphicsRenderTargetManager(ShaderPassState* state, uint32_t a, uint32_t b, uint32_t c);
 
-ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const ShaderBufferLayout* layout, int32_t bank);
+ShaderBufferSlot* BSGraphics_Context_GetConstantBuffer_PixelShader(RenderContext* context, const BSGraphics::PixelShader* layout, int32_t bank);
 void BSGraphics_CheckCurrentThread();
 
 void BSImagespaceShaderHUDGlassCopy::SetupGeometry(uint32_t)
 {
-    ShaderBufferLayout* layout = BSShader_pCurrentPixelShader;
+    BSGraphics::PixelShader* layout = BSShader_pCurrentPixelShader;
     BSGraphics_CheckCurrentThread();
     ShaderBufferSlot* slot = BSGraphics_Context_GetConstantBuffer_PixelShader(BSGraphics_pCurContext, layout, BSGraphics::CONSTANT_GROUP_LEVEL_GEOMETRY);
     if (slot->pBuffer) {
@@ -1190,7 +1192,7 @@ void InitINISetting_bDoHUDQuadsMerge_Display()
 
 // @f4 0x142c0ba80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
 {
@@ -1199,7 +1201,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_ImageSpaceEffectHUDGlass()
 
 // @f4 0x142c0ba90
 namespace ns_atexit_Blur1Tex {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Blur1Tex'
 
 extern char Blur1Tex;
 void ImageSpaceTexture_dtor(void *object);
@@ -1208,7 +1210,7 @@ void atexit_Blur1Tex() { ImageSpaceTexture_dtor(&Blur1Tex); }
 }   // namespace ns_atexit_Blur1Tex
 
 // @f4 0x142c0baa0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::Blur2Tex'
 
 extern char Blur2Tex;
 void ImageSpaceTexture_dtor(void *object);

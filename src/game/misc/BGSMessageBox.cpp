@@ -84,18 +84,15 @@ extern uint8_t bBlockMessageBoxes_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* arEvent)
 {
-    uint8_t value1 = bBlockMessageBoxes_uValue_str;
-    if (value1 == 0) {
+    if (bBlockMessageBoxes_uValue_str == 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
         if (value2 != 0) {
             if (value2 == 8) {
-                char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-                BGSMessageBox_ctor(4, value3, "ERROR");
+                BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ERROR");
             }
             return Continue;
         }
-        char* value6 = *reinterpret_cast<char**>((arEvent + 0x8));
-        BGSMessageBox_ctor(4, value6, "ASSERT");
+        BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ASSERT");
     }
     return Continue;
 }
@@ -103,7 +100,7 @@ uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* 
 // @f4 0x142a9b040  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -126,7 +123,7 @@ void RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
 }
 
 // @f4 0x142bd7540
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSGameWarningsHandler::GWSInstance'
 
 extern char BSTEventSink_BSCoreMessage_Event_vftable;
 extern void* BGSGameWarningsHandler_GWSInstance;

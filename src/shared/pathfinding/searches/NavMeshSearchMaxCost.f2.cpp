@@ -267,11 +267,11 @@ NiPoint3 NavMeshSearchMaxCost::FindClosestPoint(
 }   // namespace ns_NavMeshSearchMaxCost_FindClosestPoint
 
 // @f4 0x14078cba0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:77
-struct Arg1;
+struct NavmeshSearchTraversalData;
 struct Arg2;
 struct Object;
 
-struct Arg1
+struct NavmeshSearchTraversalData
 {
 	char pad00[0x50];
 	float fCostUpToFromNode;
@@ -290,13 +290,12 @@ struct Object
 
 unsigned char BSNavmeshSearchFilters_CanCrossEdge();
 
-unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, Arg1* apArg1, Arg2* apArg2)
+unsigned char BSNavmeshSearchMaxCostFilters_CanCrossEdge(Object* apThis, NavmeshSearchTraversalData* apArg1, Arg2* apArg2)
 {
 	unsigned char canCrossEdge = BSNavmeshSearchFilters_CanCrossEdge();
-	if ((unsigned char)canCrossEdge)
+	if (canCrossEdge)
 	{
-	float v0 = apArg1->fCostUpToFromNode + apArg2->f0;
-	if ((v0) < apThis->MaxCostFilter)
+	if ((apArg1->fCostUpToFromNode + apArg2->f0) < apThis->MaxCostFilter)
 	{
 	return 1;
 	}

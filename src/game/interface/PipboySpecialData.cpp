@@ -986,7 +986,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 
 // @f4 0x142bd4100
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpecialData()
 {
@@ -995,7 +995,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_PipboySpeci
 
 // @f4 0x142bd4110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecialData()
 {
@@ -1004,7 +1004,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_PipboySpecia
 
 // @f4 0x142bd4120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData()
 {
@@ -1013,7 +1013,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_PipboySpecialData()
 
 // @f4 0x142bd4130
 namespace ns_atexit_PipboySpecialData_SpecialDescriptionKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboySpecialData::SpecialDescriptionKeySC'
 
 extern char PipboySpecialData_SpecialDescriptionKeySC;
 void BSFixedString_dtor(void *object);
@@ -1023,7 +1023,7 @@ void atexit_PipboySpecialData_SpecialDescriptionKeySC() { BSFixedString_dtor(&Pi
 
 // @f4 0x142bd4140
 namespace ns_atexit_PipboySpecialData_SpecialModifierKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboySpecialData::SpecialModifierKeySC'
 
 extern char PipboySpecialData_SpecialModifierKeySC;
 void BSFixedString_dtor(void *object);
@@ -1033,7 +1033,7 @@ void atexit_PipboySpecialData_SpecialModifierKeySC() { BSFixedString_dtor(&Pipbo
 
 // @f4 0x142bd4150
 namespace ns_atexit_PipboySpecialData_SpecialNameKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboySpecialData::SpecialNameKeySC'
 
 extern char PipboySpecialData_SpecialNameKeySC;
 void BSFixedString_dtor(void *object);
@@ -1043,7 +1043,7 @@ void atexit_PipboySpecialData_SpecialNameKeySC() { BSFixedString_dtor(&PipboySpe
 
 // @f4 0x142bd4160
 namespace ns_atexit_PipboySpecialData_SpecialValueKeySC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'PipboySpecialData::SpecialValueKeySC'
 
 extern char PipboySpecialData_SpecialValueKeySC;
 void BSFixedString_dtor(void *object);

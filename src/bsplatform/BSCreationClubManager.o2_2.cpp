@@ -666,7 +666,6 @@ extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshBNetEntitl
 extern "C" ::BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request);
 
 namespace BSPlatform {
-
 struct BSCreationClubManager
 {
     void* pParent;
@@ -679,7 +678,7 @@ struct BSCreationClubManager
 BNetResult BSCreationClubManager::RefreshBNetEntitlements()
 {
     BNetResult eresult = ::BSPlatform::BNET_UNKNOWN_ERROR;
-    if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
+    if (pParent && *((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
         unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshBNetEntitlementsAsync(this, [&eresult](BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
         if (uirequestId != (unsigned long long)-1)
@@ -933,7 +932,6 @@ extern "C" unsigned long long BSPlatform_BSCreationClubManager_RefreshSteamEntit
 extern "C" ::BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(void* pThis, unsigned long long request);
 
 namespace BSPlatform {
-
 struct BSCreationClubManager
 {
     void* pParent;
@@ -946,7 +944,7 @@ struct BSCreationClubManager
 BNetResult BSCreationClubManager::RefreshSteamEntitlements()
 {
     BNetResult eresult = ::BSPlatform::BNET_UNKNOWN_ERROR;
-    if (pParent && *(char*)((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
+    if (pParent && *((char*)pParent + 0xa) && pAccountManager && BSPlatform_BSBNetAccountManager_IsLoggedIn(pAccountManager, true))
     {
         unsigned long long uirequestId = BSPlatform_BSCreationClubManager_RefreshSteamEntitlementsAsync(this, [&eresult](BNetResult aeResult, unsigned __int64) { eresult = aeResult; });
         if (uirequestId != (unsigned long long)-1)

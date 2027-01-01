@@ -31,28 +31,28 @@ struct ObservedLayout1 {
 void bnet_SessionExternalAccountInfo_dtor(ObservedLayout1* typed1)
 {
     const uint64_t value131 = typed1->fielde8;
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value131);
         typed1->fielde8 = static_cast<uint64_t>(0);
         typed1->fieldf0 = static_cast<uint64_t>(0);
         typed1->fieldf8 = static_cast<uint64_t>(0);
     }
     const uint64_t value541 = typed1->fielda0;
-    if (!(value541 == 0)) {
+    if (value541 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value541);
         typed1->fielda0 = static_cast<uint64_t>(0);
         typed1->fielda8 = static_cast<uint64_t>(0);
         typed1->fieldb0 = static_cast<uint64_t>(0);
     }
     const uint64_t value931 = typed1->field60;
-    if (!(value931 == 0)) {
+    if (value931 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value931);
         typed1->field60 = static_cast<uint64_t>(0);
         typed1->field68 = static_cast<uint64_t>(0);
         typed1->field70 = static_cast<uint64_t>(0);
     }
     const uint64_t value1201 = typed1->field0;
-    if (!(value1201 == 0)) {
+    if (value1201 != 0) {
         bnet_impl_detail_ToValue_ctor_helper_address(value1201);
         typed1->field0 = static_cast<uint64_t>(0);
         typed1->field8 = static_cast<uint64_t>(0);

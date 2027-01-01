@@ -22,11 +22,11 @@ template<class T0, template<class> class T1> class BSTSmartPointer;
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0> class BSScrapArray;
 template<class T0> class BSTEventSink;
-template<class T0, class T1> class BSTSet;
+template<class> struct BSTScatterTableDefaultHashPolicy;
+template<class T0, template<class> class T1> class BSTSet;
 template<class T0, class T1, unsigned int T2> class BSTObjectArena;
 template<class T0, class T1> class BSTScrapHashMap;
 template<class T0> class BSTThreadScrapFunction;
-struct BSTScatterTableDefaultHashPolicy;
 struct BSTObjectArenaScrapAlloc;
 namespace BSContainer { enum ForEachResult; }
 namespace BSJobs { class JobList; }

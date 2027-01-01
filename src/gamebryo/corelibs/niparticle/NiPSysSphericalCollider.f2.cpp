@@ -95,9 +95,9 @@ NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCol
     if (bInsideSphere || fDiff > 0.001f) {
         float travelTime = -pkCurParticle.Dot(kCurrentDisplacement);
         if (bInsideSphere || travelTime > 0.0f) {
-            float speedSquared = pkCurParticle.Dot(pkCurParticle);
+            float fSpeedSq = pkCurParticle.Dot(pkCurParticle);
 
-            travelTime /= speedSquared;
+            travelTime /= fSpeedSq;
             NiPoint3 kClosestDisplacement = pkCurParticle;
             kClosestDisplacement *= travelTime;
             kClosestDisplacement += arPosition;
@@ -106,9 +106,9 @@ NiPSysCollider* NiPSysSphericalCollider::Resolve(float fInitialTime, float& fCol
             if (bInsideSphere || fClosestDistSq < radiusSquared) {
                 float fHalfChordDistSq = radiusSquared - fClosestDistSq;
                 if (fClosestDistSq < radiusSquared)
-                    travelTime += sqrtf(fHalfChordDistSq / speedSquared);
+                    travelTime += sqrtf(fHalfChordDistSq / fSpeedSq);
                 else
-                    travelTime -= sqrtf(-fHalfChordDistSq / speedSquared);
+                    travelTime -= sqrtf(-fHalfChordDistSq / fSpeedSq);
                 if (travelTime < fCollisionTime - fInitialTime) {
                     fCollisionTime = fInitialTime + travelTime;
                     m_fCollisionTime = fCollisionTime;

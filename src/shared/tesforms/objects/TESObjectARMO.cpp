@@ -402,12 +402,17 @@ struct BGSBlockBashData
     virtual void* CopyComponent(void*);
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSBlockBashData_ctor(Object6*);
 void* BGSKeywordForm_ctor(Object6*);
 void* BGSTypedFormValuePair_Copy(void*, void*);
 void* BGSTypedFormValuePair_Clear(void*, void*);
 void* BSTArray_CopyTo_BGSMaterialSwap(void*, void*);
 void* BSTArray_CopyTo_EnchantmentItem(void*, void*);
+Object6* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_Deallocate(void*, void*, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_ctor(void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_ctor(Object6*);
@@ -427,12 +432,15 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
     {
         if (apArg1->pKeywords == 0)
         {
-            Object6* result2 = (Object6*)(MemoryManager::Instance().Allocate(0 + 0x20, 0, false));
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Object6* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value4;
             if (result2 != 0)
             {
-                void* result3 = BGSKeywordForm_ctor(result2);
-                value4 = result3;
+                value4 = BGSKeywordForm_ctor(result2);
             }
             else
             {
@@ -454,7 +462,11 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
     {
         if (apArg1->pEnchantments == 0)
         {
-            Object6* result7 = (Object6*)(MemoryManager::Instance().Allocate(0 + 0x18, 0, false));
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Object6* result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value12;
             if (result7 != 0)
             {
@@ -478,14 +490,18 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object7* value16 = apArg1->pEnchantments;
             if (apArg1->pEnchantments->m0 != 0)
             {
-                Object7* value14 = apArg1->pEnchantments;
+                Object7* enchantments = apArg1->pEnchantments;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pEnchantments);
-                value14->m10 = 0;
-                value16 = value14;
+                enchantments->m10 = 0;
+                value16 = enchantments;
             }
             BSTArrayBase_dtor(&value16->m10);
             BSTArrayHeapAllocator_dtor(value16);
-            MemoryManager::Instance().Deallocate(value16, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value16, 0);
             value21 = value16;
         }
         apArg1->pEnchantments = 0;
@@ -494,7 +510,11 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
     {
         if (apArg1->pMaterialSwapA == 0)
         {
-            Object6* result17 = (Object6*)(MemoryManager::Instance().Allocate(0 + 0x18, 0, false));
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Object6* result17 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value27;
             if (result17 != 0)
             {
@@ -518,14 +538,18 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             Object9* value31 = apArg1->pMaterialSwapA;
             if (apArg1->pMaterialSwapA->m0 != 0)
             {
-                Object9* value29 = apArg1->pMaterialSwapA;
+                Object9* materialSwap = apArg1->pMaterialSwapA;
                 BSTArrayHeapAllocator_Deallocate(apArg1->pMaterialSwapA);
-                value29->m10 = 0;
-                value31 = value29;
+                materialSwap->m10 = 0;
+                value31 = materialSwap;
             }
             BSTArrayBase_dtor(&value31->m10);
             BSTArrayHeapAllocator_dtor(value31);
-            MemoryManager::Instance().Deallocate(value31, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value31, 0);
             value36 = value31;
         }
         apArg1->pMaterialSwapA = 0;
@@ -535,12 +559,15 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
         void* value41 = 0;
         if (apArg1->pBlockBashData == 0)
         {
-            Object6* result27 = (Object6*)(MemoryManager::Instance().Allocate(0 + 0x18, 0, false));
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            Object6* result27 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             void* value40 = 0;
             if (result27 != 0)
             {
-                void* result28 = BGSBlockBashData_ctor(result27);
-                value40 = result28;
+                value40 = BGSBlockBashData_ctor(result27);
             }
             apArg1->pBlockBashData = (BGSBlockBashData*)value40;
             value41 = value40;
@@ -1321,9 +1348,9 @@ uint64_t TESObjectARMO_CopyHelper(layout::TESObjectARMO*, uint64_t);
 
 void TESObjectARMO_Copy(layout::TESObjectARMO* self, TESForm* apCopy)
 {
-    if (!(apCopy == 0)) {
+    if (apCopy != 0) {
         const uint8_t value151 = apCopy->cFormType;
-        if (!(value151 != 0x1d)) {
+        if (value151 == 0x1d) {
             TESForm_CopyAllComponents();
             TESObjectARMO_CopyHelper(self, reinterpret_cast<uint64_t>(apCopy));
             const uint64_t value431 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apCopy) + 0x2c0);
@@ -2482,7 +2509,6 @@ void BGSKeywordForm_ModKeywords();
 void ModKeywords_TESObjectARMO(void)
 {
     BGSKeywordForm_ModKeywords();
-    return;
 }
 
 // @f4 0x140332fc0  shared/tesforms/objects/tesobjectarmobridge.cxx:54
@@ -2534,7 +2560,6 @@ struct Result0;
 
 class TESObjectARMO
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2643,7 +2668,7 @@ void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, TESObjectARMO*, un
 void ModActorValues(TESObjectARMO_InstanceData* arData, unsigned __int64 arMod, TESObjectARMO* apObj, unsigned char acRank)
 {
 	Result0* r0 = apObj->GetBaseInstanceData();
-	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, (unsigned char)((unsigned char)acRank));
+	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, acRank);
 }
 }   // namespace ns_ModActorValues
 
@@ -2679,7 +2704,6 @@ void EnchantmentItem_ModEnchantments();
 void ModEnchantments_TESObjectARMO(void)
 {
     EnchantmentItem_ModEnchantments();
-    return;
 }
 }   // namespace ns_ModEnchantments_TESObjectARMO
 
@@ -2689,7 +2713,6 @@ void BGSMaterialSwap_ModMaterialSwaps();
 void ModMaterialSwaps_TESObjectARMO(void)
 {
     BGSMaterialSwap_ModMaterialSwaps();
-    return;
 }
 
 // @f4 0x1403330e0  shared/tesforms/objects/tesobjectarmobridge.cxx:111
@@ -2698,7 +2721,6 @@ void BGSBlockBashData_ModBlockBashImpactData();
 void ModBlockBashImpactData(void)
 {
     BGSBlockBashData_ModBlockBashImpactData();
-    return;
 }
 
 // @f4 0x1403330f0  shared/tesforms/objects/tesobjectarmobridge.cxx:121
@@ -2707,7 +2729,6 @@ void BGSBlockBashData_ModBlockBashMaterial();
 void ModBlockBashMaterial(void)
 {
     BGSBlockBashData_ModBlockBashMaterial();
-    return;
 }
 
 // @f4 0x140333100  shared/tesforms/objects/tesobjectarmobridge.cxx:136
@@ -2722,20 +2743,20 @@ struct InstanceData {
 
 extern "C" void ModfWeight(InstanceData* arData, void* arMod, void* apObj, uint8_t acRank)
 {
-    float xmm2;
+    float basedata;
     if (apObj != nullptr) {
         void* r = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
         if (r != nullptr) {
             void* r2 = (void *)((::TESBoundObject *)apObj)->GetBaseInstanceData();
-            xmm2 = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
+            basedata = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(r2) + 0x40);
         } else {
-            xmm2 = 0.0f;
+            basedata = 0.0f;
         }
     } else {
-        xmm2 = 0.0f;
+        basedata = 0.0f;
     }
     float xmm1 = arData->fWeight;
-    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, xmm2, acRank);
+    float result = BGSMod_Property_Mod_StepValue_float(arMod, xmm1, basedata, acRank);
     arData->fWeight = result;
 }
 }   // namespace ns_ModfWeight
@@ -2927,11 +2948,15 @@ struct TESBoundObject
     InstanceData* GetValueData() { return virtualFunctions[87](this); }
 };
 
-struct ValueModifier;
-int32_t BGSMod_Property_Mod_StepValue_int(const ValueModifier* modifier, int32_t value, int32_t sourceValue,
+namespace BGSMod {
+namespace Property {
+struct Mod;
+}
+}
+int32_t BGSMod_Property_Mod_StepValue_int(const BGSMod::Property::Mod* modifier, int32_t value, int32_t sourceValue,
     uint8_t rank);
 
-void ModuiHealth(InstanceData* arData, const ValueModifier* arMod, TESBoundObject* apObj,
+void ModuiHealth(InstanceData* arData, const BGSMod::Property::Mod* arMod, TESBoundObject* apObj,
     uint8_t acRank)
 {
     int32_t ibasedata = apObj && apObj->GetValueData() ? apObj->GetValueData()->uiHealth : 0;
@@ -3120,21 +3145,20 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
 
 {
   uint16_t value1;
-  int64_t value2;
+  int64_t baseInstanceData;
 
-  if (apObj != (int64_t *)0x0) {
-    value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-    if (value2 != 0) {
-      value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
-      value1 = *(uint16_t *)(value2 + 0x56);
+  if (apObj != nullptr) {
+    baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+    if (baseInstanceData != 0) {
+      baseInstanceData = reinterpret_cast<uint64_t>(reinterpret_cast<TESBoundObject*>(apObj)->GetBaseInstanceData());
+      value1 = *(uint16_t *)(baseInstanceData + 0x56);
       goto finish;
     }
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int(arMod,(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->usIndex = value1;
-  return;
 }
 }   // namespace ns_ModusIndex
 
@@ -3847,15 +3871,14 @@ void BGSMod_Property_Mod_Apply_int(unsigned __int64 auiArg0, Arg1* arData, Arg2*
 
 // @f4 0x140333dd0  shared/tesforms/objects/BGSMod_Property.h:176
 namespace ns_BGSMod_Property_Mod_Apply_float {
-float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float);
+float BGSMod_Property_Mod_StepValue_float(uint64_t, float, float, unsigned char);
 
-float BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData)
+void BGSMod_Property_Mod_Apply_float(uint64_t self, uint64_t arData, uint64_t arBaseData, unsigned char acRank)
 {
     const float value1 = *reinterpret_cast<const float*>(arBaseData);
     const float value2 = *reinterpret_cast<const float*>(arData);
-    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1);
+    const float callResult1 = BGSMod_Property_Mod_StepValue_float(self, value2, value1, acRank);
     *reinterpret_cast<float*>(arData) = callResult1;
-    return callResult1;
 }
 }   // namespace ns_BGSMod_Property_Mod_Apply_float
 
@@ -4339,7 +4362,6 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     uint32_t count = 0;
     TableEntry* entries = 0;
     uint32_t i = 0;
-    int result;
 
     uint8_t* payload = table->payload;
     if (payload != 0)
@@ -4370,16 +4392,16 @@ int BGSMod_Container_ForEachPropertyMod_lambda_f58185c5(RecordTable* table, void
     count = 0;
 
 scanLoop:
-    result = 1;
+    int eres = 1;
     do
     {
         if (i >= count)
             break;
-        result = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
+        eres = TESObjectARMO_lambda_f58185c5_operator_call(arFunctor, &entries[i]);
         ++i;
-    } while (result == 1);
+    } while (eres == 1);
 
-    return result;
+    return eres;
 }
 }   // namespace ns_BGSMod_Container_ForEachPropertyMod_lambda_f58185c5
 
@@ -4994,22 +5016,24 @@ TESObjectARMO* TESObjectARMO_GetBaseInstanceData(const TESObjectARMO* self) { re
 }   // namespace ns_TESObjectARMO_GetBaseInstanceData
 
 // @f4 0x140335580  shared/tesforms/objects/TESObjectARMO.h:278
-struct TESObjectARMO_GetCalculatedArmorRating_Item
+struct TESObjectARMO {
+struct InstanceData
 {
     uint8_t unk00[0x54];
     uint16_t    usRating; // 0x54
+};
 };
 
 // Reasoned: the item's value, or this object's default (0x2a4) without an item.
 struct TESObjectARMO_GetCalculatedArmorRating_Owner
 {
-    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const;
+    uint16_t TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const;
 
     uint8_t unk000[0x2a4];
     uint16_t    data_usRating; // 0x2a4
 };
 
-uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO_GetCalculatedArmorRating_Item* item) const
+uint16_t TESObjectARMO_GetCalculatedArmorRating_Owner::TESObjectARMO_GetCalculatedArmorRating(const TESObjectARMO::InstanceData* item) const
 {
     if (item)
         return item->usRating;
@@ -5273,41 +5297,22 @@ uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyHigherIsBad
 extern uint8_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName[];
 
 uint32_t BGSMod_Property_Bridge_TESObjectARMO_InstanceData_GetPropertyIndex(uint64_t self,int64_t apProperty)
-
 {
-
   int stricmp;
-
-  uint32_t index;
-
-  int64_t *value3;
-
-  index = 0;
-
-  value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
+  uint32_t index = 0;
+  int64_t *value3 = (int64_t *)reinterpret_cast<uintptr_t>(BGSMod_Property_Bridge_TESObjectARMO_InstanceData_PropertyA_0_pName);
 
   do {
-
     if ((*value3 != 0) && (apProperty != 0)) {
-
       stricmp = _stricmp((const char*)(*value3), (const char*)(apProperty));
-
       if (stricmp == 0) {
-
         return index;
-
       }
-
     }
-
-    index = index + 1;
-
-    value3 = value3 + 6;
-
+    ++index;
+    value3 += 6;
   } while (index < 0xe);
-
   return 0xffffffff;
-
 }
 
 // @f4 0x140335760  shared/tesforms/objects/BGSMod_Bridge.h:167
@@ -5434,7 +5439,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5443,7 +5448,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObjectARMO
 
@@ -5451,8 +5456,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESObj
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESObjectARMO(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c5160  bsresource/bsresourcestreamer.h:162
@@ -5460,8 +5465,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESOb
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO
 
@@ -5470,8 +5475,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObj
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO
 
@@ -5480,8 +5485,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectAR
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO
 
@@ -5489,8 +5494,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO(void
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO);
 }
 
 // @f4 0x1429c51a0  shared/tesforms/objects/TESObjectARMO.cpp:75
@@ -5615,7 +5620,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b64ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectARMO()
 {
@@ -5624,7 +5629,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESObjectAR
 
 // @f4 0x142b64af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARMO()
 {
@@ -5633,7 +5638,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESObjectARM
 
 // @f4 0x142b64b00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 {
@@ -5642,7 +5647,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESObjectARMO()
 
 // @f4 0x142b64b10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESObjectARMO()
 {

@@ -196,7 +196,7 @@ void* MovementAgentActorAvoider_GetAgentType()
 {
     if ((S4_MovementAgentActorAvoider & 1) == 0)
     {
-        S4_MovementAgentActorAvoider = S4_MovementAgentActorAvoider | 1;
+        S4_MovementAgentActorAvoider |= 1;
         BSFixedString_ctor_char(TypeString, "Actor Avoider");
         atexit_atonexit(atexit_MovementAgentActorAvoider_QClassAgentType_TypeString);
     }
@@ -216,7 +216,7 @@ void* MovementAgentActorAvoider_QClassAgentType()
 {
     if ((S4_MovementAgentActorAvoider & 1) == 0)
     {
-        S4_MovementAgentActorAvoider = S4_MovementAgentActorAvoider | 1;
+        S4_MovementAgentActorAvoider |= 1;
         BSFixedString_ctor_char(TypeString, "Actor Avoider");
         atexit_atonexit(atexit_MovementAgentActorAvoider_QClassAgentType_TypeString);
     }
@@ -244,7 +244,7 @@ void* MovementAgentActorAvoider_GetPlannerAgentType()
 {
     if ((S4_MovementAgentActorAvoider & 1) == 0)
     {
-        S4_MovementAgentActorAvoider = S4_MovementAgentActorAvoider | 1;
+        S4_MovementAgentActorAvoider |= 1;
         BSFixedString_ctor_char(TypeString, "Actor Avoider");
         atexit_atonexit(atexit_MovementAgentActorAvoider_QClassAgentType_TypeString);
     }
@@ -264,7 +264,7 @@ void* MovementAgentActorAvoider_GetPathManagerAgentType()
 {
     if ((S4_MovementAgentActorAvoider & 1) == 0)
     {
-        S4_MovementAgentActorAvoider = S4_MovementAgentActorAvoider | 1;
+        S4_MovementAgentActorAvoider |= 1;
         BSFixedString_ctor_char(TypeString, "Actor Avoider");
         atexit_atonexit(atexit_MovementAgentActorAvoider_QClassAgentType_TypeString);
     }
@@ -860,18 +860,16 @@ typedef uint64_t (*StoredCallback1)(uint64_t, uint64_t);
 uint32_t Find_AvoidActorInfo(int64_t arArray,uint32_t *arValue,uint32_t aiStartIndex,uintptr_t arFunctor)
 
 {
-  uint32_t isize;
   char value2;
-  uint32_t iretIndex;
 
-  isize = *(uint32_t *)(arArray + 0x18);
-  iretIndex = 0xffffffff;
-  while ((aiStartIndex < isize && (iretIndex == 0xffffffff))) {
-    value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8)), (uint64_t)(*arValue)));
+  uint32_t isize = *(uint32_t *)(arArray + 0x18);
+  uint32_t iretIndex = 0xffffffff;
+  while (aiStartIndex < isize && (iretIndex == 0xffffffff)) {
+    value2 = (char)(reinterpret_cast<StoredCallback1>(arFunctor)((uint64_t)aiStartIndex * 0x40 + *(int64_t *)(arArray + 8), (uint64_t)(*arValue)));
     if (value2 != '\0') {
       iretIndex = aiStartIndex;
     }
-    aiStartIndex = aiStartIndex + 1;
+    ++aiStartIndex;
   }
   return iretIndex;
 }
@@ -896,17 +894,14 @@ uint8_t BSPathingStreamRead_Read_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator(u
 {
     uint32_t outputValue1;
     reinterpret_cast<BSPathingStreamRead*>(self)->DoRead(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value321 = outputValue1;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
-    const uint32_t value461 = outputValue1;
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, outputValue1);
     uint32_t loopValue1 = 0;
-    if (!(value461 <= 0)) {
+    if (!(outputValue1 <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + value611), self);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(loopValue1) << 6) + buffer), self);
             loopValue1 = (loopValue1 + 1);
-            const uint32_t value711 = outputValue1;
-            if (!(loopValue1 < value711)) {
+            if (!(loopValue1 < outputValue1)) {
                 break;
             }
         }
@@ -1448,10 +1443,10 @@ uint64_t BSTArray_ConstructItems_AvoidActorInfo(uint64_t, uint32_t, uint32_t, ui
 
 uint32_t BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Add_MovementAgentActorAvoider(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocatorFunctor1(reinterpret_cast<BSTArrayHeapAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, static_cast<uint32_t>(value281), static_cast<uint32_t>(0x40));
-    if (!(iindex == 0xffffffffu)) {
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 16))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x40));
+    if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_AvoidActorInfo(self, iindex, 1, aValue);
     }
     return iindex;
@@ -1675,17 +1670,14 @@ uint8_t BSPathingStream_Trait_BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_Read
 {
     uint32_t isize;
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&isize));
-    const uint32_t value321 = isize;
-    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, value321);
-    const uint32_t value461 = isize;
+    BSTArray_AvoidActorInfo_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
     uint32_t i = 0;
-    if (!(value461 <= 0)) {
+    if (!(isize <= 0)) {
         for (;;) {
-            const uint64_t value611 = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
-            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + value611), arStream);
+            const uint64_t buffer = reinterpret_cast<uint64_t>(arRetVal->pBuffer);
+            AvoidActorInfo_Read(((static_cast<uint64_t>(i) << 6) + buffer), arStream);
             i = (i + 1);
-            const uint32_t value711 = isize;
-            if (!(i < value711)) {
+            if (!(i < isize)) {
                 break;
             }
         }
@@ -2030,13 +2022,13 @@ bool BSTArray<AvoidActorInfo, BSTArrayHeapAllocator>::SetSize(unsigned int aiNew
 
 // @f4 0x142546da0  bspathfinding/MovementAgentActorAvoider.cpp:157
 namespace ns_BSPathingStream_Trait_AvoidActorInfo_Write {
-struct EventTarget;
-struct EventData;
+struct BSPathingStreamWrite;
+struct AvoidActorInfo;
 
-void AvoidActorInfo_Write(EventData* data, EventTarget* target);
+void AvoidActorInfo_Write(AvoidActorInfo* data, BSPathingStreamWrite* target);
 
 // Forwards the event to the handler with the arguments swapped; always succeeds.
-bool BSPathingStream_Trait_AvoidActorInfo_Write(EventTarget* arStream, EventData* arVal)
+bool BSPathingStream_Trait_AvoidActorInfo_Write(BSPathingStreamWrite* arStream, AvoidActorInfo* arVal)
 {
     AvoidActorInfo_Write(arVal, arStream);
     return true;
@@ -2046,7 +2038,7 @@ bool BSPathingStream_Trait_AvoidActorInfo_Write(EventTarget* arStream, EventData
 // @f4 0x142546dc0  bspathfinding/bspathingstreamhelper.h:226
 // Saves an array of 0x40-byte records: writes the count through the stream, then each record.  Always succeeds.
 
-class SaveStream
+class BSPathingStreamWrite
 {
 public:
 	virtual void Unk00();
@@ -2058,7 +2050,7 @@ public:
 
 struct SavedRecord
 {
-	void AvoidActorInfo_Write(SaveStream* a_stream);  // save
+	void AvoidActorInfo_Write(BSPathingStreamWrite* a_stream);  // save
 
 	uint64_t unk00;  // 00
 	uint64_t unk08;  // 08
@@ -2078,7 +2070,7 @@ struct SavedRecordArray
 	uint32_t iSize;      // 10
 };
 
-bool BSPathingStream_Trait_Write_AvoidActorInfo(SaveStream* a_stream, SavedRecordArray* a_records)
+bool BSPathingStream_Trait_Write_AvoidActorInfo(BSPathingStreamWrite* a_stream, SavedRecordArray* a_records)
 {
 	uint32_t isize = a_records->iSize;
 	a_stream->DoWrite(isize);
@@ -2299,7 +2291,7 @@ void InitINISetting_iMaxActorsToAvoid_Pathfinding()
 
 // @f4 0x142c03650
 namespace ns_atexit_IMovementQueryActorAvoidance_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryActorAvoidance::TypeString'
 
 extern char IMovementQueryActorAvoidance_TypeString;
 void BSFixedString_dtor(void *object);
@@ -2308,7 +2300,7 @@ void atexit_IMovementQueryActorAvoidance_TypeString() { BSFixedString_dtor(&IMov
 }   // namespace ns_atexit_IMovementQueryActorAvoidance_TypeString
 
 // @f4 0x142c03660
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementAgentActorAvoider::QClassAgentType::TypeString'
 
 extern char TypeString;
 void BSFixedString_dtor(void *object);
@@ -2316,7 +2308,7 @@ void BSFixedString_dtor(void *object);
 void atexit_MovementAgentActorAvoider_QClassAgentType_TypeString() { BSFixedString_dtor(&TypeString); }
 
 // @f4 0x142c03670
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementAgentActorAvoider'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementAgentActorAvoider;

@@ -36,6 +36,9 @@
 #include "types/AnimationSpeedInformation.h"
 #include "types/AnimationSpeedInformationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14164ae90  bsanimation/AnimationSpeedInformationSingleton.cpp:161
 namespace ns_AnimationSpeedInformationSingleton_InitSDM {
@@ -208,188 +211,19 @@ bool AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl(Manage
 }   // namespace ns_AnimationSpeedInformationSingleton_lambda_319ea9fa_helper_func_cdecl
 
 // @f4 0x14164b130  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const SubgraphIdentifier* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = keyp->ulIdentifier;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, const SubgraphIdentifier&, const AnimationSpeedInformation*&) const;
 
 // @f4 0x14164b1a0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor {
-
-struct HashTableHeader
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, const SubgraphIdentifier&, BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x14164b210  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_AnimationSpeedInformation {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_AnimationSpeedInformation(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_AnimationSpeedInformation
+template void BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::KillTable(void (&)(const SubgraphIdentifier&, const AnimationSpeedInformation* const&), bool);
 
 // @f4 0x14164b2d0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::SetAt(BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, const SubgraphIdentifier&, const AnimationSpeedInformation* const&, BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14164b440  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_AnimationSpeedInformation(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel(ScatterTable* table, const SubgraphIdentifier* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(table, table->entries, keyHash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_AnimationSpeedInformation(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_AnimationSpeedInformation_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::SetAtImpl(const SubgraphIdentifier&, const AnimationSpeedInformation* const&, BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14164b4d0  bssystem/bstcreatefactory.h:124
 namespace ns_AutoRegisterCreator_ctor_AnimationSpeedInformationDBData {
@@ -509,57 +343,6 @@ AnimationSpeedInformationDBData* AnimationSpeedInformationDBData_ctor(AnimationS
 // @f4 0x14164b6f0  bsanimation/AnimationSpeedInformationSingleton.cpp:34
 namespace ns_AnimationSpeedInformationHelperSingleton_ctor {
 
-template<class T, class A, unsigned N> class BSTObjectArena : public A {
-public:
-    struct Page {
-        T Items[N]; // element storage for one arena page
-        Page* pNext;
-    };
-
-    struct Iterator {
-        Iterator(char* pos, Page* page) : pPos(pos), pPage(page) {}
-        const T& operator*() const { return *reinterpret_cast<const T*>(pPos); }
-        bool operator!=(const Iterator& other) const { return pPos != other.pPos; }
-        Iterator& operator++()
-        {
-            pPos += sizeof(T);
-            if (pPos >= reinterpret_cast<char*>(pPage->Items + N)) {
-                pPage = pPage->pNext;
-                if (pPage)
-                    pPos = reinterpret_cast<char*>(pPage->Items);
-            }
-            return *this;
-        }
-
-        char* pPos;
-        Page* pPage;
-    };
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
-    }
-
-    Iterator end() const
-    {
-        char* pos = pCurrAddPos;
-        if (pCurr && pos >= reinterpret_cast<char*>(pCurr->Items + N) && pCurr->pNext)
-            pos = reinterpret_cast<char*>(pCurr->pNext->Items);
-        return Iterator(pos, 0);
-    }
-
-    BSTObjectArena() throw() : pHead(0), ppTail(&pHead), pCurr(0), pAvail(0),
-        pCurrAddPos(0), pCurrHeadPos(0), Size(0) {}
-    ~BSTObjectArena() throw();
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    char* pCurrAddPos;
-    char* pCurrHeadPos;
-    unsigned int Size;
-};
-
 typedef BSTObjectArena<SubgraphIdentifier, BSTObjectArenaHeapAlloc, 32> SubgraphArena;
 // AnimationSystemUtils::RetrieveSpeedInfoSubgraphsWithFiles (not bound by name in the symbol map)
 void AnimationSystemUtils_RetrieveSpeedInfoSubgraphsWithFiles(SubgraphArena&) throw();
@@ -669,61 +452,7 @@ AnimationSpeedInformationHelperSingleton::AnimationSpeedInformationHelperSinglet
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_ctor
 
 // @f4 0x14164b960  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_AnimationSpeedInformation {
-struct ScatterEntry
-{
-    uint32_t key;
-    void* value;
-    ScatterEntry* next;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedInformation(ScatterEntry* entry, void** value);
-
-
-inline void ReleaseStorage(void* storage)
-{
-    MemoryManager::Instance().Deallocate(storage, false);
-}
-
-struct ScatterTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeSlotHint;
-    ScatterEntry* chainEnd;
-    void* allocator;
-    ScatterEntry* entries;
-
-    void BSTScatterTableBase_dtor_AnimationSpeedInformation();
-};
-
-void ScatterTable::BSTScatterTableBase_dtor_AnimationSpeedInformation()
-{
-    ScatterEntry* entry = entries;
-    if (entry)
-    {
-        for (uint32_t remaining = capacity; remaining; ++entry)
-        {
-            --remaining;
-            if (entry->next)
-            {
-                BSTScatterTableKernel_NoOpFunctor_AnimationSpeedInformation(entry, &entry->value);
-                entry->next = 0;
-    }
-        }
-        ReleaseStorage(entries);
-        capacity = 0;
-        freeCount = 0;
-        entries = 0;
-        freeSlotHint = 0;
-        return;
-    }
-    capacity = 0;
-    freeCount = 0;
-    freeSlotHint = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_AnimationSpeedInformation
+template BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14164ba80  bsanimation/AnimationSpeedInformationSingleton.cpp:114
 namespace ns_AnimationSpeedInformationDBData_dtor {
@@ -767,7 +496,6 @@ unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 void AnimationSpeedInformationHelperSingleton_dtor(AnimationSpeedInformationHelperSingleton* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apThis->k10);
-	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = 0;
 }
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_dtor
@@ -927,18 +655,7 @@ AnimationSpeedInformationHelperSingleton* AnimationSpeedInformationHelperSinglet
 }   // namespace ns_AnimationSpeedInformationHelperSingleton_scalar_deleting_dtor
 
 // @f4 0x14164bee0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationSpeedInformation {
-struct ArrayAllocator
-{
-    void* BSTScatterTableHeapAllocator_Allocate_AnimationSpeedInformation(uint32_t count);
-};
-
-void* ArrayAllocator::BSTScatterTableHeapAllocator_Allocate_AnimationSpeedInformation(uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(elementSize * auiCount, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationSpeedInformation
+template BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14164bf50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_AnimationSpeedInformationDBData {
@@ -980,12 +697,7 @@ Result1* BSTDerivedCreator_Create_AnimationSpeedInformationDBData()
 }   // namespace ns_BSTDerivedCreator_Create_AnimationSpeedInformationDBData
 
 // @f4 0x14164bfd0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedInformation {
-void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedInformation(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedInformation
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<SubgraphIdentifier, AnimationSpeedInformation const*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14164c010  bssystem/bstcreatefactory.h:111
 #pragma push_macro("BSAnimationDBData_DESTRUCTOR_DECLARED")
@@ -1017,98 +729,15 @@ unsigned __int64 BSTScatterTableBase_dtor_AnimationSpeedInformation(void*);
 void BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton(AnimationSpeedInformationHelperSingleton* apPtr)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AnimationSpeedInformation(&apPtr->k10);
-	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_AnimationSpeedInformationHelperSingleton = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_Destroy_AnimationSpeedInformationHelperSingleton
 
 // @f4 0x14164c070  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformationSingleton_2
+template const BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry* BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, const SubgraphIdentifier&) const;
 
 // @f4 0x14164c0d0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry *found = 0;
-    BSTScatterTableEntry *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedInformation
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::GetAtImpl(const SubgraphIdentifier&, const AnimationSpeedInformation*&) const;
 
 // @f4 0x14164c170  bsanimation/AnimationSpeedInformationSingleton.cpp:123
 namespace ns_AnimationSpeedInformationDBData_GetDBDataTypeImpl {
@@ -1127,37 +756,7 @@ const void* BGSProcedureRangeExecState::AnimationSpeedInformationDBData_GetDBDat
 }   // namespace ns_AnimationSpeedInformationDBData_GetDBDataTypeImpl
 
 // @f4 0x14164c180  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].next) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation
+template BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry* BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*);
 
 // @f4 0x14164c1e0  bsanimation/AnimationSpeedInformationSingleton.cpp:49
 namespace ns_AnimationSpeedInformationHelperSingleton_GetSpeedInformationForSubgraph {
@@ -1317,12 +916,7 @@ void BSTSingletonSDMBase_KillSDM_AnimationSpeedInformationHelperSingleton()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_AnimationSpeedInformationHelperSingleton
 
 // @f4 0x14164c4f0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationSpeedInformation {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedInformation()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationSpeedInformation
+template void BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::NoOpFunctor(const SubgraphIdentifier&, const AnimationSpeedInformation* const&);
 
 // @f4 0x14164c500  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton {
@@ -1341,159 +935,20 @@ const void* BGSProcedureRangeExecState::BSTSingletonSDMOpStaticBuffer_QBuffer_An
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_QBuffer_AnimationSpeedInformationHelperSingleton
 
 // @f4 0x14164c510  bscore/bsthashmap.h:216
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation(void*);
-
-void BSTHashMapBase_QContainsKey_AnimationSpeedInformation(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation(&apArg1->m8);
-}
+template bool BSTHashMap<SubgraphIdentifier, AnimationSpeedInformation const*>::MapBase::QContainsKey(const SubgraphIdentifier&) const;
 
 // @f4 0x14164c520  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation {
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;         // 00
-    unsigned int uiSize;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* pTerminator;        // 10
-};
-
-bool BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == aKey->ulIdentifier) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_AnimationSpeedInformation
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::QContainsKey(const BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, const SubgraphIdentifier&) const;
 
 // @f4 0x14164c590  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-
-struct BSTScatterTableBase {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    ScatterEntry* pTerminator;
-    uint8_t pad18[8];
-    ScatterEntry* pTable;
-
-    __forceinline ScatterEntry* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        ScatterEntry* result = 0;
-        if (pTable) {
-            ScatterEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->next) {
-                do {
-                    if (e->key == key) { result = e; break; }
-                    e = e->next;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterTableContains(BSTScatterTableBase* table, const uint64_t& aKey)
-{
-    return table->find(aKey) ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_AnimationSpeedInformation
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::QContainsKeyImpl(const SubgraphIdentifier&) const;
 
 // @f4 0x14164c6b0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedInformation {
-struct BSTScatterTableEntry
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_AnimationSpeedInformation(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedInformation
+template void BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::Rehash();
 
 // @f4 0x14164c890  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedInformation(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -1525,46 +980,10 @@ bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_SubgraphIdentifier_Animat
     }
     return inserted;
 }
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableKernel::SetAt(BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*, unsigned int, BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableEntry*);
 
 // @f4 0x14164c9e0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation {
-// The chained bucket table the insert helpers work on: a power-of-two bucket array at
-// +0x20 plus the free-entry list and the counters that track it.  The entries themselves
-// are 0x18 bytes: key at +0, value at +8, chain link at +0x10.
-// src: reasoned name (the neighbouring find, grow and remove routines use the same layout)
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    int32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-// Hashes a key and stores the 32-bit result at the given address.
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-// Puts a key/value pair into the bucket the hash selects.  The trailing flag is
-// unused on this insert path.
-bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(BSTScatterTableBase* self, void* buckets, uint32_t hash, const uint64_t* key,
-                   const uint64_t* value, bool* inserted);
-
-// Grows the bucket array and rehashes the entries already stored.
-void BSTScatterTableBase_Rehash_AnimationSpeedInformation(BSTScatterTableBase* self);
-
-// Adds one key/value pair, growing the table until the pair fits.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation(BSTScatterTableBase* self, const uint64_t* aKey, const uint64_t* aValue)
-{
-    uint32_t hash;
-    bool inserted;
-
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    uint32_t bucketHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_AnimationSpeedInformation_NoOpPreviousValueFunctor(self, self->pTable, bucketHash, aKey, aValue, &inserted))
-        BSTScatterTableBase_Rehash_AnimationSpeedInformation(self);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_SubgraphIdentifier_AnimationSpeedInformation
+template bool BSTDefaultScatterTable<SubgraphIdentifier, AnimationSpeedInformation const*>::TableBase::SetAtImpl(const SubgraphIdentifier&, const AnimationSpeedInformation* const&);
 
 // @f4 0x142ae07c0  bsresource/bsresourcestreamer.h:162
 namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton {
@@ -1675,45 +1094,45 @@ void init_registerAnimationSpeedInformationDBData(void)
         __int64 v1073;
         unsigned char bShkbHkxDB2;
         char v_lh0;
-        v1003 = (__int64)((__int64)registerAnimationSpeedInformationDBData);
-        v_lh2 = (__int64)(v1003);
-        bSAnimationDBData = (__int64)BSTSingletonImplicit_QInstance_BSAnimationDBData();
-        v1017 = (__int64)((__int64)(*(__int64*)AnimationSpeedInformationDBDataNameSC));
-        v1018 = (__int64)((__int64)&v_lh1);
-        v1019 = (unsigned int)((unsigned int)0);
-        v1020 = (__int64)(bSAnimationDBData + (__int64)8);
-        BSCRC32_GenerateCRC_uint64((__int64)(v1018), (__int64)(v1017), (int)((int)(v1019)));
+        v1003 = (__int64)registerAnimationSpeedInformationDBData;
+        v_lh2 = v1003;
+        bSAnimationDBData = BSTSingletonImplicit_QInstance_BSAnimationDBData();
+        v1017 = *(__int64*)AnimationSpeedInformationDBDataNameSC;
+        v1018 = (__int64)&v_lh1;
+        v1019 = (unsigned int)0;
+        v1020 = bSAnimationDBData + (__int64)8;
+        BSCRC32_GenerateCRC_uint64(v1018, v1017, (int)(v1019));
         v1034 = (unsigned int)(v_lh1);
-        v1035 = (__int64)(*(__int64*)((char*)(v1020) + 792));
-        v1036 = (__int64)((__int64)&v_lh0);
-        v1037 = (__int64)((__int64)AnimationSpeedInformationDBDataNameSC);
-        v1038 = (unsigned int)(v1034);
-        v1039 = (__int64)((__int64)&v_lh2);
-        v1040 = (__int64)(v1020);
-        bShkbHkxDB = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1040), (__int64)(v1035), (int)((int)(v1038)), (__int64)(v1037), (__int64)(v1039), (__int64)(v1036));
+        v1035 = *(__int64*)((char*)(v1020) + 792);
+        v1036 = (__int64)&v_lh0;
+        v1037 = (__int64)AnimationSpeedInformationDBDataNameSC;
+        v1038 = v1034;
+        v1039 = (__int64)&v_lh2;
+        v1040 = v1020;
+        bShkbHkxDB = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1040, v1035, (int)(v1038), v1037, v1039, v1036);
         if (bShkbHkxDB == (unsigned char)0) {
             do {
-                v1054 = (__int64)(v1020);
-                BSTScatterTableBase_Rehash_BSAnimationDBData((__int64)(v1054));
-                v1068 = (__int64)(*(__int64*)((char*)(v1020) + 792));
-                v1069 = (__int64)((__int64)&v_lh0);
-                v1070 = (__int64)((__int64)&v_lh2);
-                v1071 = (__int64)((__int64)AnimationSpeedInformationDBDataNameSC);
-                v1072 = (unsigned int)(v1034);
-                v1073 = (__int64)(v1020);
-                bShkbHkxDB2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB((__int64)(v1073), (__int64)(v1068), (int)((int)(v1072)), (__int64)(v1071), (__int64)(v1070), (__int64)(v1069));
+                v1054 = v1020;
+                BSTScatterTableBase_Rehash_BSAnimationDBData(v1054);
+                v1068 = *(__int64*)((char*)(v1020) + 792);
+                v1069 = (__int64)&v_lh0;
+                v1070 = (__int64)&v_lh2;
+                v1071 = (__int64)AnimationSpeedInformationDBDataNameSC;
+                v1072 = v1034;
+                v1073 = v1020;
+                bShkbHkxDB2 = BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_BShkbHkxDB(v1073, v1068, (int)(v1072), v1071, v1070, v1069);
             } while (bShkbHkxDB2 == (unsigned char)0);
         }
     }
-    __int64 v1087 = (__int64)((__int64)AutoRegisterCreator_vftable_AnimationSpeedInformationDBData);
-    __int64 v1088 = (__int64)((__int64)atexit_registerAnimationSpeedInformationDBData);
-    *(__int64*)registerAnimationSpeedInformationDBData = (__int64)(v1087);
+    __int64 v1087 = (__int64)AutoRegisterCreator_vftable_AnimationSpeedInformationDBData;
+    __int64 v1088 = (__int64)atexit_registerAnimationSpeedInformationDBData;
+    *(__int64*)registerAnimationSpeedInformationDBData = v1087;
     atexit((void (*)())v1088);
 }
 }   // namespace ns_init_registerAnimationSpeedInformationDBData
 
 // @f4 0x142bfc470
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingleton()
 {
@@ -1721,7 +1140,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_AnimationSpeedInformationSingl
 
 // @f4 0x142bfc480
 namespace ns_atexit_AnimationSpeedInformationDBDataNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AnimationSpeedInformationDBDataNameSC'
 
 extern char AnimationSpeedInformationDBDataNameSC;
 void BSFixedString_dtor(void *object);
@@ -1731,7 +1150,7 @@ void atexit_AnimationSpeedInformationDBDataNameSC() { BSFixedString_dtor(&Animat
 
 // @f4 0x142bfc490
 namespace ns_atexit_registerAnimationSpeedInformationDBData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerAnimationSpeedInformationDBData'
 
 extern char IBSTCreator_BSAnimationDBData_vftable;
 extern void* registerAnimationSpeedInformationDBData;

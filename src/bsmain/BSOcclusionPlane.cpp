@@ -309,14 +309,10 @@ void BSOcclusionPlane_GetFrustumPlanes_NiFrustumPlanes(BSOcclusionPlane* self, u
     *reinterpret_cast<uint32_t*>(&akPlanes->m_akCullingPlanes[5].m_kNormal.z) = value46;
     const uint32_t value48 = *reinterpret_cast<uint32_t*>(&self->kCachedPlanes.m_akCullingPlanes[5].m_fConstant);
     *reinterpret_cast<uint32_t*>(&akPlanes->m_akCullingPlanes[5].m_fConstant) = value48;
-    const uint32_t value50 = self->kCachedPlanes.m_uiActivePlanes;
-    akPlanes->m_uiActivePlanes = value50;
-    const uint32_t value52 = self->kCachedPlanes.m_uiBasePlaneStates;
-    akPlanes->m_uiBasePlaneStates = value52;
-    const uint32_t value54 = self->kCachedPlanes.m_Pad[0];
-    akPlanes->m_Pad[0] = value54;
-    const uint32_t value56 = self->kCachedPlanes.m_Pad[1];
-    akPlanes->m_Pad[1] = value56;
+    akPlanes->m_uiActivePlanes = self->kCachedPlanes.m_uiActivePlanes;
+    akPlanes->m_uiBasePlaneStates = self->kCachedPlanes.m_uiBasePlaneStates;
+    akPlanes->m_Pad[0] = self->kCachedPlanes.m_Pad[0];
+    akPlanes->m_Pad[1] = self->kCachedPlanes.m_Pad[1];
 }
 
 // @f4 0x141cca4c0  bsmain/BSOcclusionPlane.cpp:252

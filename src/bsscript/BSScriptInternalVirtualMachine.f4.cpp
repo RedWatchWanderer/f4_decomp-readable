@@ -3723,7 +3723,7 @@ class BSFixedString
 {
 public:
     bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-    bool operator!=(const BSFixedString& other) const { return !(*this == other); }
+    bool operator!=(const BSFixedString& other) const { return *this != other; }
 
     const void* pData; // src: reasoned, interned string identity
 };
@@ -3939,7 +3939,6 @@ namespace BSScript
             size_t allocatorCapacity;
             const Entry* entries;
         };
-
     }
 
     // src: PC_PDB_2019, virtual machine interface bases
@@ -3962,7 +3961,6 @@ namespace BSScript
     class IStackCallbackSaveInterface;
     class IProfilePolicy;
     class ISavePatcherInterface;
-
 }
 
 
@@ -5902,7 +5900,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -6235,7 +6233,7 @@ bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apEntries, u
     if (!pEntry->pNext)
         return false;
     entry_type* pPrev = 0;
-    while (!(pEntry->kKey == akKey))
+    while (pEntry->kKey != akKey)
     {
         pPrev = pEntry;
         pEntry = pEntry->pNext;
@@ -7264,7 +7262,6 @@ public:
 };
 
 namespace BSScript {
-
 class Object;
 class ObjectTypeInfo;
 class IComplexType;
@@ -7500,7 +7497,6 @@ public:
 };
 
 namespace Internal {
-
 class IFuncCallQuery : public BSIntrusiveRefCounted
 {
 public:
@@ -7530,7 +7526,6 @@ public:
     Variable kSelf;
     BSTArray<Variable, BSTArrayHeapAllocator> kArgs;
 };
-
 } // Internal
 
 class ICachedErrorMessage
@@ -7542,7 +7537,6 @@ public:
 };
 
 namespace Internal {
-
 template <class T>
 class CachedErrorMessageImpl;
 
@@ -7556,7 +7550,6 @@ public:
     char* Message;
     BSFixedString sCachedValue;
 };
-
 } // Internal
 
 namespace Internal {
@@ -7643,7 +7636,6 @@ public:
 };
 
 namespace Internal {
-
 class VirtualMachine : public IVirtualMachine, public IVMObjectBindInterface
 {
 public:
@@ -7675,7 +7667,6 @@ private:
     uint8_t unknownbd90[0xbdc0 - 0xbd90];
     uint32_t uiNextStackID;
 };
-
 } // Internal
 } // BSScript
 
@@ -7806,7 +7797,7 @@ bool BSScript::Internal::VirtualMachine::InitObjectProperties(const BSTSmartPoin
                 {
                     if (arObj->QValid())
                     {
-                        arObj->GetVariableViaIndex(static_cast<uint32_t>(kpropInfo.uiAutoVarIndex)) = kpropValue;
+                        arObj->GetVariableViaIndex(kpropInfo.uiAutoVarIndex) = kpropValue;
                         arObj->DecrementPropInitCounter();
                         break;
                     }
@@ -8505,7 +8496,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -12509,7 +12500,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };
@@ -13342,7 +13333,7 @@ struct BSTScatterTableDefaultHashPolicy
     unsigned int operator()(const Key& kKey) const
     {
         unsigned int uiHash;
-        BSCRC32::GenerateCRC(uiHash, (unsigned __int64)kKey, 0);
+        BSCRC32::GenerateCRC(uiHash, kKey, 0);
         return uiHash;
     }
 };

@@ -186,8 +186,8 @@ void Scaleform_Render_TextMeshProvider_Clear(__int64);
 void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
 {
     __int64 ptr;
-    __int64 value2;
-    __int64 ptr2;
+    __int64 node;
+    __int64 parent;
     __int64 ptr3;
     __int64 value3;
     unsigned int value4;
@@ -201,12 +201,12 @@ void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
     if (((unsigned char)(unsigned int)value & 32) != 0) {
-        value2 = *(__int64*)(obj + 0x20);
-        ptr2 = *(__int64*)(obj + 0x30);
-        ptr3 = value2 & -4096;
-        value3 = (value2 - ptr3 - 56) / 56;
-        if (ptr2 != 0) {
-            value4 = (unsigned int)*(unsigned short*)(ptr2 + 0x4a) & 12;
+        node = *(__int64*)(obj + 0x20);
+        parent = *(__int64*)(obj + 0x30);
+        ptr3 = node & -4096;
+        value3 = (node - ptr3 - 56) / 56;
+        if (parent != 0) {
+            value4 = (unsigned int)*(unsigned short*)(parent + 0x4a) & 12;
             if (value4 != 12) goto done;
             value5 = value4;
             goto done2;
@@ -248,7 +248,7 @@ struct TreeCacheContainer
 
 void TreeCacheText::UpdateCache(TreeCacheContainer* pparent, unsigned short depth)
 {
-	Depth = (unsigned short)depth;
+	Depth = depth;
 	unsigned __int64 u182 = pparent->pRoot;
 	pRoot = u182;
 }
@@ -882,7 +882,7 @@ extern "C" void Scaleform_Render_TreeCacheText_propagateMaskFlag(Scaleform_Rende
 // @f4 0x142b37fe0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

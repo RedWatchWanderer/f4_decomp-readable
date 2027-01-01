@@ -824,7 +824,6 @@ TomeCollection::ErrorCode RuntimeTomeGenerator::buildTome(Result& result, const 
 // @f4 0x1428e76d0
 namespace ns_Umbra_RuntimeTomeGenerator_collectTiles {
 namespace Umbra {
-
 class Allocator
 {
 public:
@@ -1001,7 +1000,7 @@ char RuntimeTomeGenerator::collectTiles()
             struct { uint32_t rz_v; } offset = { *entries };
             GeneratorTile tile;
             // Q14: Test the stored 32-bit offset.rz_v before adding it to the current base.
-            tile.source = static_cast<uint32_t>(offset.rz_v) == 0 ? nullptr : sources[i]->dataAt(offset.rz_v);
+            tile.source = offset.rz_v == 0 ? nullptr : sources[i]->dataAt(offset.rz_v);
             tile.location.tome = 0;
             tile.location.minLevel = -1;
             tile.location.maxLevel = 63;
@@ -1045,7 +1044,6 @@ char RuntimeTomeGenerator::collectTiles()
     emptyTiles.reset(0);
     return true;
 }
-
 } // namespace Umbra
 }   // namespace ns_Umbra_RuntimeTomeGenerator_collectTiles
 
@@ -2914,7 +2912,7 @@ Umbra::ImpTile* Umbra::RuntimeTomeGenerator::generateEmptyTile(DataPtr& tileOffs
 	*(unsigned int*)(writePtr + 32) = 0xffffffff;
 	builder.sections[builder.sectionIndex - 1].cursor = builder.sections[builder.sectionIndex].cursor;
 	unsigned int span = builder.sections[builder.sectionIndex].cursor - builder.sections[builder.sectionIndex].start;
-	builder.sectionIndex = builder.sectionIndex - 1;
+	--builder.sectionIndex;
 	tile->packed2c = (span << 8) | 3;
 	this->builder.flag8c = false;
 	return tile;

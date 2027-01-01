@@ -291,60 +291,58 @@ BSRenderPass * BSLightingShaderProperty::GetRenderDepthPass(BSGeometry * apGeom)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apGeom;
-    uint64_t v2;
     uint8_t *this_00;
-    uint8_t *v3;
     uint8_t *v4;
     uint32_t uitechniqueID;
 
-    v3 = (uint8_t *)0x0;
+    uint8_t *depthRenderPass = nullptr;
     MemoryContextScope ctx0(0x1c);
-    v2 = *(uint64_t *)(self + 0x30);
-    if ((((v2 & 0x8000) <= 0) && ((v2 & 4) <= 0)) && ((v2 & 0x100000000) > 0)) {
+    uint64_t flags = *(uint64_t *)(self + 0x30);
+    if ((((flags & 0x8000) <= 0) && ((flags & 4) <= 0)) && ((flags & 0x100000000) > 0)) {
         uitechniqueID = 0x2002;
-        if ((v2 & 0x1000) <= 0) {
+        if ((flags & 0x1000) <= 0) {
             uitechniqueID = 0x201a;
         }
-        if ((v2 & 2) > 0) {
-            uitechniqueID = uitechniqueID | 4;
+        if ((flags & 2) > 0) {
+            uitechniqueID |= 4;
         }
-        if ((v2 & 0x2000000000) > 0) {
-            uitechniqueID = uitechniqueID | 1;
+        if ((flags & 0x2000000000) > 0) {
+            uitechniqueID |= 1;
         }
         if ((*(int64_t *)(a1 + 0x130) != 0) && (bit_9(*(uint16_t *)(*(int64_t *)(a1 + 0x130) + 0x28)))) {
-            uitechniqueID = uitechniqueID | 0x80;
+            uitechniqueID |= 0x80;
         }
-        if (((v2 & 0x4000) > 0) || ((v2 & 0x400000000000) > 0)) {
-            uitechniqueID = uitechniqueID | 0x20;
+        if (((flags & 0x4000) > 0) || ((flags & 0x400000000000) > 0)) {
+            uitechniqueID |= 0x20;
         }
-        if ((v2 & 0x20000) > 0) {
-            uitechniqueID = uitechniqueID | 0x40;
+        if ((flags & 0x20000) > 0) {
+            uitechniqueID |= 0x40;
         }
-        if (((v2 & 0x2000000000000000) > 0) && ((v2 & 0x1000000000000000) <= 0)) {
-            uitechniqueID = uitechniqueID | 0x4000000;
+        if (((flags & 0x2000000000000000) > 0) && ((flags & 0x1000000000000000) <= 0)) {
+            uitechniqueID |= 0x4000000;
         }
-        if (((v2 & 0x2000000000000000) != 0) && ((v2 & 0x1000000000000000) > 0)) {
-            uitechniqueID = uitechniqueID | 0x40000000;
+        if (((flags & 0x2000000000000000) != 0) && ((flags & 0x1000000000000000) > 0)) {
+            uitechniqueID |= 0x40000000;
         }
-        if ((v2 & 0x400000000) > 0) {
-            uitechniqueID = uitechniqueID | 0x8000000;
+        if ((flags & 0x400000000) > 0) {
+            uitechniqueID |= 0x8000000;
         }
-        if (*(uint8_t **)(self + 0xa8) == (uint8_t *)0x0) {
+        if (*(uint8_t **)(self + 0xa8) == nullptr) {
             this_00 = BSRenderPass_operator_new(0x58);
-            *(uint8_t **)(self + 0xa8) = (this_00 != (uint8_t *)0x0 ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,self,a1,uitechniqueID,'\0', (uint8_t **)0x0) : v3);
+            *(uint8_t **)(self + 0xa8) = (this_00 != nullptr ? (uint8_t *) BSRenderPass_ctor_BSShader(this_00,BSUtilityShader_pInstance,self,a1,uitechniqueID,'\0', (uint8_t **)0x0) : depthRenderPass);
         }
         else {
             ((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))->Set((BSShader *)(BSUtilityShader_pInstance), (BSShaderProperty *)(self), (BSGeometry *)(a1), uitechniqueID, '\0', (BSLight **)((uint8_t **)0x0));
         }
-        if ((char *)**(uint64_t **)(self + 0xa8) != (char *)0x0) {
-            ((BSGraphics::Renderer *)((uint8_t *)&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));
+        if ((char *)**(uint64_t **)(self + 0xa8) != nullptr) {
+            ((BSGraphics::Renderer *)(&BSGraphics_gRenderer))->CleanupCommandBuffer((char *)**(uint64_t **)(self + 0xa8));
             operator_delete_array((uint8_t *)**(uint64_t **)(self + 0xa8));
         }
         v4 = ((uint8_t *)(((BSUtilityShader *)(BSUtilityShader_pInstance))->CreateCommandBuffer((BSRenderPass *)(*(uint8_t **)(self + 0xa8)))));
         **(uint64_t **)(self + 0xa8) = (uint64_t)(v4);
-        v3 = *(uint8_t **)(self + 0xa8);
+        depthRenderPass = *(uint8_t **)(self + 0xa8);
     }
-    return (BSRenderPass *)(v3);
+    return (BSRenderPass *)(depthRenderPass);
 }
 }   // namespace ns_BSLightingShaderProperty_GetRenderDepthPass
 

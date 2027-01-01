@@ -48,7 +48,7 @@ void* MovementHandlerAgentDirectionPassThrough_GetAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }
@@ -68,7 +68,7 @@ void* MovementHandlerAgentDirectionPassThrough_QClassAgentType()
 {
     if ((S4_MovementHandlerAgentDirectionPassThrough & 1) == 0)
     {
-        S4_MovementHandlerAgentDirectionPassThrough = S4_MovementHandlerAgentDirectionPassThrough | 1;
+        S4_MovementHandlerAgentDirectionPassThrough |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentDirectionPassThrough, "Direction Pass Through");
         atexit_atonexit(atexit_MovementHandlerAgentDirectionPassThrough_QClassAgentType_typeString);
     }
@@ -582,7 +582,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectionPass
 }   // namespace ns_init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentDirectionPassThrough
 
 // @f4 0x142c03a20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentDirectionPassThrough'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentDirectionPassThrough;
@@ -593,7 +593,7 @@ void atexit_autoRegisterMovementHandlerAgentDirectionPassThrough()
 }
 
 // @f4 0x142c03a30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentDirectionPassThrough::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentDirectionPassThrough;
 void BSFixedString_dtor(void *object);

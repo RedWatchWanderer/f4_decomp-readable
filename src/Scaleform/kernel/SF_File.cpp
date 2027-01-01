@@ -25,18 +25,14 @@ struct Vol_8_uint32_t
 
 uint64_t Scaleform_BufferedFile_ctor_SF_File(uint8_t* self)
 {
-    uint64_t t0;
-    uint64_t t1;
-    uint64_t r2;
-    uint8_t* t3;
     *(uint64_t*)(self) = (uint64_t)Scaleform_RefCountImplCore_vftable;
     ((Vol_8_uint32_t*)(self))->f = 1;
     *(uint64_t*)(self + 0x10) = (uint64_t)0;
     *(uint64_t*)(self) = (uint64_t)Scaleform_BufferedFile_vftable;
-    t0 = Scaleform_Memory_pGlobalHeap;
-    t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
-    r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x48))(t0, 0x1ff8, 1, 0);
-    t3 = *(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0x48);
+    uint64_t t0 = Scaleform_Memory_pGlobalHeap;
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0);
+    uint64_t r2 = ((uint64_t (*)(uint64_t, uint32_t, uint32_t, uint32_t))*(uint8_t**)((uint8_t*)t1 + 0x48))(t0, 0x1ff8, 1, 0);
+    uint8_t* t3 = *(uint8_t**)((uint8_t*)t1 + 0x48);
     *(uint64_t*)(self + 0x20) = (uint64_t)0;
     *(uint64_t*)(self + 0x30) = (uint64_t)0;
     *(uint64_t*)(self + 0x18) = r2;
@@ -269,10 +265,10 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
+bool Scaleform_BufferedFile_ChangeSize(BufferedFile* apThis, int newSize)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->pFile->ChangeSize((unsigned int)newSize);
+	return apThis->pFile->ChangeSize((unsigned int)newSize);
 }
 }   // namespace ns_Scaleform_BufferedFile_ChangeSize
 
@@ -312,7 +308,7 @@ struct BufferedFile
     uint32_t BufferMode;
 };
 
-void Scaleform_BufferedFile_Close(BufferedFile* object)
+bool Scaleform_BufferedFile_Close(BufferedFile* object)
 {
     switch (object->BufferMode)
     {
@@ -321,10 +317,9 @@ void Scaleform_BufferedFile_Close(BufferedFile* object)
         break;
     case 2:
         Scaleform_BufferedFile_FlushBuffer(object);
-        object->pFile->Close();
-        return;
+        return object->pFile->Close();
     }
-    object->pFile->Close();
+    return object->pFile->Close();
 }
 }   // namespace ns_Scaleform_BufferedFile_Close
 
@@ -361,10 +356,10 @@ public:
 
 void Scaleform_BufferedFile_FlushBuffer();
 
-void Scaleform_BufferedFile_Flush(BufferedFile* apThis)
+bool Scaleform_BufferedFile_Flush(BufferedFile* apThis)
 {
 	Scaleform_BufferedFile_FlushBuffer();
-	apThis->pFile->Flush();
+	return apThis->pFile->Flush();
 }
 }   // namespace ns_Scaleform_BufferedFile_Flush
 

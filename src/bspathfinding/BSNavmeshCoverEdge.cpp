@@ -509,7 +509,7 @@ void GetConnectedCoverHeight(const BSNavmesh* apNavmesh, unsigned short ausCover
 
 // @f4 0x1424fa540  bspathfinding/BSNavmeshCoverEdge.cpp:330
 namespace ns_BSNavmeshCoverUtilities_FindContinuousEdges {
-struct NavigationMesh;
+struct BSNavmesh;
 
 struct BSNavmeshCoverEdge
 {
@@ -519,9 +519,9 @@ struct BSNavmeshCoverEdge
 
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK;
 extern uint32_t BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask;
-const BSNavmeshCoverEdge* BSNavmesh_QCoverEdge(const NavigationMesh* mesh, uint16_t index);
+const BSNavmeshCoverEdge* BSNavmesh_QCoverEdge(const BSNavmesh* mesh, uint16_t index);
 
-void BSNavmeshCoverUtilities_FindContinuousEdges(const NavigationMesh* apNavmesh, uint16_t ausCoverEdgeIndex, uint16_t* arusContinuousStartIndex, uint16_t* arusContinuousEndIndex)
+void BSNavmeshCoverUtilities_FindContinuousEdges(const BSNavmesh* apNavmesh, uint16_t ausCoverEdgeIndex, uint16_t* arusContinuousStartIndex, uint16_t* arusContinuousEndIndex)
 {
     *arusContinuousStartIndex = ausCoverEdgeIndex;
     *arusContinuousEndIndex = ausCoverEdgeIndex;
@@ -723,7 +723,7 @@ void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const BSN
                    NiPoint3& arLeftVertex, NiPoint3& arRightVertex) {
     const BSNavmeshCoverEdge& leftCoverEdge = BSNavmesh_QCoverEdge(apNavmesh, ausCoverEdgeStartIndex);
     const BSNavmeshCoverEdge& rightCoverEdge = BSNavmesh_QCoverEdge(apNavmesh, ausCoverEdgeEndIndex);
-    NiPoint3 origin = NiPoint3_ZERO;
+    NiPoint3 leftVertex = NiPoint3_ZERO;
     NiPoint3 edgeVector = NiPoint3_ZERO;
     if ((leftCoverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK) || (rightCoverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)) {
         unsigned short uscontinuousStartIndex = ausCoverEdgeStartIndex, uscontinuousEndIndex = ausCoverEdgeStartIndex;
@@ -731,14 +731,14 @@ void BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2(const BSN
             --uscontinuousStartIndex;
         while (BSNavmesh_QCoverEdge(apNavmesh, uscontinuousEndIndex).uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)
             ++uscontinuousEndIndex;
-        origin = apNavmesh->vertex(BSNavmesh_QCoverEdge(apNavmesh, uscontinuousStartIndex).start);
-        edgeVector = apNavmesh->vertex(BSNavmesh_QCoverEdge(apNavmesh, uscontinuousEndIndex).end) - origin;
+        leftVertex = apNavmesh->vertex(BSNavmesh_QCoverEdge(apNavmesh, uscontinuousStartIndex).start);
+        edgeVector = apNavmesh->vertex(BSNavmesh_QCoverEdge(apNavmesh, uscontinuousEndIndex).end) - leftVertex;
     }
     arLeftVertex = (leftCoverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK)
-        ? origin + edgeVector * (leftCoverEdge.start * (1.0f / 65535.0f))
+        ? leftVertex + edgeVector * (leftCoverEdge.start * (1.0f / 65535.0f))
         : apNavmesh->vertex(leftCoverEdge.start);
     arRightVertex = (rightCoverEdge.uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)
-        ? origin + edgeVector * (rightCoverEdge.end * (1.0f / 65535.0f))
+        ? leftVertex + edgeVector * (rightCoverEdge.end * (1.0f / 65535.0f))
         : apNavmesh->vertex(rightCoverEdge.end);
 }
 }   // namespace ns_BSNavmeshCoverUtilities_GetCoverEdgeVertices_BSNavmeshCoverEdge_2

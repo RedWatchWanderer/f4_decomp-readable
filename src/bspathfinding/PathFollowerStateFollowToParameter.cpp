@@ -209,7 +209,7 @@ public:
     virtual int GetCheckEndReachedFunctorIndex(void* value);
 };
 
-struct Settings {
+struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
     float GoalPosition_x;
     float GoalPosition_y;
@@ -224,7 +224,7 @@ struct Settings {
     uint8_t bNextNodeSpeedNormalized;
 };
 
-void PathFollowerStateFollowPathToParameter_SaveGame(Settings* self, Writer* arStream, Reader* arFunctorMapper)
+void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPathToParameter* self, Writer* arStream, Reader* arFunctorMapper)
 {
     arStream->unk08(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
@@ -538,8 +538,8 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter(void* arData, void* arRetDirection)
 {
-    bool result = false;
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &result, arRetDirection);
+    bool bunused = false;
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &bunused, arRetDirection);
 }
 
 // @f4 0x142568d00  bspathfinding/PathFollowerStateFollowToParameter.cpp:219
@@ -549,8 +549,8 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool on the target with a copy of the object's flag at +0x38.
 void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* arData, void* arRetDirection)
 {
-    bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &flag, arRetDirection);
+    bool btemp = *reinterpret_cast<const bool*>(object + 0x38);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &btemp, arRetDirection);
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection
 

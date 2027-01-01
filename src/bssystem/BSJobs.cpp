@@ -374,7 +374,6 @@ void BSJobs_JobThread_ShutDown();
 void BSJobs_ShutdownSystem(void)
 {
     BSJobs_JobThread_ShutDown();
-    return;
 }
 }   // namespace ns_BSJobs_ShutdownSystem
 
@@ -495,8 +494,7 @@ void BSJobs_GetCPUCount(Object* arLogicalNum, Arg1* arCoreNum, Arg2* arPackageNu
 	BSJobs_GetCPUInfo(&cpuInfo);
 	arCoreNum->u0 = cpuInfo.processorCoreCount;
 	arLogicalNum->u0 = cpuInfo.logicalProcessorCount;
-	unsigned int v0 = cpuInfo.processorPackageCount;
-	arPackageNum->u0 = v0;
+	arPackageNum->u0 = cpuInfo.processorPackageCount;
 }
 }   // namespace ns_BSJobs_GetCPUCount
 
@@ -544,7 +542,7 @@ void JobListLocal::Submit(JobListLocal* apWaitForJobList, bool abSingleThreaded)
     CurrentJob = 0;
     unsigned int& usedThreads = UsedThreads;
     bool empty = (usedThreads == 0);
-    abSingleThreaded = abSingleThreaded | empty;
+    abSingleThreaded |= empty;
     Flags &= 0xfffffffd;
 
     if (JobA_iSize != 0)
@@ -993,12 +991,12 @@ unsigned int BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocator_Add_unsigned_in
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_0* v1 = (Elem1_0*)&((Elem1_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_0* v1 = &((Elem1_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
-	v1->u0 = (unsigned __int64)((unsigned int)aP0);
+	v1->u0 = (unsigned __int64)(aP0);
 	}
 	}
 	return iindex;
@@ -1730,10 +1728,9 @@ void BSJobs_JobListLocal_Reset(__int64);
 
 void BSJobs_JobListLocal_dtor(__int64 obj, int value)
 {
-    unsigned int value2;
     unsigned int value3;
     __int64 ptr;
-    value2 = (unsigned int)*(int*)(obj + 0xc8) >> 1;
+    unsigned int value2 = (unsigned int)*(int*)(obj + 0xc8) >> 1;
     if (((unsigned char)~(unsigned char)(unsigned int)(unsigned char)value2 & 1) != 0) {
         if ((unsigned int)*(int*)(obj + 0x10) > 0) {
             if (((unsigned char)value2 & 1) != 0 || *(int*)(obj + 0x28) == 0) goto done;
@@ -1742,7 +1739,7 @@ void BSJobs_JobListLocal_dtor(__int64 obj, int value)
                 if (value3 == 0) {
                     ptr = 0;
                 } else {
-                    ptr = *(__int64*)(obj + 0x18) + ((__int64)(value3 + -1) << 3);
+                    ptr = *(__int64*)(obj + 0x18) + ((__int64)(value3 - 1) << 3);
                 }
                 if (!(*(__int64*)ptr > 0)) break;
                 ((Callback)imp_SwitchToThread)();
@@ -2029,7 +2026,6 @@ extern void (*imp_SwitchToThread)(void);
 void BSYield(void)
 {
     imp_SwitchToThread();
-    return;
 }
 
 // @f4 0x141b52cc0  bssystem/BSJobs.cpp:1332
@@ -2261,24 +2257,24 @@ struct SubmitRingBuffer
 
 BSJobs_JobThread_SubmitRingBuffer_Desc* SubmitRingBuffer::Next(uint64_t* arLocalCursor)
 {
-    BSJobs_JobThread_SubmitRingBuffer_Desc* result = 0;
+    BSJobs_JobThread_SubmitRingBuffer_Desc* presult = 0;
     BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
     uint64_t committed = Committed;
-    while (*arLocalCursor != committed && result == 0)
+    while (*arLocalCursor != committed && presult == 0)
     {
         uint64_t cursor = *arLocalCursor;
         if (BufferA[(uint8_t)cursor].ToConsume > 0)
-            result = &BufferA[(uint8_t)cursor];
+            presult = &BufferA[(uint8_t)cursor];
         else
             *arLocalCursor = cursor + 1;
         committed = Committed;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next
 
 // @f4 0x141b53380  bssystem/BSJobs.cpp:912
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: BSJobs::JobListLocal::Nop
 
 void BSJobs_JobListLocal_Nop()
 {
@@ -2964,13 +2960,13 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
     unsigned __int64 witness = Claimed.Value;
     unsigned __int64 cursor = Cursor.Value;
     unsigned __int64 next = witness + 1;
-    bool bSubmitted = false;
+    bool bresult = false;
     unsigned __int64 curr = witness;
-    while (!bSubmitted && static_cast<unsigned char>(cursor ^ next) != 0)
+    while (!bresult && static_cast<unsigned char>(cursor ^ next) != 0)
     {
         witness = Claimed.CompareAndSwap(next, witness);
-        bSubmitted = (witness == curr);
-        if (bSubmitted)
+        bresult = (witness == curr);
+        if (bresult)
         {
             Desc desc(arDesc, aToConsume);
             BufferA[curr & 0xFF] = desc;
@@ -2990,7 +2986,7 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
         curr = witness;
         next = witness + 1;
     }
-    return bSubmitted;
+    return bresult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_TrySubmit
 
@@ -3268,7 +3264,7 @@ void atexit_BSJobs_JobThread_PrimaryNewWorkSema()
 
 // @f4 0x142bfddf0
 namespace ns_atexit_BSJobs_JobThread_PrimaryRingBuffer {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobThread::PrimaryRingBuffer'
 
 void atexit_BSJobs_JobThread_PrimaryRingBuffer()
 {
@@ -3277,7 +3273,7 @@ void atexit_BSJobs_JobThread_PrimaryRingBuffer()
 
 // @f4 0x142bfde00
 namespace ns_atexit_BSJobs_JobListLocal_RegisterLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobListLocal::RegisterLock'
 
 void atexit_BSJobs_JobListLocal_RegisterLock()
 {
@@ -3296,7 +3292,7 @@ void atexit_BSJobs_JobThread_SecondaryNewWorkSema()
 }   // namespace ns_atexit_BSJobs_JobThread_SecondaryNewWorkSema
 
 // @f4 0x142bfde20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSJobs::JobThread::SecondaryRingBuffer'
 
 void atexit_BSJobs_JobThread_SecondaryRingBuffer()
 {

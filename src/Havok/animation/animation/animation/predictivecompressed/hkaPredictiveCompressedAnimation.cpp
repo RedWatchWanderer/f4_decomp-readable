@@ -168,9 +168,9 @@ void hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnima
     {
         value = apArg1->m_intData_m_data;
     }
-    int value2 = apArg1->m_intData_m_size;
+    int intDataSize = apArg1->m_intData_m_size;
     apArg4->m20 = value;
-    apArg4->m28 = value2 + value2;
+    apArg4->m28 = intDataSize + intDataSize;
     void* value3 = 0;
     if (apArg1->m_floatData_m_size != 0)
     {
@@ -508,7 +508,7 @@ void hkaPredictiveCompressedAnimation::sampleFullPose(hkQsTransformf* bonesOut, 
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x142019520  Havok/animation/animation/animation/predictivecompressed/hkaPredictiveCompressedAnimation.cpp:1046
-struct Layout {
+struct hkaPredictiveCompressedAnimation {
     uint8_t unk00[0x40];
     uint32_t m_compressedData_m_size;
     uint8_t unk44[0x0c];
@@ -517,7 +517,7 @@ struct Layout {
     uint32_t m_floatData_m_size;
 };
 
-uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const Layout* self)
+uint32_t hkaPredictiveCompressedAnimation_getSizeInBytes(const hkaPredictiveCompressedAnimation* self)
 {
     uint32_t a = self->m_intData_m_size;
     uint32_t b = self->m_floatData_m_size;

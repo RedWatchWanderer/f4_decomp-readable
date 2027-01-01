@@ -406,13 +406,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkcdGskBase_ShapeInterface_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkcdGskBase_ShapeInterface_operator_delete
 
@@ -424,12 +423,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkcdGskBase_RayCastShapeInterface_scalar_deleting_dtor(uint64_t *self,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *self = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)self, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)self, 0x10);
   }
   return self;
 }
@@ -443,12 +442,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkcdGskBase_ShapeInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -462,12 +461,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkcdGsk_Vector4ShapeInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkcdGskBase_ShapeInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -637,11 +636,11 @@ static inline void Help_1(__m128& v1019, __m128& v1018, __m128& v1020, __m128& v
     v1021 = _mm_shuffle_ps(v1019, v1018, (int)85);
 }
 
-__forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int64& v1002, __int64& v1016, __m128& v1017, __m128& v1001, __m128& v1018, __m128& v1019, __m128& v1020, __m128& v1021, __m128& v1022, __m128& v1023, __m128& v1024, __m128& v1025, float& t5001, float& t5002, __m128& v1014, unsigned int& v1006)
+__forceinline void Help_2(__int64& v1005, __int64& numVertices, __int64& v1015, __int64& vertices, __int64& v1016, __m128& v1017, __m128& v1001, __m128& v1018, __m128& v1019, __m128& v1020, __m128& v1021, __m128& v1022, __m128& v1023, __m128& v1024, __m128& v1025, float& t5001, float& t5002, __m128& v1014, unsigned int& v1006)
 {
-    if (v1005 < v1003) {
-        v1015 = (__int64)(v1002 + (__int64)16);
-        v1016 = (__int64)(v1003 - (__int64)1);
+    if (v1005 < numVertices) {
+        v1015 = vertices + (__int64)16;
+        v1016 = numVertices - (__int64)1;
         do {
             v1017 = (__m128)(v1001);
             v1018 = _mm_mul_ps(v1017, *(__m128*)((char*)(v1015)));
@@ -653,12 +652,12 @@ __forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int6
             t5001 = _mm_cvtss_f32(v1025);
             t5002 = _mm_cvtss_f32(v1014);
             if (_mm_ucomigt_ss(v1025, v1014)) {
-                v1006 = (unsigned int)((unsigned int)(v1005));
+                v1006 = (unsigned int)(v1005);
                 v1014 = (__m128)(v1025);
             }
-            v1005 = (unsigned int)((unsigned int)(v1005) + (int)1);
-            v1015 = (__int64)(v1015 + (__int64)16);
-            v1016 = (__int64)(v1016 - (__int64)1);
+            v1005 = (unsigned int)(v1005) + 1;
+            v1015 = v1015 + (__int64)16;
+            v1016 = v1016 - (__int64)1;
         } while (v1016 != (__int64)0);
     }
 }
@@ -666,8 +665,8 @@ __forceinline void Help_2(__int64& v1005, __int64& v1003, __int64& v1015, __int6
 void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, __int64 vertexOut)
 {
     __m128 v1001;
-    __int64 v1002;
-    __int64 v1003;
+    __int64 vertices;
+    __int64 numVertices;
     __m128 v1004;
     __int64 v1005;
     unsigned int v1006;
@@ -694,13 +693,13 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, _
     {
       float t5001;
       __m128 v1028;
-      v1004 = (__m128)(*(__m128*)((char*)((__int64)(direction))));
+      v1004 = (__m128)(*(__m128*)((char*)(direction)));
       v1001 = (__m128)(v1004);
-      v1002 = (__int64)(*(__int64*)((char*)((__int64)(self))));
-      v1003 = (__int64)(*(int*)((char*)((__int64)(self)) + 8));
-      v1005 = (unsigned int)((int)1);
-      v1006 = (unsigned int)((unsigned int)0);
-      v1007 = _mm_mul_ps(v1004, *(__m128*)((char*)(v1002)));
+      vertices = *(__int64*)((char*)(self));
+      numVertices = (__int64)(*(int*)((char*)(self) + 8));
+      v1005 = (unsigned int)(1);
+      v1006 = (unsigned int)0;
+      v1007 = _mm_mul_ps(v1004, *(__m128*)((char*)(vertices)));
       v1008 = (__m128)(v1007);
       v1009 = (__m128)(v1007);
       __m128 v1010;
@@ -709,11 +708,11 @@ void hkcdGsk_Vector4Shape_getSupportingVertex(__int64 self, __int64 direction, _
       v1012 = _mm_shuffle_ps(v1007, v1007, (int)170);
       v1013 = _mm_add_ps(v1010, v1011);
       v1014 = _mm_add_ps(v1013, v1012);
-      Help_2(v1005, v1003, v1015, v1002, v1016, v1017, v1001, v1018, v1019, v1020, v1021, v1022, v1023, v1024, v1025, t5001, t5002, v1014, v1006);
+      Help_2(v1005, numVertices, v1015, vertices, v1016, v1017, v1001, v1018, v1019, v1020, v1021, v1022, v1023, v1024, v1025, t5001, t5002, v1014, v1006);
       v1026 = (__int64)((int)(v1006));
-      v1027 = (__int64)(v1026 + v1026);
-      v1028 = (__m128)(*(__m128*)((char*)(v1002) + (v1027)*8));
-      *(__m128*)((char*)((__int64)(vertexOut))) = (__m128)(v1028);
+      v1027 = v1026 + v1026;
+      v1028 = (__m128)(*(__m128*)((char*)(vertices) + (v1027)*8));
+      *(__m128*)((char*)(vertexOut)) = (__m128)(v1028);
     }
 }
 
@@ -992,6 +991,5 @@ void hkcdGsk_Cache_pack(Cache* self,int dimA,uint8_t dimB,uint8_t status,int64_t
   reinterpret_cast<uint8_t*>(self)[dimA] = *(uint8_t *)(verticesOfBinA + 0xc);
   reinterpret_cast<uint8_t*>(self)[(int64_t)dimA + 1] = *(uint8_t *)(verticesOfBinA + 0x1c);
   self->m_dimAb = ((((char)dimA << 4) | status) << 2) | dimB;
-  return;
 }
 }   // namespace ns_hkcdGsk_Cache_pack

@@ -122,10 +122,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysBombModifier_LinkObject(NiPSysBombModifier* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysModifier_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkBombObj = v1;
+	apThis->m_pkBombObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysBombModifier_LinkObject
 
@@ -135,7 +133,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysBombModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6a8f0  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:213
@@ -160,8 +157,7 @@ uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 void NiPSysBombModifier_SaveBinary(NiPSysBombModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
-    NiAVObject* value3 = self->m_pkBombObj;
-    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(value3));
+    reinterpret_cast<DispatchInterface_24*>(kStream)->SaveLinkID(reinterpret_cast<uint64_t>(self->m_pkBombObj));
     NiPoint3_SaveBinary(reinterpret_cast<uint64_t>(&self->m_kBombAxis), kStream);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
@@ -345,13 +341,12 @@ NiPSysBombModifier* BuildBombModifier(NiPSysBombModifier* self)
 }   // namespace ns_NiPSysBombModifier_ctor
 
 // @f4 0x141c6b380  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:186
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBombModifier::Create
 void NiPSysBombModifier_CreateObject();
 
 void CreateNS_NiPSysBombModifier_Create(void)
 {
     NiPSysBombModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6b390  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77

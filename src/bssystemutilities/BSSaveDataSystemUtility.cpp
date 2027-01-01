@@ -18,7 +18,6 @@ void BSSaveDataSystemUtility_dtor(uint64_t *self)
   if (self[0x48] != 0) {
     self[0x48] = 0;
   }
-  return;
 }
 
 // @f4 0x14292c190  bssystemutilities/BSSaveDataSystemUtility.cpp:40
@@ -31,9 +30,8 @@ struct vc0 {
 
 void BSSaveDataSystemUtility_Initialize(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Destroy();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Destroy();
 }
 
 // @f4 0x14292c1a0  bssystemutilities/BSSaveDataSystemUtility.cpp:49

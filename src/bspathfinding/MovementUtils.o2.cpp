@@ -91,7 +91,7 @@ bool MovementUtils_CanStrafe(const layout::Movement_MaxSpeeds* arCurrentMaxSpeed
 // @f4 0x1424eb130  bspathfinding/MovementUtils.cpp:608
 float MovementUtils_DenormalizeSpeed(float afSpeedC, layout::Movement_MaxSpeeds* arCurrentMaxSpeedsC, uint64_t abSprintingC)
 {
-    if (!(static_cast<uint8_t>(abSprintingC) == 0)) {
+    if (static_cast<uint8_t>(abSprintingC) != 0) {
         const float value51 = 1.99000001f;
         if (!(!(afSpeedC >= value51))) {
             const float value141 = arCurrentMaxSpeedsC->Speeds[2][3];
@@ -134,7 +134,6 @@ float MovementUtils_DenormalizeSpeed(float afSpeedC, layout::Movement_MaxSpeeds*
 
 // @f4 0x1424eb280  bspathfinding/MovementUtils.cpp:651
 namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed {
-
 void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpeedC, layout::Movement_MaxSpeeds* arCurrentMaxSpeedsC, NiPoint3* arOutMaxRotationSpeed)
 {
     const float value1 = 1.0f;
@@ -166,14 +165,15 @@ void MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed(float afNormalizedSpee
     *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->y) = value5;
     const uint32_t value7 = *reinterpret_cast<uint32_t*>(&arCurrentMaxSpeedsC->Speeds[6][2]);
     *reinterpret_cast<uint32_t*>(&arOutMaxRotationSpeed->z) = value7;
-    return;
 }
 }   // namespace ns_MovementUtils_GetMaxRotationSpeedFromNormalizedSpeed
 
 // @f4 0x1424eb320  bspathfinding/MovementUtils.cpp:672
-struct LocalS { int f00; int f04; int f08; int f0c; int f10; int f14;
+namespace Movement {
+struct MaxSpeeds { int f00; int f04; int f08; int f0c; int f10; int f14;
                   int f18; int f1c; int f20; int f24; float value28; };
-float MovementUtils_DenormalizeAcceleration(float afAcceleration, LocalS* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
+}
+float MovementUtils_DenormalizeAcceleration(float afAcceleration, Movement::MaxSpeeds* arCurrentMaxSpeeds) { return afAcceleration * arCurrentMaxSpeeds->value28; }
 
 // @f4 0x1424ebe50  bspathfinding/MovementUtils.cpp:914
 bool MovementUtils_ComputeTimeAndDistanceToStop(float a, float b, float* outRatio, float* outValue)

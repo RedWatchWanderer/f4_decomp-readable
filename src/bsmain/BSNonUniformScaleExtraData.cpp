@@ -71,7 +71,6 @@ void NiExtraData_LinkObject();
 void BSNonUniformScaleExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cff630  bsmain/BSNonUniformScaleExtraData.cpp:77
@@ -80,11 +79,10 @@ void NiExtraData_RegisterStreamables();
 void BSNonUniformScaleExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141cff640  bsmain/BSNonUniformScaleExtraData.cpp:84
-struct Arg;
+struct NiStream;
 
 // src: reasoned name
 struct Member {
@@ -96,14 +94,14 @@ struct Owner {
     char unknown000[0x18];
     Member member;
 
-    void BSNonUniformScaleExtraData_SaveBinary(Arg* arStream);
+    void BSNonUniformScaleExtraData_SaveBinary(NiStream* arStream);
 };
 
-void NiExtraData_SaveBinary(Owner* owner, Arg* arg);
-void NiPoint3_SaveBinary(Member* member, Arg* arg);
+void NiExtraData_SaveBinary(Owner* owner, NiStream* arg);
+void NiPoint3_SaveBinary(Member* member, NiStream* arg);
 
 // Lets the object and then its member handle the argument.
-void Owner::BSNonUniformScaleExtraData_SaveBinary(Arg* arStream)
+void Owner::BSNonUniformScaleExtraData_SaveBinary(NiStream* arStream)
 {
     NiExtraData_SaveBinary(this, arStream);
     NiPoint3_SaveBinary(&member, arStream);
@@ -171,13 +169,12 @@ ScaleExtraData* BSNonUniformScaleExtraData_CreateObject()
 
 // @f4 0x141cff810  bsmain/BSNonUniformScaleExtraData.cpp:116
 namespace ns_CreateNS_BSNonUniformScaleExtraData_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSNonUniformScaleExtraData::Create
 void BSNonUniformScaleExtraData_CreateObject();
 
 void CreateNS_BSNonUniformScaleExtraData_Create(void)
 {
     BSNonUniformScaleExtraData_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSNonUniformScaleExtraData_Create
 
@@ -207,10 +204,8 @@ BSNonUniformScaleExtraData* BSNonUniformScaleExtraData_ctor(BSNonUniformScaleExt
 	NiExtraData_ctor();
 	apThis->pVtable = BSNonUniformScaleExtraData_vftable;
 	apThis->Scale_x = NiPoint3_UNIT_ALL;
-	float v0 = NiPoint3_UNIT_ALL_y;
-	apThis->Scale_y = v0;
-	float v1 = NiPoint3_UNIT_ALL_z;
-	apThis->Scale_z = v1;
+	apThis->Scale_y = NiPoint3_UNIT_ALL_y;
+	apThis->Scale_z = NiPoint3_UNIT_ALL_z;
 	NiExtraData_SetName(apThis, BSNonUniformScaleExtraData_TagS);
 	return apThis;
 }
@@ -301,7 +296,7 @@ void init_BSNonUniformScaleExtraData_ms_RTTI()
 
 // @f4 0x142bfec50
 namespace ns_atexit_BSNonUniformScaleExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSNonUniformScaleExtraData::TagS'
 
 extern char BSNonUniformScaleExtraData_TagS;
 void BSFixedString_dtor(void *object);

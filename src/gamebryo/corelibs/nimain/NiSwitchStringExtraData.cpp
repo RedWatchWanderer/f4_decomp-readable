@@ -187,7 +187,6 @@ void NiExtraData_LinkObject();
 void NiSwitchStringExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd5670  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:163
@@ -196,7 +195,6 @@ void NiExtraData_RegisterStreamables();
 void NiSwitchStringExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd5680  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:168
@@ -207,48 +205,28 @@ struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();vi
 // @f4 0x141bd5720  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:182
 // Reference: FNV niswitchstringextradata.cpp; reference type identity unconfirmed.
 struct StringData {void* field00;void* field08;void* m_kName;unsigned int m_uiSize;char** m_ppcValue;int m_iIndex;bool NiSwitchStringExtraData_IsEqual(StringData*);};
+
 bool StringData::NiSwitchStringExtraData_IsEqual(StringData* pObject)
-
 {
-
     if (!pObject)
-
         return false;
-
     if (m_uiSize != pObject->m_uiSize)
-
         return false;
-
     if (m_iIndex != pObject->m_iIndex)
-
         return false;
-
     if ((m_ppcValue && !pObject->m_ppcValue) || (!m_ppcValue && pObject->m_ppcValue))
-
         return false;
-
     if (m_ppcValue)
-
     {
-
         for (unsigned int i = 0; i < m_uiSize; i++)
-
         {
-
             if ((m_ppcValue[i] && !pObject->m_ppcValue[i]) || (!m_ppcValue[i] && pObject->m_ppcValue[i]))
-
                 return false;
-
             if (m_ppcValue[i] && strcmp(m_ppcValue[i], pObject->m_ppcValue[i]) != 0)
-
                 return false;
-
         }
-
     }
-
     return true;
-
 }
 
 // @f4 0x141bd5810  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:133

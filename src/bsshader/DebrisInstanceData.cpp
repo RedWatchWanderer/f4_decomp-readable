@@ -173,19 +173,19 @@ public:
 void NVFlex_DebrisInstanceData_Read(uint64_t self, function* reader)
 {
     _Func_base_void* value121 = reader->_Impl;
-    if (!(value121 != 0)) {
+    if (value121 == 0) {
         std::_Xbad_function_call();
     } else {
         const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value121);
         reinterpret_cast<DispatchInterface_23*>(value121)->_Do_call((self + 16));
         _Func_base_void* value381 = reader->_Impl;
-        if (!(value381 == 0)) {
+        if (value381 != 0) {
             const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_38*>(value381)->_Delete_this(reinterpret_cast<uint64_t>(value381) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
         }
         _Func_base_void* value671 = reader->_Impl;
-        if (!(value671 == 0)) {
+        if (value671 != 0) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value671);
             reinterpret_cast<DispatchInterface_55*>(value671)->_Delete_this(reinterpret_cast<uint64_t>(value671) != reinterpret_cast<uint64_t>(reader));
             reader->_Impl = 0;
@@ -215,18 +215,18 @@ public:
 
 void NVFlex_DebrisInstanceData_DeleteThis(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value61 == 0)) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
-        const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        if (!(value191 == 0)) {
+    const uint64_t oldOwner = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldOwner != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value);
+        const uint64_t buffer = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        if (buffer != 0) {
             *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
         }
-        NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(value61, self);
-        const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value));
-        if (!(atomicValue441 != 0)) {
-            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value61);
-            reinterpret_cast<NiRefObject*>(value61)->DeleteThis();
+        NVFlex_DebrisInstanceDataOwner_RecycleInstanceData(oldOwner, self);
+        const uint32_t atomicValue441 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldOwner)->value));
+        if (atomicValue441 == 0) {
+            const uint64_t value501 = *reinterpret_cast<const uint64_t*>(oldOwner);
+            reinterpret_cast<NiRefObject*>(oldOwner)->DeleteThis();
             return;
         } else {
             return;
@@ -628,21 +628,23 @@ void BSTArray_NiPointer_NVFlex_DebrisInstanceData::BSTArray_NiPointer_NVFlex_Deb
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceDataOwner {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceDataOwner* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceDataOwner_operator_assign(RefCell42a* self, NVFlex::DebrisInstanceDataOwner* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceDataOwner* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {

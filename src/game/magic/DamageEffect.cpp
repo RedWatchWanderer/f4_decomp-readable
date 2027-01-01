@@ -239,8 +239,7 @@ extern char DamageEffect_vftable[];
 char* DamageEffect_ctor(char* self, char* apCaster, char* apSpell, char* apEffect)
 {
     char* result1 = BSTSingletonImplicit_ActorValue_QInstance();
-    char* value2 = *reinterpret_cast<char**>((result1 + 0xD8));
-    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, value2);
+    ValueModifierEffect_ctor_ActorValueInfo(self, apCaster, apSpell, apEffect, *reinterpret_cast<char**>((result1 + 0xD8)));
     *reinterpret_cast<char**>(self) = DamageEffect_vftable;
     return self;
 }
@@ -443,7 +442,7 @@ void init_bhkConvert_vHk2BSScaleSC_DamageEffect()
 // @f4 0x142bd4c90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -458,7 +457,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4cf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DamageEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DamageEffect()
 {
@@ -467,7 +466,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DamageEffec
 
 // @f4 0x142bd4d00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DamageEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DamageEffect()
 {
@@ -476,7 +475,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DamageEffect
 
 // @f4 0x142bd4d10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DamageEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DamageEffect()
 {

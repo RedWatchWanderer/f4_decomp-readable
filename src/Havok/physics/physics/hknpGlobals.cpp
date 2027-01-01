@@ -90,7 +90,7 @@ void hknpGlobals_dtor(hknpGlobals* buffer)
 
 // @f4 0x141802ed0  Havok/physics/physics/hknpGlobals.h:34
 namespace ns_hknpGlobals_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

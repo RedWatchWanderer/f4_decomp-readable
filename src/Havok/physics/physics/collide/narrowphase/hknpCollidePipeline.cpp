@@ -35,21 +35,18 @@ typedef void (*Callback9V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 
 void hknpCvxCvxCdDetector_buildJacobians(int64_t tl,int64_t sharedData,uint64_t *cdBodyA,uint64_t *cdBodyB, int64_t manifolds,int numManifoldCreated,uint64_t manifoldCdCache,uint64_t jacInjector)
 {
-  int64_t *value1;
   int64_t value2;
-  int64_t index;
 
-  value1 = *(int64_t **)(*(int64_t *)(tl + 0x30) + 0x568);
-  ((Callback6V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), (uint64_t)(jacInjector), (uint64_t)(cdBodyA[2]), (uint64_t)(*cdBodyA), (uint64_t)(cdBodyB[2]), (uint64_t)(*cdBodyB));
-  index = 0;
+  int64_t *value1 = *(int64_t **)(*(int64_t *)(tl + 0x30) + 0x568);
+  ((Callback6V)(*(uint64_t *)(*value1 + 0x58)))((uint64_t)(value1), jacInjector, cdBodyA[2], *cdBodyA, cdBodyB[2], *cdBodyB);
+  int64_t index = 0;
   do {
     value2 = *value1;
     cdBodyB[4] = *(uint64_t *)&((fields::hknpManifold *)manifolds)->m_materialB;
-    ((Callback9V)(*(uint64_t *)(value2 + 0x68)))((uint64_t)(value1), (uint64_t)(jacInjector), (uint64_t)(0), (uint64_t)(tl), (uint64_t)(*(uint64_t *)(sharedData + 0x18)), (uint64_t)(manifoldCdCache), (uint64_t)(manifolds), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB));
-    index = index + 1;
-    manifolds = manifolds + 0x100;
+    ((Callback9V)(*(uint64_t *)(value2 + 0x68)))((uint64_t)(value1), jacInjector, (uint64_t)(0), (uint64_t)(tl), *(uint64_t *)(sharedData + 0x18), manifoldCdCache, (uint64_t)(manifolds), (uint64_t)(cdBodyA), (uint64_t)(cdBodyB));
+    ++index;
+    manifolds += 0x100;
   } while (index < numManifoldCreated);
-  return;
 }
 
 // @f4 0x1418f3480  Havok/common/base/container/blockstream/hkBlockStreamBaseIterators.h:366
@@ -113,23 +110,20 @@ uint8_t* hkBlockStreamBase_Writer_allocateAndAccessNewBlock(uint8_t*);
 void hknpCollidePipeline_exportActivePair(uint64_t motionA, uint64_t motionB, uint8_t* activePairWriter)
 {
     uint8_t* v0;
-    uint8_t t0;
-    uint8_t t1;
     uint8_t* allocateAndAccessNewBlock;
-    uint32_t t3;
-    t0 = ((hknpMotion*)motionA)->m_cellIndex;
-    t1 = ((hknpMotion*)motionB)->m_cellIndex;
-    if (((int32_t)((uint32_t)*(int32_t*)(activePairWriter + 0x10) + 0xc) <= 0xfe0)) {
+    uint8_t t0 = ((hknpMotion*)motionA)->m_cellIndex;
+    uint8_t t1 = ((hknpMotion*)motionB)->m_cellIndex;
+    if ((int32_t)((uint32_t)*(int32_t*)(activePairWriter + 0x10) + 0xc) <= 0xfe0) {
         v0 = (uint8_t*)((*(uint64_t*)(activePairWriter + 0x8) + (uint64_t)0x20) + (uint64_t)(int64_t)*(int32_t*)(activePairWriter + 0x10));
     } else {
         allocateAndAccessNewBlock = hkBlockStreamBase_Writer_allocateAndAccessNewBlock(activePairWriter);
         v0 = allocateAndAccessNewBlock;
     }
-    t3 = ((hknpMotion*)motionA)->m_solverId;
+    uint32_t t3 = ((hknpMotion*)motionA)->m_solverId;
     *(uint32_t*)(activePairWriter + 0x10) = (*(uint32_t*)(activePairWriter + 0x10) + 0xc);
     *(uint32_t*)(activePairWriter + 0x14) = (*(uint32_t*)(activePairWriter + 0x14) + 1);
-    *(uint8_t*)(v0 + 0x8) = (uint8_t)t0;
-    *(uint8_t*)(v0 + 0x9) = (uint8_t)t1;
+    *(v0 + 0x8) = t0;
+    *(v0 + 0x9) = t1;
     ((uint32_t*)(v0))[0] = t3;
-    *(uint32_t*)(v0 + 0x4) = *(uint32_t*)((uint8_t*)(uint8_t*)motionB + 0x2c);
+    *(uint32_t*)(v0 + 0x4) = *(uint32_t*)((uint8_t*)motionB + 0x2c);
 }

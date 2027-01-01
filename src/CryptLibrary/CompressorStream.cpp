@@ -135,13 +135,13 @@ uint64_t CryptLibrary_CompressorStream_Reset(uint64_t arg1)
 {
     *reinterpret_cast<uint8_t*>(arg1 + 0x38) = 0;
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x30);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         CryptLibrary_Hasher_256_dtor_data(value131);
     }
     const uint8_t value281 = *reinterpret_cast<const uint8_t*>(arg1 + 0x20);
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         const uint64_t value341 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(value341 == 0)) {
+        if (value341 != 0) {
             CryptLibrary_Hasher_256_dtor_data(value341);
         }
     }

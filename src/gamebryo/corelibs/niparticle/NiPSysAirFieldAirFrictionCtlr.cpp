@@ -60,7 +60,6 @@ void NiPSysModifierFloatCtlr_LoadBinary();
 void NiPSysAirFieldAirFrictionCtlr_LoadBinary(void)
 {
     NiPSysModifierFloatCtlr_LoadBinary();
-    return;
 }
 
 // @f4 0x141c67b30  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:82
@@ -69,7 +68,6 @@ void NiPSysModifierFloatCtlr_LinkObject();
 void NiPSysAirFieldAirFrictionCtlr_LinkObject(void)
 {
     NiPSysModifierFloatCtlr_LinkObject();
-    return;
 }
 
 // @f4 0x141c67b40  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:87
@@ -78,7 +76,6 @@ void NiPSysModifierFloatCtlr_RegisterStreamables();
 void NiPSysAirFieldAirFrictionCtlr_RegisterStreamables(void)
 {
     NiPSysModifierFloatCtlr_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c67b50  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:92
@@ -87,7 +84,6 @@ void NiPSysModifierFloatCtlr_SaveBinary();
 void NiPSysAirFieldAirFrictionCtlr_SaveBinary(void)
 {
     NiPSysModifierFloatCtlr_SaveBinary();
-    return;
 }
 
 // @f4 0x141c67b60  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:97
@@ -96,7 +92,6 @@ void NiPSysModifierFloatCtlr_IsEqual();
 void NiPSysAirFieldAirFrictionCtlr_IsEqual(void)
 {
     NiPSysModifierFloatCtlr_IsEqual();
-    return;
 }
 
 // @f4 0x141c67b70  gamebryo/corelibs/niparticle/NiPSysAirFieldAirFrictionCtlr.cpp:74
@@ -168,15 +163,15 @@ extern const void* const NiPSysAirFieldAirFrictionCtlr_vftable[];
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor_char();
+    CombatInventoryItem* NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_char()
+CombatInventoryItem* CombatInventoryItem::NiPSysAirFieldAirFrictionCtlr_ctor_char(const char* pcModifierName)
 {
-    NiPSysModifierFloatCtlr_ctor_char(this);
+    NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysAirFieldAirFrictionCtlr_vftable;
     return this;
 }
@@ -396,7 +391,6 @@ void NiPSysAirFieldAirFrictionCtlr_CreateObject();
 void CreateNS_NiPSysAirFieldAirFrictionCtlr_Create(void)
 {
     NiPSysAirFieldAirFrictionCtlr_CreateObject();
-    return;
 }
 
 // @f4 0x141c67d70
@@ -405,7 +399,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysAirFieldAirFrictionCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c67d80
@@ -414,7 +407,6 @@ void NiPSysModifierCtlr_dtor();
 void NiPSysModifierFloatCtlr_dtor(void)
 {
     NiPSysModifierCtlr_dtor();
-    return;
 }
 
 // @f4 0x141c67d90

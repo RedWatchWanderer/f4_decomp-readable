@@ -499,15 +499,19 @@ void Scaleform_Render_RenderSync_dtor(RenderSync* object)
 
 // @f4 0x142326a20  Scaleform/render/Render_Sync.cpp:55
 // Reasoned: orders two entries by the 64-bit key at 0x18 (greater first).
-struct Scaleform_Render_FenceImpl_operator_gt_Entry
+namespace Scaleform {
+namespace Render {
+struct FenceImpl
 {
-    bool Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const;
+    bool Scaleform_Render_FenceImpl_operator_gt(const FenceImpl* other) const;
 
     uint8_t  unk00[0x18];
     uint64_t FenceID; // 0x18
 };
+}
+}
 
-bool Scaleform_Render_FenceImpl_operator_gt_Entry::Scaleform_Render_FenceImpl_operator_gt(const Scaleform_Render_FenceImpl_operator_gt_Entry* other) const
+bool Scaleform::Render::FenceImpl::Scaleform_Render_FenceImpl_operator_gt(const Scaleform::Render::FenceImpl* other) const
 {
     return FenceID > other->FenceID;
 }
@@ -577,7 +581,6 @@ void Scaleform_ListAllocBase_Alloc_Fence()
     *reinterpret_cast<uint64_t*>(callResult1) = 0;
     callResult1->HasData = 0;
     callResult1->RefCount = 1;
-    return;
 }
 
 // @f4 0x142326ae0  Scaleform/kernel/sf_listalloc.h:122
@@ -1007,8 +1010,7 @@ uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 void Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 {
     Scaleform_Render_FenceFrame_dtor(element);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(element) = value2;
+    *reinterpret_cast<uint64_t*>(element) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x18) = element;
 }
 
@@ -1378,12 +1380,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    if (!(newSize >= self->Size)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (self->Size - newSize));
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -1391,14 +1391,12 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;
     }
     self->Size = newSize;
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_Fence
 
@@ -1574,7 +1572,6 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg1)
 {
-    int tmp;
     if (apArg1->FirstEmptySlot != 0)
     {
         void* value = apArg1->FirstEmptySlot;
@@ -1583,13 +1580,13 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
     }
     if (apArg1->NumElementsInPage < 0x7f)
     {
-        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)(unsigned int)apArg1->NumElementsInPage) << 6);
-        apArg1->NumElementsInPage = apArg1->NumElementsInPage + 1;
+        void* value2 = (uint8_t*)apArg1->LastPage + (((unsigned __int64)apArg1->NumElementsInPage) << 6);
+        ++apArg1->NumElementsInPage;
         return value2;
     }
     void* value4 = apArg1->pHeapOrPtr;
-    tmp = 2;
-    Object4* result = (Object4*)(Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp));
+    int tmp = 2;
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp);
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)
     {

@@ -1229,7 +1229,7 @@ void PauseMenu_OnBackOutFromLoadGame(PauseMenu* self, bool aToMainState)
     SendUIMessage_StartLoadingScreenFade(false, fLoadGameFadeSecs_uValue_str, (void*)0, 0.0f);
     const uint32_t& flags = *(uint32_t *)&((fields::PauseMenu *)self)->MenuObj_Type;
     void* obj30 = *(void**)((uint8_t*)self + 0x30);
-    void* movie = *(void* *)&((fields::PauseMenu *)self)->MenuObj_pObjectInterface;
+    void* movie = *&((fields::PauseMenu *)self)->MenuObj_pObjectInterface;
     if (aToMainState)
         Scaleform_GFx_Value_ObjectInterface_Invoke(movie, obj30, (void*)0, "ReturnToMainState", (void*)0, 0,
                       (uint8_t)((flags & 0x8f) == 0xa));

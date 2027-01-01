@@ -64,14 +64,14 @@ struct NiBlendQuaternionInterpolator {
     float m_kQuaternionValue_m_fX;
     float m_kQuaternionValue_m_fY;
     float m_kQuaternionValue_m_fZ;
-    void CopyMembers(NiBlendQuaternionInterpolator* destination) const;
+    void CopyMembers(NiBlendQuaternionInterpolator* destination, NiCloningProcess& kCloning) const;
 };
 
-extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*);
+extern "C" void NiBlendInterpolator_CopyMembers(const NiBlendQuaternionInterpolator*, NiBlendQuaternionInterpolator*, NiCloningProcess&);
 
-void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest) const
+void NiBlendQuaternionInterpolator::CopyMembers(NiBlendQuaternionInterpolator* pkDest, NiCloningProcess& kCloning) const
 {
-    NiBlendInterpolator_CopyMembers(this, pkDest);
+    NiBlendInterpolator_CopyMembers(this, pkDest, kCloning);
     pkDest->m_kQuaternionValue_m_fW = m_kQuaternionValue_m_fW;
     pkDest->m_kQuaternionValue_m_fX = m_kQuaternionValue_m_fX;
     pkDest->m_kQuaternionValue_m_fY = m_kQuaternionValue_m_fY;
@@ -111,7 +111,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendQuaternionInterpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c32d00  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:200
@@ -120,7 +119,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendQuaternionInterpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c32d10  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:205
@@ -176,7 +174,7 @@ class NiObjectNET;
 struct NiQuaternion;
 
 // src: RTTI (.?AVNiBlendQuaternionInterpolator@@, a NiBlendInterpolator); fields from this function, names from the modding community (Gamebryo)
-struct NiBlendQuaternionInterpolatorUpdateView {
+struct NiBlendQuaternionInterpolator {
     void* vtable;
     void* unk08;
     float m_fLastTime;          // 10
@@ -186,13 +184,13 @@ struct NiBlendQuaternionInterpolatorUpdateView {
     uint8_t m_ucInterpCount;     // 1A
 };
 
-bool NiBlendQuaternionInterpolator_StoreSingleValue(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // StoreSingleValue
-void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendQuaternionInterpolatorUpdateView* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
-bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolatorUpdateView* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // BlendValues
+bool NiBlendQuaternionInterpolator_StoreSingleValue(NiBlendQuaternionInterpolator* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // StoreSingleValue
+void NiBlendInterpolator_ComputeNormalizedWeights(NiBlendQuaternionInterpolator* interpolator);                                                  // NiBlendInterpolator::ComputeNormalizedWeights
+bool NiBlendQuaternionInterpolator_BlendValues(NiBlendQuaternionInterpolator* interpolator, float time, NiObjectNET* target, NiQuaternion& value);  // BlendValues
 
 // src: modding community (NiInterpolator::Update, slot 43, overridden by NiBlendQuaternionInterpolator) and RTTI. One interpolator
 // stores its value directly; several are weighted and blended; the time is remembered either way.
-bool Update(NiBlendQuaternionInterpolatorUpdateView* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
+bool Update(NiBlendQuaternionInterpolator* interpolator, float fTime, NiObjectNET* pkInterpTarget, NiQuaternion& kValue)
 {
     bool bReturnValue = false;
     if (interpolator->m_ucInterpCount == 1) {
@@ -249,23 +247,22 @@ namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType {
 struct NiBlendQuaternionInterpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendQuaternionInterpolator::NiBlendQuaternionInterpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsQuaternionValueSupported();
+    return pkInterpolator->IsQuaternionValueSupported();
 }
 }   // namespace ns_NiBlendQuaternionInterpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c33420  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:184
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendQuaternionInterpolator::Create
 void NiBlendQuaternionInterpolator_CreateObject();
 
 void CreateNS_NiBlendQuaternionInterpolator_Create(void)
 {
     NiBlendQuaternionInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c33440
@@ -307,7 +304,6 @@ void NiInterpolator_Update();
 void NiBlendQuaternionInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c334c0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.h:46
@@ -316,7 +312,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendQuaternionInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c334d0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.h:45
@@ -325,7 +320,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendQuaternionInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c334e0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.h:47
@@ -334,7 +328,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBlendQuaternionInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c334f0  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.h:43
@@ -343,7 +336,6 @@ void NiInterpolator_Update_bool();
 void NiBlendQuaternionInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1500  gamebryo/corelibs/nianimation/NiBlendQuaternionInterpolator.cpp:20

@@ -578,7 +578,6 @@ void Projectile_DetachHavok();
 void MissileProjectile_DetachHavok(void)
 {
     Projectile_DetachHavok();
-    return;
 }
 
 // @f4 0x140fc43a0  game/ai/combat/MissileProjectile.cpp:133
@@ -609,8 +608,7 @@ unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apTh
 {
 	if (apThis->eImpactResult == IR_DESTROY)
 	{
-	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || apThis->ImpactsA_iSize >= 3)
 	{
 	return 1;
 	}
@@ -634,11 +632,11 @@ unsigned char Projectile_GetAllowMovement();
 unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis)
 {
 	unsigned char allowMovement = Projectile_GetAllowMovement();
-	if (!(unsigned char)allowMovement)
+	if (!allowMovement)
 	{
 	if (apThis->eImpactResult != IR_IMPALE)
 	{
-	return (unsigned char)allowMovement;
+	return allowMovement;
 	}
 	}
 	return 1;
@@ -648,9 +646,9 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 // @f4 0x140fc46c0  game/ai/combat/MissileProjectile.cpp:138
 uint64_t MissileProjectile_Handle3DLoaded(MissileProjectile* self)
 {
-    const uint64_t value1 = self->uiFlags;
-    self->uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
-    return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t oldFlags = self->uiFlags;
+    self->uiFlags = ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
+    return ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 
 // @f4 0x140fc46f0  game/ai/combat/MissileProjectile.cpp:882
@@ -715,7 +713,7 @@ void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* ap
 
 // @f4 0x140fc47c0  game/ai/combat/MissileProjectile.cpp:892
 namespace ns_MissileProjectile_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 struct Projectile;
 
 struct ProjectileLoadState
@@ -726,9 +724,9 @@ struct ProjectileLoadState
     uint32_t stateFlags;
 };
 
-void Projectile_LoadGame(Projectile* projectile, SaveStream* stream);
-void BGSLoadGameBuffer_LoadData_NiMatrix3(SaveStream* stream, void* destination, uint32_t size);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* destination, uint32_t size, uint32_t alignment);
+void Projectile_LoadGame(Projectile* projectile, BGSLoadFormBuffer* stream);
+void BGSLoadGameBuffer_LoadData_NiMatrix3(BGSLoadFormBuffer* stream, void* destination, uint32_t size);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* destination, uint32_t size, uint32_t alignment);
 
 struct Projectile
 {
@@ -738,10 +736,10 @@ struct Projectile
         return *reinterpret_cast<ProjectileLoadState*>(reinterpret_cast<char*>(this) + stateOffset);
     }
 
-    void MissileProjectile_LoadGame(SaveStream* stream);
+    void MissileProjectile_LoadGame(BGSLoadFormBuffer* stream);
 };
 
-void Projectile::MissileProjectile_LoadGame(SaveStream* apLoadGameBuffer)
+void Projectile::MissileProjectile_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     Projectile_LoadGame(this, apLoadGameBuffer);
     ProjectileLoadState& state = LoadState();
@@ -757,7 +755,6 @@ void Projectile_InitLoadGame();
 void MissileProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fc4840  game/ai/combat/MissileProjectile.cpp:910
@@ -950,7 +947,6 @@ void Projectile_Revert(uint8_t*, uint8_t*);
 
 void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer)
 {
-    uint64_t r1;
     uint64_t t2;
     uint64_t r3;
     uint8_t* t4;
@@ -960,17 +956,17 @@ void MissileProjectile_Revert(MissileProjectile* self, uint8_t* apLoadGameBuffer
     uint8_t* objectByName;
     Projectile_Revert(reinterpret_cast<uint8_t*>(self), apLoadGameBuffer);
     self->eImpactResult = 0;
-    r1 = (uint64_t)((MissileProjectile *)self)->Get3D();
-    if ((r1 != (uint64_t)0)) {
+    uint64_t r1 = (uint64_t)(self)->Get3D();
+    if (r1 != (uint64_t)0) {
         t2 = *(uint64_t*)(self);
-        r3 = (uint64_t)((MissileProjectile *)self)->Get3D();
-        t4 = *(uint8_t**)((uint8_t*)(uint8_t*)t2 + 0x460);
-        t5 = *(uint64_t*)((uint8_t*)(uint8_t*)r3);
+        r3 = (uint64_t)(self)->Get3D();
+        t4 = *(uint8_t**)((uint8_t*)t2 + 0x460);
+        t5 = *(uint64_t*)((uint8_t*)r3);
         r6 = (uint64_t)((NiAVObject *)r3)->IsNode();
-        t7 = *(uint8_t**)((uint8_t*)(uint8_t*)t5 + 0x20);
-        if ((r6 != (uint64_t)0)) {
+        t7 = *(uint8_t**)((uint8_t*)t5 + 0x20);
+        if (r6 != (uint64_t)0) {
             objectByName = BSUtilities_GetObjectByName((uint8_t*)r6, FixedStrings_strPinnedLimb, true, true);
-            if (((uint64_t)objectByName != (uint64_t)0)) {
+            if ((uint64_t)objectByName != (uint64_t)0) {
                 ((NiNode *)r6)->DetachChild((NiAVObject *)objectByName);
                 return;
             } else {
@@ -1864,7 +1860,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mis
 
 // @f4 0x142be8a90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile()
 {
@@ -1872,7 +1868,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProj
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MissileProjectile
 
 // @f4 0x142be8aa0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_MissileProjectile()
 {
@@ -1880,7 +1876,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Missi
 
 // @f4 0x142be8ab0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile()
 {
@@ -1888,7 +1884,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProje
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MissileProjectile
 
 // @f4 0x142be8ac0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile()
 {
@@ -1896,7 +1892,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MissileProjectile
 
 // @f4 0x142be8ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile()
 {
@@ -1904,7 +1900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProject
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_MissileProjectile
 
 // @f4 0x142be8ae0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MissileProjectile()
 {

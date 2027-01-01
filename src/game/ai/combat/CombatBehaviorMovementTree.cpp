@@ -360,10 +360,8 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float(uint64_t self, uint64_t arArg)
 {
-    const float value1 = *reinterpret_cast<const float*>(arArg);
-    CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    CombatBehaviorIdle_ctor(self, *reinterpret_cast<const float*>(arArg));
+    CombatBehaviorTrackTarget_ctor(self + 0x8, FLT_MAX, 1);
     return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget_float
@@ -974,20 +972,18 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorMovementTree(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
-    const uint32_t value1 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (value1 + 16));
-    const uint32_t value3 = arg1->uiSize;
-    arg1->uiSize = (value1 + 16);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (size + 16));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (size + 16);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value3;
-    const uint64_t value7 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value3) + value7) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    const float value8 = 0.25f;
-    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value7), value8);
-    const float value10 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(value3) + value7) + 0x8, value10, 1);
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(oldSize) + buffer), 0.25f);
+    CombatBehaviorTrackTarget_ctor((static_cast<uint64_t>(oldSize) + buffer) + 0x8, FLT_MAX, 1);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorMovementTree
@@ -1606,10 +1602,8 @@ uint64_t CombatBehaviorTrackTarget_ctor(uint64_t, float, uint8_t);
 
 uint64_t CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget(uint64_t self)
 {
-    const float value1 = 0.25f;
-    CombatBehaviorIdle_ctor(self, value1);
-    const float value3 = FLT_MAX;
-    CombatBehaviorTrackTarget_ctor(self + 0x8, value3, 1);
+    CombatBehaviorIdle_ctor(self, 0.25f);
+    CombatBehaviorTrackTarget_ctor(self + 0x8, FLT_MAX, 1);
     return self;
 }
 }   // namespace ns_CombatBehaviorComposite_ctor_CombatBehaviorTrackTarget
@@ -2319,7 +2313,6 @@ void CombatBehaviorMovementIdle_Enter();
 void CombatBehaviorComposite_Enter_CombatBehaviorTrackTarget(void)
 {
     CombatBehaviorMovementIdle_Enter();
-    return;
 }
 }   // namespace ns_CombatBehaviorComposite_Enter_CombatBehaviorTrackTarget
 
@@ -2533,7 +2526,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetClassType_CombatBehaviorWaitForConditi
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition);
     }
@@ -2580,7 +2573,7 @@ void* CombatBehaviorTreeNodeObjectBase_GetType_CombatBehaviorTrackTarget()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard = CombatBehaviorTreeNodeObjectBase_local_static_guard | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget);
     }
@@ -2600,7 +2593,7 @@ void* CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitForCondition_GetType()
 {
     if ((CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition & 1) == 0)
     {
-        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition = CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition | 1;
+        CombatBehaviorTreeNodeObjectBase_local_static_guard_CombatBehaviorWaitForCondition |= 1;
         BSFixedString_ctor_char(CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition, "CombatBehaviorTreeNodeObject");
         atexit_atonexit(atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition);
     }
@@ -2994,10 +2987,10 @@ uint64_t CombatBehaviorTrackTarget_SaveGame(uint64_t, uint64_t);
 
 void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = apThread->uiStackPosition;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
-    CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(value1) + value2) + 0x8, apSaveGameBuffer);
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    CombatBehaviorIdle_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer), apSaveGameBuffer);
+    CombatBehaviorTrackTarget_SaveGame((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorTrackTarget
 
@@ -3014,7 +3007,6 @@ void CombatBehaviorIdle_Update();
 void CombatBehaviorComposite_Update_CombatBehaviorTrackTarget(void)
 {
     CombatBehaviorIdle_Update();
-    return;
 }
 }   // namespace ns_CombatBehaviorComposite_Update_CombatBehaviorTrackTarget
 
@@ -3398,7 +3390,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142becda0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorMovementTree()
 {
@@ -3407,7 +3399,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142becdb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorMovementTree()
 {
@@ -3416,7 +3408,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142becdc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMovementTree()
 {
@@ -3425,7 +3417,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_CombatBehaviorMov
 
 // @f4 0x142becdd0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementTree {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMovementTree()
 {
@@ -3434,7 +3426,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorMoveme
 
 // @f4 0x142becde0
 namespace ns_atexit_CombatMovementResource {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatMovementResource'
 
 extern char CombatMovementResource;
 void BSFixedString_dtor(void *object);
@@ -3444,7 +3436,7 @@ void atexit_CombatMovementResource() { BSFixedString_dtor(&CombatMovementResourc
 
 // @f4 0x142becdf0
 namespace ns_atexit_CombatOffNavmeshTimeStampKey {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatOffNavmeshTimeStampKey'
 
 extern char CombatOffNavmeshTimeStampKey;
 void CombatBlackboardMemberBase_dtor(void *object);
@@ -3454,7 +3446,7 @@ void atexit_CombatOffNavmeshTimeStampKey() { CombatBlackboardMemberBase_dtor(&Co
 
 // @f4 0x142bece00
 namespace ns_atexit_MovementTree {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTree'
 
 extern char MovementTree;
 void CombatBehaviorTree_dtor(void *object);
@@ -3464,7 +3456,7 @@ void atexit_MovementTree() { CombatBehaviorTree_dtor(&MovementTree); }
 
 // @f4 0x142bece10
 namespace ns_atexit_HasInvalidLocation_findValidLocationLinkName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'HasInvalidLocation::findValidLocationLinkName'
 
 extern char findValidLocationLinkName;
 void BSFixedString_dtor(void *object);
@@ -3474,7 +3466,7 @@ void atexit_HasInvalidLocation_findValidLocationLinkName() { BSFixedString_dtor(
 
 // @f4 0x142bece20
 namespace ns_atexit_CheckShouldSearch_searchLinkName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CheckShouldSearch::searchLinkName'
 
 extern char searchLinkName;
 void BSFixedString_dtor(void *object);
@@ -3484,7 +3476,7 @@ void atexit_CheckShouldSearch_searchLinkName() { BSFixedString_dtor(&searchLinkN
 
 // @f4 0x142bece30
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorComposite<CombatBehaviorMovementIdle,CombatBehaviorTrackTarget> >::Get...'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_CombatBehaviorTrackTarget;
 void BSFixedString_dtor(void *object);
@@ -3494,7 +3486,7 @@ void atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorComposite_Combat
 
 // @f4 0x142bece40
 namespace ns_atexit_CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitForCondition>::GetClassType::type'
 
 extern char CombatBehaviorTreeNodeObjectBase_type_CombatBehaviorWaitForCondition;
 void BSFixedString_dtor(void *object);

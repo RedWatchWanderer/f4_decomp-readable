@@ -1,4 +1,5 @@
 // Functions of shared/ai/BGSAIWorldLocation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -43,6 +44,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSTSmartPointer_Stream.h"
 #include "layout/BShkbHkxDB_DBTraits_ArgsType.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140001060  shared/ai/BGSAIWorldLocation.cpp:31
 namespace ns_BGSAIWorldLocation_dtor {
@@ -217,8 +219,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetOuterBoundRadius(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetOuterBoundRadius
 
@@ -249,8 +251,8 @@ struct IAIWorldLocation {
 
 float BGSAIWorldLocation_GetHeight(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((IAIWorldLocation*)((__int64)(self)))->GetRadius();
+    (*(__int64*)((char*)(self)));
+    return ((IAIWorldLocation*)(self))->GetRadius();
 }
 }   // namespace ns_BGSAIWorldLocation_GetHeight
 
@@ -2535,16 +2537,18 @@ int BSIntrusiveRefCounted_DecRef(std::atomic<int> *pReferenceCount)
 
 // @f4 0x140003ee0  bsresource/bsresourcestreambase.h:69
 // Block whose word at offset 0x0C holds a reference count in its upper 20 bits.
-struct RefCountedHandle
+namespace BSResource {
+struct StreamBase
 {
     uint32_t unk00;
     uint32_t unk04;
     uint32_t uiTotalSize;
     volatile long uiFlags;  // 0C
 };
+}
 
 // Drops one reference and returns the remaining reference count.
-int BSResource_StreamBase_DecRef(RefCountedHandle* handle)
+int BSResource_StreamBase_DecRef(BSResource::StreamBase* handle)
 {
     unsigned int uiwitness = handle->uiFlags;
     long expected;
@@ -2668,7 +2672,7 @@ uint32_t BSResource_EntryDB_BSStaticTriShapeDB_DBTraits_Force(uint8_t* arena, Pe
         uint8_t* handleArena = arena + 0x100;
 
         LookupScratch scratch;
-        BSFixedString_ctor((LookupText*)&scratch.text, (const char*)arHandle);
+        BSFixedString_ctor(&scratch.text, (const char*)arHandle);
 
         if (BSResource_Streamer_PopMatchingEntry_BSStaticTriShapeDB(handleArena + 0x100, pentry, &scratch.found) != nullptr)
             BSResource_EntryDBBase_LoadEntryFromQueue_BSStaticTriShapeDB(handleArena, pentry, &scratch.found, false);
@@ -2876,18 +2880,7 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_IAIWorldLocation
 
 // @f4 0x140004470  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BSFixedString_Hash_BGSAIWorldLocation
+template unsigned int BSTScatterTableDefaultHashPolicy<BSFixedString>::Hash(const BSFixedString&) const;
 
 // @f4 0x1400044c0  bscore/bstintrusiverbtree.h:94
 namespace ns_BSTIntrusiveRBTree_Insert_BSStaticTriShapeDB {
@@ -3881,11 +3874,9 @@ struct IdxBits {
 // src: reasoned update of the previous occupied slot in a pointer ring.
 void BSResource_RHandleType_Release_BSStaticTriShapeDB(const void *apEntry) {
   if (!apEntry) return;
-  uint8_t *data;
-  data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
+  uint8_t *data = BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB;
   if (!BSResource_EntryDBBaseUtil_ReleaseEntryAction(apEntry)) return;
-  unsigned int cur;
-  cur = *(const uint32_t*)(0x243700 + data);
+  unsigned int cur = *(const uint32_t*)(0x243700 + data);
   uint64_t t = cur + 0x1ff;
   uint64_t idx;
   IdxBits *b = (IdxBits*)&t;

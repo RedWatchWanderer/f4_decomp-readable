@@ -28,7 +28,6 @@
 #include "BSFixedString.h"
 #include "BSScrapArray.h"
 #include "shared/AlwaysMatch.h"
-#include "shared/ArenaPage.h"
 #include "shared/ChainNode.h"
 #include "shared/ChainTable.h"
 #include "shared/DatabaseHandles.h"
@@ -36,7 +35,6 @@
 #include "shared/FixedString.h"
 #include "shared/InitObject.h"
 #include "shared/Less.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/RefObj.h"
 #include "shared/ScatterTable.h"
@@ -50,6 +48,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSScript_MergedBoundScript.h"
 #include "layout/BSTSmartPointer_BoundScript.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1426ab6d0
 namespace ns_std_vector_operator_assign_MediaLink {
@@ -58,23 +57,19 @@ extern uint64_t (*bnet_impl_detail_ToValue_ctor_helper)(uint64_t);
 
 uint64_t std_vector_operator_assign_MediaLink(uint64_t arg1, uint64_t arg2)
 {
-    if (!(arg1 == arg2)) {
+    if (arg1 != arg2) {
         const uint64_t value211 = *reinterpret_cast<const uint64_t*>(arg1);
-        if (!(value211 == 0)) {
+        if (value211 != 0) {
             const uint64_t value361 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
             std_vector_bnet_MediaLink_bnet_impl_StdAllocator_bnet_MediaLink_Destroy(arg1, value211, value361);
-            const uint64_t value451 = *reinterpret_cast<const uint64_t*>(arg1);
-            bnet_impl_detail_ToValue_ctor_helper(value451);
+            bnet_impl_detail_ToValue_ctor_helper(*reinterpret_cast<const uint64_t*>(arg1));
             *reinterpret_cast<uint64_t*>(arg1) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x8) = static_cast<uint64_t>(0);
             *reinterpret_cast<uint64_t*>(arg1 + 0x10) = static_cast<uint64_t>(0);
         }
-        const uint64_t value651 = *reinterpret_cast<const uint64_t*>(arg2);
-        *reinterpret_cast<uint64_t*>(arg1) = value651;
-        const uint64_t value711 = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = value711;
-        const uint64_t value791 = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
-        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = value791;
+        *reinterpret_cast<uint64_t*>(arg1) = *reinterpret_cast<const uint64_t*>(arg2);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x8) = *reinterpret_cast<const uint64_t*>(arg2 + 0x8);
+        *reinterpret_cast<uint64_t*>(arg1 + 0x10) = *reinterpret_cast<const uint64_t*>(arg2 + 0x10);
         *reinterpret_cast<uint64_t*>(arg2) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg2 + 0x8) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint64_t*>(arg2 + 0x10) = static_cast<uint64_t>(0);
@@ -2645,7 +2640,7 @@ const uint16_t* std_Search_wchar_t_wchar_t_int64_int64(const uint16_t* first1, c
             if (mid2 == last2) {
                 return first1;
             }
-            if (!(*mid1 == *mid2)) {
+            if (*mid1 != *mid2) {
                 break;
             }
         }
@@ -2667,7 +2662,7 @@ const char* std_search_char_wchar_t(const char* first1, const char* last1, const
         {
             if (mid2 == last2)
                 return first1;
-            if (!(*mid1 == *mid2))
+            if (*mid1 != *mid2)
                 break;
         }
     }
@@ -3102,7 +3097,7 @@ void std_vector_int_bnet_impl_StdAllocator_int_emplace_back(std_vector_int_bnet_
 static inline unsigned char DecodeDigit(unsigned char digit, int* valid)
 {
     if (digit >= 'A' && digit <= 'Z')
-        digit = digit - 'A';
+        digit -= 'A';
     else if (digit >= 'a' && digit <= 'z')
         digit = digit - 'a' + 26;
     else if (digit >= '0' && digit <= '9')
@@ -3390,11 +3385,11 @@ int  hash_is_valid(int index);                                          // hash_
 int hmac_process(hmac_state* hmac, const unsigned char* in, unsigned long inlen)
 {
     int err;
-    if (!(hmac != NULL))
+    if (hmac == NULL)
     {
         crypt_argchk("hmac != NULL", "src\\mac\\hmac\\hmac_process.c", 30);
     }
-    if (!(in != NULL))
+    if (in == NULL)
     {
         crypt_argchk("in != NULL", "src\\mac\\hmac\\hmac_process.c", 31);
     }
@@ -3451,8 +3446,6 @@ int hash_is_valid(int hash);                                       // hash_is_va
 // src: PDB 1.10.155
 int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
 {
-    unsigned char *buf;
-    unsigned char *hmacbuf;
     unsigned long macsize;
     unsigned long x;
     int hash;
@@ -3468,8 +3461,8 @@ int hmac_done(hmac_state *hmac, unsigned char *out, unsigned long *outlen)
         return err;
 
     macsize = hash_descriptor_2[hash].macsize;
-    buf = (unsigned char *)malloc(hash_descriptor_2[hash].blocksize);
-    hmacbuf = (unsigned char *)malloc(macsize);
+    unsigned char *buf = (unsigned char *)malloc(hash_descriptor_2[hash].blocksize);
+    unsigned char *hmacbuf = (unsigned char *)malloc(macsize);
     if (buf == NULL || hmacbuf == NULL) {
         if (buf != NULL)
             free(buf);
@@ -5388,11 +5381,11 @@ extern "C" int ctr_start(int cipher, const unsigned char* IV, const unsigned cha
 {
     int x, err;
 
-    if (!(IV != 0))
+    if (IV == 0)
         crypt_argchk("IV != NULL", "src\\modes\\ctr\\ctr_start.c", 40);
-    if (!(key != 0))
+    if (key == 0)
         crypt_argchk("key != NULL", "src\\modes\\ctr\\ctr_start.c", 41);
-    if (!(ctr != 0))
+    if (ctr == 0)
         crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_start.c", 42);
 
     /* bad param? */
@@ -5512,9 +5505,9 @@ int ctr_encrypt(const unsigned char* pt, unsigned char* ct, unsigned long len, s
 {
     int x, err;
 
-    if (!(pt != 0)) { crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
-    if (!(ct != 0)) { crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
-    if (!(ctr != 0)) { crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
+    if (pt == 0) { crypt_argchk("pt != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 33); }
+    if (ct == 0) { crypt_argchk("ct != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 34); }
+    if (ctr == 0) { crypt_argchk("ctr != NULL", "src\\modes\\ctr\\ctr_encrypt.c", 35); }
 
     if ((err = cipher_is_valid(ctr->cipher)) != 0) {
         return err;
@@ -5766,12 +5759,10 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
         0x20000000UL, 0x40000000UL, 0x80000000UL, 0x1B000000UL, 0x36000000UL
     };
 
-    int i;
     ulong32 temp, *rk;
-    ulong32 *rrk;
 
-    if (!(key != 0)) crypt_argchk("key != NULL", "src\\ciphers\\aes\\aes.c", 129);
-    if (!(skey != 0)) crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 130);
+    if (key == 0) crypt_argchk("key != NULL", "src\\ciphers\\aes\\aes.c", 129);
+    if (skey == 0) crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 130);
 
     if (keylen != 16 && keylen != 24 && keylen != 32) {
         return CRYPT_INVALID_KEYSIZE;
@@ -5783,7 +5774,7 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
 
     skey->rijndael.Nr = 10 + ((keylen / 8) - 2) * 2;
 
-    i = 0;
+    int i = 0;
     rk = skey->rijndael.eK;
     LOAD32H(rk[0], key);
     LOAD32H(rk[1], key + 4);
@@ -5843,7 +5834,7 @@ int rijndael_setup(const unsigned char* key, int keylen, int num_rounds, symmetr
     }
 
     rk = skey->rijndael.dK;
-    rrk = skey->rijndael.eK + (28 + keylen) - 4;
+    ulong32 *rrk = skey->rijndael.eK + (28 + keylen) - 4;
 
     *rk++ = *rrk++;
     *rk++ = *rrk++;
@@ -6017,7 +6008,6 @@ int rijndael_ecb_encrypt(const unsigned char* pt, unsigned char* ct, symmetric_k
 #pragma push_macro("STORE32H")
 namespace ns_rijndael_ecb_decrypt {
 extern "C" {
-
 void crypt_argchk(const char* v, const char* s, int d);
 
 extern const uint32_t rijndael_ecb_decrypt_data[256];
@@ -6043,27 +6033,25 @@ union symmetric_key {
 // src: PDB 1.10.155
 int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_key* skey) {
     uint32_t s0, s1, s2, s3, t0, t1, t2, t3;
-    const uint32_t* rk;
-    int r;
 
-    if (!(pt != 0)) {
+    if (pt == 0) {
         crypt_argchk("pt != NULL", "src\\ciphers\\aes\\aes.c", 473);
     }
-    if (!(ct != 0)) {
+    if (ct == 0) {
         crypt_argchk("ct != NULL", "src\\ciphers\\aes\\aes.c", 474);
     }
-    if (!(skey != 0)) {
+    if (skey == 0) {
         crypt_argchk("skey != NULL", "src\\ciphers\\aes\\aes.c", 475);
     }
 
-    rk = skey->rijndael.dK;
+    const uint32_t* rk = skey->rijndael.dK;
 
     LOAD32H(s0, ct);      s0 ^= rk[0];
     LOAD32H(s1, ct + 4);  s1 ^= rk[1];
     LOAD32H(s2, ct + 8);  s2 ^= rk[2];
     LOAD32H(s3, ct + 12); s3 ^= rk[3];
 
-    r = skey->rijndael.Nr >> 1;
+    int r = skey->rijndael.Nr >> 1;
     for (;;) {
         t0 = rijndael_ecb_decrypt_data[LTC_BYTE(s0, 3)] ^
              rijndael_ecb_decrypt_data_2[LTC_BYTE(s3, 2)] ^
@@ -6131,7 +6119,6 @@ int rijndael_ecb_decrypt(const unsigned char* ct, unsigned char* pt, symmetric_k
 
     return 0;
 }
-
 }
 }   // namespace ns_rijndael_ecb_decrypt
 #pragma pop_macro("LOAD32H")
@@ -6934,7 +6921,7 @@ void std_vector_Reallocate_LegalDocument(Vec* v, long long count)
         bnet_impl_detail_ToValue_ctor_helper(v->m0);
     }
     v->m2 = (char*)(count * 0x128 + (size_t)p);
-    v->m1 = (char*)(p + n * 0x128);
+    v->m1 = p + n * 0x128;
     v->m0 = p;
 }
 
@@ -7502,9 +7489,7 @@ void std_swap_bnet_ElementNode(uint64_t, uint64_t);
 void std_Med3_bnet_ElementNode_lessThanKey(int64_t argument1,int64_t argument2,int64_t argument3)
 
 {
-  int compare;
-
-  compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
+  int compare = (int)(bnet_BasicSubString_char_Compare((uint64_t)(argument2 + 8),(uint64_t)(argument1 + 8)));
   if (compare < 0) {
     std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
   }
@@ -7516,7 +7501,6 @@ void std_Med3_bnet_ElementNode_lessThanKey(int64_t argument1,int64_t argument2,i
       std_swap_bnet_ElementNode((uint64_t)(argument2),(uint64_t)(argument1));
     }
   }
-  return;
 }
 }   // namespace ns_std_Med3_bnet_ElementNode_lessThanKey
 
@@ -7863,11 +7847,10 @@ int64_t jReadArrayStep(uint64_t a1,uint32_t *a2,int64_t a3)
 {
     int64_t v1;
     int64_t v2;
-    int64_t v3;
     uint32_t v4;
     int home_20;
 
-    v3 = jReadFindTok(a1,&home_20);
+    int64_t v3 = jReadFindTok(a1,&home_20);
     if ((home_20 - 2U & 0xfffffff7) != 0) {
         v4 = 0xd;
         if (home_20 != 0xc) {
@@ -8266,7 +8249,6 @@ struct jReadElement {
 };
 
 namespace bnet {
-
     // A view into the reply text.
     struct StringRef {
         StringRef() {}
@@ -8296,7 +8278,6 @@ namespace bnet {
         ElementArray<ElementNode> kChildren; // 0x28
         ElementNode* pParent;               // 0x40
     };
-
 }  // namespace bnet
 
 // Orders child nodes by key (a global functor in the library).
@@ -8318,9 +8299,8 @@ static inline char* jReadSkipWhitespace(char* sp);   // jReadSkipWhitespace
 // jReadFindTok: skips whitespace and returns the type of the next token.
 inline char* jReadFindTok(char* sp, int* tokType)
 {
-    char c;
     sp = jReadSkipWhitespace(sp);
-    c = *sp;
+    char c = *sp;
     if (c == '\0') *tokType = JREAD_EOL;
     else if ((c == '"') || (c == '\'')) *tokType = JREAD_STRING;
     else if ((c >= '0') && (c <= '9')) *tokType = JREAD_NUMBER;
@@ -8655,7 +8635,6 @@ void* jReadTypeToString(int32_t index)
 
 // @f4 0x1426e0f30
 namespace ns_jRead_atof {
-
 const char* jRead_atof(const char* text, double* result)
 {
     double sign = 1.0;
@@ -8683,7 +8662,7 @@ const char* jRead_atof(const char* text, double* result)
         double divisor = base;
         while (ch >= '0' && ch <= '9') {
             value += (ch - '0') / divisor;
-            divisor = divisor * base;
+            divisor *= base;
             ++text;
             ch = static_cast<int8_t>(text[0]);
         }
@@ -8886,7 +8865,6 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
                                unsigned long inlen, unsigned char* out,
                                unsigned long* outlen)
 {
-    hash_state* md;
     int err;
 
     if (in == NULL) {
@@ -8908,7 +8886,7 @@ extern "C" int hash_memory(int hash, const unsigned char* in,
         return 6;
     }
 
-    md = (hash_state*)((void* (__cdecl*)(size_t))imp_malloc)(sizeof(hash_state));
+    hash_state* md = (hash_state*)((void* (__cdecl*)(size_t))imp_malloc)(sizeof(hash_state));
     if (md == NULL) {
         return 13;
     }
@@ -8936,7 +8914,7 @@ extern "C" void crypt_argchk(const char* v, const char* s, int d);   // crypt_ar
 
 extern "C" void zeromem(volatile char* out, size_t outlen)
 {
-    if (!(out != ((void*)0)))
+    if (out == ((void*)0))
         crypt_argchk("out != ((void *)0)", "src\\misc\\zeromem.c", 26);
     while (outlen-- > 0)
         *out++ = 0;
@@ -9018,20 +8996,22 @@ struct LockGuard {
     BSSpinLock* target;
 };
 
-struct Obj_26e2180 {
+namespace BSScript {
+struct ObjectBindPolicy {
     void* vtbl;
     uint8_t unk08[0x10];
     BSSpinLock kAttachedScriptsLock;
     uint8_t unk20[8];
     uint8_t sub[8];
 };
+}
 
 extern uint8_t BSScript_ObjectBindPolicy_vftable;
 extern uint8_t BSTScatterTableKernel_NoOpFunctor_BSTSmallSharedArray_BoundScript;
 extern "C" void __fastcall BSTScatterTableBase_KillTable_ClearAttachedScriptsFunctor(void* sub, uint64_t* tmp, uint8_t flag);
 extern "C" void __fastcall BSTScatterTableBase_KillTable_BSTSmallSharedArray_BoundScript(void* sub, void* fn, uint8_t flag);
 
-void __fastcall BSScript_ObjectBindPolicy_dtor(Obj_26e2180* self) {
+void __fastcall BSScript_ObjectBindPolicy_dtor(BSScript::ObjectBindPolicy* self) {
     self->vtbl = &BSScript_ObjectBindPolicy_vftable;
     {
         LockGuard guard(&self->kAttachedScriptsLock);
@@ -10342,9 +10322,9 @@ void BSTSmallSharedArray_ForEach_BSTSmartPointer(const BSTSmallSharedArray* entr
     else
         plist = &entries->embedded;
 
-    uint32_t status = 1;
-    for (uint32_t uiindex = 0; uiindex < entries->uiSize && status == 1; ++uiindex)
-        status = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, plist + uiindex);
+    uint32_t eresult = 1;
+    for (uint32_t uiindex = 0; uiindex < entries->uiSize && eresult == 1; ++uiindex)
+        eresult = BSScript_ObjBindPolicyInternal_FindBoundObjectOnParentFunctor_operator_call(arFunctor, plist + uiindex);
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_FindBoundObjectOnParentFunctor
 
@@ -11052,13 +11032,13 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
     uint8_t* entry = pTable;
     if (entry != nullPtr)
     {
-        unsigned int remaining = uiSize;
-        if (remaining != 0)
+        unsigned int uisize = uiSize;
+        if (uisize != 0)
         {
             entry += 0x10;
             do
             {
-                --remaining;
+                --uisize;
                 if ((&((EntryView*)entry)->occupied)[0] != nullPtr)
                 {
                     BSTSmallSharedArray array;
@@ -11083,7 +11063,7 @@ void BSTScatterTableBase::KillTable(ClearAttachedScriptsFunctor& aFunctor, bool 
                         ReleaseScript(*(BoundScript**)entry);
                 }
                 entry += 0x20;
-            } while (remaining != 0);
+            } while (uisize != 0);
         }
         if (abFreeMemory)
         {
@@ -11637,11 +11617,11 @@ BSTArray* BSTArray_ctor_BSTSmartPointer_BSScript_BoundScript_BSTSmartPointerIntr
 
 // @f4 0x1426e8640  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSTSmartPointer_BoundScript_BSTSmartPointerIntrusiveRefCount_uint
@@ -11685,34 +11665,34 @@ BSTDefaultScrapScatterTable* BSTDefaultScrapScatterTable_ctor_BSFixedString(BSTD
 
 // @f4 0x1426e86c0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript {
-void BSTScatterTableBase_ctor_MergedBoundScript(void* apThis);
+void BSTScatterTableBase_ctor_MergedBoundScript(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_MergedBoundScript(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_MergedBoundScript(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_MergedBoundScript(apThis);
+	BSTScatterTableBase_ctor_MergedBoundScript(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_MergedBoundScript
 
 // @f4 0x1426e86e0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void* apThis);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(apThis);
+	BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BoundScript_SimpleValue_uint
 
 // @f4 0x1426e8700  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy
@@ -11746,58 +11726,30 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptO
 
 // @f4 0x1426e8780  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_MergedBoundScript {
-void BSTScatterTableBase_ctor_MergedBoundScript(void*);
+void BSTScatterTableBase_ctor_MergedBoundScript(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_MergedBoundScript(void* apArg1)
+void* BSTHashMapBase_ctor_MergedBoundScript(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_MergedBoundScript
 
 // @f4 0x1426e87a0  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint(void* apArg1)
+void* BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BSFixedString_BSScript_BoundScript_SimpleValue_BSTDefaultScrapScatterTable_uint
 
 // @f4 0x1426e87c0  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x1426e8800  bscore/BSTScatterTable.h:1012
 namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy {
@@ -12177,13 +12129,13 @@ uint64_t BSTScatterTableEntry_ctor_MergedBoundScript(BSTScatterTableEntry_BSFixe
     layout::BSScript_BoundScript* value321 = aValue->pkChildScript.pPtr;
     self->Value.pkChildScript.pPtr = value321;
     layout::BSScript_BoundScript* value391 = aValue->pkChildScript.pPtr;
-    if (!(value391 == 0)) {
+    if (value391 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value391)->value);
     }
     layout::BSScript_BoundScript* value501 = aValue->pkParentScript.pPtr;
     self->Value.pkParentScript.pPtr = value501;
     layout::BSScript_BoundScript* value581 = aValue->pkParentScript.pPtr;
-    if (!(value581 == 0)) {
+    if (value581 != 0) {
         _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value581)->value);
     }
     self->pNext = reinterpret_cast<BSTScatterTableEntry_BSFixedString_BSScript_MergedBoundScript*>(apNext);
@@ -12237,12 +12189,12 @@ void* BSTScatterTableScrapAllocator_ctor_MergedBoundScript(BSTScatterTableScrapA
 
 // @f4 0x1426e8f10  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_ctor_BoundScript_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1)
+void* BSTScrapHashMap_ctor_BoundScript_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSTSmartPointer_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_ctor_BoundScript_uint
@@ -12276,24 +12228,24 @@ InitObject* BSTScrapHashMap_ctor_BSFixedString_BoundScript(InitObject* self)
 
 // @f4 0x1426e8f90  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor {
-void BSTScatterTableBase_ctor_MergedBoundScript(void*);
+void BSTScatterTableBase_ctor_MergedBoundScript(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_MergedBoundScript(ptr);
+    BSTScatterTableBase_ctor_MergedBoundScript(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_MergedBoundScript_ctor
 
 // @f4 0x1426e8fb0  bscore/bstscraphashmap.h:83
 namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint {
-void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*);
+void BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(void*, unsigned int);
 
-void* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint(void* apArg1)
+void* BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr);
+    BSTScatterTableBase_ctor_BSFixedString_BSScript_BSScriptObjectBindPolicy(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTScrapHashMap_BSFixedString_BSScript_BoundScript_SimpleValue_ctor_uint
@@ -12304,64 +12256,19 @@ struct ScriptIsDeletedFunctor {
     char pad00[8];
     bool bDeleted;  // 08
 };
-void BSFixedString_ctor_2(ScriptIsDeletedFunctor* object);
+void BSFixedString_ctor_2(ScriptIsDeletedFunctor* object, const BSFixedString&);
 
 // Initializes through BSFixedString_ctor_2 and clears the flag at +8.
-ScriptIsDeletedFunctor* BSScript_ScriptIsDeletedFunctor_ctor(ScriptIsDeletedFunctor* object)
+ScriptIsDeletedFunctor* BSScript_ScriptIsDeletedFunctor_ctor(ScriptIsDeletedFunctor* object, const BSFixedString& asScriptName)
 {
-    BSFixedString_ctor_2(object);
+    BSFixedString_ctor_2(object, asScriptName);
     object->bDeleted = false;
     return object;
 }
 }   // namespace ns_BSScript_ScriptIsDeletedFunctor_ctor
 
 // @f4 0x1426e91c0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x1426e92f0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_MergedBoundScript {
@@ -12511,10 +12418,10 @@ int * BSTSmallSharedArray_operator_assign_BSTSmartPointer(int *self,int *arOther
       *self = *arOther;
       return self;
     }
-    if (self + 2 != (int *)0x0) {
+    if (self + 2 != nullptr) {
       *(uint64_t *)(self + 2) = *(uint64_t *)(arOther + 2);
       value1 = *(int **)(arOther + 2);
-      if (value1 != (int *)0x0) {
+      if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
       }
     }
@@ -13068,10 +12975,10 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = (Elem2_8*)&((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->pkChildScript;
@@ -13093,18 +13000,7 @@ unsigned int BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScr
 }   // namespace ns_BSTArray_BSScript_MergedBoundScript_BSScrapArrayAllocator_Add_BSScriptObjectBindPolicy
 
 // @f4 0x1426e9d40  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Add(const unsigned __int64&);
 
 // @f4 0x1426e9d70  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_BSScript_BoundScript {
@@ -13141,57 +13037,7 @@ void* BSTScatterTableHeapAllocator_Allocate_BSTSmallSharedArray_BoundScript(Arra
 }
 
 // @f4 0x1426e9ee0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
-    }
-    arena->head = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* pnext = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_unsigned_int64_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<unsigned __int64, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x1426ea030  bscore/bstsmallsharedarray.h:297
 namespace ns_BSTSmallSharedArray_Clear {

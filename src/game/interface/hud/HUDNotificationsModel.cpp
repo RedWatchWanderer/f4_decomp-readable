@@ -14,7 +14,6 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
 #include "shared/BSTArrayIterator.h"
-#include "shared/BSTObjectArenaHeapAlloc.h"
 #include "shared/BSTValueEventSourceSingleton.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "shared/BSTValueState.h"
@@ -46,6 +45,8 @@
 #include "layout/BSTOptional_XPChangeData.h"
 #include "layout/HUDNotificationEvent.h"
 #include "BSTArray.inl"
+#include "types/ExperienceModelData.h"
+#include "BSTObjectArena.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct HUDNotificationEvent;
@@ -56,6 +57,13 @@ class HUDExperienceUpdateEvent;
 
 // @f4 0x140a64d70  game/interface/hud/HUDNotificationsModel.cpp:84
 namespace ns_HUDNotificationsModel_ctor {
+struct BSTObjectArenaHeapAlloc {
+public:
+    BSTObjectArenaHeapAlloc() {}
+    ~BSTObjectArenaHeapAlloc() {}
+    void *Allocate(unsigned int) const throw();
+    void Deallocate(void *) const throw();
+};
 class HUDExperienceUpdateEvent;
 struct HUDNotificationEvent;
 struct HUDModeEvent;
@@ -660,23 +668,23 @@ extern uint64_t HUDCRC32_HDT_QUEST_FAILED;
 uint64_t HUDNotificationsModel_UpdateQuestVignette(uint64_t self)
 {
     uint64_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (value1 + 0x30));
+    const uint64_t notificationsBuffer = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    BSFixedString_ctor_2(reinterpret_cast<uintptr_t>(&outputValue1), (notificationsBuffer + 0x30));
     const uint64_t value3 = outputValue1;
     const uint64_t value4 = HUDCRC32_HDT_QUEST_ADDED;
-    if (!(value3 != value4)) {
+    if (value3 == value4) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestAdded(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
     const uint64_t value5 = HUDCRC32_HDT_QUEST_COMPLETED;
-    if (!(value3 != value5)) {
+    if (value3 == value5) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestCompleted(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
     }
     const uint64_t value6 = HUDCRC32_HDT_QUEST_FAILED;
-    if (!(value3 != value6)) {
+    if (value3 == value6) {
         const uint64_t callResult2 = HUDNotificationsModel_UpdateQuestVignette_QuestFailed(self);
         const uint64_t callResult3 = BSFixedString_dtor(reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult3;
@@ -734,46 +742,6 @@ struct ExperienceModelData {
     float FinalLevelProgress;
 };
 
-template <class T, class Allocator, unsigned PageSize> class BSTObjectArena : public Allocator {
-    struct Page {
-        T cBuffer[PageSize];
-        Page* pNext;
-    };
-
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-
-public:
-    T& Front() { return *pCurrHeadPos; }
-    uint32_t size() const { return Size; }
-
-    void PopFront()
-    {
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= pHead->cBuffer + PageSize) {
-            Page* next = pHead->pNext;
-            if (pHead == pCurr) {
-                ppTail = &pHead;
-                pCurrAddPos = nullptr;
-                pCurrHeadPos = nullptr;
-                pCurr = nullptr;
-            } else {
-                pCurrHeadPos = next->cBuffer;
-            }
-            pHead->pNext = pAvail;
-            Page* page = pHead;
-            pHead = next;
-            pAvail = page;
-        }
-        --Size;
-    }
-};
-
 extern SettingT<INISettingCollection> uXPNormalDelay;
 extern SettingT<INISettingCollection> uXPLevelUpDelay;
 
@@ -829,16 +797,16 @@ class HUDNotificationsModel {
 // src: PC_PDB_2019 0x140a66ab0
 void HUDNotificationsModel::OnExperienceRollupComplete()
 {
-    const ExperienceModelData oldFrontCopy = ExperienceUpdatesA.Front();
-    ExperienceUpdatesA.PopFront();
+    const ExperienceModelData oldFrontCopy = ExperienceUpdatesA.QFront();
+    ExperienceUpdatesA.ClearFront(false);
     const XPChangeData& change = oldFrontCopy.ChangeData;
-    if (!ExperienceUpdatesA.size()) {
+    if (!ExperienceUpdatesA.QSize()) {
         const unsigned delay = !(experienceMeterDisplay.OptionalValue.value.progress < 1.0f)
                                    ? uXPLevelUpDelay.uValue.u
                                    : uXPNormalDelay.uValue.u;
         experienceDisplayTimer.Emplace(delay);
     } else {
-        ExperienceModelData& rNewFront = ExperienceUpdatesA.Front();
+        ExperienceModelData& rNewFront = ExperienceUpdatesA.QFront();
         if (experienceMeterDisplay.OptionalValue.value.progress < 1.0f &&
             change.PlayerLevel == rNewFront.ChangeData.PlayerLevel) {
             if (!change.SyncedXP && CanDisplayXPChange(rNewFront)) {
@@ -1818,7 +1786,7 @@ unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis
 	if (!v0->hasValue)
 	{
 	unsigned char r0 = HUDNotificationsModel_lambda_f9bdea5a_operator_call(&v0->Functor);
-	v0->AlignedBuffer = (unsigned char)r0;
+	v0->AlignedBuffer = r0;
 	if (!v0->hasValue)
 	{
 	v0->hasValue = 1;
@@ -1830,7 +1798,7 @@ unsigned char HUDNotificationsModel_lambda_8228188a_operator_call(Object* apThis
 	if (!v1->hasValue)
 	{
 	unsigned char r1 = HUDNotificationsModel_lambda_e1192457_operator_call(&apThis->showingQuestVignette->k8);
-	v1->AlignedBuffer = (unsigned char)r1;
+	v1->AlignedBuffer = r1;
 	if (!v1->hasValue)
 	{
 	v1->hasValue = 1;
@@ -5365,13 +5333,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTOptional_BSFixedString_ctor_HUDNotificationsModel(OptionalInPlaceF8* optional, const BSFixedString& arValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->present = true;
     return optional;
 }
@@ -5433,13 +5401,13 @@ struct OptionalInPlaceF8 {
     bool present;       // 8
 };
 
-void BSFixedString_ctor_2(OptionalInPlaceF8* optional);  // constructs the value in place
+void BSFixedString_ctor_2(OptionalInPlaceF8* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional)
+OptionalInPlaceF8* BSTValueEvent_BSFixedString_ctor(OptionalInPlaceF8* optional, const BSFixedString& arEventValue)
 {
     optional->present = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arEventValue);
     optional->present = true;
     return optional;
 }
@@ -5982,13 +5950,13 @@ struct HUDQuestVaultBoySwfName {
     bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional)
+HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional, const BSFixedString& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }
@@ -6902,85 +6870,7 @@ void BSTEventSource_ShowingExperienceEvent::BSTEventSource_ShowingExperienceEven
 }   // namespace ns_BSTEventSource_ShowingExperienceEvent_dtor
 
 // @f4 0x140a6d020  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor {
-// Block allocator release (MemoryManager free of one block).
-void BSTObjectArenaHeapAlloc_Deallocate(void* allocator, void* block);
-
-// One queued entry: 0x28 bytes, contents not touched here.
-struct QueueEntry
-{
-    void* data[5];
-};
-
-// Entries live in fixed blocks of 32, chained through 'next'.
-struct BSTObjectArena_Page
-{
-    QueueEntry cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-// src: reasoned name (FIFO of fixed-size blocks; Clear pops every entry,
-// then frees the remaining used and spare blocks)
-class BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32
-{
-public:
-    void Clear();
-
-private:
-    void ReleaseHead(BSTObjectArena_Page* block, BSTObjectArena_Page* next)
-    {
-        if (block == pCurr)
-        {
-            pCurrAddPos = 0;
-            pCurrHeadPos = 0;
-            ppTail = &pHead;
-            pCurr = 0;
-        }
-        else
-        {
-            pCurrHeadPos = next->cBuffer;
-        }
-        BSTObjectArenaHeapAlloc_Deallocate(this, block);
-        pHead = next;
-    }
-
-    BSTObjectArena_Page* pHead;        // 00
-    BSTObjectArena_Page** ppTail;   // 08
-    BSTObjectArena_Page* pCurr;        // 10
-    BSTObjectArena_Page* pAvail; // 18
-    QueueEntry* pCurrAddPos;    // 20
-    QueueEntry* pCurrHeadPos;     // 28
-    uint32_t Size;          // 30
-};
-
-void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::Clear()
-{
-    while (Size)
-    {
-        BSTObjectArena_Page* block = pHead;
-        ++pCurrHeadPos;
-        if (pCurrHeadPos >= block->cBuffer + 32)
-        {
-            ReleaseHead(block, block->pNext);
-        }
-        --Size;
-    }
-    while (pHead)
-    {
-        ReleaseHead(pHead, pHead->pNext);
-    }
-    pCurr = 0;
-    pCurrAddPos = 0;
-    pCurrHeadPos = 0;
-    ppTail = &pHead;
-    while (pAvail)
-    {
-        BSTObjectArena_Page* next = pAvail->pNext;
-        BSTObjectArenaHeapAlloc_Deallocate(this, pAvail);
-        pAvail = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_dtor
+template BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x140a6d120  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDNotificationDisplayData_dtor {
@@ -6989,8 +6879,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDNotificationDisplayData_dtor(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;
@@ -7652,8 +7541,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void HUDNotificationDisplayEvent_dtor(HUDNotificationDisplayEvent* self)
 {
-    uint8_t value1 = self->OptionalValue.hasValue;
-    if (value1 != 0) {
+    if (self->OptionalValue.hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->OptionalValue.hasValue = false;
@@ -7668,8 +7556,7 @@ uint64_t BSFixedString_dtor(uint64_t);
 
 uint64_t HUDNotificationEvent_dtor(layout::HUDNotificationEvent* self)
 {
-    const uint8_t value1 = self->XPChange.hasValue;
-    if (value1 == 0) {
+    if (self->XPChange.hasValue == 0) {
         const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(&self->MessageTitle)));
         return BSFixedString_dtor(reinterpret_cast<uint64_t>(self));
     }
@@ -9311,74 +9198,7 @@ void BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear(BSTArray_nsHU
 }   // namespace ns_BSTArray_nsHUDTypes_ObjectiveData_BSTArrayHeapAllocator_Clear
 
 // @f4 0x140a700f0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear {
-struct QueueElem {
-    uint64_t payload[5];
-};
-
-struct BSTObjectArena_Page {
-    QueueElem cBuffer[32];
-    BSTObjectArena_Page* pNext;
-};
-
-struct BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32 {
-    BSTObjectArena_Page* pHead;
-    BSTObjectArena_Page** ppTail;
-    BSTObjectArena_Page* pCurr;
-    BSTObjectArena_Page* pAvail;
-    QueueElem* pCurrAddPos;
-    QueueElem* pCurrHeadPos;
-    uint32_t Size;
-
-    void ReleaseHeadPage(bool freeMem);
-};
-
-extern void BSTObjectArenaHeapAlloc_Deallocate(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* queue, BSTObjectArena_Page* page);
-
-inline void BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32::ReleaseHeadPage(bool freeMem) {
-    BSTObjectArena_Page* next = pHead->pNext;
-    if (pHead == pCurr) {
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        ppTail = &pHead;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (freeMem) {
-        BSTObjectArenaHeapAlloc_Deallocate(this, pHead);
-    } else {
-        pHead->pNext = pAvail;
-        pAvail = pHead;
-    }
-    pHead = next;
-}
-
-// src: reasoned name (clear POD paged queue entries and optionally release page pool)
-void ClearPagedQueue(BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32* q, bool abFreeMemory) {
-    while (q->Size != 0) {
-        ++q->pCurrHeadPos;
-        if (q->pCurrHeadPos >= q->pHead->cBuffer + 32) {
-            q->ReleaseHeadPage(abFreeMemory);
-        }
-        --q->Size;
-    }
-    while (q->pHead != 0) {
-        q->ReleaseHeadPage(abFreeMemory);
-    }
-    q->pCurr = 0;
-    q->pCurrAddPos = 0;
-    q->pCurrHeadPos = 0;
-    q->ppTail = &q->pHead;
-    if (abFreeMemory) {
-        while (q->pAvail != 0) {
-            BSTObjectArena_Page* pnext = q->pAvail->pNext;
-            BSTObjectArenaHeapAlloc_Deallocate(q, q->pAvail);
-            q->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_Clear
+template void BSTObjectArena<ExperienceModelData, BSTObjectArenaHeapAlloc, 32>::Clear(bool);
 
 // @f4 0x140a70220  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ExperienceModelData_BSTObjectArenaHeapAlloc_32_ClearFront {
@@ -9443,8 +9263,7 @@ void BSFixedStringCS_dtor(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTOptional_HUDNotificationDisplayData_ClearValue(layout::BSTOptional_HUDNotificationDisplayData* self)
 {
-    uint8_t value1 = self->hasValue;
-    if (value1 != 0) {
+    if (self->hasValue != 0) {
         BSFixedStringCS_dtor((reinterpret_cast<char*>(self) + 0x8));
         BSFixedStringCS_dtor(reinterpret_cast<char*>(self));
         self->hasValue = false;
@@ -11121,14 +10940,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class ExperienceMeterDisplayEvent;
 class BSTEventSource_ExperienceMeterDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExperienceMeterDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const ExperienceMeterDisplayEvent* event, BSTEventSource_ExperienceMeterDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11141,12 +10960,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExperienceMeterDisplayEvent_Notify(const ExperienceMeterDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExperienceMeterDisplayEvent::BSTEventSource_ExperienceMeterDisplayEvent_Notify(const ExperienceMeterDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11263,14 +11082,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDNotificationDisplayEvent;
 class BSTEventSource_HUDNotificationDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDNotificationDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDNotificationDisplayEvent* event, BSTEventSource_HUDNotificationDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11283,12 +11102,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDNotificationDisplayEvent_Notify(const HUDNotificationDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDNotificationDisplayEvent::BSTEventSource_HUDNotificationDisplayEvent_Notify(const HUDNotificationDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -11405,14 +11224,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class HUDObjectiveDisplayEvent;
 class BSTEventSource_HUDObjectiveDisplayEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HUDObjectiveDisplayEvent* source) = 0;
+    virtual int ProcessEvent(const HUDObjectiveDisplayEvent* event, BSTEventSource_HUDObjectiveDisplayEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -11425,12 +11244,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_HUDObjectiveDisplayEvent_Notify(const HUDObjectiveDisplayEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HUDObjectiveDisplayEvent::BSTEventSource_HUDObjectiveDisplayEvent_Notify(const HUDObjectiveDisplayEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

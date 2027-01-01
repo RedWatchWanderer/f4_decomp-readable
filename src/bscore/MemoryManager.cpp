@@ -433,7 +433,7 @@ namespace ns_MemoryManager_CleanPools {
 struct Part;
 void BSSmallBlockAllocator_RequestDecommit(Part* part);
 
-// An object with an optional part at +0x430.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct MemoryManager {
     char unknown000[0x430];
     Part* pSmallBlockAllocator;
@@ -541,22 +541,22 @@ public:
 
 uint8_t MemoryManager_GetHeapStats(uint64_t self, uint64_t auiIndex, uint64_t abFullBlockInfo, uint64_t apStats)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x2);
-    if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-        if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
+    const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
+    if (!(static_cast<uint32_t>(auiIndex) >= static_cast<uint32_t>(numHeaps))) {
+        const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
+        if (physicalHeaps != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(value1))) * 8));
-        if (!(value4 == 0)) {
+    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiIndex) - static_cast<uint32_t>(numHeaps))) * 8));
+        if (value4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
@@ -642,22 +642,22 @@ public:
 
 uint8_t MemoryManager_GetDefaultHeapStats(uint64_t self, uint64_t auiDefaultHeapIndex, uint64_t abFullBlockInfo, uint64_t apStats)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x2);
-    if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(value1))) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
-        if (!(value3 == 0)) {
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
-            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value3)->GetHeapStats(apStats);
+    const uint16_t numHeaps = *reinterpret_cast<const uint16_t*>(self + 0x2);
+    if (!(static_cast<uint32_t>(auiDefaultHeapIndex) >= static_cast<uint32_t>(numHeaps))) {
+        const uint64_t heaps = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(heaps + (static_cast<uint64_t>(static_cast<uint32_t>(auiDefaultHeapIndex)) * 8));
+        if (physicalHeaps != 0) {
+            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps);
+            const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(physicalHeaps)->GetHeapStats(apStats);
             return 1;
         }
         return 0;
     }
-    const uint16_t value2 = *reinterpret_cast<const uint16_t*>(self + 0x4);
-    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1)) >= static_cast<uint32_t>(value2))) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x418);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(value1))) * 8));
-        if (!(value4 == 0)) {
+    const uint16_t heaps = *reinterpret_cast<const uint16_t*>(self + 0x4);
+    if (!((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps)) >= static_cast<uint32_t>(heaps))) {
+        const uint64_t physicalHeaps = *reinterpret_cast<const uint64_t*>(self + 0x418);
+        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(physicalHeaps + (static_cast<uint64_t>((static_cast<uint32_t>(auiDefaultHeapIndex) - static_cast<uint32_t>(numHeaps))) * 8));
+        if (value4 != 0) {
             const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4);
             const uint64_t callResult1 = reinterpret_cast<IMemoryHeap*>(value4)->GetHeapStats(apStats);
             return 1;
@@ -1069,8 +1069,7 @@ unsigned __int64 BSSmallBlockAllocator_ctor(void*);
 void MemoryManager::CreatePoolStore()
 {
 	unsigned __int64 r0 = BSSmallBlockAllocator_ctor(cpoolStoreBuffer);
-	unsigned __int64 v0 = r0;
-	u430 = v0;
+	u430 = r0;
 }
 }   // namespace ns_MemoryManager_CreatePoolStore
 
@@ -1831,14 +1830,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace MemoryManagement {
+class PMPEvent;
+}
 class BSTEventSource_MemoryManagement_PMPEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
+    virtual int ProcessEvent(const MemoryManagement::PMPEvent* event, BSTEventSource_MemoryManagement_PMPEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -1851,12 +1852,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_MemoryManagement_PMPEvent::BSTEventSource_MemoryManagement_PMPEvent_Notify(const MemoryManagement::PMPEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2000,7 +2001,7 @@ template void BSTEventSource<MemoryManagement::PMPEvent>::UnregisterSink(BSTEven
 
 // @f4 0x142bfd390
 namespace ns_atexit_BSTSingletonImplicit_instance_MemoryManagement {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MemoryManagement::PMPEventSource>::QInstance::instance'
 
 extern char BSTSingletonImplicit_MemoryManagement_PMPEventSource_QInstance_instance;
 void BSTEventSource_MemoryManagement_PMPEvent_dtor(void *object);

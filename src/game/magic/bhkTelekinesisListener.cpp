@@ -69,14 +69,11 @@ __int64 bhkNPCollisionObject_AccessWorld();
 
 void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
 {
-    __int64 accessWorld;
-    __int64 value3;
     __int64 value4;
     unsigned int value5;
-    __int64 value6;
     __int64 value7;
-    accessWorld = bhkNPCollisionObject_AccessWorld();
-    value3 = accessWorld;
+    __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
+    __int64 value3 = accessWorld;
     if (accessWorld != 0) {
         value4 = accessWorld;
         value5 = 1;
@@ -88,11 +85,10 @@ void bhkTelekinesisListener_SubscribeForContacts(__int64 apColObj)
         }
         hkSignal2_subscribe_hknpEventHandlerInput_hknpEvent(hknpWorld_getEventSignal_hknpBodyId(value3, hknpEventType::CONTACT_IMPULSE, (unsigned int)*(int*)bhkNPCollisionObject_GetBodyId(apColObj, (__int64)&value7)), (__int64)bhkTelekinesisListener_onContactImpulseEvent_address, (__int64)"bhkTelekinesisListener");
         if (value4 != 0) {
-            value6 = value4;
             if (value5 == 0) {
-                hknpBSWorld_unmarkForRead(value6);
+                hknpBSWorld_unmarkForRead(value4);
             } else {
-                hknpBSWorld_unmarkForWrite(value6);
+                hknpBSWorld_unmarkForWrite(value4);
             }
         }
     }
@@ -533,7 +529,7 @@ void init_bhkConvert_vHk2BSScaleSC_bhkTelekinesisListener()
 // @f4 0x142bd4980
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -548,7 +544,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd49e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekinesisListener()
 {
@@ -557,7 +553,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_bhkTelekine
 
 // @f4 0x142bd49f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesisListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekinesisListener()
 {
@@ -566,7 +562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_bhkTelekines
 
 // @f4 0x142bd4a00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_bhkTelekinesisListener()
 {

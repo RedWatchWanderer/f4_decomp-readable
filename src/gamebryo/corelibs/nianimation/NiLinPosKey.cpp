@@ -86,13 +86,13 @@ void NiLinPosKey_Insert();
 
 void NiLinPosKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Equal_address;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_ComputeMaxCurvature_address;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Interpolate;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD1;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_InterpolateD2;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Equal_address;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_FillDerivedVals_address;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiLinPosKey_Insert;
 }
 
 // @f4 0x141c4f250  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:155
@@ -122,7 +122,7 @@ void NiLinPosKey_SaveToStream(void* stream, NiAnimationKey* pkKeys, uint32_t uiN
 
 // @f4 0x141c4f2b0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:43
 namespace ns_NiLinPosKey_Copy {
-// Same code as 0x141d28110 (matched). Original name unknown.
+// Same code as 0x141d28110 (matched). Original: NiLinPosKey::Copy
 
 struct FourU32 {
     uint32_t a;
@@ -154,7 +154,7 @@ void NiLinPosKey::DeleteArray(NiAnimationKey* apArg1)
 
 
 // @f4 0x141c4f5a0  gamebryo/corelibs/nianimation/NiLinPosKey.cpp:36
-// Same code as 0x14104dbb0 (matched). Original name unknown.
+// Same code as 0x14104dbb0 (matched). Original: NiLinPosKey::ComputeMaxCurvature
 float NiLinPosKey_ComputeMaxCurvature()
 {
     return 0.0f;
@@ -265,18 +265,17 @@ void* NiLinPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141c4f750  gamebryo/corelibs/nianimation/NiLinPosKey.inl:28
 namespace ns_NiLinPosKey_Equal {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: NiLinPosKey::Equal
 void NiPosKey_Equal();
 
 void NiLinPosKey_Equal(void)
 {
     NiPosKey_Equal();
-    return;
 }
 }   // namespace ns_NiLinPosKey_Equal
 
 // @f4 0x141c4f760  gamebryo/corelibs/nianimation/NiLinPosKey.inl:34
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiLinPosKey::FillDerivedVals
 
 void NiLinPosKey_FillDerivedVals()
 {

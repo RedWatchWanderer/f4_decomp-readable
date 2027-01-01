@@ -244,9 +244,8 @@ void BSInputEnableManager_AllocateNewLayerImpl(void*, void*, void*);
 void BSInputEnableManager_AllocateNewLayer(BSInputEnableManager* apArg1, void* arpNewLayer, void* asDebugName)
 {
     StackObj20 tmp;
-    void* tmp2;
     int value = etMemContextS;
-    tmp2 = &asDebugName;
+    void* tmp2 = &asDebugName;
     (&tmp.m0)[0] = BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable;
     (&tmp.m8)[0] = &tmp2;
     etMemContextS = 0x56;
@@ -1218,9 +1217,9 @@ void BSInputEnableManager::BSInputEnableManager_UpdateCachedResults()
 {
 	combined.low = 0xFFFFFFFF;
 	combined.high = 0xFFFFFFFF;
-	for (uint32_t i = 0; i < kLayers_iSize; ++i) {
-		if (kLayerWrappers_pBuffer[i]->uiRefCount > 1) {
-			combined &= kLayers_pBuffer[i];
+	for (uint32_t uicurLayer = 0; uicurLayer < kLayers_iSize; ++uicurLayer) {
+		if (kLayerWrappers_pBuffer[uicurLayer]->uiRefCount > 1) {
+			combined &= kLayers_pBuffer[uicurLayer];
 		}
 	}
 }
@@ -1299,12 +1298,12 @@ uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t self, uint64_t akLoadBuff
 {
     uint32_t outputValue1;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
-    if (!(static_cast<uint32_t>(callResult1) != 0)) {
+    if (static_cast<uint32_t>(callResult1) == 0) {
         const uint32_t value3 = outputValue1;
         *reinterpret_cast<uint32_t*>(self) = value3;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(akLoadBuffer);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
-        if (!(static_cast<uint32_t>(callResult2) != 0)) {
+        if (static_cast<uint32_t>(callResult2) == 0) {
             const uint32_t value7 = outputValue1;
             *reinterpret_cast<uint32_t*>(self + 0x4) = value7;
             return 1;
@@ -1454,7 +1453,7 @@ bool BSInputEnableManager_lambda_614d467d_operator_call(Object* apArg1)
 {
     if (apArg1->auiLayerID->m0 < apArg1->__this->kLayerWrappers_iSize)
     {
-        Object4* sub = (Object4*)((uint8_t*)apArg1->__this->kLayerWrappers_pBuffer + ((unsigned __int64)(unsigned int)apArg1->auiLayerID->m0) * 8);
+        Object4* sub = (Object4*)((uint8_t*)apArg1->__this->kLayerWrappers_pBuffer + ((unsigned __int64)apArg1->auiLayerID->m0) * 8);
         bool value11 = (sub->m0->m4 <= 1);
         if (sub->m0 != apArg1->arpNewLayer->pPtr)
         {
@@ -2759,14 +2758,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class InputEnableLayerDestroyedEvent;
 class BSTEventSource_InputEnableLayerDestroyedEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_InputEnableLayerDestroyedEvent* source) = 0;
+    virtual int ProcessEvent(const InputEnableLayerDestroyedEvent* event, BSTEventSource_InputEnableLayerDestroyedEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2779,12 +2778,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const InputEnableLayerDestroyedEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_InputEnableLayerDestroyedEvent::BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_InputEnableLayerDestroyedEvent::BSTEventSource_InputEnableLayerDestroyedEvent_Notify(const InputEnableLayerDestroyedEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -2901,14 +2900,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class OtherEventEnabledEvent;
 class BSTEventSource_OtherEventEnabledEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_OtherEventEnabledEvent* source) = 0;
+    virtual int ProcessEvent(const OtherEventEnabledEvent* event, BSTEventSource_OtherEventEnabledEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -2921,12 +2920,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_OtherEventEnabledEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_OtherEventEnabledEvent_Notify(const OtherEventEnabledEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_OtherEventEnabledEvent::BSTEventSource_OtherEventEnabledEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_OtherEventEnabledEvent::BSTEventSource_OtherEventEnabledEvent_Notify(const OtherEventEnabledEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3043,14 +3042,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class UserEventEnabledEvent;
 class BSTEventSource_UserEventEnabledEvent;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_UserEventEnabledEvent* source) = 0;
+    virtual int ProcessEvent(const UserEventEnabledEvent* event, BSTEventSource_UserEventEnabledEvent* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -3063,12 +3062,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_UserEventEnabledEvent_Notify(const UnknownEvent* event);
+    void BSTEventSource_UserEventEnabledEvent_Notify(const UserEventEnabledEvent* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_UserEventEnabledEvent::BSTEventSource_UserEventEnabledEvent_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_UserEventEnabledEvent::BSTEventSource_UserEventEnabledEvent_Notify(const UserEventEnabledEvent* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -3331,7 +3330,7 @@ template void BSTEventSource<OtherEventEnabledEvent>::UnregisterSink(BSTEventSin
 template void BSTEventSource<UserEventEnabledEvent>::UnregisterSink(BSTEventSink<UserEventEnabledEvent>*);
 
 // @f4 0x142bfd410
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '<lambda>::operator()::sUnknownFlagC'
 
 extern char sUnknownFlagC_BSInputEnableManager;
 void BSFixedString_dtor(void *object);

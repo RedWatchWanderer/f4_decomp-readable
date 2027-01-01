@@ -647,21 +647,21 @@ void BSSoundHandle_Release(void*, unsigned char);
 void BSTempEffectParticle::StopSounds()
 {
 	unsigned char kf02 = BSSoundHandle_IsValid(&Sound1);
-	if ((unsigned char)kf02)
+	if (kf02)
 	{
 	BSSoundHandle_Stop(&Sound1);
 	unsigned char kf03 = BSSoundHandle_IsValid(&Sound1);
-	if ((unsigned char)kf03)
+	if (kf03)
 	{
 	BSSoundHandle_Release(&Sound1, 1);
 	}
 	}
 	unsigned char kf82 = BSSoundHandle_IsValid(&Sound2);
-	if ((unsigned char)kf82)
+	if (kf82)
 	{
 	BSSoundHandle_Stop(&Sound2);
 	unsigned char kf83 = BSSoundHandle_IsValid(&Sound2);
-	if ((unsigned char)kf83)
+	if (kf83)
 	{
 	BSSoundHandle_Release(&Sound2, 1);
 	}
@@ -671,7 +671,7 @@ void BSTempEffectParticle::StopSounds()
 
 // @f4 0x140734e10  shared/tempeffects/BSTempEffectParticle.cpp:356
 class ParticleEffectNode;
-struct ParticleSystem;
+struct NiNode;
 struct ParticleEffectRegistry;
 
 class ParticleEffectParent {
@@ -746,7 +746,7 @@ public:
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual ParticleSystem* IsNode();
+    virtual NiNode* IsNode();
 
     char base[0x20];
     ParticleEffectParent* m_pkParent;
@@ -759,7 +759,7 @@ struct TempParticleEffect {
 
 extern ParticleEffectRegistry* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 extern void BSPrecomputedVisibility_MultiCellVisibilityData_UnregisterDynamicObject(ParticleEffectRegistry*, ParticleEffectNode*);
-extern void TESObjectREFR_RemoveMasterParticleAddonNodes(ParticleSystem*);
+extern void TESObjectREFR_RemoveMasterParticleAddonNodes(NiNode*);
 
 void BSTempEffectParticle_Detach(TempParticleEffect* effect)
 {
@@ -770,7 +770,7 @@ void BSTempEffectParticle_Detach(TempParticleEffect* effect)
     if (effect->spParticleObject->m_pkParent)
         effect->spParticleObject->m_pkParent->DetachChild(effect->spParticleObject);
 
-    ParticleSystem* pnode = effect->spParticleObject->IsNode();
+    NiNode* pnode = effect->spParticleObject->IsNode();
     if (pnode)
         TESObjectREFR_RemoveMasterParticleAddonNodes(pnode);
 }
@@ -1480,7 +1480,7 @@ void CloneFromModelHandle(NiPointer_NiAVObject* arspResult, BSResource_RHandleTy
             cloneProcess.setTable.m_kProcessMap_uiFree = 0;
             cloneProcess.setTable.m_kProcessMap_uiLastFree = 0;
             cloneProcess.setTable.m_kProcessMap_pTable = 0;
-            cloneProcess.setTable.m_cAppendChar = (*(uint8_t*)(str_A0x6f4c581a + 0x10));
+            cloneProcess.setTable.m_cAppendChar = (*(str_A0x6f4c581a + 0x10));
             cloneProcess.Scale_z = 1.0f;
             cloneProcess.Scale_y = 1.0f;
             cloneProcess.Scale_x = 1.0f;
@@ -2294,13 +2294,11 @@ void IOTask_ctor(uint64_t, uint64_t, uint8_t);
 uint64_t * BGSParticleObjectCloneTask_ctor(uint64_t *self,uint64_t *arHandle,uint32_t auiFlags)
 
 {
-  uint64_t value1;
-
   IOTask_ctor((uint64_t)(self),(uint64_t)(1),(uint8_t)(1));
   *self = (uint64_t)BGSParticleObjectCloneTask_vftable;
-  value1 = *arHandle;
+  uint64_t oldEntry = *arHandle;
   *arHandle = 0;
-  self[8] = value1;
+  self[8] = oldEntry;
   *(uint32_t *)(self + 9) = auiFlags;
   self[10] = 0;
   *(uint32_t *)(self + 0xb) = 0;
@@ -2526,7 +2524,7 @@ float NiTimeController_GetEndKeyTime(NiTimeController* fields)
 }
 
 // @f4 0x140736cb0  gamebryo/corelibs/niparticle/NiPSysGravityModifier.inl:16
-struct UnkObject {
+struct NiPSysGravityModifier {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_kName;
@@ -2536,7 +2534,7 @@ struct UnkObject {
     void* m_pkGravityObj;
 };
 
-void* NiPSysGravityModifier_GetGravityObj(UnkObject* self) {
+void* NiPSysGravityModifier_GetGravityObj(NiPSysGravityModifier* self) {
     return self->m_pkGravityObj;
 }
 
@@ -2775,7 +2773,6 @@ void BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet();
 void BSTHashMapBase_SetAt_BSTBTreePolicy(void)
 {
     BSTBTreePolicy_SetAtImpl_NiAVObject_BSTScrapSet();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_SetAt_BSTBTreePolicy
 

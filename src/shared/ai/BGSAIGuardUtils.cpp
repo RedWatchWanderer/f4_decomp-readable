@@ -517,7 +517,7 @@ extern "C" void* PackageTarget_GetTargKeyword(PackageTarget*) throw();
 
 bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
 {
-    bool bResult = true;
+    bool bsuspicious = true;
     Actor* pActorLocal = rActor;
     TESQuest* pQuestLocal = pQuest;
     PackageTarget* apSuspiciousOf = pSuspiciousOf;
@@ -536,31 +536,31 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                     apSuspiciousOf->GetRef(targContext), sprefSuspicious);
                 TESObjectREFR* pSuspicious = sprefSuspicious;
-                bResult = (apSuspect == pSuspicious) || (pSuspicious == 0);
+                bsuspicious = (apSuspect == pSuspicious) || (pSuspicious == 0);
             }
             break;
 
         case PACK_TARG_TYPE_OBJECT:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(apSuspiciousOf), *apSuspect);
+            bsuspicious = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(apSuspiciousOf), *apSuspect);
             break;
 
         case PTT_TYPE:
             break;
 
         case PTT_INTERRUPT_DATA:
-            bResult = false;
+            bsuspicious = false;
             break;
 
         case PTT_KEYWORD:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(apSuspiciousOf), *apSuspect);
+            bsuspicious = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(apSuspiciousOf), *apSuspect);
             break;
 
         default:
-            bResult = false;
+            bsuspicious = false;
             break;
         }
     }
-    return bResult;
+    return bsuspicious;
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_CheckSuspicions
 
@@ -592,7 +592,7 @@ int BGSAIGuardUtils_lambda_9ffb68e8_operator_call(Target** slot)
 
 // @f4 0x1406a27a0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -603,7 +603,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int BGSAIGuardUtils_lambda_6e249cc3_operator_call(void* self, Closable21e* apAlias)
+int BGSAIGuardUtils_lambda_6e249cc3_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1010,7 +1010,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSAIGuardUtils()
 // @f4 0x142bb8160
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1024,7 +1024,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bb81c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardUtils()
 {
@@ -1032,7 +1032,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSAIGuardU
 
 // @f4 0x142bb81d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUtils()
 {
@@ -1041,7 +1041,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSAIGuardUt
 
 // @f4 0x142bb81e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils()
 {
@@ -1050,7 +1050,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSAIGuardUtils()
 
 // @f4 0x142bb81f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSAIGuardUtils()
 {

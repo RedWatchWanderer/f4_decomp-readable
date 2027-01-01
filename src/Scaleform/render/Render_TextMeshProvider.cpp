@@ -449,7 +449,6 @@ void Scaleform_ArrayDataBase_dtor_TextMeshEntry();
 void Scaleform_ArrayBase_dtor_TextMeshEntry(void)
 {
     Scaleform_ArrayDataBase_dtor_TextMeshEntry();
-    return;
 }
 
 // @f4 0x1424697f0
@@ -848,11 +847,11 @@ uint64_t Scaleform_Render_Fence_Release(layout::Render_Fence*);
 layout::Ptr_Fence* Scaleform_Ptr_Scaleform_Render_Fence_operator_assign_Render_TextMeshProvider(layout::Ptr_Fence* self, layout::Ptr_Fence* src)
 {
     layout::Render_Fence* value101 = src->pObject;
-    if (!(value101 == 0)) {
+    if (value101 != 0) {
         value101->RefCount = (value101->RefCount + 1);
     }
     layout::Render_Fence* value281 = self->pObject;
-    if (!(value281 == 0)) {
+    if (value281 != 0) {
         Scaleform_Render_Fence_Release(value281);
     }
     layout::Render_Fence* value411 = src->pObject;
@@ -917,10 +916,10 @@ uint64_t Scaleform_RefCountNTSImpl_Release(uint64_t);
 uint64_t Scaleform_Render_TextMeshEntry_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-    if (!(value131 == 0)) {
+    if (value131 != 0) {
         Scaleform_RefCountNTSImpl_Release(value131);
     }
-    if (!((static_cast<uint8_t>(arg2) & 1) == 0)) {
+    if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);
     }
     return arg1;
@@ -1028,10 +1027,10 @@ struct TextMeshProvider { char pad00[0x18]; layout::Render_GlyphCache* pCache; u
 
 void Scaleform_Render_TextMeshProvider_AddToInUseList(TextMeshProvider* self)
 {
-    const uint32_t value1 = self->Flags;
-    if (!((static_cast<uint8_t>(value1) & 6) != 0)) {
+    const uint32_t flags = self->Flags;
+    if ((static_cast<uint8_t>(flags) & 6) == 0) {
         layout::Render_GlyphCache* value2 = self->pCache;
-        self->Flags = (value1 | 2);
+        self->Flags = (flags | 2);
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(&value2->TextInUse);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x8) = value4;
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x10) = reinterpret_cast<uint64_t>(value2) + 0x1238;
@@ -2615,7 +2614,6 @@ void Scaleform_Render_TextMeshProvider_Clear();
 void Scaleform_Render_TextMeshProvider_OnEvictSlots(void)
 {
     Scaleform_Render_TextMeshProvider_Clear();
-    return;
 }
 }   // namespace ns_Scaleform_Render_TextMeshProvider_OnEvictSlots
 
@@ -3600,12 +3598,11 @@ uint64_t Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(u
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    const uint64_t oldSize = self->Size;
+    if (!(newSize >= oldSize)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        const uint64_t callResult1 = Scaleform_ConstructorMov_Scaleform_Render_TextMeshLayer_DestructArray(((newSize << 6) + value2), (oldSize - newSize));
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -3613,14 +3610,12 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer(Scaleform_ArrayData
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TextMeshLayer(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;
     }
     self->Size = newSize;
-    return;
 }
 }   // namespace ns_Scaleform_ArrayDataBase_ResizeNoConstruct_TextMeshLayer
 
@@ -3645,19 +3640,16 @@ extern void Scaleform_Render_GlyphQueue_UnpinSlot(uint64_t, uint64_t);
 
 void Scaleform_Render_TextMeshProvider_UnpinSlots(int64_t self)
 {
-  int64_t latestFence;
-
-  latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
+  int64_t latestFence = Scaleform_Render_TextMeshProvider_GetLatestFence();
   if (latestFence != 0) {
-    *(short *)(latestFence + 8) = *(short *)(latestFence + 8) + 1;
+    ++*(short *)(latestFence + 8);
   }
   for (uint64_t index = 0; index < *(uint64_t *)(self + 0x30); ++index) {
-    Scaleform_Render_GlyphQueue_UnpinSlot((uint64_t)(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18)), (uint64_t)(latestFence));
+    Scaleform_Render_GlyphQueue_UnpinSlot(*(uint64_t *)(*(int64_t *)(*(int64_t *)(self + 0x28) + index * 8) + 0x18), (uint64_t)(latestFence));
   }
   if (latestFence != 0) {
     Scaleform_Render_Fence_Release((uint64_t)(latestFence));
   }
-  return;
 }
 
 // @f4 0x14246d790  Scaleform/render/Render_TextMeshProvider.cpp:1372
@@ -5190,14 +5182,14 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
+void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
     if (nb >= table->MaxPages) {
         if (table->Pages != 0) {
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -5205,8 +5197,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0xc00);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
-    return slot;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry
 
@@ -5225,14 +5216,14 @@ extern "C" void* Scaleform_Render_LinearHeap_Alloc(void* allocator, unsigned lon
 extern "C" void* memcpy_2(void* dst, const void* src, unsigned long long size);
 
 // src: reasoned name
-void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
+void ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
 {
     if (nb >= table->MaxPages) {
         if (table->Pages != 0) {
             void** grown = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, table->MaxPages * 16);
             memcpy_2(grown, table->Pages, table->NumPages * 8);
             table->Pages = grown;
-            table->MaxPages = table->MaxPages + table->MaxPages;
+            table->MaxPages += table->MaxPages;
         } else {
             table->MaxPages = 0x4;
             table->Pages = (void**)Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x20);
@@ -5240,8 +5231,7 @@ void* ReserveSlot(Scaleform_Render_ArrayPaged* table, unsigned long long nb)
     }
     void* slot = Scaleform_Render_LinearHeap_Alloc(table->pHeap, 0x180);
     table->Pages[nb] = slot;
-    table->NumPages = table->NumPages + 1;
-    return slot;
+    ++    table->NumPages;
 }
 }   // namespace ns_Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshLayer
 
@@ -5379,7 +5369,7 @@ struct Scaleform_Render_ArrayPaged {
     TmpTextMeshEntry** Pages;
 };
 
-void* Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table, uint64_t index);
+void Scaleform_Render_ArrayPaged_allocPage_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table, uint64_t index);
 
 void* Scaleform_Render_ArrayPaged_dataPtr_TmpTextMeshEntry(Scaleform_Render_ArrayPaged* table)
 {
@@ -5504,7 +5494,7 @@ void init_Scaleform_Render_ImageGlyphVertex_Format()
 // @f4 0x142b38070  Scaleform/kernel/SF_RefCount.h:402
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -5515,7 +5505,7 @@ void InitIdentityMatrix()
 
 // @f4 0x142c01c00
 namespace ns_atexit_Scaleform_Render_ImageGlyphVertex_Format {
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::ImageGlyphVertex::Format'
 
 extern void* Scaleform_Render_ImageGlyphVertex_Format_pSysFormat_pObject;
 

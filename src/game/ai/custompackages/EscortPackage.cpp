@@ -181,8 +181,8 @@ void EscortActorPackageData::EscortActorPackageData_dtor()
 
 // @f4 0x140f53480  game/ai/custompackages/EscortPackage.cpp:104
 namespace ns_EscortActorPackageData_Init {
-struct SourceForm;
-void* TESPackage_GetEscortPackageData(SourceForm* source);
+struct TESPackage;
+void* TESPackage_GetEscortPackageData(TESPackage* source);
 
 struct BSPointerHandle_Actor {
     __forceinline BSPointerHandle_Actor(const uint32_t& value) : iBits(value) {}
@@ -191,15 +191,15 @@ struct BSPointerHandle_Actor {
 };
 
 struct LinkData {
-    __forceinline LinkData(const uint32_t& id, SourceForm* source) : hActor(id), pPackage(source) {}
+    __forceinline LinkData(const uint32_t& id, TESPackage* source) : hActor(id), pPackage(source) {}
 
     BSPointerHandle_Actor hActor;
-    SourceForm* pPackage;
+    TESPackage* pPackage;
 };
 
 class TESEscortPackageData;
 struct EscortActorPackageData {
-    void EscortActorPackageData_Init(const uint32_t& id, SourceForm* source);
+    void EscortActorPackageData_Init(const uint32_t& id, TESPackage* source);
 
     uint64_t unk00;
     LinkData data;
@@ -207,7 +207,7 @@ struct EscortActorPackageData {
 };
 
 // Initialises the link and resolves its source.
-void EscortActorPackageData::EscortActorPackageData_Init(const uint32_t& ahActor, SourceForm* apPackage) {
+void EscortActorPackageData::EscortActorPackageData_Init(const uint32_t& ahActor, TESPackage* apPackage) {
     data.LinkData::LinkData(ahActor, apPackage);
     pPackageData = TESPackage_GetEscortPackageData(apPackage);
 }
@@ -306,7 +306,7 @@ void EscortActorPackageData_SaveGame(Object* apThis, unsigned __int64 apSaveGame
 
 // @f4 0x140f535a0  game/ai/custompackages/EscortPackage.cpp:146
 namespace ns_EscortActorPackageData_LoadGame {
-class EscortPackageBuffer;
+class BGSLoadFormBuffer;
 
 
 
@@ -317,10 +317,10 @@ struct BSPointerHandle_Actor {
 
 // src: reasoned layout from this function: the load context, the buffer first; the buffer's +0x28 holds the reference
 struct ActorPackageLoadFormBuffer {
-    EscortPackageBuffer* pBuffer;
+    BGSLoadFormBuffer* pBuffer;
 };
 
-void BGSLoadGameBuffer_LoadFormID(EscortPackageBuffer* buffer, uint32_t* formID);                       // reads a form ID
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* buffer, uint32_t* formID);                       // reads a form ID
 void* TESForm_GetFormByNumericID(uint32_t formID);                                                    // TESForm::GetFormByID (modding-community name)
 void* TESPackage_GetEscortPackageData(TESPackage* package);                                                // the package's value kept at +0x18
 Actor* BGSLoadFormData_GetActor(void* value);                                             // the reference the buffer holds
@@ -341,7 +341,7 @@ struct EscortActorPackageData {
 // the buffer holds at +0x08 (the null handle when it has none).
 void EscortActorPackageData_LoadGame(EscortActorPackageData* data, ActorPackageLoadFormBuffer* apCustomLoadGameBuffer)
 {
-    EscortPackageBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
+    BGSLoadFormBuffer* apLoadGameBuffer = apCustomLoadGameBuffer->pBuffer;
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -684,7 +684,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Esc
 }   // namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_EscortPackage
 
 // @f4 0x142be6760
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EscortPackage()
 {
@@ -692,7 +692,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_EscortPacka
 
 // @f4 0x142be6770
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EscortPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EscortPackage()
 {
@@ -701,7 +701,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_EscortPackag
 
 // @f4 0x142be6780
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EscortPackage {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_EscortPackage()
 {

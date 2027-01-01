@@ -434,37 +434,37 @@ void NiPathInterpolator::GetLoc(float fTime, unsigned int& uiI1, unsigned int& u
     }
 
     bool bFirstLoop = true;
-    unsigned int first;
+    unsigned int ui1;
     unsigned int ui2 = 0;
-    for (first = m_uiLastPathIdx; first < uiNumPathKeys - 1;)
+    for (ui1 = m_uiLastPathIdx; ui1 < uiNumPathKeys - 1;)
     {
-        if (fTime == keys->GetKeyAt(first, ucSize)->GetTime())
+        if (fTime == keys->GetKeyAt(ui1, ucSize)->GetTime())
         {
-            m_uiLastPathIdx = first;
-            ui2 = first + 1;
+            m_uiLastPathIdx = ui1;
+            ui2 = ui1 + 1;
             break;
         }
-        else if (fTime > keys->GetKeyAt(first, ucSize)->GetTime() &&
-                 fTime < keys->GetKeyAt(first + 1, ucSize)->GetTime())
+        else if (fTime > keys->GetKeyAt(ui1, ucSize)->GetTime() &&
+                 fTime < keys->GetKeyAt(ui1 + 1, ucSize)->GetTime())
         {
-            m_uiLastPathIdx = first;
-            ui2 = first + 1;
+            m_uiLastPathIdx = ui1;
+            ui2 = ui1 + 1;
             break;
         }
 
-        if (first == uiNumPathKeys - 2 && bFirstLoop)
+        if (ui1 == uiNumPathKeys - 2 && bFirstLoop)
         {
-            first = 0;
+            ui1 = 0;
             bFirstLoop = false;
             continue;
         }
 
-        first++;
+        ui1++;
     }
 
-    fNormTime = (fTime - keys->GetKeyAt(first, ucSize)->GetTime()) /
-                (keys->GetKeyAt(ui2, ucSize)->GetTime() - keys->GetKeyAt(first, ucSize)->GetTime());
-    uiI1 = first;
+    fNormTime = (fTime - keys->GetKeyAt(ui1, ucSize)->GetTime()) /
+                (keys->GetKeyAt(ui2, ucSize)->GetTime() - keys->GetKeyAt(ui1, ucSize)->GetTime());
+    uiI1 = ui1;
     uiI2 = ui2;
 }
 }   // namespace ns_NiPathInterpolator_GetLoc
@@ -494,22 +494,22 @@ extern Interpolator NiAnimationKey_ms_interpd1s_6[];
 float NiPathInterpolator::PathSpeed(uint32_t iI0, uint32_t iI1, float fTime) const
 {
     const uint8_t* samples = 0;
-    uint8_t stride;
+    uint8_t ucSize;
     int32_t ePathType;
     if (m_spPathData)
     {
         ePathType = m_spPathData->m_eType;
-        stride = m_spPathData->m_ucKeySize;
+        ucSize = m_spPathData->m_ucKeySize;
         samples = m_spPathData->m_pkKeys;
     }
     else
     {
         ePathType = NiAnimationKey::NOINTERP;
-        stride = 0;
+        ucSize = 0;
     }
 
     Vector3 deriv;
-    NiAnimationKey_ms_interpd1s_6[ePathType](fTime, samples + iI0 * stride, samples + iI1 * stride, &deriv);
+    NiAnimationKey_ms_interpd1s_6[ePathType](fTime, samples + iI0 * ucSize, samples + iI1 * ucSize, &deriv);
     return sqrtf(deriv.y * deriv.y + deriv.x * deriv.x + deriv.z * deriv.z);
 }
 }   // namespace ns_NiPathInterpolator_PathSpeed

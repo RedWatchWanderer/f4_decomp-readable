@@ -198,23 +198,22 @@ void NiGeometryData_LinkObject(uint64_t self, uint64_t kStream)
 {
     NiObject_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(kStream);
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-    if (value291 == callResult241) {
+    const uint64_t oldAdditionalGeomData = *reinterpret_cast<const uint64_t*>(self + 0x60);
+    if (oldAdditionalGeomData == callResult241) {
         return;
     } else {
-        if (!(callResult241 == 0)) {
+        if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         *reinterpret_cast<uint64_t*>(self + 0x60) = callResult241;
-        if (value291 == 0) {
+        if (oldAdditionalGeomData == 0) {
             return;
         } else {
-            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue561 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldAdditionalGeomData)->value));
             if (atomicValue561 != 0) {
                 return;
             } else {
-                const uint64_t value621 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_41*>(value291)->DeleteThis();
+                reinterpret_cast<DispatchInterface_41*>(oldAdditionalGeomData)->DeleteThis();
                 return;
             }
         }
@@ -301,79 +300,70 @@ void NiGeometryData::SaveBinary(NiStream & kStream)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)&kStream;
-    int64_t *v1;
-    int64_t v2;
-    int64_t v3;
-    uint32_t uiNumberOfNormals;
-    unsigned char bHasVertex;
-    unsigned char bHasNormal;
-    unsigned char bHasColor;
-    uint16_t home_20;
     uint32_t  uiIgnoredGroupID;
 
     ((NiObject *)(self))->NiObject::SaveBinary(*(NiStream *)(a1));
-    v1 = *(int64_t **)(a1 + 0x3a0);
+    int64_t *v1 = *(int64_t **)(a1 + 0x3a0);
     uiIgnoredGroupID = 0;
-    v2 = ((NiBinaryStream *)v1)->DoWrite(&uiIgnoredGroupID, 4);
-    v1[1] = v1[1] + v2;
+    int64_t v2 = ((NiBinaryStream *)v1)->DoWrite(&uiIgnoredGroupID, 4);
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = ((NiBinaryStream *)v1)->DoWrite((const void *)(self + 0x10), 2);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = ((NiBinaryStream *)v1)->DoWrite((const void *)(self + 0x68), 1);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = ((NiBinaryStream *)v1)->DoWrite((const void *)(self + 0x69), 1);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
-    bHasVertex = *(int64_t *)(self + 0x30) != 0;
+    unsigned char bHasVertex = *(int64_t *)(self + 0x30) != 0;
     v2 = ((NiBinaryStream *)v1)->DoWrite(&bHasVertex, 1);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     if ((bHasVertex != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
         v2 = (*(int64_t (**)(int64_t *, uint64_t, uint32_t))(*v1 + 0x30))(v1,*(uint64_t *)(self + 0x30), ((uint32_t)*(uint16_t *)(self + 0x10) + (uint32_t)*(uint16_t *)(self + 0x10) * 2) * 4);
-        v1[1] = v1[1] + v2;
+        v1[1] += v2;
     }
     if (*(int64_t *)(self + 0x48) == 0) {
-        *(uint16_t *)(self + 0x16) = *(uint16_t *)(self + 0x16) & 0xfffe;
+        *(uint16_t *)(self + 0x16) &= 0xfffe;
     }
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = ((NiBinaryStream *)v1)->DoWrite((const void *)(self + 0x16), 2);
-    v1[1] = v1[1] + v2;
-    uiNumberOfNormals = (uint32_t)*(uint16_t *)(self + 0x10);
+    v1[1] += v2;
+    uint32_t uiNumberOfNormals = (uint32_t)*(uint16_t *)(self + 0x10);
     if ((*(uint16_t *)(self + 0x16) & 0xf000) != 0) {
-        uiNumberOfNormals = uiNumberOfNormals * 3;
+        uiNumberOfNormals *= 3;
     }
     v1 = *(int64_t **)(a1 + 0x3a0);
     v2 = ((NiBinaryStream *)v1)->DoWrite((const void *)(self + 0x58), 4);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x3a0);
-    bHasNormal = *(int64_t *)(self + 0x38) != 0;
+    unsigned char bHasNormal = *(int64_t *)(self + 0x38) != 0;
     v2 = ((NiBinaryStream *)v1)->DoWrite(&bHasNormal, 1);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     if ((bHasNormal != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
-        v1[1] += ((NiBinaryStream *)v1)->DoWrite((const void *)(*(uint64_t *)(self + 0x38)), (uint64_t)(uint32_t)(uiNumberOfNormals * 12));
+        v1[1] += ((NiBinaryStream *)v1)->DoWrite((const void *)(*(uint64_t *)(self + 0x38)), (uint64_t)(uiNumberOfNormals * 12));
     }
-    ((NiBound *)((uint8_t *)(self + 0x20)))->SaveBinary(*(NiStream *)(a1));
+    ((NiBound *)(self + 0x20))->SaveBinary(*(NiStream *)(a1));
     v1 = *(int64_t **)(a1 + 0x3a0);
-    bHasColor = *(int64_t *)(self + 0x40) != 0;
+    unsigned char bHasColor = *(int64_t *)(self + 0x40) != 0;
     v2 = ((NiBinaryStream *)v1)->DoWrite(&bHasColor, 1);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     if ((bHasColor != '\0') && (self[0x6a] != (uint8_t)0x0)) {
         NiColorA::SaveBinary(*(NiStream *)(a1), (NiColorA *)(*(uint8_t **)(self + 0x40)), (uint32_t)*(uint16_t *)(self + 0x10));
     }
-    v3 = (*(uint16_t *)(self + 0x16) & 1) * (uint32_t)*(uint16_t *)(self + 0x10);
+    int64_t v3 = (*(uint16_t *)(self + 0x16) & 1) * (uint32_t)*(uint16_t *)(self + 0x10);
     if (((v3 != 0) && (*(int64_t *)(self + 0x48) != 0)) && (self[0x6a] != (uint8_t)0x0)) {
         v1 = *(int64_t **)(a1 + 0x3a0);
         v1[1] += ((NiBinaryStream *)v1)->DoWrite((const void *)(*(uint64_t *)(self + 0x48)), (uint64_t)(uint32_t)(v3 * 8));
     }
     v1 = *(int64_t **)(a1 + 0x3a0);
-    home_20 = *(uint16_t *)(self + 0x14) & 0x7000;
+    uint16_t home_20 = *(uint16_t *)(self + 0x14) & 0x7000;
     v2 = ((NiBinaryStream *)v1)->DoWrite(&home_20, 2);
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     ((NiStream *)a1)->SaveLinkID((const ::NiObject *)(*(uint64_t *)(self + 0x60)));
-    return;
 }
 }   // namespace ns_NiGeometryData_SaveBinary
 
@@ -426,9 +416,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value5 = apArg1->VertexA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value3 = apArg1->VertexA;
+        void* vertex = apArg1->VertexA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value5 = value3;
+        value5 = vertex;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value5, 1);
     apArg1->VertexA = 0;
@@ -444,9 +434,9 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     void* value13 = apArg1->ColorA;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value11 = apArg1->ColorA;
+        void* color = apArg1->ColorA;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value13 = value11;
+        value13 = color;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value13, 1);
     apArg1->ColorA = 0;
@@ -461,10 +451,10 @@ void* NiGeometryData_dtor(NiGeometryData* apArg1)
     (&apArg1->TextureA)[0] = 0;
     if (apArg1->m_spAdditionalGeomData != 0)
     {
-        NiAdditionalGeometryData* value19 = apArg1->m_spAdditionalGeomData;
+        NiAdditionalGeometryData* oldAdditionalGeomData = apArg1->m_spAdditionalGeomData;
         if (_InterlockedDecrement((long*)&apArg1->m_spAdditionalGeomData->m_uiRefCount) == 0)
         {
-            value19->DeleteThis();
+            oldAdditionalGeomData->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -500,7 +490,11 @@ extern "C" void NiGeometryData_CreateVertices(NiGeometryData* self, bool bInitia
 
 // @f4 0x141baee60  gamebryo/corelibs/nimain/NiGeometryData.cpp:161
 namespace ns_NiGeometryData_CreateNormals {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* memset_2(void* dst, int value, uint64_t size);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 class NiPoint3;
 struct NiGeometryData {
@@ -514,22 +508,25 @@ struct NiGeometryData {
 
 extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitialize)
 {
-    uint32_t stride = 1;
+    uint32_t uiFactor = 1;
     if ((self->m_usDataFlags & 0xf000U) != 0) {
-        stride = 3;
+        uiFactor = 3;
     }
     if (self->NormalA == nullptr) {
         uint32_t count = self->m_usVertices;
-        uint32_t size = count * stride;
-        size = size * 3;
-        size = size << 2;
-        self->NormalA = MemoryManager::Instance().Allocate(size, 4, true);
+        uint32_t size = count * uiFactor;
+        size *= 3;
+        size <<= 2;
+        if (MemoryManager_Instance_uiinitFence != 2U) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        self->NormalA = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 4, true);
     }
     if (bInitialize != 0) {
         uint64_t count = self->m_usVertices;
-        uint64_t size = count * stride;
-        size = size * 3;
-        size = size << 2;
+        uint64_t size = count * uiFactor;
+        size *= 3;
+        size <<= 2;
         memset_2(self->NormalA, 0, size);
     }
 }
@@ -935,7 +932,7 @@ struct NiAdditionalGeometryData {
     volatile long m_uiRefCount;
 };
 
-// An object holding a counted pointer at +0x60.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiGeometryData {
     char unknown000[0x60];
     NiAdditionalGeometryData* m_spAdditionalGeomData;
@@ -959,9 +956,6 @@ void NiGeometryData::NiGeometryData_SetAdditionalGeometryData(NiAdditionalGeomet
 
 // @f4 0x141baf590  gamebryo/corelibs/nimain/NiGeometryData.cpp:306
 namespace ns_NiGeometryData_SetData {
-
-
-
 // src: PDB 1.10.155
 template <typename T>
 struct TPtrAllocation {
@@ -1005,7 +999,6 @@ void NiGeometryData::SetData(
     unsigned short usNumTextureSets,
     NiGeometryData::DataFlags eNBTMethod)
 {
-    unsigned short usActiveVertices;
     NiPoint3 *Ptr;
 
     m_usVertices = usVertices;
@@ -1014,8 +1007,8 @@ void NiGeometryData::SetData(
     TextureA = pkTexture;
     NormalA = pkNormal;
     m_usDataFlags &= 0xFFEu;
-    m_usDataFlags |= (unsigned short)eNBTMethod | (usNumTextureSets & 1);
-    usActiveVertices = ((::NiGeometryData *)this)->GetActiveVertexCount();
+    m_usDataFlags |= eNBTMethod | (usNumTextureSets & 1);
+    unsigned short usActiveVertices = ((::NiGeometryData *)this)->GetActiveVertexCount();
     if (usActiveVertices != 0) {
         Ptr = VertexA.Ptr;
         if (Ptr != 0) {
@@ -1210,14 +1203,22 @@ extern "C" Cls* NiGeometryData_AllocateColors_bool(Cls* self, uint32_t auiCount,
 
 // @f4 0x141bafa30  gamebryo/corelibs/nimain/NiGeometryData.cpp:1043
 namespace ns_NiGeometryData_AllocateTextures_bool {
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" char MemoryManager_Instance_cbuffer;
+
 struct Cls {
     void* data;
 };
 
 extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = auiCount * 8;
-    self->data = MemoryManager::Instance().Allocate(size, auiAlign, true);
+    uint32_t uisize = auiCount * 8;
+    if (MemoryManager_Instance_uiinitFence != 2U) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool
@@ -1913,22 +1914,17 @@ void NiPoint2_SaveBinary_uint(int64_t argument1, uint64_t pkValues, uint32_t uiN
 {
     NiBinaryStream* stream = *(NiBinaryStream**)(argument1 + 0x3a0);
     uint64_t written = stream->DoWrite(pkValues, (uint64_t)(uiNumValues * 8));
-    stream->bytesWritten = stream->bytesWritten + written;
+    stream->bytesWritten += written;
 }
 }   // namespace ns_NiPoint2_SaveBinary_uint
 
 // @f4 0x141bb0820  gamebryo/corelibs/nimain/NiPoint3.h:702
 namespace ns_NiPoint3_SaveBinary_uint {
-
 void NiPoint3_SaveBinary_uint(int64_t stream,uint64_t pkValues,uint32_t uiNumValues)
 {
-  int64_t *value1;
-  uint64_t value2;
-
-  value1 = *(int64_t **)(stream + 0x3a0);
-  value2 = ((NiBinaryStream *)value1)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
-  value1[1] = value1[1] + value2;
-  return;
+  int64_t *ostr = *(int64_t **)(stream + 0x3a0);
+  uint64_t value2 = ((NiBinaryStream *)ostr)->DoWrite((const void *)pkValues, (uint64_t)(uiNumValues * 0xc));
+  ostr[1] += value2;
 }
 }   // namespace ns_NiPoint3_SaveBinary_uint
 
@@ -1952,8 +1948,8 @@ struct NiGeometryData
 
 void NiGeometryData::SetNormalBinormalTangentMethod(unsigned short eNBTMethod)
 {
-	m_usDataFlags = m_usDataFlags & 0xfff;
-	m_usDataFlags = m_usDataFlags | (unsigned short)eNBTMethod;
+	m_usDataFlags &= 0xfff;
+	m_usDataFlags |= eNBTMethod;
 }
 }   // namespace ns_NiGeometryData_SetNormalBinormalTangentMethod
 

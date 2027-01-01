@@ -105,7 +105,6 @@ void TESForm_InitializeData();
 void BGSKeyword_InitializeData(void)
 {
     TESForm_InitializeData();
-    return;
 }
 }   // namespace ns_BGSKeyword_InitializeData
 
@@ -407,7 +406,6 @@ void TESFullName_GetFullName_TESForm();
 void BGSKeyword_GetDisplayName(void)
 {
     TESFullName_GetFullName_TESForm();
-    return;
 }
 
 // @f4 0x140568f70  shared/tesforms/character/BGSKeyword.cpp:277
@@ -563,11 +561,11 @@ void BGSKeyword_ClearTypedKeywordArrays()
     uint64_t loopValue1 = reinterpret_cast<uintptr_t>(BGSKeyword_pTypedKeywordsA);
     for (;;) {
         const uint64_t value161 = *reinterpret_cast<const uint64_t*>(loopValue1);
-        if (!(value161 == static_cast<uint64_t>(0))) {
+        if (value161 != static_cast<uint64_t>(0)) {
             *reinterpret_cast<uint32_t*>(loopValue1 + 0x10) = 0;
         }
         loopValue1 = (loopValue1 + 0x18);
-        if (!(loopValue1 != reinterpret_cast<uintptr_t>(BGSLocAlias_Type))) {
+        if (loopValue1 == reinterpret_cast<uintptr_t>(BGSLocAlias_Type)) {
             break;
         }
     }
@@ -625,9 +623,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BGSKeyword_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1405691d0  bscore/BSTScatterTable.h:606
@@ -1235,11 +1233,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*);
+void BSTScatterTableBase_GetAtImpl_BGSAttractionRule(void*, const BGSKeyword* const&, BGSAttractionRule*&);
 
-void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1)
+void BSTHashMapBase_GetAt_BGSAttractionRule(Object* apArg1, const BGSKeyword* const& aKey, BGSAttractionRule*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_BGSAttractionRule(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BGSAttractionRule
 
@@ -1377,10 +1375,10 @@ ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSAttractionRule(ScatterTa
     ScatterTableEntry* presult = nullptr;
     uint32_t freeCount = table->freeCount;
     if (freeCount != 0) {
-        uint32_t mask = table->bucketCount - 1;
+        uint32_t uimask = table->bucketCount - 1;
         uint32_t index = table->freeCursor;
         do {
-            table->freeCursor = (index - 1) & mask;
+            table->freeCursor = (index - 1) & uimask;
             ScatterTableEntry* pentry = &apTable[table->freeCursor];
             index = table->freeCursor;
             if (!pentry->next)
@@ -1754,7 +1752,7 @@ void init_BGSKeyword_pTypedKeywordsA()
         BSTArrayHeapAllocator_ctor(cur);
         BSTArrayBase_ctor((uint8_t*)cur + 0x10);
         cur = (uint8_t*)cur + 0x18;
-        cur2 = cur2 - 1;
+        --cur2;
     } while ((cur2) >= 0);
     atexit_atonexit(atexit_BGSKeyword_pTypedKeywordsA);
 }
@@ -1822,7 +1820,7 @@ extern "C" void atexit_BGSKeyword_pTypedKeywordsA()
 
 // @f4 0x142b6d410
 namespace ns_atexit_KeywordToRuleMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KeywordToRuleMap'
 
 extern char KeywordToRuleMap_at_8;
 void BSTScatterTableBase_dtor_BGSAttractionRule(void *object);

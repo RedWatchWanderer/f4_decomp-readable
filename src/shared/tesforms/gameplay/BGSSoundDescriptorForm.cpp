@@ -497,8 +497,8 @@ namespace ns_BGSSoundDescriptorForm_InitSDM {
 extern uint8_t s_AltsIniter;
 void* MainStatus_RegisterForStageEvents(void*);
 
-void* BGSSoundDescriptorForm_InitSDM(void) {
-    return MainStatus_RegisterForStageEvents(&s_AltsIniter);
+void BGSSoundDescriptorForm_InitSDM(void) {
+    MainStatus_RegisterForStageEvents(&s_AltsIniter);
 }
 }   // namespace ns_BGSSoundDescriptorForm_InitSDM
 
@@ -555,7 +555,7 @@ struct BGSSoundDescriptor {
     virtual bool DoGetIsLoop() = 0;  // vtable +0x48
 };
 
-// An object with an optional part at +0x28.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BGSSoundDescriptorForm {
     char unknown000[0x28];
     BGSSoundDescriptor* pImpl;
@@ -1364,8 +1364,8 @@ struct BGSSoundDescriptor {
 
 bool BGSSoundDescriptor_GetIsLoop(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetIsLoop();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetIsLoop();
 }
 }   // namespace ns_BGSSoundDescriptor_GetIsLoop
 
@@ -1386,8 +1386,8 @@ struct BGSSoundDescriptor {
 
 float BGSSoundDescriptor_GetMaxAudibleDistance(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetMaxAudibleDistance();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetMaxAudibleDistance();
 }
 }   // namespace ns_BGSSoundDescriptor_GetMaxAudibleDistance
 
@@ -1404,8 +1404,8 @@ struct BSISoundDescriptor {
 
 bool BSISoundDescriptor_GetMultiResolves(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BSISoundDescriptor*)((__int64)(self)))->DoGetMultiResolves();
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundDescriptor*)(self))->DoGetMultiResolves();
 }
 }   // namespace ns_BSISoundDescriptor_GetMultiResolves
 
@@ -1467,8 +1467,8 @@ struct BGSSoundDescriptor {
 
 const unsigned int BGSSoundDescriptor_GetType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((BGSSoundDescriptor*)((__int64)(self)))->DoGetType();
+    (*(__int64*)((char*)(self)));
+    return ((BGSSoundDescriptor*)(self))->DoGetType();
 }
 }   // namespace ns_BGSSoundDescriptor_GetType
 
@@ -1491,9 +1491,8 @@ struct BGSSoundDescriptor {
 
 void BGSSoundDescriptor_HasChildForm(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BGSSoundDescriptor*)((__int64)(self)))->DoHasChildForm();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((BGSSoundDescriptor*)(self))->DoHasChildForm();
 }
 }   // namespace ns_BGSSoundDescriptor_HasChildForm
 
@@ -1719,14 +1718,14 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object s_AltsIniter is statically initialised with the `anonymous namespace'::AlternatesInitializer vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::AlternatesInitializer object.
-int RegisterExitDestructor_AlternatesInitializer()
+void RegisterExitDestructor_AlternatesInitializer()
 {
-    return atexit_atonexit(atexit_s_AltsIniter);
+    atexit_atonexit(atexit_s_AltsIniter);
 }
 }   // namespace ns_init_s_AltsIniter
 
 // @f4 0x142b6bf70
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::AlternatesA'
 
 extern char AlternatesA_at_8;
 void BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(void *object);
@@ -1735,7 +1734,7 @@ void atexit_AlternatesA() { BSTScatterTableBase_dtor_uint_BSTSetKeyValuePolicy(&
 
 // @f4 0x142b6bfb0
 namespace ns_atexit_s_AltsIniter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::s_AltsIniter'
 
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
 extern void* s_AltsIniter;

@@ -54,18 +54,17 @@ extern char CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatP
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 char* BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone()
 {
-    int value1 = MemoryManager_Instance_uiinitFence;
-    if (value1 != 2) {
+    if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    char* result3 = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false));
-    if (result3 != 0) {
-        CombatCoveredPath_ctor(result3);
-        CombatPathRequestHover_ctor((result3 + 0x78));
-        *reinterpret_cast<char**>(result3) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone;
-        return result3;
+    char* memory = static_cast<char*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x98, 0, false));
+    if (memory != 0) {
+        CombatCoveredPath_ctor(memory);
+        CombatPathRequestHover_ctor((memory + 0x78));
+        *reinterpret_cast<char**>(memory) = CombatPathT_vftable_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone;
+        return memory;
     }
-    return result3;
+    return memory;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
@@ -111,13 +110,11 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xd0),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     destination1[0x19] = 0;
     CombatPathDestinationRefs_ctor_CombatPathUtilities_2((uint64_t)(destination1 + 0xf));
@@ -387,13 +384,11 @@ void CombatPathDestinationRefs_ctor_CombatPathUtilities_2(uint64_t);
 uint64_t * BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 
 {
-  uint64_t *destination1;
-
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
-  if (destination1 != (uint64_t *)0x0) {
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xe8),(uint64_t)(0),(uint64_t)(0));
+  if (destination1 != nullptr) {
     CombatCoveredPath_ctor((uint64_t)(destination1));
     CombatPathRequestWeightedMultiGoal_ctor((uint64_t)(destination1 + 0x19));
     CombatPathDestinationRefs_ctor_CombatPathUtilities_2((uint64_t)(destination1 + 0xf));
@@ -4360,7 +4355,6 @@ void CombatPathingRequest_FinishedBuilding();
 void CombatPathingRequestGeneric_FinishedBuilding_CombatPathingGoalPolicyFollow(void)
 {
     CombatPathingRequest_FinishedBuilding();
-    return;
 }
 
 // @f4 0x1412217c0  bscore/BSTArray.inl:481
@@ -4455,39 +4449,31 @@ uint32_t CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow()
     uint32_t out2;
     uint32_t value1 = CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow;
     if ((value1 & 1) == 0) {
-        uint32_t value3 = value1 | 1;
-        CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow = value3;
+        CombatPathRequestGeneric_local_static_guard_CombatPathingGoalPolicyFollow = value1 | 1;
         uint32_t value4 = CombatPathingGoalPolicyFollow_GetClassType_local_static_guard;
         uint32_t m9;
         if ((value4 & 1) == 0) {
-            uint32_t value6 = value4 | 1;
             out1 = 0;
-            CombatPathingGoalPolicyFollow_GetClassType_local_static_guard = value6;
+            CombatPathingGoalPolicyFollow_GetClassType_local_static_guard = value4 | 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&out1, "CombatPathingGoalPolicyFollow", BSCRC32::FORCE_CASE_NONE, 0);
-            uint32_t value8 = out1;
-            CombatPathingGoalPolicyFollow_GetClassType_uiclassType = value8;
-            m9 = value8;
+            CombatPathingGoalPolicyFollow_GetClassType_uiclassType = out1;
+            m9 = out1;
         } else {
-            uint32_t value5 = CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
-            m9 = value5;
+            m9 = CombatPathingGoalPolicyFollow_GetClassType_uiclassType;
         }
         uint32_t value11 = CombatPathingSearchPolicyStandard_GetClassType_local_static_guard;
         uint32_t m17;
         if ((value11 & 1) == 0) {
-            uint32_t value13 = value11 | 1;
             out2 = 0;
-            CombatPathingSearchPolicyStandard_GetClassType_local_static_guard = value13;
+            CombatPathingSearchPolicyStandard_GetClassType_local_static_guard = value11 | 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&out2, "CombatPathingSearchPolicyStandard", BSCRC32::FORCE_CASE_NONE, 0);
-            uint32_t value15 = out2;
-            CombatPathingSearchPolicyStandard_GetClassType_uiclassType = value15;
-            m17 = value15;
+            CombatPathingSearchPolicyStandard_GetClassType_uiclassType = out2;
+            m17 = out2;
         } else {
-            uint32_t value12 = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
-            m17 = value12;
+            m17 = CombatPathingSearchPolicyStandard_GetClassType_uiclassType;
         }
         uint32_t result18 = CombatObjectBase_GenerateClassType("CombatPathRequestGeneric");
-        uint32_t value19 = result18 ^ m17;
-        uint32_t value20 = value19 ^ m9;
+        uint32_t value20 = (result18 ^ m17) ^ m9;
         CombatPathRequestGeneric_uiclassType_CombatPathingGoalPolicyFollow = value20;
         return value20;
     }
@@ -4550,8 +4536,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor;
 }
@@ -4582,8 +4568,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation;
 }
@@ -4614,8 +4600,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         }
-        uint32_t value2 = CombatPathDestinationRef_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRef_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef;
 }
@@ -4646,8 +4632,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack;
 }
@@ -4678,8 +4664,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover;
 }
@@ -4710,8 +4696,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding;
 }
@@ -4742,8 +4728,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         }
-        uint32_t value2 = CombatPathDestinationLocations_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocations_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
 }
@@ -4774,8 +4760,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         }
-        uint32_t value2 = CombatPathDestinationRefs_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRefs_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs;
 }
@@ -4806,8 +4792,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit;
 }
@@ -4838,8 +4824,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath;
 }
@@ -4918,8 +4904,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation;
 }
@@ -4949,8 +4935,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         }
-        uint32_t value2 = CombatPathDestinationRef_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRef_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef;
 }
@@ -4980,8 +4966,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPath
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath;
 }
@@ -5012,8 +4998,8 @@ uint32_t CombatPathT_GetClassType_CombatPathUtilities()
             CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         }
-        uint32_t value2 = CombatPathDestinationLocations_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocations_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal;
 }
@@ -5044,8 +5030,8 @@ uint32_t CombatPathT_GetClassType_CombatPathUtilities_2()
             CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         }
-        uint32_t value2 = CombatPathDestinationRefs_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRefs_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatCoveredPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs;
 }
@@ -5106,8 +5092,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         }
-        uint32_t value2 = CombatPathDestinationActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor;
 }
@@ -5138,8 +5124,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation;
 }
@@ -5170,8 +5156,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         }
-        uint32_t value2 = CombatPathDestinationRef_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRef_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef;
 }
@@ -5202,8 +5188,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack;
 }
@@ -5234,8 +5220,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationNone_GetClassType_local_static_guard |= 1;
             CombatPathDestinationNone_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationNone");
         }
-        uint32_t value2 = CombatPathDestinationNone_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestHover = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationNone_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestHover = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestHover;
 }
@@ -5266,8 +5252,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestLanding = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestLanding = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestLanding;
 }
@@ -5298,8 +5284,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         }
-        uint32_t value2 = CombatPathDestinationLocations_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocations_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations;
 }
@@ -5330,8 +5316,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         }
-        uint32_t value2 = CombatPathDestinationRefs_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRefs_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs;
 }
@@ -5362,8 +5348,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit;
 }
@@ -5394,8 +5380,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath;
 }
@@ -5461,8 +5447,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation;
 }
@@ -5493,8 +5479,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationRef_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRef_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRef");
         }
-        uint32_t value2 = CombatPathDestinationRef_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRef_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef;
 }
@@ -5525,8 +5511,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocation_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocation_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         }
-        uint32_t value2 = CombatPathDestinationLocation_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocation_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath;
 }
@@ -5557,8 +5543,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationLocations_GetClassType_local_static_guard |= 1;
             CombatPathDestinationLocations_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationLocations");
         }
-        uint32_t value2 = CombatPathDestinationLocations_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationLocations_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations;
 }
@@ -5590,8 +5576,8 @@ uint32_t CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequest
             CombatPathDestinationRefs_GetClassType_local_static_guard |= 1;
             CombatPathDestinationRefs_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationRefs");
         }
-        uint32_t value2 = CombatPathDestinationRefs_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatPath_GetClassType() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationRefs_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs = CombatSharedPathT_CombatPath_GetClassType() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs;
 }
@@ -5623,8 +5609,8 @@ uint32_t CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_Com
             CombatPathDestinationFollowActor_GetClassType_local_static_guard |= 1;
             CombatPathDestinationFollowActor_GetClassType_uiclassType = CombatObjectBase_GenerateClassType("CombatPathDestinationFollowActor");
         }
-        uint32_t value2 = CombatPathDestinationFollowActor_GetClassType_uiclassType;
-        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow() ^ value2 ^ value;
+        uint32_t classType = CombatPathDestinationFollowActor_GetClassType_uiclassType;
+        CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow = CombatPathRequestGeneric_GetClassType_CombatPathingGoalPolicyFollow() ^ classType ^ value;
     }
     return CombatPathT_uiclassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow;
 }
@@ -7697,7 +7683,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
@@ -7708,7 +7693,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
@@ -7719,7 +7703,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -7730,7 +7713,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
@@ -7741,7 +7723,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestFlyingAttack
 
@@ -7752,7 +7733,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestHover
 
@@ -7763,7 +7743,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestLanding
 
@@ -7774,7 +7753,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
@@ -7808,7 +7786,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestOrbit
 
@@ -7819,7 +7796,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestRotatePath
 
@@ -7830,7 +7806,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
@@ -7841,7 +7816,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
@@ -7852,7 +7826,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
@@ -7863,7 +7836,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequ
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatCoveredPath_CombatPathRequestStraightPath
 
@@ -7874,7 +7846,6 @@ void CombatPathT_GetClassType_CombatPathUtilities();
 void CombatPathT_GetObjectType_CombatPathUtilities(void)
 {
     CombatPathT_GetClassType_CombatPathUtilities();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPathUtilities
 
@@ -7885,7 +7856,6 @@ void CombatPathT_GetClassType_CombatPathUtilities_2();
 void CombatPathT_GetObjectType_CombatPathUtilities_2(void)
 {
     CombatPathT_GetClassType_CombatPathUtilities_2();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPathUtilities_2
 
@@ -7896,7 +7866,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGene
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
@@ -7907,7 +7876,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlig
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
@@ -7918,7 +7886,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlig
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -7929,7 +7896,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlig
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
@@ -7940,7 +7906,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlyi
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestFlyingAttack
 
@@ -7951,7 +7916,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestHove
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestHover(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestHover();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestHover
 
@@ -7962,7 +7926,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestLand
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestLanding(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestLanding();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestLanding
 
@@ -7973,7 +7936,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestMult
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
@@ -7983,7 +7945,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestMult
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 
 // @f4 0x141226190  game/ai/combat/CombatPath.h:259
@@ -7993,7 +7954,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestOrbi
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestOrbit
 
@@ -8004,7 +7964,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestRota
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestRotatePath
 
@@ -8015,7 +7974,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStan
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
@@ -8026,7 +7984,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStan
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
@@ -8037,7 +7994,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStan
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
@@ -8048,7 +8004,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStra
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestStraightPath
 
@@ -8059,7 +8014,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestWeig
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
@@ -8070,7 +8024,6 @@ void CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestWeig
 void CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatSharedPathT_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
@@ -8081,7 +8034,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
@@ -8092,7 +8044,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPa
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationActor
 
@@ -8103,7 +8054,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPa
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -8114,7 +8064,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPa
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlight_CombatPathDestinationRef
 
@@ -8125,7 +8074,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlyingAttack_Co
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
@@ -8136,7 +8084,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestHover_CombatPat
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestHover_CombatPathDestinationNone
 
@@ -8147,7 +8094,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestLanding_CombatP
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestLanding_CombatPathDestinationLocation
 
@@ -8158,7 +8104,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestMultiGoal_Comba
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestMultiGoal(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestMultiGoal
 
@@ -8169,7 +8114,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestMultiGoal_Comba
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
@@ -8180,7 +8124,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestOrbit_CombatPat
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
@@ -8191,7 +8134,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestRotatePath_Comb
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestRotatePath(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestRotatePath_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestRotatePath
 
@@ -8202,7 +8144,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_Combat
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationActor
 
@@ -8213,7 +8154,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_Combat
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
@@ -8224,7 +8164,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_Combat
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStandard_CombatPathDestinationRef
 
@@ -8235,7 +8174,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStraightPath();
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStraightPath(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestStraightPath();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestStraightPath
 
@@ -8246,7 +8184,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestWeightedMultiGo
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationLocations
 
@@ -8257,7 +8194,6 @@ void CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestWeightedMultiGo
 void CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatCoveredPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
@@ -8268,7 +8204,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingG
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFollow
 
@@ -8279,7 +8214,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDesti
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationActor
 
@@ -8290,7 +8224,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDesti
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationLocation
 
@@ -8301,7 +8234,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDesti
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlight_CombatPathDestinationRef
 
@@ -8312,7 +8244,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestFlyingAttack_CombatPat
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestFlyingAttack_CombatPathDestinationNone
 
@@ -8322,7 +8253,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestHover_CombatPathDestin
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestHover_CombatPathDestinationNone();
-    return;
 }
 
 // @f4 0x141226380  game/ai/combat/CombatPath.h:259
@@ -8331,7 +8261,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestLanding_CombatPathDest
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestLanding_CombatPathDestinationLocation();
-    return;
 }
 
 // @f4 0x141226390  game/ai/combat/CombatPath.h:259
@@ -8341,7 +8270,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestMultiGoal_CombatPathDe
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationLocations
 
@@ -8352,7 +8280,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestMultiGoal_CombatPathDe
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestMultiGoal_CombatPathDestinationRefs
 
@@ -8363,7 +8290,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestOrbit_CombatPathDestin
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestOrbit_CombatPathDestinationLocation
 
@@ -8374,7 +8300,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestRotatePath_CombatPathD
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestRotatePath_CombatPathDestinationLocation
 
@@ -8385,7 +8310,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDes
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationActor
 
@@ -8396,7 +8320,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDes
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationLocation
 
@@ -8407,7 +8330,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDes
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestStandard_CombatPathDestinationRef
 
@@ -8418,7 +8340,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestStraightPath_CombatPat
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestStraightPath_CombatPathDestinationLocation
 
@@ -8429,7 +8350,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestWeightedMultiGoal();
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestWeightedMultiGoal(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestWeightedMultiGoal();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestWeightedMultiGoal
 
@@ -8440,7 +8360,6 @@ void CombatPathT_GetClassType_CombatPath_CombatPathRequestWeightedMultiGoal_Comb
 void CombatPathT_GetObjectType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs(void)
 {
     CombatPathT_GetClassType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs();
-    return;
 }
 }   // namespace ns_CombatPathT_GetObjectType_CombatPath_CombatPathRequestWeightedMultiGoal_CombatPathDestinationRefs
 
@@ -8476,7 +8395,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPathRequestFlight_C
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -8499,7 +8418,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationLocation_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = result;
     }
@@ -8679,7 +8598,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationLocation_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = result;
     }
@@ -8702,7 +8621,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -8725,7 +8644,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationLocation_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = result;
     }
@@ -8769,7 +8688,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatCoveredPath_CombatP
     int& flag = CombatPathDestinationLocation_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationLocation");
         CombatPathDestinationLocation_GetClassType_uiclassType = result;
     }
@@ -8859,7 +8778,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -9177,7 +9096,7 @@ void* CombatPathT_GetPathDestination_CombatSharedPathT_CombatPath_CombatPathRequ
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -9338,7 +9257,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestFlight_C
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }
@@ -9594,7 +9513,7 @@ void* CombatPathT_GetPathDestination_CombatCoveredPath_CombatPathRequestStandard
     int& flag = CombatPathDestinationActor_GetClassType_local_static_guard;
     if ((flag & 1) == 0)
     {
-        flag = flag | 1;
+        flag |= 1;
         int result = CombatObjectBase_GenerateClassType("CombatPathDestinationActor");
         CombatPathDestinationActor_GetClassType_uiclassType = result;
     }

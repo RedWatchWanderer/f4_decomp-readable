@@ -1305,7 +1305,9 @@ struct DrawRequest
     DrawOwner* owner;
 };
 
-struct DrawOperation
+namespace Scaleform {
+namespace Render {
+struct DICommand_GetPixel32
 {
     const void* vtable;
     void* resource;
@@ -1313,8 +1315,10 @@ struct DrawOperation
     uint32_t drawMode;
     uint32_t* result;
 };
+}
+}
 
-void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(DrawOperation* operation, const DrawRequest& request, const void* input)
+void Scaleform_Render_DICommand_GetPixel32_ExecuteSW(Scaleform::Render::DICommand_GetPixel32* operation, const DrawRequest& request, const void* input)
 {
     DrawContext* context = request.owner->GetDrawProvider()->GetDrawContext();
     DrawArguments args;
@@ -1487,15 +1491,15 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
 {
     Scaleform_Render_ImageSwizzlerContext mappedSwizzler;
     int tmp2;
-    TextureManager* result = (TextureManager*)(context->pHAL->vf61(context, dest));
-    ImageSwizzler* result2 = result->GetImageSwizzler();
+    TextureManager* result = context->pHAL->vf61(context, dest);
+    ImageSwizzler* imageSwizzler = result->GetImageSwizzler();
     mappedSwizzler.pImage = dest;
     mappedSwizzler.pCurrentScanline = 0;
     mappedSwizzler.CachedBlockY = 0;
     mappedSwizzler.CachedBlockLine = 0;
     mappedSwizzler.pPlane = 0;
-    mappedSwizzler.Swizzler = (Object6*)result2;
-    result2->Initialize(&mappedSwizzler);
+    mappedSwizzler.Swizzler = (Object6*)imageSwizzler;
+    imageSwizzler->Initialize(&mappedSwizzler);
     unsigned __int64 value11 = (unsigned __int64)dest;
     int value12 = apArg1->SourceRect_y1;
     if (apArg1->SourceRect_y1 < apArg1->SourceRect_y2)
@@ -1512,7 +1516,7 @@ void Scaleform_Render_DICommand_GetPixels_ExecuteSW(DICommand_GetPixels* apArg1,
                 mappedSwizzler.Swizzler->GetPixelInScanline(&tmp2, &mappedSwizzler, cur2);
                 apArg1->Provider->WriteNextPixel(tmp2);
             }
-            cur = cur + 1;
+            ++cur;
         } while ((cur) < apArg1->SourceRect_y2);
         value11 = cur2;
         value12 = cur;
@@ -3138,7 +3142,6 @@ struct Object
 
 class Type1_0
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -3150,7 +3153,7 @@ public:
 
 unsigned __int64 Scaleform_Render_ImageSwizzlerContext_GetPixelInScanline(Object* apThis, unsigned __int64 auiArg1, unsigned int auiArg2)
 {
-	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, (unsigned int)auiArg2);
+	apThis->Swizzler->GetPixelInScanline(auiArg1, apThis, auiArg2);
 	return auiArg1;
 }
 
@@ -3489,7 +3492,7 @@ float LatticeNoise::SampleSmoothed(int32_t gridX, int32_t gridY) const
 // @f4 0x142b365b0  Scaleform/kernel/sf_array.h:61
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));

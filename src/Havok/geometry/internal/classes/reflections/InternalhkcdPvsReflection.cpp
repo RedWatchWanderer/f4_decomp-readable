@@ -23,7 +23,6 @@ void hkcdStaticPvs_dtor();
 void cleanupLoadedObjecthkcdStaticPvs(void)
 {
     hkcdStaticPvs_dtor();
-    return;
 }
 
 // @f4 0x141def0c0  Havok/common/base/container/array/hkArrayUtil.inl:66

@@ -257,7 +257,6 @@ void StartMenuBase_UpdateModManager_RenderLock();
 void StartMenuBase_PreDisplay(void)
 {
     StartMenuBase_UpdateModManager_RenderLock();
-    return;
 }
 
 // @f4 0x140bbcd10  game/interface/menus/StartMenuBase.cpp:741
@@ -294,11 +293,9 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_OnSaveLoadPress(char* self, char* arSaveList, char* auiBatchSize, bool aSetContinueCharacter)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    UISaveLoadManager_SetSaveLoadListParams(value1);
-    char* value3 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+    UISaveLoadManager_SetSaveLoadListParams(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager);
     char* value4 = aSetContinueCharacter != 0 ? StartMenuBase_PopulateSaveLoadListForContinueCharacter_address : StartMenuBase_PopulateSaveLoadList_address;
-    UISaveLoadManager_PerformSaveValidityChecks(value3, value4, 0);
+    UISaveLoadManager_PerformSaveValidityChecks(BSTSingletonSDMBase_pinstanceS_UISaveLoadManager, value4, 0);
 }
 }   // namespace ns_StartMenuBase_OnSaveLoadPress
 
@@ -359,15 +356,13 @@ extern char* BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void StartMenuBase_PrepSaveGameScreenshot(char* self, char* aiSaveIndex, char* arSaveEntry)
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
-    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(value1, aiSaveIndex, arSaveEntry, UIST_SCENE);
+    char* uiSaveLoadManager = BSTSingletonSDMBase_pinstanceS_UISaveLoadManager;
+    uint8_t result2 = UISaveLoadManager_PrepSaveGameScreenshot(uiSaveLoadManager, aiSaveIndex, arSaveEntry, UIST_SCENE);
     if (result2 != 0) {
         uint32_t value3 = *reinterpret_cast<uint32_t*>((self + 0x208));
         char* value4 = *reinterpret_cast<char**>((self + 0x210));
-        char* value5 = *reinterpret_cast<char**>((self + 0x200));
-        uint32_t value6 = value3 & 0x8f;
-        bool value7 = value6 == 0xA;
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value5, value4, 0, "ShowScreenshot", 0, 0, value7);
+        char* objectInterface = *reinterpret_cast<char**>((self + 0x200));
+        Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value4, 0, "ShowScreenshot", 0, 0, (value3 & 0x8f) == 0xA);
     }
 }
 }   // namespace ns_StartMenuBase_PrepSaveGameScreenshot
@@ -437,12 +432,12 @@ bool StartMenuBase_ShouldHandleEvent(void* apArg1, InputEvent* apEvent)
     {
         if ((UserEvents_QRightStick_local_static_guard & 1) == 0)
         {
-            UserEvents_QRightStick_local_static_guard = UserEvents_QRightStick_local_static_guard | 1;
+            UserEvents_QRightStick_local_static_guard |= 1;
             BSFixedString_ctor_char(&UserEvents_QRightStick_RightStickStr, "RightStick");
             atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
         }
-        Object2* result4 = apEvent->QUserEvent();
-        if (result4->pData != UserEvents_QRightStick_RightStickStr)
+        Object2* userEvent = apEvent->QUserEvent();
+        if (userEvent->pData != UserEvents_QRightStick_RightStickStr)
         {
             return false;
         }
@@ -780,7 +775,7 @@ bool StartMenuBase_lambda_c80e109b_operator_call(const unsigned int* aHandle, la
     void* entry = aEntrySlot->pEntry;
     if (entry != nullptr)
     {
-        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, (unsigned int)*aHandle);
+        BSResource_Streamer_RescheduleEntry_BSStaticTriShapeDB(BSTSingletonSDMBase_pinstanceS_EntryDB_BSStaticTriShapeDB + 0x200, entry, *aHandle);
     }
     return false;
 }
@@ -1501,7 +1496,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: StartMenuBase::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *StartMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -1551,7 +1546,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142a8aad0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1701,7 +1696,7 @@ void init_bhkConvert_vHk2BSScaleSC_StartMenuBase()
 // @f4 0x142bd00b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1716,7 +1711,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd0110
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBase()
 {
@@ -1725,7 +1720,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_StartMenuBa
 
 // @f4 0x142bd0120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenuBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenuBase()
 {
@@ -1734,7 +1729,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_StartMenuBas
 
 // @f4 0x142bd0130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenuBase {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_StartMenuBase()
 {

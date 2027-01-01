@@ -104,7 +104,7 @@ float st_Utility_GetCurrentRealTime(BSScript::IVirtualMachine*, unsigned int, vo
 
 // @f4 0x141451eb0  game/script/bindings/BGSUtilityBindings.cpp:135
 namespace ns_GameScript_st_Utility_GetCurrentStackID {
-// Same code as 0x1428ca780 (matched). Original name unknown.
+// Same code as 0x1428ca780 (matched). Original: GameScript::(anonymous namespace)::st_Utility_GetCurrentStackID
 
 int GameScript_st_Utility_GetCurrentStackID(int apVM, int auiStackID)
 {
@@ -162,21 +162,19 @@ void BSScript_ICachedErrorMessage_dtor(uint8_t *);
 void GameScript_st_Utility_SetINIFloat(int64_t *apVM,uint32_t auiStackID,uint64_t a3,uint8_t *arg1, float arg2)
 {
     uint32_t SVar1;
-    char *v2;
-    uint8_t *ptr;
     char *v4;
     struct { uint8_t **f0; char *f1; } m_s428;
     uint8_t s418[16];
     char sbuffer [1024];
 
-    v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
+    char *v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
     SettingT_INISettingCollection_InitCollection();
-    ptr = SettingCollectionList_Setting_GetPtr(SettingT_INISettingCollection_pCollection,v2);
-    if (ptr == (uint8_t *)0x0) {
+    uint8_t *ptr = SettingCollectionList_Setting_GetPtr(SettingT_INISettingCollection_pCollection,v2);
+    if (ptr == nullptr) {
         v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
         SettingT_INIPrefSettingCollection_InitCollection();
         ptr = SettingCollectionList_Setting_GetPtr(SettingT_INIPrefSettingCollection_pCollection,v2);
-        if (ptr == (uint8_t *)0x0) {
+        if (ptr == nullptr) {
             v2 = ((char *)(((BSFixedString *)(arg1))->QString()));
             v4 = "INI setting \"%s\" does not exist";
             goto LAB;
@@ -196,10 +194,9 @@ LAB:
     m_s428.f0 = (uint8_t **)(&BSScript_Internal_CachedErrorMessageImpl_char_vftable_2);
     m_s428.f1 = sbuffer;
     BSFixedString_ctor(s418);
-    (*(vfunc_t *)(*(vfunc_t **)(*apVM + 0x1e0)))(apVM,&m_s428.f0,auiStackID,2);
+    (**(vfunc_t **)(*apVM + 0x1e0))(apVM,&m_s428.f0,auiStackID,2);
     BSFixedString_dtor(s418);
     BSScript_ICachedErrorMessage_dtor((uint8_t *)&m_s428.f0);
-    return;
 }
 }   // namespace ns_GameScript_st_Utility_SetINIFloat
 
@@ -1342,7 +1339,7 @@ void GameScript_BindUtilityToScript(IVirtualMachine*& apVM)
 
 // @f4 0x1414540d0  game/script/bindings/BGSUtilityBindings.cpp:875
 namespace ns_GameScript_BindUtilityToScript_st_Utility_GetCurrentGameTime_Utility_GetCurrentGameTime {
-// Same code as 0x140181c00 (matched). Original name unknown.
+// Same code as 0x140181c00 (matched). Original: GameScript::BindUtilityToScript::st_Utility_GetCurrentGameTime::Utility_GetCurrentGameTime
 
 extern void* BSTSingletonSDMBase_pinstanceS_Calendar;
 void Calendar_GetDaysPassedExact(void*);
@@ -4650,7 +4647,7 @@ void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings()
 
 // @f4 0x142bfb390
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);
@@ -4659,7 +4656,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings() { BSFixedSt
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSUtilityBindings
 
 // @f4 0x142bfb3a0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);
@@ -4668,7 +4665,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSUtilityBindings() { BSFixedSt
 
 // @f4 0x142bfb3b0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);
@@ -4678,7 +4675,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSUtilityBindings() { BSFixedStrin
 
 // @f4 0x142bfb3c0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSUtilityBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);
@@ -4688,7 +4685,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSUtilityBindings() { BSFixedStri
 
 // @f4 0x142bfb3d0
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSUtilityBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSUtilityBindings;
 void BSFixedString_dtor(void *object);

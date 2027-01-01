@@ -344,7 +344,7 @@ struct hkReferencedObject {
             do {
                 oldVal = refCountAndFlags;
                 nextVal.raw = oldVal;
-                nextVal.refCount = nextVal.refCount - 1;
+                --nextVal.refCount;
             } while (_InterlockedCompareExchange(&refCountAndFlags, nextVal.raw, oldVal) != oldVal);
             if (nextVal.refCount == 0) {
                 DeleteThisAndDeallocate();

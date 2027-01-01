@@ -3532,7 +3532,6 @@ void BSPlatform_GetBNetResultString();
 void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
 {
     BSPlatform_GetBNetResultString();
-    return;
 }
 
 // @f4 0x142576d80  bsplatform/BSBethesdaPlatform.cpp:3508
@@ -3541,7 +3540,6 @@ void BSPlatform_GetBNetResultUserMessage();
 void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
 {
     BSPlatform_GetBNetResultUserMessage();
-    return;
 }
 
 // @f4 0x142576d90  bsplatform/BSBethesdaPlatform.cpp:3539

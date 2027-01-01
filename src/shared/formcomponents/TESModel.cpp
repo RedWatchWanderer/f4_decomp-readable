@@ -234,10 +234,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 void TESModel_LoadFlags(uint64_t apModel, uint64_t apFile)
 {
-    uint8_t outputValue1;
-    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&outputValue1), 1);
-    const uint8_t value2 = outputValue1;
-    *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(value2));
+    uint8_t cflags;
+    TESFile_GetChunkData_uint(apFile, reinterpret_cast<uintptr_t>(&cflags), 1);
+    *reinterpret_cast<uint8_t*>(apModel + 0x2c) = static_cast<uint8_t>(static_cast<uint32_t>(cflags));
 }
 
 // @f4 0x140160010  shared/formcomponents/TESModel.cpp:122
@@ -371,10 +370,10 @@ extern unsigned char TESObjectREFR_RTTI_Type_Descriptor[];
 uint64_t TESModel_GetModelLength(uint64_t apObj)
 {
     const uint64_t callResult1 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
-    if (!(callResult1 != 0)) {
+    if (callResult1 == 0) {
         const uint64_t callResult2 = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectREFR_RTTI_Type_Descriptor), static_cast<uint32_t>(callResult1));
         const uint64_t callResult3 = TESBipedModelForm_GetWorldTESModel_TESForm(apObj, callResult2);
-        if (!(callResult3 != 0)) {
+        if (callResult3 == 0) {
             return callResult3;
         }
         return BSFixedString_QLength(callResult3 + 0x8);
@@ -440,9 +439,9 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 void TESModel_GetDistantModelName_TESForm(uint64_t apModelName, uint64_t apForm)
 {
-    if (!(apForm == 0)) {
+    if (apForm != 0) {
         const uint64_t pmodel = RTDynamicCast(apForm, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESModel_RTTI_Type_Descriptor), 0);
-        if (!(pmodel == 0)) {
+        if (pmodel != 0) {
             TESModel_GetDistantModelName(pmodel, apModelName);
         }
     }
@@ -1266,7 +1265,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESModel()
 
 // @f4 0x142b58140
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel()
 {
@@ -1275,7 +1274,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESModel()
 
 // @f4 0x142b58150
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel()
 {
@@ -1284,7 +1283,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESModel()
 
 // @f4 0x142b58160
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESModel()
 {

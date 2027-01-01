@@ -43,7 +43,6 @@ void NiExtraData_LinkObject();
 void BSClothExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141da6050  bshavok/BSClothExtraData.cpp:116
@@ -52,7 +51,6 @@ void NiExtraData_RegisterStreamables();
 void BSClothExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141da6230  bshavok/BSClothExtraData.cpp:123
@@ -61,7 +59,6 @@ void NiObject_IsEqual();
 void BSClothExtraData_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141da6240  bshavok/BSClothExtraData.cpp:101
@@ -729,7 +726,7 @@ public:
             oldValue = refWord;
             RefCountWord word;
             word.raw = oldValue;
-            word.bits.count = word.bits.count + 1;
+            ++word.bits.count;
             newValue = word.raw;
         } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
     }
@@ -740,7 +737,7 @@ public:
             oldValue = refWord;
             RefCountWord word;
             word.raw = oldValue;
-            word.bits.count = word.bits.count - 1;
+            --word.bits.count;
             newValue = word.raw;
         } while (_InterlockedCompareExchange(&refWord, newValue, oldValue) != oldValue);
         return static_cast<uint16_t>(newValue);
@@ -798,13 +795,12 @@ int ResourceRegistrar::BSClothExtraData_lambda_85e82267_operator_call(hkReferenc
 }   // namespace ns_BSClothExtraData_lambda_85e82267_operator_call
 
 // @f4 0x141da7ec0  bshavok/BSClothExtraData.cpp:105
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSClothExtraData::Create
 void BSClothExtraData_CreateObject();
 
 void CreateNS_BSClothExtraData_Create(void)
 {
     BSClothExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141da7ed0  bscore/BSTArray.inl:629
@@ -1019,7 +1015,7 @@ void CopyTo(const SetBase* this_, SetBase& rhs)
                 e->pNext = (BSTScatterTableEntry*)z;
                 e->Item = (HkRefObj*)z;
             }
-            e = e + 1;
+            ++e;
         }
     }
     else
@@ -2327,7 +2323,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hclClothData>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -2347,7 +2343,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hclClothInstance>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)
@@ -2790,9 +2786,9 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_hkRefPtr(HashTable* table, HashEntr
 {
     HashEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             HashEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -3441,7 +3437,7 @@ void init_bhkConvert_vBS2HkScaleSC_BSClothExtraData()
 
 // @f4 0x142c00110
 namespace ns_atexit_BSClothExtraData_ExtraDataStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSClothExtraData::ExtraDataStr'
 
 extern char BSClothExtraData_ExtraDataStr;
 void BSFixedString_dtor(void *object);

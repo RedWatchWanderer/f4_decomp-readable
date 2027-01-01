@@ -96,7 +96,7 @@ void NiPSysFieldModifier_CopyMembers();
 void NiPSysDragFieldModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysFieldModifier_CopyMembers();
-	pkDest->m_bUseDirection = (unsigned char)u50;
+	pkDest->m_bUseDirection = u50;
 	pkDest->m_kDirection_x = u54;
 	pkDest->m_kDirection_y = u58;
 	unsigned int u5c2 = u5c;
@@ -138,9 +138,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* str
 void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseDirection = value != 0;
+	char bBool;
+	StreamRead(&kStream, &bBool, 1);
+	self->m_bUseDirection = bBool != 0;
 	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
@@ -173,7 +173,6 @@ void NiPSysFieldModifier_RegisterStreamables();
 void NiPSysDragFieldModifier_RegisterStreamables(void)
 {
     NiPSysFieldModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6e280  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:284
@@ -182,29 +181,14 @@ void NiPSysFieldModifier_SaveBinary();
 void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysDragFieldModifier_SaveBinary(int64_t self,int64_t kStream)
-
 {
-
-  int64_t *value1;
-
-  int64_t value2;
-
   uint8_t bBool [8];
-
   NiPSysFieldModifier_SaveBinary();
-
   bBool[0] = *(uint8_t *)&((fields::NiPSysDragFieldModifier *)self)->m_bUseDirection;
-
-  value1 = *(int64_t **)(kStream + 0x3a0);
-
-  value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
-
-  value1[1] = value1[1] + value2;
-
+  int64_t *ostr = *(int64_t **)(kStream + 0x3a0);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bBool), (uint64_t)(1));
+  ostr[1] += value2;
   NiPoint3_SaveBinary((uint64_t)(self + 0x54),(uint64_t)(kStream));
-
-  return;
-
 }
 }   // namespace ns_NiPSysDragFieldModifier_SaveBinary
 
@@ -264,12 +248,9 @@ uint64_t NiPSysDragFieldModifier_ctor_char(uint64_t self, uint64_t pcName, uint6
     NiPSysFieldModifier_ctor_char(fAttenuation, pcName, pkFieldObj, fMagnitude, fAttenuation, static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseMaxDistance))), fMaxDistance);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiPSysDragFieldModifier_vftable);
     *reinterpret_cast<uint8_t*>(self + 0x50) = static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(bUseDirection)));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(kDirection);
-    *reinterpret_cast<uint32_t*>(self + 0x54) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(kDirection + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x58) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(kDirection + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x5c) = value8;
+    *reinterpret_cast<uint32_t*>(self + 0x54) = *reinterpret_cast<const uint32_t*>(kDirection);
+    *reinterpret_cast<uint32_t*>(self + 0x58) = *reinterpret_cast<const uint32_t*>(kDirection + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x5c) = *reinterpret_cast<const uint32_t*>(kDirection + 0x8);
     return self;
 }
 
@@ -439,19 +420,19 @@ struct NiPSysDragFieldModifier {
 // src: reasoned name
 void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData* pkData)
 {
-    uint16_t i = 0;
-    if (i >= pkData->m_usActive)
+    uint16_t us = 0;
+    if (us >= pkData->m_usActive)
         return;
 
     const float limit = 1.0f;
 
     do {
-        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[i];
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[us];
 
         float weight = fTime - pkCurrentParticle->m_fLastUpdate;
         if (!(weight >= 0.0f))
             weight = 0.0f;
-        weight = weight * self->m_fMagnitude;
+        weight *= self->m_fMagnitude;
 
         if (!(weight >= limit)) {
             float scale = limit - weight;
@@ -462,19 +443,18 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
             pkCurrentParticle->m_kVelocity.z = NiPoint3_ZERO_z;
         }
 
-        ++i;
-    } while (i < pkData->m_usActive);
+        ++us;
+    } while (us < pkData->m_usActive);
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 
 // @f4 0x141c6eec0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:258
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysDragFieldModifier::Create
 void NiPSysDragFieldModifier_CreateObject();
 
 void CreateNS_NiPSysDragFieldModifier_Create(void)
 {
     NiPSysDragFieldModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c6eee0

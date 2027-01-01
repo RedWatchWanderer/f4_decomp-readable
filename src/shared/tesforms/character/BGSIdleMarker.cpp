@@ -165,9 +165,19 @@ void BGSIdleMarker::InitItemImpl()
 
 // @f4 0x140567ff0  shared/tesforms/character/BGSIdleMarker.cpp:120
 namespace ns_BGSIdleMarker_Clone3D {
+class MemoryManager;
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
+class MemoryManager {
+    friend void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *a2);
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
 extern char bLoadMarkers_uValue_str;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 void TESBoundObject_Clone3DMarker(uint8_t *, uint8_t *, uint8_t *, uint8_t *, char *, float);
 
 uint64_t BSFixedString_ctor(uint8_t *);
@@ -189,27 +199,25 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
 {
     int64_t *v1;
-    int64_t *v2;
     uint64_t v3;
-    uint32_t v4;
+    uint32_t length;
     char *v5;
     uint8_t *v6;
     uint8_t *this_00;
-    int64_t *v7;
     uint64_t v8;
     uint64_t home_20;
     uint8_t s28[16];
 
-    v2 = *(int64_t **)arsp3d;
-    v7 = (int64_t *)0x0;
-    if (v2 != (int64_t *)0x0) {
+    int64_t *v2 = *(int64_t **)arsp3d;
+    int64_t *v7 = nullptr;
+    if (v2 != nullptr) {
         *(uint64_t *)arsp3d = 0;
         v1 = v2 + 1;
         decref_17(v1, v2);
     }
     if (bLoadMarkers_uValue_str != '\0') {
-        v4 = ((BSFixedString *)((uint8_t *)(self + 0x90)))->QLength();
-        if (v4 != 0) {
+        length = ((BSFixedString *)((uint8_t *)(self + 0x90)))->QLength();
+        if (length != 0) {
             v5 = (char *)((TESModel *)(self + 0x88))->GetModel();
         }
         else {
@@ -220,17 +228,20 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         v6 = (uint8_t *)(&home_20);
     }
     else {
-        this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0x1c0, 0x10, true)));
-        if (this_00 != (uint8_t *)0x0) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+        }
+        this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x1c0, 0x10, true)));
+        if (this_00 != nullptr) {
             v7 = (int64_t *)BSFadeNode_ctor(this_00);
         }
         v2 = *(int64_t **)arsp3d;
         if (v2 != v7) {
-            if (v7 != (int64_t *)0x0) {
+            if (v7 != nullptr) {
                 _InterlockedIncrement((long *)&*(int *)(v7 + 1));
             }
             *(int64_t **)arsp3d = v7;
-            if (v2 != (int64_t *)0x0) {
+            if (v2 != nullptr) {
                 v7 = v2 + 1;
                 if (_InterlockedDecrement((long *)&*v7) == 0) {
                     (*(void (**)(int64_t *))(*v2 + 8))(v2);
@@ -244,7 +255,6 @@ void BGSIdleMarker_Clone3D(uint8_t *self,uint8_t *a1,uint8_t *arsp3d)
         v6 = s28;
     }
     BSFixedString_dtor(v6);
-    return;
 }
 }   // namespace ns_BGSIdleMarker_Clone3D
 
@@ -254,7 +264,6 @@ void TESObject_ClearRequesterHandle();
 void BGSIdleMarker_UnClone3D(void)
 {
     TESObject_ClearRequesterHandle();
-    return;
 }
 
 // @f4 0x140568150  shared/formcomponents/TESForm.h:206

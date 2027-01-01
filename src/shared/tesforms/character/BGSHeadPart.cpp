@@ -635,14 +635,14 @@ struct BGSHeadPart
 {
     uint8_t pad0[0x78];
     unsigned char m78; // +0x78
-    void CopyExtraPartsTo();
+    void CopyExtraPartsTo(BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>& arExtraParts);
 };
 
-void BSTArray_CopyTo_BGSHeadPart(void*);
+void BSTArray_CopyTo_BGSHeadPart(void*, BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>&);
 
-void BGSHeadPart::CopyExtraPartsTo()
+void BGSHeadPart::CopyExtraPartsTo(BSTArray<BGSHeadPart*,BSTArrayHeapAllocator>& arExtraParts)
 {
-    BSTArray_CopyTo_BGSHeadPart(&m78);
+    BSTArray_CopyTo_BGSHeadPart(&m78, arExtraParts);
 }
 }   // namespace ns_BGSHeadPart_CopyExtraPartsTo
 

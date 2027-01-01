@@ -2249,7 +2249,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -3150,7 +3150,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -11087,16 +11087,16 @@ void PerkUtilities::UpdateHighlightedObjects()
 
         for (RefArena::iterator it = highlightObjectArena.begin(), itEnd = highlightObjectArena.end(); it != itEnd; ++it)
         {
-            TESObjectREFR* pRef = *it;
-            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pRef->GetHandle()))
+            TESObjectREFR* pref = *it;
+            if (PerkUtilities_HighlightedObjectMap.QContainsKey(pref->GetHandle()))
             {
-                previousHighlightedObjectMap.RemoveAt(pRef->GetHandle());
+                previousHighlightedObjectMap.RemoveAt(pref->GetHandle());
             }
             else
             {
-                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pRef->Get3D()));
+                VatsEffectTargetPtr spvatsTarget(new VatsEffectTarget(pref->Get3D()));
                 VatsEffectControl::AddTarget(spvatsTarget);
-                PerkUtilities_HighlightedObjectMap.SetAtImpl(pRef->GetHandle(), spvatsTarget);
+                PerkUtilities_HighlightedObjectMap.SetAtImpl(pref->GetHandle(), spvatsTarget);
             }
 
         }
@@ -13090,8 +13090,6 @@ BSContainer::ForEachResult ProcessLists::ForAllActors<CheckGetMatchesPCLevelVisi
 
 // @f4 0x140ecddd0  bscore/BSTArray.h:712
 namespace ns_BSTArray_ForEach_lambda_5f30213e {
-
-
 // src: RTTI (MovementControllerNPC: intrusive ref count at +8)
 class MovementControllerNPC
 {
@@ -13226,7 +13224,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
         uint32_t uiEntryFlags = rEntry.uiFlags;
         if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
         {
-            if ((static_cast<uint32_t>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) == uiIndex)
+            if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
             {
                 return arSmartPointer != 0;
             }
@@ -13494,7 +13492,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -13597,7 +13595,6 @@ public:
         for (; it.current != end && result == BSContainer::Continue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
@@ -14403,13 +14400,13 @@ struct EntryMatch {
     void*** arFunctor;
 };
 
-struct EntryOwner;
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(EntryOwner* owner);
-EntryList* AIProcess_GetEquippedItemArray(EntryOwner* owner);
+struct AIProcess;
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+EntryList* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_ffecb75a(EntryList* list, EntryMatch* match);
 
 // Visits the owner's entries of type 0x2b for the key, under the owner's lock.
-uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(EntryOwner* owner, void* key) {
+uint32_t AIProcess_ForEachMuzzleFlash_lambda_e76a39da(AIProcess* owner, void* key) {
     void* keyCopy = key;
     void** keyRef = &keyCopy;
     uint8_t type = 0x2b;

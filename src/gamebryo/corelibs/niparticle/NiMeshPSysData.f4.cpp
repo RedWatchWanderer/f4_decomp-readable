@@ -409,7 +409,7 @@ public:
 void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
 {
     unsigned short usLast = m_usActive - 1;
-    unsigned short usGen = m_pkParticleInfo[usParticle].m_usGeneration;
+    unsigned short usGeneration = m_pkParticleInfo[usParticle].m_usGeneration;
     NiPSysData::RemoveParticle(usParticle);
 
     NiPointer<NiAVObject> spRemovedParticle;
@@ -427,7 +427,7 @@ void NiMeshPSysData::RemoveParticle(unsigned short usParticle)
     }
 
     NiObjectGarbage::Add(spRemovedParticle);
-    AddToPool(usGen, spRemovedParticle);
+    AddToPool(usGeneration, spRemovedParticle);
 }
 }   // namespace ns_NiMeshPSysData_RemoveParticle
 

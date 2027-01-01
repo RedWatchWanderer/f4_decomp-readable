@@ -54,11 +54,11 @@ extern char MovementMessagePathEvent_vftable[];
 void MovementMessagePathEvent_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = MovementMessagePathEvent_vftable;
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldRequest = *reinterpret_cast<char**>((self + 0x10));
+    if (oldRequest != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldRequest + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSPathingRequest*>(value1);
+            delete reinterpret_cast<BSPathingRequest*>(oldRequest);
         }
     }
     *reinterpret_cast<char**>(self) = MovementMessage_vftable;
@@ -372,7 +372,7 @@ uint64_t * MovementMessagePathFailed_ctor(uint64_t *self,int64_t *aspRequest,uin
   *self = (uint64_t)MovementMessagePathFailed_vftable;
   self[3] = *aspPath;
   value1 = (int *)*aspPath;
-  if (value1 != (int *)0x0) {
+  if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
   }
   return self;
@@ -472,7 +472,7 @@ uint64_t * MovementMessagePathCleared_ctor(uint64_t *self,int64_t *aspRequest,ui
   *self = (uint64_t)MovementMessagePathCleared_vftable;
   self[3] = *aspPath;
   value1 = (int *)*aspPath;
-  if (value1 != (int *)0x0) {
+  if (value1 != nullptr) {
         _InterlockedIncrement((long *)(value1));
   }
   return self;
@@ -874,9 +874,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageNewPath(Factory* factory, uint3
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageNewPath;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -916,9 +915,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathComplete(Factory* factory, 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathComplete;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -958,9 +956,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessagePathFailed(Factory* factory, ui
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessagePathFailed;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -1690,7 +1687,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementMessageNewPath()
 
 // @f4 0x142c03e80
 namespace ns_atexit_autoRegisterMovementMessageNewPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageNewPath'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageNewPath;
@@ -1703,7 +1700,7 @@ void atexit_autoRegisterMovementMessageNewPath()
 
 // @f4 0x142c03e90
 namespace ns_atexit_autoRegisterMovementMessagePathComplete {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessagePathComplete'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessagePathComplete;
@@ -1715,7 +1712,7 @@ void atexit_autoRegisterMovementMessagePathComplete()
 }   // namespace ns_atexit_autoRegisterMovementMessagePathComplete
 
 // @f4 0x142c03ea0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessagePathFailed'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessagePathFailed;

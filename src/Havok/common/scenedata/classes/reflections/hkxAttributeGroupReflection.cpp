@@ -20,7 +20,6 @@ void hkxAttributeGroup_dtor();
 void cleanupLoadedObjecthkxAttributeGroup(void)
 {
     hkxAttributeGroup_dtor();
-    return;
 }
 
 // @f4 0x141a9b650  Havok/common/base/container/array/hkarray.h:327

@@ -260,17 +260,17 @@ void hkStringPtr_operator_assign_char(unsigned __int64, void*);
 
 unsigned char BSEventEveryNEventsModifier_isValid(Object* apThis, void*, unsigned __int64 auiArg2)
 {
-	if ((signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend) <= 0)
+	if ((signed char)(apThis->m_numberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_numberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
+	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) <= 0)
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be greater than zero.");
 	return 0;
 	}
-	if ((signed char)((unsigned char)apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)((unsigned char)apThis->m_numberOfEventsBeforeSend))
+	if ((signed char)(apThis->m_minimumNumberOfEventsBeforeSend) > (signed char)(apThis->m_numberOfEventsBeforeSend))
 	{
 	hkStringPtr_operator_assign_char(auiArg2, "m_minimumNumberOfEventsBeforeSend has to be less than or equal to m_numberOfEventsBeforeSend.");
 	return 0;
@@ -302,24 +302,21 @@ struct ContextNode
 
 void BSEventEveryNEventsModifier_ChooseNewRandomNumber(uint64_t self, uint64_t * arContext)
 {
-  uint64_t* context;
-  uint64_t* data;
   int8_t count;
   uint32_t span;
   uint64_t scratch;
 
-  context = arContext[1] ? (uint64_t*)arContext[1] : *(uint64_t * *)((uint8_t*)*arContext + 0x80);
-  data = context ? ((ContextNode*)context)->getContextData() : 0;
+  uint64_t* context = arContext[1] ? (uint64_t*)arContext[1] : *(uint64_t * *)((uint8_t*)*arContext + 0x80);
+  uint64_t* data = context ? ((ContextNode*)context)->getContextData() : 0;
 
   if ((data != 0) && (count = *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_numberOfEventsBeforeSend, '\0' < count)) {
     scratch = (uint64_t)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend);
     if (('\0' < (char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) && ((char)(*(uint8_t *)(0x79 + self)) <= count)) {
-      uint32_t seed;
       span = ((int32_t)count - (int)(char)(*(uint8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend)) + 1;
-      seed = (uint32_t)(*(int *)((uint8_t*)data + 4) * 0x19660d + 0x3c6ef35f);
+      uint32_t seed = (uint32_t)(*(int *)((uint8_t*)data + 4) * 0x19660d + 0x3c6ef35f);
       *(uint32_t *)((uint8_t*)data + 4) = seed;
-      seed = (uint32_t)(seed >> 0xd);
-      *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *(int8_t *)&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
+      seed >>= 0xd;
+      *(char *)&((fields::BSEventEveryNEventsModifier *)self)->m_calculatedNumberOfEventsBeforeSend = (char)(seed % span) + *&((fields::BSEventEveryNEventsModifier *)self)->m_minimumNumberOfEventsBeforeSend;
       return;
     }
   }

@@ -308,12 +308,11 @@ extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 
 void ScreenSplatterTextureManager_Begin(uint64_t self)
 {
-    const uint64_t value1 = sBloodSplatterAlpha01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value1, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
-    const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value3, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
-    const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    BSTextureDB_Request_char(sBloodSplatterAlpha01OPTFilename_uValue_str, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
+    const uint64_t bloodSplatterColor01OPTFilename = sBloodSplatterColor01OPTFilename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterColor01OPTFilename, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t bloodSplatterFlare01Filename = sBloodSplatterFlare01Filename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterFlare01Filename, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
 }
 
 // @f4 0x1401e65e0  bscore/BSRandom.h:56
@@ -575,7 +574,7 @@ void init_ScreenSplatter_spTextures()
 
 // @f4 0x142b5b2a0
 namespace ns_atexit_BSSplatterExtraData_sTag {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSSplatterExtraData::sTag'
 
 extern char BSSplatterExtraData_sTag;
 void BSFixedString_dtor(void *object);

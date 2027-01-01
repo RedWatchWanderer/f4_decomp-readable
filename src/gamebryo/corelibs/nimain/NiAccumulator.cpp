@@ -11,7 +11,6 @@ void NiObject_CopyMembers();
 void NiAccumulator_CopyMembers(void)
 {
     NiObject_CopyMembers();
-    return;
 }
 
 // @f4 0x141bda5c0  gamebryo/corelibs/nimain/NiAccumulator.cpp:63
@@ -20,7 +19,6 @@ void NiObject_LoadBinary();
 void NiAccumulator_LoadBinary(void)
 {
     NiObject_LoadBinary();
-    return;
 }
 
 // @f4 0x141bda5d0  gamebryo/corelibs/nimain/NiAccumulator.cpp:69
@@ -29,7 +27,6 @@ void NiObject_LinkObject();
 void NiAccumulator_LinkObject(void)
 {
     NiObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bda5e0  gamebryo/corelibs/nimain/NiAccumulator.cpp:74
@@ -38,7 +35,6 @@ void NiObject_RegisterStreamables();
 void NiAccumulator_RegisterStreamables(void)
 {
     NiObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bda5f0  gamebryo/corelibs/nimain/NiAccumulator.cpp:79
@@ -47,7 +43,6 @@ void NiObject_SaveBinary();
 void NiAccumulator_SaveBinary(void)
 {
     NiObject_SaveBinary();
-    return;
 }
 
 // @f4 0x141bda600  gamebryo/corelibs/nimain/NiAccumulator.cpp:85
@@ -56,7 +51,6 @@ void NiObject_IsEqual();
 void NiAccumulator_IsEqual(void)
 {
     NiObject_IsEqual();
-    return;
 }
 
 // @f4 0x141bda610  gamebryo/corelibs/nimain/NiAccumulator.cpp:23
@@ -80,20 +74,20 @@ NiAccumulator* NiAccumulator_ctor(NiAccumulator* apThis)
 }   // namespace ns_NiAccumulator_ctor
 
 // @f4 0x141bda640  gamebryo/corelibs/nimain/NiAccumulator.cpp:28
-struct UnkObject {
+struct NiAccumulator {
     uint64_t unk00;
     uint64_t unk08;
     void* m_pkCamera;
 };
 
-void NiAccumulator_StartAccumulating(UnkObject* self, void* pkCamera) {
+void NiAccumulator_StartAccumulating(NiAccumulator* self, void* pkCamera) {
     self->m_pkCamera = pkCamera;
 }
 
 // @f4 0x141bda650  gamebryo/corelibs/nimain/NiAccumulator.cpp:35
 void NiAccumulator_FinishAccumulating(void* rcx)
 {
-    *(void* *)&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
+    *&((fields::NiAccumulator *)rcx)->m_pkCamera = nullptr;
 }
 
 // @f4 0x141bda660  gamebryo/corelibs/nimain/NiAccumulator.cpp:40

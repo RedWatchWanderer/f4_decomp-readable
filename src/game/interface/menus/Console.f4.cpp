@@ -2440,13 +2440,13 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
     uint64_t subLen = strlen(apSubString);
 
-    char* match = BSstristr_TESDataHandler(plastString, apSubString);
-    if (match != 0)
+    char* pstring = BSstristr_TESDataHandler(plastString, apSubString);
+    if (pstring != 0)
     {
         uint32_t offset = static_cast<uint32_t>(subLen);
         do
         {
-            *match = 0;
+            *pstring = 0;
             if (abAllowEmptyFields || *plastString != 0)
             {
                 int zero = 0;
@@ -2486,9 +2486,9 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                 }
             }
 
-            plastString = match + offset;
-            match = BSstristr_TESDataHandler(plastString, apSubString);
-        } while (match != 0);
+            plastString = pstring + offset;
+            pstring = BSstristr_TESDataHandler(plastString, apSubString);
+        } while (pstring != 0);
     }
 
     if (abAllowEmptyFields || *plastString != 0)

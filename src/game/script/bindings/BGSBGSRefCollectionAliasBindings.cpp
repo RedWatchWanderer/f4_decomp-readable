@@ -197,7 +197,7 @@ extern "C" void TESQuest_ClearRefCollectionAlias(void* p, void* alias, void* own
 extern "C" void GameScript_LogAliasError(void* alias, const char* message, void* owner, uint32_t code, int severity);
 
 // The alias object.  src: reasoned name
-struct Alias {
+struct BGSRefCollectionAlias {
     uint8_t m_pad000[0x10];
     void* pOwningQuest;     // +0x10
     uint8_t m_pad018[4];
@@ -211,7 +211,7 @@ struct AliasTarget {
 };
 
 // Clears the alias, or reports that it is not optional.  src: reasoned name
-void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID, Alias* apSelf)
+void GameScript_mem_RefCollectionAlias_RemoveAll(void* apVM, uint32_t auiStackID, BGSRefCollectionAlias* apSelf)
 {
     AliasTarget pquest;
     pquest.m_pTarget = apSelf->pOwningQuest;
@@ -1494,7 +1494,7 @@ void init_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142bf8ec0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1504,7 +1504,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142bf8ed0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1514,7 +1514,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefCollectionAliasBindings
 
 // @f4 0x142bf8ee0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1524,7 +1524,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSRefCollectionAliasBindings() 
 
 // @f4 0x142bf8ef0
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1534,7 +1534,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSRefCollectionAliasBindings()
 
 // @f4 0x142bf8f00
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);
@@ -1544,7 +1544,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSRefCollectionA
 
 // @f4 0x142bf8f10
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSBGSRefCollectionAliasBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSBGSRefCollectionAliasBindings;
 void BSFixedString_dtor(void *object);

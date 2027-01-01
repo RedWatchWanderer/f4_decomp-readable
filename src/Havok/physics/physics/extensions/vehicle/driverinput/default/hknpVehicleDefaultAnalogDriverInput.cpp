@@ -63,29 +63,23 @@ extern "C" __declspec(dllimport) uint64_t __stdcall TlsGetValue(uint32_t);
 uint8_t* hknpVehicleDriverInputAnalogStatus_clone(uint8_t* self)
 {
     uint64_t v0;
-    uint32_t t0;
-    uint64_t r1;
-    uint64_t t2;
-    uint64_t t3;
-    uint64_t r4;
-    uint8_t* t5;
-    t0 = hkMemoryRouter_s_memoryRouter;
-    r1 = TlsGetValue(t0);
-    t2 = *(uint64_t*)((uint8_t*)(uint8_t*)r1 + 0x58);
-    t3 = *(uint64_t*)((uint8_t*)(uint8_t*)t2);
-    r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x20);
-    t5 = *(uint8_t**)((uint8_t*)(uint8_t*)t3 + 0x8);
-    if ((r4 != (uint64_t)0)) {
-        *(uint32_t*)((uint8_t*)(uint8_t*)r4 + 0x8) = 0xffff0001u;
-        *(uint64_t*)((uint8_t*)(uint8_t*)r4) = (uint64_t)hknpVehicleDriverInputAnalogStatus_vftable;
+    uint32_t t0 = hkMemoryRouter_s_memoryRouter;
+    uint64_t r1 = TlsGetValue(t0);
+    uint64_t t2 = *(uint64_t*)((uint8_t*)r1 + 0x58);
+    uint64_t t3 = *(uint64_t*)((uint8_t*)t2);
+    uint64_t r4 = (uint64_t)((hkMemoryAllocator *)t2)->blockAlloc(0x20);
+    uint8_t* t5 = *(uint8_t**)((uint8_t*)t3 + 0x8);
+    if (r4 != (uint64_t)0) {
+        *(uint32_t*)((uint8_t*)r4 + 0x8) = 0xffff0001u;
+        *(uint64_t*)((uint8_t*)r4) = (uint64_t)hknpVehicleDriverInputAnalogStatus_vftable;
         v0 = r4;
     } else {
         v0 = (uint64_t)0;
     }
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionX;
-    *(uint32_t*)((uint8_t*)(uint8_t*)v0 + 0x14) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionY;
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x18) = (uint8_t)*(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_handbrakeButtonPressed_m_bool;
-    *(uint8_t*)((uint8_t*)(uint8_t*)v0 + 0x19) = (uint8_t)*(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_reverseButtonPressed_m_bool;
+    *(uint32_t*)((uint8_t*)v0 + 0x10) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionX;
+    *(uint32_t*)((uint8_t*)v0 + 0x14) = *(uint32_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_positionY;
+    *((uint8_t*)v0 + 0x18) = *(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_handbrakeButtonPressed_m_bool;
+    *((uint8_t*)v0 + 0x19) = *(uint8_t *)&((fields::hknpVehicleDriverInputAnalogStatus *)self)->m_reverseButtonPressed_m_bool;
     return (uint8_t*)v0;
 }
 }   // namespace ns_hknpVehicleDriverInputAnalogStatus_clone
@@ -408,7 +402,7 @@ hkBool hknpVehicleDefaultAnalogDriverInput::calcTryingToReverse(float deltaTime,
 
 // @f4 0x141f96130  Havok/physics/physics/extensions/vehicle/driverinput/default/hknpVehicleDefaultAnalogDriverInput.h:37
 namespace ns_hknpVehicleDriverInputAnalogStatus_operator_new_hknpVehicleDefaultAnalogDriverInput {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

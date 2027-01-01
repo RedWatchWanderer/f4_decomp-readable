@@ -765,8 +765,8 @@ DynamicStorage5* hkcdStaticTree_DynamicStorage5_scalar_deleting_dtor(DynamicStor
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x10);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }

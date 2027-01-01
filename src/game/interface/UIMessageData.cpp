@@ -529,12 +529,20 @@ struct FaderData
     uint8_t bBlockPlayerInput; // +0x30
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern bool FaderData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+FaderData* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_ctor(FaderData*);
 
 void* std_unique_ptr_FaderData::UIMessageDataFactory_CreateT_FaderData()
 {
-    FaderData* __restrict result2 = (FaderData*)(MemoryManager::Instance().Allocate(0 + 0x38, 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    FaderData* __restrict result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x38, 0, 0);
     if (result2)
     {
         UIMessage_ctor(result2);
@@ -571,14 +579,21 @@ struct InventoryUpdateData
     void* pUpdateObj; // +0x20
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char InventoryUpdateData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+InventoryUpdateData* MemoryManager_Allocate(void*, int, int32_t, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_ctor(InventoryUpdateData*);
 
 void* UIMessageDataFactory_CreateT_InventoryUpdateData(std_unique_ptr_InventoryUpdateData* __restrict apArg1)
 {
-    InventoryUpdateData* result2;
-    result2 = (InventoryUpdateData*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    InventoryUpdateData* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
     if (0 != result2)
     {
         UIMessage_ctor(result2);
@@ -876,11 +891,11 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void FaderData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldCallback = *reinterpret_cast<char**>((self + 0x18));
+    if (oldCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldCallback + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<IFadeDoneCallback*>(value1);
+            delete reinterpret_cast<IFadeDoneCallback*>(oldCallback);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;
@@ -990,7 +1005,7 @@ public:
     BSFixedString strAction;
 };
 
-// Scalar deleting destructor of a UI message data object that carries one string.  src: reasoned name
+// Scalar deleting destructor of a UI message data object that carries one string.  Original: LoadingMenuData::scalar deleting destructor. src: reasoned name
 StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* data, uint32_t flags)
 {
     data->StringUIMessageData::~StringUIMessageData();
@@ -1199,7 +1214,7 @@ void init_bhkConvert_vHk2BSScaleSC_UIMessageData()
 // @f4 0x142bf67c0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

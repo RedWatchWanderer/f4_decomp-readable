@@ -4446,9 +4446,9 @@ BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* BSFixedStringIBS
 {
     BSFixedStringIBSTCreatorIHandlerFunctorActorBSFixedStringEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -4805,7 +4805,7 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationEventHandlers()
 // @f4 0x142be7300
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4820,7 +4820,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be73e0
 namespace ns_atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAttachTechniques::AttachTechniqueM'
 
 extern char AttachTechniqueM_at_8_AnimationEventHandlers;
 void BSTScatterTableBase_dtor_BSAttachTechniques(void *object);
@@ -4830,7 +4830,7 @@ void atexit_BSAttachTechniques_AttachTechniqueM_AnimationEventHandlers() { BSTSc
 
 // @f4 0x142be73f0
 namespace ns_atexit_FlavorIdleFilterIndexStrSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::FlavorIdleFilterIndexStrSC'
 
 extern char FlavorIdleFilterIndexStrSC;
 void BSFixedString_dtor(void *object);
@@ -4840,7 +4840,7 @@ void atexit_FlavorIdleFilterIndexStrSC() { BSFixedString_dtor(&FlavorIdleFilterI
 
 // @f4 0x142be7400
 namespace ns_atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::PlayerSightedStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* PlayerSightedStateChangeHandler;
@@ -4853,7 +4853,7 @@ void atexit_AnimationEventHandlers_InitSDM_PlayerSightedStateChangeHandler()
 
 // @f4 0x142be7410
 namespace ns_atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::alertStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* alertStateChangeHandler;
@@ -4866,7 +4866,7 @@ void atexit_AnimationEventHandlers_InitSDM_alertStateChangeHandler()
 
 // @f4 0x142be7420
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler0'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler0;
@@ -4879,7 +4879,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler0()
 
 // @f4 0x142be7430
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler1'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler1;
@@ -4892,7 +4892,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler1()
 
 // @f4 0x142be7440
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler2'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler2;
@@ -4905,7 +4905,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler2()
 
 // @f4 0x142be7450
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler3'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler3;
@@ -4918,7 +4918,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler3()
 
 // @f4 0x142be7460
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4 {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler4'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler4;
@@ -4931,7 +4931,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler4()
 
 // @f4 0x142be7470
 namespace ns_atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::attackStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* attackStateChangeHandler;
@@ -4944,7 +4944,7 @@ void atexit_AnimationEventHandlers_InitSDM_attackStateChangeHandler()
 
 // @f4 0x142be74c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::gunDownStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* gunDownStateChangeHandler;
@@ -4957,7 +4957,7 @@ void atexit_AnimationEventHandlers_InitSDM_gunDownStateChangeHandler()
 
 // @f4 0x142be74d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::playerSneakStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* playerSneakStateChangeHandler;
@@ -4970,7 +4970,7 @@ void atexit_AnimationEventHandlers_InitSDM_playerSneakStateChangeHandler()
 
 // @f4 0x142be74e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::readyStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* readyStateChangeHandler;
@@ -4983,7 +4983,7 @@ void atexit_AnimationEventHandlers_InitSDM_readyStateChangeHandler()
 
 // @f4 0x142be74f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerActionActivateDoneHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerActionActivateDoneHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerActionActivateDoneHandler;
@@ -4996,7 +4996,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerActionActivateDoneHandler()
 
 // @f4 0x142be7500
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAddRagdollHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAddRagdollHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAddRagdollHandler;
@@ -5009,7 +5009,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAddRagdollHandler()
 
 // @f4 0x142be7510
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAllowRotationHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAllowRotationHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAllowRotationHandler;
@@ -5022,7 +5022,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAllowRotationHandler()
 
 // @f4 0x142be7520
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraDeltaStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimatedCameraDeltaStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimatedCameraDeltaStartHandler;
@@ -5035,7 +5035,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraDeltaStartHandl
 
 // @f4 0x142be7530
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimatedCameraEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimatedCameraEndHandler;
@@ -5048,7 +5048,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraEndHandler()
 
 // @f4 0x142be7540
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimatedCameraStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimatedCameraStartHandler;
@@ -5061,7 +5061,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimatedCameraStartHandler()
 
 // @f4 0x142be7550
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimationDrivenHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimationDrivenHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimationDrivenHandler;
@@ -5074,7 +5074,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimationDrivenHandler()
 
 // @f4 0x142be7560
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectDrawHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimationObjectDrawHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimationObjectDrawHandler;
@@ -5087,7 +5087,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectDrawHandler()
 
 // @f4 0x142be7570
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectLoadHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnimationObjectLoadHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnimationObjectLoadHandler;
@@ -5100,7 +5100,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnimationObjectLoadHandler()
 
 // @f4 0x142be7580
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAnticipateAttackHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAnticipateAttackHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAnticipateAttackHandler;
@@ -5113,7 +5113,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAnticipateAttackHandler()
 
 // @f4 0x142be7590
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerArrowAttachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerArrowAttachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerArrowAttachHandler;
@@ -5126,7 +5126,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerArrowAttachHandler()
 
 // @f4 0x142be75a0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerArrowDetachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerArrowDetachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerArrowDetachHandler;
@@ -5139,7 +5139,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerArrowDetachHandler()
 
 // @f4 0x142be75b0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAttachReferenceHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAttachReferenceHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAttachReferenceHandler;
@@ -5152,7 +5152,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAttachReferenceHandler()
 
 // @f4 0x142be75c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAttackStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAttackStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAttackStopHandler;
@@ -5165,7 +5165,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAttackStopHandler()
 
 // @f4 0x142be75d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAttackWinEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAttackWinEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAttackWinEndHandler;
@@ -5178,7 +5178,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAttackWinEndHandler()
 
 // @f4 0x142be75e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAttackWinStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAttackWinStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAttackWinStartHandler;
@@ -5191,7 +5191,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAttackWinStartHandler()
 
 // @f4 0x142be75f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundFadeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAwakeSoundFadeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAwakeSoundFadeHandler;
@@ -5204,7 +5204,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundFadeHandler()
 
 // @f4 0x142be7600
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundPauseHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAwakeSoundPauseHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAwakeSoundPauseHandler;
@@ -5217,7 +5217,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundPauseHandler()
 
 // @f4 0x142be7610
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundResumeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAwakeSoundResumeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAwakeSoundResumeHandler;
@@ -5230,7 +5230,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundResumeHandler()
 
 // @f4 0x142be7620
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerAwakeSoundStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerAwakeSoundStopHandler;
@@ -5243,7 +5243,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerAwakeSoundStopHandler()
 
 // @f4 0x142be7630
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBedEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBedEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBedEnterHandler;
@@ -5256,7 +5256,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBedEnterHandler()
 
 // @f4 0x142be7640
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBedFurnitureExitHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBedFurnitureExitHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBedFurnitureExitHandler;
@@ -5269,7 +5269,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBedFurnitureExitHandler()
 
 // @f4 0x142be7650
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBowDrawnHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBowDrawnHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBowDrawnHandler;
@@ -5282,7 +5282,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBowDrawnHandler()
 
 // @f4 0x142be7660
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBowReleaseHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBowReleaseHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBowReleaseHandler;
@@ -5295,7 +5295,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBowReleaseHandler()
 
 // @f4 0x142be7670
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBowZoomStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBowZoomStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBowZoomStartHandler;
@@ -5308,7 +5308,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBowZoomStartHandler()
 
 // @f4 0x142be7680
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerBowZoomStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerBowZoomStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerBowZoomStopHandler;
@@ -5321,7 +5321,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerBowZoomStopHandler()
 
 // @f4 0x142be7690
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerCameraOverrideStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerCameraOverrideStartHandler;
@@ -5334,7 +5334,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStartHandler()
 
 // @f4 0x142be76a0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerCameraOverrideStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerCameraOverrideStopHandler;
@@ -5347,7 +5347,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerCameraOverrideStopHandler()
 
 // @f4 0x142be76b0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerCameraShakeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerCameraShakeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerCameraShakeHandler;
@@ -5360,7 +5360,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerCameraShakeHandler()
 
 // @f4 0x142be76c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerChairEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerChairEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerChairEnterHandler;
@@ -5373,7 +5373,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerChairEnterHandler()
 
 // @f4 0x142be76d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerChairFurnitureExitHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerChairFurnitureExitHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerChairFurnitureExitHandler;
@@ -5386,7 +5386,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerChairFurnitureExitHandler()
 
 // @f4 0x142be76e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerCullFurnitureBoneHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerCullFurnitureBoneHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerCullFurnitureBoneHandler;
@@ -5399,7 +5399,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerCullFurnitureBoneHandler()
 
 // @f4 0x142be76f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerCullWeaponsHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerCullWeaponsHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerCullWeaponsHandler;
@@ -5412,7 +5412,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerCullWeaponsHandler()
 
 // @f4 0x142be7700
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDeathEmoteHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDeathEmoteHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDeathEmoteHandler;
@@ -5425,7 +5425,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDeathEmoteHandler()
 
 // @f4 0x142be7710
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDeathStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDeathStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDeathStopHandler;
@@ -5438,7 +5438,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDeathStopHandler()
 
 // @f4 0x142be7720
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDesyncInteractionHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDesyncInteractionHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDesyncInteractionHandler;
@@ -5451,7 +5451,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDesyncInteractionHandler()
 
 // @f4 0x142be7730
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDialogueExitHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDialogueExitHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDialogueExitHandler;
@@ -5464,7 +5464,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDialogueExitHandler()
 
 // @f4 0x142be7740
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterBumperHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDisableCharacterBumperHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDisableCharacterBumperHandler;
@@ -5477,7 +5477,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterBumperHandler
 
 // @f4 0x142be7750
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterPitchHandlerr {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDisableCharacterPitchHandlerr'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDisableCharacterPitchHandlerr;
@@ -5490,7 +5490,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDisableCharacterPitchHandlerr
 
 // @f4 0x142be7760
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDisableCollisionHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDisableCollisionHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDisableCollisionHandler;
@@ -5503,7 +5503,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDisableCollisionHandler()
 
 // @f4 0x142be7770
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerDoNotInterruptAnimationHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerDoNotInterruptAnimationHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerDoNotInterruptAnimationHandler;
@@ -5516,7 +5516,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerDoNotInterruptAnimationHandle
 
 // @f4 0x142be7780
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerEjectShellCasingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerEjectShellCasingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerEjectShellCasingHandler;
@@ -5529,7 +5529,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerEjectShellCasingHandler()
 
 // @f4 0x142be7790
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterBumperHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerEnableCharacterBumperHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerEnableCharacterBumperHandler;
@@ -5542,7 +5542,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterBumperHandler(
 
 // @f4 0x142be77a0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterPitchHandlerr {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerEnableCharacterPitchHandlerr'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerEnableCharacterPitchHandlerr;
@@ -5555,7 +5555,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerEnableCharacterPitchHandlerr(
 
 // @f4 0x142be77b0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerEnableCollisionHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerEnableCollisionHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerEnableCollisionHandler;
@@ -5568,7 +5568,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerEnableCollisionHandler()
 
 // @f4 0x142be77c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerEndSummonAnimationHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerEndSummonAnimationHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerEndSummonAnimationHandler;
@@ -5581,7 +5581,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerEndSummonAnimationHandler()
 
 // @f4 0x142be77d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFaceEmotionalIdleHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFaceEmotionalIdleHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFaceEmotionalIdleHandler;
@@ -5594,7 +5594,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFaceEmotionalIdleHandler()
 
 // @f4 0x142be77e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightActionEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightActionEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightActionEndHandler;
@@ -5607,7 +5607,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightActionEndHandler()
 
 // @f4 0x142be77f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightActionEntryEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightActionEntryEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightActionEntryEndHandler;
@@ -5620,7 +5620,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightActionEntryEndHandler()
 
 // @f4 0x142be7800
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightActionGrabHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightActionGrabHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightActionGrabHandler;
@@ -5633,7 +5633,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightActionGrabHandler()
 
 // @f4 0x142be7810
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightActionHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightActionHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightActionHandler;
@@ -5646,7 +5646,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightActionHandler()
 
 // @f4 0x142be7820
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightActionReleaseHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightActionReleaseHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightActionReleaseHandler;
@@ -5659,7 +5659,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightActionReleaseHandler()
 
 // @f4 0x142be7830
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightCrashLandStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightCrashLandStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightCrashLandStartHandler;
@@ -5672,7 +5672,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightCrashLandStartHandler()
 
 // @f4 0x142be7840
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightCruisingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightCruisingHandler;
@@ -5685,7 +5685,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightCruisingHandler()
 
 // @f4 0x142be7850
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightHoveringHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightHoveringHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightHoveringHandler;
@@ -5698,7 +5698,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightHoveringHandler()
 
 // @f4 0x142be7860
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightLandEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightLandEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightLandEndHandler;
@@ -5711,7 +5711,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightLandEndHandler()
 
 // @f4 0x142be7870
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightLandHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightLandHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightLandHandler;
@@ -5724,7 +5724,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightLandHandler()
 
 // @f4 0x142be7880
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightLandingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightLandingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightLandingHandler;
@@ -5737,7 +5737,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightLandingHandler()
 
 // @f4 0x142be7890
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightPerchingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightPerchingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightPerchingHandler;
@@ -5750,7 +5750,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightPerchingHandler()
 
 // @f4 0x142be78a0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerFlightTakeOffHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerFlightTakeOffHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerFlightTakeOffHandler;
@@ -5763,7 +5763,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerFlightTakeOffHandler()
 
 // @f4 0x142be78b0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerGetUpEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerGetUpEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerGetUpEndHandler;
@@ -5776,7 +5776,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerGetUpEndHandler()
 
 // @f4 0x142be78c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerGetUpStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerGetUpStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerGetUpStartHandler;
@@ -5789,7 +5789,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerGetUpStartHandler()
 
 // @f4 0x142be78d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOffHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHeadTrackingOffHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHeadTrackingOffHandler;
@@ -5802,7 +5802,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOffHandler()
 
 // @f4 0x142be78e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOnHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHeadTrackingOnHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHeadTrackingOnHandler;
@@ -5815,7 +5815,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingOnHandler()
 
 // @f4 0x142be78f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOffHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHeadTrackingRotationOffHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHeadTrackingRotationOffHandler;
@@ -5828,7 +5828,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOffHandle
 
 // @f4 0x142be7900
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOnHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHeadTrackingRotationOnHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHeadTrackingRotationOnHandler;
@@ -5841,7 +5841,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHeadTrackingRotationOnHandler
 
 // @f4 0x142be7910
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHitFrameHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHitFrameHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHitFrameHandler;
@@ -5854,7 +5854,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHitFrameHandler()
 
 // @f4 0x142be7920
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerHolotapeLoadedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerHolotapeLoadedHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerHolotapeLoadedHandler;
@@ -5867,7 +5867,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerHolotapeLoadedHandler()
 
 // @f4 0x142be7930
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerIdleDialogueEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerIdleDialogueEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerIdleDialogueEnterHandler;
@@ -5880,7 +5880,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerIdleDialogueEnterHandler()
 
 // @f4 0x142be7940
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerIdleFlavorHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerIdleFlavorHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerIdleFlavorHandler;
@@ -5893,7 +5893,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerIdleFlavorHandler()
 
 // @f4 0x142be7950
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerInterruptCastHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerInterruptCastHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerInterruptCastHandler;
@@ -5906,7 +5906,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerInterruptCastHandler()
 
 // @f4 0x142be7960
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerJumpHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerJumpHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerJumpHandler;
@@ -5919,7 +5919,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerJumpHandler()
 
 // @f4 0x142be7970
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerKillActorHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerKillActorHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerKillActorHandler;
@@ -5932,7 +5932,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerKillActorHandler()
 
 // @f4 0x142be7980
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerKillMoveEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerKillMoveEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerKillMoveEndHandler;
@@ -5945,7 +5945,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerKillMoveEndHandler()
 
 // @f4 0x142be7990
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerKillMoveStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerKillMoveStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerKillMoveStartHandler;
@@ -5958,7 +5958,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerKillMoveStartHandler()
 
 // @f4 0x142be79a0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerKnockdownHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerKnockdownHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerKnockdownHandler;
@@ -5971,7 +5971,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerKnockdownHandler()
 
 // @f4 0x142be79b0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerKnockdownTargetHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerKnockdownTargetHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerKnockdownTargetHandler;
@@ -5984,7 +5984,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerKnockdownTargetHandler()
 
 // @f4 0x142be79c0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellCastHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerLeftHandSpellCastHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerLeftHandSpellCastHandler;
@@ -5997,7 +5997,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellCastHandler()
 
 // @f4 0x142be79d0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellFireHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerLeftHandSpellFireHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerLeftHandSpellFireHandler;
@@ -6010,7 +6010,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerLeftHandSpellFireHandler()
 
 // @f4 0x142be79e0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerLoopingActivateHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerLoopingActivateHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerLoopingActivateHandler;
@@ -6023,7 +6023,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerLoopingActivateHandler()
 
 // @f4 0x142be79f0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerMotionDrivenHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerMotionDrivenHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerMotionDrivenHandler;
@@ -6036,7 +6036,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerMotionDrivenHandler()
 
 // @f4 0x142be7a00
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerMountDismountEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerMountDismountEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerMountDismountEndHandler;
@@ -6049,7 +6049,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerMountDismountEndHandler()
 
 // @f4 0x142be7a10
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerNPCAttachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerNPCAttachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerNPCAttachHandler;
@@ -6062,7 +6062,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerNPCAttachHandler()
 
 // @f4 0x142be7a20
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerNPCDetachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerNPCDetachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerNPCDetachHandler;
@@ -6075,7 +6075,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerNPCDetachHandler()
 
 // @f4 0x142be7a30
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPairedAttackDialogueHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPairedAttackDialogueHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPairedAttackDialogueHandler;
@@ -6088,7 +6088,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPairedAttackDialogueHandler()
 
 // @f4 0x142be7a40
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPairedStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPairedStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPairedStopHandler;
@@ -6101,7 +6101,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPairedStopHandler()
 
 // @f4 0x142be7a50
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPerformActivationHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPerformActivationHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPerformActivationHandler;
@@ -6114,7 +6114,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPerformActivationHandler()
 
 // @f4 0x142be7a60
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPickNewIdleHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPickNewIdleHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPickNewIdleHandler;
@@ -6127,7 +6127,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPickNewIdleHandler()
 
 // @f4 0x142be7a70
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPipboyBootSequenceHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPipboyBootSequenceHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPipboyBootSequenceHandler;
@@ -6140,7 +6140,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPipboyBootSequenceHandler()
 
 // @f4 0x142be7a80
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideEndHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPitchOverrideEndHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPitchOverrideEndHandler;
@@ -6153,7 +6153,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideEndHandler()
 
 // @f4 0x142be7a90
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideStartHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPitchOverrideStartHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPitchOverrideStartHandler;
@@ -6166,7 +6166,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPitchOverrideStartHandler()
 
 // @f4 0x142be7aa0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerBedEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPlayerBedEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPlayerBedEnterHandler;
@@ -6179,7 +6179,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerBedEnterHandler()
 
 // @f4 0x142be7ab0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPlayerChairEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPlayerChairEnterHandler;
@@ -6191,7 +6191,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler()
 }   // namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerChairEnterHandler
 
 // @f4 0x142be7ac0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPlayerFastEquipSoundHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPlayerFastEquipSoundHandler;
@@ -6203,7 +6203,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerFastEquipSoundHandler()
 
 // @f4 0x142be7ad0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerFurnitureExitHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPlayerFurnitureExitHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPlayerFurnitureExitHandler;
@@ -6216,7 +6216,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerFurnitureExitHandler()
 
 // @f4 0x142be7ae0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerPlayerTerminalEnterHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerPlayerTerminalEnterHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerPlayerTerminalEnterHandler;
@@ -6229,7 +6229,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerPlayerTerminalEnterHandler()
 
 // @f4 0x142be7af0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRagdollAndGetUpHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRagdollAndGetUpHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRagdollAndGetUpHandler;
@@ -6242,7 +6242,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRagdollAndGetUpHandler()
 
 // @f4 0x142be7b00
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRecoilStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRecoilStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRecoilStopHandler;
@@ -6255,7 +6255,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRecoilStopHandler()
 
 // @f4 0x142be7b10
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerReevaluateGraphStateHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerReevaluateGraphStateHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerReevaluateGraphStateHandler;
@@ -6268,7 +6268,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerReevaluateGraphStateHandler()
 
 // @f4 0x142be7b20
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRemCharConHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRemCharConHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRemCharConHandler;
@@ -6281,7 +6281,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRemCharConHandler()
 
 // @f4 0x142be7b30
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRemRagdollHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRemRagdollHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRemRagdollHandler;
@@ -6294,7 +6294,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRemRagdollHandler()
 
 // @f4 0x142be7b40
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellCastHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRightHandSpellCastHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRightHandSpellCastHandler;
@@ -6307,7 +6307,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellCastHandler()
 
 // @f4 0x142be7b50
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellFireHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerRightHandSpellFireHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerRightHandSpellFireHandler;
@@ -6320,7 +6320,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerRightHandSpellFireHandler()
 
 // @f4 0x142be7b60
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerSandManKillHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerSandManKillHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerSandManKillHandler;
@@ -6333,7 +6333,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerSandManKillHandler()
 
 // @f4 0x142be7b70
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerStaggeredStopHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerStaggeredStopHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerStaggeredStopHandler;
@@ -6346,7 +6346,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerStaggeredStopHandler()
 
 // @f4 0x142be7b80
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerStartFloatingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerStartFloatingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerStartFloatingHandler;
@@ -6359,7 +6359,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerStartFloatingHandler()
 
 // @f4 0x142be7b90
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerStartPCapVoiceHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerStartPCapVoiceHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerStartPCapVoiceHandler;
@@ -6372,7 +6372,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerStartPCapVoiceHandler()
 
 // @f4 0x142be7ba0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerStopFloatingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerStopFloatingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerStopFloatingHandler;
@@ -6385,7 +6385,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerStopFloatingHandler()
 
 // @f4 0x142be7bb0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerStopMountCameraHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerStopMountCameraHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerStopMountCameraHandler;
@@ -6398,7 +6398,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerStopMountCameraHandler()
 
 // @f4 0x142be7bc0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerSyncDeferDeathHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerSyncDeferDeathHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerSyncDeferDeathHandler;
@@ -6411,7 +6411,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerSyncDeferDeathHandler()
 
 // @f4 0x142be7bd0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerSyncEarlyExitHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerSyncEarlyExitHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerSyncEarlyExitHandler;
@@ -6424,7 +6424,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerSyncEarlyExitHandler()
 
 // @f4 0x142be7be0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUncullBoneHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUncullBoneHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUncullBoneHandler;
@@ -6437,7 +6437,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUncullBoneHandler()
 
 // @f4 0x142be7bf0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUncullFurnitureBoneHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUncullFurnitureBoneHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUncullFurnitureBoneHandler;
@@ -6450,7 +6450,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUncullFurnitureBoneHandler()
 
 // @f4 0x142be7c00
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUncullWeaponsHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUncullWeaponsHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUncullWeaponsHandler;
@@ -6463,7 +6463,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUncullWeaponsHandler()
 
 // @f4 0x142be7c10
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUpdateSightedHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUpdateSightedHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUpdateSightedHandler;
@@ -6476,7 +6476,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUpdateSightedHandler()
 
 // @f4 0x142be7c20
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUseStealthBoyHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUseStealthBoyHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUseStealthBoyHandler;
@@ -6489,7 +6489,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUseStealthBoyHandler()
 
 // @f4 0x142be7c30
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerUseStimpakHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerUseStimpakHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerUseStimpakHandler;
@@ -6502,7 +6502,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerUseStimpakHandler()
 
 // @f4 0x142be7c40
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellCastHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerVoiceSpellCastHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerVoiceSpellCastHandler;
@@ -6515,7 +6515,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellCastHandler()
 
 // @f4 0x142be7c50
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellFireHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerVoiceSpellFireHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerVoiceSpellFireHandler;
@@ -6528,7 +6528,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerVoiceSpellFireHandler()
 
 // @f4 0x142be7c60
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponAttachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponAttachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponAttachHandler;
@@ -6541,7 +6541,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponAttachHandler()
 
 // @f4 0x142be7c70
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginDrawHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponBeginDrawHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponBeginDrawHandler;
@@ -6554,7 +6554,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginDrawHandler()
 
 // @f4 0x142be7c80
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginSheatheHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponBeginSheatheHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponBeginSheatheHandler;
@@ -6567,7 +6567,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponBeginSheatheHandler()
 
 // @f4 0x142be7c90
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponDetachHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponDetachHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponDetachHandler;
@@ -6580,7 +6580,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponDetachHandler()
 
 // @f4 0x142be7ca0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponDrawHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponDrawHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponDrawHandler;
@@ -6593,7 +6593,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponDrawHandler()
 
 // @f4 0x142be7cb0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponSheatheHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponSheatheHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponSheatheHandler;
@@ -6606,7 +6606,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponSheatheHandler()
 
 // @f4 0x142be7cc0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerWeaponSwingHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerWeaponSwingHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerWeaponSwingHandler;
@@ -6619,7 +6619,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerWeaponSwingHandler()
 
 // @f4 0x142be7cd0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_registerZeroPitchHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::registerZeroPitchHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* registerZeroPitchHandler;
@@ -6632,7 +6632,7 @@ void atexit_AnimationEventHandlers_InitSDM_registerZeroPitchHandler()
 
 // @f4 0x142be7ce0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::relaxedStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* relaxedStateChangeHandler;
@@ -6645,7 +6645,7 @@ void atexit_AnimationEventHandlers_InitSDM_relaxedStateChangeHandler()
 
 // @f4 0x142be7cf0
 namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::reloadCompleteHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* reloadCompleteHandler;
@@ -6658,7 +6658,7 @@ void atexit_AnimationEventHandlers_InitSDM_reloadCompleteHandler()
 
 // @f4 0x142be7d00
 namespace ns_atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::reloadStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* reloadStateChangeHandler;
@@ -6671,7 +6671,7 @@ void atexit_AnimationEventHandlers_InitSDM_reloadStateChangeHandler()
 
 // @f4 0x142be7d50
 namespace ns_atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::sightedStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* sightedStateChangeHandler;
@@ -6684,7 +6684,7 @@ void atexit_AnimationEventHandlers_InitSDM_sightedStateChangeHandler()
 
 // @f4 0x142be7d60
 namespace ns_atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::sneakStateChangeHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* sneakStateChangeHandler;
@@ -6697,7 +6697,7 @@ void atexit_AnimationEventHandlers_InitSDM_sneakStateChangeHandler()
 
 // @f4 0x142be7d70
 namespace ns_atexit_AnimationEventHandlers_InitSDM_weaponFireHandler {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'AnimationEventHandlers::InitSDM::weaponFireHandler'
 
 extern char IBSTCreator_IHandlerFunctor_Actor_BSFixedString_vftable;
 extern void* weaponFireHandler;

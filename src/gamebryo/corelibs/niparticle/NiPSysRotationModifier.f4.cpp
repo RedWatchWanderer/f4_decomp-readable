@@ -26,12 +26,16 @@ struct NiPSysRotationModifier {
 };
 
 struct HeapManager;
+extern HeapManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
 extern void* NiPSysRotationModifier_vftable;
 extern float NiPoint3_UNIT_X;
 extern float NiPoint3_UNIT_X_y;
 extern float NiPoint3_UNIT_X_z;
 extern __declspec(thread) int etMemContextS;
 
+void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
+void* MemoryManager_Allocate(HeapManager* heap, size_t size, size_t alignment, bool aligned);
 void NiPSysModifier_ctor(void* object);
 
 struct AllocationTagScope {
@@ -48,8 +52,10 @@ struct AllocationTagScope {
 // Allocates and constructs a particle-system rotation modifier under allocation tag 0x3e.
 NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     AllocationTagScope tag(0x3e);
-    NiPSysRotationModifier* pkObject;
-    pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager::Instance().Allocate(0x50, 0, false));
+    if (MemoryManager_Instance_uiinitFence != 2u) {
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    NiPSysRotationModifier* pkObject = static_cast<NiPSysRotationModifier*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false));
     if (pkObject) {
         NiPSysModifier_ctor(pkObject);
         pkObject->vtable = &NiPSysRotationModifier_vftable;
@@ -63,7 +69,6 @@ NiPSysRotationModifier* NiPSysRotationModifier_CreateObject() {
     }
     return pkObject;
 }
-
 }   // namespace ns_NiPSysRotationModifier_CreateObject
 
 // @f4 0x141c78500  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:35
@@ -107,8 +112,8 @@ NiPSysRotationModifier* NiPSysRotationModifier_ctor(NiPSysRotationModifier* apTh
 	apThis->m_kInitialAxis_x = kInitialAxis->x;
 	apThis->m_kInitialAxis_y = kInitialAxis->y;
 	apThis->m_kInitialAxis_z = kInitialAxis->z;
-	apThis->m_bRandomInitialAxis = (unsigned char)((unsigned char)bRandomInitialAxis);
-	apThis->m_bRandomRotSpeedSign = (unsigned char)((unsigned char)bRandomRotSpeedSign);
+	apThis->m_bRandomInitialAxis = (unsigned char)bRandomInitialAxis;
+	apThis->m_bRandomRotSpeedSign = (unsigned char)bRandomRotSpeedSign;
 	return apThis;
 }
 }   // namespace ns_NiPSysRotationModifier_ctor_char

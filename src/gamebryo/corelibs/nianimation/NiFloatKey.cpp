@@ -31,7 +31,7 @@ extern uint64_t NiAnimationKey_ms_fillderived;
 uint32_t NiFloatKey_RegisterLoader()
 {
     const uint8_t value1 = bRegistered_NiFloatKey;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         return 0;
     }
     bRegistered_NiFloatKey = 1;
@@ -66,13 +66,13 @@ void NiFloatKey_Equal();
 
 void NiFloatKey_RegisterSupportedFunctions(unsigned int auiArg0, unsigned int auiArg1)
 {
-	NiAnimationKey_ms_interps[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiFloatKey_Interpolate_address;
-	NiAnimationKey_ms_curves[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_equals[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiFloatKey_Equal;
-	NiAnimationKey_ms_interpd1s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_interpd2s[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_inserts[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = 0;
-	NiAnimationKey_ms_fillderived[(int)((unsigned int)auiArg1) + (((int)((unsigned int)auiArg0) * 3) * 2)] = NiFloatKey_FillDerivedVals_address;
+	NiAnimationKey_ms_interps[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_Interpolate_address;
+	NiAnimationKey_ms_curves[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_equals[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_Equal;
+	NiAnimationKey_ms_interpd1s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_interpd2s[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_inserts[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = 0;
+	NiAnimationKey_ms_fillderived[(int)(auiArg1) + (((int)(auiArg0) * 3) * 2)] = NiFloatKey_FillDerivedVals_address;
 }
 
 // @f4 0x141c2d0a0  gamebryo/corelibs/nianimation/NiFloatKey.cpp:154
@@ -99,15 +99,15 @@ public:
 uint64_t NiFloatKey_LoadBinary(uint64_t self, NiStream* stream)
 {
     NiAnimationKey_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(stream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0x4, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiFloatKey_LoadBinary
 
 // @f4 0x141c2d100  gamebryo/corelibs/nianimation/NiFloatKey.cpp:169
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::SaveToStream
 
 void NiFloatKey_SaveToStream()
 {
@@ -130,16 +130,16 @@ public:
 uint64_t NiFloatKey_SaveBinary(NiStream* stream, uint64_t pkKey)
 {
     NiAnimationKey_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(stream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x4, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(stream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x4, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiFloatKey_SaveBinary
 
 // @f4 0x141c2d160  gamebryo/corelibs/nianimation/NiFloatKey.cpp:116
 namespace ns_NiFloatKey_Interpolate {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::Interpolate
 
 void NiFloatKey_Interpolate()
 {
@@ -158,7 +158,7 @@ void* NiFloatKeyautoloader_ctor(void* object)
 
 // @f4 0x141c2d430  gamebryo/corelibs/nianimation/NiFloatKey.inl:72
 namespace ns_NiFloatKey_Copy {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::Copy
 
 void NiFloatKey_Copy()
 {
@@ -166,7 +166,7 @@ void NiFloatKey_Copy()
 }   // namespace ns_NiFloatKey_Copy
 
 // @f4 0x141c2d440  gamebryo/corelibs/nianimation/NiFloatKey.inl:78
-// Same code as 0x1416dcfd0 (matched). Original name unknown.
+// Same code as 0x1416dcfd0 (matched). Original: NiFloatKey::CreateArray
 int NiFloatKey_CreateArray()
 {
     return 0;
@@ -174,7 +174,7 @@ int NiFloatKey_CreateArray()
 
 // @f4 0x141c2d450  gamebryo/corelibs/nianimation/NiFloatKey.inl:85
 namespace ns_NiFloatKey_DeleteArray {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::DeleteArray
 
 void NiFloatKey_DeleteArray()
 {
@@ -182,7 +182,7 @@ void NiFloatKey_DeleteArray()
 }   // namespace ns_NiFloatKey_DeleteArray
 
 // @f4 0x141c2d460  gamebryo/corelibs/nianimation/NiFloatKey.inl:66
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: NiFloatKey::FillDerivedVals
 
 void NiFloatKey_FillDerivedVals()
 {

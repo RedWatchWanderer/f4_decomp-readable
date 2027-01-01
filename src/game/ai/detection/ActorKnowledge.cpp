@@ -324,16 +324,24 @@ void ActorKnowledge_ClearDetectionState(HolderAt18* holder)
 
 // @f4 0x140f5d9e0  game/ai/detection/ActorKnowledge.cpp:336
 namespace ns_ActorKnowledge_LoadGame {
-struct SaveStream;
+struct BGSLoadFormBuffer;
 
-void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(SaveStream* stream, uint32_t* formID);
-void BGSLoadGameBuffer_LoadDataEndian(SaveStream* stream, void* data, uint32_t size, uint32_t elementSize);
-void AITimeStamp_LoadGame(AITimeStamp* state, SaveStream* stream);
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(BGSLoadFormBuffer* stream, uint32_t* formID);
+void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* stream, void* data, uint32_t size, uint32_t elementSize);
+void AITimeStamp_LoadGame(AITimeStamp* state, BGSLoadFormBuffer* stream);
 
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
 }
 
 // Reference-counted engine object (NiRefObject: count at 0x08, slot 1 deletes it).
@@ -352,7 +360,7 @@ struct DetectionState : NiRefObject
 };
 
 DetectionState* DetectionState_ctor(DetectionState* memory);
-void DetectionState_LoadGame(DetectionState* record, SaveStream* stream);
+void DetectionState_LoadGame(DetectionState* record, BGSLoadFormBuffer* stream);
 
 // Counted pointer (NiPointer).
 template <class T>
@@ -387,11 +395,11 @@ struct ActorKnowledge
     uint32_t iFlags;                // 0x48
     AITimeStamp fDetectionQueuedTimeStamp;             // 0x4c
 
-    void ActorKnowledge_LoadGame(SaveStream* stream);
+    void ActorKnowledge_LoadGame(BGSLoadFormBuffer* stream);
 };
 
 // Loads the record's ids, value and state, then the optional sub-record.
-void ActorKnowledge::ActorKnowledge_LoadGame(SaveStream* apLoadGameBuffer)
+void ActorKnowledge::ActorKnowledge_LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hOwner);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &hTarget);
@@ -1027,21 +1035,21 @@ extern "C" void ActorKnowledge_dtor(ActorKnowledge* self)
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct DetectionState {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    DetectionState* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_DetectionState_operator_assign_ActorKnowledge(RefCell42a* self, DetectionState* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    DetectionState* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1126,10 +1134,10 @@ void* ActorKnowledge_scalar_deleting_dtor(ActorKnowledge* apArg1, int apArg2)
     BSTArray_NiPointer_DetectionListener_BSTArrayHeapAllocator_dtor(&apArg1->m30, apArg2);
     if (apArg1->spDetectionState != 0)
     {
-        DetectionState* value2 = apArg1->spDetectionState;
+        DetectionState* oldDetectionState = apArg1->spDetectionState;
         if (_InterlockedDecrement((long*)&apArg1->spDetectionState->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDetectionState->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -1540,7 +1548,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142be6c80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge()
 {
@@ -1548,7 +1556,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowle
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorKnowledge
 
 // @f4 0x142be6c90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowledge()
 {
@@ -1556,7 +1564,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorKnowled
 
 // @f4 0x142be6ca0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge()
 {
@@ -1565,7 +1573,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorKnowledge()
 
 // @f4 0x142be6cb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorKnowledge()
 {
@@ -1605,9 +1613,8 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
         if (ActorKnowledge_QueuedDetectionListenerArray_iSize != 0)
         {
             void* value = ActorKnowledge_QueuedDetectionListenerArray;
-            int value2 = ActorKnowledge_QueuedDetectionListenerArray_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)ActorKnowledge_QueuedDetectionListenerArray_iSize;
             do
             {
                 if (cur->m0 != 0)
@@ -1620,7 +1627,7 @@ void atexit_ActorKnowledge_QueuedDetectionListenerArray()
                     }
                 }
                 cur = (Object*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value6 = cur;
         }

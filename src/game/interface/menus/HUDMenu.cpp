@@ -75,6 +75,8 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 
+namespace Scaleform { namespace GFx { class Value; } }
+
 template <class L, class R> struct ArrayEqualFunctor;
 namespace ExitPowerArmor { struct Event; }
 namespace PreloadPowerArmor { struct Event; }
@@ -549,15 +551,13 @@ HUDMenu::~HUDMenu()
         void* value11 = sub->m0;
         if (sub->m10 != 0)
         {
-            int value6 = sub->m10;
-            void* value7 = sub->m0;
-            void* cur = value7;
-            unsigned __int64 cur2 = (unsigned int)value6;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSFixedString_dtor(cur);
                 cur = (uint8_t*)cur + 0x8;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value11 = cur;
         }
@@ -712,7 +712,6 @@ uint32_t HUDMenu_ProcessEvent_RequestHUDModesEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>(arEvent);
     char* v2 = *reinterpret_cast<char**>((v1 + 0xE8));
-    char* v3 = *reinterpret_cast<char**>(v2);
     (*reinterpret_cast<void (***)(char*, char*, char*)>(v2))[5](v2, (self + 0x118), self);
     return Continue;
 }
@@ -736,8 +735,7 @@ void HUDMenu_UpdateHUDOpacity(char* self)
 {
     layout::Interface3D_Renderer* pHUDRenderer = Interface3D_Renderer_GetByName((self + 0x48));
     if (pHUDRenderer != 0) {
-        float value2 = fHUDOpacity_uValue_str;
-        pHUDRenderer->OpacityAlpha = value2;
+        pHUDRenderer->OpacityAlpha = fHUDOpacity_uValue_str;
     }
 }
 }   // namespace ns_HUDMenu_UpdateHUDOpacity
@@ -930,7 +928,6 @@ void HUDMenu::OnHUDModeChanged()
 
 // @f4 0x1412798b0  game/interface/menus/HUDMenu.cpp:920
 namespace ns_HUDMenu_SetHUDColor {
-
 // src: PDB 1.10.155
 class HUDComponentBase {
 public:
@@ -1035,8 +1032,6 @@ void BSTEventSource_ColorUpdateEvent_Notify(void* source, const ColorUpdateEvent
 // src: PC_PDB_2019 0x1412798b0
 void HUDMenu::SetHUDColor()
 {
-    ComponentPtr* end;
-    ComponentPtr* begin;
     HUDMenu* menu = this;
     ColorUpdateEvent event = {};
     ColorEventSource* source = BSTSingletonSDMBase_pinstanceS_ColorUpdateEvent;
@@ -1047,8 +1042,8 @@ void HUDMenu::SetHUDColor()
     BSTEventSource_ColorUpdateEvent_Notify(&source->eventSource, &event);
 
     uint32_t count = menu->HUDObjectsA.size;
-    begin = BSTSmallArray<ComponentPtr, 32>::first(&menu->HUDObjectsA, count);
-    end = nullptr;
+    ComponentPtr* begin = BSTSmallArray<ComponentPtr, 32>::first(&menu->HUDObjectsA, count);
+    ComponentPtr* end = nullptr;
     end = BSTSmallArray<ComponentPtr, 32>::last(&menu->HUDObjectsA, (uint64_t)count, end);
     for (; begin != end; ++begin) {
         (*begin)->updateColor();
@@ -1077,14 +1072,14 @@ unsigned int HUDMenu_ProcessEvent_UserEventEnabledEvent(void*, Arg1* arEvent)
 	{
 	if (!(arEvent->iNewUserEventFlag & 1))
 	{
-	if ((arEvent->u4 & 1))
+	if (arEvent->u4 & 1)
 	{
 	unsigned __int64 movementDisabled = HUDMode_QMovementDisabled();
 	SendHUDMessage_PushHudMode(movementDisabled);
 	return Continue;
 	}
 	}
-	if ((arEvent->iNewUserEventFlag & 1))
+	if (arEvent->iNewUserEventFlag & 1)
 	{
 	unsigned __int64 movementDisabled2 = HUDMode_QMovementDisabled();
 	SendHUDMessage_PopHudMode(movementDisabled2);
@@ -1109,9 +1104,8 @@ void PowerArmorHUDMenu_dtor(char* self)
     *reinterpret_cast<char**>(self) = PowerArmorHUDMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorHUDMenu_vftable_BSInputEventUser;
     *reinterpret_cast<char**>((self + 0xE0)) = PowerArmorHUDMenu_vftable;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
-    if (value1 != 0) {
-        BSTEventSource_HUDModeEvent_UnregisterSink((value1 + 0x10), (self + 0xE0));
+    if (BSTSingletonSDMBase_pinstanceS_HUDModeEvent != 0) {
+        BSTEventSource_HUDModeEvent_UnregisterSink((BSTSingletonSDMBase_pinstanceS_HUDModeEvent + 0x10), (self + 0xE0));
     }
     char* value4 = *reinterpret_cast<char**>((self + 0xE8));
     if (value4 != 0) {
@@ -1148,9 +1142,7 @@ extern "C" void PowerArmorHUDMenu_AdvanceMovie(PowerArmorHUDMenu_AdvanceMovie_Se
 uint32_t PowerArmorHUDMenu_ProcessEvent(char* self, char* arEvent)
 {
     char* v1 = *reinterpret_cast<char**>((self + 0x8));
-    char* v2 = *reinterpret_cast<char**>(arEvent);
-    char* v3 = *reinterpret_cast<char**>(v1);
-    (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, v2);
+    (*reinterpret_cast<void (***)(char*, char*)>(v1))[5](v1, *reinterpret_cast<char**>(arEvent));
     return Continue;
 }
 
@@ -1309,56 +1301,28 @@ void atexit_atonexit(__int64);
 
 void PowerArmorGeometry_dtor(__int64 obj)
 {
-    unsigned int value;
     unsigned int value2;
-    __int64 value3;
     unsigned int value4;
     __int64 value5;
-    unsigned int value6;
     unsigned int value7;
-    __int64 value8;
     unsigned int value9;
     __int64 value10;
-    __int64 eventSource;
-    __int64 value12;
-    __int64 value13;
-    __int64 eventSource2;
-    __int64 value15;
-    __int64 value16;
-    __int64 ptr;
-    __int64 ptr2;
-    __int64 index;
     unsigned int value17;
     __int64 count;
     __int64 value18;
     __int64 value19;
-    __int64 value20;
-    __int64 value21;
-    __int64 value22;
-    __int64 value23;
-    __int64 value24;
-    __int64 ptr3;
-    __int64 ptr4;
-    __int64 value25;
     __int64 value26;
     __int64 value27;
-    __int64 value28;
     __int64 value29;
     __int64 value30;
-    __int64 value31;
     __int64 value32;
     __int64 value33;
-    __int64 value34;
     __int64 value35;
     __int64 value36;
-    __int64 value37;
     __int64 value38;
     __int64 value39;
-    __int64 value40;
     __int64 value41;
     __int64 value42;
-    unsigned char flag;
-    unsigned char flag2;
     __int64 ptr5;
     int interlockedDecrement;
     __int64 ptr6;
@@ -1368,15 +1332,15 @@ void PowerArmorGeometry_dtor(__int64 obj)
     *(__int64*)obj = (__int64)PowerArmorGeometry_vftable_SimpleAnimationGraphManagerHolder;
     *(__int64*)(obj + 0x18) = (__int64)PowerArmorGeometry_vftable_PreloadPowerArmor;
     *(__int64*)(obj + 0x20) = (__int64)PowerArmorGeometry_vftable_ExitPowerArmor;
-    value = *(int*)S47_HUDMenu;
-    flag = (unsigned char)((unsigned char)value & 1);
+    unsigned int value = *(int*)S47_HUDMenu;
+    unsigned char flag = (unsigned char)((unsigned char)value & 1);
     if (flag == 0) {
         value2 = value | 1;
         *(int*)S47_HUDMenu = value2;
         BSFixedString_ctor_char((__int64)PowerArmorRendererStr, (__int64)"PowerArmorRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr_address);
     }
-    value3 = Interface3D_Renderer_GetByName((__int64)PowerArmorRendererStr);
+    __int64 value3 = Interface3D_Renderer_GetByName((__int64)PowerArmorRendererStr);
     if (value3 == 0) {
         value4 = (unsigned int)value3 + 6;
         value3 = Interface3D_Renderer_Create((__int64)PowerArmorRendererStr, value4, (float)0, 0);
@@ -1385,15 +1349,15 @@ void PowerArmorGeometry_dtor(__int64 obj)
     value5 = value3;
     Interface3D_Renderer_Release(value5);
     done:
-    value6 = *(int*)S48_HUDMenu;
-    flag2 = (unsigned char)((unsigned char)value6 & 1);
+    unsigned int value6 = *(int*)S48_HUDMenu;
+    unsigned char flag2 = (unsigned char)((unsigned char)value6 & 1);
     if (flag2 == 0) {
         value7 = value6 | 1;
         *(int*)S48_HUDMenu = value7;
         BSFixedString_ctor_char((__int64)HUDRainRendererStr, (__int64)"HUDRainRenderer");
         atexit_atonexit((__int64)atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr_address);
     }
-    value8 = Interface3D_Renderer_GetByName((__int64)HUDRainRendererStr);
+    __int64 value8 = Interface3D_Renderer_GetByName((__int64)HUDRainRendererStr);
     if (value8 == 0) {
         value9 = (unsigned int)value8 + 6;
         value8 = Interface3D_Renderer_Create((__int64)HUDRainRendererStr, value9, (float)0, 0);
@@ -1402,15 +1366,15 @@ void PowerArmorGeometry_dtor(__int64 obj)
     value10 = value8;
     Interface3D_Renderer_Release(value10);
     done2:
-    eventSource = PreloadPowerArmor_QEventSource();
-    value12 = obj + 24;
-    value13 = eventSource;
+    __int64 eventSource = PreloadPowerArmor_QEventSource();
+    __int64 value12 = obj + 24;
+    __int64 value13 = eventSource;
     BSTEventSource_PreloadPowerArmor_Event_UnregisterSink(value13, value12);
-    eventSource2 = ExitPowerArmor_QEventSource();
-    value15 = obj + 32;
-    value16 = eventSource2;
+    __int64 eventSource2 = ExitPowerArmor_QEventSource();
+    __int64 value15 = obj + 32;
+    __int64 value16 = eventSource2;
     BSTEventSource_ExitPowerArmor_Event_UnregisterSink(value16, value15);
-    ptr = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spdbHUDRain_m_pObject;
+    __int64 ptr = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spdbHUDRain_m_pObject;
     if (ptr != 0) {
         ptr5 = (__int64)(int*)(ptr + 8);
         interlockedDecrement = _InterlockedDecrement((long*)ptr5);
@@ -1419,8 +1383,8 @@ void PowerArmorGeometry_dtor(__int64 obj)
             ((NiRefObject*)ptr)->DeleteThis();
         }
     }
-    ptr2 = obj + 320;
-    index = *(__int64*)ptr2;
+    __int64 ptr2 = obj + 320;
+    __int64 index = *(__int64*)ptr2;
     if (index != 0) {
         value17 = *(int*)(ptr2 + 0x10);
         if (value17 != 0) {
@@ -1428,44 +1392,44 @@ void PowerArmorGeometry_dtor(__int64 obj)
             do {
                 value18 = index;
                 BSFixedString_dtor(value18);
-                index = index + 8;
-                count = count - 1;
+                index += 8;
+                --count;
             } while (count != 0);
         }
         value19 = ptr2;
         BSTArrayHeapAllocator_Deallocate(value19);
         *(int*)(ptr2 + 0x10) = 0;
     }
-    value20 = ptr2 + 16;
+    __int64 value20 = ptr2 + 16;
     BSTArrayBase_dtor(value20);
-    value21 = ptr2;
+    __int64 value21 = ptr2;
     BSTArrayHeapAllocator_dtor(value21);
-    value22 = obj + 296;
+    __int64 value22 = obj + 296;
     BSTArray_Clear_NiNode(value22, 1);
-    value23 = obj + 312;
+    __int64 value23 = obj + 312;
     BSTArrayBase_dtor(value23);
-    value24 = obj + 296;
+    __int64 value24 = obj + 296;
     BSTArrayHeapAllocator_dtor(value24);
-    ptr3 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
-    if (ptr3 != 0) {
-        ptr6 = (__int64)(int*)(ptr3 + 8);
+    __int64 oldPipboyPAGlass = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPipboyPAGlass_m_pObject;
+    if (oldPipboyPAGlass != 0) {
+        ptr6 = (__int64)(int*)(oldPipboyPAGlass + 8);
         interlockedDecrement2 = _InterlockedDecrement((long*)ptr6);
         if (interlockedDecrement2 == 0) {
-            *(__int64*)ptr3;
-            ((VObject2*)ptr3)->DeleteThis();
+            *(__int64*)oldPipboyPAGlass;
+            ((VObject2*)oldPipboyPAGlass)->DeleteThis();
         }
     }
-    ptr4 = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
-    if (ptr4 != 0) {
-        ptr7 = (__int64)(int*)(ptr4 + 8);
+    __int64 oldPaDashDials = *(__int64 *)&((fields::PowerArmorGeometry *)obj)->spPADashDials_m_pObject;
+    if (oldPaDashDials != 0) {
+        ptr7 = (__int64)(int*)(oldPaDashDials + 8);
         interlockedDecrement3 = _InterlockedDecrement((long*)ptr7);
         if (interlockedDecrement3 == 0) {
-            *(__int64*)ptr4;
-            ((VObject3*)ptr4)->DeleteThis();
+            *(__int64*)oldPaDashDials;
+            ((VObject3*)oldPaDashDials)->DeleteThis();
         }
     }
     *(__int64*)(obj + 0xc0) = (__int64)BSTValueEventSink_CurrentRadiationSourceCount_vftable;
-    value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
+    __int64 value25 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadiationSourceCount;
     if (value25 != 0) {
         value26 = obj + 192;
         value27 = value25 + 16;
@@ -1476,7 +1440,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)(obj + 0xc0) = (__int64)BSTEventSink_CurrentRadiationSourceCount_vftable;
     *(__int64*)(obj + 0xa0) = (__int64)BSTValueEventSink_CurrentRadsPercentOfLethal_vftable;
-    value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
+    __int64 value28 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
     if (value28 != 0) {
         value29 = obj + 160;
         value30 = value28 + 16;
@@ -1487,7 +1451,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)(obj + 0xa0) = (__int64)BSTEventSink_CurrentRadsPercentOfLethal_vftable;
     *(__int64*)(obj + 0x80) = (__int64)BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
-    value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
+    __int64 value31 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
     if (value31 != 0) {
         value32 = obj + 128;
         value33 = value31 + 16;
@@ -1498,7 +1462,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)(obj + 0x80) = (__int64)BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
     *(__int64*)(obj + 0x68) = (__int64)BSTValueEventSink_PlayerWeaponReloadEvent_vftable;
-    value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
+    __int64 value34 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;
     if (value34 != 0) {
         value35 = obj + 104;
         value36 = value34 + 16;
@@ -1509,7 +1473,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)(obj + 0x68) = (__int64)BSTEventSink_PlayerWeaponReloadEvent_vftable;
     *(__int64*)(obj + 0x48) = (__int64)BSTValueEventSink_PlayerAmmoCountEvent_vftable;
-    value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
+    __int64 value37 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;
     if (value37 != 0) {
         value38 = obj + 72;
         value39 = value37 + 16;
@@ -1520,7 +1484,7 @@ void PowerArmorGeometry_dtor(__int64 obj)
     }
     *(__int64*)(obj + 0x48) = (__int64)BSTEventSink_PlayerAmmoCountEvent_vftable;
     *(__int64*)(obj + 0x30) = (__int64)BSTValueEventSink_PipboyLightEvent_vftable;
-    value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
+    __int64 value40 = *(__int64*)BSTSingletonSDMBase_pinstanceS_EventSource_PipboyLightEvent;
     if (value40 != 0) {
         value41 = obj + 48;
         value42 = value40 + 16;
@@ -1707,10 +1671,8 @@ unsigned __int64 PowerArmor_GetPowerArmorRace();
 unsigned char PowerArmorGeometry::GetPowerArmorShouldBeVisible()
 {
 	unsigned __int64 r0 = pPlayer->GetVisualsRace();
-	unsigned __int64 v0 = r0;
 	unsigned __int64 powerArmorRace = PowerArmor_GetPowerArmorRace();
-	unsigned __int64 v1 = powerArmorRace;
-	if (v0 == v1)
+	if (r0 == powerArmorRace)
 	{
 	if (ValidHUDModes_bCanBeVisible)
 	{
@@ -1820,7 +1782,6 @@ class Type6_0;
 
 class PowerArmorGeometry
 {
-
 public:
 	virtual void V0();
 	virtual void NotifyAnimationGraphImpl();
@@ -1837,7 +1798,6 @@ public:
 
 class NiNode
 {
-
 public:
 	virtual void V0();
 	virtual void DeleteThis();
@@ -1910,7 +1870,6 @@ struct BSTSmartPointer_BSAnimationGraphManager
 
 class BSAnimationGraphManager
 {
-
 public:
 	virtual ~BSAnimationGraphManager();
 	volatile long uiRefCount;
@@ -1923,7 +1882,6 @@ struct Local8
 
 class Type6_0
 {
-
 public:
 	virtual ~Type6_0();
 	volatile long uiRefCount;
@@ -1946,10 +1904,10 @@ void PowerArmorGeometry::HidePipboyPAGeometry()
 	spplayerManager.pPtr = 0;
 	spgeometryManager.pPtr = 0;
 	unsigned char r2 = pPlayer->k48.GetAnimationGraphManagerImpl(&spplayerManager);
-	if ((unsigned char)r2)
+	if (r2)
 	{
 	unsigned char r3 = GetAnimationGraphManagerImpl(&spgeometryManager);
-	if ((unsigned char)r3)
+	if (r3)
 	{
 	BSAnimationGraphManager_RemoveDependentManager(spplayerManager.pPtr, &spgeometryManager);
 	}
@@ -1978,7 +1936,7 @@ namespace ns_PowerArmorGeometry_GetPipboyPAGeometry {
     struct PowerArmorGeometry { char m_pad[1];
     PowerArmorGeometry* GetPipboyPAGeometry();
 };
-PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return (PowerArmorGeometry*)(this + 0xf0); }
+PowerArmorGeometry* PowerArmorGeometry::GetPipboyPAGeometry() { return this + 0xf0; }
 }   // namespace ns_PowerArmorGeometry_GetPipboyPAGeometry
 
 // @f4 0x14127ac80  game/interface/menus/HUDMenu.cpp:1466
@@ -2358,12 +2316,12 @@ void* BSTGlobalEvent_EventSource_PowerArmorLightData_ctor(void* object, void* al
 void BSTEventSource_PowerArmorLightData_Notify(void* array, const bool* value);
 }
 
-struct FlagOwner {
+struct PowerArmorGeometry {
     char earlierFields[0x172];
     bool bPowerArmorEmergencyLightOn;
 };
 
-void PowerArmorGeometry_SetLight(FlagOwner* self, bool value)
+void PowerArmorGeometry_SetLight(PowerArmorGeometry* self, bool value)
 {
     if (self->bPowerArmorEmergencyLightOn == value)
         return;
@@ -2604,12 +2562,12 @@ struct HUDStealthMeter
 	unsigned int LastTextCRC;
 };
 extern void* HUDStealthMeter_vftable_BSGFxDisplayObject[];
-void FlashStealth_ctor(HUDStealthMeter* apThis);
+void FlashStealth_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* HUDStealthMeter_vftable_BSTEventSink[];
 
-HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis)
+HUDStealthMeter* HUDStealthMeter_ctor(HUDStealthMeter* apThis, const Scaleform::GFx::Value& arFlashObject, const char* apMemberName)
 {
-	FlashStealth_ctor(apThis);
+	FlashStealth_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = HUDStealthMeter_vftable_BSGFxDisplayObject;
 	apThis->LastTextCRC = 0;
 	apThis->pVtable50 = HUDStealthMeter_vftable_BSTEventSink;
@@ -2857,14 +2815,15 @@ struct DirectionalHitIndicators
 	char pad58[0xb8];
 	Member110 CurrentDirectionalHitIndicatorResultEvent;
 };
-void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis);
+void FlashDirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value&, const char*);
 extern void* DirectionalHitIndicators_vftable_BSGFxDisplayObject[];
 extern void* DirectionalHitIndicators_vftable_BSTEventSink[];
 void BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(void* apThis);
 
-DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis)
+DirectionalHitIndicators* DirectionalHitIndicators_ctor(DirectionalHitIndicators* apThis, const Scaleform::GFx::Value& arFlashObject,
+    const char* apMemberName)
 {
-	FlashDirectionalHitIndicators_ctor(apThis);
+	FlashDirectionalHitIndicators_ctor(apThis, arFlashObject, apMemberName);
 	apThis->pVtable = DirectionalHitIndicators_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = DirectionalHitIndicators_vftable_BSTEventSink;
 	BSTValueEventSink_DirectionalHitIndicatorResultEvent_ctor(&apThis->CurrentDirectionalHitIndicatorResultEvent);
@@ -2899,8 +2858,7 @@ void BSTValueEventSink_PipboyLightEvent_ctor(void*);
 HUDFlashLightWidget* HUDFlashLightWidget_ctor(HUDFlashLightWidget* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 flashLightWidgetModesA = nsHUDModes_QFlashLightWidgetModesA();
-	unsigned __int64 v0 = flashLightWidgetModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, flashLightWidgetModesA);
 	apThis->pVtable = HUDFlashLightWidget_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFlashLightWidget_vftable_BSTEventSink;
 	BSTValueEventSink_PipboyLightEvent_ctor(&apThis->ShowPipboyLightIndicator);
@@ -3041,7 +2999,7 @@ void* QfHUD_HPDial()
 {
     if ((S20_HUDMenu & 1) == 0)
     {
-        S20_HUDMenu = S20_HUDMenu | 1;
+        S20_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_HPDialStr, "fHUD_HPDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr);
     }
@@ -3061,7 +3019,7 @@ void* QfHUD_PowerDial()
 {
     if ((S21_HUDMenu & 1) == 0)
     {
-        S21_HUDMenu = S21_HUDMenu | 1;
+        S21_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_PowerDialStr, "fHUD_PowerDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr);
     }
@@ -3081,7 +3039,7 @@ void* QfHUD_RadioDial()
 {
     if ((S22_HUDMenu & 1) == 0)
     {
-        S22_HUDMenu = S22_HUDMenu | 1;
+        S22_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_RadioDialStr, "fHUD_RadioDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr);
     }
@@ -3101,7 +3059,7 @@ void* QfHUD_RadsDial()
 {
     if ((S23_HUDMenu & 1) == 0)
     {
-        S23_HUDMenu = S23_HUDMenu | 1;
+        S23_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_RadsDialStr, "fHUD_RadsDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr);
     }
@@ -3121,7 +3079,7 @@ void* QfHUD_CompassDial()
 {
     if ((S24_HUDMenu & 1) == 0)
     {
-        S24_HUDMenu = S24_HUDMenu | 1;
+        S24_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_CompassDialStr, "fHUD_CompassDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr);
     }
@@ -3141,7 +3099,7 @@ void* QfHUD_MaxPowerDial()
 {
     if ((S25_HUDMenu & 1) == 0)
     {
-        S25_HUDMenu = S25_HUDMenu | 1;
+        S25_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_MaxPowerDialStr, "fHUD_MaxPowerDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr);
     }
@@ -3161,7 +3119,7 @@ void* QfHUD_FatigueDial()
 {
     if ((S26_HUDMenu & 1) == 0)
     {
-        S26_HUDMenu = S26_HUDMenu | 1;
+        S26_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_FatigueDialStr, "fHUD_FatigueDial");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr);
     }
@@ -3181,7 +3139,7 @@ void* QfHUD_ClipCounterHunds()
 {
     if ((S27_HUDMenu & 1) == 0)
     {
-        S27_HUDMenu = S27_HUDMenu | 1;
+        S27_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_ClipCounterHundsStr, "fHUD_ClipCounterHunds");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr);
     }
@@ -3221,7 +3179,7 @@ void* QfHUD_ClipCounterOnes()
 {
     if ((S29_HUDMenu & 1) == 0)
     {
-        S29_HUDMenu = S29_HUDMenu | 1;
+        S29_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_ClipCounterOnesStr, "fHUD_ClipCounterOnes");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr);
     }
@@ -3241,7 +3199,7 @@ void* QfHUD_AmmoCounterHunds()
 {
     if ((S30_HUDMenu & 1) == 0)
     {
-        S30_HUDMenu = S30_HUDMenu | 1;
+        S30_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_AmmoCounterHundsStr, "fHUD_AmmoCounterHunds");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr);
     }
@@ -3261,7 +3219,7 @@ void* QfHUD_AmmoCounterTens()
 {
     if ((S31_HUDMenu & 1) == 0)
     {
-        S31_HUDMenu = S31_HUDMenu | 1;
+        S31_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_AmmoCounterTensStr, "fHUD_AmmoCounterTens");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr);
     }
@@ -3281,7 +3239,7 @@ void* QfHUD_AmmoCounterOnes()
 {
     if ((S32_HUDMenu & 1) == 0)
     {
-        S32_HUDMenu = S32_HUDMenu | 1;
+        S32_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_AmmoCounterOnesStr, "fHUD_AmmoCounterOnes");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr);
     }
@@ -3301,7 +3259,7 @@ void* QfHUD_RadsCounterTens()
 {
     if ((S33_HUDMenu & 1) == 0)
     {
-        S33_HUDMenu = S33_HUDMenu | 1;
+        S33_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_RadsCounterTensStr, "fHUD_RadsCounterTens");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr);
     }
@@ -3320,7 +3278,7 @@ void* QfHUD_RadsCounterOnes()
 {
     if ((S34_HUDMenu & 1) == 0)
     {
-        S34_HUDMenu = S34_HUDMenu | 1;
+        S34_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_RadsCounterOnesStr, "fHUD_RadsCounterOnes");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr);
     }
@@ -3339,7 +3297,7 @@ void* QfHUD_cArmLColor()
 {
     if ((S35_HUDMenu & 1) == 0)
     {
-        S35_HUDMenu = S35_HUDMenu | 1;
+        S35_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cArmLColorStr, "fHUD_cArmLColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr);
     }
@@ -3359,7 +3317,7 @@ void* QfHUD_cArmLLamp()
 {
     if ((S36_HUDMenu & 1) == 0)
     {
-        S36_HUDMenu = S36_HUDMenu | 1;
+        S36_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cArmLLampStr, "fHUD_cArmLLamp");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr);
     }
@@ -3379,7 +3337,7 @@ void* QfHUD_cArmRColor()
 {
     if ((S37_HUDMenu & 1) == 0)
     {
-        S37_HUDMenu = S37_HUDMenu | 1;
+        S37_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cArmRColorStr, "fHUD_cArmRColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr);
     }
@@ -3399,7 +3357,7 @@ void* QfHUD_cArmRLamp()
 {
     if ((S38_HUDMenu & 1) == 0)
     {
-        S38_HUDMenu = S38_HUDMenu | 1;
+        S38_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cArmRLampStr, "fHUD_cArmRLamp");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr);
     }
@@ -3419,7 +3377,7 @@ void* QfHUD_cHeadColor()
 {
     if ((S39_HUDMenu & 1) == 0)
     {
-        S39_HUDMenu = S39_HUDMenu | 1;
+        S39_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cHeadColorStr, "fHUD_cHeadColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr);
     }
@@ -3439,7 +3397,7 @@ void* QfHUD_cHeadLamp()
 {
     if ((S40_HUDMenu & 1) == 0)
     {
-        S40_HUDMenu = S40_HUDMenu | 1;
+        S40_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cHeadLampStr, "fHUD_cHeadLamp");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr);
     }
@@ -3459,7 +3417,7 @@ void* QfHUD_cLegLColor()
 {
     if ((S41_HUDMenu & 1) == 0)
     {
-        S41_HUDMenu = S41_HUDMenu | 1;
+        S41_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cLegLColorStr, "fHUD_cLegLColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr);
     }
@@ -3479,7 +3437,7 @@ void* QfHUD_cLegLLamp()
 {
     if ((S42_HUDMenu & 1) == 0)
     {
-        S42_HUDMenu = S42_HUDMenu | 1;
+        S42_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cLegLLampStr, "fHUD_cLegLLamp");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr);
     }
@@ -3499,7 +3457,7 @@ void* QfHUD_cLegRColor()
 {
     if ((S43_HUDMenu & 1) == 0)
     {
-        S43_HUDMenu = S43_HUDMenu | 1;
+        S43_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cLegRColorStr, "fHUD_cLegRColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cLegRColor_fHUD_cLegRColorStr);
     }
@@ -3542,7 +3500,7 @@ void* QfHUD_cTorsoColor()
 {
     if ((S45_HUDMenu & 1) == 0)
     {
-        S45_HUDMenu = S45_HUDMenu | 1;
+        S45_HUDMenu |= 1;
         BSFixedString_ctor_char(fHUD_cTorsoColorStr, "fHUD_cTorsoColor");
         atexit_atonexit(atexit_anonymous_namespace_QfHUD_cTorsoColor_fHUD_cTorsoColorStr);
     }
@@ -3584,7 +3542,7 @@ void* QPowerArmorRenderer()
 {
     if ((S47_HUDMenu & 1) == 0)
     {
-        S47_HUDMenu = S47_HUDMenu | 1;
+        S47_HUDMenu |= 1;
         BSFixedString_ctor_char(PowerArmorRendererStr, "PowerArmorRenderer");
         atexit_atonexit(atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr);
     }
@@ -3604,7 +3562,7 @@ void* QHUDRainRenderer()
 {
     if ((S48_HUDMenu & 1) == 0)
     {
-        S48_HUDMenu = S48_HUDMenu | 1;
+        S48_HUDMenu |= 1;
         BSFixedString_ctor_char(HUDRainRendererStr, "HUDRainRenderer");
         atexit_atonexit(atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr);
     }
@@ -9699,7 +9657,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct HUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: HUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *HUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -9798,7 +9756,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct PowerArmorHUDMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: PowerArmorHUDMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *PowerArmorHUDMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -10596,14 +10554,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace ExitPowerArmor {
+class Event;
+}
 class BSTEventSource_ExitPowerArmor_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
+    virtual int ProcessEvent(const ExitPowerArmor::Event* event, BSTEventSource_ExitPowerArmor_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -10616,12 +10576,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_ExitPowerArmor_Event::BSTEventSource_ExitPowerArmor_Event_Notify(const ExitPowerArmor::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -12490,7 +12450,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142ac8cc0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -13223,7 +13183,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bf1ac0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 {
@@ -13232,7 +13192,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDMenu()
 
 // @f4 0x142bf1ad0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 {
@@ -13241,7 +13201,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDMenu()
 
 // @f4 0x142bf1ae0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 {
@@ -13250,7 +13210,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_HUDMenu()
 
 // @f4 0x142bf1af0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 {
@@ -13259,7 +13219,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDMenu()
 
 // @f4 0x142bf1b00
 namespace ns_atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QHUDRainRenderer::HUDRainRendererStr'
 
 extern char HUDRainRendererStr;
 void BSFixedString_dtor(void *object);
@@ -13269,7 +13229,7 @@ void atexit_anonymous_namespace_QHUDRainRenderer_HUDRainRendererStr() { BSFixedS
 
 // @f4 0x142bf1b10
 namespace ns_atexit_HealthMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::HealthMeterFunc'
 
 extern char HealthMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13278,7 +13238,7 @@ void atexit_HealthMeterFunc() { BSFixedString_dtor(&HealthMeterFunc); }
 }   // namespace ns_atexit_HealthMeterFunc
 
 // @f4 0x142bf1b20
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaFlashFunc'
 
 extern char MagickaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -13287,7 +13247,7 @@ void atexit_MagickaFlashFunc() { BSFixedString_dtor(&MagickaFlashFunc); }
 
 // @f4 0x142bf1b30
 namespace ns_atexit_MagickaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MagickaMeterFunc'
 
 extern char MagickaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13297,7 +13257,7 @@ void atexit_MagickaMeterFunc() { BSFixedString_dtor(&MagickaMeterFunc); }
 
 // @f4 0x142bf1b40
 namespace ns_atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QPowerArmorRenderer::PowerArmorRendererStr'
 
 extern char PowerArmorRendererStr;
 void BSFixedString_dtor(void *object);
@@ -13307,7 +13267,7 @@ void atexit_anonymous_namespace_QPowerArmorRenderer_PowerArmorRendererStr() { BS
 
 // @f4 0x142bf1b50
 namespace ns_atexit_StaminaFlashFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaFlashFunc'
 
 extern char StaminaFlashFunc;
 void BSFixedString_dtor(void *object);
@@ -13317,7 +13277,7 @@ void atexit_StaminaFlashFunc() { BSFixedString_dtor(&StaminaFlashFunc); }
 
 // @f4 0x142bf1b60
 namespace ns_atexit_StaminaHideFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaHideFunc'
 
 extern char StaminaHideFunc;
 void BSFixedString_dtor(void *object);
@@ -13327,7 +13287,7 @@ void atexit_StaminaHideFunc() { BSFixedString_dtor(&StaminaHideFunc); }
 
 // @f4 0x142bf1b70
 namespace ns_atexit_StaminaMeterFunc {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::StaminaMeterFunc'
 
 extern char StaminaMeterFunc;
 void BSFixedString_dtor(void *object);
@@ -13450,7 +13410,7 @@ void atexit_PreloadPowerArmor_anonymous_namespace_QEventSource_evtSource() {
 
 // @f4 0x142bf1de0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterHunds::fHUD_AmmoCounterHundsStr'
 
 extern char fHUD_AmmoCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -13460,7 +13420,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterHunds_fHUD_AmmoCounterHundsStr(
 
 // @f4 0x142bf1df0
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterOnes::fHUD_AmmoCounterOnesStr'
 
 extern char fHUD_AmmoCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13470,7 +13430,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterOnes_fHUD_AmmoCounterOnesStr() 
 
 // @f4 0x142bf1e00
 namespace ns_atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_AmmoCounterTens::fHUD_AmmoCounterTensStr'
 
 extern char fHUD_AmmoCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13480,7 +13440,7 @@ void atexit_anonymous_namespace_QfHUD_AmmoCounterTens_fHUD_AmmoCounterTensStr() 
 
 // @f4 0x142bf1e10
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterHunds::fHUD_ClipCounterHundsStr'
 
 extern char fHUD_ClipCounterHundsStr;
 void BSFixedString_dtor(void *object);
@@ -13490,7 +13450,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterHunds_fHUD_ClipCounterHundsStr(
 
 // @f4 0x142bf1e20
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterOnes::fHUD_ClipCounterOnesStr'
 
 extern char fHUD_ClipCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13500,7 +13460,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterOnes_fHUD_ClipCounterOnesStr() 
 
 // @f4 0x142bf1e30
 namespace ns_atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_ClipCounterTens::fHUD_ClipCounterTensStr'
 
 extern char fHUD_ClipCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13510,7 +13470,7 @@ void atexit_anonymous_namespace_QfHUD_ClipCounterTens_fHUD_ClipCounterTensStr() 
 
 // @f4 0x142bf1e40
 namespace ns_atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_CompassDial::fHUD_CompassDialStr'
 
 extern char fHUD_CompassDialStr;
 void BSFixedString_dtor(void *object);
@@ -13520,7 +13480,7 @@ void atexit_anonymous_namespace_QfHUD_CompassDial_fHUD_CompassDialStr() { BSFixe
 
 // @f4 0x142bf1e50
 namespace ns_atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_FatigueDial::fHUD_FatigueDialStr'
 
 extern char fHUD_FatigueDialStr;
 void BSFixedString_dtor(void *object);
@@ -13530,7 +13490,7 @@ void atexit_anonymous_namespace_QfHUD_FatigueDial_fHUD_FatigueDialStr() { BSFixe
 
 // @f4 0x142bf1e60
 namespace ns_atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_HPDial::fHUD_HPDialStr'
 
 extern char fHUD_HPDialStr;
 void BSFixedString_dtor(void *object);
@@ -13540,7 +13500,7 @@ void atexit_anonymous_namespace_QfHUD_HPDial_fHUD_HPDialStr() { BSFixedString_dt
 
 // @f4 0x142bf1e70
 namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_MaxPowerDial::fHUD_MaxPowerDialStr'
 
 extern char fHUD_MaxPowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -13549,7 +13509,7 @@ void atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr() { BSFi
 }   // namespace ns_atexit_anonymous_namespace_QfHUD_MaxPowerDial_fHUD_MaxPowerDialStr
 
 // @f4 0x142bf1e80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_PowerDial::fHUD_PowerDialStr'
 
 extern char fHUD_PowerDialStr;
 void BSFixedString_dtor(void *object);
@@ -13558,7 +13518,7 @@ void atexit_anonymous_namespace_QfHUD_PowerDial_fHUD_PowerDialStr() { BSFixedStr
 
 // @f4 0x142bf1e90
 namespace ns_atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadioDial::fHUD_RadioDialStr'
 
 extern char fHUD_RadioDialStr;
 void BSFixedString_dtor(void *object);
@@ -13568,7 +13528,7 @@ void atexit_anonymous_namespace_QfHUD_RadioDial_fHUD_RadioDialStr() { BSFixedStr
 
 // @f4 0x142bf1ea0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterOnes::fHUD_RadsCounterOnesStr'
 
 extern char fHUD_RadsCounterOnesStr;
 void BSFixedString_dtor(void *object);
@@ -13578,7 +13538,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterOnes_fHUD_RadsCounterOnesStr() 
 
 // @f4 0x142bf1eb0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsCounterTens::fHUD_RadsCounterTensStr'
 
 extern char fHUD_RadsCounterTensStr;
 void BSFixedString_dtor(void *object);
@@ -13588,7 +13548,7 @@ void atexit_anonymous_namespace_QfHUD_RadsCounterTens_fHUD_RadsCounterTensStr() 
 
 // @f4 0x142bf1ec0
 namespace ns_atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_RadsDial::fHUD_RadsDialStr'
 
 extern char fHUD_RadsDialStr;
 void BSFixedString_dtor(void *object);
@@ -13598,7 +13558,7 @@ void atexit_anonymous_namespace_QfHUD_RadsDial_fHUD_RadsDialStr() { BSFixedStrin
 
 // @f4 0x142bf1ed0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLColor::fHUD_cArmLColorStr'
 
 extern char fHUD_cArmLColorStr;
 void BSFixedString_dtor(void *object);
@@ -13608,7 +13568,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLColor_fHUD_cArmLColorStr() { BSFixedS
 
 // @f4 0x142bf1ee0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmLLamp::fHUD_cArmLLampStr'
 
 extern char fHUD_cArmLLampStr;
 void BSFixedString_dtor(void *object);
@@ -13618,7 +13578,7 @@ void atexit_anonymous_namespace_QfHUD_cArmLLamp_fHUD_cArmLLampStr() { BSFixedStr
 
 // @f4 0x142bf1ef0
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRColor::fHUD_cArmRColorStr'
 
 extern char fHUD_cArmRColorStr;
 void BSFixedString_dtor(void *object);
@@ -13628,7 +13588,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRColor_fHUD_cArmRColorStr() { BSFixedS
 
 // @f4 0x142bf1f00
 namespace ns_atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cArmRLamp::fHUD_cArmRLampStr'
 
 extern char fHUD_cArmRLampStr;
 void BSFixedString_dtor(void *object);
@@ -13638,7 +13598,7 @@ void atexit_anonymous_namespace_QfHUD_cArmRLamp_fHUD_cArmRLampStr() { BSFixedStr
 
 // @f4 0x142bf1f10
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadColor::fHUD_cHeadColorStr'
 
 extern char fHUD_cHeadColorStr;
 void BSFixedString_dtor(void *object);
@@ -13648,7 +13608,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadColor_fHUD_cHeadColorStr() { BSFixedS
 
 // @f4 0x142bf1f20
 namespace ns_atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cHeadLamp::fHUD_cHeadLampStr'
 
 extern char fHUD_cHeadLampStr;
 void BSFixedString_dtor(void *object);
@@ -13658,7 +13618,7 @@ void atexit_anonymous_namespace_QfHUD_cHeadLamp_fHUD_cHeadLampStr() { BSFixedStr
 
 // @f4 0x142bf1f30
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLColor::fHUD_cLegLColorStr'
 
 extern char fHUD_cLegLColorStr;
 void BSFixedString_dtor(void *object);
@@ -13668,7 +13628,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLColor_fHUD_cLegLColorStr() { BSFixedS
 
 // @f4 0x142bf1f40
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegLLamp::fHUD_cLegLLampStr'
 
 extern char fHUD_cLegLLampStr;
 void BSFixedString_dtor(void *object);
@@ -13678,7 +13638,7 @@ void atexit_anonymous_namespace_QfHUD_cLegLLamp_fHUD_cLegLLampStr() { BSFixedStr
 
 // @f4 0x142bf1f50
 namespace ns_atexit_anonymous_namespace_QfHUD_cLegRColor_fHUD_cLegRColorStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QfHUD_cLegRColor::fHUD_cLegRColorStr'
 
 extern char fHUD_cLegRColorStr;
 void BSFixedString_dtor(void *object);

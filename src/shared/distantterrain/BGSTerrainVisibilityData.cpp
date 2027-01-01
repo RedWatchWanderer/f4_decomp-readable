@@ -287,8 +287,7 @@ uint64_t BSBitField_BSBitFieldHeapAllocator_ctor_uint(uint64_t self, uint64_t au
         return self;
     }
     BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value5;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(self);
     return self;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_ctor_uint
@@ -304,12 +303,20 @@ struct BSBitField_BSBitFieldHeapAllocator
 	unsigned int uiArraySize;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+
 void BSBitField_BSBitFieldHeapAllocator_dtor(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
 	if (apThis->uiArraySize > 1)
 	{
-	unsigned __int64 v0 = apThis->pBuffer;
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	unsigned __int64 oldBuffer = apThis->pBuffer;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, false);
 	apThis->pBuffer = 0;
 	apThis->Data = 0;
 	}
@@ -402,12 +409,20 @@ struct BSBitField_BSBitFieldHeapAllocator
 	unsigned int uiArraySize;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+
 void BSBitField_BSBitFieldHeapAllocator_DestroyArray(BSBitField_BSBitFieldHeapAllocator* apThis)
 {
 	if (apThis->uiArraySize > 1)
 	{
-	unsigned __int64 v0 = apThis->pBuffer;
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	unsigned __int64 oldBuffer = apThis->pBuffer;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldBuffer, false);
 	apThis->pBuffer = 0;
 	apThis->Data = 0;
 	}
@@ -427,6 +442,5 @@ void BSBitField_BSBitFieldHeapAllocator_InitArray(uint64_t self, uint64_t auiSiz
     BSBitFieldHeapAllocator_Allocate(self, ((static_cast<uint32_t>(auiSize) + 0x1f) >> 5));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
     *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-    return;
 }
 }   // namespace ns_BSBitField_BSBitFieldHeapAllocator_InitArray

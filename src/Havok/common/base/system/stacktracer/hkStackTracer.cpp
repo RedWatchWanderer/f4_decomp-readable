@@ -109,7 +109,6 @@ void hkStackTracer_CallTree_quit();
 void hkStackTracer_CallTree_dtor(void)
 {
     hkStackTracer_CallTree_quit();
-    return;
 }
 
 // @f4 0x1418e4500  Havok/common/base/system/stacktracer/hkStackTracer.cpp:18
@@ -276,12 +275,10 @@ int CallTree::getCallStack(int id, unsigned __int64* addrs, int maxAddrs) const
 // @f4 0x1418e4740  Havok/common/base/system/stacktracer/hkStackTracer.cpp:144
 int hkStackTracer_CallTree_getCallStackSize(int64_t *self,int id)
 {
-  int index;
-
-  index = 0;
+  int index = 0;
   if (0 < id) {
     do {
-      index = index + 1;
+      ++index;
       id = *(int *)(*self + 8 + (int64_t)id * 0x18);
     } while (0 < id);
   }
@@ -896,13 +893,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkStackTracer_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
-  return;
 }
 }   // namespace ns_hkStackTracer_operator_delete
 
@@ -1152,20 +1148,20 @@ void hkStackTracerImpl::ensureInitialized()
         if (self[0x2a] == (uint8_t)0x0) {
             v2 = LoadLibraryA((char *)(hkStackTracerDbghelpPath));
             *(uint8_t * *)(self + 0x30) = v2;
-            if (v2 == (uint8_t *)0x0) {
+            if (v2 == nullptr) {
                 OutputDebugStringA("Havok StackTracer: hkStackTracer: Unable to load dbghelp.dll\r\n");
             }
             if (*(int64_t *)(self + 0x30) != 0) {
                 v2 = LoadLibraryA("kernel32.dll");
                 *(uint8_t * *)(self + 0x38) = v2;
-                if (v2 == (uint8_t *)0x0) {
+                if (v2 == nullptr) {
                     OutputDebugStringA("Havok StackTracer: hkStackTracer: Unable to load kernel32.dll\r\n");
                 }
                 v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymInitialize");
                 *(vfunc_t * *)(self + 0x40) = v3;
                 v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymRefreshModuleList");
                 *(vfunc_t * *)(self + 0x48) = v3;
-                if (v3 == (vfunc_t *)0x0) {
+                if (v3 == nullptr) {
                     OutputDebugStringA("Havok StackTracer: Could not load symbol SymRefreshModuleList from dbghelp.dll, version too old, but will continue without it.\r\n");
                 }
                 v3 = GetProcAddress(*(uint8_t * *)(self + 0x30),"SymGetOptions");
@@ -1187,10 +1183,10 @@ void hkStackTracerImpl::ensureInitialized()
                 v3 = GetProcAddress(*(uint8_t * *)(self + 0x38),"RtlCaptureStackBackTrace");
                 *(vfunc_t * *)(self + 0x90) = v3;
                 if (self[0x29] != (uint8_t)0x0) {
-                    v1 = (uint32_t)((*(vfunc_t *)(*(vfunc_t **)(self + 0x50)))());
-                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x58)))(v1 | 0x80000014);
+                    v1 = (uint32_t)((**(vfunc_t **)(self + 0x50))());
+                    (**(vfunc_t **)(self + 0x58))(v1 | 0x80000014);
                     v4 = GetCurrentProcess();
-                    (*(vfunc_t *)(*(vfunc_t **)(self + 0x40)))(v4,0,1);
+                    (**(vfunc_t **)(self + 0x40))(v4,0,1);
                 }
                 self[0x2a] = (uint8_t)0x1;
             }
@@ -1199,7 +1195,6 @@ void hkStackTracerImpl::ensureInitialized()
         LeaveCriticalSection(self);
         return;
     }
-    return;
 }
 }   // namespace ns_hkStackTracerImpl_ensureInitialized
 

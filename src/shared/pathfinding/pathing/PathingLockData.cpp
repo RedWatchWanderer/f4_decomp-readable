@@ -199,8 +199,7 @@ uint32_t PathingLockData_GetClassType()
 {
     uint32_t icrc;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingLockData"), BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value2 = icrc;
-    return value2;
+    return icrc;
 }
 
 // @f4 0x140779e50  shared/pathfinding/pathing/PathingLockData.cpp:69
@@ -992,9 +991,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(BSTSca
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -1391,13 +1390,11 @@ void init_registerPathingLockData()
 {
     {
         int tmp;
-        int tmp2;
-        void* tmp3;
         int tmp4;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "PathingLockData", BSCRC32::FORCE_CASE_NONE, 0);
-        tmp2 = tmp;
+        int tmp2 = tmp;
         registerPathingLockData = AutoRegisterFactory_vftable_PathingLockData;
-        tmp3 = &registerPathingLockData;
+        void* tmp3 = &registerPathingLockData;
         Object* result2 = BSTSingletonImplicit_QInstance_BSPathingLockData();
         BSTScatterTableBase* __restrict sub = (BSTScatterTableBase*)&result2->m8;
         BSCRC32_GenerateCRC_2(&tmp4, tmp2, 0);
@@ -1451,7 +1448,7 @@ void init_bhkConvert_vHk2BSScaleSC_PathingLockData()
 // @f4 0x142bbe170
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1466,7 +1463,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe210
 namespace ns_atexit_BSTSingletonImplicit_instance_BSPathingLockData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<BSPathingLockData>,64,BSTSingletonImplicit> >::QInsta...'
 
 extern char instance_at_8_PathingLockData;
 void BSTScatterTableBase_dtor_BSPathingLockData(void *object);
@@ -1476,7 +1473,7 @@ void atexit_BSTSingletonImplicit_instance_BSPathingLockData() { BSTScatterTableB
 
 // @f4 0x142bbe220
 namespace ns_atexit_registerPathingLockData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'registerPathingLockData'
 
 extern char IBSTCreator_BSPathingLockData_vftable;
 extern void* registerPathingLockData;

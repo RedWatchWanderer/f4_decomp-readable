@@ -903,8 +903,6 @@ void BSCreationClubManager::OnSearchCreations(uint64_t aOperationId,
 // @f4 0x1425c93c0  bsplatform/BSCreationClubManager.cpp:1256
 namespace ns_BSPlatform_BSCreationClubManager_OnGetCategoriesList {
 namespace bnet {
-
-
 enum BNetError : __int64
 {
     SystemInactive = 0x1LL,
@@ -954,7 +952,6 @@ public:
         return vec.empty() ? inlineBuf : vec.data();
     }
 };
-
 }
 
 
@@ -971,8 +968,6 @@ public:
 };
 
 namespace BSPlatform {
-
-
 enum BNetResult : __int32
 {
     BNET_SUCCESS = 0x0,
@@ -1020,7 +1015,6 @@ private:
         bnet::UniquePtr<bnet::UgcListCategoriesResult>&& aupResult,
         bnet::BNetError aeErrorCode, bnet::HttpResponseInfo const& arHttpResponseInfo);
 };
-
 }
 
 extern unsigned char BSPlatform_BSAsyncRequestBase_RTTI_Type_Descriptor[];
@@ -1080,7 +1074,7 @@ void BSPlatform::BSCreationClubManager::OnGetCategoriesList(unsigned __int64 aOp
             if (rcategories != nullptr)
             {
                 BSTArray_Clear_CreationClubMenu(&this->CachedCategories, true);
-                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, (unsigned int)rcategories->count);
+                BSTArray_SetAllocSize_BSStringT(&this->CachedCategories, rcategories->count);
 
                 for (bnet::UgcCategory const* it = rcategories->Begin();
                      it != bnet_impl_FixedVector_cend_64_40(rcategories); ++it)
@@ -6294,6 +6288,12 @@ void* bnet_impl_UniquePtrFactory_StaticCast_UgcPagedContentListResult_BSCreation
 
 // @f4 0x1425ce330  VC/xmemory0:22
 namespace ns_std_Allocate_lambda_0334f482 {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(void* manager, int* state);
+void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
+
 namespace std
 {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -6306,17 +6306,19 @@ struct Element
 
 Element* std_Allocate_lambda_0334f482(size_t _Count)
 {
-    Element* result = 0;
+    Element* _Ptr = 0;
     if (_Count != 0)
     {
         if (_Count <= 0x7ffffffffffffffULL)
         {
-            result = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            _Ptr = (Element*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count * sizeof(Element), 0, false);
         }
-        if (!result)
+        if (!_Ptr)
             std::_Xbad_alloc();
     }
-    return result;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_0334f482
 
@@ -6411,13 +6413,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_19d063ef(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_19d063ef
 
@@ -6427,13 +6429,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_4af6dde3(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_4af6dde3
 
@@ -6443,13 +6445,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_5168267b(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_5168267b
 
@@ -6459,13 +6461,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_5e1d7808(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_5e1d7808
 
@@ -6515,16 +6517,16 @@ inline void* AllocateCallableStorage(size_t count)
 
 CallableStorage* std_Allocate_lambda_72b2a867(size_t _Count)
 {
-    void* storage = 0;
+    void* _Ptr = 0;
     if (_Count)
     {
         if (_Count > SIZE_MAX / sizeof(CallableStorage) ||
-            !(storage = AllocateCallableStorage(_Count)))
+            !(_Ptr = AllocateCallableStorage(_Count)))
         {
             std::_Xbad_alloc();
         }
     }
-    return static_cast<CallableStorage*>(storage);
+    return static_cast<CallableStorage*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_72b2a867
 
@@ -6684,13 +6686,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_ac270bf7(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_ac270bf7
 
@@ -6700,13 +6702,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_d0a2a575(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_d0a2a575
 
@@ -6716,13 +6718,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_e3889e3f(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_e3889e3f
 
@@ -6750,13 +6752,13 @@ inline void* HeapAllocate(size_t a_size)
 
 Item* std_Allocate_lambda_f0b55f18(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_lambda_f0b55f18
 
@@ -6766,13 +6768,13 @@ static inline void* Alloc32(size_t n) {
     return MemoryManager::Instance().Allocate(n * 32, 0, false);
 }
 void* std_Allocate_lambda_fe01bf3e(size_t _Count) {
-    void* ptr = 0;
+    void* _Ptr = 0;
     if (_Count) {
-        if (_Count > 0x7ffffffffffffffULL || (ptr = Alloc32(_Count)) == 0) {
+        if (_Count > 0x7ffffffffffffffULL || (_Ptr = Alloc32(_Count)) == 0) {
             std::_Xbad_alloc();
         }
     }
-    return ptr;
+    return _Ptr;
 }
 }   // namespace ns_std_Allocate_lambda_fe01bf3e
 
@@ -11423,11 +11425,17 @@ struct Cursor
 
 // A large owner object: a current entry pointer at 0x3BF0, a limit at 0x3BF8,
 // a value pointer at 0x3C08 and an inline sentinel at 0x3C10.
-class CursorOwner;
+namespace bnet {
+namespace VCCS {
+namespace Catalog {
+class Item;
+}
+}
+}
 
 // Builds a cursor: the first field is the current entry, or the inline
 // sentinel when the current entry is the end marker.
-Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(CursorOwner* self, Cursor* out)
+Cursor* bnet_VCCS_Catalog_Item_GetFulfillments(bnet::VCCS::Catalog::Item* self, Cursor* out)
 {
     unsigned char* base = (unsigned char*)self;
     void* current = *(void**)(base + 0x3BF0);

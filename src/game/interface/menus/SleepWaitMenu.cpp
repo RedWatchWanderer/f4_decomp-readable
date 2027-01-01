@@ -108,33 +108,25 @@ extern uint32_t UserEvents_QAccept_local_static_guard;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool SleepWaitMenu_OnButtonEventRelease(char* self, char* arEventName)
 {
-    uint32_t value1 = UserEvents_QAccept_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QAccept_local_static_guard = value2;
+    if ((UserEvents_QAccept_local_static_guard & 1) == 0) {
+        UserEvents_QAccept_local_static_guard = UserEvents_QAccept_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QAccept_AcceptStr, "Accept");
         atexit_atonexit(atexit_UserEvents_QAccept_AcceptStr);
     }
-    char* value6 = UserEvents_QAccept_AcceptStr;
     char* value7 = *reinterpret_cast<char**>(arEventName);
-    if (value7 != value6) {
-        uint32_t value8 = UserEvents_QActivate_local_static_guard;
-        if ((value8 & 1) == 0) {
-            uint32_t value9 = value8 | 1;
-            UserEvents_QActivate_local_static_guard = value9;
+    if (value7 != UserEvents_QAccept_AcceptStr) {
+        if ((UserEvents_QActivate_local_static_guard & 1) == 0) {
+            UserEvents_QActivate_local_static_guard = UserEvents_QActivate_local_static_guard | 1;
             BSFixedString_ctor_char(&UserEvents_QActivate_ActivateStr, "Activate");
             atexit_atonexit(atexit_UserEvents_QActivate_ActivateStr);
         }
-        char* value13 = UserEvents_QActivate_ActivateStr;
         char* value14 = *reinterpret_cast<char**>(arEventName);
-        if (value14 != value13) {
-            char* result16 = UserEvents_QCancel();
-            char* value17 = *reinterpret_cast<char**>(result16);
+        if (value14 != UserEvents_QActivate_ActivateStr) {
+            char* value17 = *reinterpret_cast<char**>(UserEvents_QCancel());
             char* value18 = *reinterpret_cast<char**>(arEventName);
             if (value18 == value17) {
-                char* value19 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-                char* result20 = InterfaceStrings_QSleepWaitMenu(value17);
-                UIMessageQueue_AddMessage(value19, result20, UIMT_HIDE);
+                char* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+                UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QSleepWaitMenu(value17), UIMT_HIDE);
                 return true;
             }
             return false;
@@ -264,13 +256,13 @@ void SleepWaitMenu::UpdateCurrentTime()
     {
         Calendar_GetTimeDateString(BSTSingletonSDMBase_pinstanceS_Calendar, dateString, 0x104, 0);
         void* value2 = MenuObj_mValue;
-        void* value3 = MenuObj_pObjectInterface;
+        void* objectInterface = MenuObj_pObjectInterface;
         Scaleform_GFx_Value dateObj;
         dateObj.pObjectInterface = 0;
         dateObj.mValue = dateString;
         int value4 = MenuObj_Type;
         dateObj.Type = 6;
-        Scaleform_GFx_Value_ObjectInterface_Invoke(value3, value2, 0, "SetCurrentTime", &dateObj, 1, ((value4 & 0x8f) == 0xa));
+        Scaleform_GFx_Value_ObjectInterface_Invoke(objectInterface, value2, 0, "SetCurrentTime", &dateObj, 1, ((value4 & 0x8f) == 0xa));
     }
 }
 }   // namespace ns_SleepWaitMenu_UpdateCurrentTime
@@ -353,8 +345,7 @@ void BSTEventSource_HoursPassed_Event_Notify(char*, uint8_t*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void HoursPassed_NotifyOfHoursPassed(bool abSleeping)
 {
-    uint8_t out1;
-    out1 = abSleeping;
+    uint8_t out1 = abSleeping;
     char* result1 = HoursPassed_QEventSource();
     BSTEventSource_HoursPassed_Event_Notify(result1, &out1);
 }
@@ -859,7 +850,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ObjectStub
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: SleepWaitMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *SleepWaitMenu_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -979,14 +970,16 @@ public:
     }
 };
 
-class UnknownEvent;
+namespace HoursPassed {
+class Event;
+}
 class BSTEventSource_HoursPassed_Event;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_HoursPassed_Event* source) = 0;
+    virtual int ProcessEvent(const HoursPassed::Event* event, BSTEventSource_HoursPassed_Event* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -999,12 +992,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* event);
+    void BSTEventSource_HoursPassed_Event_Notify(const HoursPassed::Event* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_HoursPassed_Event::BSTEventSource_HoursPassed_Event_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_HoursPassed_Event::BSTEventSource_HoursPassed_Event_Notify(const HoursPassed::Event* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -1086,7 +1079,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142acecb0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1274,7 +1267,7 @@ void init_bhkConvert_vHk2BSScaleSC_SleepWaitMenu()
 // @f4 0x142bf5370
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1289,7 +1282,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf53d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMenu()
 {
@@ -1298,7 +1291,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SleepWaitMe
 
 // @f4 0x142bf53e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMenu()
 {
@@ -1307,7 +1300,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SleepWaitMen
 
 // @f4 0x142bf53f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 {
@@ -1315,7 +1308,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SleepWaitMenu
 
 // @f4 0x142bf5400
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SleepWaitMenu()
 {

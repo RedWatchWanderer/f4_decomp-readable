@@ -155,7 +155,7 @@ bool BSPathing::BuildPath(const BSTSmartPointer<BSPathingRequest>& aspRequest,
 namespace ns_BSPathing_FindClosestEdges_BSPathfind {
 extern __declspec(thread) uint32_t etMemContextS;
 
-class Unknown_Object;
+class BSPathingLocation;
 class Unknown_Extra;
 
 // The member at 0x00 of Unknown_Query; built out of line.
@@ -180,17 +180,17 @@ public:
     virtual void GetExteriorCellWidth();
     virtual void GetPathingCell();
     virtual void IsCloseTo();
-    virtual void FindPotentialNavmeshesForLocation(Unknown_Object* object, float radius, BSTObjectArena* query);
+    virtual void FindPotentialNavmeshesForLocation(BSPathingLocation* object, float radius, BSTObjectArena* query);
 };
 
 extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
 extern float fFindClosestEdgesRadius_uValue_str;
 
-void BSPathingLocation_ResolveNavMeshInfo(Unknown_Object* object);
-bool BSPathingLocation_HasNavMeshData(Unknown_Object* object);
-bool BSPathingLocation_IsTraversable(Unknown_Object* object, bool flag);
+void BSPathingLocation_ResolveNavMeshInfo(BSPathingLocation* object);
+bool BSPathingLocation_HasNavMeshData(BSPathingLocation* object);
+bool BSPathingLocation_IsTraversable(BSPathingLocation* object, bool flag);
 void BSTObjectArenaScrapAllocBase_ctor(Unknown_Head* head);
-bool FindClosestEdgesInternal_BSTObjectArena(Unknown_Object* object, bool flag, uint32_t value, BSTObjectArena* query, float radius, Unknown_Extra* extra);
+bool FindClosestEdgesInternal_BSTObjectArena(BSPathingLocation* object, bool flag, uint32_t value, BSTObjectArena* query, float radius, Unknown_Extra* extra);
 void BSTObjectArena_dtor_BSNavmesh(BSTObjectArena* query);
 
 struct ContextScope {
@@ -201,12 +201,12 @@ struct ContextScope {
 
 class BSPathing {
 public:
-    uint32_t BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* object, bool flag, uint32_t value, Unknown_Extra* extra);
+    uint32_t BSPathing_FindClosestEdges_BSPathfind(BSPathingLocation* object, bool flag, uint32_t value, Unknown_Extra* extra);
 };
 
 // Returns 1 when the object is handled directly, otherwise collects a query around it and returns 2 when that query
 // is handled, 0 when not.
-uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocation, bool aucActorTraversalFlags, uint32_t aiMaxCount, Unknown_Extra* aRetEdges)
+uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(BSPathingLocation* aLocation, bool aucActorTraversalFlags, uint32_t aiMaxCount, Unknown_Extra* aRetEdges)
 {
     ContextScope context(0x47);
     BSPathingLocation_ResolveNavMeshInfo(aLocation);

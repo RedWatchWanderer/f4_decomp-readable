@@ -276,10 +276,8 @@ void AlchemyItem::InitItemImpl()
     }
     MagicItem_InitItemImpl(this);
 
-    uint32_t uitempID;
-
     SpellItem* spell = data_pAddictionItem;
-    uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
+    uint32_t uitempID = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(spell));
     if (uitempID) {
         AddCompileIndex(uitempID, GetFile(-1));
         spell = dynamic_cast<SpellItem*>(TESForm_GetFormByNumericID(uitempID));
@@ -988,10 +986,10 @@ ConcreteObjectFormFactory<AlchemyItem, 48, 17, 2>::~ConcreteObjectFormFactory()
 
 // @f4 0x14006a910
 namespace ns_BGSLocalizedString_operator_assign {
-struct InternedStringStorage;
-extern void BSFixedStringCS_operator_assign(InternedStringStorage* target, const InternedStringStorage* source);
+struct BGSLocalizedString;
+extern void BSFixedStringCS_operator_assign(BGSLocalizedString* target, const BGSLocalizedString* source);
 
-InternedStringStorage* BGSLocalizedString_operator_assign(InternedStringStorage* target, const InternedStringStorage* source)
+BGSLocalizedString* BGSLocalizedString_operator_assign(BGSLocalizedString* target, const BGSLocalizedString* source)
 {
     BSFixedStringCS_operator_assign(target, source);
     return target;
@@ -1817,10 +1815,8 @@ struct Data
 
 bool MagicItem_IsAutoCalc(uint8_t* self)
 {
-    uint64_t t0;
-    Data* data;
-    t0 = *(uint64_t*)(self);
-    data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t0 + 0x400))(self);
+    uint64_t t0 = *(uint64_t*)(self);
+    Data* data = ((Data* (*)(uint8_t*))*(uint8_t**)((uint8_t*)t0 + 0x400))(self);
     return !data->IsFlagSet(0);
 }
 }   // namespace ns_MagicItem_IsAutoCalc
@@ -1840,12 +1836,14 @@ bool TESBoundObject_IsBoundObject()
 }
 
 // @f4 0x14006af70  shared/magic/MagicItem.h:127
-struct S {
+struct MagicItem {
+struct Data {
     char unk00[4];
     uint32_t iFlags;
 };
+};
 
-bool MagicItem_Data_IsFlagSet(S* self, uint32_t aiFlag)
+bool MagicItem_Data_IsFlagSet(MagicItem::Data* self, uint32_t aiFlag)
 {
     if (aiFlag < 32 && (self->iFlags & (1u << aiFlag)) != 0) return true;
     return false;
@@ -2109,14 +2107,14 @@ struct Data
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void LoadAddictionName();
+    void LoadAddictionName(TESFile& arFile);
 };
 
-void BGSLocalizedString_LoadChunk(void*);
+void BGSLocalizedString_LoadChunk(void*, TESFile&);
 
-void Data::LoadAddictionName()
+void Data::LoadAddictionName(TESFile& arFile)
 {
-    BGSLocalizedString_LoadChunk(&m20);
+    BGSLocalizedString_LoadChunk(&m20, arFile);
 }
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 
@@ -2137,9 +2135,8 @@ struct vc0 {
 
 void TESForm_LoadEdit(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->Load();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->Load();
 }
 
 // @f4 0x14006b0e0  shared/formcomponents/TESForm.h:290
@@ -2280,9 +2277,9 @@ bool TESForm_QAvailableInGame()
 // @f4 0x14006b1b0  shared/magic/AlchemyItem.h:135
 namespace ns_AlchemyItem_QConsumptionSound {
 class BGSSoundDescriptorForm;
-struct SharedEffectResources;
+struct AlchemyItem;
 
-void* AlchemyItem_QConsumptionSound(const SharedEffectResources* resources)
+void* AlchemyItem_QConsumptionSound(const AlchemyItem* resources)
 {
     return *reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x1c0);
 }
@@ -2306,10 +2303,10 @@ uint64_t Data::QConsumptionSound() const
 
 // @f4 0x14006b1d0  shared/tesforms/gameplay/BGSDefaultObjectManager.h:546
 namespace ns_BGSDefaultObjectManager_QDefaultObject {
-struct SharedEffectResources;
+struct BGSDefaultObjectManager;
 
 // src: reasoned name; selects a resource from the indexed pointer table.
-void* GetEffectResourceByIndex(const SharedEffectResources* resources, int32_t aeObject)
+void* GetEffectResourceByIndex(const BGSDefaultObjectManager* resources, int32_t aeObject)
 {
     void* const* entries = reinterpret_cast<void* const*>(reinterpret_cast<const uint8_t*>(resources) + 0x20);
     return entries[aeObject];
@@ -2650,7 +2647,7 @@ void init_sAlchemyFactory()
 
 // @f4 0x142b52a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem()
 {
@@ -2659,7 +2656,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AlchemyItem
 
 // @f4 0x142b52a70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 {
@@ -2667,7 +2664,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AlchemyItem
 
 // @f4 0x142b52a80
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<ActorValue>::QInstance::instance'
 
 extern char BSTSingletonImplicit_ActorValue_QInstance_instance;
 void ActorValue_dtor(void *object);
@@ -2676,7 +2673,7 @@ void atexit_BSTSingletonImplicit_instance_ActorValue() { ActorValue_dtor(&BSTSin
 
 // @f4 0x142b52a90
 namespace ns_atexit_BSTSingletonImplicit_instance_BGSDefaultObjectManager {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance::instance'
 
 extern char BSTSingletonImplicit_BGSDefaultObjectManager_QInstance_instance;
 void BGSDefaultObjectManager_dtor(void *object);

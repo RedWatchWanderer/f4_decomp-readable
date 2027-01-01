@@ -429,9 +429,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Generic_object is statically initialised with the std::_Generic_error_category vtable)
 // Registers the exit-time destructor of that std::_Generic_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Generic_error_category()
+void RegisterExitDestructor_std_Generic_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Generic_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_Generic_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_Generic_object_AppPCH
 
@@ -442,9 +442,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_Iostream_object is statically initialised with the std::_Iostream_error_category vtable)
 // Registers the exit-time destructor of that std::_Iostream_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_Iostream_error_category()
+void RegisterExitDestructor_std_Iostream_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_Iostream_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_Iostream_object_AppPCH
 
@@ -455,16 +455,16 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object std_Error_objects_int_System_object is statically initialised with the std::_System_error_category vtable)
 // Registers the exit-time destructor of that std::_System_error_category object (this unit's copy of the registration).
-int RegisterExitDestructor_std_System_error_category()
+void RegisterExitDestructor_std_System_error_category()
 {
-    return atexit_atonexit(atexit_std_Error_objects_int_System_object_AppPCH);
+    atexit_atonexit(atexit_std_Error_objects_int_System_object_AppPCH);
 }
 }   // namespace ns_init_std_Error_objects_int_System_object_AppPCH
 
 // @f4 0x142a9de60  VC/xmemory0:627
 // Calls the function pointer at imp_0id_locale_std_QEAA_K_Z with the global object at std_num_put_id_char and a zero
 // second argument, then returns its result.
-// src: reasoned name
+// Original: dynamic initializer for 'std::num_put<char,std::back_insert_iterator<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > >::id'. src: reasoned name
 
 extern "C" char std_num_put_id_char;
 extern "C" void (*imp_0id_locale_std_QEAA_K_Z)(void*, int);
@@ -637,7 +637,7 @@ void init_DEG_90_AppPCH()
 
 // @f4 0x142bd8be0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 {
@@ -646,7 +646,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_AppPCH()
 
 // @f4 0x142bd8bf0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 {
@@ -655,7 +655,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_AppPCH()
 
 // @f4 0x142bd8c00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 {
@@ -664,7 +664,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_AppPCH()
 
 // @f4 0x142bd8c10
 namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -676,7 +676,7 @@ void atexit_std_Error_objects_int_Generic_object_AppPCH()
 }   // namespace ns_atexit_std_Error_objects_int_Generic_object_AppPCH
 
 // @f4 0x142bd8c20
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -688,7 +688,7 @@ void atexit_std_Error_objects_int_Iostream_object_AppPCH()
 
 // @f4 0x142bd8c30
 namespace ns_atexit_std_Error_objects_int_System_object_AppPCH {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

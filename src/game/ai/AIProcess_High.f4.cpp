@@ -483,7 +483,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(const BSPointe
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(arspPointer.get()->m_uiRefCount) >> 11) != uiIndex)
+            (arspPointer.get()->m_uiRefCount >> 11) != uiIndex)
             arspPointer = 0;
     }
     else
@@ -2928,7 +2928,6 @@ bool AIProcess::IsTalking(Actor* apActor)
 
 // @f4 0x140e42180  game/ai/AIProcess_High.cpp:18279
 namespace ns_AIProcess_InitLoadGame {
-
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefrHandle;
 
 
@@ -2956,7 +2955,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != uiAge
-                || (static_cast<unsigned int>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.iBits = 0;
                 aspObject = 0;
@@ -3143,15 +3142,13 @@ void AIProcess::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 
         if (spcurrentFurniture)
             spcurrentFurniture->IncRefCount();
-        TESObjectREFR* pArg1;
         unsigned int uiM1 = pMiddleHigh->iCurrentFurnitureMarkerId;
-        pArg1 = spcurrentFurniture;
+        TESObjectREFR* pArg1 = spcurrentFurniture;
         AIProcess_InitLoadGameFurniture(this, pactor, pArg1, uiM1);
         if (spoccupiedFurniture)
             spoccupiedFurniture->IncRefCount();
-        TESObjectREFR* pArg2;
         unsigned int uiM2 = pMiddleHigh->iOccupiedFurnitureMarkerId;
-        pArg2 = spoccupiedFurniture;
+        TESObjectREFR* pArg2 = spoccupiedFurniture;
         AIProcess_InitLoadGameFurniture(this, pactor, pArg2, uiM2);
 
         if (!spoccupiedFurniture && pactor && pactor->nInteractingState)
@@ -7943,14 +7940,14 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* apActor)
     if (pPack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER)
         AddToProcedureIndexRunning(apActor, -1);
     NiPoint3 pointP = pPack->GetLocationCoord(apActor);
-    TESObjectCELL* cell = apActor->pParentCell;
-    if (!cell) {
+    TESObjectCELL* pCell = apActor->pParentCell;
+    if (!pCell) {
         TESDataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         TESWorldSpace* world = apActor->GetWorldspace();
-        cell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
+        pCell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
     }
     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
-    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, cell));
+    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, pCell));
     closePointRequest.fMinDistance = 32.0f;
     closePointRequest.fMaxDistance = static_cast<float>(pPack->GetLocationRadius(apActor));
     BSTSingletonSDMBase_pinstanceS_Pathing->FindClosePoint(&closePointRequest, &pointP);
@@ -10054,7 +10051,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -10157,7 +10154,6 @@ public:
         for (; it.current != end && result == BSContainer::kContinue; ++it)
             result = aFunctor(it.current->key, it.current->value);
     }
-
 };
 
 typedef BSPointerHandle<TESObjectREFR> RefHandle;
@@ -10233,7 +10229,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & HANDLE_IN_USE_BIT) || (rEntry.uiBits & HANDLE_AGE_MASK) != uiAge
-                || ((unsigned int)aspObject->m_uiRefCount >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
                 aspObject = 0;
         }
         else

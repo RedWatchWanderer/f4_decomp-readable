@@ -295,7 +295,7 @@ void hkbStateMachine::setInternalState(const hkReferencedObject& internalStateIn
 
 // @f4 0x1419a3f30  Havok/behavior/behavior/statemachine/hkbStateMachineInternalState.h:24
 namespace ns_hkbStateMachineInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -462,7 +462,7 @@ void init_sVoiceTypeFactory()
 }   // namespace ns_init_sVoiceTypeFactory
 
 // @f4 0x142b6e100
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultFemaleVoice'
 
 extern char DefaultFemaleVoice;
 void BGSDefaultObject_dtor(void *object);
@@ -471,7 +471,7 @@ void atexit_DefaultFemaleVoice() { BGSDefaultObject_dtor(&DefaultFemaleVoice); }
 
 // @f4 0x142b6e110
 namespace ns_atexit_DefaultMaleVoice {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'DefaultMaleVoice'
 
 extern char DefaultMaleVoice;
 void BGSDefaultObject_dtor(void *object);

@@ -633,7 +633,6 @@ void Projectile_InitLoadGame();
 void BarrierProjectile_InitLoadGame(void)
 {
     Projectile_InitLoadGame();
-    return;
 }
 
 // @f4 0x140fa34e0  game/ai/combat/BarrierProjectile.cpp:129
@@ -642,7 +641,6 @@ void Projectile_FinishLoadGame();
 void BarrierProjectile_FinishLoadGame(void)
 {
     Projectile_FinishLoadGame();
-    return;
 }
 
 // @f4 0x140fa34f0  game/ai/combat/BarrierProjectile.cpp:136
@@ -1179,41 +1177,22 @@ namespace ns_Projectile_RemoveImpacts {
 void Projectile_ImpactData_dtor(uint64_t);
 
 void Projectile_RemoveImpacts(int64_t self)
-
 {
-
-  int64_t value1;
-
   uint64_t value2;
-
-  value1 = *(int64_t *)&((fields::Projectile *)self)->ImpactsA_pBuffer;
+  int64_t value1 = *(int64_t *)&((fields::Projectile *)self)->ImpactsA_pBuffer;
 
   if (value1 != 0) {
-
     if (((fields::Projectile *)self)->ImpactsA_iSize != 0) {
-
       value2 = (uint64_t)((fields::Projectile *)self)->ImpactsA_iSize;
-
       do {
-
         Projectile_ImpactData_dtor((uint64_t)(value1));
-
-        value1 = value1 + 0x60;
-
-        value2 = value2 - 1;
-
+        value1 += 0x60;
+        --value2;
       } while (value2 != 0);
-
     }
-
     ((fields::Projectile *)self)->ImpactsA_iSize = 0;
-
   }
-
-  *(uint64_t *)&((fields::Projectile *)self)->uiFlags = *(uint64_t *)&((fields::Projectile *)self)->uiFlags & 0xffffff7fffbfffff;
-
-  return;
-
+  *&((fields::Projectile *)self)->uiFlags &= 0xffffff7fffbfffff;
 }
 }   // namespace ns_Projectile_RemoveImpacts
 
@@ -1374,7 +1353,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bar
 
 // @f4 0x142be8360
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProjectile()
 {
@@ -1383,7 +1362,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BarrierProj
 
 // @f4 0x142be8370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BarrierProjectile()
 {
@@ -1392,7 +1371,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Barri
 
 // @f4 0x142be8380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProjectile()
 {
@@ -1401,7 +1380,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BarrierProje
 
 // @f4 0x142be8390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProjectile()
 {
@@ -1410,7 +1389,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BarrierProject
 
 // @f4 0x142be83a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BarrierProjectile()
 {

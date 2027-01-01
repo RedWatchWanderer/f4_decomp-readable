@@ -720,10 +720,9 @@ extern float appTimer_fDelta;
 
 uint64_t ActorTimeDeltaChannel_Actor_float_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arfVal)
 {
-    const uint64_t value41 = BSTSingletonSDMBase_pinstanceS_VATS;
-    const float value191 = appTimer_fDelta;
-    const float callResult271 = VATS_GetUpdateMult(value41, arActorC);
-    *reinterpret_cast<float*>(arfVal) = (callResult271 * value191);
+    const float delta = appTimer_fDelta;
+    const float callResult271 = VATS_GetUpdateMult(BSTSingletonSDMBase_pinstanceS_VATS, arActorC);
+    *reinterpret_cast<float*>(arfVal) = (callResult271 * delta);
     return arfVal;
 }
 
@@ -834,7 +833,7 @@ bhkCharacterController* Actor_GetCharController(uint64_t);
 uint64_t ActorCCSuportChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbSupported)
 {
     bhkCharacterController* pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
+    if (pcon != 0) {
         const uint32_t value2 = pcon->iFlags;
         *reinterpret_cast<uint8_t*>(arbSupported) = (static_cast<uint8_t>((value2 >> 8)) & 1);
         return arbSupported;
@@ -851,7 +850,7 @@ uint64_t Actor_GetCharController(uint64_t);
 uint64_t ActorCCOnStairsChannel_Actor_bool_operator_call(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arActorC, uint64_t arbOnStairs)
 {
     const uint64_t pcon = Actor_GetCharController(arActorC);
-    if (!(pcon == 0)) {
+    if (pcon != 0) {
         const uint8_t value2 = *reinterpret_cast<const uint8_t*>(pcon + 0x303);
         *reinterpret_cast<uint8_t*>(arbOnStairs) = (static_cast<uint8_t>(static_cast<uint32_t>(value2)) & 1);
         return arbOnStairs;
@@ -955,14 +954,12 @@ uint64_t ActorSpeedSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorSpeedSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0x3f800000;
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_ActorSpeedSmoothedChannel_Actor_float_ctor
@@ -993,9 +990,8 @@ float TESObjectREFR_GetScale(uint64_t);
 void ActorSpeedSmoothedChannel_Actor_float_Reset(ActorSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
-    const float value171 = 1.1920929e-07f;
     self->fScale = callResult121;
-    if (!(callResult121 >= value171)) {
+    if (!(callResult121 >= 1.1920929e-07f)) {
         self->fScale = 1.0f;
     }
 }
@@ -1087,9 +1083,8 @@ float TESObjectREFR_GetScale(uint64_t);
 void PlayerFirstSpeedSmoothedChannel_Actor_float_Reset(PlayerFirstSpeedSmoothedChannel_Actor_float* self, uint64_t arActorC)
 {
     const float callResult121 = TESObjectREFR_GetScale(arActorC);
-    const float value171 = 1.1920929e-07f;
     self->fScale = callResult121;
-    if (!(callResult121 >= value171)) {
+    if (!(callResult121 >= 1.1920929e-07f)) {
         self->fScale = 1.0f;
     }
 }
@@ -1125,13 +1120,11 @@ uint64_t ActorTurnDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorTurnDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_ctor
@@ -1204,13 +1197,11 @@ uint64_t PlayerPitchDeltaSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerPitchDeltaSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_ctor
@@ -1270,9 +1261,7 @@ unsigned __int64 Actor_GetDirection(unsigned __int64);
 void PlayerDirectionSmoothedChannel_Actor_float_Reset(PlayerDirectionSmoothedChannel_Actor_float* apThis, unsigned __int64 arActorC)
 {
 	unsigned __int64 direction = Actor_GetDirection(arActorC);
-	unsigned __int64 v0 = direction;
-	float v1 = apThis->LastDirection / 6.2831855f;
-	apThis->LastDirection = v1;
+	apThis->LastDirection = apThis->LastDirection / 6.2831855f;
 }
 }   // namespace ns_PlayerDirectionSmoothedChannel_Actor_float_Reset
 
@@ -1333,13 +1322,11 @@ uint64_t PlayerControllerYSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerYSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerControllerYSmoothedChannel_Actor_float_ctor
@@ -1445,7 +1432,7 @@ private:
 template <class T, class V>
 V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arActorC)
 {
-    float fResult = 0.0f;
+    float freturnVal = 0.0f;
     bool abacceptInput = false;
     arActorC.GetGraphVariableImpl(15, abacceptInput);
     if (abacceptInput)
@@ -1453,14 +1440,14 @@ V PlayerControllerYSmoothedChannel<T, V>::GetCurrentMovementDelta(const T& arAct
         const float fcontrollerYSpeed = BSTSingletonSDMBase_pinstanceS_PlayerControls->fLookInputY * 180.0f;
         if (NiAbs(fcontrollerYSpeed) > 1.0f)
         {
-            fResult = fcontrollerYSpeed + this->kValue;
-            if (fResult > 180.0f)
-                fResult = 180.0f;
-            else if (!(fResult >= -180.0f))
-                fResult = -180.0f;
+            freturnVal = fcontrollerYSpeed + this->kValue;
+            if (freturnVal > 180.0f)
+                freturnVal = 180.0f;
+            else if (!(freturnVal >= -180.0f))
+                freturnVal = -180.0f;
         }
     }
-    return fResult;
+    return freturnVal;
 }
 
 template class PlayerControllerYSmoothedChannel<Actor, float>;
@@ -1479,13 +1466,11 @@ uint64_t PlayerControllerXSmoothedChannel_Actor_float_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ActorMovementDeltaSmoothedChannel_Actor_float_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
-    const float value4 = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x14) = value4;
-    const float value6 = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
-    *reinterpret_cast<float*>(self + 0x18) = value6;
-    const float value8 = fRotationSpeedBlendOutTimeSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x14) = fRotationSpeedDeltaSmoothedMaxSpeedSC_uValue_str;
+    *reinterpret_cast<float*>(self + 0x18) = fRotationSpeedDeltaSmoothedMaxAccelerationSC_uValue_str;
+    const float rotationSpeedBlendOutTimeSC = fRotationSpeedBlendOutTimeSC_uValue_str;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(PlayerControllerXSmoothedChannel_Actor_float_vftable);
-    *reinterpret_cast<float*>(self + 0x1c) = value8;
+    *reinterpret_cast<float*>(self + 0x1c) = rotationSpeedBlendOutTimeSC;
     return self;
 }
 }   // namespace ns_PlayerControllerXSmoothedChannel_Actor_float_ctor
@@ -1527,8 +1512,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_PlayerControls;
 
 Arg4* PlayerControllerXRawChannel_Actor_float_operator_call(void*, void*, void*, void*, Arg4* arfVariableToSet)
 {
-	float v0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
-	arfVariableToSet->f0 = v0;
+	arfVariableToSet->f0 = BSTSingletonSDMBase_pinstanceS_PlayerControls->f54 * 100.0f;
 	return arfVariableToSet;
 }
 }   // namespace ns_PlayerControllerXRawChannel_Actor_float_operator_call
@@ -2301,7 +2285,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 
 // @f4 0x142be6ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimationChannels()
 {
@@ -2310,7 +2294,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorAnimat
 
 // @f4 0x142be6eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimationChannels()
 {
@@ -2319,7 +2303,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorAnimati
 
 // @f4 0x142be6ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationChannels()
 {
@@ -2328,7 +2312,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_ActorAnimationCha
 
 // @f4 0x142be6ed0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorAnimationChannels()
 {

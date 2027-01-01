@@ -325,7 +325,7 @@ void* MovementTweenerAgentTargetPosAndVel_QClassAgentType()
 {
     if ((S4_MovementTweenerAgentTargetPosAndVel & 1) == 0)
     {
-        S4_MovementTweenerAgentTargetPosAndVel = S4_MovementTweenerAgentTargetPosAndVel | 1;
+        S4_MovementTweenerAgentTargetPosAndVel |= 1;
         BSFixedString_ctor_char(typeString_MovementTweenerAgentTargetPosAndVel, "Target Pos and Vel");
         atexit_atonexit(atexit_MovementTweenerAgentTargetPosAndVel_QClassAgentType_typeString);
     }
@@ -666,13 +666,13 @@ void MovementTweenerAgentTargetPosAndVel::SetCorrection(const NiPoint3& arGoalLo
     EndRotSpeed_x = arEndRotSpeed->x;
     EndRotSpeed_y = arEndRotSpeed->y;
     (&EndRotSpeed_z)[0] = arEndRotSpeed->z;
-    IMovementState* value2 = pMovementState;
+    IMovementState* movementState = pMovementState;
     fStartTime = afStartTime;
     fEndTime = afEndTime;
     fStartTimeRotate = afStartRotatetime;
     fEndTimeRotate = afEndRotateTime;
     fClipTime = afClipTime;
-    value2->DoGetLocation(&m30, arGoalRotation, arEndVelocity);
+    movementState->DoGetLocation(&m30, arGoalRotation, arEndVelocity);
     pMovementState->DoGetEulerAngles(&m3c);
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_SetCorrection
@@ -1080,8 +1080,7 @@ void StateData::Init()
 	PreviousLocation_y = NiPoint3_ZERO_y;
 	PreviousLocation_z = NiPoint3_ZERO_z;
 	PreviousEuler_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	PreviousEuler_y = v0;
+	PreviousEuler_y = NiPoint3_ZERO_y;
 	PreviousEuler_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_MovementTweenerAgentTargetPosAndVel_StateData_Init
@@ -1172,7 +1171,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementTweenerAgentTargetPosAndV
 
 // @f4 0x142c03c60
 namespace ns_atexit_autoRegisterMovementTweenerAgentTargetPosAndVel {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementTweenerAgentTargetPosAndVel'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementTweenerAgentTargetPosAndVel;
@@ -1205,7 +1204,7 @@ void DestroyINISetting_bContinueTweeingAfterTweenerEnd_Pathfinding()
 
 // @f4 0x142c03cb0
 namespace ns_atexit_MovementTweenerAgentTargetPosAndVel_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementTweenerAgentTargetPosAndVel::QClassAgentType::typeString'
 
 extern char typeString_MovementTweenerAgentTargetPosAndVel;
 void BSFixedString_dtor(void *object);

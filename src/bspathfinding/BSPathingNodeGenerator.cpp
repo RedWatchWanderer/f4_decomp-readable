@@ -312,9 +312,9 @@ extern "C" GroundPathPathingNodeGenerator* GroundPathPathingNodeGenerator_ctor(G
 
 // @f4 0x142558190  bspathfinding/BSPathingNodeGenerator.cpp:705
 namespace ns_GroundPathPathingNodeGenerator_GenerateNodesForArc {
-struct A;
-struct B;
-struct C;
+struct AngleSinCosArc;
+struct BSPathSmootherPOV;
+struct BSFastNavmeshEdgeLocation;
 struct D;
 struct Inner;
 
@@ -334,10 +334,10 @@ struct Pack {
     Tag* rModifyFunctor;
 };
 
-void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(A* a, B* b, C* c, D* d, Extra* extra, Pack* pack);
+void GenerateNodesForArc_GroundNodeAndTangentModifyFunctor(AngleSinCosArc* a, BSPathSmootherPOV* b, BSFastNavmeshEdgeLocation* c, D* d, Extra* extra, Pack* pack);
 
 // Runs the worker with the context's parts captured.
-void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, A* arArc, B* arPOV, C* arEntryLocation, D* arExitLocation)
+void GroundPathPathingNodeGenerator_GenerateNodesForArc(GroundPathPathingNodeGenerator* context, AngleSinCosArc* arArc, BSPathSmootherPOV* arPOV, BSFastNavmeshEdgeLocation* arEntryLocation, D* arExitLocation)
 {
     Tag groundModifier;
     Pack nodeAndTangentFunctor = { context->rOutNodes, &groundModifier };
@@ -427,9 +427,8 @@ void WaterPathPathingNodeGenerator_GenerateNodesForArc(uint64_t self, uint64_t a
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     nodeAndTangentFunctor.value1 = value3;
     nodeAndTangentFunctor.value2 = reinterpret_cast<uintptr_t>(&waterModifier);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, value6, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
-    return;
+    const uint64_t arcParameters = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    GenerateNodesForArc_WaterNodeAndTangentModifyFunctor(arArc, arPOV, arEntryLocation, arExitLocation, arcParameters, reinterpret_cast<uintptr_t>(&nodeAndTangentFunctor));
 }
 
 // @f4 0x142558790  bspathfinding/BSPathingNodeGenerator.cpp:50
@@ -1592,10 +1591,10 @@ int BSTArray_BSFastNavmeshEdgeLocation_BSScrapArrayAllocator_Insert(BSTArray_BSF
 {
     StackObj30 tmp;
     int value = apArg1->uiAllocSize;
-    void* value2 = apArg1->pBuffer;
+    void* buffer = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, value2, value, aiIndex, 0x28);
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m18, &tmp, buffer, value, aiIndex, 0x28);
     if (bres != 0 && ((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) * 5) * 8);

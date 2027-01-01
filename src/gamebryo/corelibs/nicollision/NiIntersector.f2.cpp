@@ -65,8 +65,8 @@ void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
     if (fF2 > origin)
     {
         fF1 = Evaluate(kV0, kV1, m_fMaxTime - m_fDerivativeTimeStep);
-        float maxSlope = (fF2 - fF1) * m_fInvDerivativeTimeStep;
-        if (maxSlope < origin)
+        float fFDer1 = (fF2 - fF1) * m_fInvDerivativeTimeStep;
+        if (fFDer1 < origin)
         {
             m_eIntersectionType = 1;
         m_fContactTime = noResult;
@@ -75,7 +75,7 @@ void NiIntersector::NiIntersector_Find(const Point3& kV0, const Point3& kV1)
     }
     for (int i = 1; i <= m_iMaxIterations; i++)
     {
-        fT0 = fT0 - fF0 / fFDer0;
+        fT0 -= fF0 / fFDer0;
         if (fT0 > m_fMaxTime)
         {
             m_eIntersectionType = 1;

@@ -20,7 +20,7 @@ void* BSDiscBootSystemUtility_QInstance()
 {
     if ((S1_BSDiscBootSystemUtility_Win32 & 1) == 0)
     {
-        S1_BSDiscBootSystemUtility_Win32 = S1_BSDiscBootSystemUtility_Win32 | 1;
+        S1_BSDiscBootSystemUtility_Win32 |= 1;
         BSDiscBootSystemUtility_ctor(stdiscBootSystemUtility);
         atexit_atonexit(atexit_BSDiscBootSystemUtility_QInstance_stdiscBootSystemUtility);
     }
@@ -29,7 +29,7 @@ void* BSDiscBootSystemUtility_QInstance()
 }   // namespace ns_BSDiscBootSystemUtility_QInstance
 
 // @f4 0x142c0be30
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSDiscBootSystemUtility::QInstance::stdiscBootSystemUtility'
 
 extern char stdiscBootSystemUtility;
 void BSDiscBootSystemUtility_dtor(void *object);

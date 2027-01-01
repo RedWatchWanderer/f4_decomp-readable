@@ -734,8 +734,7 @@ public:
 		base->size = 0;
 		unsigned int requested = aiReserveSize > aiInitialSize ? aiReserveSize : aiInitialSize;
 		BSTArrayAllocatorFunctor<A> functor(this);
-		bool bres;
-		bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
+		bool bres = BSTArrayBase_InitialReserve(base, functor, requested, sizeof(T));
 		if (bres && aiInitialSize != 0)
 		{
 			T* items = reinterpret_cast<T*>(data);

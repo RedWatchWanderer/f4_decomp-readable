@@ -192,11 +192,11 @@ const char* TESTexture_GetAsNormalFile_2(BSStringT_char_1* aOutFilename, const c
     char porigFilename[0x104];
     strcpy_s(porigFilename, 0x104, apTextureName);
 
-    char* dot = strrchr(porigFilename, '.');
-    if (!dot)
+    char* pextension = strrchr(porigFilename, '.');
+    if (!pextension)
         return 0;
 
-    *dot = 0;
+    *pextension = 0;
 
     char pfinalFilename[0x104];
     FormatTextBuffer(pfinalFilename, 0x104, "%s_n.dds", porigFilename);
@@ -241,11 +241,11 @@ const char* TESTexture_NormalFileToRegularFile(BSStringT_char_1& aOutFilename, c
     char porigFilename[0x104];
     strcpy_s(porigFilename, 0x104, apTextureName);
 
-    char* dot = strrchr(porigFilename, '.');
-    if (!dot)
+    char* pextension = strrchr(porigFilename, '.');
+    if (!pextension)
         return 0;
 
-    *dot = 0;
+    *pextension = 0;
 
     size_t ilen = strlen(porigFilename);
     if (ilen >= 2) {
@@ -340,7 +340,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 uint64_t TESTexture_GetTextureNameLength_TESForm(uint64_t apObj)
 {
     const uint64_t pTexture = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESTexture_RTTI_Type_Descriptor), 0);
-    if (!(pTexture == 0)) {
+    if (pTexture != 0) {
         return BSFixedString_QLength(pTexture + 0x8);
     }
     return pTexture;
@@ -385,7 +385,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 uint64_t TESTexture_GetMessageIconName(uint64_t apObj, uint64_t apRef)
 {
     const uint64_t picon = RTDynamicCast(apObj, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessageIcon_RTTI_Type_Descriptor), 0);
-    if (!(picon != 0)) {
+    if (picon == 0) {
         const uint64_t piconFilename = TESBipedModelForm_GetMessageIcon(apObj, apRef);
         return (piconFilename != 0) ? piconFilename : reinterpret_cast<uintptr_t>("");
     }
@@ -557,7 +557,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTexture()
 
 // @f4 0x142b584b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture()
 {
@@ -566,7 +566,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTexture(
 
 // @f4 0x142b584c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTexture()
 {

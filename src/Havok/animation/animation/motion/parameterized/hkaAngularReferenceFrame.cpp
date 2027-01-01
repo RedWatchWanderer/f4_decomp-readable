@@ -43,8 +43,7 @@ hkaAngularReferenceFrame* hkaAngularReferenceFrame_ctor_hkaDefaultAnimatedRefere
     void* vft = hkaParameterizedReferenceFrame_vftable;
     hkaAngularReferenceFrame* self = apArg1;
     (&self->m0)[0] = vft;
-    void* base;
-    base = baseReferenceFrame;
+    void* base = baseReferenceFrame;
     hkaDefaultAnimatedReferenceFrame_operator_assign(self, base);
     self->m0 = hkaAngularReferenceFrame_vftable;
     self->m_frameType = hkaAnimatedReferenceFrame::REFERENCE_FRAME_PARAMETRIC;
@@ -284,7 +283,7 @@ void* hkaAngularReferenceFrame_dtor(hkaAngularReferenceFrame* apArg1)
 
 // @f4 0x141f9e110  Havok/animation/animation/motion/default/hkaDefaultAnimatedReferenceFrame.h:27
 namespace ns_hkaDefaultAnimatedReferenceFrame_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

@@ -27,9 +27,6 @@
 #include <emmintrin.h>
 #include <type_traits>
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
 #include "shared/HashMap.h"
@@ -72,6 +69,9 @@
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 class hkbCharacter;
 template <class L, class R> struct ArrayEqualFunctor;
@@ -528,23 +528,21 @@ void BGSSynchronizedAnimationInstance_PrepareActorForSyncAnim(uint64_t self, uin
         uint8_t value3;
     };
     LocalHelperState1 moveRegisterFunctor;
-    uint64_t localState2;
-    uint64_t hkbgraphVisitor;
     *reinterpret_cast<uint32_t*>(arActor + 0x43c) = (*reinterpret_cast<const uint32_t*>(arActor + 0x43c) | 0x800000);
     moveRegisterFunctor.value1 = self;
     moveRegisterFunctor.value2 = arActor;
-    hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
+    uint64_t hkbgraphVisitor = reinterpret_cast<uintptr_t>(&moveRegisterFunctor);
     moveRegisterFunctor.value3 = 1;
-    localState2 = 0;
+    uint64_t localState2 = 0;
     const uint64_t callResult651 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActor + 0x48)->GetAnimationGraphManagerImpl(reinterpret_cast<uintptr_t>(&localState2));
-    if (!(static_cast<uint8_t>(callResult651) == 0)) {
+    if (static_cast<uint8_t>(callResult651) != 0) {
         const uint64_t value721 = localState2;
         BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManager(value721, reinterpret_cast<uintptr_t>(&hkbgraphVisitor));
     }
     const uint64_t value871 = localState2;
-    if (!(value871 == 0)) {
-        const uint32_t atomicValue971 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1);
-        if (!(atomicValue971 != 0)) {
+    if (value871 != 0) {
+        const uint32_t atomicValue971 = reinterpret_cast<std::atomic<uint32_t>*>(value871 + 0x8)->fetch_sub(1) - 1;
+        if (atomicValue971 == 0) {
             const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value871);
             reinterpret_cast<BSAnimationGraphManager*>(value871)->Invoke(1);
         }
@@ -1784,6 +1782,14 @@ SyncData* ReadSyncAnimData(BSResourceNiBinaryStream& arSyncAnimDataFile)
 
 // @f4 0x140813bf0  shared/animation/BGSSynchronizedAnimationManager.cpp:551
 namespace ns_GetSynchronizedEventData {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // GetSynchronizedEventData (0x140813bf0): looks up the scene event data a synchronized animation graph gives an event.
 
 namespace BSCRC32
@@ -1829,8 +1835,6 @@ struct BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>
         return uiHash;
     }
 };
-
-inline bool operator==(const SubgraphIdentifier& arLhs, const SubgraphIdentifier& arRhs) { return arLhs.ulIdentifier == arRhs.ulIdentifier; }
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
 struct BSTScatterTableTraits
@@ -3092,6 +3096,14 @@ int Find_BSPointerHandle_8(BSTArray* arArray, const uint32_t& arValue)
 
 // @f4 0x1408151a0  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_BSTObjectArenaHeapAlignAlloc {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // addr: 0x1408151a0
 // src: PC_PDB_2019 0x1408151a0
 // src: reasoned layout from the arena and scatter table usage
@@ -3522,7 +3534,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_BGSSynchronizedAnimationManag
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3573,120 +3585,16 @@ void IAnimationGraphManagerHolder::IAnimationGraphManagerHolder_ForEachAnimation
 }   // namespace ns_IAnimationGraphManagerHolder_ForEachAnimationGraph_AnimationSystemUtils
 
 // @f4 0x1408155c0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager {
-struct BSTScatterTableEntry_unsigned_int_SyncData_ptr
-{
-	uint32_t Key;
-	void* Value;
-	BSTScatterTableEntry_unsigned_int_SyncData_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	BSTScatterTableEntry_unsigned_int_SyncData_ptr* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_SyncData_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
-{
-	BSTScatterTableEntry_unsigned_int_SyncData_ptr* found = NULL;
-	if (apTable)
-	{
-		BSTScatterTableEntry_unsigned_int_SyncData_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == *aKey)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*aValue = found->Value;
-	return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager
+class SyncData;
+template bool BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry*, unsigned int, const unsigned int&, SyncData*&) const;
 
 // @f4 0x140815630  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager {
-struct BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* buckets, uint32_t hash, const SubgraphIdentifier* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager(BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* apTable, uint32_t auiHashValue, const SubgraphIdentifier* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == aKey->ulIdentifier) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*, unsigned int, const SubgraphIdentifier&, SyncData*&) const;
 
 // @f4 0x1408156a0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor {
-
-struct HashTableHeader
-{
-    unsigned int pad00;         // 00
-    unsigned int capacity;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* sentinel;        // 10
-};
-
-bool BSTScatterTableKernel_GetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(HashTableHeader* table, HashEntry* apTable, unsigned int auiHashValue, const unsigned long long* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*, unsigned int, const SubgraphIdentifier&, BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140815710  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_2 {
@@ -3841,66 +3749,12 @@ bool IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrap
 }   // namespace ns_IsInArray_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_BSScrapArrayAllocator
 
 // @f4 0x140815900  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint_SyncData {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_uint_SyncData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::KillTable(void (&)(const unsigned int&, SyncData* const&), bool);
 
 // @f4 0x1408159c0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::KillTable(void (&)(const SubgraphIdentifier&, SyncData* const&), bool);
 
 // @f4 0x140815a80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSSynchronizedAnimationManager {
@@ -3923,7 +3777,12 @@ struct HashTable
     BSTScatterTableEntry* entries;
 };
 
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
 void BSFixedString_dtor(FixedString* key);
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 typedef void (*EntryCleanup)(const FixedString& key, void* value);
 
@@ -3947,7 +3806,9 @@ void BSTScatterTableBase_KillTable_BGSSynchronizedAnimationManager(HashTable* ta
         if (abFreeMemory)
         {
             BSTScatterTableEntry* allocation = table->entries;
-            MemoryManager::Instance().Deallocate(allocation, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
             table->capacity = 0;
             table->entries = 0;
         }
@@ -3968,6 +3829,11 @@ struct SyncData;
 
 void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(HashTable*);
 void BSTObjectArena_Clear_BSFixedString(SyncData*, uint8_t);
+void MemoryManager_Deallocate(void* global, void* block, int mode);
+void MemoryManager_UpdateInitState(void* global, void* flag);
+
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableBase {
     uint32_t unk00;
@@ -4012,7 +3878,11 @@ void BSTScatterTableBase_KillTable_SyncData_BSContainer(BSTScatterTableBase* sel
                 {
                     BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager((HashTable*)&object->unk40);
                     BSTObjectArena_Clear_BSFixedString(object, 1);
-                    MemoryManager::Instance().Deallocate(object, false);
+                    if (MemoryManager_Instance_uiinitFence != 2)
+                    {
+                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                    }
+                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
                 }
                 pentry->pNext = 0;
             }
@@ -4021,7 +3891,11 @@ void BSTScatterTableBase_KillTable_SyncData_BSContainer(BSTScatterTableBase* sel
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned_int_SyncData_ptr* released = self->pTable;
-            MemoryManager::Instance().Deallocate(released, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, released, 0);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -4273,48 +4147,12 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager
 
 // @f4 0x1408160a0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_SyncData(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_SyncData(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableKernel
+class SyncData;
+template bool BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::SetAtImpl(const unsigned int&, SyncData* const&, BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140816130  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel(ScatterTable* table, const SubgraphIdentifier* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->ulIdentifier, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(table, table->entries, keyHash, reinterpret_cast<const uint64_t*>(aKey), aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableKernel
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::SetAtImpl(const SubgraphIdentifier&, SyncData* const&, BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1408161c0  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager {
@@ -4614,35 +4452,7 @@ void* BSTObjectArena_ctor_BGSSynchronizedAnimationManager_SceneEventData(void* a
 }   // namespace ns_BSTObjectArena_ctor_BGSSynchronizedAnimationManager_SceneEventData
 
 // @f4 0x140816770  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_ctor
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::BSTObjectArena();
 
 // @f4 0x1408168c0  bscore/BSTScatterTable.h:1611
 namespace ns_BSTScatterTableDefaultKVStorage_ctor_BGSSynchronizedAnimationManager {
@@ -5272,96 +5082,12 @@ void BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_dtor(void*
 }   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_dtor
 
 // @f4 0x140817690  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_SyncData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint_SyncData(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_uint_SyncData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_uint_SyncData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_SyncData
+class SyncData;
+template BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140817750  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData
+class SyncData;
+template BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140817810  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager {
@@ -5385,8 +5111,13 @@ struct HashTable
     BSTScatterTableEntry* buckets;  // 20
 };
 
+extern uint8_t MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
 void BSTScatterTableKernel_NoOpFunctor_BGSSynchronizedAnimationManager(BSTScatterTableEntry* entry, void* value);
 void BSFixedString_dtor(BSTScatterTableEntry* entry);
+void MemoryManager_UpdateInitState(void* global, void* flag);
+void MemoryManager_Deallocate(void* global, void* block, int mode);
 
 // Releases every node of the table and frees its bucket array.
 void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(HashTable* table)
@@ -5407,7 +5138,9 @@ void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(HashTable* table)
             ++entry;
         }
         entry = table->buckets;
-        MemoryManager::Instance().Deallocate(entry, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, 0);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -5618,13 +5351,20 @@ EffectSetting& EffectSetting::BGSSynchronizedAnimationManager_SceneEventData_ope
 namespace ns_BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call {
 extern "C" void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(void* self);
 extern "C" void BSTObjectArena_Clear_BSFixedString(void* self, bool flag);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" int BSContainer_HashMapDeleter_unsigned_int_SyncData_operator_call(void* self, void* a2, void* apItem)
 {
     if (apItem != nullptr) {
         BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(reinterpret_cast<uint8_t*>(apItem) + 0x40);
         BSTObjectArena_Clear_BSFixedString(apItem, true);
-        MemoryManager::Instance().Deallocate(apItem, false);
+        if (MemoryManager_Instance_uiinitFence != 2U) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -5748,7 +5488,7 @@ int ChangeRegistrationForTransformDelta::ChangeRegistrationForTransformDelta_ope
 // @f4 0x140818150  shared/animation/BGSSynchronizedAnimationManager.cpp:1356
 namespace ns_GetAnimTimeFunctor_operator_call {
 struct Localm68;
-struct Arg1;
+struct BShkbAnimationGraph;
 struct Localm98;
 struct Object;
 
@@ -5762,7 +5502,7 @@ struct Member1c8_Arg1
 	char data[0x8];
 };
 
-struct Arg1
+struct BShkbAnimationGraph
 {
 	char pad00[0x1c8];
 	Member1c8_Arg1 k1c8;
@@ -5787,11 +5527,11 @@ struct Object
 
 extern void* ClipTimeVisitor_vftable[];
 void hkbContext_ctor_hkbCharacter(void*, void*, unsigned int, unsigned int);
-void BShkbAnimationGraph_VisitGraph(Arg1*, void*);
+void BShkbAnimationGraph_VisitGraph(BShkbAnimationGraph*, void*);
 void BSAnimGraphVisit_BShkbVisitor_dtor(void*);
 void hkbContext_dtor(void*);
 
-unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
+unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, BShkbAnimationGraph* arGraph)
 {
 	Localm98 visitor;
 	Localm68 context;
@@ -5800,9 +5540,9 @@ unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
 	visitor.AnimationName = apThis->AnimationName;
 	visitor.pCharacter = 0;
 	visitor.Context = &context;
-	unsigned __int64 v0 = apThis->ClipData;
+	unsigned __int64 clipData = apThis->ClipData;
 	visitor.ChildFlags = 1;
-	visitor.ClipData = v0;
+	visitor.ClipData = clipData;
 	BShkbAnimationGraph_VisitGraph(arGraph, &visitor);
 	BSAnimGraphVisit_BShkbVisitor_dtor(&visitor);
 	hkbContext_dtor(&context);
@@ -5812,7 +5552,13 @@ unsigned int GetAnimTimeFunctor_operator_call(Object* apThis, Arg1* arGraph)
 
 // @f4 0x140818200
 namespace ns_BSTEventSink_BSTransformDeltaEvent_scalar_deleting_dtor {
+// Heap singleton and its initialisation state.
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_BSTransformDeltaEvent_vftable;
+
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSTransformDeltaEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -5821,7 +5567,12 @@ void* BSTEventSink_BSTransformDeltaEvent_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
 
     return object;
@@ -5830,10 +5581,20 @@ void* BSTEventSink_BSTransformDeltaEvent_scalar_deleting_dtor(PolymorphicObject*
 
 // @f4 0x140818250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SyncData_BSTScatterTableDefaultKVStorage {
+struct MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
+
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
 }
 
 // Heap object whose destructor clears the reference at 0x10.
@@ -5859,6 +5620,12 @@ BSTScatterTableEntry_unsigned_int_SyncData_ptr* BSTScatterTableEntry_unsigned_in
 
 // @f4 0x1408182a0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_SyncData {
+// The global heap and its singleton state (2 = initialised).
+extern char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, int* state);
+void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
+
 struct BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr {
     void* Key;  // 00
     char pad08[8];
@@ -5873,7 +5640,11 @@ BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* BSTScatterTableEntry_Subgr
     pNext = NULL;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
     }
     return this;
 }
@@ -5881,6 +5652,10 @@ BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* BSTScatterTableEntry_Subgr
 
 // @f4 0x1408182f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSynchronizedAnimationManager {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSynchronizedAnimationManager(void* apArg1, int apArg2)
@@ -5889,7 +5664,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSynchronizedAnimationManager(
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -5911,7 +5690,12 @@ struct BSTSmartPointer_BGSSynchronizedAnimationInstance {
     BGSSynchronizedAnimationInstance* pPtr;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: BSTSmartPointer<BGSSynchronizedAnimationInstance,BSTSmartPointerIntrusiveRefCount>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 BSTSmartPointer_BGSSynchronizedAnimationInstance* BSTSmartPointer_scalar_deleting_dtor_BGSSynchronizedAnimationInstance(BSTSmartPointer_BGSSynchronizedAnimationInstance* holder, uint32_t flags)
@@ -5921,7 +5705,10 @@ BSTSmartPointer_BGSSynchronizedAnimationInstance* BSTSmartPointer_scalar_deletin
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -5929,7 +5716,12 @@ BSTSmartPointer_BGSSynchronizedAnimationInstance* BSTSmartPointer_scalar_deletin
 
 // @f4 0x1408183c0
 namespace ns_BSTTuple_scalar_deleting_dtor_SubgraphIdentifier_BGSSynchronizedAnimationManager {
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: BSTTuple<SubgraphIdentifier,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct DeletedObject {
     char unk000[0x58];
     char Second_BehaviorGraphName[8];  // 58
@@ -5943,7 +5735,10 @@ void* BSTTuple_scalar_deleting_dtor_SubgraphIdentifier_BGSSynchronizedAnimationM
 {
     BSFixedString_dtor(object->Second_BehaviorGraphName);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
     return object;
 }
@@ -5951,9 +5746,14 @@ void* BSTTuple_scalar_deleting_dtor_SubgraphIdentifier_BGSSynchronizedAnimationM
 
 // @f4 0x140818420
 namespace ns_BSTTuple_scalar_deleting_dtor_BGSSynchronizedAnimationManager_SceneEventData {
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
 void BSFixedString_dtor(void* string);  // BSFixedString's destructor (releases the handle)
 
-// src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
+// Original: BSTTuple<BSFixedString,BGSSynchronizedAnimationManager::SceneEventData>::scalar deleting destructor. src: reasoned name. A heap object holding BSFixedStrings at +0 and +0x58.
 struct BSTTuple {
     void* First;          // 00 (a BSFixedString)
     char unk08[0x50];
@@ -5967,7 +5767,10 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BGSSynchronizedAnimationManager_SceneEve
     BSFixedString_dtor(&holder->Second_BehaviorGraphName);
     BSFixedString_dtor(&holder->First);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -5975,14 +5778,22 @@ BSTTuple* BSTTuple_scalar_deleting_dtor_BGSSynchronizedAnimationManager_SceneEve
 
 // @f4 0x140818490
 namespace ns_BGSSynchronizedAnimationInstance_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSynchronizedAnimationInstance_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSynchronizedAnimationInstance_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSynchronizedAnimationInstance_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -5990,14 +5801,22 @@ void* BGSSynchronizedAnimationInstance_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1408184f0
 namespace ns_BGSSynchronizedAnimationManager_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSynchronizedAnimationManager_dtor(void*, int);
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSynchronizedAnimationManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSynchronizedAnimationManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -6005,7 +5824,13 @@ void* BGSSynchronizedAnimationManager_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x140818550
 namespace ns_CharacterData_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void CharacterData_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CharacterData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6013,7 +5838,9 @@ void* CharacterData_scalar_deleting_dtor(void* object, uint32_t flags)
     CharacterData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -6021,7 +5848,13 @@ void* CharacterData_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1408185b0
 namespace ns_ClipTimeVisitor_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void BSAnimGraphVisit_BShkbVisitor_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ClipTimeVisitor_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6029,7 +5862,9 @@ void* ClipTimeVisitor_scalar_deleting_dtor(void* object, uint32_t flags)
     BSAnimGraphVisit_BShkbVisitor_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -6051,7 +5886,12 @@ void* ISynchronizedAnimationSingleton_scalar_deleting_dtor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
 
     return object;
@@ -6059,6 +5899,24 @@ void* ISynchronizedAnimationSingleton_scalar_deleting_dtor(PolymorphicObject* ob
 
 // @f4 0x140818660
 namespace ns_SyncData_scalar_deleting_dtor {
+struct MemoryManager
+{
+    static MemoryManager& GetSingleton();
+};
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
+
+inline MemoryManager& MemoryManager::GetSingleton()
+{
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    return MemoryManager_Instance_cbuffer;
+}
+
 struct Member
 {
     void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(); // destructor
@@ -6082,7 +5940,7 @@ SyncData* SyncData::SyncData_scalar_deleting_dtor(uint32_t flags)
     BSTObjectArena_Clear_BSFixedString(true);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
     }
     return this;
 }
@@ -6090,6 +5948,10 @@ SyncData* SyncData::SyncData_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x1408186d0
 namespace ns_SynchronizedAnimationSingleton_scalar_deleting_dtor {
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned int*);
+
 class SynchronizedAnimationSingleton;
 extern SynchronizedAnimationSingleton* BSTSingletonSDMBase_pinstanceS_SynchronizedAnimationSingleton;
 
@@ -6106,7 +5968,9 @@ public:
 
     static void operator delete(void* memory)
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
     }
 };
 
@@ -6420,42 +6284,49 @@ uint32_t BSTArray_AddUninitialized_BGSSynchronizedAnimationManager_2(PointerArra
 
 // @f4 0x140818d80  bscore/BSTObjectArena.h:601
 namespace ns_BSTObjectArenaHeapAlignAlloc_16_Allocate {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
 void* BSTObjectArenaHeapAlignAlloc_16_Allocate(void*, uint32_t aSize)
 {
-    return MemoryManager::Instance().Allocate(aSize, 16, true);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 16, true);
 }
 }   // namespace ns_BSTObjectArenaHeapAlignAlloc_16_Allocate
 
 // @f4 0x140818dd0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_SyncData_BSTScatterTableDefaultKVStorage {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_SyncData_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SyncData_BSTScatterTableDefaultKVStorage
+class SyncData;
+template BSTScatterTableEntry<unsigned int, SyncData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140818e20  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_SyncData {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_SyncData(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_SubgraphIdentifier_SyncData
+class SyncData;
+template BSTScatterTableEntry<SubgraphIdentifier, SyncData*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140818e70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSynchronizedAnimationManager {
+class MemoryManager;
 class ArrayAllocator;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BGSSynchronizedAnimationManager(ArrayAllocator*, uint32_t auiCount)
 {
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
     const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSSynchronizedAnimationManager
 
@@ -6553,60 +6424,7 @@ QueueIterator BSTObjectArena::BSTObjectArena_Begin_BSTObjectArenaHeapAlignAlloc(
 }   // namespace ns_BSTObjectArena_Begin_BSTObjectArenaHeapAlignAlloc
 
 // @f4 0x140818fa0  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin {
-// src: reasoned name. A block of a chunked queue: 0x2a00 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x2a00];    // 000
-    BSTObjectArena_Page* pNext;  // 2a00
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition2A00 {
-    QueuePosition2A00(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x2a00-byte blocks.
-struct ChunkedQueue2A00 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue2A00Reader : public ChunkedQueue2A00 {
-public:
-    QueuePosition2A00 BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition2A00 ChunkedQueue2A00Reader::BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin()
-{
-    return writePosition == readPosition ? QueuePosition2A00(ReadStart(), 0)
-                                         : QueuePosition2A00(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Begin
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Begin() const;
 
 // @f4 0x140819010  bscore/BSTArray.inl:1188
 template void BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::Clear(bool);
@@ -6864,6 +6682,10 @@ public:
     void* data;
 };
 
+extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
+extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
+void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
+
 struct QueuedEntry
 {
     BSFixedString name;          // 00
@@ -6882,7 +6704,9 @@ struct BSTObjectArena_Page
 
     static void operator delete(void* block)
     {
-        MemoryManager::Instance().Deallocate(block, true);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Instance_cbuffer.Deallocate(block, true);
     }
 };
 
@@ -7361,35 +7185,47 @@ bool SyncData::ContainsEvent(const BSFixedString& arEventName) const
 
 // @f4 0x140819a10  bscore/BSTObjectArena.h:602
 namespace ns_BSTObjectArenaHeapAlignAlloc_16_Deallocate {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+void MemoryManager_Deallocate(void*, void*, bool);
+void MemoryManager_UpdateInitState(void*, void*);
+
 void BSTObjectArenaHeapAlignAlloc_16_Deallocate(void*, void* apBlock)
 {
     if (apBlock != 0) {
-        MemoryManager::Instance().Deallocate(apBlock, true);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, true);
     }
 }
 }   // namespace ns_BSTObjectArenaHeapAlignAlloc_16_Deallocate
 
 // @f4 0x140819a60  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_SyncData {
-void BSTScatterTableHeapAllocator_Deallocate_uint_SyncData(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_SyncData
+class SyncData;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, SyncData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, SyncData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140819aa0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_SyncData {
-void BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_SyncData(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_SubgraphIdentifier_SyncData
+class SyncData;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<SubgraphIdentifier, SyncData*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<SubgraphIdentifier, SyncData*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140819ae0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSynchronizedAnimationManager {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void BSTScatterTableHeapAllocator_Deallocate_BGSSynchronizedAnimationManager(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSSynchronizedAnimationManager
 
@@ -7428,76 +7264,12 @@ void BSTArray_DestructItems_BGSSynchronizedAnimationInstance(BSTArray* a_array, 
 }   // namespace ns_BSTArray_DestructItems_BGSSynchronizedAnimationInstance
 
 // @f4 0x140819d60  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_3 {
-struct BSTScatterTableEntry_unsigned_int_SyncData_ptr {
-    uint32_t Key;
-    uint32_t pad04;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pTerminator;
-
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_3(BSTScatterTableEntry_unsigned_int_SyncData_ptr* table, uint32_t hash, const uint32_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-BSTScatterTableEntry_unsigned_int_SyncData_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_3(BSTScatterTableEntry_unsigned_int_SyncData_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey) const {
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* presult = 0;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_SyncData_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->pNext) {
-            uint32_t k = aKey;
-            do {
-                if (pentry->Key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_3
+class SyncData;
+template const BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry* BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x140819dc0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager_2 {
-
-// Hash table with chained buckets ending at a sentinel.
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-
-    ScatterEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager_2(ScatterEntry* entries, uint32_t hash, const uint64_t& key);
-};
-
-// Finds the entry for the key in the bucket chain the hash selects.
-ScatterEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager_2(ScatterEntry* apTable, uint32_t aHashValue, const uint64_t& aKey)
-{
-    ScatterEntry* presult = 0;
-    if (apTable) {
-        size_t index = aHashValue;
-        ScatterEntry* pentry = &apTable[index & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            do {
-                if (pentry->key == aKey) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_SubgraphIdentifier_SyncData_BGSSynchronizedAnimationManager_2
+class SyncData;
+template const BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry* BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::GetAt(const BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*, unsigned int, const SubgraphIdentifier&) const;
 
 // @f4 0x140819e20  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_4 {
@@ -7530,110 +7302,12 @@ TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSSynchronizedAn
 }   // namespace ns_BSTScatterTableKernel_GetAt_BGSSynchronizedAnimationManager_4
 
 // @f4 0x140819e80  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint_SyncData {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the CRC32 of a four-byte key
-
-// src: modding community (BSTScatterTable entry: key, value, next link).
-struct BSTScatterTableEntry_unsigned_int_SyncData_ptr {
-    uint32_t Key;            // 00
-    uint32_t pad04;          // 04
-    void* Value;             // 08
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pNext;   // 10  null for an empty slot
-};
-
-// src: modding community (BSTScatterTable / BSTHashMap with four-byte keys and pointer values).
-struct BSTScatterTableBase {
-    uint32_t unk00;              // 00
-    uint32_t uiSize;           // 04  a power of two
-    uint32_t uiFree;               // 08
-    uint32_t uiLastFree;              // 0C
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pTerminator;   // 10  ends every chain
-    void* unk18;                 // 18
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pTable;    // 20
-};
-
-// src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
-// the key up; when it is there, copies its value out and returns true.
-bool BSTScatterTableBase_GetAtImpl_uint_SyncData(BSTScatterTableBase* table, const uint32_t* aKey, void** aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* found = 0;
-    if (table->pTable) {
-        BSTScatterTableEntry_unsigned_int_SyncData_ptr* entry = &table->pTable[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_SyncData
+class SyncData;
+template bool BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::GetAtImpl(const unsigned int&, SyncData*&) const;
 
 // @f4 0x140819f10  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_SyncData {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_SyncData(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *found = 0;
-    BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_SubgraphIdentifier_SyncData
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::GetAtImpl(const SubgraphIdentifier&, SyncData*&) const;
 
 // @f4 0x140819fb0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_BGSSynchronizedAnimationManager {
@@ -7691,76 +7365,12 @@ bool BSTScatterTableBase_GetAtImpl_BGSSynchronizedAnimationManager(Map* self, ui
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a0a0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SyncData {
-struct BSTScatterTableEntry_unsigned_int_SyncData_ptr
-{
-    char value[0x10];
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pNext;          // 0x10: null = slot free
-};
-
-// BSTScatterTable bookkeeping.
-struct BSTScatterTableKernel
-{
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* BSTScatterTableKernel_GetNewEntry_uint_SyncData(BSTScatterTableEntry_unsigned_int_SyncData_ptr* entries);
-
-    uint32_t pad00;
-    uint32_t uiSize;              // 0x04
-    uint32_t uiFree;             // 0x08
-    uint32_t uiLastFree;             // 0x0C
-};
-
-// Finds a free slot, walking down from the last free index; null when none are free.
-BSTScatterTableEntry_unsigned_int_SyncData_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_uint_SyncData(BSTScatterTableEntry_unsigned_int_SyncData_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* presult = 0;
-    if (uiFree)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            BSTScatterTableEntry_unsigned_int_SyncData_ptr* pentry = &apTable[uiLastFree];
-            if (!pentry->pNext)
-                presult = pentry;
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_SyncData
+class SyncData;
+template BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry* BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry*);
 
 // @f4 0x14081a100  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData {
-// The same machine code as BSTScatterTableKernel<BSTScatterTableTraits<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage,BSTScatterTableDefaultHashPolicy<BSFixedString>,BSTStaticHashMapBase<BSFixedString,IBSTCreator<IProcedure>*,256,BSTScatterTableDefaultHashPolicy>::Allocator<BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>>,256>>::GetNewEntry(BSTScatterTableEntry<BSFixedString,IBSTCreator<IProcedure>*,BSTScatterTableDefaultKVStorage>*) (0x140011ca0); the declarations below are named after that copy's types.
-
-// BSTScatterTableKernel for keys BSFixedString and values IBSTCreator<IProcedure>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(BSFixedStringIBSTCreatorIProcedureEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(BSFixedStringIBSTCreatorIProcedureEntry* apTable)
-{
-    BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].next) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData
+class SyncData;
+template BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry* BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*);
 
 // @f4 0x14081a160  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSynchronizedAnimationManager {
@@ -7782,9 +7392,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -7796,25 +7406,7 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a2c0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_SubgraphIdentifier_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_SubgraphIdentifier_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_SubgraphIdentifier_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<SubgraphIdentifier>::Hash(const SubgraphIdentifier&) const;
 
 // @f4 0x14081a3d0  bscore/BSTArray.inl:1486
 template bool BSTArray<BSTEventSource<BSTransformDeltaEvent>*, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
@@ -7916,20 +7508,12 @@ void BSTArray_MoveItems_BGSSynchronizedAnimationInstance(PointerArray* array, ui
 }   // namespace ns_BSTArray_MoveItems_BGSSynchronizedAnimationInstance
 
 // @f4 0x14081a590  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_SyncData {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_SyncData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::NoOpFunctor(const unsigned int&, SyncData* const&);
 
 // @f4 0x14081a5a0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_SubgraphIdentifier_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::NoOpFunctor(const SubgraphIdentifier&, SyncData* const&);
 
 // @f4 0x14081a5b0  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSSynchronizedAnimationManager {
@@ -7985,19 +7569,7 @@ void* BSTObjectArena_PageEnd_BSFixedString_BGSSynchronizedAnimationManager(Membe
 }   // namespace ns_BSTObjectArena_PageEnd_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a5f0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
-// src: reasoned name. An owner with an embedded member at +0x2a00.
-struct MemberOwner2a00 {
-    char unk00[0x2a00];
-    char member[1];  // 2a00
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(MemberOwner2a00* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
+template const char* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEnd(const BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x14081a600  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_SubgraphIdentifier {
@@ -8045,301 +7617,71 @@ void* BSTObjectArena_PageEndT_BSFixedString_BGSSynchronizedAnimationManager(Memb
 }   // namespace ns_BSTObjectArena_PageEndT_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081a630  bscore/BSTObjectArena.h:68
-namespace ns_BSTObjectArena_PageEndT_CharacterData {
-// src: reasoned name. An owner with an embedded member at +0x2a00.
-struct MemberOwner2a00 {
-    char unk00[0x2a00];
-    char member[1];  // 2a00
-};
-
-// src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BSTObjectArena_PageEndT_CharacterData(MemberOwner2a00* apPage)
-{
-    return apPage->member;
-}
-}   // namespace ns_BSTObjectArena_PageEndT_CharacterData
+template const CharacterData* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::PageEndT(const BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Page*);
 
 // @f4 0x14081a640  bsanimation/AnimationClipDataSingleton.h:347
 // src: reasoned name. An owner with an embedded member at +0x28.
-struct MemberOwner28 {
+struct BoundAnimationData {
     char unk00[0x28];
     char member[1];  // 28
 };
 
 // src: reasoned name (one instance of a member getter). Returns the address of the embedded member.
-void* BoundAnimationData_QAnimationFilepath(MemberOwner28* owner)
+void* BoundAnimationData_QAnimationFilepath(BoundAnimationData* owner)
 {
     return owner->member;
 }
 
 // @f4 0x14081a650  bscore/bsthashmap.h:216
-namespace ns_BSTHashMapBase_QContainsKey_SyncData {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_QContainsKeyImpl_SyncData(void*);
-
-void BSTHashMapBase_QContainsKey_SyncData(Object* apArg1)
-{
-    BSTScatterTableBase_QContainsKeyImpl_SyncData(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_QContainsKey_SyncData
+class SyncData;
+template bool BSTHashMap<SubgraphIdentifier, SyncData*>::MapBase::QContainsKey(const SubgraphIdentifier&) const;
 
 // @f4 0x14081a660  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_SyncData {
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;         // 00
-    unsigned int uiSize;      // 04
-    unsigned long long pad08;   // 08
-    HashEntry* pTerminator;        // 10
-};
-
-bool BSTScatterTableKernel_QContainsKey_SyncData(BSTScatterTableKernel* table, HashEntry* apTable, unsigned int auiHashValue, const SubgraphIdentifier* aKey)
-{
-    HashEntry* found = 0;
-    if (apTable) {
-        HashEntry* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == aKey->ulIdentifier) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_SyncData
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::QContainsKey(const BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*, unsigned int, const SubgraphIdentifier&) const;
 
 // @f4 0x14081a6d0  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_SyncData {
-// Folds an eight-byte value into a CRC-32 hash, writing the result.
-void BSCRC32_GenerateCRC_uint64(unsigned int* a_result, unsigned __int64 a_value, unsigned int a_seed);
-
-// One entry of the scatter table: the key, its value and the next entry of the chain (none marks a free slot).
-struct BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr
-{
-	unsigned __int64 Key;           // 00
-	unsigned __int64 Value;         // 08
-	BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* pNext;   // 10
-};
-
-// A scatter (open hash) table keyed by an eight-byte value: the capacity at +4 (a power of two), the chain end marker
-// at +0x10 and the entries at +0x20.
-struct BSTScatterTableBase
-{
-	unsigned int m_unk00;                  // 00
-	unsigned int uiSize;               // 04
-	unsigned int uiFree;                   // 08
-	unsigned int uiLastFree;                   // 0C
-	BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* pTerminator;    // 10
-	void* m_unk18;                         // 18
-	BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* pTable;     // 20
-
-	bool BSTScatterTableBase_QContainsKeyImpl_SyncData(const unsigned __int64& a_key) const;
-};
-
-// Whether the table holds the key.
-bool BSTScatterTableBase::BSTScatterTableBase_QContainsKeyImpl_SyncData(const unsigned __int64& aKey) const
-{
-	unsigned int hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* found = 0;
-	if (pTable)
-	{
-		BSTScatterTableEntry_SubgraphIdentifier_SyncData_ptr* entry = &pTable[hash & (uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == aKey)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-				if (!entry)
-					break;
-			} while (entry != pTerminator);
-		}
-	}
-	return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_SyncData
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::QContainsKeyImpl(const SubgraphIdentifier&) const;
 
 // @f4 0x14081a910  bscore/bstevent.h:131
 template void BSTEventSource<BSTransformDeltaEvent>::RegisterSink(BSTEventSink<BSTransformDeltaEvent>*);
 
 // @f4 0x14081aac0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_uint_SyncData {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry_unsigned_int_SyncData_ptr
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_uint_SyncData
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* entries;
-};
-
-void BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_uint_SyncData* table, BSTScatterTableEntry_unsigned_int_SyncData_ptr* entries, unsigned int hash, BSTScatterTableEntry_unsigned_int_SyncData_ptr* source);
-
-void BSTScatterTableBase_Rehash_uint_SyncData(Table_BSTScatterTableBase_Rehash_uint_SyncData* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    BSTScatterTableEntry_unsigned_int_SyncData_ptr* entries = (BSTScatterTableEntry_unsigned_int_SyncData_ptr*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_SyncData_ptr), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_unsigned_int_SyncData_ptr* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::Rehash();
 
 // @f4 0x14081abd0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData {
-// src: modding community
-// src: reasoned
-// src: reasoned
-// src: reasoned
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-// src: reasoned
-
-// src: modding community
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData
+class SyncData;
+template void BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::Rehash();
 
 // @f4 0x14081ace0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager {
 // src: modding community
+struct MemoryManager;
 // src: reasoned
+extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
+extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
+extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
+struct MemoryManager {
+    static MemoryManager* GetSingleton() {
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return &MemoryManager_Instance_cbuffer;
+    }
+};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8370,7 +7712,9 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
+        MemoryManager_Allocate(
+            MemoryManager::GetSingleton(),
+            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
             0,
             false));
     capacity = uinewsize;
@@ -8398,7 +7742,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager
             }
             ++pentry;
         }
-        MemoryManager::Instance().Deallocate(poldTable, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSSynchronizedAnimationManager
@@ -8681,7 +8025,9 @@ public:
         {
             extern unsigned int MemoryManager_Instance_uiinitFence;
             extern MemoryManager MemoryManager_Instance_cbuffer;
-            ::MemoryManager::Instance().Deallocate(apMemory, true);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(apMemory, true);
         }
     }
 };
@@ -8801,65 +8147,7 @@ void BSTObjectArena<BSTTupleBSFixedStringBGSSynchronizedAnimationManager_SceneEv
 }   // namespace ns_BSTObjectArena_RemoveHeadPage_BSTTuple_BSFixedString_BGSSynchronizedAnimationManager
 
 // @f4 0x14081b2b0  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_RemoveHeadPage_CharacterData {
-
-// The page allocator of an object arena: aligned pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-template <uint32_t ALIGN>
-class BSTObjectArenaScrapAlignAlloc {
-public:
-    void Deallocate(void* block) { heap->Deallocate(block); }
-
-    ScrapHeap* heap;  // src: reasoned (the pointer the free call is made on)
-};
-
-
-// An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
-// src: modding community (Buffout 4 PDB)
-template <class T, class Allocator, uint32_t N>
-class BSTObjectArena : public Allocator {
-public:
-    // One page: N items, then the link to the next page.  src: reasoned (the link follows the items)
-    struct Page {
-        T cBuffer[N];
-        Page* pNext;
-    };
-
-    void RemoveHeadPage(bool freePage);
-
-    // src: reasoned (the field offsets are read from the code)
-    Page* pHead;
-    Page** ppTail;
-    Page* pCurr;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
-// Removes the first page; frees it, or keeps it for reuse.  src: modding community (Buffout 4 PDB)
-template <>
-void BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool abFreeMemory)
-{
-    Page* page = pHead;
-    Page* next = page->pNext;
-    if (page == pCurr) {
-        ppTail = &pHead;
-        pCurrAddPos = 0;
-        pCurrHeadPos = 0;
-        pCurr = 0;
-    } else {
-        pCurrHeadPos = next->cBuffer;
-    }
-    if (abFreeMemory) {
-        Deallocate(page);
-        pHead = next;
-    } else {
-        page->pNext = pAvail;
-        pAvail = pHead;
-        pHead = next;
-    }
-}
-}   // namespace ns_BSTObjectArena_RemoveHeadPage_CharacterData
+template void BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14081b330  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_SubgraphIdentifier_BGSSynchronizedAnimationManager {
@@ -8918,6 +8206,14 @@ void* BSTObjectArena_Reserve_SubgraphIdentifier_BGSSynchronizedAnimationManager(
 
 // @f4 0x14081b3c0  bscore/BSTObjectArena.h:72
 namespace ns_BSTObjectArena_Reserve_BSTObjectArenaHeapAlignAlloc {
+struct MemoryManager;
+void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
+
+// src: reasoned name (the global memory manager and its init state)
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern int32_t MemoryManager_Instance_uiinitFence;
+
 // src: reasoned name
 struct Item {
     char unknown000[0x60];
@@ -8948,7 +8244,9 @@ Item* BSTObjectArena_Reserve_BSTObjectArenaHeapAlignAlloc(BSTObjectArena* pool)
         if (block) {
             pool->pAvail = block->next;
         } else {
-            block = (Block*)MemoryManager::Instance().Allocate(sizeof(Block), 0x10, true);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            block = (Block*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Block), 0x10, true);
         }
         if (block) {
             block->next = 0;
@@ -9023,108 +8321,7 @@ void* BSTObjectArena_Reserve_BGSSynchronizedAnimationManager_SceneEventData(BSTO
 }   // namespace ns_BSTObjectArena_Reserve_BGSSynchronizedAnimationManager_SceneEventData
 
 // @f4 0x14081b510  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve {
-struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32;
-struct Object2;
-struct BSTObjectArena_Page;
-struct Object4;
-struct Object5;
-struct Object6;
-struct Object7;
-
-struct BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32
-{
-    void* pScrapHeap; // +0x0
-    uint8_t pad8[0x8];
-    Object6* ppTail; // +0x10
-    Object2* pCurr; // +0x18
-    BSTObjectArena_Page* pAvail; // +0x20
-    Object7* pCurrAddPos; // +0x28
-    void* pCurrHeadPos; // +0x30
-    int Size; // +0x38
-};
-
-struct Object2
-{
-    uint8_t pad0[0x2a00];
-    void* pNext; // +0x2a00
-};
-
-struct BSTObjectArena_Page
-{
-    uint8_t pad0[0x2a00];
-    void* pNext; // +0x2a00
-};
-
-struct Object4
-{
-    uint8_t pad0[0x2a00];
-    unsigned char m2a00; // +0x2a00
-};
-
-struct Object5
-{
-    void* m0; // +0x0
-};
-
-struct Object6
-{
-    void* m0; // +0x0
-};
-
-struct Object7
-{
-    uint8_t pad0[0x150];
-    unsigned char m150; // +0x150
-};
-
-void* ScrapHeap_Allocate(void*, int, int);
-
-void* BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve(BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32* apArg1)
-{
-    void* value;
-    void* result;
-    Object5* sub;
-    void* value6;
-    Object7* value8;
-    if (apArg1->pCurr == 0 || !(apArg1->pCurrAddPos != (void*)&apArg1->pCurr->pNext))
-    {
-        Object4* value3;
-        void* value4;
-        if (apArg1->pAvail != 0)
-        {
-            value = apArg1->pAvail;
-            apArg1->pAvail = (BSTObjectArena_Page*)apArg1->pAvail->pNext;
-            value3 = (Object4*)value;
-            value4 = apArg1->pAvail->pNext;
-        }
-        else
-        {
-            result = ScrapHeap_Allocate(apArg1->pScrapHeap, 0x2a08, 0x10);
-            value3 = (Object4*)result;
-            value4 = result;
-        }
-        if (value3 != 0)
-        {
-            sub = (Object5*)&value3->m2a00;
-            sub->m0 = 0;
-            value6 = apArg1->ppTail;
-            apArg1->ppTail->m0 = value3;
-            apArg1->ppTail = (Object6*)sub;
-        }
-        apArg1->pCurr = (Object2*)value3;
-        apArg1->pCurrAddPos = (Object7*)value3;
-        if (apArg1->pCurrHeadPos == 0)
-        {
-            apArg1->pCurrHeadPos = value3;
-        }
-    }
-    value8 = apArg1->pCurrAddPos;
-    ++apArg1->Size;
-    apArg1->pCurrAddPos = (Object7*)&value8->m150;
-    return value8;
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
+template void* BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Reserve();
 
 // @f4 0x14081b5b0  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_BGSSynchronizedAnimationInstance {
@@ -9146,117 +8343,12 @@ void BSTArray_SetAllocSize_BGSSynchronizedAnimationInstance(HeapArrayForResize* 
 }   // namespace ns_BSTArray_SetAllocSize_BGSSynchronizedAnimationInstance
 
 // @f4 0x14081b620  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_SyncData(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_SyncData(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_SyncData_BSTScatterTableHeapAllocator
+class SyncData;
+template bool BSTDefaultScatterTable<unsigned int, SyncData*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, SyncData*>::TableEntry*);
 
 // @f4 0x14081b770  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_SubgraphIdentifier_SyncData(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableKernel::SetAt(BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*, unsigned int, BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableEntry*);
 
 // @f4 0x14081b8c0  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager_2 {
@@ -9321,45 +8413,12 @@ bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManage
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSSynchronizedAnimationManager_2
 
 // @f4 0x14081ba10  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_uint_SyncData(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_SyncData_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_uint_SyncData(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SyncData_BSTScatterTableHeapAllocator
+class SyncData;
+template bool BSTDefaultScatterTable<unsigned int, SyncData*>::TableBase::SetAtImpl(const unsigned int&, SyncData* const&);
 
 // @f4 0x14081baa0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_SubgraphIdentifier_SyncData_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_SubgraphIdentifier_SyncData(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_SubgraphIdentifier_SyncData_BSTScatterTableHeapAllocator
+class SyncData;
+template bool BSTDefaultScatterTable<SubgraphIdentifier, SyncData*>::TableBase::SetAtImpl(const SubgraphIdentifier&, SyncData* const&);
 
 // @f4 0x14081bb30  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2 {
@@ -9382,60 +8441,7 @@ void BSTScatterTableBase_SetAtImpl_BGSSynchronizedAnimationManager_2(HashMap* ma
 template void BSTEventSource<BSTransformDeltaEvent>::UnregisterSink(BSTEventSink<BSTransformDeltaEvent>*);
 
 // @f4 0x14081c080  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin {
-// src: reasoned name. A block of a chunked queue: 0x2a00 bytes of items, then the link to the next block.
-struct BSTObjectArena_Page {
-    char cBuffer[0x2a00];    // 000
-    BSTObjectArena_Page* pNext;  // 2a00
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition2A00 {
-    QueuePosition2A00(char* item, BSTObjectArena_Page* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    BSTObjectArena_Page* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x2a00-byte blocks.
-struct ChunkedQueue2A00 {
-    void* unk00;           // 00
-    BSTObjectArena_Page* first;  // 08
-    void* unk10;           // 10
-    BSTObjectArena_Page* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue2A00Reader : public ChunkedQueue2A00 {
-public:
-    QueuePosition2A00 BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition2A00 ChunkedQueue2A00Reader::BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin()
-{
-    return writePosition == readPosition ? QueuePosition2A00(ReadStart(), 0)
-                                         : QueuePosition2A00(first ? writePosition : 0, first);
-}
-}   // namespace ns_BSTObjectArena_CharacterData_BSTObjectArenaScrapAlignAlloc_16_32_begin
+template BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::Iterator BSTObjectArena<CharacterData, BSTObjectArenaScrapAlignAlloc<16>, 32>::begin() const;
 
 // @f4 0x142a6c580  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSynchronizedAnimationManager {
@@ -9720,7 +8726,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc28c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchronizedAnimationManager()
 {
@@ -9729,7 +8735,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSSynchron
 
 // @f4 0x142bc28d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSynchronizedAnimationManager()
 {
@@ -9738,7 +8744,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSSy
 
 // @f4 0x142bc28e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchronizedAnimationManager()
 {
@@ -9747,7 +8753,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSSynchroni
 
 // @f4 0x142bc28f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAnimationManager()
 {
@@ -9756,7 +8762,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSSynchronizedAn
 
 // @f4 0x142bc2900
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronizedAnimationManager()
 {
@@ -9765,7 +8771,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSSynchronize
 
 // @f4 0x142bc2910
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSSynchronizedAnimationManager()
 {
@@ -9812,7 +8818,7 @@ void atexit_DeferredSceneRemovalA() {
 
 // @f4 0x142bc29a0
 namespace ns_atexit_SyncAnimData {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncAnimData'
 
 extern char SyncAnimData_at_8;
 void BSTScatterTableBase_dtor_SubgraphIdentifier_SyncData(void *object);
@@ -9822,7 +8828,7 @@ void atexit_SyncAnimData() { BSTScatterTableBase_dtor_SubgraphIdentifier_SyncDat
 
 // @f4 0x142bc29b0
 namespace ns_atexit_SyncDataA {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'SyncDataA'
 
 extern char SyncDataA_at_8;
 void BSTScatterTableBase_dtor_uint_SyncData(void *object);

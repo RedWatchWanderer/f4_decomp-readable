@@ -78,8 +78,7 @@ float NiSqrDistance::Compute(const NiSegment& kSeg,
         float fB1 = kDiff.Dot(kPgm.m_kEdge0);
         float fB2 = kDiff.Dot(kPgm.m_kEdge1);
         float fTmpPgmParam1 = fCof00 * fA22 - fA12 * fA12;
-        float fCof01;
-        fCof01 = fA02 * fA12 - fA01 * fA22;
+        float fCof01 = fA02 * fA12 - fA01 * fA22;
         float fCof02 = fA01 * fA12 - fA02 * fCof00;
         float fDet = fA00 * fTmpPgmParam1 + fA01 * fCof01 + fA02 * fCof02;
 

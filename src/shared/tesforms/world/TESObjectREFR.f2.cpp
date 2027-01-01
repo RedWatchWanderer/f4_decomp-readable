@@ -1157,15 +1157,15 @@ void TESObjectREFR::SetScale(float afNewscale)
     {
         float fScale = afNewscale * 100.0f;
         int iScale = (int)fScale;
-        uint16_t usScale = (uint16_t)iScale + (fScale - (float)iScale >= 0.5f);
-        if (usScale > 1000)
-            usScale = 1000;
-        else if (usScale < 1)
-            usScale = 1;
-        bool changeScale = usScale != usRefScale;
+        uint16_t usnewScale = (uint16_t)iScale + (fScale - (float)iScale >= 0.5f);
+        if (usnewScale > 1000)
+            usnewScale = 1000;
+        else if (usnewScale < 1)
+            usnewScale = 1;
+        bool changeScale = usnewScale != usRefScale;
         if (changeScale)
             methods->AddChange(this, 0x10);
-        usRefScale = usScale;
+        usRefScale = usnewScale;
         float fNewScale = TESObjectREFR_GetScale(this);
         NiAVObject* p3D;
         if (this == pPlayer)
@@ -1566,12 +1566,12 @@ float TESObjectREFR::GetWeightInContainer()
     if (pInventoryList)
     {
         bool needsUpdate = BGSInventoryList_CACHED_WEIGHT_DIRTY == pInventoryList->fCachedWeight;
-        CalcContainerWeight functor;
-        functor.w0 = functor.w1 = functor.w2 = functor.w3 = 0;
-        functor.pRef = this;
-        functor.vptr = &CalcContainerWeight_vftable;
-        functor.pExtra = nullptr;
-        float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&functor);
+        CalcContainerWeight calcContainerWeight;
+        calcContainerWeight.w0 = calcContainerWeight.w1 = calcContainerWeight.w2 = calcContainerWeight.w3 = 0;
+        calcContainerWeight.pRef = this;
+        calcContainerWeight.vptr = &CalcContainerWeight_vftable;
+        calcContainerWeight.pExtra = nullptr;
+        float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&calcContainerWeight);
         Actor* pactor = cFormType == 0x41 ? (Actor*)this : nullptr;
         if (pactor)
         {

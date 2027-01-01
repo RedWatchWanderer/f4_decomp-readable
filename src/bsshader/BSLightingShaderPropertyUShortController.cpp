@@ -129,13 +129,13 @@ void BSLightingShaderPropertyUShortController_CopyMembers(TargetObject* self, Ta
 
 // @f4 0x1428c5000  bsshader/BSLightingShaderPropertyUShortController.cpp:44
 namespace ns_BSLightingShaderPropertyUShortController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -177,18 +177,17 @@ void NiFloatInterpController_RegisterStreamables();
 void BSLightingShaderPropertyUShortController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c50b0  bsshader/BSLightingShaderPropertyUShortController.cpp:78
 namespace ns_BSLightingShaderPropertyUShortController_SaveBinary {
-// The file's stream sits at +0x3a0.  src: reasoned name
+// The file's stream sits at +0x3a0.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x3a0];
     NiBinaryStream* m_pkOstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSLightingShaderPropertyUShortController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -213,7 +212,6 @@ void NiFloatInterpController_IsEqual();
 void BSLightingShaderPropertyUShortController_IsEqual(void)
 {
     NiFloatInterpController_IsEqual();
-    return;
 }
 
 // @f4 0x1428c5110  bsshader/BSLightingShaderPropertyUShortController.cpp:24
@@ -365,7 +363,6 @@ void BSLightingShaderPropertyUShortController_CreateObject();
 void CreateNS_BSLightingShaderPropertyUShortController_Create(void)
 {
     BSLightingShaderPropertyUShortController_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSLightingShaderPropertyUShortController_Create
 
@@ -602,7 +599,7 @@ void init_BSLightingShaderPropertyUShortController_ms_RTTI()
 
 // @f4 0x142c0b860
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSLightingShaderPropertyUShortController()
 {

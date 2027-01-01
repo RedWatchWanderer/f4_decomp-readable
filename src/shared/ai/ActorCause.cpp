@@ -388,12 +388,10 @@ extern float NiPoint3_ZERO_z;
 
 void ActorCause::Invalidate()
 {
-	unsigned int v0 = BSUntypedPointerHandle_21_5_hNull;
-	hActor = v0;
+	hActor = BSUntypedPointerHandle_21_5_hNull;
 	kOrigin_x = NiPoint3_ZERO;
 	kOrigin_y = NiPoint3_ZERO_y;
-	float v1 = NiPoint3_ZERO_z;
-	kOrigin_z = v1;
+	kOrigin_z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_ActorCause_Invalidate
 
@@ -789,11 +787,15 @@ struct Object
     unsigned char m10; // +0x10
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char iActorCauseIDCounter[];
 void* BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(void*, Object*);
 Object* ActorCause_ctor(void*);
 int BGSLoadGameBuffer_LoadVariableSizedValue(void*);
 void* BGSLoadGameBuffer_LoadDataEndian(void*, void*, int, int);
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 
 class ActorCause
 {
@@ -811,12 +813,15 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
         unsigned __int64 cur = (unsigned int)result2;
         do
         {
-            void* result4 = MemoryManager::Instance().Allocate(0 + 0x18, 0, false);
-            Object* value8;
-            if (result4 != 0)
+            if (MemoryManager_Instance_uiinitFence != 2)
             {
-                Object* result5 = ActorCause_ctor(result4);
-                value8 = result5;
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
+            Object* value8;
+            if (memory != 0)
+            {
+                value8 = ActorCause_ctor(memory);
             }
             else
             {
@@ -825,7 +830,7 @@ void ActorCause::LoadActorCausesList(BGSLoadGameBuffer* apLoadGameBuffer)
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value8->m4, 4 + 8, 4);
             BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value8->m10, 4, 4);
             BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, value8);
-            cur = cur - 1;
+            --cur;
         } while ((cur) != 0);
     }
 }
@@ -1526,7 +1531,7 @@ void init_bhkConvert_vHk2BSScaleSC_ActorCause()
 // @f4 0x142bb7ee0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1541,7 +1546,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bb7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause()
 {
@@ -1549,7 +1554,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ActorCause
 
 // @f4 0x142bb7f50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 {
@@ -1557,7 +1562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ActorCause()
 
 // @f4 0x142bb7f60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ActorCause()
 {
@@ -1593,7 +1598,7 @@ void atexit_kCauseList()
 
 // @f4 0x142bb7fd0
 namespace ns_atexit_kCauseLock {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::kCauseLock'
 
 void atexit_kCauseLock()
 {

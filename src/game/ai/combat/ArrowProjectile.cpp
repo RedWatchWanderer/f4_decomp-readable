@@ -242,20 +242,19 @@ uint64_t ArrowProjectile_dtor(uint64_t self)
     if (static_cast<uint8_t>(callResult1) == 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value11 = pSaveLoadGame;
-    if (value11 == 0) {
+    const uint64_t saveLoadGame = pSaveLoadGame;
+    if (saveLoadGame == 0) {
         const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
         const uint64_t value13 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
         const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value13, value12);
         return MissileProjectile_dtor(self);
     }
-    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(value11 + 0x360);
+    const uint32_t value12 = *reinterpret_cast<const uint32_t*>(saveLoadGame + 0x360);
     if ((static_cast<uint8_t>((value12 >> 1)) & 1) != 0) {
         return MissileProjectile_dtor(self);
     }
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x2c0);
     const uint64_t value14 = BSTSingletonSDMBase_pinstanceS_BGSCreatedObjectManager;
-    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, value13);
+    const uint64_t callResult2 = BGSCreatedObjectManager_DecrementRef(value14, *reinterpret_cast<const uint64_t*>(self + 0x2c0));
     return MissileProjectile_dtor(self);
 }
 }   // namespace ns_ArrowProjectile_dtor
@@ -550,20 +549,20 @@ class AlchemyItem : public TESForm
 {
 };
 
-struct RecordReader;
-struct AlchemyRecord;
+struct BGSLoadFormBuffer;
+struct ArrowProjectile;
 
 struct AlchemyReference
 {
     AlchemyItem* pPoison;
 };
 
-void MissileProjectile_LoadGame(AlchemyRecord* record, RecordReader* reader);
-void BGSLoadGameBuffer_LoadFormID(RecordReader* reader, uint32_t* formId);
+void MissileProjectile_LoadGame(ArrowProjectile* record, BGSLoadFormBuffer* reader);
+void BGSLoadGameBuffer_LoadFormID(BGSLoadFormBuffer* reader, uint32_t* formId);
 TESForm* TESForm_GetFormByNumericID(uint32_t formId);
 bool TESForm_IsCreated(AlchemyItem* item);
 
-void ArrowProjectile_LoadGame(AlchemyRecord* record, RecordReader* apLoadGameBuffer)
+void ArrowProjectile_LoadGame(ArrowProjectile* record, BGSLoadFormBuffer* apLoadGameBuffer)
 {
     MissileProjectile_LoadGame(record, apLoadGameBuffer);
     uint32_t formId = 0;
@@ -1300,7 +1299,7 @@ void init_bhkConvert_vHk2BSScaleSC_ArrowProjectile()
 // @f4 0x142be8270
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1315,7 +1314,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142be82d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjectile()
 {
@@ -1324,7 +1323,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ArrowProjec
 
 // @f4 0x142be82e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProjectile()
 {
@@ -1333,7 +1332,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ArrowProject
 
 // @f4 0x142be82f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_ArrowProjectile()
 {

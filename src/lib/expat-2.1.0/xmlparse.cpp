@@ -526,8 +526,8 @@ void XML_SetXmlDeclHandler(Obj* self, void* v) { self->m_value = v; }
 uint32_t XML_SetParamEntityParsing(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
-    if (!(value1 == 1)) {
-        if (!(value1 == 3)) {
+    if (value1 != 1) {
+        if (value1 != 3) {
             *reinterpret_cast<uint32_t*>(arg1 + 0x38c) = static_cast<uint32_t>(arg2);
             return 1;
         }
@@ -540,8 +540,8 @@ uint32_t XML_SetParamEntityParsing(uint64_t arg1, uint64_t arg2)
 uint32_t XML_SetHashSalt(uint64_t arg1, uint64_t arg2)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg1 + 0x380);
-    if (!(value1 == 1)) {
-        if (!(value1 == 3)) {
+    if (value1 != 1) {
+        if (value1 != 3) {
             *reinterpret_cast<uint32_t*>(arg1 + 0x390) = static_cast<uint32_t>(arg2);
             return 1;
         }
@@ -642,7 +642,7 @@ struct XML_GetCurrentByteIndex_Reader
 int32_t XML_GetCurrentByteIndex_Reader::XML_GetCurrentByteIndex() const
 {
     if (base)
-        return (int32_t)(uintptr_t)(base + (uint32_t)(end - left));
+        return (int32_t)(uintptr_t)(base + (end - left));
     return -1;
 }
 
@@ -673,17 +673,16 @@ extern "C" int64_t XML_GetCurrentByteCount(TargetStruct* self)
 uint64_t XML_GetInputContext(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg1 + 0x228);
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-        if (!(value2 == 0)) {
+        if (value2 != 0) {
             const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg1 + 0x228);
             const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
             *reinterpret_cast<uint32_t*>(arg2) = (value3 - value4);
             const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arg1 + 0x38);
             const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg1 + 0x10);
             *reinterpret_cast<uint32_t*>(arg3) = (value6 - value7);
-            const uint64_t value9 = *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
-            return value9;
+            return *reinterpret_cast<const uint64_t*>(arg1 + 0x10);
         }
         return static_cast<uint64_t>(0);
     }
@@ -871,14 +870,12 @@ int poolClear(Object* apArg1)
     {
 
         void* value3;
-        void* value4;
         auto t1 = apArg1->m0;
         Object2* cur = (Object2*)((t1));
         do
         {
             value3 = cur->m0;
             cur->m0 = apArg1->m8;
-            value4 = (&apArg1->m8)[0];
             apArg1->m8 = cur;
             cur = (Object2*)value3;
         } while (cur);
@@ -974,11 +971,10 @@ uint64_t initializeEncoding(uint64_t arg1)
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x1d0);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8);
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_37>((value1 != 0) ? reinterpret_cast<uintptr_t>(XmlInitEncodingNS) : reinterpret_cast<uintptr_t>(XmlInitEncoding))((arg1 + 0x128), arg1 + 0x120, value2);
-    if (!(static_cast<uint32_t>(callResult1) == 0)) {
+    if (static_cast<uint32_t>(callResult1) != 0) {
         return static_cast<uint64_t>(0);
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8);
-    return handleUnknownEncoding(arg1, value4);
+    return handleUnknownEncoding(arg1, *reinterpret_cast<const uint64_t*>(arg1 + 0x1c8));
 }
 }   // namespace ns_initializeEncoding
 
@@ -1044,7 +1040,6 @@ uint64_t poolGrow(uint64_t);
 uint64_t poolCopyString(int64_t argument1,char *argument2)
 
 {
-  uint64_t value1;
   char value2;
 
   do {
@@ -1055,11 +1050,11 @@ uint64_t poolCopyString(int64_t argument1,char *argument2)
       }
     }
     **(char **)(argument1 + 0x18) = *argument2;
-    *(int64_t *)(argument1 + 0x18) = *(int64_t *)(argument1 + 0x18) + 1;
+    ++*(int64_t *)(argument1 + 0x18);
     value2 = *argument2;
-    argument2 = argument2 + 1;
+    ++argument2;
   } while (value2 != '\0');
-  value1 = *(uint64_t *)(argument1 + 0x20);
+  uint64_t value1 = *(uint64_t *)(argument1 + 0x20);
   *(uint64_t *)(argument1 + 0x20) = *(uint64_t *)(argument1 + 0x18);
   return value1;
 }

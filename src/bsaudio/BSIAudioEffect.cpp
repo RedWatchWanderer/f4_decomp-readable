@@ -434,22 +434,22 @@ namespace BSAudioEffects
     bool BSOverdriveParams::Deserialize(const BSStorage& arBuffer)
     {
         unsigned int uiversion = 0;
-        bool readVersion = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
-        if (readVersion) {
+        bool bsuccess = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
+        if (bsuccess) {
             switch (uiversion) {
             case 1:
-                readVersion = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
+                bsuccess = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fOutGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fHighThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fLowThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.GetPosition() == arBuffer.GetSize();
                 break;
             default:
-                readVersion = false;
+                bsuccess = false;
                 break;
             }
         }
-        return readVersion;
+        return bsuccess;
     }
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize
@@ -462,8 +462,7 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float af
     const float value41 = 2.0f;
     const float value201 = 1.0f;
     const float callResult391 = asinf_2((value201 - (value201 / (afQValue * value41))), (afQValue * value41), (value201 / (afQValue * value41)));
-    const float value441 = 0.318309873f;
-    return (callResult391 * (afSampleRate * value441));
+    return (callResult391 * (afSampleRate * 0.318309873f));
 }
 
 // @f4 0x141aec0f0  bsaudio/BSIAudioEffect.cpp:154
@@ -872,26 +871,26 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& arBuffer)
 {
     uint32_t uiversion = 0;
-    bool bResult = arBuffer.ReadValue(uiversion);
-    if (bResult)
+    bool bsuccess = arBuffer.ReadValue(uiversion);
+    if (bsuccess)
     {
         switch (uiversion)
         {
         case 1:
             {
-            bResult = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
+            bsuccess = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
             uint32_t uitemp = 0;
-            bResult = bResult && arBuffer.ReadValue(uitemp);
+            bsuccess = bsuccess && arBuffer.ReadValue(uitemp);
             eFilterMode = (FILTER_MODE)uitemp;
-            bResult = bResult && arBuffer.GetPosition() == arBuffer.GetSize();
+            bsuccess = bsuccess && arBuffer.GetPosition() == arBuffer.GetSize();
             }
             break;
         default:
-            bResult = false;
+            bsuccess = false;
             break;
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize
 
@@ -1290,19 +1289,19 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 {
     unsigned int version = 0;
-    bool bResult = arBuffer.ReadVersion(version);
-    if (bResult) {
+    bool success = arBuffer.ReadVersion(version);
+    if (success) {
         switch (version) {
         case 1:
-            bResult = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
+            success = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
                 && arBuffer.GetPosition() == arBuffer.GetSize();
             break;
         default:
-            bResult = false;
+            success = false;
             break;
         }
     }
-    return bResult;
+    return success;
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Deserialize
 
@@ -2588,9 +2587,9 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
 {
     UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3305,7 +3304,7 @@ void atexit_EffectIDA()
 
 // @f4 0x142bfcd60
 namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsCreator {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSDelayEffectParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSDelayEffectParamsCreator;
@@ -3318,7 +3317,7 @@ void atexit_BSAudioEffects_sBSDelayEffectParamsCreator()
 
 // @f4 0x142bfcd70
 namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSDelayEffectParamsNameC'
 
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 void BSFixedString_dtor(void *object);
@@ -3327,7 +3326,7 @@ void atexit_BSAudioEffects_sBSDelayEffectParamsNameC() { BSFixedString_dtor(&BSA
 }   // namespace ns_atexit_BSAudioEffects_sBSDelayEffectParamsNameC
 
 // @f4 0x142bfcd80
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSOverdriveParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSOverdriveParamsCreator;
@@ -3339,7 +3338,7 @@ void atexit_BSAudioEffects_sBSOverdriveParamsCreator()
 
 // @f4 0x142bfcd90
 namespace ns_atexit_BSAudioEffects_sBSOverdriveParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSOverdriveParamsNameC'
 
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 void BSFixedString_dtor(void *object);
@@ -3349,7 +3348,7 @@ void atexit_BSAudioEffects_sBSOverdriveParamsNameC() { BSFixedString_dtor(&BSAud
 
 // @f4 0x142bfcda0
 namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSStateVariableFilterParamsCreator'
 
 extern char IBSTCreator_BSIAudioEffectParameters_vftable;
 extern void* BSAudioEffects_sBSStateVariableFilterParamsCreator;
@@ -3362,7 +3361,7 @@ void atexit_BSAudioEffects_sBSStateVariableFilterParamsCreator()
 
 // @f4 0x142bfcdb0
 namespace ns_atexit_BSAudioEffects_sBSStateVariableFilterParamsNameC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSAudioEffects::sBSStateVariableFilterParamsNameC'
 
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 void BSFixedString_dtor(void *object);

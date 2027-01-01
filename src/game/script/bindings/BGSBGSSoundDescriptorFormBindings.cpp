@@ -493,7 +493,6 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
 {
     BSSoundHandle hsoundHandle;
     CachedErrorMessage error;
-    void* message;
 
     if (arg1 != 0) {
         hsoundHandle.iSoundID = arg1;
@@ -505,7 +504,7 @@ void st_Sound_StopInstance(BSScript::IVirtualMachine* apVM, unsigned int auiStac
     BSScript_ICachedErrorMessage_ctor(&error);
     error.vtable = BSScript_Internal_CachedErrorMessageImpl_char_vftable;
     error.text = "Attempting to stop an invalid sound instance";
-    message = reinterpret_cast<uint8_t*>(&error) + 0x10;
+    void* message = reinterpret_cast<uint8_t*>(&error) + 0x10;
     BSFixedString_ctor(message);
     reinterpret_cast<void(__fastcall**)(void*, CachedErrorMessage*, unsigned int, unsigned int)>(
         *reinterpret_cast<void***>(apVM))[0x1e0 / 8](apVM, &error, auiStackID, 2);
@@ -1664,7 +1663,7 @@ void atexit_GameScript_bScriptSoundsEnabled(void)
 
 // @f4 0x142bfb100
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1673,7 +1672,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBinding
 }   // namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSBGSSoundDescriptorFormBindings
 
 // @f4 0x142bfb110
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1682,7 +1681,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSSoundDescriptorFormBinding
 
 // @f4 0x142bfb120
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1692,7 +1691,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSBGSSoundDescriptorFormBindings()
 
 // @f4 0x142bfb130
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);
@@ -1702,7 +1701,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSBGSSoundDescriptorFormBindings(
 
 // @f4 0x142bfb140
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSBGSSoundDescriptorFormBindings;
 void BSFixedString_dtor(void *object);

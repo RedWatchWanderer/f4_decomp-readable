@@ -307,9 +307,8 @@ void NiFree_NiMemoryDefines(void*);
 void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize, int apArg1)
 {
     int cur;
-    void* value2;
     void* pSaveBase;
-    int value5;
+    int size;
     int cur3;
     if (apArg1 != uiMaxSize->m_uiMaxSize)
     {
@@ -320,11 +319,10 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             {
                 if (((void**)uiMaxSize->m_pBase)[(unsigned int)cur] != 0)
                 {
-                    value2 = uiMaxSize->m_pBase;
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur] = 0;
                     --uiMaxSize->m_uiESize;
                 }
-                cur = cur + 1;
+                ++cur;
             } while (((unsigned int)(cur)) < uiMaxSize->m_uiSize);
             uiMaxSize->m_uiSize = apArg1;
         }
@@ -339,12 +337,12 @@ void NiTLargeArray_TESForm_NiTMallocInterface_TESForm_SetSize(Object* uiMaxSize,
             }
             if (!(uiMaxSize->m_uiSize >= uiMaxSize->m_uiMaxSize))
             {
-                value5 = uiMaxSize->m_uiSize;
-                cur3 = value5;
+                size = uiMaxSize->m_uiSize;
+                cur3 = size;
                 do
                 {
                     ((void**)uiMaxSize->m_pBase)[(unsigned int)cur3] = 0;
-                    cur3 = cur3 + 1;
+                    ++cur3;
                 } while (((unsigned int)(cur3)) < uiMaxSize->m_uiMaxSize);
             }
         }

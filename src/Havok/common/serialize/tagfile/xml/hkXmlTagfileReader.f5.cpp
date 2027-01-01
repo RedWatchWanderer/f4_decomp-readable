@@ -58,7 +58,7 @@ struct hkSubString
 {
     hkBool operator==(const char* rhs) const;
     hkBool operator==(const hkSubString& rhs) const;
-    __forceinline hkBool operator!=(const hkSubString& rhs) const { return !(*this == rhs); }
+    __forceinline hkBool operator!=(const hkSubString& rhs) const { return *this != rhs; }
     __forceinline hkBool operator!=(const char* rhs) const { return !(*this == rhs); }
 
     const char* m_start;
@@ -284,7 +284,6 @@ public:
 
 namespace
 {
-
 struct ReferenceInfo;
 
 struct Reader
@@ -460,7 +459,6 @@ hkResult Reader::parseRoot(hkDataObject& objOut)
     // Return the object
     return HK_SUCCESS;
 }
-
 } // anonymous
 }   // namespace ns_Reader_parseRoot
 #pragma pop_macro("HK_DISABLE_ALL_MATH_CONSTRUCTORS")

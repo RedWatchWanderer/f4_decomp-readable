@@ -38,7 +38,7 @@ void NiBlendPoint3Interpolator::CopyMembers(Arg1* pkDest)
 	pkDest->m_kPoint3Value_y = m_kPoint3Value_y;
 	pkDest->m_kPoint3Value_z = m_kPoint3Value_z;
 	unsigned char u542 = m_bValidValue;
-	pkDest->m_bValidValue = (unsigned char)u542;
+	pkDest->m_bValidValue = u542;
 }
 }   // namespace ns_NiBlendPoint3Interpolator_CopyMembers
 
@@ -48,7 +48,6 @@ void NiBlendInterpolator_LinkObject();
 void NiBlendPoint3Interpolator_LinkObject(void)
 {
     NiBlendInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c324c0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:176
@@ -57,7 +56,6 @@ void NiBlendInterpolator_RegisterStreamables();
 void NiBlendPoint3Interpolator_RegisterStreamables(void)
 {
     NiBlendInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c324d0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:181
@@ -205,23 +203,22 @@ namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType {
 struct NiBlendPoint3Interpolator {
     uint64_t unk00;  // 00
 
-    void NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiBlendPoint3Interpolator::NiBlendPoint3Interpolator_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsPoint3ValueSupported();
+    return pkInterpolator->IsPoint3ValueSupported();
 }
 }   // namespace ns_NiBlendPoint3Interpolator_InterpolatorIsCorrectType
 
 // @f4 0x141c32a80  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:157
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiBlendPoint3Interpolator::Create
 void NiBlendPoint3Interpolator_CreateObject();
 
 void CreateNS_NiBlendPoint3Interpolator_Create(void)
 {
     NiBlendPoint3Interpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c32aa0
@@ -260,7 +257,6 @@ void NiInterpolator_Update();
 void NiBlendPoint3Interpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c32b20  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:45
@@ -269,7 +265,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendPoint3Interpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c32b30  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:44
@@ -278,7 +273,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBlendPoint3Interpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c32b40  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:46
@@ -287,7 +281,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendPoint3Interpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c32b50  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.h:42
@@ -296,7 +289,6 @@ void NiInterpolator_Update_bool();
 void NiBlendPoint3Interpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af14e0  gamebryo/corelibs/nianimation/NiBlendPoint3Interpolator.cpp:21

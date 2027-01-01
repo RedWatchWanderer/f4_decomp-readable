@@ -436,8 +436,8 @@ namespace Json
                             : other.cstr_)
             {
                 storage_.policy_ = (other.cstr_
-                    ? (static_cast<DuplicationPolicy>(other.storage_.policy_) == noDuplication ? noDuplication : duplicate)
-                    : static_cast<DuplicationPolicy>(other.storage_.policy_));
+                    ? (other.storage_.policy_ == noDuplication ? noDuplication : duplicate)
+                    : other.storage_.policy_);
                 storage_.length_ = other.storage_.length_;
             }
             ~CZString()
@@ -685,8 +685,8 @@ namespace Json
                             : other.cstr_)
             {
                 storage_.policy_ = (other.cstr_
-                    ? (static_cast<DuplicationPolicy>(other.storage_.policy_) == noDuplication ? noDuplication : duplicate)
-                    : static_cast<DuplicationPolicy>(other.storage_.policy_));
+                    ? (other.storage_.policy_ == noDuplication ? noDuplication : duplicate)
+                    : other.storage_.policy_);
                 storage_.length_ = other.storage_.length_;
             }
             ~CZString()

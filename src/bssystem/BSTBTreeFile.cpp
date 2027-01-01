@@ -213,9 +213,8 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
 {
   uint64_t *value1;
   uint64_t value2;
-  int64_t index;
 
-  index = 0;
+  int64_t index = 0;
   self[2] = appTable;
   self[3] = apInfoA;
   *(uint32_t *)(self + 4) = auiTableSize;
@@ -226,12 +225,12 @@ uint64_t * BSBTreeFile_PageInfoTable_ctor(uint64_t *self,uint64_t appTable,uint3
     value2 = (uint64_t)auiPageCount;
     do {
       value1 = (uint64_t *)(self[3] + index);
-      index = index + 0x18;
+      index += 0x18;
       *value1 = *self;
       *self = (uint64_t)value1;
-      value2 = value2 - 1;
+      --value2;
     } while (value2 != 0);
-    memset((void *)(self[2]), (int)(0), (size_t)((uint64_t)auiTableSize << 3));
+    memset((void *)(self[2]), 0, (uint64_t)auiTableSize << 3);
   }
   return self;
 }
@@ -410,8 +409,8 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
     if (pPage)
     {
         unsigned int uicount = uiTableSize;
-        unsigned int uiMask = uicount - 1;
-        unsigned int uiIndex = (unsigned int)auiPageIndex & uiMask;
+        unsigned int uimask = uicount - 1;
+        unsigned int uiIndex = (unsigned int)auiPageIndex & uimask;
         do
         {
             PageInfo* pExisting = ppTable[uiIndex];
@@ -425,7 +424,7 @@ bool PageInfoTable::AcquireInfo(PageInfo*& arpPage, unsigned long long auiPageIn
             }
             else
             {
-                uiIndex = (uiIndex * 5 + 1) & uiMask;
+                uiIndex = (uiIndex * 5 + 1) & uimask;
             }
             --uicount;
         } while (uicount && !bResult);
@@ -465,10 +464,10 @@ public:
 // src: PC_PDB_2019 0x141b59900
 void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
 {
-    unsigned int uiFlags = arpPage->uiFlags - 1;
-    if ((uiFlags & 0x0FFFFFFFu) == 0)
+    unsigned int uiflags = arpPage->uiFlags - 1;
+    if ((uiflags & 0x0FFFFFFFu) == 0)
     {
-        if ((uiFlags & 0x10000000u) != 0)
+        if ((uiflags & 0x10000000u) != 0)
         {
             arpPage->uiFlags = 0;
             arpPage->pLeft = pAvail;
@@ -488,14 +487,14 @@ void PageInfoTable::ReleaseInfo(PageInfo*& arpPage)
                 arpPage->pLeft = arpPage->pRight = arpPage;
                 pLRU = arpPage;
             }
-            uiDirtyOnLRU += (uiFlags >> 31);
-            arpPage->uiFlags = uiFlags | 0x40000000u;
+            uiDirtyOnLRU += (uiflags >> 31);
+            arpPage->uiFlags = uiflags | 0x40000000u;
         }
         arpPage = 0;
     }
     else
     {
-        arpPage->uiFlags = uiFlags;
+        arpPage->uiFlags = uiflags;
     }
 }
 }

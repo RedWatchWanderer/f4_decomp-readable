@@ -126,12 +126,11 @@ public:
 
 void MovementMessageFreezeDirection_Read(uint64_t self, uint64_t arStream)
 {
-    uint32_t uifreezeVal;
-    uifreezeVal = 0;
+    uint32_t uifreezeVal = 0;
     reinterpret_cast<DispatchInterface_23*>(arStream)->DoRead(reinterpret_cast<uintptr_t>(&uifreezeVal));
     const uint32_t value381 = uifreezeVal;
     *reinterpret_cast<uint32_t*>(self + 0x10) = value381;
-    if (!(value381 != 3)) {
+    if (value381 == 3) {
         *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     }
     reinterpret_cast<DispatchInterface_43*>(arStream)->DoRead(self + 0x14);
@@ -284,9 +283,8 @@ Factory* AutoRegisterPathing_ctor_MovementMessageFreezeDirection(Factory* factor
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_MovementMessageFreezeDirection;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_MovementMessage()->manager;
@@ -503,7 +501,7 @@ void init_autoRegisterMovementMessageFreezeDirection()
 }   // namespace ns_init_autoRegisterMovementMessageFreezeDirection
 
 // @f4 0x142c025a0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementMessageFreezeDirection'
 
 extern char IBSTCreator_MovementMessage_vftable;
 extern void* autoRegisterMovementMessageFreezeDirection;

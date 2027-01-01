@@ -135,9 +135,7 @@ void AttractionObjectLOSManager_dtor(AttractionObjectLOSManager* apThis)
 {
 	AttractionObjectLOSManager_Clear();
 	unsigned __int64 k382 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
-	unsigned __int64 v0 = k382;
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AttractionObjectLOSUtils(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = 0;
 }
 }   // namespace ns_AttractionObjectLOSManager_dtor
@@ -938,7 +936,12 @@ struct NiPointer {
     NiRefObject* m_pObject;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: NiPointer<AttractionObjectLOSUtils::CacheEntry>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
 NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(NiPointer* holder, uint32_t flags)
@@ -948,7 +951,10 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(Ni
         object->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -1195,9 +1201,9 @@ UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttracti
 {
     UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1845,7 +1851,7 @@ void init_bhkConvert_vHk2BSScaleSC_AttractionObjectLOS()
 // @f4 0x142bc36a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1859,7 +1865,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc3700
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionObjectLOS()
 {
@@ -1867,7 +1873,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AttractionO
 
 // @f4 0x142bc3710
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AttractionObjectLOS()
 {
@@ -1876,7 +1882,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Attra
 
 // @f4 0x142bc3720
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionObjectLOS()
 {
@@ -1885,7 +1891,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AttractionOb
 
 // @f4 0x142bc3730
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObjectLOS()
 {
@@ -1894,7 +1900,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AttractionObje
 
 // @f4 0x142bc3740
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AttractionObjectLOS()
 {

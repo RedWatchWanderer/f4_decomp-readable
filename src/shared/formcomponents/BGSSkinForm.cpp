@@ -36,7 +36,7 @@ void BGSSkinForm_ClearDataComponent()
 }
 
 // @f4 0x140147210  shared/formcomponents/BGSSkinForm.cpp:73
-class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* other=dynamic_cast<BGSSkinForm*>(value);if(other)pFormSkin=other->pFormSkin;}
+class BGSSkinForm:public BaseFormComponent{public:void* pFormSkin;void CopyComponent(BaseFormComponent*);};void BGSSkinForm::CopyComponent(BaseFormComponent* value){BGSSkinForm* pcopy=dynamic_cast<BGSSkinForm*>(value);if(pcopy)pFormSkin=pcopy->pFormSkin;}
 
 // @f4 0x140147260  shared/formcomponents/BGSSkinForm.cpp:123
 namespace ns_BGSSkinForm_InitComponent {
@@ -51,8 +51,8 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
 {
     uint32_t itempint;
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(value101 == 0)) {
+    const uint64_t oldFormSkin = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldFormSkin != 0) {
         const uint32_t value231 = *reinterpret_cast<const uint32_t*>(self + 0x8);
         itempint = value231;
         const uint64_t callResult361 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
@@ -61,8 +61,8 @@ void BGSSkinForm_InitComponent(uint64_t self, uint64_t apOwner)
         const uint64_t callResult581 = TESForm_GetFormByNumericID(value541);
         const uint64_t callResult901 = RTDynamicCast(callResult581, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(TESObjectARMO_RTTI_Type_Descriptor), 0);
         *reinterpret_cast<uint64_t*>(self + 0x8) = callResult901;
-        if (!(callResult901 != 0)) {
-            if (!(apOwner == 0)) {
+        if (callResult901 == 0) {
+            if (apOwner != 0) {
                 reinterpret_cast<TESForm*>(apOwner)->GetFormEditorIDLength();
             }
         }

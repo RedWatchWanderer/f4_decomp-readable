@@ -37,6 +37,7 @@
 #include "enums/MODEL_STATE.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSFixedString.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140d24b50  game/misc/DeferredDeleter.cpp:614
 namespace ns_DDQueueCollection_Add_MuzzleFlash {
@@ -413,16 +414,6 @@ public:
 
 extern void BSTObjectArena_dtor_BSAnimationGraphManager(void* apArena);
 
-template <class T, int PageSize>
-class BSTObjectArena {
-public:
-    uint64_t pHead;
-
-    ~BSTObjectArena() {
-        BSTObjectArena_dtor_BSAnimationGraphManager(this);
-    }
-};
-
 template <class T, int Size>
 class QueueWithOverflow {
 public:
@@ -430,7 +421,7 @@ public:
 
     T ItemQueue_ObjectA[Size];
     uint64_t m_aQueueMeta[385];
-    BSTObjectArena<T, 256> m_Overflow;
+    BSTObjectArena<T, BSTObjectArenaHeapAlloc, 256> m_Overflow;
 };
 
 extern const void* const CleanupQueue_vftable_AnimationQueuePolicy[];
@@ -542,32 +533,6 @@ namespace BSTLocklessQueue
     };
 }
 
-
-template <class T, class ALLOCATOR, int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    BSTObjectArena() :
-        pHead(0),
-        pTail(this),
-        unk10(0),
-        unk18(0),
-        unk20(0),
-        unk28(0),
-        unk30(0)
-    {
-    }
-
-    ~BSTObjectArena();
-
-    void* pHead;
-    void* pTail;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
-};
 
 struct QueueCounts
 {
@@ -916,32 +881,6 @@ namespace BSTLocklessQueue
     };
 }
 
-
-template <class T, class ALLOCATOR, int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    BSTObjectArena() :
-        pHead(0),
-        pTail(this),
-        unk10(0),
-        unk18(0),
-        unk20(0),
-        unk28(0),
-        unk30(0)
-    {
-    }
-
-    ~BSTObjectArena();
-
-    void* pHead;
-    void* pTail;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    uint32_t unk30;
-};
 
 struct QueueCounts
 {
@@ -2114,18 +2053,16 @@ public:
 void CleanupQueue_CleanupNow_AnimationQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x73);
-    v3 = (uint64_t *)*aItem;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = (uint64_t *)*aItem;
+    if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 1));
         v1 = (int *)(v3 + 1);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_AnimationQueuePolicy
 
@@ -2172,18 +2109,16 @@ public:
 void CleanupQueue_CleanupNow_QueuedFileQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x56);
-    v3 = (uint64_t *)*aItem;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = (uint64_t *)*aItem;
+    if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_QueuedFileQueuePolicy
 
@@ -2204,19 +2139,17 @@ public:
 };
 void CleanupQueue_CleanupNow_ReferenceQueuePolicy(int64_t self,uint64_t aItem)
 {
-    char v2;
     uint32_t home_8 [2];
 
     home_8[0] = 0;
     MemoryContextScope ctx0(0x56);
-    v2 = (char)((*(vfunc_t *)**(uint64_t **)(self + 0xe80)) ((uint64_t *)(self + 0xe80),aItem,home_8));
+    char v2 = (char)((*(vfunc_t *)**(uint64_t **)(self + 0xe80)) ((uint64_t *)(self + 0xe80),aItem,home_8));
     if (v2 != '\0') {
         v2 = ReferenceHandleCleanupPolicy_ReferenceQueuePolicy_CleanupItem(self + 0xe00,home_8);
         if (v2 == '\0') {
             QueueWithOverflow_Push_BSPointerHandle_TESObjectREFR((uint8_t *)(self + 0x80), (uint8_t *)home_8);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_ReferenceQueuePolicy
 

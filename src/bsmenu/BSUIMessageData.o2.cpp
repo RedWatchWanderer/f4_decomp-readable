@@ -21,18 +21,26 @@ struct std_unique_ptr_BSUIScaleformData
     void* _Myptr; // +0x0
 };
 
+extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSUIScaleformData_vftable[];
+extern unsigned char MemoryManager_Instance_cbuffer[];
+BSUIScaleformData* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_ctor(BSUIScaleformData*);
 
 void* UIMessageDataFactory_CreateT_BSUIScaleformData(std_unique_ptr_BSUIScaleformData* apArg1)
 {
-    BSUIScaleformData* result2 = (BSUIScaleformData*)(MemoryManager::Instance().Allocate(0 + 0x20, 0, false));
-    if (result2 != 0)
+    if (MemoryManager_Instance_uiinitFence != 2)
     {
-        UIMessage_ctor(result2);
-        result2->pScaleformEvent = 0;
-        result2->m0 = BSUIScaleformData_vftable;
-        apArg1->_Myptr = result2;
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    BSUIScaleformData* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    if (memory != 0)
+    {
+        UIMessage_ctor(memory);
+        memory->pScaleformEvent = 0;
+        memory->m0 = BSUIScaleformData_vftable;
+        apArg1->_Myptr = memory;
         return apArg1;
     }
     apArg1->_Myptr = 0;
@@ -90,7 +98,7 @@ void* BSUIScaleformData_scalar_deleting_dtor(BSUIScaleformData* apArg1, int apAr
 // @f4 0x142b15000  Scaleform/src/kernel/sf_array.h:61
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)

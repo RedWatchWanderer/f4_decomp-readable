@@ -60,13 +60,13 @@ uint64_t BGSModelMaterialSwap_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSModelMaterialSwap_vftable);
     TESModel_ClearDataComponent();
     const uint8_t value481 = TESDataHandler_bSaveLoad;
-    if (!(value481 != 0)) {
-        const uint64_t value541 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        if (!(value541 == 0)) {
-            const uint32_t value631 = *reinterpret_cast<const uint32_t*>(value541 + 0x10);
-            if (!((static_cast<uint8_t>((value631 >> 14)) & 1) == 0)) {
-                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value541);
-                delete reinterpret_cast<BGSMaterialSwap*>(value541);
+    if (value481 == 0) {
+        const uint64_t oldSwapForm = *reinterpret_cast<const uint64_t*>(self + 0x30);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                const uint64_t value731 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
@@ -104,13 +104,13 @@ void BGSModelMaterialSwap_ClearDataComponent(BGSModelMaterialSwap* self)
 {
     TESModel_ClearDataComponent();
     const uint8_t value381 = TESDataHandler_bSaveLoad;
-    if (!(value381 != 0)) {
-        const uint64_t value441 = reinterpret_cast<uint64_t>(self->pSwapForm);
-        if (!(value441 == 0)) {
-            const uint32_t value531 = *reinterpret_cast<const uint32_t*>(value441 + 0x10);
-            if (!((static_cast<uint8_t>((value531 >> 14)) & 1) == 0)) {
-                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value441);
-                delete reinterpret_cast<BGSMaterialSwap*>(value441);
+    if (value381 == 0) {
+        const uint64_t oldSwapForm = reinterpret_cast<uint64_t>(self->pSwapForm);
+        if (oldSwapForm != 0) {
+            const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(oldSwapForm + 0x10);
+            if ((static_cast<uint8_t>((formFlags >> 14)) & 1) != 0) {
+                const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldSwapForm);
+                delete reinterpret_cast<BGSMaterialSwap*>(oldSwapForm);
             }
         }
     }
@@ -885,10 +885,10 @@ uint64_t NiRTTI::GetBaseRTTI() const
 
 // @f4 0x140054080  bsshader/BSShaderProperty.h:660
 // src: PDB 1.10.155 name BSShaderProperty::GetFlag.
-struct RuntimeBitMaskOwner;
+struct BSShaderProperty;
 
 // description (ours): tests the selected bit of the runtime mask.
-bool BSShaderProperty_GetFlag(const RuntimeBitMaskOwner* object, uint32_t index)
+bool BSShaderProperty_GetFlag(const BSShaderProperty* object, uint32_t index)
 {
     const uint64_t* mask = reinterpret_cast<const uint64_t*>(
         reinterpret_cast<const uint8_t*>(object) + 0x30);
@@ -1306,7 +1306,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSModelMaterialSwap()
 
 // @f4 0x142b52870
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMaterialSwap()
 {
@@ -1315,7 +1315,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSModelMat
 
 // @f4 0x142b52880
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSModelMaterialSwap()
 {

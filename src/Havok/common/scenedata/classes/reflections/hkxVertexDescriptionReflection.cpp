@@ -61,7 +61,6 @@ void hkxVertexDescription_dtor();
 void cleanupLoadedObjecthkxVertexDescription(void)
 {
     hkxVertexDescription_dtor();
-    return;
 }
 
 // @f4 0x141ab4a80  Havok/common/base/types/hkBaseTypes.h:749

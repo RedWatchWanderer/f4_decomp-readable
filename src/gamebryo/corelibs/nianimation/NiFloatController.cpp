@@ -57,21 +57,21 @@ public:
 void NiFloatController_CopyMembers(NiFloatController* self, NiFloatController* pDest, uint64_t kCloning)
 {
     NiTimeController_CopyMembers();
-    NiFloatData* value291 = self->m_spFloatData.m_pObject;
-    if (!(value291 == 0)) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(value291)->CreateClone(kCloning);
-        NiFloatData* value501 = pDest->m_spFloatData.m_pObject;
-        if (!(reinterpret_cast<uint64_t>(value501) == callResult441)) {
-            if (!(callResult441 == 0)) {
+    NiFloatData* floatData = self->m_spFloatData.m_pObject;
+    if (floatData != 0) {
+        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(floatData);
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface_2c*>(floatData)->CreateClone(kCloning);
+        NiFloatData* oldFloatData = pDest->m_spFloatData.m_pObject;
+        if (reinterpret_cast<uint64_t>(oldFloatData) != callResult441) {
+            if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pDest->m_spFloatData.m_pObject = reinterpret_cast<NiFloatData*>(callResult441);
-            if (!(value501 == 0)) {
-                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
-                if (!(atomicValue771 != 0)) {
-                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    reinterpret_cast<DispatchInterface_56*>(value501)->DeleteThis();
+            if (oldFloatData != 0) {
+                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldFloatData)->value));
+                if (atomicValue771 == 0) {
+                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(oldFloatData);
+                    reinterpret_cast<DispatchInterface_56*>(oldFloatData)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -133,19 +133,19 @@ public:
 	T* m_pObject;
 };
 
-struct LoadSource;
+struct NiStream;
 
-NiRefObject* NiStream_GetObjectFromLinkID(LoadSource* a_source);
+NiRefObject* NiStream_GetObjectFromLinkID(NiStream* a_source);
 
 class NiFloatController;
 
-void NiTimeController_LinkObject(NiFloatController* a_object, LoadSource* a_source);
+void NiTimeController_LinkObject(NiFloatController* a_object, NiStream* a_source);
 
 // Loads the first part through NiTimeController_LinkObject, then the object pointer at +0x50 from the source.
 class NiFloatController
 {
 public:
-	void NiFloatController_LinkObject(LoadSource* a_source);
+	void NiFloatController_LinkObject(NiStream* a_source);
 
 	void*                  unk00;     // 00
 	void*                  unk08;     // 08
@@ -160,7 +160,7 @@ public:
 	NiPointer<NiRefObject> m_spFloatData;  // 50
 };
 
-void NiFloatController::NiFloatController_LinkObject(LoadSource* stream)
+void NiFloatController::NiFloatController_LinkObject(NiStream* stream)
 {
 	NiTimeController_LinkObject(this, stream);
 	NiRefObject* object = NiStream_GetObjectFromLinkID(stream);
@@ -371,21 +371,21 @@ void* NiFloatController::NiFloatController_dtor()
 // @f4 0x141c568f0  gamebryo/corelibs/nianimation/NiFloatController.cpp:32
 uint64_t NiFloatController_GetAnim(uint64_t self, uint64_t uiNumKeys, uint64_t eType, uint64_t ucSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
+    const uint64_t floatData = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (floatData != 0) {
+        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(floatData + 0x10);
         *reinterpret_cast<uint32_t*>(uiNumKeys) = value2;
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(floatData + 0x20);
         *reinterpret_cast<uint32_t*>(eType) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+        const uint8_t keySize = *reinterpret_cast<const uint8_t*>(floatData + 0x24);
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(keySize));
+        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(floatData + 0x18);
         return value8;
     }
-    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
-    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(value1);
-    return value1;
+    *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(floatData);
+    *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(floatData);
+    *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(floatData);
+    return floatData;
 }
 
 // @f4 0x141c56920  gamebryo/corelibs/nianimation/NiFloatController.cpp:44
@@ -472,7 +472,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
 
 // @f4 0x141c56a30  gamebryo/corelibs/nianimation/NiFloatController.cpp:80
 namespace ns_NiFloatController_ProcessClone {
-struct ControllerContext;
+struct NiCloningProcess;
 
 struct NiFloatData {
     virtual void Slot0();
@@ -507,19 +507,19 @@ struct NiFloatData {
     virtual void RegisterStreamables();
     virtual void SaveBinary();
     virtual void IsEqual();
-    virtual void ProcessClone(ControllerContext* context);
+    virtual void ProcessClone(NiCloningProcess* context);
 };
 
 struct NiFloatController {
     char unknown[0x50];
     NiFloatData* m_spFloatData;
 
-    void ProcessClone(ControllerContext* context);
+    void ProcessClone(NiCloningProcess* context);
 };
 
-void NiTimeController_ProcessClone(NiFloatController* controller, ControllerContext* context);
+void NiTimeController_ProcessClone(NiFloatController* controller, NiCloningProcess* context);
 
-void NiFloatController::ProcessClone(ControllerContext* kCloning)
+void NiFloatController::ProcessClone(NiCloningProcess* kCloning)
 {
     NiTimeController_ProcessClone(this, kCloning);
     if (m_spFloatData) {

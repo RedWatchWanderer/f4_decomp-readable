@@ -106,7 +106,6 @@ void NiSingleInterpController_LinkObject();
 void NiPSysModifierCtlr_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c64880  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:149
@@ -115,7 +114,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiPSysModifierCtlr_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c64890  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:154
@@ -184,15 +182,15 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
     BSFixedString_dtor((self + 0x50));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value3 == 0) {
+    const uint64_t oldInterpolator = *reinterpret_cast<const uint64_t*>(self + 0x48);
+    if (oldInterpolator == 0) {
         return NiTimeController_dtor(self);
     }
-    const uint32_t atomicValue4 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1);
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldInterpolator + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return NiTimeController_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
     return NiTimeController_dtor(self);
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor
@@ -373,14 +371,14 @@ struct HashTable {
 
 // The object looked up in the table; only the two pointer fields the function
 // touches are modelled.
-struct TableObject {
+struct NiPSysModifierCtlr {
     unsigned char unknown00[0x38];  // 0x00
-    TableObject* linked;            // 0x38
+    NiPSysModifierCtlr* linked;            // 0x38
     unsigned char unknown40[0x18];  // 0x40
-    TableObject* owner;             // 0x58
+    NiPSysModifierCtlr* owner;             // 0x58
 };
 
-extern "C" void NiSingleInterpController_ProcessClone(TableObject* object, HashTable* table);
+extern "C" void NiSingleInterpController_ProcessClone(NiPSysModifierCtlr* object, HashTable* table);
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
 // Finds the entry with the key inside the bucket the hash selects.
@@ -404,7 +402,7 @@ static inline HashEntry* HashTable_Find(HashTable* table, uint64_t key, uint32_t
 
 // Points the object's owner at the object registered for it, or at itself.
 // src: RTTI (NiPSysModifierCtlr vtable slot 32), reasoned name
-void NiPSysModifierCtlr_ProcessClone(TableObject* object, HashTable* table)
+void NiPSysModifierCtlr_ProcessClone(NiPSysModifierCtlr* object, HashTable* table)
 {
     NiSingleInterpController_ProcessClone(object, table);
 
@@ -416,14 +414,14 @@ void NiPSysModifierCtlr_ProcessClone(TableObject* object, HashTable* table)
     if (entry != 0)
         value = entry->value;
 
-    TableObject* owner = (TableObject*)value;
+    NiPSysModifierCtlr* owner = (NiPSysModifierCtlr*)value;
     if (object->linked != 0 && owner->linked != 0) {
         uint64_t ownerKey = (uint64_t)object->owner;
         BSCRC32_GenerateCRC_uint64(&hash, ownerKey, 0);
         HashEntry* ownerEntry = HashTable_Find(table, ownerKey, hash);
         if (ownerEntry != 0)
             value = ownerEntry->value;
-        owner->owner = (TableObject*)value;
+        owner->owner = (NiPSysModifierCtlr*)value;
     }
 }
 
@@ -712,10 +710,10 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
     BSFixedString_dtor(&apArg1->m_kModifierName, apArg2);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value2 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);

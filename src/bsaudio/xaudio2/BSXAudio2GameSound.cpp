@@ -18,7 +18,6 @@
 #include <type_traits>
 #include <xmmintrin.h>
 #include "hkPlanarPrelude.h"
-#include "shared/ArenaPage.h"
 #include "shared/ArrayCount.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
@@ -26,7 +25,6 @@
 #include "shared/HashMap.h"
 #include "shared/InitializedOwner.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
 #include "shared/QueueNode.h"
@@ -47,6 +45,8 @@
 #include "shared/BSIAudioEffectParameters.h"
 #include "enums/BSXAudio2StreamEvent_EventType.h"
 #include "layout/BSTScatterTableKernel_unsigned_int_float.h"
+#include "BSTScrapHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141afab40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:83
 namespace ns_BSXAudio2GameSound_ctor {
@@ -750,9 +750,9 @@ public:
 // src: PC_PDB_2019 0x141afbf50
 void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
     const BSXAudio2GameSound& original = static_cast<const BSXAudio2GameSound&>(arSrcSound);
-    const uint32_t originalSample = original.GetCurrentPlaybackSamples();
-    uint32_t dstSampleOffset = originalSample;
-    if (!originalSample && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
+    const uint32_t srcSampleOffset = original.GetCurrentPlaybackSamples();
+    uint32_t dstSampleOffset = srcSampleOffset;
+    if (!srcSampleOffset && static_cast<uint8_t>((uiStateFlags >> kPlaying) & 1) &&
         !static_cast<uint8_t>((uiStateFlags >> kResumeFromCursor) & 1)) {
         dstSampleOffset = spSource->GetTotalSamples();
     } else if (original.UsesLoopPoints() && UsesLoopPoints() && original.spSource && spSource) {
@@ -763,13 +763,13 @@ void BSXAudio2GameSound::SeekForClone(const BSGameSound& arSrcSound) {
         uint32_t dstLoopEnd = 0;
         spSource->GetLoopPoints(dstLoopBegin, dstLoopEnd);
 
-        if (originalSample >= srcLoopBegin && originalSample < srcLoopEnd) {
+        if (srcSampleOffset >= srcLoopBegin && srcSampleOffset < srcLoopEnd) {
             const uint32_t lastLoopSample = dstLoopEnd - 2;
             const uint32_t cloneLoopLength = dstLoopEnd - dstLoopBegin;
-            const float fraction = static_cast<float>(originalSample - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
+            const float fraction = static_cast<float>(srcSampleOffset - srcLoopBegin) / static_cast<float>(srcLoopEnd - srcLoopBegin);
             const uint32_t remapped = dstLoopBegin + static_cast<uint32_t>(fraction * static_cast<float>(cloneLoopLength));
             dstSampleOffset = remapped < lastLoopSample ? remapped : lastLoopSample;
-        } else if (originalSample >= srcLoopEnd) {
+        } else if (srcSampleOffset >= srcLoopEnd) {
             dstSampleOffset += dstLoopEnd - srcLoopEnd;
         }
     }
@@ -1055,16 +1055,27 @@ BSEventNotifyControl BSXAudio2GameSound::ProcessEvent(const BSXAudio2StreamEvent
 
 // @f4 0x141afc4f0  bsaudio/xaudio2/BSXAudio2GameSound.cpp:1654
 namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices {
+extern unsigned int MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 pDefaultMonoOutputMatrix;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 pDefaultStereoOutputMatrix;
+void MemoryManager_UpdateInitState(void*, void*);
 
 void BSXAudio2GameSound_ClearDefaultOutputMatrices()
 {
-	unsigned __int64 v0 = pDefaultMonoOutputMatrix;
-	MemoryManager::Instance().Deallocate((void*)v0, false);
-	unsigned __int64 v1 = pDefaultStereoOutputMatrix;
+	unsigned __int64 oldDefaultMonoOutputMatrix = pDefaultMonoOutputMatrix;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultMonoOutputMatrix, false);
+	unsigned __int64 oldDefaultStereoOutputMatrix = pDefaultStereoOutputMatrix;
 	pDefaultMonoOutputMatrix = 0;
-	MemoryManager::Instance().Deallocate((void*)v1, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldDefaultStereoOutputMatrix, false);
 	pDefaultStereoOutputMatrix = 0;
 }
 }   // namespace ns_BSXAudio2GameSound_ClearDefaultOutputMatrices
@@ -1094,15 +1105,12 @@ int BSXAudio2GameSound_StartXAudio2Voice(BSXAudio2GameSound*, unsigned int);
 
 void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
 {
-    unsigned int flags;
-    unsigned int flags2;
     unsigned int uicurrentSamples;
-    BSXAudio2StreamState* stream;
 
     if (apArg1->pSourceVoice == 0)
         return;
 
-    flags = apArg1->uiStateFlags;
+    unsigned int flags = apArg1->uiStateFlags;
     if (((uint8_t)(flags >> 10) & 1) != 0)
         return;
 
@@ -1129,8 +1137,8 @@ void BSXAudio2GameSound_PlayImpl(BSXAudio2GameSound* apArg1)
     if (BSXAudio2GameSound_StartXAudio2Voice(apArg1, uicurrentSamples) < 0)
         return;
 
-    flags2 = apArg1->uiStateFlags;
-    stream = apArg1->spStreamState;
+    unsigned int flags2 = apArg1->uiStateFlags;
+    BSXAudio2StreamState* stream = apArg1->spStreamState;
     flags2 |= 0x80u;
     (&apArg1->uiStateFlags)[0] = flags2;
     flags2 &= ~0x200u;
@@ -1538,20 +1546,20 @@ void BSXAudio2GameSound::StartSyncedPlaybackImpl(
     iSeekSampleOffset = uibossPlaybackSamples;
     if (spSource->IsStreaming()) {
       bool submit = false;
-      unsigned offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+      unsigned uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
       BSScrapArray<BSXAudio2DataSrc::StreamPacket *> activePacketA;
       spStreamState->GetActivePackets(activePacketA);
-      if (!activePacketA.empty() && offset < activePacketA[0]->uiOffset) {
+      if (!activePacketA.empty() && uidataOffsetForSample < activePacketA[0]->uiOffset) {
         uibossPlaybackSamples =
             spSource->GetSampleIndexForDataOffset(activePacketA[0]->uiOffset);
         spSource->AlignForFormat(uibossPlaybackSamples, false);
         iSeekSampleOffset = uibossPlaybackSamples;
-        offset = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
+        uidataOffsetForSample = spSource->GetDataOffsetForSample(uibossPlaybackSamples);
         submit = true;
       }
       for (auto packet : activePacketA) {
-        submit = submit || (offset >= packet->uiOffset &&
-                            offset < packet->uiOffset + packet->uiSize);
+        submit = submit || (uidataOffsetForSample >= packet->uiOffset &&
+                            uidataOffsetForSample < packet->uiOffset + packet->uiSize);
         if (submit)
           SubmitStreamPacket(*packet);
       }
@@ -2021,159 +2029,13 @@ void BSIAudioEffectChain_ForEachEffect_std_reference_wrapper_lambda_f37815d3(uin
 }
 
 // @f4 0x141aff040  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator {
-struct BSTScatterTableEntry_unsigned_int_float
-{
-    uint32_t Key;    // 00
-    uint32_t Value;  // 04
-    BSTScatterTableEntry_unsigned_int_float* pNext;  // 08
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;          // 00
-    uint32_t uiSize;       // 04
-    uint32_t uiFree;      // 08
-    uint32_t uiLastFree;     // 0C
-    uint64_t pTerminator;          // 10
-    void* pThreadScrapHeap;         // 18
-    BSTScatterTableEntry_unsigned_int_float* pTable;   // 20
-};
-
-typedef void (*ScatterEntryFunc)(BSTScatterTableEntry_unsigned_int_float* entry, uint32_t* value);
-
-void ScrapHeap_Deallocate(void* allocator, void* memory);
-
-void BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator(BSTScatterTableBase* table, ScatterEntryFunc aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry_unsigned_int_float* pentry = table->pTable;
-    if (pentry) {
-        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
-            table->uiSize = 0;
-            table->pTable = 0;
-        }
-    } else {
-        table->uiSize = 0;
-    }
-    table->uiFree = table->uiSize;
-    table->uiLastFree = table->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint_float_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::KillTable(void (&)(const unsigned int&, const float&), bool);
 
 // @f4 0x141aff0e0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_float
-{
-    uint32_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_unsigned_int_float* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_float* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_float* BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_float* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_float* entry, BSTScatterTableEntry_unsigned_int_float* next, const uint32_t* key, const uint32_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_float* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_float* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_float* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_float* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_float* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_float* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_float* pentry = BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_float* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor
+template bool BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::SetAt(BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*, unsigned int, const unsigned int&, const float&, BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141aff250  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_float_BSTScatterTableScrapAllocator_BSTScatterTableKernel
+template bool BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::SetAtImpl(const unsigned int&, const float&, BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x141aff350  bscore/BSScrapArray.inl:23
 namespace ns_BSScrapArray_BSXAudio2DataSrc_StreamPacket_ctor {
@@ -2205,147 +2067,31 @@ InitializedOwner* BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_c
 
 // @f4 0x141aff3e0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor {
-void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(apThis);
+	BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor
 
 // @f4 0x141aff410  bscore/bsthashmap.h:153
 void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void*);
-
-void* BSTHashMapBase_ctor_float_BSTDefaultScrapScatterTable(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(ptr);
-    return apArg1;
-}
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, float, BSTDefaultScrapScatterTable<unsigned int, float>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x141aff430  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ctor
+class BSCXAPOWrapper;
+template BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x141aff470  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator {
-extern uint32_t BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
-extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
-
-struct BSTScatterTableEntry_unsigned_int_float {
-    uint64_t payload[1];
-    BSTScatterTableEntry_unsigned_int_float* pNext;
-};
-
-struct ScrapStorage {
-    ScrapHeap* pThreadScrapHeap;
-    BSTScatterTableEntry_unsigned_int_float* pTable;
-
-    ScrapStorage() {
-        pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    }
-};
-
-struct ScrapTable {
-    uint32_t headerFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    void* sentinel;
-    ScrapStorage storage;
-
-    void ClearEntries() {
-        BSTScatterTableEntry_unsigned_int_float* e = storage.pTable;
-        if (e != 0) {
-            for (uint32_t n = capacity; n != 0; --n, ++e) {
-                e->pNext = 0;
-            }
-        }
-    }
-
-    // src: reasoned name (construct BSTScrapHashMap on thread scrap heap, entry stride 0x10)
-    ScrapTable(uint32_t initialSize);
-};
-
-static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
-    uint32_t cap;
-    if (initialSize != 0) {
-        cap = 1;
-        uint32_t shifts = 0x1f;
-        while (cap < initialSize && shifts-- != 0) {
-            cap += cap;
-        }
-    } else {
-        cap = 0;
-    }
-    return cap;
-}
-
-ScrapTable::ScrapTable(uint32_t auiSize)
-    : capacity(CalcPow2Cap(auiSize)),
-      freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator),
-      lastFreeIndex(capacity)
-{
-    storage.pTable = auiSize != 0
-        ? static_cast<BSTScatterTableEntry_unsigned_int_float*>(ScrapHeap_Allocate(storage.pThreadScrapHeap, static_cast<size_t>(capacity) * sizeof(BSTScatterTableEntry_unsigned_int_float), 0x10))
-        : 0;
-    if (auiSize != 0) {
-        ClearEntries();
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator
+template BSTScatterTableBase<BSTDefaultScrapScatterTable<unsigned int, float>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x141aff5b0  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_uint_float(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_uint_float
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<unsigned int, float, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x141aff5f0  bscore/bstscraphashmap.h:83
-namespace ns_BSTScrapHashMap_unsigned_int_float_ctor {
-void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void*);
-
-void* BSTScrapHashMap_unsigned_int_float_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTScrapHashMap_unsigned_int_float_ctor
+template BSTScrapHashMap<unsigned int, float>::BSTScrapHashMap(unsigned int);
 
 // @f4 0x141aff6e0
 namespace ns_BSScrapArray_BSXAudio2DataSrc_StreamPacket_dtor {
@@ -2400,106 +2146,11 @@ void BSTArray_BSXAudio2DataSrc_StreamPacket_ptr_BSScrapArrayAllocator::BSTArray_
 }   // namespace ns_BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_dtor
 
 // @f4 0x141aff7a0  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_dtor
+class BSCXAPOWrapper;
+template BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x141aff8c0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator {
-struct HashEntry
-{
-	uint32_t key;
-	uint32_t value;
-	HashEntry* next;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	HashEntry* pTerminator;
-	void* pThreadScrapHeap;
-	HashEntry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(HashEntry* entry, uint32_t* value);
-void ScrapHeap_Deallocate(void* allocator, HashEntry* entries);
-
-// Destroys every used entry, frees the entry block and resets the counts.
-void BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator(BSTScatterTableBase* table)
-{
-	HashEntry* entry = table->pTable;
-	if (entry)
-	{
-		uint32_t remaining = table->uiSize;
-		while (remaining)
-		{
-			--remaining;
-			if (entry->next)
-			{
-				BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator(entry, &entry->value);
-				entry->next = NULL;
-			}
-			++entry;
-		}
-		ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
-		table->uiSize = 0;
-		table->uiFree = 0;
-		table->pTable = NULL;
-	}
-	else
-	{
-		table->uiSize = 0;
-		table->uiFree = 0;
-	}
-	table->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_float_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x141aff990  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSXAudio2StreamState {
@@ -2628,8 +2279,7 @@ uint64_t BSXAudio2GameSound_lambda_f37815d3_operator_call(uint64_t, uint64_t, ui
 
 uint64_t BSIAudioEffectVisitor_operator_call(uint64_t self, uint64_t apParams, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8));
     return BSXAudio2GameSound_lambda_f37815d3_operator_call(value2, apParams, arg3, arg4);
 }
 
@@ -2721,15 +2371,8 @@ void* BSXAudio2StreamState_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141affdb0  bscore/BSTObjectArena.h:176
 void** BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
+class BSCXAPOWrapper;
+template unsigned int BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Add(BSCXAPOWrapper* const&);
 
 // @f4 0x141affe00  bsaudio/xaudio2/BSXAudio2AudioEffect.h:40
 struct BSCXAPOWrapper {
@@ -2749,88 +2392,12 @@ extern "C" void BSCXAPOWrapper_ApplyParams(BSCXAPOWrapper* self, void* arg)
 }
 
 // @f4 0x141affe50  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Begin
+class BSCXAPOWrapper;
+template BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x141affec0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Clear {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next, bool release)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    } else {
-        page->next = arena->freePages;
-        arena->freePages = arena->head;
-    }
-    arena->head = next;
-}
-
-// Drops every queued slot; blocks are freed when release is set, else kept on the spare list.
-void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Clear(ObjectArena* arena, bool abFreeMemory)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next, abFreeMemory);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next, abFreeMemory);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    if (abFreeMemory) {
-    while (arena->freePages) {
-        ArenaPage* pnext = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = pnext;
-    }
-    }
-}
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Clear
+class BSCXAPOWrapper;
+template void BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x141b00010  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2893,88 +2460,10 @@ void BSTObjectArena_BSCXAPOWrapper_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectAre
 }   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_ClearFront
 
 // @f4 0x141b00190  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint_float_BSTScatterTableScrapAllocator {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTableEntry_unsigned_int_float {
-    uint32_t Key;
-    float Value;
-    BSTScatterTableEntry_unsigned_int_float* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint8_t pad00[0x4];
-    uint32_t uiSize;
-    uint8_t pad08[0x8];
-    BSTScatterTableEntry_unsigned_int_float* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry_unsigned_int_float* pTable;
-
-    bool GetAtImpl(const uint32_t& aKey, float& aValue) const;
-};
-
-// src: PC_PDB_2019 0x141b00190
-bool BSTScatterTableBase::GetAtImpl(const uint32_t& aKey, float& aValue) const
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, aKey, 0);
-
-    BSTScatterTableEntry_unsigned_int_float* result = 0;
-    BSTScatterTableEntry_unsigned_int_float* buckets = pTable;
-    if (buckets) {
-        BSTScatterTableEntry_unsigned_int_float* entry = buckets + (hash & (uiSize - 1));
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != pTerminator);
-        }
-    }
-
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_float_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::GetAtImpl(const unsigned int&, float&) const;
 
 // @f4 0x141b00220  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator {
-struct BSTScatterTableEntry_unsigned_int_float
-{
-    uint64_t value;     // 00
-    BSTScatterTableEntry_unsigned_int_float* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry_unsigned_int_float* BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_float* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_float* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_unsigned_int_float* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_float_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry* BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*);
 
 // @f4 0x141b00270  bssystem/BSTSmartPointer.h:76
 namespace ns_BSTSmartPointer_GetPtr_BSAudioDataSrcBase {
@@ -3007,11 +2496,10 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetReverbSendLevel(__int64 self)
+float BSISoundOutputModel_GetReverbSendLevel(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetReverbSendLevel();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetReverbSendLevel();
 }
 }   // namespace ns_BSISoundOutputModel_GetReverbSendLevel
 
@@ -3027,9 +2515,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetSpeakerBias(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSpeakerBias();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetSpeakerBias();
 }
 }   // namespace ns_BSISoundOutputModel_GetSpeakerBias
 
@@ -3053,9 +2540,8 @@ struct BSISoundOutputModel {
 
 void BSISoundOutputModel_GetSupportsMonitor(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetSupportsMonitor();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((BSISoundOutputModel*)(self))->DoGetSupportsMonitor();
 }
 }   // namespace ns_BSISoundOutputModel_GetSupportsMonitor
 
@@ -3071,69 +2557,24 @@ struct BSISoundOutputModel {
 };
 
 
-void BSISoundOutputModel_GetUseDoppler(__int64 self)
+bool BSISoundOutputModel_GetUseDoppler(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSISoundOutputModel*)((__int64)(self)))->DoGetUseDoppler();
-    return;
+    (*(__int64*)((char*)(self)));
+    return ((BSISoundOutputModel*)(self))->DoGetUseDoppler();
 }
 }   // namespace ns_BSISoundOutputModel_GetUseDoppler
 
 // @f4 0x141b002c0  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound(layout::BSTScatterTableKernel_unsigned_int_float* rcx, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = rcx->uiSize;
-    uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= auiHashValue;
-    result <<= 4;
-    result += apTable;
-
-    return result;
-}
+template BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry* BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::HashToEntry(BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*, unsigned int);
 
 // @f4 0x141b002e0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSXAudio2GameSound_2(layout::BSTScatterTableKernel_unsigned_int_float* rcx, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = rcx->uiSize;
-    uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= auiHashValue;
-    result <<= 4;
-    result += apTable;
-
-    return result;
-}
+template const BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry* BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::HashToEntry(const BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*, unsigned int) const;
 
 // @f4 0x141b00300  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_float_BSTScatterTableScrapAllocator(layout::BSTScatterTableKernel_unsigned_int_float* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x141b00310  bscore/BSTScatterTable.h:701
-// src: PDB 1.10.155 name BSTScatterTableKernel::InitializeTable.
-// One 0x10-byte slot of a BSTScatterTable: the stored value, then the chain link (null marks a free slot).
-struct ScatterTableSlot16
-{
-    void* value;
-    ScatterTableSlot16* pNext;
-};
-
-struct ScatterTableHeader
-{
-    unsigned int pad00;
-    unsigned int uiSize;
-};
-
-// description (ours): (marks every slot of a scatter table's entry block free)
-void BSTScatterTableKernel_unsigned_int_float_InitializeTable(ScatterTableHeader* table, ScatterTableSlot16* apTable)
-{
-    if (apTable)
-    {
-        for (unsigned int uisize = table->uiSize; uisize != 0; --uisize, ++apTable)
-            apTable->pNext = 0;
-    }
-}
+template void BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::InitializeTable(BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*);
 
 // @f4 0x141b00330  bsaudio/BSGameSound.h:228
 namespace ns_BSGameSound_IsEnvelopeLoop {
@@ -3178,24 +2619,15 @@ uint32_t Flags::BSGameSound_IsMusic() const
 }
 
 // @f4 0x141b00370  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint_float_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::NoOpFunctor(const unsigned int&, const float&);
 
 // @f4 0x141b00380  bscore/BSTObjectArena.h:66
-void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+class BSCXAPOWrapper;
+template const char* BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x141b00390  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+class BSCXAPOWrapper;
+template BSCXAPOWrapper* const* BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x141b003a0  bsaudio/xaudio2/BSXAudio2DataSrc.h:102
 // src: reasoned; a range (count at +4, start at +8)
@@ -3249,18 +2681,8 @@ const char* BGSProcedureRangeExecState::BSGameSound_QDebugIDCString() const
 }   // namespace ns_BSGameSound_QDebugIDCString
 
 // @f4 0x141b003f0  bscore/BSTObjectArena.h:157
-struct ResourceState
-{
-    uint32_t PendingCount() const
-    {
-        return *reinterpret_cast<const uint32_t*>(reinterpret_cast<const char*>(this) + 0x38);
-    }
-};
-
-uint32_t BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_QEmpty(const ResourceState* state)
-{
-    return state->PendingCount() == 0;
-}
+class BSCXAPOWrapper;
+template bool BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x141b00400  bsaudio/xaudio2/RiffFileUtils.h:82
 // src: reasoned; a record whose first 16 bits are its type
@@ -3332,28 +2754,8 @@ bool BSXAudio2GameSound_QSeeking(const void* self)
 }
 
 // @f4 0x141b00460  bscore/BSTObjectArena.h:154
-struct UnknownRecord
-{
-    int unk00;
-    int unk04;
-    int unk08;
-    int unk0c;
-    int unk10;
-    int unk14;
-    int unk18;
-    int unk1c;
-    int unk20;
-    int unk24;
-    int unk28;
-    int unk2c;
-    int unk30;
-    int unk34;
-    int Size;
-};
-int BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_QSize(const UnknownRecord* record)
-{
-    return record->Size;
-}
+class BSCXAPOWrapper;
+template unsigned int BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x141b00470  bsaudio/xaudio2/BSXAudio2DataSrc.h:151
 namespace ns_BSXAudio2DataSrc_QSourceChannels {
@@ -3444,7 +2846,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 	if (spStreamState)
 	{
 	unsigned int v0 = uiStateFlags >> 0x12;
-	if (((unsigned char)(v0) & 1))
+	if ((unsigned char)(v0) & 1)
 	{
 	return 1;
 	}
@@ -3454,20 +2856,7 @@ unsigned char BSXAudio2GameSound::QStreamDriver()
 }   // namespace ns_BSXAudio2GameSound_QStreamDriver
 
 // @f4 0x141b004c0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator {
-extern char BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator() const
-{
-    return &BSTScatterTableKernel_deadbeef_uint_float_BSTScatterTableScrapAllocator;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTScatterTableScrapAllocator
+template BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry* BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::QTerminatorAddr();
 
 // @f4 0x141b004d0  bsaudio/xaudio2/BSXAudio2Audio.h:56
 struct BSXAudio2Audio {
@@ -3486,15 +2875,17 @@ void* BSXAudio2Audio::QX3DAudioHandle() {
 // An object with a 32-bit counter at offset 0x10; the class holding it is not
 // known yet. The counter is shared between threads, so it is incremented
 // atomically.
-struct S_Counter {
+struct BSXAudio2DataSrc {
+struct StreamPacket {
     uint32_t uiRefCount;
     uint32_t uiPlaybackBufferUtilization;
     uint32_t uiDataOffset;
     uint32_t uiFlags;
     volatile long uiReleasesQueued;
 };
+};
 
-void BSXAudio2DataSrc_StreamPacket_QueueRelease(S_Counter* counter)
+void BSXAudio2DataSrc_StreamPacket_QueueRelease(BSXAudio2DataSrc::StreamPacket* counter)
 {
     _InterlockedIncrement(&counter->uiReleasesQueued);
 }
@@ -3505,74 +2896,10 @@ void BSXAudio2DataSrc_DoQueuedSyncOpen();
 void BSAudioDataSrc_BSXAudio2DataSrc_QueuedSyncOpen(void)
 {
     BSXAudio2DataSrc_DoQueuedSyncOpen();
-    return;
 }
 
 // @f4 0x141b00500  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator {
-struct BSTScatterTableEntry_unsigned_int_float
-{
-    uint32_t Key;               // 0x00
-    char pad04[4];
-    void* pNext;                 // 0x08: null when the slot is empty
-};
-
-struct BSTScatterTableBase
-{
-    void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator();
-    void BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(BSTScatterTableEntry_unsigned_int_float* entries, uint32_t hash, BSTScatterTableEntry_unsigned_int_float* entry) throw();
-
-    char pad00[4];
-    uint32_t uiSize;          // 0x04
-    uint32_t uiFree;         // 0x08
-    uint32_t uiLastFree;           // 0x0c
-    char pad10[8];
-    void* pThreadScrapHeap;            // 0x18
-    BSTScatterTableEntry_unsigned_int_float* pTable;   // 0x20
-};
-
-void* ScrapHeap_Allocate(void* allocator, size_t size, uint32_t alignment) throw();
-void ScrapHeap_Deallocate(void* allocator, void* block) throw();
-uint32_t* BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t id, int flag) throw();
-
-// Doubles the entry array (8 entries when empty) and reinserts the existing entries.
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator()
-{
-    uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry_unsigned_int_float* poldTable = pTable;
-    uint32_t uinewsize = uioldsize ? uioldsize * 2 : 8;
-    BSTScatterTableEntry_unsigned_int_float* newEntries = (BSTScatterTableEntry_unsigned_int_float*)ScrapHeap_Allocate(pThreadScrapHeap, (size_t)uinewsize << 4, 0x10);
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = newEntries;
-    uiLastFree = uinewsize;
-    if (newEntries && uinewsize)
-    {
-        BSTScatterTableEntry_unsigned_int_float* e = newEntries;
-        for (uint32_t i = uinewsize; i != 0; --i)
-        {
-            e->pNext = 0;
-            ++e;
-        }
-    }
-    if (poldTable)
-    {
-        BSTScatterTableEntry_unsigned_int_float* e = poldTable;
-        while (uioldsize != 0)
-        {
-            --uioldsize;
-            if (e->pNext)
-            {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, e->Key, 0);
-                BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(pTable, hash, e);
-            }
-            ++e;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator
+template void BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::Rehash();
 
 // @f4 0x141b005d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release {
@@ -3600,187 +2927,22 @@ void BSTSmartPointerIntrusiveRefCount_BSXAudio2StreamState_Release(BSXAudio2Stre
 
 // @f4 0x141b00620  bscore/BSTObjectArena.h:105
 void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool release)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (release)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
+class BSCXAPOWrapper;
+template void BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x141b006a0  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_Reserve
+class BSCXAPOWrapper;
+template void* BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x141b00790  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTScatterTableDefaultKVStorage_BSTScatterTableScrapAllocator
+template bool BSTDefaultScrapScatterTable<unsigned int, float>::TableKernel::SetAt(BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<unsigned int, float>::TableEntry*);
 
 // @f4 0x141b00920  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_float_BSTScatterTableScrapAllocator_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_uint_float_BSTScatterTableScrapAllocator(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_float
+template bool BSTDefaultScrapScatterTable<unsigned int, float>::TableBase::SetAtImpl(const unsigned int&, const float&);
 
 // @f4 0x141b00b00  bscore/BSTObjectArena.h:555
-// Returns the current position as a (pointer, node) iterator: when the read and write positions meet it reports the
-// write position (moved to the next block when it has run past the current block's end), otherwise the read
-// position of the current node.
-
-struct BlockIterator
-{
-	BlockIterator(uint8_t* a_ptr, void* a_node) : ptr(a_ptr), node(a_node) {}
-
-	uint8_t* ptr;  // 00
-	void* node;    // 08
-};
-
-struct BlockQueue
-{
-	BlockIterator BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin() const;
-
-	uint8_t* WritePosition() const
-	{
-		uint8_t* position = pCurrAddPos;
-		if (pCurr) {
-			uint8_t** next = reinterpret_cast<uint8_t**>(pCurr + 0x100);
-			if (position >= reinterpret_cast<uint8_t*>(next) && *next)
-				position = *next;
-		}
-		return position;
-	}
-
-	uint64_t pScrapHeap;   // 00
-	void* pHead;       // 08
-	uint64_t ppTail;   // 10
-	uint8_t* pCurr;   // 18
-	uint64_t pAvail;   // 20
-	uint8_t* pCurrAddPos;   // 28
-	uint8_t* pCurrHeadPos;    // 30
-};
-
-BlockIterator BlockQueue::BSTObjectArena_BSCXAPOWrapper_BSTObjectArenaScrapAlloc_32_begin() const
-{
-	return pCurrHeadPos == pCurrAddPos ? BlockIterator(WritePosition(), 0) : BlockIterator(pHead ? pCurrHeadPos : 0, pHead);
-}
+class BSCXAPOWrapper;
+template BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSCXAPOWrapper*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x141b00b70  bscore/BSTObjectArena.h:555
 inline Cursor EmptyCursor(Container* container)

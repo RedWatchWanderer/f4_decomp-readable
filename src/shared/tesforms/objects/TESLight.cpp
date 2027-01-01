@@ -611,7 +611,6 @@ void TESObjectLIGH_Update_NiPointer();
 void TESObjectLIGH_Update_REFR_LIGHT(void)
 {
     TESObjectLIGH_Update_NiPointer();
-    return;
 }
 
 // @f4 0x140321b70  shared/tesforms/objects/TESLight.cpp:1305
@@ -806,7 +805,7 @@ void* FindOrCreateNodeByName(void* apModel, void* arName)
 
 // @f4 0x140322460  shared/tesforms/objects/TESLight.cpp:830
 namespace ns_TESLight_lambda_94a5d1d5_operator_call {
-struct SceneObject;
+struct NiNode;
 struct LoadedNode;
 struct ResourceName;
 struct LoadContext;
@@ -830,9 +829,9 @@ struct NodeVisitor
     ContextProvider* const* apModel;
 };
 
-LoadedNode* BSConnectPoint_FindOrCreateNode(SceneObject*, ResourceName*, const char*, LoadContext*, void*);
+LoadedNode* BSConnectPoint_FindOrCreateNode(NiNode*, ResourceName*, const char*, LoadContext*, void*);
 
-uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, SceneObject* apNode)
+uint32_t TESLight_lambda_94a5d1d5_operator_call(NodeVisitor* visitor, NiNode* apNode)
 {
     uint32_t result = 0;
     if (apNode)
@@ -1153,30 +1152,30 @@ uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* node = ap3D->IsNode();
         if (node)
         {
-            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
-            if (result == 2)
+            econtrol = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = node->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = node->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5
 
@@ -1234,21 +1233,21 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+struct BSLight {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    BSLight* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, BSLight* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    BSLight* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1314,8 +1313,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSLensFlare_RTTI_Type_Descriptor), 0);
     return callResult2;
 }
@@ -2194,7 +2192,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2203,15 +2201,15 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLig
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESLight);
 }
 
 // @f4 0x1429c4260  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESLight(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429c4270  bsresource/bsresourcestreamer.h:162
@@ -2219,8 +2217,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLi
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight
 
@@ -2229,8 +2227,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight
 
@@ -2238,8 +2236,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLig
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight);
 }
 
 // @f4 0x1429c42a0  bsresource/bsresourcestreamer.h:162
@@ -2247,8 +2245,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight
 
@@ -2257,8 +2255,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight
 
@@ -2267,8 +2265,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight
 
@@ -2611,10 +2609,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLight {
 extern float fHk2BSScaleSC_TESLight;
 extern float fBS2HkScaleSC_TESLight;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLight()
+void init_bhkConvert_fBS2HkScaleSC_TESLight()
 {
     fBS2HkScaleSC_TESLight = 1.0f / fHk2BSScaleSC_TESLight;
-    return 1.0f / fHk2BSScaleSC_TESLight;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLight
 
@@ -2672,7 +2669,7 @@ extern "C" float vBS2HkScaleSC_TESLight;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLight;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLight;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLight()
 {
     float v = fBS2HkScaleSC_TESLight;
@@ -2689,7 +2686,7 @@ extern "C" float vHk2BSScaleSC_TESLight;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLight;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLight;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLight()
 {
     float v = fHk2BSScaleSC_TESLight;
@@ -2702,7 +2699,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESLight()
 // @f4 0x142b64310
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2717,7 +2714,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b64370
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight()
 {
@@ -2726,7 +2723,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESLight()
 
 // @f4 0x142b64380
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLight()
 {
@@ -2735,7 +2732,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESLi
 
 // @f4 0x142b64390
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight()
 {
@@ -2743,7 +2740,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESLight
 
 // @f4 0x142b643a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight()
 {
@@ -2751,7 +2748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_TESLight()
 
 // @f4 0x142b643b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight()
 {
@@ -2760,7 +2757,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESLight()
 
 // @f4 0x142b643c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESLight()
 {
@@ -3153,7 +3150,7 @@ void DestroyINISetting_fQuadraticValue_bLightAttenuation()
 
 // @f4 0x142b645d0
 namespace ns_atexit_LightBoxLink_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LightBoxLink_DO'
 
 extern char LightBoxLink_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -3162,7 +3159,7 @@ void atexit_LightBoxLink_DO() { BGSDefaultObject_dtor(&LightBoxLink_DO); }
 }   // namespace ns_atexit_LightBoxLink_DO
 
 // @f4 0x142b645e0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LightEquipSlot'
 
 extern char LightEquipSlot;
 void BGSDefaultObject_dtor(void *object);

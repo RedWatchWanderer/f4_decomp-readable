@@ -475,15 +475,15 @@ class BSSteamSystemUtility;
 // index is available (index 0, the base game, always is) through Steam.
 bool BSSteamSystemUtility_DoGetAdditionalContentIsAvailable(const BSSteamSystemUtility* utility, uint32_t aDLCIndex)
 {
-    bool available = aDLCIndex == 0;
+    bool isAvailable = aDLCIndex == 0;
     ISteamApps* papps = SteamApps();
     if (papps && aDLCIndex) {
         uint32_t appID = 0;
         char szname[0x104];
         memset(szname, 0, sizeof(szname));
-        papps->BGetDLCDataByIndex(aDLCIndex, &appID, &available, szname, sizeof(szname));
+        papps->BGetDLCDataByIndex(aDLCIndex, &appID, &isAvailable, szname, sizeof(szname));
     }
-    return available;
+    return isAvailable;
 }
 }   // namespace ns_BSSteamSystemUtility_DoGetAdditionalContentIsAvailable
 

@@ -28,19 +28,18 @@
 extern float appTimer_fDelta;
 extern float appTimer_fRealTimeDelta;
 
-uint32_t ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
+void ImageSpaceModifierInstance_UpdateAge(ImageSpaceModifierInstance* self)
 {
-    const uint32_t value1 = self->uiFlags;
-    if (!((static_cast<uint8_t>((value1 >> 3)) & 1) == 0)) {
+    const uint32_t flags = self->uiFlags;
+    if ((static_cast<uint8_t>((flags >> 3)) & 1) != 0) {
         const float value2 = appTimer_fRealTimeDelta;
         const float value3 = self->fAge;
         self->fAge = (value2 + value3);
-        return (value1 >> 3);
+        return;
     }
     const float value2 = appTimer_fDelta;
     const float value3 = self->fAge;
     self->fAge = (value2 + value3);
-    return (value1 >> 3);
 }
 
 // @f4 0x140396340  shared/tesforms/world/ImageSpaceModifierInstance.cpp:46
@@ -49,14 +48,13 @@ extern uint64_t tes;
 
 void ImageSpaceModifierInstance_Stop(uint64_t apInstance)
 {
-    const uint64_t value1 = tes;
-    if ((value1 + 0xa0) == 0) {
+    if ((tes + 0xa0) == 0) {
         return;
     } else {
-        uint64_t loopValue1 = (value1 + 0xa0);
+        uint64_t loopValue1 = (tes + 0xa0);
         for (;;) {
             const uint64_t value161 = *reinterpret_cast<const uint64_t*>(loopValue1);
-            if (!(value161 != apInstance)) {
+            if (value161 == apInstance) {
                 *reinterpret_cast<uint32_t*>(value161 + 0x24) = (*reinterpret_cast<const uint32_t*>(value161 + 0x24) | 16);
             }
             const uint64_t value281 = *reinterpret_cast<const uint64_t*>(loopValue1 + 0x8);
@@ -274,14 +272,13 @@ struct Object6
 unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Object3* apArg2, float apArg3, float apArg4, Object6* apArg5)
 {
     unsigned char value9;
-    void* value3;
+    void* newLastTarget;
     Object5* value4;
     void* value;
-    void* value2;
+    void* oldLastTarget;
     void* result;
     Object4* value7;
-    void* value6;
-    void* result2;
+    void* oldTarget;
     if (apArg1->pImageSpaceMod == 0 || apArg1->pImageSpaceMod->Data_bAnimatable == 0)
     {
         if (!(apArg2 != 0 && apArg2->Data_bAnimatable != 0))
@@ -296,17 +293,17 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
     apArg1->fLastStrength = apArg1->fStrength;
     if ((void*)apArg1->spLastTarget != apArg1->spTarget)
     {
-        value3 = apArg1->spTarget;
+        newLastTarget = apArg1->spTarget;
         value4 = apArg1->spLastTarget;
         if (apArg1->spTarget != 0)
         {
             value = apArg1->spTarget;
-            value2 = apArg1->spLastTarget;
+            oldLastTarget = apArg1->spLastTarget;
             _InterlockedIncrement((long*)&apArg1->spTarget->m_uiRefCount);
-            value3 = value;
-            value4 = (Object5*)value2;
+            newLastTarget = value;
+            value4 = (Object5*)oldLastTarget;
         }
-        apArg1->spLastTarget = (Object5*)value3;
+        apArg1->spLastTarget = (Object5*)newLastTarget;
         if (value4 != 0)
         {
             long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
@@ -317,7 +314,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
         }
     }
     apArg1->fTransitionTime = apArg3;
-    (*(float*)&apArg1->fStrength) = apArg4;
+    (*&apArg1->fStrength) = apArg4;
     apArg1->fAge = 0;
     (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
     if ((void*)apArg1->spTarget != apArg5)
@@ -325,16 +322,16 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
         value7 = apArg1->spTarget;
         if (apArg5 != 0)
         {
-            value6 = apArg1->spTarget;
+            oldTarget = apArg1->spTarget;
             _InterlockedIncrement((long*)&apArg5->m_uiRefCount);
-            value7 = (Object4*)value6;
+            value7 = (Object4*)oldTarget;
         }
         apArg1->spTarget = (Object4*)apArg5;
         if (value7 != 0)
         {
             if (_InterlockedDecrement((long*)&value7->m_uiRefCount) == 0)
             {
-                result2 = value7->DeleteThis();
+                value7->DeleteThis();
             }
         }
     }
@@ -657,7 +654,6 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(__int64, __int64, 
 __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afFadeDuration, __int64 unused)
 {
     __int64 ptr2;
-    __int64 ptr3;
     BSSpinLock_Lock((__int64)CrossFadeLock, 0);
     __int64 ptr = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
     if (ptr != 0) {
@@ -666,25 +662,24 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
         BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove(tes + 160, (__int64)&ptr2, 0, 0);
         if (ptr2 != 0) {
             if (_InterlockedDecrement((long*)(ptr + 8)) == 0) {
-                ptr3 = ptr2;
-                *(__int64*)ptr3;
-                ((NiRefObject*)ptr3)->DeleteThis();
+                *(__int64*)ptr2;
+                ((NiRefObject*)ptr2)->DeleteThis();
             }
         }
     }
-    __int64 ptr4 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
-    if (ptr4 != 0) {
-        ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = ptr4;
-        *(int*)(ptr4 + 0x24) &= -3;
+    __int64 oldCurrentCrossFadeInstance = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
+    if (oldCurrentCrossFadeInstance != 0) {
+        ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = oldCurrentCrossFadeInstance;
+        *(int*)(oldCurrentCrossFadeInstance + 0x24) &= -3;
         *(int*)(ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance + 0x24) |= 4;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = 0;
     }
-    __int64 ptr5 = ImageSpaceModifierInstanceForm_Trigger(apMod, (float)0, 0);
-    __int64 result = ptr5;
-    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = ptr5;
-    if (ptr5 != 0) {
-        *(int*)(ptr5 + 0x24) |= 2;
+    __int64 newCurrentCrossFadeInstance = ImageSpaceModifierInstanceForm_Trigger(apMod, (float)0, 0);
+    __int64 result = newCurrentCrossFadeInstance;
+    ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = newCurrentCrossFadeInstance;
+    if (newCurrentCrossFadeInstance != 0) {
+        *(int*)(newCurrentCrossFadeInstance + 0x24) |= 2;
         result = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
         *(float*)ImageSpaceModifierInstanceForm_fCrossFadeDuration = afFadeDuration;
     } else {
@@ -692,7 +687,7 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
     }
     unsigned int value2 = *(int*)CrossFadeLock_uiLockCount;
     ImageSpaceModifierInstanceForm_fCrossFadeAge = 0;
-    if (value2 + -1 == 0) {
+    if (value2 - 1 == 0) {
         *(int*)CrossFadeLock = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)(__int64)CrossFadeLock_uiLockCount, (long)0, (long)(int)value2);
@@ -730,31 +725,28 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
     uint64_t h10;
     uint64_t v0;
     uint64_t v1;
-    uint64_t t0;
     int32_t interlockedDecrement;
-    uint64_t t2;
     uint64_t t3;
-    uint32_t t4;
     BSSpinLock_Lock(CrossFadeLock, 0);
-    t0 = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
+    uint64_t t0 = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
     ImageSpaceModifierInstanceForm_fCrossFadeDuration = afDuration;
     ImageSpaceModifierInstanceForm_fCrossFadeAge = 0.0f;
-    if ((t0 != (uint64_t)0)) {
+    if (t0 != (uint64_t)0) {
         h10 = t0;
         _InterlockedIncrement(&((ImageSpaceModifierInstanceForm*)t0)->m_uiRefCount);
         BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove((tes + (uint64_t)0xa0), (uint8_t*)&h10, 0, 0);
-        if ((h10 != (uint64_t)0)) {
+        if (h10 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement(&((ImageSpaceModifierInstanceForm*)t0)->m_uiRefCount);
-            if ((interlockedDecrement == 0)) {
-                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)h10) + 0x8))(h10);
+            if (interlockedDecrement == 0) {
+                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)h10) + 0x8))(h10);
             }
         }
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
-    t2 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
-    if ((t2 != (uint64_t)0)) {
+    uint64_t t2 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
+    if (t2 != (uint64_t)0) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = t2;
         ((ImageSpaceModifierInstanceForm*)t2)->uiFlags = (((ImageSpaceModifierInstanceForm*)t2)->uiFlags & 0xfffffffdu);
         t3 = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
@@ -764,9 +756,9 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = (uint64_t)0;
         v1 = (uint64_t)0;
     }
-    t4 = *(uint32_t*)CrossFadeLock_uiLockCount;
+    uint32_t t4 = *(uint32_t*)CrossFadeLock_uiLockCount;
     ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance = (uint64_t)0;
-    if (((t4 + 0xffffffffu) == 0)) {
+    if ((t4 + 0xffffffffu) == 0) {
         *(uint32_t*)CrossFadeLock = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)CrossFadeLock_uiLockCount, 0, (int32_t)t4);
@@ -1204,9 +1196,9 @@ struct ImageSpaceModifierInstanceRB {
     float x58;              // +0x58
 };
 
-int ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
+void ImageSpaceModifierInstanceRB_PrintInfo(ImageSpaceModifierInstanceRB* info, char* apBuffer)
 {
-    return FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
+    FormatTextBuffer(apBuffer, 0x800, "  RB  Rampup: %f  Start: %f  Rampdown: %f  DownStart: %f  Str: %f", info->x4c, info->x50, info->x54, info->x58, info->fStrength);
 }
 }   // namespace ns_ImageSpaceModifierInstanceRB_PrintInfo
 
@@ -1435,18 +1427,18 @@ uint64_t ImageSpaceModifierInstance_dtor(ImageSpaceModifierInstance* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(ImageSpaceModifierInstance_vftable);
     NiAVObject* value231 = self->spTarget.m_pObject;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         self->spTarget.m_pObject = nullptr;
         const uint32_t atomicValue401 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value231)->value));
-        if (!(atomicValue401 != 0)) {
+        if (atomicValue401 == 0) {
             const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value231);
             reinterpret_cast<NiRefObject*>(value231)->DeleteThis();
         }
     }
     NiAVObject* value521 = self->spTarget.m_pObject;
-    if (!(value521 == 0)) {
+    if (value521 != 0) {
         const uint32_t atomicValue611 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value521)->value));
-        if (!(atomicValue611 != 0)) {
+        if (atomicValue611 == 0) {
             const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value521);
             reinterpret_cast<DispatchInterface_46*>(value521)->DeleteThis();
         }
@@ -1811,16 +1803,16 @@ void BSSimpleList<T>::Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<
 		return;
 
 	BSSimpleList<T>* pPrev = this;
-	BSSimpleList<T>* pNode = this;
-	for (; pNode; pPrev = pNode, pNode = pNode->m_pkNext)
+	BSSimpleList<T>* pkFirst = this;
+	for (; pkFirst; pPrev = pkFirst, pkFirst = pkFirst->m_pkNext)
 	{
-		if (pNode->m_item == item)
+		if (pkFirst->m_item == item)
 			break;
 	}
-	if (!pNode)
+	if (!pkFirst)
 		return;
 
-	if (pNode == this)
+	if (pkFirst == this)
 	{
 		BSSimpleList<T>* pNext = this->m_pkNext;
 		if (pNext)
@@ -1840,12 +1832,12 @@ void BSSimpleList<T>::Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<
 	}
 	else
 	{
-		pPrev->m_pkNext = pNode->m_pkNext;
-		pNode->m_pkNext = 0;
+		pPrev->m_pkNext = pkFirst->m_pkNext;
+		pkFirst->m_pkNext = 0;
 		if (apDeallocateFn)
-			apDeallocateFn(pNode, apArg);
+			apDeallocateFn(pkFirst, apArg);
 		else
-			delete pNode;
+			delete pkFirst;
 	}
 }
 

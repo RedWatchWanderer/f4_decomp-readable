@@ -175,13 +175,13 @@ inline void* HeapAllocate(size_t a_size)
 
 FanFgResidualS* std_Allocate_FanFgResidualS(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(FanFgResidualS) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(FanFgResidualS))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<FanFgResidualS*>(block);
+    return static_cast<FanFgResidualS*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_FanFgResidualS
 
@@ -196,9 +196,9 @@ uint16_t* std_Move_short_short_FanFgFile(uint16_t* sourceBegin, uint16_t* source
 // @f4 0x142932320  VC/xutility:2474
 uint16_t* std_Move_short_short_Scalar_ptr_iterator_tag(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
-    size_t count = sourceEnd - sourceBegin;
-    memmove(destination, sourceBegin, count * sizeof(uint16_t));
-    return destination + count;
+    size_t _Count = sourceEnd - sourceBegin;
+    memmove(destination, sourceBegin, _Count * sizeof(uint16_t));
+    return destination + _Count;
 }
 
 // @f4 0x142932370  VC/xutility:2464
@@ -294,8 +294,8 @@ void std_Uninit_def_fill_n_FanFgResidualS(FanFgResidualS* _First, unsigned __int
 
 // @f4 0x142932640  VC/xmemory:458
 char* std_Uninit_move_unsigned_char_unsigned_char_unsigned_char(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+    size_t _Count = end - begin;
+    return (char*)memmove(destination, begin, _Count) + _Count;
 }
 
 // @f4 0x142932670  VC/xmemory:458
@@ -303,10 +303,10 @@ extern void* (*imp_memmove)(void*, const void*, size_t);
 
 uint16_t* std_Uninit_move_short_short_short(uint16_t* sourceBegin, uint16_t* sourceEnd, uint16_t* destination)
 {
-    size_t count = sourceEnd - sourceBegin;
-    size_t byteCount = count + count;
+    size_t _Count = sourceEnd - sourceBegin;
+    size_t byteCount = _Count + _Count;
     uint16_t* result = (uint16_t*)imp_memmove(destination, sourceBegin, byteCount);
-    return result + count;
+    return result + _Count;
 }
 
 // @f4 0x142932760  VC/xmemory:668
@@ -410,12 +410,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -432,7 +431,6 @@ public:
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932a70
@@ -484,12 +482,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -501,7 +498,6 @@ public:
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932ad0
@@ -553,12 +549,11 @@ inline void FanFgResidualS::EhVecCopy(unsigned char* dst, const unsigned char* s
         const_cast<unsigned char*>(src),
         0x20,
         4,
-        reinterpret_cast<EhVecCopyCtor>(&FR2MatrixVTC_float_ctor_BSFaceGenUtils),
-        reinterpret_cast<EhVecDtor>(&FR2MatrixVTC_float_dtor));
+        &FR2MatrixVTC_float_ctor_BSFaceGenUtils,
+        &FR2MatrixVTC_float_dtor);
 }
 
 namespace std {
-
 template <class T>
 class allocator
 {
@@ -575,7 +570,6 @@ struct allocator_traits
         ::new (_Ptr) _Ty(static_cast<_TArg&&>(_V0));
     }
 };
-
 }
 
 // src: PC_PDB_2019 0x142932b30
@@ -729,17 +723,17 @@ uint64_t std_Fill_n_uchar(uint64_t _Dest, uint64_t _Count, uint64_t _Val)
 // @f4 0x1429332c0  VC/vector:1484
 size_t std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Grow_to(const uint8_t* const* vec, size_t count)
 {
-    size_t cap = static_cast<size_t>((vec[2] - vec[0]) / 136);
+    size_t _Capacity = static_cast<size_t>((vec[2] - vec[0]) / 136);
     const size_t maxSize = 0x1e1e1e1e1e1e1e1ULL;
-    if (maxSize - cap / 2 < cap) {
-        cap = 0;
+    if (maxSize - _Capacity / 2 < _Capacity) {
+        _Capacity = 0;
     } else {
-        cap += cap / 2;
+        _Capacity += _Capacity / 2;
     }
-    if (cap < count) {
-        cap = count;
+    if (_Capacity < count) {
+        _Capacity = count;
     }
-    return cap;
+    return _Capacity;
 }
 
 // @f4 0x142933320  VC/vector:1495
@@ -940,12 +934,20 @@ struct Object
 	unsigned __int64 _Myend;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+
 void std_vector_short_std_allocator_short_Tidy(Object* apThis)
 {
-	unsigned __int64 v0 = apThis->_Myfirst;
-	if (v0)
+	unsigned __int64 oldMyfirst = apThis->_Myfirst;
+	if (oldMyfirst)
 	{
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldMyfirst, false);
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
@@ -1123,7 +1125,7 @@ short* std_allocator_short_allocate(void*, unsigned __int64 _Count)
 {
 	short* pResult = 0;
 	if (_Count != 0) {
-		if (_Count <= (unsigned __int64)(size_t(-1) / sizeof(short))) {
+		if (_Count <= (size_t(-1) / sizeof(short))) {
 			if (MemoryManager_Instance_uiinitFence != 2) {
 				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 			}
@@ -1303,9 +1305,9 @@ Iterator std_vector_FanFgResidualS::std_vector_FanFgResidualS_std_allocator_FanF
         return _First_arg;
     }
     if (_First_arg.position != _Last_arg.position) {
-        FanFgResidualS* newLast = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, _Mylast, _First_arg.position, _First_arg);
-        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, newLast, _Mylast);
-        _Mylast = newLast;
+        FanFgResidualS* _Ptr = std_Move_FanFgResidualS_FanFgResidualS(_Last_arg.position, _Mylast, _First_arg.position, _First_arg);
+        std_vector_FanFgResidualS_std_allocator_FanFgResidualS_Destroy(this, _Ptr, _Mylast);
+        _Mylast = _Ptr;
         return _First_arg;
     }
     return _First_arg;
@@ -1329,12 +1331,12 @@ struct CharVector
 void CharVector::std_vector_char_std_allocator_char_push_back_FanFgFile(const char& a_value)
 {
     if (&a_value < _Mylast && _Myfirst <= &a_value) {
-        size_t index = &a_value - _Myfirst;
+        size_t _Idx = &a_value - _Myfirst;
         if (_Mylast == _Myend) {
             std_vector_char_std_allocator_char_Reserve_BSFaceGenBinaryFile(1);
         }
         if (_Mylast) {
-            *_Mylast = _Myfirst[index];
+            *_Mylast = _Myfirst[_Idx];
         }
         ++_Mylast;
     } else {
@@ -1678,7 +1680,7 @@ void init_DEG_90_FanFgFile()
 }
 
 // @f4 0x142c0beb0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -1689,7 +1691,7 @@ void atexit_std_Error_objects_int_Generic_object_FanFgFile()
 }
 
 // @f4 0x142c0bec0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -1700,7 +1702,7 @@ void atexit_std_Error_objects_int_Iostream_object_FanFgFile()
 }
 
 // @f4 0x142c0bed0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

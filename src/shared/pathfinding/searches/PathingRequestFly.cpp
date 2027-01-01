@@ -85,7 +85,7 @@ PathingRequestFly* PathingRequestFly_ctor(PathingRequestFly* apThis)
 	apThis->u150 = 0;
 	apThis->fHeightOffsetMax = 0;
 	apThis->bUseHeightOffset = 0;
-	apThis->SearchParameters_uiFlags = apThis->SearchParameters_uiFlags | (BSPathingSearchParameters::MUST_QUEUE | BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY);
+	apThis->SearchParameters_uiFlags |= (BSPathingSearchParameters::MUST_QUEUE | BSPathingSearchParameters::PROCESS_SYNCHRONOUSLY);
 	return apThis;
 }
 }   // namespace ns_PathingRequestFly_ctor
@@ -177,7 +177,7 @@ void PathingRequestFly_CopyTo(const PathingRequestFly* apThis, Arg1* apDest)
 	apDest->hRef = apThis->hRef;
 	apDest->u148 = apThis->pIdle;
 	apDest->fIdleTargetSpeed = apThis->fIdleTargetSpeed;
-	apDest->u15c = (unsigned char)apThis->bUseHeightOffset;
+	apDest->u15c = apThis->bUseHeightOffset;
 	apDest->fHeightOffsetMin = apThis->fHeightOffsetMin;
 	apDest->fHeightOffsetMax = apThis->fHeightOffsetMax;
 	BSPathingRequest_CopyTo();
@@ -519,9 +519,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFly(Factory* 
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_PathingRequestFly;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -659,7 +658,7 @@ Result1* BSTDerivedCreator_PathingRequestFly_BSPathingRequest_Create()
 	r1->u150 = 0;
 	r1->u158 = 0;
 	r1->u15c = 0;
-	r1->SearchParameters_uiFlags = r1->SearchParameters_uiFlags | 0x240;
+	r1->SearchParameters_uiFlags |= 0x240;
 	return r1;
 	}
 	return r1;
@@ -695,7 +694,7 @@ namespace ns_PathingRequestFly_QRef {
     struct PathingRequestFly { char m_pad[1];
     PathingRequestFly* QRef();
 };
-PathingRequestFly* PathingRequestFly::QRef() { return (PathingRequestFly*)(this + 0x140); }
+PathingRequestFly* PathingRequestFly::QRef() { return this + 0x140; }
 }   // namespace ns_PathingRequestFly_QRef
 
 // @f4 0x140792fb0  bspathfinding/BSPathingRequest.h:122
@@ -792,7 +791,7 @@ void init_autoRegisterPathingRequestFly()
 // @f4 0x142bbe3b0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -807,7 +806,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bbe430
 namespace ns_atexit_autoRegisterPathingRequestFly {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterPathingRequestFly'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterPathingRequestFly;

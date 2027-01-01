@@ -224,9 +224,9 @@ struct BSPointerHandle_Actor {
     BSPointerHandle_Actor(const BSPointerHandle_Actor& other) : iBits(other.iBits) {}
 };
 
-class CommandSaveBuffer;
+class BGSSaveFormBuffer;
 bool BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(const BSPointerHandle_Actor& handle, NiPointer_Actor& reference) throw();  // looks the handle up
-void BGSSaveGameBuffer_SaveFormID_TESForm(CommandSaveBuffer* buffer, CommandedReference* reference, int unk) throw();      // writes a reference
+void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveFormBuffer* buffer, CommandedReference* reference, int unk) throw();      // writes a reference
 
 // src: RTTI (.?AVCommandEffect@@, an ActiveEffect); the commanded reference's handle at +0x98
 struct CommandEffect {
@@ -234,11 +234,11 @@ struct CommandEffect {
     BSPointerHandle_Actor hCommandedActor;  // 98
 };
 
-void ActiveEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* buffer);  // ActiveEffect's save
+void ActiveEffect_SaveGame(CommandEffect* effect, BGSSaveFormBuffer* buffer);  // ActiveEffect's save
 
 // src: RTTI (slot 11 of CommandEffect's vtable). Writes the commanded reference
 // (looked up from its handle), then saves the base effect.
-void CommandEffect_SaveGame(CommandEffect* effect, CommandSaveBuffer* apSaveGameBuffer)
+void CommandEffect_SaveGame(CommandEffect* effect, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     {
         NiPointer_Actor commanded;
@@ -319,13 +319,10 @@ void* Actor_InitCommandedActor(void*, void*, void*);
 
 void CommandEffect_FinishLoadGame(CommandEffect* apThis, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    void* spcommanded;
-    void* spcaster;
-    int tmp3;
-    spcommanded = 0;
+    void* spcommanded = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange(&apThis->m98, &spcommanded);
-    tmp3 = apThis->hCaster_iBits;
-    spcaster = 0;
+    int tmp3 = apThis->hCaster_iBits;
+    void* spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp3, &spcaster);
     void* value7 = spcommanded;
     Object2* value8 = (Object2*)spcaster;
@@ -642,7 +639,7 @@ void init_bhkConvert_vHk2BSScaleSC_CommandEffect()
 // @f4 0x142bd4ae0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -657,7 +654,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4b40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffect()
 {
@@ -666,7 +663,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CommandEffe
 
 // @f4 0x142bd4b50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect()
 {
@@ -674,7 +671,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffec
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CommandEffect
 
 // @f4 0x142bd4b60
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CommandEffect()
 {

@@ -136,11 +136,15 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-class BGSObjectTemplate
+namespace BGSMod {
+namespace Template {
+class Items
 {
 public:
     void BGSMod_Template_Items_Load(TESFile* file);                            // loads an object template chunk
 };
+}
+}
 
 extern __declspec(thread) uint32_t etMemContextS;  // memory context of this thread
 
@@ -222,7 +226,7 @@ public:
     virtual void SetFormID();
     virtual void GetObjectTypeName();
     virtual void QAvailableInGame();
-    virtual BGSObjectTemplate* GetObjectTemplate();
+    virtual BGSMod::Template::Items* GetObjectTemplate();
 
     void LoadForm(TESFile* file);                            // loads the record header
     void TESForm_SetInitialized(bool initialized);                         // sets the initialized flag (0x8)
@@ -444,7 +448,7 @@ bool BGSSoundOutput::Load(TESFile* apFile)
         case CHUNK_OBTE:
         case CHUNK_OBLT:
         case CHUNK_OBML: {
-            BGSObjectTemplate* ptemplate = GetObjectTemplate();
+            BGSMod::Template::Items* ptemplate = GetObjectTemplate();
             if (ptemplate)
                 ptemplate->BGSMod_Template_Items_Load(apFile);
             break;
@@ -512,24 +516,20 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSSoundOutput_ClearData(int64_t self)
 
 {
-  uint64_t *pAttenuation2;
-  uint64_t pSpeakerOutputArrays2;
-
   *(uint64_t *)(self + 0x40) = 0;
   ((fields::BGSSoundOutput *)self)->uiStaticAttenuation = 0;
-  pAttenuation2 = *(uint64_t * *)&((fields::BGSSoundOutput *)self)->pAttenuation;
-  if (pAttenuation2 != (uint64_t *)0x0) {
+  uint64_t *pAttenuation2 = *(uint64_t * *)&((fields::BGSSoundOutput *)self)->pAttenuation;
+  if (pAttenuation2 != nullptr) {
     (*reinterpret_cast<const StoredCallback1*>(*pAttenuation2))((uint64_t)(pAttenuation2), (uint64_t)(1));
   }
-  pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
+  uint64_t pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pAttenuation = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pSpeakerOutputArrays2),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),pSpeakerOutputArrays2,(uint64_t)(0));
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays = 0;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pEffectChain = 0;
-  return;
 }
 }   // namespace ns_BGSSoundOutput_ClearData
 
@@ -602,7 +602,7 @@ extern float fAbsoluteMaxDistC;
 float BGSSoundOutput_DynamicAttenuationCharacteristics_GetMaxDistance(uint64_t self)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x1f);
-    if (!(value1 != 0)) {
+    if (value1 == 0) {
         const float value2 = *reinterpret_cast<const float*>(self + 0x14);
         return value2;
     }
@@ -1043,10 +1043,10 @@ void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType*
 	arNewData->fFadeOutEnd = afMax;
 	arNewData->u0 = 0;
 	arNewData->ucFadeInCurveA = 0;
-	arNewData->ucFadeOutCurveA[1] = (unsigned char)((unsigned char)aucFadeOut2);
-	arNewData->ucFadeOutCurveA[0] = (unsigned char)aucFadeOut1;
-	arNewData->ucFadeOutCurveA[2] = (unsigned char)((unsigned char)aucFadeOut3);
-	arNewData->ucFadeOutCurveA[3] = (unsigned char)((unsigned char)aucFadeOut4);
+	arNewData->ucFadeOutCurveA[1] = aucFadeOut2;
+	arNewData->ucFadeOutCurveA[0] = aucFadeOut1;
+	arNewData->ucFadeOutCurveA[2] = aucFadeOut3;
+	arNewData->ucFadeOutCurveA[3] = aucFadeOut4;
 }
 }   // namespace ns_SetupFadeOutOnly
 
@@ -1091,10 +1091,9 @@ uint64_t TESFile_GetChunkData_uint(uint64_t, uint64_t, uint32_t);
 
 uint64_t TESFile_GetChunkFormID_BGSAudioEffectChain(uint64_t self, uint64_t arpFormPtr)
 {
-    uint32_t uiformID;
-    uiformID = 0;
+    uint32_t uiformID = 0;
     const uint64_t callResult1 = TESFile_GetChunkData_uint(self, reinterpret_cast<uintptr_t>(&uiformID), 4);
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint32_t value3 = uiformID;
         *reinterpret_cast<uint64_t*>(arpFormPtr) = static_cast<uint64_t>(value3);
         return callResult1;
@@ -1306,8 +1305,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_BGSAudioEffectChain_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSAudioEffectChain_RTTI_Type_Descriptor), 0);
     return callResult2;
 }

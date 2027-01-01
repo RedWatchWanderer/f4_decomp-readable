@@ -749,11 +749,11 @@ struct Crime_IsCrimeViolent_Object
 
 uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
 {
-    bool result = false;
+    bool bviolent = false;
     int32_t s = ecrime;
     if (s >= 3 && s <= 4)
-        result = true;
-    return result;
+        bviolent = true;
+    return bviolent;
 }
 
 // @f4 0x140f50dd0  game/ai/custompackages/AlarmPackage.cpp:380
@@ -980,13 +980,24 @@ namespace ns_AlarmPackage_Copy {
 typedef uint64_t vfunc_t(...);
 
 class AlarmPackage;
+class MemoryManager;
 class AlarmPackage {
 public:
     virtual void Copy(TESForm * apCopy);
 };
+class MemoryManager {
+    friend class AlarmPackage;
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+    void Deallocate(void *, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 
 extern uint8_t TESForm_RTTI_Type_Descriptor;
 extern uint8_t AlarmPackage_RTTI_Type_Descriptor;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSSimpleList_Crime_RemoveAll(uint8_t *, vfunc_t *, uint8_t *);
 
 int64_t RTDynamicCast(uint8_t *, uint64_t, uint8_t * *, uint8_t * *, uint32_t);
@@ -999,36 +1010,41 @@ void AlarmPackage::Copy(TESForm * apCopy)
     int64_t *v1;
     uint8_t *this_00;
     uint64_t v2;
-    int64_t v3;
     uint64_t *v4;
     uint64_t *v5;
 
     ((TESForm *)(self))->TESForm::Copy((TESForm *)(a1));
-    v3 = *(int64_t *)(self + 0xd0);
+    int64_t v3 = *(int64_t *)(self + 0xd0);
     while (v3 != 0) {
         v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 8);
         *(uint64_t *)(*(int64_t *)(self + 0xd0) + 8) = 0;
         this_00 = *(uint8_t **)(self + 0xd0);
-        if (this_00 != (uint8_t *)0x0) {
+        if (this_00 != nullptr) {
             BSSimpleList_Crime_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            MemoryManager::Instance().Deallocate((void *)(this_00), false);
+            if (MemoryManager_Instance_uiinitFence != 2) {
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+            }
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
         }
         *(int64_t *)(self + 0xd0) = v3;
     }
     *(uint64_t *)(self + 200) = 0;
     v3 = RTDynamicCast(a1,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&AlarmPackage_RTTI_Type_Descriptor),0);
     if (v3 != 0) {
-        for (v1 = (int64_t *)(v3 + 200); (v1 != (int64_t *)0x0 && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
+        for (v1 = (int64_t *)(v3 + 200); (v1 != nullptr && (v3 = *v1, v3 != 0)); v1 = (int64_t *)v1[1]) {
             if (*(int64_t *)(self + 200) != 0) {
-                v4 = (uint64_t *)(((uint8_t *)(MemoryManager::Instance().Allocate(0x10, 0, false))));
-                if (v4 != (uint64_t *)0x0) {
+                if (MemoryManager_Instance_uiinitFence != 2) {
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+                }
+                v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                if (v4 != nullptr) {
                     v2 = *(uint64_t *)(self + 200);
                     v4[1] = 0;
                     *v4 = v2;
                     v5 = v4;
                 }
                 else {
-                    v5 = (uint64_t *)0x0;
+                    v5 = nullptr;
                 }
                 v5[1] = *(uint64_t *)(self + 0xd0);
                 *(uint64_t **)(self + 0xd0) = v5;
@@ -1037,7 +1053,6 @@ void AlarmPackage::Copy(TESForm * apCopy)
             *(int64_t *)(self + 200) = v3;
         }
     }
-    return;
 }
 }   // namespace ns_AlarmPackage_Copy
 
@@ -1072,7 +1087,7 @@ void AlarmPackage::AddCrime(unsigned __int64 apcrime)
 	{
 	unsigned __int64 uc82 = Crimes_m_item;
 	r1->u8 = 0;
-	r1->u0 = (unsigned __int64)uc82;
+	r1->u0 = uc82;
 	v1 = r1;
 	}
 	else
@@ -1339,7 +1354,6 @@ void TESForm_InitLoadGame();
 void AlarmPackage_InitLoadGame(void)
 {
     TESForm_InitLoadGame();
-    return;
 }
 
 // @f4 0x140f516e0  game/ai/AIProcess.h:1380

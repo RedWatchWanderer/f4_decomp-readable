@@ -62,14 +62,14 @@ bool HolderStub::NightEyeEffect_lambda_3763db3e_operator_call(layout::HandleList
 // @f4 0x140c76df0  game/magic/NightEyeEffect.cpp:40
 namespace ns_NightEyeEffect_ctor {
 // Base constructor of the object.
-void ValueModifierEffect_ctor(ConstructedObject* object);
+void ValueModifierEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char NightEyeEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
+ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(object);
+    ValueModifierEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &NightEyeEffect_vftable;
     return object;
 }
@@ -119,7 +119,6 @@ void ValueModifierEffect_Update();
 void NightEyeEffect_Update(void)
 {
     ValueModifierEffect_Update();
-    return;
 }
 
 // @f4 0x140c76f00  game/magic/NightEyeEffect.cpp:46
@@ -162,11 +161,10 @@ void ValueModifierEffect_Finish();
 void NightEyeEffect_Finish(char* self)
 {
     ValueModifierEffect_Finish();
-    char* value2 = *reinterpret_cast<char**>((self + 0x58));
-    char* result4 = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(value2)->GetTargetStatsObject());
-    if (result4 != 0) {
-        char* value5 = *reinterpret_cast<char**>((self + 0x58));
-        reinterpret_cast<MagicTarget*>(value5)->GetTargetStatsObject();
+    char* target = *reinterpret_cast<char**>((self + 0x58));
+    char* targetStatsObject = reinterpret_cast<char*>(reinterpret_cast<MagicTarget*>(target)->GetTargetStatsObject());
+    if (targetStatsObject != 0) {
+        reinterpret_cast<MagicTarget*>(*reinterpret_cast<char**>((self + 0x58)))->GetTargetStatsObject();
     }
 }
 
@@ -361,7 +359,7 @@ void init_nighteyeRegistrar()
 // @f4 0x142bd58d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -376,7 +374,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd5930
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEffect()
 {
@@ -385,7 +383,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_NightEyeEff
 
 // @f4 0x142bd5940
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_NightEyeEffect()
 {

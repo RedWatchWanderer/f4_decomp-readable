@@ -153,19 +153,16 @@ extern void BSFixedString_dtor(uint64_t);
 
 void CombatBehaviorSequence_LoadGame(CombatBehaviorSequence* self,uint64_t apLoadGameBuffer)
 {
-  uint64_t value1;
-  uint32_t childIndex;
   uint8_t buffer8 [8];
 
-  value1 = *(uint64_t *)
+  uint64_t value1 = *(uint64_t *)
            (*(int64_t *)
              &CombatBehaviorController_pCurrentThread + 0x138);
   BSFixedString_ctor((uint64_t)(buffer8));
-  BGSLoadGameBuffer_LoadStringA_BSFixedString((uint64_t)(apLoadGameBuffer), (uint64_t)(buffer8));
-  childIndex = CombatBehaviorTreeNode_FindChildIndex((uint64_t)(value1), (uint64_t)(buffer8));
+  BGSLoadGameBuffer_LoadStringA_BSFixedString(apLoadGameBuffer, (uint64_t)(buffer8));
+  uint32_t childIndex = CombatBehaviorTreeNode_FindChildIndex(value1, (uint64_t)(buffer8));
   self->uiCurrentChild = childIndex;
   BSFixedString_dtor((uint64_t)(buffer8));
-  return;
 }
 }   // namespace ns_CombatBehaviorSequence_LoadGame
 
@@ -530,20 +527,20 @@ unsigned int ConditionalChildSelector::SelectChild(CombatBehaviorTreeNode const*
 }   // namespace ns_ConditionalChildSelector_SelectChild
 
 // @f4 0x1410c3fb0  game/ai/combat/CombatBehaviorFlowControl.cpp:336
-struct BehaviorNodeGroup;
+struct CombatBehaviorTreeNode;
 struct FixedString;
 
 const FixedString* CombatBehaviorTreeValueNode_unsigned_int_GetClassType();
-bool ChildSelectorBase_ValidateChildren(const BehaviorNodeGroup* group, const FixedString* nodeType);
+bool ChildSelectorBase_ValidateChildren(const CombatBehaviorTreeNode* group, const FixedString* nodeType);
 
-bool ConditionalChildSelector_Validate(const BehaviorNodeGroup* apNode)
+bool ConditionalChildSelector_Validate(const CombatBehaviorTreeNode* apNode)
 {
     return ChildSelectorBase_ValidateChildren(apNode, CombatBehaviorTreeValueNode_unsigned_int_GetClassType());
 }
 
 // @f4 0x1410c3fe0  game/ai/combat/CombatBehaviorFlowControl.cpp:345
 namespace ns_IndexChildSelector_SelectChild {
-// IndexChildSelector_SelectChild: calls virtual function 10 of the given object (this object is not used).
+// IndexChildSelector_SelectChild: calls GetValue of the given object (this object is not used).
 // src: reasoned (name unknown)
 class CombatBehaviorTreeNode {
 public:
@@ -786,36 +783,32 @@ inline uint32_t acc_8_1(uint8_t *r) { return *(uint32_t *)(r + 8); }
 
 void CombatBehaviorParallel_Enter(uint8_t *self)
 {
-    uint32_t *v1;
     uint64_t *v2;
-    int64_t v3;
     uint32_t addUninitialized;
-    uint8_t *v5;
-    uint32_t v6;
+    uint8_t *childThread;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
-    v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    v6 = *(int *)&((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iSize + *(int *)(v3 + 0x20);
+    int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
+    uint32_t v6 = *(int *)&((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iSize + *(int *)(v3 + 0x20);
     if (v6 > ((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize) {
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
+        BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s38.f0,((fields::CombatBehaviorParallel *)self)->ChildThreadArray_iAllocSize, v6,8);
     }
-    for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); v6 = v6 + 1) {
-        v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
+    for (v6 = 0; v6 < *(uint32_t *)(v3 + 0x20); ++v6) {
+        childThread = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(v6, false)));
         m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s38.f1 = self;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_1(self),8);
         m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
-            *v2 = (uint64_t)(v5);
+        if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
+            *v2 = (uint64_t)(childThread);
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
-    v1 = (uint32_t *)(v3 + 0x150);
-    *v1 = *v1 | 1;
-    return;
+    uint32_t *v1 = (uint32_t *)(v3 + 0x150);
+    *v1 |= 1;
 }
 }   // namespace ns_CombatBehaviorParallel_Enter
 
@@ -1135,33 +1128,30 @@ inline uint32_t acc_8_0(uint8_t *r) { return *(uint32_t *)(r + 8); }
 void CombatBehaviorSpawnParallel::Enter()
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t *v1;
     uint64_t *v2;
-    int64_t v3;
     uint32_t addUninitialized;
-    uint8_t *v5;
+    uint8_t *pchildThread;
     uint32_t i;
     uint32_t j;
     struct { uint8_t **f0; uint8_t *f1; } m_s38;
 
-    v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
-    for (j = 0; j < *(uint32_t *)(self + 0x20); j = j + 1) {
-        for (i = 0; i < *(uint32_t *)(v3 + 0x20); i = i + 1) {
-            v5 = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
+    int64_t v3 = *(int64_t *)(CombatBehaviorController_pCurrentThread + 0x138);
+    for (j = 0; j < *(uint32_t *)(self + 0x20); ++j) {
+        for (i = 0; i < *(uint32_t *)(v3 + 0x20); ++i) {
+            pchildThread = ((uint8_t *)(((CombatBehavior *)(self))->CreateChildThread(i, false)));
             m_s38.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
             m_s38.f1 = self;
-            addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s38.f0, acc_8_0((uint8_t *)(self)),8);
+            addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s38.f0, acc_8_0(self),8);
             m_s38.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-            if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != (uint64_t *)0x0)) {
-                *v2 = (uint64_t)(v5);
+            if ((addUninitialized != 0xffffffff) && (v2 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v2 != nullptr)) {
+                *v2 = (uint64_t)(pchildThread);
             }
         }
     }
     v3 = CombatBehaviorController_pCurrentThread;
     CombatBehaviorController_AddThreads(*(uint8_t **)(v3 + 0x158), self);
-    v1 = (uint32_t *)(v3 + 0x150);
-    *v1 = *v1 | 1;
-    return;
+    uint32_t *v1 = (uint32_t *)(v3 + 0x150);
+    *v1 |= 1;
 }
 }   // namespace ns_CombatBehaviorSpawnParallel_Enter
 
@@ -1228,8 +1218,7 @@ extern float AITimer_fTimer;
 CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(CombatBehaviorDynamicConditionalNode* apThis, float afInterval)
 {
 	apThis->pChildThread = 0;
-	float v0 = AITimer_fTimer;
-	apThis->UpdateTimer_fStartTime = v0;
+	apThis->UpdateTimer_fStartTime = AITimer_fTimer;
 	apThis->UpdateTimer_fTargetTime = afInterval;
 	return apThis;
 }
@@ -1459,8 +1448,11 @@ struct Type
 	unsigned __int64 u158;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) Type* CombatBehaviorController_pCurrentThread;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 void AITimer_LoadGame(void*);
+void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, Type*);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
@@ -1469,9 +1461,12 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 {
 	AITimer_LoadGame(&UpdateTimer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
-	unsigned __int64 v1;
-	v1 = r2;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+	unsigned __int64 v1 = r2;
 	if (r2)
 	{
 	unsigned __int64 r3 = CombatBehaviorThread_ctor(r2, pcurrentThread->u158, pcurrentThread);
@@ -1508,7 +1503,7 @@ bool check_v48(CombatBehaviorTreeNode* apNode) {
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_Validate
 
 // @f4 0x1410c4f10  game/ai/combat/CombatBehaviorFlowControl.cpp:745
-struct SaveBuffer
+struct BGSSaveFormBuffer
 {
     void* unk00;
     uint8_t* Buffer;
@@ -1530,14 +1525,14 @@ struct SaveBuffer
 
 struct SavedState
 {
-    void AITimer_SaveGame(SaveBuffer* buffer);
+    void AITimer_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedBase
 {
     uint32_t unk00;
 
-    void CombatFlagsT_int_SaveGame(SaveBuffer* buffer);
+    void CombatFlagsT_int_SaveGame(BGSSaveFormBuffer* buffer);
 };
 
 struct SavedValue : SavedBase
@@ -1545,10 +1540,10 @@ struct SavedValue : SavedBase
     float fRepeatTime;
     SavedState unk08;
 
-    void CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer);
+    void CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer);
 };
 
-void SavedValue::CombatBehaviorRepeat_SaveGame(SaveBuffer* apSaveGameBuffer)
+void SavedValue::CombatBehaviorRepeat_SaveGame(BGSSaveFormBuffer* apSaveGameBuffer)
 {
     CombatFlagsT_int_SaveGame(apSaveGameBuffer);
     apSaveGameBuffer->WriteValue(fRepeatTime);
@@ -1599,7 +1594,7 @@ struct SubObject {
     SubVTable* m_pVTable;   // +0x00
 };
 
-// The holder.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatBehaviorThread {
     uint8_t m_pad000[0x138];
     SubObject* pCurrentNode;   // +0x138
@@ -1698,7 +1693,6 @@ void AITimer_SaveGame();
 void CombatBehaviorIdle_SaveGame(void)
 {
     AITimer_SaveGame();
-    return;
 }
 }   // namespace ns_CombatBehaviorIdle_SaveGame
 
@@ -1709,7 +1703,6 @@ void AITimer_LoadGame();
 void CombatBehaviorIdle_LoadGame(void)
 {
     AITimer_LoadGame();
-    return;
 }
 }   // namespace ns_CombatBehaviorIdle_LoadGame
 
@@ -1720,11 +1713,9 @@ extern __declspec(thread) int64_t CombatBehaviorController_pCurrentThread;
 void CombatBehaviorPause_Enter(void)
 
 {
-  uint32_t *destination1;
-  destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
+  uint32_t *destination1 = (uint32_t *)(CombatBehaviorController_pCurrentThread
                    + 0x150);
-  *destination1 = *destination1 | 1;
-  return;
+  *destination1 |= 1;
 }
 }   // namespace ns_CombatBehaviorPause_Enter
 
@@ -1846,13 +1837,13 @@ unsigned int BSTArray_Add_BSTTuple_uint_float(Object* apThis, unsigned int auiAr
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 8);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f4 = afArg2;
-	v1->u0 = (unsigned int)auiArg1;
+	v1->u0 = auiArg1;
 	}
 	}
 	return iindex;
@@ -2044,7 +2035,7 @@ extern float DEG_1_CombatBehaviorFlowControl;
 extern float fSmallAngleSpeedS_CombatBehaviorFlowControl;
 
 // Copies one float setting into its dependent global
-// src: reasoned name (static initializer)
+// Original: dynamic initializer for 'Movement::Constants::fSmallAngleSpeedS'. src: reasoned name (static initializer)
 void init_Movement_Constants_fSmallAngleSpeedS_CombatBehaviorFlowControl()
 {
     fSmallAngleSpeedS_CombatBehaviorFlowControl = DEG_1_CombatBehaviorFlowControl;
@@ -2118,7 +2109,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 
 // @f4 0x142beb430
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehaviorFlowControl()
 {
@@ -2127,7 +2118,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatBehav
 
 // @f4 0x142beb440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehaviorFlowControl()
 {
@@ -2136,7 +2127,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatBehavi
 
 // @f4 0x142beb450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatBehaviorFlowControl()
 {

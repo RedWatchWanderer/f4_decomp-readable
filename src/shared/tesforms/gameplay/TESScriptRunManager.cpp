@@ -535,8 +535,7 @@ bool ScriptRunner::EndianNextLine(Script* apScript, SCRIPT_OUTPUT& aeNextExp, un
     if (aeNextExp == FLOW_REFERENCE_FUNCTION) {
         unsigned int uiRefIndex = *(const int16_t*)(apScript->m_data + auiDataOffset);
         auiDataOffset += 2;
-        SCRIPT_REFERENCED_OBJECT* pScriptRefObj;
-        pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
+        SCRIPT_REFERENCED_OBJECT* pScriptRefObj = Script_GetReferencedObject(apScript, uiRefIndex, m_currentVars);
         if (pScriptRefObj != 0)
             if (pScriptRefObj->pForm != 0)
                 *appRefObject = dynamic_cast<TESObjectREFR*>(pScriptRefObj->pForm);
@@ -602,12 +601,20 @@ struct ScriptRunManager
 	unsigned __int64 pCurrentRunner;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void*, void*);
+
 void ScriptRunManager_dtor(ScriptRunManager* apThis)
 {
-	unsigned __int64 v0 = apThis->m_pScriptRunner;
-	if (v0)
+	unsigned __int64 oldScriptRunner = apThis->m_pScriptRunner;
+	if (oldScriptRunner)
 	{
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldScriptRunner, false);
 	apThis->m_pScriptRunner = 0;
 	apThis->pCurrentRunner = 0;
 	return;
@@ -628,7 +635,7 @@ void* ScriptRunManager_Instance()
 {
     if ((S20_TESScriptRunManager & 1) == 0)
     {
-        S20_TESScriptRunManager = S20_TESScriptRunManager | 1;
+        S20_TESScriptRunManager |= 1;
         instance_TESScriptRunManager = 0;
         instance_pCurrentRunner = 0;
         atexit_atonexit(atexit_ScriptRunManager_Instance_instance);
@@ -695,13 +702,13 @@ bool ScriptRunManager::Run(Script *apScript, TESObjectREFR *apOwnerObject,
                                     abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = 0;
   } else {
-    ScriptRunner *next = new ScriptRunner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
     ScriptRunner *poldcurrent = pCurrentRunner;
-    pCurrentRunner = next;
-    bStopObjectScriptExecution = next->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
+    pCurrentRunner = pTempScriptRunner;
+    bStopObjectScriptExecution = pTempScriptRunner->Run(apScript, apOwnerObject, apOwnerVars, apOwnerContainer, abIsPartialScript,
                                  abScriptEffectStart, abScriptEffectFinish, afSecondsElapsed);
     pCurrentRunner = poldcurrent;
-    delete next;
+    delete pTempScriptRunner;
   }
   _InterlockedDecrement(&irunningscripts);
   return bStopObjectScriptExecution;
@@ -759,9 +766,9 @@ bool ScriptRunManager::InitActionList(Script *apScript,
   if (!m_pScriptRunner)
     m_pScriptRunner = new ScriptRunner;
   if (m_pScriptRunner->runningScript) {
-    ScriptRunner *runner = new ScriptRunner;
-    runner->InitActionList(apScript, apOwnerObject, apOwnerVars);
-    delete runner;
+    ScriptRunner *pTempScriptRunner = new ScriptRunner;
+    pTempScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
+    delete pTempScriptRunner;
   } else {
     m_pScriptRunner->InitActionList(apScript, apOwnerObject, apOwnerVars);
   }
@@ -816,9 +823,9 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
     }
     ScriptRunner* runner = *runnerPtr;
     if (runner->m_scriptRunning) {
-        ScriptRunner* tmp = new ScriptRunner();
-        tmp->Endian(apScript);
-        delete tmp;
+        ScriptRunner* pTempScriptRunner = new ScriptRunner();
+        pTempScriptRunner->Endian(apScript);
+        delete pTempScriptRunner;
     } else {
         runner->Endian(apScript);
     }
@@ -827,7 +834,7 @@ void ScriptRunManager_Endian(ScriptRunner** runnerPtr, Script* apScript) {
 
 // @f4 0x140557b60  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -838,7 +845,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, Closable21e* apAlias)
+int TESScriptRunManager_lambda_5d2862b5_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -984,7 +991,7 @@ void* ScriptLocals_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x1429d2380  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1049,7 +1056,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESScriptRunManager()
 }
 
 // @f4 0x142b6cb70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRunManager()
 {
@@ -1057,7 +1064,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESScriptRu
 
 // @f4 0x142b6cb80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager()
 {
@@ -1065,7 +1072,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESSc
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESScriptRunManager
 
 // @f4 0x142b6cb90
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRunManager()
 {
@@ -1073,7 +1080,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESScriptRun
 
 // @f4 0x142b6cba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESScriptRunManager()
 {

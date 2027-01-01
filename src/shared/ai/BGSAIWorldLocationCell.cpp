@@ -579,7 +579,7 @@ BGSAIWorldLocationInteriorCell::~BGSAIWorldLocationInteriorCell()
 }   // namespace ns_BGSAIWorldLocationInteriorCell_dtor
 
 // @f4 0x1400079c0
-struct A04_79c0_S {
+struct BGSWorldLocation {
     float Point_x;
     float Point_y;
     float Point_z;
@@ -587,7 +587,7 @@ struct A04_79c0_S {
     uint64_t pSpace;
 };
 
-A04_79c0_S* BGSWorldLocation_operator_assign(A04_79c0_S* dst, A04_79c0_S* src)
+BGSWorldLocation* BGSWorldLocation_operator_assign(BGSWorldLocation* dst, BGSWorldLocation* src)
 {
     dst->Point_x = src->Point_x;
     dst->Point_y = src->Point_y;

@@ -165,14 +165,10 @@ void UISaveLoadStaticData_LoadGame(char* apLoadGameBuffer)
     if (apLoadGameBuffer != 0) {
         bmisc = 0x0;
         BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &bmisc, 1, 1);
-        uint8_t value2 = bmisc;
-        QuestMenuUtils_SetDisplayingMiscObjectives(value2);
-        char* value4 = BSTSingletonSDMBase_pinstanceS_HelpMessageManager;
-        HelpMessageManager_LoadGame(value4, apLoadGameBuffer);
-        char* value6 = BSTSingletonSDMBase_pinstanceS_FavoritesManager;
-        FavoritesManager_LoadGame(value6, apLoadGameBuffer);
-        char* value8 = BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
-        HolotapeDataManager_LoadGame(value8, apLoadGameBuffer);
+        QuestMenuUtils_SetDisplayingMiscObjectives(bmisc);
+        HelpMessageManager_LoadGame(BSTSingletonSDMBase_pinstanceS_HelpMessageManager, apLoadGameBuffer);
+        FavoritesManager_LoadGame(BSTSingletonSDMBase_pinstanceS_FavoritesManager, apLoadGameBuffer);
+        HolotapeDataManager_LoadGame(BSTSingletonSDMBase_pinstanceS_HolotapeDataManager, apLoadGameBuffer);
     }
 }
 }   // namespace ns_UISaveLoadStaticData_LoadGame
@@ -215,7 +211,7 @@ void UISaveLoadStaticData_FinishLoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x1412bdce0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -226,7 +222,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int UISaveLoadStaticData_lambda_f5313769_operator_call(void* self, Closable21e* apAlias)
+int UISaveLoadStaticData_lambda_f5313769_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -551,7 +547,7 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_UISaveLoadStaticData {
 extern float fHk2BSScaleSC_UISaveLoadStaticData;
 extern float fBS2HkScaleSC_UISaveLoadStaticData;
 
-// src: reasoned name; caches the reciprocal of a floating-point configuration value.
+// Original: dynamic initializer for 'bhkConvert::fBS2HkScaleSC'. src: reasoned name; caches the reciprocal of a floating-point configuration value.
 void InitializeReciprocalConfigurationValue()
 {
     fBS2HkScaleSC_UISaveLoadStaticData = 1.0f / fHk2BSScaleSC_UISaveLoadStaticData;

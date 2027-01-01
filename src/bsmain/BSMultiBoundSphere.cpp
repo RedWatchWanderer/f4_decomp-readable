@@ -135,7 +135,6 @@ void BSMultiBoundShape_LinkObject();
 void BSMultiBoundSphere_LinkObject(void)
 {
     BSMultiBoundShape_LinkObject();
-    return;
 }
 
 // @f4 0x141cc73c0  bsmain/BSMultiBoundSphere.cpp:98

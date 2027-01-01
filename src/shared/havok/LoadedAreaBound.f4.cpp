@@ -750,7 +750,7 @@ void LoadedAreaBound::WarpBody(hknpBodyId& arBodyId, hkArray<hknpBodyId, hkConta
             hkVector4f lo = constrainedSystemAabb.m_min;
             hkVector4f hi = constrainedSystemAabb.m_max;
             bool systemHasStaticObject = false;
-            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && systemHasStaticObject == false; ++i) {
+            for (hkInt32 i = 0; i < constrainedBodyIdA.getSize() && !systemHasStaticObject; ++i) {
                 hkAabb aabb;
                 pWorld->getBodyAabb(constrainedBodyIdA[i], aabb);
                 lo.m_quad = _mm_min_ps(lo.m_quad, aabb.m_min.m_quad);

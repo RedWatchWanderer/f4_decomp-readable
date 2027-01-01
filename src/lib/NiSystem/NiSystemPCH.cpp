@@ -139,7 +139,7 @@ extern float DEG_1_NiSystemPCH;   // live scale input
 extern float DEG_15_NiSystemPCH;   // cached output
 
 // RecomputeCachedScale — caches the product of a live engine float and a fixed factor.
-// src: reasoned name (multiplies two engine globals and stores the cached result).
+// Original: dynamic initializer for 'DEG_15'. src: reasoned name (multiplies two engine globals and stores the cached result).
 void RecomputeCachedScale() {
     DEG_15_NiSystemPCH = 15.0f * DEG_1_NiSystemPCH;
 }
@@ -255,7 +255,7 @@ void atexit_std_Error_objects_int_System_object()
 }
 
 // @f4 0x142bfdcf0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Generic_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Generic_object;
@@ -266,7 +266,7 @@ void atexit_std_Error_objects_int_Generic_object_NiSystemPCH()
 }
 
 // @f4 0x142bfdd00
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_Iostream_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_Iostream_object;
@@ -277,7 +277,7 @@ void atexit_std_Error_objects_int_Iostream_object_NiSystemPCH()
 }
 
 // @f4 0x142bfdd10
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'std::_Error_objects<int>::_System_object'
 
 extern char std_error_category_vftable;
 extern void* std_Error_objects_int_System_object;

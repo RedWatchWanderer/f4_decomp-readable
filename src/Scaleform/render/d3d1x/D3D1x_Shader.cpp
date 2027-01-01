@@ -458,15 +458,14 @@ int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_NodeRe
 // @f4 0x14233a630  Scaleform/kernel/sf_hash.h:700
 int64_t Scaleform_HashSetBase_findIndexCore_SourceFormatHash_ResultFormat_FixedSizeHash(int64_t *self,int *key,int64_t hashValue)
 {
-  int64_t *value1;
   int64_t value2 = hashValue;
 
-  value1 = (int64_t *)(hashValue * 0x38 + 0x10 + *self);
+  int64_t *value1 = (int64_t *)(hashValue * 0x38 + 0x10 + *self);
   if ((*value1 != -2) && (value1[1] == hashValue)) {
     while( true ) {
       if ((value1[1] == hashValue) &&
-         (((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
-          (key[1] == *(int *)((int64_t)value1 + 0x14))))) {
+         ((*key == (int)value1[2] && (*(int64_t *)(key + 2) == value1[3])) &&
+          (key[1] == *(int *)((int64_t)value1 + 0x14)))) {
         return value2;
       }
       value2 = *value1;
@@ -513,17 +512,12 @@ Block40_Scaleform_HashNode_ctor_D3D1x_Shader* Block40_Scaleform_HashNode_ctor_D3
 uint64_t Scaleform_HashNode_ctor_Render_SourceFormatHash_ResultFormat_FixedSizeHash_NodeRef(uint64_t self, uint64_t src)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    *reinterpret_cast<uint64_t*>(self) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value4;
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(value1);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(src + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value7;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value6 + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value6 + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value11;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(value6);
+    *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(value6 + 0x8);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(value6 + 0x10);
     return self;
 }
 
@@ -1077,17 +1071,14 @@ extern void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollec
 
 int64_t Scaleform_Render_PagedItemBuffer_AddItem(PagedItemBuffer* self)
 {
-  int *value1;
-  int64_t value2;
-
   Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection((uint64_t)(self), (uint64_t)(1));
-  value2 = reinterpret_cast<int64_t>(self->pLast) +
+  int64_t value2 = reinterpret_cast<int64_t>(self->pLast) +
            ((uint64_t)self->pLast->Count * 5 + 2) * 8;
   if (value2 != 0) {
     *(uint64_t *)(value2 + 0x20) = 0;
   }
-  value1 = (int *)(reinterpret_cast<int64_t>(self->pLast) + 8);
-  *value1 = *value1 + 1;
+  int *value1 = (int *)(reinterpret_cast<int64_t>(self->pLast) + 8);
+  ++*value1;
   return value2;
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_AddItem
@@ -1172,7 +1163,13 @@ struct ResetTarget {
 };
 
 // Owner of the reset target.  src: reasoned name
-struct ResetOwner;
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderInterface;
+}
+}
+}
 
 // Subsystem that holds the reset target.  src: reasoned name
 struct ResetSubsystem {
@@ -1181,7 +1178,10 @@ struct ResetSubsystem {
 };
 
 // Owner of the subsystem.  src: reasoned name
-struct ResetOwner {
+namespace Scaleform {
+namespace Render {
+namespace D3D1x {
+struct ShaderInterface {
     char pad000[0x1148];
     ResetSubsystem* pHal;
     char pad1150[0x28];
@@ -1189,9 +1189,12 @@ struct ResetOwner {
     void* pLastFS;   // +0x1180
     void* pLastDecl;   // +0x1188
 };
+}
+}
+}
 
 // Clears the target's virtual state and the owner's handles.  src: reasoned name
-void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(ResetOwner* self)
+void Scaleform_Render_D3D1x_ShaderInterface_BeginScene(Scaleform::Render::D3D1x::ShaderInterface* self)
 {
     ResetSubsystem* subsystem = *(ResetSubsystem**)((char*)self + 0x1148);
     ResetTarget* target = subsystem->pDeviceContext;
@@ -2419,18 +2422,22 @@ struct HashKey16
 };
 
 // 24-byte mapped value.
-struct HashValue24
+namespace Scaleform {
+namespace Render {
+struct ResultFormat
 {
     uint64_t single;
     uint64_t batch;
     uint64_t instanced;
 };
+}
+}
 
 // Key/value reference pair handed to the set.
 struct HashNodeRef
 {
     const HashKey16* pFirst;
-    const HashValue24* pSecond;
+    const Scaleform::Render::ResultFormat* pSecond;
 };
 
 // Open-addressing set of key/value nodes.
@@ -2446,11 +2453,11 @@ struct HashMap16
 {
     HashNodeSet nodes;
 
-    void Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const HashValue24& value);
+    void Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const Scaleform::Render::ResultFormat& value);
 };
 
 // Adds the pair or replaces the value stored for the key.
-void HashMap16::Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const HashValue24& value)
+void HashMap16::Scaleform_Hash_Set_SourceFormatHash(const HashKey16& key, const Scaleform::Render::ResultFormat& value)
 {
     HashNodeRef node = {&key, &value};
     nodes.Scaleform_HashSetBase_Set_SourceFormatHash(&nodes, node);
@@ -2586,7 +2593,6 @@ struct Scaleform_Render_D3D1x_ShaderInterface
 
 class Texture
 {
-
 public:
 	virtual void V0();
 	virtual void Initialize();
@@ -2616,7 +2622,7 @@ struct Type3_20
 
 void Scaleform_Render_D3D1x_ShaderInterface_SetTexture(Scaleform_Render_D3D1x_ShaderInterface* apThis, void*, unsigned int var, Texture* ptexture, unsigned __int64 fm, unsigned int index)
 {
-	ptexture->ApplyTexture(apThis->CurShaders_pFDesc->Uniforms->a0[(unsigned __int64)((unsigned int)var) * 5] + (unsigned int)index, fm);
+	ptexture->ApplyTexture(apThis->CurShaders_pFDesc->Uniforms->a0[(unsigned __int64)(var) * 5] + index, fm);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_ShaderInterface_SetTexture
 
@@ -2652,14 +2658,13 @@ public:
 
 void Scaleform_Render_D3D1x_VertexShader_Shutdown(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value1 == 0) {
+    const uint64_t oldProg = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (oldProg == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
+    reinterpret_cast<DispatchInterface_15*>(oldProg)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
-    return;
 }
 
 // @f4 0x14233c890  Scaleform/render/d3d1x/D3D1x_Shader.cpp:196
@@ -2762,32 +2767,31 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection(PagedItemBuffer* self, uint64_t count)
 {
-    Page* value1 = self->pLast;
-    if (!(value1 != 0)) {
+    Page* oldLast = self->pLast;
+    if (oldLast == 0) {
         const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
         const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value2)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pPages = reinterpret_cast<Page*>(callResult1);
         self->pLast = reinterpret_cast<Page*>(callResult1);
         *reinterpret_cast<uint64_t*>(callResult1) = static_cast<uint64_t>(0);
-        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint32_t*>(value8 + 0x8) = 0;
+        const uint64_t last = reinterpret_cast<uint64_t>(self->pLast);
+        *reinterpret_cast<uint32_t*>(last + 0x8) = 0;
         return;
     }
-    const uint32_t value2 = value1->Count;
+    const uint32_t value2 = oldLast->Count;
     if (!((value2 + static_cast<uint32_t>(count)) <= 8)) {
         const uint64_t value3 = Scaleform_Memory_pGlobalHeap;
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t callResult1 = reinterpret_cast<DispatchInterface_58*>(value3)->AllocAutoHeap(reinterpret_cast<uint64_t>(self), 0x150, 0);
         self->pLast = reinterpret_cast<Page*>(callResult1);
-        value1->pNext = reinterpret_cast<Page*>(callResult1);
-        const uint64_t value8 = reinterpret_cast<uint64_t>(self->pLast);
-        *reinterpret_cast<uint64_t*>(value8) = static_cast<uint64_t>(0);
+        oldLast->pNext = reinterpret_cast<Page*>(callResult1);
+        const uint64_t last = reinterpret_cast<uint64_t>(self->pLast);
+        *reinterpret_cast<uint64_t*>(last) = static_cast<uint64_t>(0);
         Page* value10 = self->pLast;
         value10->Count = 0;
         return;
     }
-    return;
 }
 }   // namespace ns_Scaleform_Render_PagedItemBuffer_ensureCountAvailable_MultiKeyCollection
 

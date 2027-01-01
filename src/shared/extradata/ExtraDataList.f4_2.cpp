@@ -351,23 +351,23 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
         return;
     }
     BSSimpleList<REF_ACTIVATE_DATA*>* pList = &pExtra->kChildren;
-    BSSimpleList<REF_ACTIVATE_DATA*>* pNode = pList;
+    BSSimpleList<REF_ACTIVATE_DATA*>* plist = pList;
     const ObjectRefHandle hRef = apRef->GetHandle();
-    for (; pNode; pNode = pNode->m_pkNext) {
-        if (!pNode->m_pkNext && !pNode->m_item) {
+    for (; plist; plist = plist->m_pkNext) {
+        if (!plist->m_pkNext && !plist->m_item) {
             break;
         }
-        REF_ACTIVATE_DATA* pdata = pNode->m_item;
+        REF_ACTIVATE_DATA* pdata = plist->m_item;
         if (pdata->hActivateRef == hRef) {
-            BSSimpleList<REF_ACTIVATE_DATA*>* pNext = pNode->m_pkNext;
+            BSSimpleList<REF_ACTIVATE_DATA*>* pNext = plist->m_pkNext;
             if (pNext) {
-                pNode->m_pkNext = pNext->m_pkNext;
-                pNode->m_item = pNext->m_item;
+                plist->m_pkNext = pNext->m_pkNext;
+                plist->m_item = pNext->m_item;
                 pNext->m_pkNext = nullptr;
                 BSSimpleList_REF_ACTIVATE_DATA_dtor(pNext);
                 MemoryManager::Instance().Deallocate(pNext, false);
             } else {
-                pNode->m_item = nullptr;
+                plist->m_item = nullptr;
             }
             FreeDefaultAlignedAllocation(pdata);
             break;

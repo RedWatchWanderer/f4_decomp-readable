@@ -613,13 +613,12 @@ void hknpActionManagerEx::onBodyDestroyed(hknpWorld* world, hknpBodyId bodyId)
 }   // namespace ns_hknpActionManagerEx_onBodyDestroyed
 
 // @f4 0x1414d5950  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:172
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: (anonymous namespace)::hknpActionManagerEx::onWorldDestroyed
 void hknpActionManagerEx_unsubscribeFromWorld();
 
 void hknpActionManagerEx_onWorldDestroyed(void)
 {
     hknpActionManagerEx_unsubscribeFromWorld();
-    return;
 }
 
 // @f4 0x1414d5960  Havok/physics/physics/extensions/actions/hknpActionManager.cpp:178
@@ -727,12 +726,10 @@ namespace hkAlgorithm
     template<typename T, typename L>
     void quickSortRecursive(T* pArr, int d, int h, L cmpLess)
     {
-        int i;
-        int j;
         T str;
     begin:
-        i = d;
-        j = h;
+        int i = d;
+        int j = h;
         str = pArr[(d + h) >> 1];
         do
         {
@@ -1557,7 +1554,7 @@ struct LocalHkRefPtr {
     hkReferencedObject* object;
 };
 
-// src: reasoned name (drops the reference and clears the pointer)
+// Original: hkRefPtr<hknpAction>::scalar deleting destructor. src: reasoned name (drops the reference and clears the pointer)
 LocalHkRefPtr& LocalHkRefPtr::Clear()
 {
     if (object)

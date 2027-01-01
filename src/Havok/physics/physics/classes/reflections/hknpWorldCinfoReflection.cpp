@@ -19,7 +19,6 @@ void hknpWorldCinfo_dtor();
 void cleanupLoadedObjecthknpWorldCinfo(void)
 {
     hknpWorldCinfo_dtor();
-    return;
 }
 
 // @f4 0x141e0a4c0  Havok/physics/physics/dynamics/world/hknpWorldCinfo.h:88

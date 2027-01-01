@@ -166,7 +166,7 @@ void* MovementHandlerAgentStandard_GetAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }
@@ -184,7 +184,7 @@ void* MovementHandlerAgentStandard_QClassAgentType()
 {
     if ((S7_MovementHandlerAgentStandard & 1) == 0)
     {
-        S7_MovementHandlerAgentStandard = S7_MovementHandlerAgentStandard | 1;
+        S7_MovementHandlerAgentStandard |= 1;
         BSFixedString_ctor_char(typeString_MovementHandlerAgentStandard, "Standard Handler Agent");
         atexit_atonexit(atexit_MovementHandlerAgentStandard_QClassAgentType_typeString);
     }
@@ -1515,7 +1515,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementHandlerAgentStandard()
 
 // @f4 0x142c03ce0
 namespace ns_atexit_autoRegisterMovementHandlerAgentStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterMovementHandlerAgentStandard'
 
 extern char IBSTCreator_MovementAgent_vftable;
 extern void* autoRegisterMovementHandlerAgentStandard;
@@ -1705,7 +1705,7 @@ void DestroyINISetting_fMaxAngleToCrossBlend_Pathfinding()
 
 // @f4 0x142c03e70
 namespace ns_atexit_MovementHandlerAgentStandard_QClassAgentType_typeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'MovementHandlerAgentStandard::QClassAgentType::typeString'
 
 extern char typeString_MovementHandlerAgentStandard;
 void BSFixedString_dtor(void *object);

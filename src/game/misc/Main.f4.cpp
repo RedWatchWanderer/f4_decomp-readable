@@ -1262,9 +1262,9 @@ struct ActorArena : BSTObjectArenaScrapAlloc {
     __forceinline Iterator begin() const {
         return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : 0, pHead);
     }
+    ~ActorArena();
 };
 
-extern void BSTObjectArena_dtor_BSPointerHandle_Actor(void *self);
 
 struct VegetationCollisionSlot {
     float fX;
@@ -1334,7 +1334,6 @@ void Main::OnIdle_UpdateVegetationCollisions() {
             slot.fHeight = -1.0f;
         }
     }
-    BSTObjectArena_dtor_BSPointerHandle_Actor(&actorsA);
 }
 }   // namespace ns_Main_OnIdle_UpdateVegetationCollisions
 

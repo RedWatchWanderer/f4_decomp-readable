@@ -53,7 +53,7 @@ void BSOrderedNode::CopyMembers(Arg1* apDest)
 	apDest->StaticBound_m_kCenter_z = StaticBound_m_kCenter_z;
 	apDest->f14c = f14c2;
 	unsigned char u1502 = bHasStaticBound;
-	apDest->bHasStaticBound = (unsigned char)u1502;
+	apDest->bHasStaticBound = u1502;
 }
 }   // namespace ns_BSOrderedNode_CopyMembers
 
@@ -63,7 +63,6 @@ void NiNode_LinkObject();
 void BSOrderedNode_LinkObject(void)
 {
     NiNode_LinkObject();
-    return;
 }
 
 // @f4 0x1428be800  bsshader/BSOrderedNode.cpp:171
@@ -345,13 +344,12 @@ void BSOrderedNode::UpdateOrderedBound()
 #pragma pop_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 
 // @f4 0x1428bede0  bsshader/BSOrderedNode.cpp:143
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSOrderedNode::Create
 void BSOrderedNode_CreateObject();
 
 void CreateNS_BSOrderedNode_Create(void)
 {
     BSOrderedNode_CreateObject();
-    return;
 }
 
 // @f4 0x1428bedf0

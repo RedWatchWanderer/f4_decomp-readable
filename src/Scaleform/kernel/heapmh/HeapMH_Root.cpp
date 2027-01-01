@@ -34,11 +34,11 @@ Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 }
 
 // @f4 0x14211e390  Scaleform/kernel/SF_Atomic.h:1101
-void Scaleform_Lock_ctor(void* apThis);
+void Scaleform_Lock_ctor(void* apThis, unsigned int);
 
-void* Scaleform_LockSafe_ctor(void* apThis)
+void* Scaleform_LockSafe_ctor(void* apThis, unsigned int spinCount)
 {
-	Scaleform_Lock_ctor(apThis);
+	Scaleform_Lock_ctor(apThis, spinCount);
 	return apThis;
 }
 
@@ -569,7 +569,9 @@ extern "C" void Scaleform_HeapMH_RootMH_FreeTables(RootMH* self)
 
 // @f4 0x14211e890  Scaleform/kernel/heapmh/HeapMH_Root.cpp:35
 // The regions of a page-sized block.
-struct PageLayout {
+namespace Scaleform {
+namespace HeapMH {
+struct MagicHeadersInfo {
     uint64_t Header1;
     uint64_t Header2;
     uint64_t BitSet;
@@ -578,9 +580,11 @@ struct PageLayout {
     uint64_t Bound;
     uint64_t unused;
 };
+}
+}
 
 // Splits the 4 KB region at base into an aligned page with head/tail guards and a header placement.
-void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, PageLayout* layout) {
+void Scaleform_HeapMH_GetMagicHeaders(uint64_t base, Scaleform::HeapMH::MagicHeadersInfo* layout) {
     uint64_t page = (base + 0xfff) & ~static_cast<uint64_t>(0xfff);
     uint64_t start = (base + 0xf) & ~static_cast<uint64_t>(0xf);
     uint64_t end = (base + 0x1000) & ~static_cast<uint64_t>(0xf);
@@ -688,11 +692,8 @@ void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_PushBack(Lis
 void Scaleform_List_Scaleform_HeapMH_PageMH_Scaleform_HeapMH_PageMH_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(p + 0x8)) = *reinterpret_cast<const uint64_t*>(p);
 }
 
 // @f4 0x14211e9c0  Scaleform/kernel/heapmh/HeapMH_Root.cpp:230

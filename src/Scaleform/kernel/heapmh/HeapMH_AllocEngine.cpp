@@ -472,20 +472,24 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_NodeMH(void* context, void* valu
 }
 
 // @f4 0x14211f230  Scaleform/kernel/heapmh/HeapMH_AllocEngine.cpp:270
-struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record
+namespace Scaleform {
+namespace HeapMH {
+struct PageInfoMH
 {
     void* Page;  // 0x00
     void* Node; // 0x08
     void* UsableSize;  // 0x10
 };
+}
+}
 
 // Reasoned: fills a record with the value in its first slot (the owner is not used).
 struct Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner
 {
-    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record* record) const;
+    void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const;
 };
 
-void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Record* record) const
+void Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH_Owner::Scaleform_HeapMH_AllocEngineMH_GetPageInfo_PageMH(void* value, Scaleform::HeapMH::PageInfoMH* record) const
 {
     record->Node = NULL;
     record->UsableSize = NULL;
@@ -536,9 +540,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 	info->Node = 0;
 	info->UsableSize = 0;
 	unsigned __int64 k182 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	info->Page = page;
-	info->UsableSize = v0;
+	info->UsableSize = k182;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH
 
@@ -567,11 +570,10 @@ void memcpy_2(void*, void*, uint64_t);
 
 void* AllocEngineMH::ReallocGeneral(void* page, void* oldPtr, uint64_t newSize, PageInfoMH* newInfo, bool globalLocked)
 {
-    void* item;
     uint64_t count;
     uint64_t index;
 
-    item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(this, newSize, newInfo, globalLocked);
+    void* item = Scaleform_HeapMH_AllocEngineMH_Alloc_2(this, newSize, newInfo, globalLocked);
     if (item != NULL)
     {
         count = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(unknown018, page, oldPtr);

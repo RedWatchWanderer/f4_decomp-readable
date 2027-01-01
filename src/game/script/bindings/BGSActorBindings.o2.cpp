@@ -7997,8 +7997,8 @@ struct Handler {
 
 // BSScript_TypeTraits_BGSPerk_TypeMatches: checks whether the requester may dispatch an item to the handler.
 bool BSScript_TypeTraits_BGSPerk_TypeMatches(Requester* akVar, BSScript::IVirtualMachine&) {
-    bool permitted = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
-    const bool* flag = &permitted;
+    bool bisObj = BSScript_TypeInfo_GetRawType(akVar) == BSScript::TypeInfo_RawType::OBJECT;
+    const bool* flag = &bisObj;
     if (*flag) {
         BSTSmartPointer_BSScript_Object* pobj = BSScript_Variable_AsObjectReference(akVar);
         Item* item = pobj->pPtr;
@@ -8047,7 +8047,7 @@ bool __fastcall CheckSlot(void* akVar) {
 // @f4 0x1413a4a60  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_BGSVoiceType_TypeMatches {
 struct ScriptValue;
-struct ScriptObject;
+struct BSScript_Object;
 struct ScriptObjectType;
 struct ScriptRegistry;
 
@@ -8064,8 +8064,8 @@ struct ScriptRegistry
 
 extern ScriptRegistry* BSScript_Object_pHandlePolicy;
 uint32_t BSScript_TypeInfo_GetRawType(const ScriptValue* value);
-ScriptObject* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
-ScriptObjectType* BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object* const* BSScript_Variable_AsObjectReference(const ScriptValue* value);
+ScriptObjectType* BSScript_Object_GetHandle(BSScript_Object* object);
 
 inline bool IsObject(const ScriptValue* value)
 {
@@ -8078,7 +8078,7 @@ bool BSScript_TypeTraits_BGSVoiceType_TypeMatches(const ScriptValue* akVar, BSSc
     if (!bisObj)
         return bisObj;
 
-    ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+    BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
     if (object)
     {
         const ScriptRegistryDispatch* dispatch = BSScript_Object_pHandlePolicy->dispatch;
@@ -8212,7 +8212,7 @@ bool __fastcall CheckSlot(void* akVar) {
 
 // @f4 0x1413a4c40  bsscript/bsscripttypetraitsobject.inl:299
 namespace ns_BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings {
-struct ScriptObject;
+struct BSScript_Object;
 
 struct IObjectHandlePolicy
 {
@@ -8223,8 +8223,8 @@ struct IObjectHandlePolicy
 extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 
 int BSScript_TypeInfo_GetRawType();
-ScriptObject** BSScript_Variable_AsObjectReference(void* a1);
-uint64_t BSScript_Object_GetHandle(ScriptObject* object);
+BSScript_Object** BSScript_Variable_AsObjectReference(void* a1);
+uint64_t BSScript_Object_GetHandle(BSScript_Object* object);
 
 // Checks a VM flag, then asks the VM to validate the handle of the script object.
 bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar, BSScript::IVirtualMachine&)
@@ -8232,7 +8232,7 @@ bool BSScript_TypeTraits_TESForm_TypeMatches_BGSActorBindings(void* akVar, BSScr
     bool bisObj = (BSScript_TypeInfo_GetRawType() == BSScript::TypeInfo_RawType::OBJECT);
     if (bisObj)
     {
-        ScriptObject* object = *BSScript_Variable_AsObjectReference(akVar);
+        BSScript_Object* object = *BSScript_Variable_AsObjectReference(akVar);
         bisObj = object && BSScript_Object_pHandlePolicy->HandleIsType(0, BSScript_Object_GetHandle(object));
     }
     if (!bisObj)
@@ -8367,7 +8367,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_B
 // @f4 0x142ad5de0  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -8715,7 +8715,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSActorBindings()
 // @f4 0x142bf83a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -8730,7 +8730,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bf8400
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBindings()
 {
@@ -8739,7 +8739,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSActorBin
 
 // @f4 0x142bf8410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSActorBindings()
 {
@@ -8748,7 +8748,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_BGSAc
 
 // @f4 0x142bf8420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings()
 {
@@ -8756,7 +8756,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBind
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSActorBindings
 
 // @f4 0x142bf8430
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings()
 {
@@ -8764,7 +8764,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_BGSActorBindings(
 
 // @f4 0x142bf8440
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings()
 {
@@ -8773,7 +8773,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_BGSActorBindings(
 
 // @f4 0x142bf8450
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindings()
 {
@@ -8782,7 +8782,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_BGSActorBindin
 
 // @f4 0x142bf8460
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindings()
 {
@@ -8791,7 +8791,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_BGSActorBindi
 
 // @f4 0x142bf8470
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBindings()
 {
@@ -8800,7 +8800,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_BGSActorBi
 
 // @f4 0x142bf8480
 namespace ns_atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::TypeTraits<SpellItem &>::ExtractFromVariable::kinvalidValue'
 
 extern char BSScript_TypeTraits_SpellItem_ExtractFromVariable_kinvalidValue;
 void SpellItem_dtor(void *object);
@@ -8810,7 +8810,7 @@ void atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings() { SpellItem_dto
 
 // @f4 0x142bf8490
 namespace ns_atexit_BSScript_TypeTraits_kinvalidValue_BGSActorBindings_2 {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::TypeTraits<SpellItem &>::GetFromStackFrame::kinvalidValue'
 
 extern char BSScript_TypeTraits_SpellItem_GetFromStackFrame_kinvalidValue;
 void SpellItem_dtor(void *object);
@@ -8838,7 +8838,7 @@ void atexit_GameScript_sAttachAshPileFunctorFactory()
 }   // namespace ns_atexit_GameScript_sAttachAshPileFunctorFactory
 
 // @f4 0x142bf84d0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8847,7 +8847,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSActorBindings() { BSFixedStri
 
 // @f4 0x142bf84e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8903,7 +8903,7 @@ void ResurrectFunctorFactory_DestroyGlobal()
 
 // @f4 0x142bf8550
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8913,7 +8913,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSActorBindings() { BSFixedString_
 
 // @f4 0x142bf8560
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8923,7 +8923,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSActorBindings() { BSFixedString
 
 // @f4 0x142bf8570
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSActorBindings;
 void BSFixedString_dtor(void *object);
@@ -8933,7 +8933,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSActorBindings() {
 
 // @f4 0x142bf8580
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSActorBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSActorBindings;
 void BSFixedString_dtor(void *object);

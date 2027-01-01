@@ -21,6 +21,7 @@
 #include "types/BSPathingLOSGridCell.h"
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -80,7 +81,7 @@ struct MeshArena : BSTObjectArenaScrapAlloc {
     if (slot)
       new (slot) MeshPointer(mesh);
   }
-  void BSTObjectArena_dtor_BSNavmesh();
+    ~MeshArena();
 };
 struct GridTable {
   struct Entry {
@@ -165,7 +166,6 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
     } while (it.p < bound && !it.p->next);
   }
   BSReadWriteLock_UnlockRead(&Lock);
-  loadedNavMeshes.BSTObjectArena_dtor_BSNavmesh();
   return true;
 }
 }   // namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles
@@ -430,48 +430,6 @@ public:
   }
 };
 typedef BSTSmartPointer<BSNavmesh> MeshPointer;
-template <class T, class A, unsigned N> class BSTObjectArena : private A {
-  struct Page {
-    T entries[N];
-    Page *next;
-  };
-  Page *pHead;
-  Page **ppTail;
-  Page *tail;
-  Page *pAvail;
-  T *pCurrAddPos;
-  T *pCurrHeadPos;
-  unsigned Size;
-
-public:
-  struct const_iterator {
-    const T *pos;
-    const Page *page;
-    const_iterator(const T *p, const Page *b) : pos(p), page(b) {}
-    const_iterator(const const_iterator &it)
-        : pos(it.pos), page(it.page) {}
-    const_iterator &operator++() {
-      if (++pos >= page->entries + N) {
-        page = page->next;
-        if (page)
-          pos = page->entries;
-      }
-      return *this;
-    }
-    const T &operator*() const { return *pos; }
-    bool operator!=(const const_iterator &it) const { return pos != it.pos; }
-  };
-  const_iterator begin() const {
-    return pCurrHeadPos == pCurrAddPos ? end()
-                              : const_iterator(pHead ? pCurrHeadPos : 0, pHead);
-  }
-  const_iterator end() const {
-    const T *p = pCurrAddPos;
-    if (tail && p >= tail->entries + N && tail->next)
-      p = tail->next->entries;
-    return const_iterator(p, 0);
-  }
-};
 
 typedef BSTObjectArena<MeshPointer, BSTObjectArenaScrapAlloc, 32> MeshArena;
 class BSPathingLOSGrid {

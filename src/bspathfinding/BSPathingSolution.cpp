@@ -964,8 +964,8 @@ void BSPathingSolution::CopyTo(Arg1* apDest)
 	etMemContextS = 0x4a;
 	apDest->iFirstLoadedVirtualNodeIndex = iFirstLoadedVirtualNodeIndex;
 	apDest->iLastLoadedVirtualNodeIndex = iLastLoadedVirtualNodeIndex;
-	apDest->bIncompletePath = (unsigned char)bIncompletePath;
-	apDest->bRequestGoalUnused = (unsigned char)bRequestGoalUnused;
+	apDest->bIncompletePath = bIncompletePath;
+	apDest->bRequestGoalUnused = bRequestGoalUnused;
 	BSTArray_CopyTo_BSVirtualPathingNode(&VirtualPathingNodes, &apDest->VirtualPathingNodes);
 	BSTArray_CopyTo_BSPathingNode_CombatPathBuilder(&CurrentPathingNodes, &apDest->k90);
 	etMemContextS = v0;
@@ -979,12 +979,10 @@ extern float real_7f7fffff;
 
 float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, float afMaxLookAheadDistance)
 {
-    float radiusFunctor;
     const float value1 = real_7f7fffff;
-    radiusFunctor = value1;
+    float radiusFunctor = value1;
     BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
-    const float value4 = radiusFunctor;
-    return value4;
+    return radiusFunctor;
 }
 
 // @f4 0x1424a0500  bspathfinding/BSPathingSolution.cpp:1831
@@ -1912,9 +1910,8 @@ Factory* AutoRegisterPathing_ctor_BSPathingSolution(Factory* factory, uint32_t a
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_BSPathingSolution;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingSolution()->manager;
@@ -2671,9 +2668,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3416,7 +3413,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_BSPathingSolution()
 
 // @f4 0x142c02010
 namespace ns_atexit_autoRegisterBSPathingSolution {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterBSPathingSolution'
 
 extern char IBSTCreator_BSPathingSolution_vftable;
 extern void* autoRegisterBSPathingSolution;

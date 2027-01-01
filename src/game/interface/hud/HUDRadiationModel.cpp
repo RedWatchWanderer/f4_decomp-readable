@@ -124,18 +124,18 @@ bool PlayerRadiationDamageData::IsRadsEffect()
     if (spEffect != 0)
     {
         EffectSetting* reffectSetting = ActiveEffect_QEffectSetting(spEffect);
-        void* value2 = reffectSetting->data_pPrimaryAV;
+        void* primaryAV = reffectSetting->data_pPrimaryAV;
         ActorValue* result2 = BSTSingletonImplicit_ActorValue_QInstance();
-        void* value6 = value2;
-        if (result2->pRADS != value2)
+        void* value6 = primaryAV;
+        if (result2->pRADS != primaryAV)
         {
-            void* value4 = reffectSetting->data_pSecondaryAV;
+            void* secondaryAV = reffectSetting->data_pSecondaryAV;
             ActorValue* result3 = BSTSingletonImplicit_ActorValue_QInstance();
-            if (result3->pRADS != value4)
+            if (result3->pRADS != secondaryAV)
             {
                 return false;
             }
-            value6 = value4;
+            value6 = secondaryAV;
         }
         return true;
     }
@@ -1077,7 +1077,7 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
         }
         value8 = value7;
     }
-    float value11 = value6;
+    float result = value6;
     void* value12 = value8;
     if (value8->AlignedBuffer != 0)
     {
@@ -1092,10 +1092,10 @@ float HUDRadiationModel_lambda_caf07508_operator_call(Object* apArg1)
             }
             value10 = value9;
         }
-        value11 = value6 + value10->m0;
+        result = value6 + value10->m0;
         value12 = value10;
     }
-    return value11;
+    return result;
 }
 }   // namespace ns_HUDRadiationModel_lambda_caf07508_operator_call
 
@@ -1118,13 +1118,13 @@ struct Cls_arg2_inner {
 
 extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, PlayerRadiationDamageData* arData, uint8_t* abRemove)
 {
-    float xmm0 = PlayerRadiationDamageData_GetDamageAmount(arData);
+    float damageAmount = PlayerRadiationDamageData_GetDamageAmount(arData);
     Cls_arg2_inner* inner = static_cast<Cls_arg2_inner*>(arData->spEffect);
     uint32_t edx = inner->flags;
     edx >>= 0xf;
     uint8_t dl = static_cast<uint8_t>(~edx);
     int eax;
-    if ((dl & 1) != 0 && xmm0 > 0.0f) {
+    if ((dl & 1) != 0 && damageAmount > 0.0f) {
         eax = 0;
     } else {
         eax = 1;
@@ -1132,7 +1132,7 @@ extern "C" int HUDRadiationModel_lambda_dccd9040_operator_call(Cls* self, Player
     *abRemove = static_cast<uint8_t>(eax);
     if (static_cast<uint8_t>(eax) == 0) {
         float* rcx = static_cast<float*>(self->environmentalDamage);
-        *rcx = *rcx + xmm0;
+        *rcx += damageAmount;
     }
     return BSContainer::Continue;
 }
@@ -2165,7 +2165,6 @@ void QuickSort_float_BSTSmallArrayHeapAllocator_104(int64_t arArray, Tag)
       ArrayQuickSortRecursive_BSTSmallArrayHeapAllocator_104(arArray, (uint64_t)&functor, pivot + 1, (uint32_t)last);
     }
   }
-  return;
 }
 }   // namespace ns_QuickSort_float_BSTSmallArrayHeapAllocator_104
 
@@ -3566,7 +3565,12 @@ struct PlayerRadiationDamageData {
     ActiveEffect* spEffect;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: PlayerRadiationDamageData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(PlayerRadiationDamageData* holder, uint32_t flags)
@@ -3576,7 +3580,10 @@ PlayerRadiationDamageData* PlayerRadiationDamageData_scalar_deleting_dtor(Player
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -3779,7 +3786,6 @@ extern void (*imp_strtod)(void);
 void BSstrtod(void)
 {
     imp_strtod();
-    return;
 }
 }   // namespace ns_BSstrtod
 
@@ -4188,7 +4194,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_104_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_104_Deallocate
 
@@ -4496,14 +4501,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadiationSourceCount;
 class BSTEventSource_CurrentRadiationSourceCount;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadiationSourceCount* source) = 0;
+    virtual int ProcessEvent(const CurrentRadiationSourceCount* event, BSTEventSource_CurrentRadiationSourceCount* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4516,12 +4521,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadiationSourceCount_Notify(const CurrentRadiationSourceCount* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadiationSourceCount::BSTEventSource_CurrentRadiationSourceCount_Notify(const CurrentRadiationSourceCount* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4638,14 +4643,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadsDisplayMagnitude;
 class BSTEventSource_CurrentRadsDisplayMagnitude;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsDisplayMagnitude* source) = 0;
+    virtual int ProcessEvent(const CurrentRadsDisplayMagnitude* event, BSTEventSource_CurrentRadsDisplayMagnitude* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4658,12 +4663,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const CurrentRadsDisplayMagnitude* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsDisplayMagnitude::BSTEventSource_CurrentRadsDisplayMagnitude_Notify(const CurrentRadsDisplayMagnitude* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {
@@ -4780,14 +4785,14 @@ public:
     }
 };
 
-class UnknownEvent;
+class CurrentRadsPercentOfLethal;
 class BSTEventSource_CurrentRadsPercentOfLethal;
 
 // A receiver of events.  src: RTTI (BSTEventSink)
 class UnknownSink {
 public:
     virtual ~UnknownSink();
-    virtual int ProcessEvent(const UnknownEvent* event, BSTEventSource_CurrentRadsPercentOfLethal* source) = 0;
+    virtual int ProcessEvent(const CurrentRadsPercentOfLethal* event, BSTEventSource_CurrentRadsPercentOfLethal* source) = 0;
 };
 
 // An event source: its sinks, the sinks waiting to be added and removed, and how deep a notification runs.
@@ -4800,12 +4805,12 @@ public:
     BSTArray<UnknownSink*> pPendingUnregistersA;
     int8_t cNotifying;
 
-    void BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* event);
+    void BSTEventSource_CurrentRadsPercentOfLethal_Notify(const CurrentRadsPercentOfLethal* event);
 };
 
 // Sends an event to every sink, first adding the sinks registered meanwhile and afterwards removing the ones
 // unregistered meanwhile; a sink that returns non-zero stops the notification.
-void BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const UnknownEvent* arEvent)
+void BSTEventSource_CurrentRadsPercentOfLethal::BSTEventSource_CurrentRadsPercentOfLethal_Notify(const CurrentRadsPercentOfLethal* arEvent)
 {
     BSSpinLock_Lock(&mLock, nullptr);
     if (!cNotifying && pPendingRegistersA.size) {

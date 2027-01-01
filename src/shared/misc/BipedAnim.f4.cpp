@@ -4381,7 +4381,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -4731,7 +4731,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
     BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> > spactorRef(hActorRef);
     if (!spactorRef)
     {
-        arspTorch = (NiAVObject*)0;
+        arspTorch = nullptr;
         return;
     }
 
@@ -4741,7 +4741,7 @@ void BipedAnim::GetTorchObject(BGSEquipIndex aEquipIndex, NiPointer<NiAVObject>&
         eBipObject = spactorRef->TESObjectREFR_GetShieldObject();
         if (eBipObject == BO_NONE)
         {
-            arspTorch = (NiAVObject*)0;
+            arspTorch = nullptr;
             return;
         }
     }
@@ -7765,7 +7765,7 @@ struct ScopedReadLock {
     }
 };
 
-struct Obj01c7db0 {
+struct FindEquippedExtraDataFunctor {
     void* pExtraData;
     uint32_t uiStackIndex;
     uint8_t cExtraType;
@@ -7787,7 +7787,7 @@ struct Arg2 {
 extern void* BaseExtraList_GetExtraData(void* sub, uint8_t key);
 
 // src: PC_PDB_2019 0x1401c7db0
-uint32_t LocalFn(Obj01c7db0* self, Arg2* a2) {
+uint32_t LocalFn(FindEquippedExtraDataFunctor* self, Arg2* a2) {
     if (a2->flags24 & 7) {
         uint8_t k = self->cExtraType;
         Inner18* o = a2->spExtra;

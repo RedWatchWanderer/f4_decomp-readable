@@ -20,7 +20,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkaBone(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x141a6a470  Havok/animation/animation/rig/hkaBone.h:38

@@ -108,13 +108,12 @@ void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned
 HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
-	unsigned __int64 v0 = fQMModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, fQMModesA);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
 	BSTArrayBase_ctor(&apThis->k108);
-	apThis->ShowFQMSettingEnabled = (unsigned char)bShowFloatingQuestMarkers_uValue_str;
+	apThis->ShowFQMSettingEnabled = bShowFloatingQuestMarkers_uValue_str;
 	HUDComponentBase_SetWidgetDisplayEnabled(apThis, bShowFloatingQuestMarkers_uValue_str);
 	return apThis;
 }
@@ -519,7 +518,9 @@ uint32_t BSTArray_Add_BSGFxShaderFXTarget_HUDFloatingQuestMarkers_QuestMarker(Po
 
 // @f4 0x140a37830  bscore/BSTArray.inl:629
 namespace ns_BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
-struct ArrayEntry;
+struct HUDFloatingQuestMarkers {
+struct QuestMarker;
+};
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 struct EntryArray;
@@ -534,21 +535,21 @@ uint32_t BSTArrayBase_AddUninitialized(ArrayCount* count, ArrayAllocatorCall* al
 
 struct EntryArray
 {
-    ArrayEntry** entries;
+    HUDFloatingQuestMarkers::QuestMarker** entries;
     uint32_t capacity;
     uint32_t allocatorFlags;
     ArrayCount count;
 
-    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* entry);
+    uint32_t BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* entry);
 };
 
-uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(ArrayEntry* aP0)
+uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker(HUDFloatingQuestMarkers::QuestMarker* aP0)
 {
     ArrayAllocatorCall allocator = { BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, this };
     uint32_t iindex = BSTArrayBase_AddUninitialized(&count, &allocator, capacity, sizeof(*entries));
     if (iindex != uint32_t(-1))
     {
-        ArrayEntry** slot = entries + iindex;
+        HUDFloatingQuestMarkers::QuestMarker** slot = entries + iindex;
         if (slot)
             *slot = aP0;
     }
@@ -784,7 +785,7 @@ void QuestMarker::HUDFloatingQuestMarkers_QuestMarker_dtor()
 
 // @f4 0x140a37f70
 namespace ns_std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers {
-// src: reasoned name. An object owned outright and deleted through its virtual destructor.
+// Original: std::unique_ptr<HUDFloatingQuestMarkers::QuestMarker,std::default_delete<HUDFloatingQuestMarkers::QuestMarker> >::sca.... src: reasoned name. An object owned outright and deleted through its virtual destructor.
 class QuestMarker {
 public:
     virtual ~QuestMarker();
@@ -1073,7 +1074,7 @@ void init_bhkConvert_vHk2BSScaleSC_HUDFloatingQuestMarkers()
 // @f4 0x142bc8d10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

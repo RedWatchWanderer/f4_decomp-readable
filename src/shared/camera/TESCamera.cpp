@@ -71,20 +71,20 @@ extern unsigned char TESCamera_vftable[];
 void TESCamera_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESCamera_vftable);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (!(value231 == 0)) {
-        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(value231)->value));
-        if (!(atomicValue321 != 0)) {
-            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value231);
-            delete reinterpret_cast<TESCameraState*>(value231);
+    const uint64_t oldCurrentState = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldCurrentState != 0) {
+        const uint32_t atomicValue321 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At10*>(oldCurrentState)->value));
+        if (atomicValue321 == 0) {
+            const uint64_t value381 = *reinterpret_cast<const uint64_t*>(oldCurrentState);
+            delete reinterpret_cast<TESCameraState*>(oldCurrentState);
         }
     }
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (!(value481 == 0)) {
-        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
-        if (!(atomicValue571 != 0)) {
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value481);
-            reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
+    const uint64_t oldCameraRoot = *reinterpret_cast<const uint64_t*>(self + 0x20);
+    if (oldCameraRoot != 0) {
+        const uint32_t atomicValue571 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldCameraRoot)->value));
+        if (atomicValue571 == 0) {
+            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(oldCameraRoot);
+            reinterpret_cast<NiRefObject*>(oldCameraRoot)->DeleteThis();
         }
     }
 }
@@ -152,13 +152,13 @@ extern "C" bool TESCamera_GetCameraRoot(RefCounted* self, RefCounted** aspRoot)
 
 // @f4 0x14082e810  shared/camera/TESCamera.cpp:100
 // src: reasoned name. An object with a uint8_t field at +0x30.
-struct FieldHolder_u8_30 {
+struct TESCamera {
     char unk00[0x30];
     uint8_t bEnabled;  // 30
 };
 
 // src: reasoned name (one instance of a field setter). Stores the value into the field.
-void TESCamera_SetEnabled(FieldHolder_u8_30* holder, uint8_t abEnabled)
+void TESCamera_SetEnabled(TESCamera* holder, uint8_t abEnabled)
 {
     holder->bEnabled = abEnabled;
 }
@@ -310,10 +310,10 @@ void* TESCamera_scalar_deleting_dtor(TESCamera* apArg1, int apArg2)
     }
     if (apArg1->spCameraRoot != 0)
     {
-        NiNode* value3 = apArg1->spCameraRoot;
+        NiNode* oldCameraRoot = apArg1->spCameraRoot;
         if (_InterlockedDecrement((long*)&apArg1->spCameraRoot->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldCameraRoot->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

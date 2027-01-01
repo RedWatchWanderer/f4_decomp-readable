@@ -21,25 +21,32 @@ public:
 	virtual void LoadBinary(unsigned __int64);
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiPoint3_ZERO[];
 extern char NiPoint3_UNIT_Y[];
+void MemoryManager_UpdateInitState(void*, void*);
 NiBoundingVolume* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
 
 NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 {
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x28, 0, false);
-	NiBoundingVolume* v0;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+	NiBoundingVolume* result;
 	if (r1)
 	{
 	NiBoundingVolume* niPoint = NiHalfSpaceBV_ctor_NiPoint3(r1, NiPoint3_ZERO, NiPoint3_UNIT_Y);
-	v0 = niPoint;
+	result = niPoint;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	v0->LoadBinary(kStream);
-	return v0;
+	result->LoadBinary(kStream);
+	return result;
 }
 }   // namespace ns_NiHalfSpaceBV_CreateFromStream
 

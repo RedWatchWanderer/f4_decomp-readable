@@ -421,11 +421,11 @@ long CreateTexture(ID3D11Device* pDevice, const Image* srcImages, size_t nimages
             }
             const uint8_t* pSlice = img.pixels + img.slicePitch;
             for (size_t slice = 1; slice < depth; ++slice) {
-                size_t sidx = metadata.ComputeIndex(level, 0, slice);
-                if (sidx >= nimages) {
+                size_t tindex = metadata.ComputeIndex(level, 0, slice);
+                if (tindex >= nimages) {
                     return static_cast<long>(0x80004005u);
                 }
-                const Image& timg = srcImages[sidx];
+                const Image& timg = srcImages[tindex];
                 if (!timg.pixels) {
                     return static_cast<long>(0x80004003u);
                 }

@@ -11,7 +11,6 @@ void NiInterpolator_CopyMembers();
 void NiKeyBasedInterpolator_CopyMembers(void)
 {
     NiInterpolator_CopyMembers();
-    return;
 }
 
 // @f4 0x141c2c980  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:109
@@ -20,7 +19,6 @@ void NiInterpolator_LoadBinary();
 void NiKeyBasedInterpolator_LoadBinary(void)
 {
     NiInterpolator_LoadBinary();
-    return;
 }
 
 // @f4 0x141c2c990  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:114
@@ -51,7 +49,6 @@ void NiInterpolator_RegisterStreamables();
 void NiKeyBasedInterpolator_RegisterStreamables(void)
 {
     NiInterpolator_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c2c9b0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:124
@@ -60,7 +57,6 @@ void NiInterpolator_SaveBinary();
 void NiKeyBasedInterpolator_SaveBinary(void)
 {
     NiInterpolator_SaveBinary();
-    return;
 }
 
 // @f4 0x141c2c9c0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:129
@@ -69,7 +65,6 @@ void NiInterpolator_IsEqual();
 void NiKeyBasedInterpolator_IsEqual(void)
 {
     NiInterpolator_IsEqual();
-    return;
 }
 
 // @f4 0x141c2c9d0  gamebryo/corelibs/nianimation/NiKeyBasedInterpolator.cpp:30

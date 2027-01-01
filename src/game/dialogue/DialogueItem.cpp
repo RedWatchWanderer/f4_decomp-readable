@@ -109,10 +109,14 @@ struct ResponseListWrapper
     void* pHead;
 };
 
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
+void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
+void* MemoryManager_Allocate(void*, int, int, int);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void* ResponseListWrapper_ClearResponseList(void*);
 void* TESTopicInfo_CloneResponseList(void*, void*);
@@ -145,11 +149,15 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
         {
             do
             {
-                void* result5 = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
-                void* tESTopic;
-                if (result5 != 0)
+                if (MemoryManager_Instance_uiinitFence != 2)
                 {
-                    tESTopic = DialogueResponse_ctor_TESTopic(result5, apThis->pTopic, apInfo, apSpeaker, presponse, apQuest);
+                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+                }
+                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+                void* tESTopic;
+                if (memory != 0)
+                {
+                    tESTopic = DialogueResponse_ctor_TESTopic(memory, apThis->pTopic, apInfo, apSpeaker, presponse, apQuest);
                 }
                 else
                 {
@@ -760,7 +768,7 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 }   // namespace ns_DialogueItem_LoadGame
 
 // @f4 0x140ca1170  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -771,7 +779,7 @@ struct Owner6 {
 };
 
 // DialogueItem_lambda_1bceda6b_operator_call: notify the optional object, then report success.
-int DialogueItem_lambda_1bceda6b_operator_call(void* self, Owner6* apAlias)
+int DialogueItem_lambda_1bceda6b_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1029,8 +1037,7 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
     if (apThing != 0) {
         BSFixedString_dtor((apThing + 0x18));
         BSFixedStringCS_dtor(apThing);
-        int value3 = MemoryManager_Instance_uiinitFence;
-        if (value3 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
@@ -1138,7 +1145,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_DialogueItem()
 // @f4 0x142bd7190
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1153,7 +1160,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd71f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueItem()
 {
@@ -1162,7 +1169,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DialogueIte
 
 // @f4 0x142bd7200
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DialogueItem()
 {

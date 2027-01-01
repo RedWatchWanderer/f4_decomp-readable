@@ -332,10 +332,10 @@ void CombatPathingRequest_dtor(CombatPathingRequest* apArg1)
     }
     if (apArg1->spSearchArea != 0)
     {
-        CombatPathingSearchArea* value5 = apArg1->spSearchArea;
+        CombatPathingSearchArea* oldSearchArea = apArg1->spSearchArea;
         if (_InterlockedDecrement((long*)&apArg1->spSearchArea->m_uiRefCount) == 0)
         {
-            value5->DeleteThis();
+            oldSearchArea->DeleteThis();
         }
     }
     BSPathingRequest_dtor(apArg1);
@@ -557,7 +557,7 @@ void* CombatPathingRequest::AddAvoidNode(void* arAvoidNode)
 
 // @f4 0x1411edc50  game/ai/combat/CombatPathingRequest.cpp:174
 // src: PDB 1.10.155 name CombatPathingRequest::GetSpeed.
-class PathValueContext;
+class CombatPathingRequest;
 
 class PathValueSource {
 public:
@@ -567,7 +567,7 @@ public:
 
 
 // description (ours): from forwarding the value query or returning the default.
-float CombatPathingRequest_GetSpeed(const PathValueContext* context)
+float CombatPathingRequest_GetSpeed(const CombatPathingRequest* context)
 {
     PathValueSource* source = *reinterpret_cast<PathValueSource* const*>(
         reinterpret_cast<const unsigned char*>(context) + 0x100);
@@ -589,35 +589,33 @@ void CombatPathingRequest_CopyTo(uint8_t* self, uint8_t* apRequest)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
     uint8_t* clone;
-    uint64_t t2;
     int32_t interlockedDecrement;
     BSPathingRequest_CopyTo(self, apRequest);
     *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequest *)self)->hActor_iBits;
     *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequest *)self)->Flags_Flags;
     *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequest *)self)->fSearchRadius;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
-    t0 = *(uint64_t *)&((fields::CombatPathingRequest *)self)->spSearchArea_m_pObject;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::CombatPathingRequest *)self)->spSearchArea_m_pObject;
+    if (t0 != (uint64_t)0) {
         clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
         v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(apRequest + 0x158);
-    if ((t2 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
+    uint64_t t2 = *(uint64_t*)(apRequest + 0x158);
+    if (t2 != (uint64_t)v0) {
+        if ((uint64_t)v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(v0 + 0x8));
             v1 = v0;
         } else {
             v1 = 0;
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
-        if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+        if (t2 != (uint64_t)0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -725,7 +723,7 @@ bool CombatPathingRequest::CheckLocationBlocked(const NiPoint3& arLocation, floa
 
 // @f4 0x1411ede10  game/ai/combat/CombatPathingRequest.cpp:253
 namespace ns_CombatPathingRequest_AddAlternatePathStart {
-struct EntryCollection;
+struct CombatPathingRequest;
 
 struct BSPathingStart
 {
@@ -737,10 +735,10 @@ struct BSPathingStart
     float Tangent;
 };
 
-void BSPathingRequest_AddOptionalStart(EntryCollection* collection, const BSPathingStart& entry,
+void BSPathingRequest_AddOptionalStart(CombatPathingRequest* collection, const BSPathingStart& entry,
                    bool useParameter, float parameter, bool optionEnabled);
 
-void CombatPathingRequest_AddAlternatePathStart(EntryCollection* collection, const BSPathingStart& arPathStart)
+void CombatPathingRequest_AddAlternatePathStart(CombatPathingRequest* collection, const BSPathingStart& arPathStart)
 {
     BSPathingRequest_AddOptionalStart(collection, arPathStart, arPathStart.mode == 1, arPathStart.Tangent, arPathStart.optionEnabled != 0);
 }
@@ -944,7 +942,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -968,7 +965,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -995,9 +991,9 @@ void BSPathingRequest_Write(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Write(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamSaveGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->SaveGame(arStream->u8);
 	return;
@@ -1013,7 +1009,6 @@ class CombatPathingRequest;
 
 class Arg1
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1038,7 +1033,6 @@ public:
 
 class CombatPathingRequest
 {
-
 public:
 	virtual void V0();
 	virtual void GetType();
@@ -1066,9 +1060,9 @@ void BSPathingRequest_Read(CombatPathingRequest*, Arg1*);
 void CombatPathingRequest_Read(CombatPathingRequest* apThis, Arg1* arStream)
 {
 	unsigned int r0 = arStream->GetType();
-	unsigned int v0 = (unsigned int)r0;
+	unsigned int v0 = r0;
 	unsigned int classType = PathingStreamLoadGame_GetClassType();
-	if (v0 == (unsigned int)classType)
+	if (v0 == classType)
 	{
 	apThis->LoadGame(arStream->u8);
 	return;
@@ -1207,11 +1201,11 @@ uint8_t PathingStreamLoadGame_ctor(uint8_t *, uint8_t *);
 void PathingStreamLoadGame_dtor(uint8_t *);
 uint8_t * CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(uint8_t *);
 
-inline uint32_t decref_20(uint8_t * v1, uint8_t * v2)
+inline uint32_t decref_20(uint8_t * oldSearchArea, uint8_t * newSearchArea)
 {
-    uint32_t count = _InterlockedDecrement((long *)&*v2);
+    uint32_t count = _InterlockedDecrement((long *)&*newSearchArea);
     if (count == 0) {
-        (*(void (**)(uint8_t *))(*(int64_t *)v1 + 8))(v1);
+        (*(void (**)(uint8_t *))(*(int64_t *)oldSearchArea + 8))(oldSearchArea);
     }
     return count;
 }
@@ -1221,33 +1215,30 @@ void CombatPathingRequest::LoadGame(BGSLoadGameBuffer * apLoadGameBuffer)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apLoadGameBuffer;
-    uint8_t *v1;
-    uint8_t *v2;
     int64_t stream [2];
 
     PathingStreamLoadGame_ctor((uint8_t *)stream,a1);
     ((BSPathingRequest *)(self))->BSPathingRequest::Read(*(BSPathingStreamRead *)(stream));
-    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,(uint8_t *)(self + 0x140));
-    CombatFlagsT_int_LoadGame((uint8_t *)(self + 0x144),a1);
+    BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5 (a1,self + 0x140);
+    CombatFlagsT_int_LoadGame(self + 0x144,a1);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x148), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x14c), 4, 4);
     ((BGSLoadGameBuffer *)(a1))->LoadDataEndian((void *)(self + 0x150), 4, 4);
-    v2 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
-    v1 = *(uint8_t **)(self + 0x158);
-    if (v1 != v2) {
-        if (v2 != (uint8_t *)0x0) {
-            _InterlockedIncrement((long *)&*(int *)(v2 + 8));
+    uint8_t *newSearchArea = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
+    uint8_t *oldSearchArea = *(uint8_t **)(self + 0x158);
+    if (oldSearchArea != newSearchArea) {
+        if (newSearchArea != nullptr) {
+            _InterlockedIncrement((long *)&*(int *)(newSearchArea + 8));
         }
-        *(uint8_t **)(self + 0x158) = v2;
-        if (v1 != (uint8_t *)0x0) {
-            v2 = v1 + 8;
-            decref_20(v1, v2);
+        *(uint8_t **)(self + 0x158) = newSearchArea;
+        if (oldSearchArea != nullptr) {
+            newSearchArea = oldSearchArea + 8;
+            decref_20(oldSearchArea, newSearchArea);
         }
     }
     ((PathingStreamLoadGame *)stream)->DoReadPathingSolution((void *)(self + 0x160));
     CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(a1);
     PathingStreamLoadGame_dtor((uint8_t *)stream);
-    return;
 }
 }   // namespace ns_CombatPathingRequest_LoadGame
 
@@ -1287,55 +1278,51 @@ void CombatPathingRequestAdapter_CopyTo(uint8_t* self, uint8_t* apRequest)
     uint8_t* v0;
     uint8_t* v1;
     uint64_t v2;
-    uint64_t t0;
     uint8_t* clone;
-    uint64_t t2;
     int32_t interlockedDecrement;
-    uint64_t t4;
-    uint64_t t5;
     int32_t interlockedDecrement2;
     BSPathingRequest_CopyTo(self, apRequest);
     *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequestAdapter *)self)->hActor_iBits;
     *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequestAdapter *)self)->Flags_Flags;
     *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequestAdapter *)self)->fSearchRadius;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
-    t0 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spSearchArea_m_pObject;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spSearchArea_m_pObject;
+    if (t0 != (uint64_t)0) {
         clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
         v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(apRequest + 0x158);
-    if ((t2 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
+    uint64_t t2 = *(uint64_t*)(apRequest + 0x158);
+    if (t2 != (uint64_t)v0) {
+        if ((uint64_t)v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(v0 + 0x8));
             v1 = v0;
         } else {
             v1 = 0;
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
-        if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+        if (t2 != (uint64_t)0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
-    t4 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spRequest_pPtr;
-    t5 = *(uint64_t*)(apRequest + 0x168);
-    if ((t4 != t5)) {
-        if ((t4 != (uint64_t)0)) {
-            _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t4 + 0x8));
+    uint64_t t4 = *(uint64_t *)&((fields::CombatPathingRequestAdapter *)self)->spRequest_pPtr;
+    uint64_t t5 = *(uint64_t*)(apRequest + 0x168);
+    if (t4 != t5) {
+        if (t4 != (uint64_t)0) {
+            _InterlockedIncrement((long*)((uint8_t*)t4 + 0x8));
             v2 = t4;
         } else {
             v2 = (uint64_t)0;
         }
         *(uint64_t*)(apRequest + 0x168) = v2;
-        if ((t5 != (uint64_t)0)) {
-            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t5 + 0x8));
-            if ((interlockedDecrement2 == 0)) {
-                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t5)))(t5, 1);
+        if (t5 != (uint64_t)0) {
+            interlockedDecrement2 = _InterlockedDecrement((long*)((uint8_t*)t5 + 0x8));
+            if (interlockedDecrement2 == 0) {
+                ((void (*)(uint64_t, uint32_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t5)))(t5, 1);
             }
         }
     }
@@ -1426,10 +1413,9 @@ void CombatPathingRequestAdapter_LoadGame(int64_t self,uint64_t apLoadGameBuffer
   int64_t stream [2];
 
   CombatPathingRequest_LoadGame();
-  PathingStreamLoadGame_ctor((uint64_t)(stream),(uint64_t)(apLoadGameBuffer));
+  PathingStreamLoadGame_ctor((uint64_t)(stream),apLoadGameBuffer);
   reinterpret_cast<PathingStreamLoadGame*>(stream)->DoReadPathingRequest(reinterpret_cast<void*>(self + 0x168));
   PathingStreamLoadGame_dtor((uint64_t)(stream));
-  return;
 }
 }   // namespace ns_CombatPathingRequestAdapter_LoadGame
 
@@ -1513,7 +1499,6 @@ void CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
 void CombatPathingRequestMultiGoal_GetBuilderType(void)
 {
     CombatPathBuilderUtilities_GetBuilderType_CombatPathingRequestMultiGoal();
-    return;
 }
 
 // @f4 0x1411eec80  game/ai/combat/CombatPathingRequest.cpp:43
@@ -1523,14 +1508,14 @@ inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
 
 uint8_t * CombatPathingRequestMultiGoal_CreateBuilder(uint8_t *self, uint8_t *arspSolution)
 {
-    uint8_t *v1;
+    uint8_t *result;
 
-    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || (((uint8_t)self[0x144] & 1) == 0)) && ((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || (((uint8_t)self[0x144] & 1) != 0)))) {
-        v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
-        return v1;
+    if (((!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags)) || ((self[0x144] & 1) == 0)) && (!bit_1(*(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags) || ((self[0x144] & 1) != 0))) {
+        result = CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal (self,arspSolution);
+        return result;
     }
-    v1 = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,arspSolution);
-    return v1;
+    result = CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal (self,arspSolution);
+    return result;
 }
 
 // @f4 0x1411eecc0  game/ai/combat/CombatPathingRequest.cpp:474
@@ -1546,35 +1531,33 @@ void CombatPathingRequestMultiGoal_CopyTo(uint8_t* self, uint8_t* apRequest)
 {
     uint8_t* v0;
     uint8_t* v1;
-    uint64_t t0;
     uint8_t* clone;
-    uint64_t t2;
     int32_t interlockedDecrement;
     BSPathingRequest_CopyTo(self, apRequest);
     *(uint32_t*)(apRequest + 0x140) = ((fields::CombatPathingRequestMultiGoal *)self)->hActor_iBits;
     *(uint32_t*)(apRequest + 0x144) = *(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->Flags_Flags;
     *(uint32_t*)(apRequest + 0x14c) = *(uint32_t *)&((fields::CombatPathingRequestMultiGoal *)self)->fSearchRadius;
     BSTSmartPointer_operator_assign_BSPathingSolution_BGSDeferredPathHelper((apRequest + 0x160), (self + 0x160));
-    t0 = *(uint64_t *)&((fields::CombatPathingRequestMultiGoal *)self)->spSearchArea_m_pObject;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::CombatPathingRequestMultiGoal *)self)->spSearchArea_m_pObject;
+    if (t0 != (uint64_t)0) {
         clone = CombatPathingSearchArea_Clone((uint8_t*)t0);
         v0 = clone;
     } else {
         v0 = 0;
     }
-    t2 = *(uint64_t*)(apRequest + 0x158);
-    if ((t2 != (uint64_t)v0)) {
-        if (((uint64_t)v0 != (uint64_t)0)) {
+    uint64_t t2 = *(uint64_t*)(apRequest + 0x158);
+    if (t2 != (uint64_t)v0) {
+        if ((uint64_t)v0 != (uint64_t)0) {
             _InterlockedIncrement((long*)(v0 + 0x8));
             v1 = v0;
         } else {
             v1 = 0;
         }
         *(uint64_t*)(apRequest + 0x158) = (uint64_t)v1;
-        if ((t2 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t2 + 0x8));
-            if ((interlockedDecrement == 0)) {
-                ((void (*)())*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)t2) + 0x8))();
+        if (t2 != (uint64_t)0) {
+            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t2 + 0x8));
+            if (interlockedDecrement == 0) {
+                ((void (*)())*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)t2) + 0x8))();
             }
         }
     }
@@ -1623,8 +1606,6 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     } locals;
     unsigned int value;
     __int64 count;
-    __int64 value2;
-    __int64 value3;
     __int64 ptr2;
     unsigned int value4;
     float f;
@@ -1632,7 +1613,7 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     unsigned int value6;
     float f2;
     __int64 ptr3;
-    __int64 value7;
+    __int64 buffer;
     CombatPathingRequest_SaveGame();
     PathingStreamSaveGame_ctor((__int64)&locals, obj2);
     __int64 ptr = obj + 360;
@@ -1646,10 +1627,8 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
     if (value != 0) {
         count = value;
         do {
-            value2 = *(__int64*)ptr;
-            value3 = (__int64)&locals;
-            ptr2 = value2 + index;
-            BSPathingLocation_Write(ptr2, value3);
+            ptr2 = *(__int64*)ptr + index;
+            BSPathingLocation_Write(ptr2, (__int64)&locals);
             value4 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
             f = *(float*)(ptr2 + 0x30);
             value5 = value4 + 4;
@@ -1664,20 +1643,20 @@ void CombatPathingRequestMultiGoal_SaveGame(__int64 obj, __int64 obj2)
                 BGSSaveGameBuffer_ExpandBuffer(obj2, value6);
             }
             ptr3 = (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-            value7 = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
+            buffer = *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer;
             index += 64;
-            *(float*)(ptr3 + value7) = f2;
+            *(float*)(ptr3 + buffer) = f2;
             *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value6;
             --count;
         } while (count != 0);
     }
     unsigned int value8 = *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition;
-    unsigned int value9 = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
+    unsigned int chosenGoal = *(int *)&((fields::CombatPathingRequestMultiGoal *)obj)->uiChosenGoal;
     unsigned int value10 = value8 + 4;
     if (value10 > (unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(obj2, value10);
     }
-    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = value9;
+    *(int*)((char*)(__int64)(unsigned int)*(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition + *(__int64 *)&((fields::BGSSaveGameBuffer *)obj2)->Buffer_pBuffer) = chosenGoal;
     __int64 value11 = (__int64)&locals;
     *(int *)&((fields::BGSSaveGameBuffer *)obj2)->iBufferPosition = value10;
     PathingStreamSaveGame_dtor(value11);
@@ -3816,9 +3795,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestAdapter
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestAdapter;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -3858,9 +3836,8 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_CombatPathingRequestMultiGo
 {
     bool inserted;
     uint32_t hash;
-    Factory* owner;
 
-    owner = factory;
+    Factory* owner = factory;
     uint32_t key = aiIdentifier;
     factory->vtable = &AutoRegisterFactory_vftable_CombatPathingRequestMultiGoal;
     FactoryManager* manager = &BSTSingletonImplicit_QInstance_BSPathingRequest()->manager;
@@ -4097,19 +4074,18 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyMultiGoal_CombatPathingSe
     sub->m14 = 0;
     sub->m18 = 0;
     sub->bTunneled = 0;
-    CombatPathingRequest* value3 = apArg1->spRequest;
+    CombatPathingRequest* request = apArg1->spRequest;
     apArg1->m0 = CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyMultiGoal;
-    unsigned char result2 = value3->SetupSearch(apArg1);
+    unsigned char result2 = request->SetupSearch(apArg1);
     if (result2 == 0)
     {
         apArg1->eState = 2;
     }
     (&apArg1->pSearch)[0] = apArg1;
-    if ((((uint8_t)(apArg1->spRequest->Flags >> 1) & 1)) == 0)
+    if (((uint8_t)(apArg1->spRequest->Flags >> 1) & 1) == 0)
     {
         float value6 = apArg1->spRequest->Start_Location_Location_x;
-        float value7;
-        value7 = apArg1->spRequest->Start_Location_Location_y;
+        float value7 = apArg1->spRequest->Start_Location_Location_y;
         float value8 = apArg1->spRequest->Start_Location_Location_z;
         (&apArg1->Goal_pNavMesh)[0] = 0;
         apArg1->Goal_usTriangle = 0xffff;
@@ -4261,11 +4237,14 @@ ConstructedObject* CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyMultiGo
 
 // @f4 0x1411f2130  game/ai/combat/CombatPathBuilder.h:175
 extern const char CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal[];
-void CombatPathBuilderOpen_ctor(DispatchObject* self);
+void CombatPathBuilderOpen_ctor(DispatchObject* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
-DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal(DispatchObject* self)
+DispatchObject* CombatPathBuilderT_ctor_CombatPathingGoalPolicyMultiGoal(DispatchObject* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     self->dispatch = CombatPathBuilderT_vftable_CombatPathingGoalPolicyMultiGoal;
     return self;
 }
@@ -4635,7 +4614,7 @@ void CombatPathBuilderT_dtor_CombatPathingGoalPolicyMultiGoal(void* apArg1)
 
 // @f4 0x1411f27d0
 namespace ns_CombatPathingRequestAdapter_dtor {
-// An object holding a counted pointer at +0x168.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct CombatPathingRequestAdapter {
     char unknown000[0x168];
     RefObject* spRequest;
@@ -4700,15 +4679,13 @@ void CombatPathingRequestMultiGoal_dtor(CombatPathingRequestMultiGoal* apArg1)
         void* value10 = sub->pBuffer;
         if (sub->m10 != 0)
         {
-            int value5 = sub->m10;
-            void* value6 = sub->pBuffer;
-            void* cur = value6;
-            unsigned __int64 cur2 = (unsigned int)value5;
+            void* cur = sub->pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 BSPathingLocation_dtor(cur);
                 cur = (uint8_t*)cur + 0x40;
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value10 = cur;
         }
@@ -7450,7 +7427,7 @@ void init_autoRegisterCombatPathingRequestAdapter()
 {
     if ((CombatPathingRequestAdapter_GetClassType_local_static_guard & 1) == 0)
     {
-        CombatPathingRequestAdapter_GetClassType_local_static_guard = CombatPathingRequestAdapter_GetClassType_local_static_guard | 1;
+        CombatPathingRequestAdapter_GetClassType_local_static_guard |= 1;
         int local = 0;
         BSCRC32_GenerateCRC_char_ForceCaseMode(&local, "CombatPathingRequestAdapter", BSCRC32::FORCE_CASE_NONE, 0);
         CombatPathingRequestAdapter_GetClassType_uiclassType = local;
@@ -7478,7 +7455,7 @@ void init_autoRegisterCombatPathingRequestMultiGoal()
         if ((CombatPathingRequestMultiGoal_GetClassType_local_static_guard & 1) == 0)
         {
             tmp = 0;
-            CombatPathingRequestMultiGoal_GetClassType_local_static_guard = CombatPathingRequestMultiGoal_GetClassType_local_static_guard | 1;
+            CombatPathingRequestMultiGoal_GetClassType_local_static_guard |= 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "CombatPathingRequestMultiGoal", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = tmp;
             value = tmp;
@@ -7511,7 +7488,7 @@ void init_autoRegisterCombatPathingRequestMultiGoalBuilder()
         if ((CombatPathingRequestMultiGoal_GetClassType_local_static_guard & 1) == 0)
         {
             tmp = 0;
-            CombatPathingRequestMultiGoal_GetClassType_local_static_guard = CombatPathingRequestMultiGoal_GetClassType_local_static_guard | 1;
+            CombatPathingRequestMultiGoal_GetClassType_local_static_guard |= 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "CombatPathingRequestMultiGoal", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestMultiGoal_GetClassType_uiclassType = tmp;
             value = tmp;
@@ -7528,7 +7505,7 @@ void init_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142ac0930  game/ai/combat/CombatPathingRequest.cpp:78
 namespace ns_init_autoRegisterCombatPathingRequestStandard {
-// The cached name id and its one-time-init state.  src: reasoned name
+// The cached name id and its one-time-init state.  Original: dynamic initializer for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'. src: reasoned name
 extern "C" int CombatPathingRequestStandard_GetClassType_uiclassType;
 extern "C" unsigned int CombatPathingRequestStandard_GetClassType_local_static_guard;
 
@@ -7588,7 +7565,7 @@ void init_autoRegisterCombatPathingRequestStandardBuilder()
         if ((CombatPathingRequestStandard_GetClassType_local_static_guard & 1) == 0)
         {
             tmp = 0;
-            CombatPathingRequestStandard_GetClassType_local_static_guard = CombatPathingRequestStandard_GetClassType_local_static_guard | 1;
+            CombatPathingRequestStandard_GetClassType_local_static_guard |= 1;
             BSCRC32_GenerateCRC_char_ForceCaseMode(&tmp, "CombatPathingRequestStandard", BSCRC32::FORCE_CASE_NONE, 0);
             CombatPathingRequestStandard_GetClassType_uiclassType = tmp;
             value = tmp;
@@ -7706,7 +7683,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatPathingRequest()
 // @f4 0x142bed9a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -7721,7 +7698,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142beda00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathingRequest()
 {
@@ -7730,7 +7707,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatPathi
 
 // @f4 0x142beda10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathingRequest()
 {
@@ -7739,7 +7716,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatPathin
 
 // @f4 0x142beda20
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest()
 {
@@ -7748,7 +7725,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatPathingRequest
 
 // @f4 0x142beda30
 namespace ns_atexit_autoRegisterCombatPathingRequestAdapter {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestAdapter'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestAdapter;
@@ -7761,7 +7738,7 @@ void atexit_autoRegisterCombatPathingRequestAdapter()
 
 // @f4 0x142beda40
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoal {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoal'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoal;
@@ -7774,7 +7751,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoal()
 
 // @f4 0x142beda50
 namespace ns_atexit_autoRegisterCombatPathingRequestMultiGoalBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestMultiGoalBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestMultiGoalBuilder;
@@ -7787,7 +7764,7 @@ void atexit_autoRegisterCombatPathingRequestMultiGoalBuilder()
 
 // @f4 0x142beda60
 namespace ns_atexit_autoRegisterCombatPathingRequestStandard {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandard'
 
 extern char IBSTCreator_BSPathingRequest_vftable;
 extern void* autoRegisterCombatPathingRequestStandard;
@@ -7800,7 +7777,7 @@ void atexit_autoRegisterCombatPathingRequestStandard()
 
 // @f4 0x142beda70
 namespace ns_atexit_autoRegisterCombatPathingRequestStandardBuilder {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::autoRegisterCombatPathingRequestStandardBuilder'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* autoRegisterCombatPathingRequestStandardBuilder;
@@ -7813,7 +7790,7 @@ void atexit_autoRegisterCombatPathingRequestStandardBuilder()
 
 // @f4 0x142beda80
 namespace ns_atexit_registerCombatPathingDebugData {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingDebugData'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingDebugData;
@@ -7826,7 +7803,7 @@ void atexit_registerCombatPathingDebugData()
 
 // @f4 0x142beda90
 namespace ns_atexit_registerCombatPathingSearchArea {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::registerCombatPathingSearchArea'
 
 extern char IBSTCreator_CombatObjectBase_vftable;
 extern void* registerCombatPathingSearchArea;

@@ -5,7 +5,7 @@
 
 // @f4 0x142af3880  gamebryo/corelibs/nimain/NiQuaternion.inl:220
 // Reciprocal of the square root of a stored scale, cached back to a global.
-// src: reasoned name - reads two globals, stores 1/sqrt(scale) into ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr.
+// Original: dynamic initializer for 'ISQRT_ADDITIVE_CONSTANT'. src: reasoned name - reads two globals, stores 1/sqrt(scale) into ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr.
 extern float ISQRT_ADDITIVE_CONSTANT_NiPSysInitialRotAngleCtlr;
 
 void ComputeInverseSquareRoot()

@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/character/TESRace in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -25,6 +26,7 @@
 #include "shared/TESObjectWEAP.h"
 #include "shared/BGSLocalizedString.h"
 #include "types/BGSKeywordForm.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140602d10  shared/tesforms/character/TESRace.cpp:2799
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -1760,28 +1762,7 @@ float TESRace::CalculateMeleeAttackTime(const TESObjectWEAP* apWeapon) const
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140609120  bscore/BSTObjectArena.h:195
-// Appends a BSFixedString built from a C string to an owner's string array and returns the new element's index.
-
-
-struct FixedStringArrayOwner
-{
-    void* pScrapHeap;
-    void* pHead;
-    void* ppTail;
-    void* pCurr;
-    void* pAvail;
-    BSTArrayHeapAllocator stringsAllocator;
-    BSTArrayBase Size;
-};
-
-void* BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(FixedStringArrayOwner* a_owner);
-
-int BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Add_char(FixedStringArrayOwner* a_owner, const char* a_string)
-{
-    void* slot = BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_Reserve(a_owner);
-    new (slot) BSFixedString(a_string);
-    return a_owner->Size.size - 1;
-}
+template unsigned int BSTObjectArena<BSFixedString, BSTObjectArenaScrapAlloc, 32>::Add<char const*>(const char*);
 
 // @f4 0x14060c2a0  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESRace_17_50_5_ctor {

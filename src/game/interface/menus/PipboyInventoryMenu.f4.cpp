@@ -1585,23 +1585,23 @@ struct PipboyPrimitiveValue_bool {
     bool Value;
 };
 
-class Unknown_Owner;
+class PipboyObject;
 class Unknown_Key;
 class Unknown;
 extern Unknown_Key PipboyInventoryData_PaperdollKeySC;
 extern Unknown_Key PipboyInventoryData_IsPowerArmorItemKeySC;
 extern Unknown* pPlayer;
-PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(Unknown_Owner* owner, Unknown_Key* key);
-PipboyPrimitiveValue_bool* PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(Unknown_Owner* owner, Unknown_Key* key);
+PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* owner, Unknown_Key* key);
+PipboyPrimitiveValue_bool* PipboyObject_GetMember_PipboyPrimitiveValue_bool_PipboyInventoryMenu(PipboyObject* owner, Unknown_Key* key);
 bool PowerArmor_QActorInPowerArmor(Unknown* object);
 
 class PipboyInventoryMenu {
 public:
-    void PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* owner, Value* list);
+    void PipboyInventoryMenu_PopulatePaperdollInfo(PipboyObject* owner, Value* list);
 };
 
 // Refills the list with one flag per entry of the owner's collection.
-void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(Unknown_Owner* pitemDataEntry, Value* arPaperDollInfoObj)
+void PipboyInventoryMenu::PipboyInventoryMenu_PopulatePaperdollInfo(PipboyObject* pitemDataEntry, Value* arPaperDollInfoObj)
 {
     arPaperDollInfoObj->pObjectInterface->Scaleform_GFx_Value_ObjectInterface_RemoveElements(arPaperDollInfoObj->mValue.pointer, 0, -1);
     if (pitemDataEntry) {
@@ -2178,7 +2178,6 @@ public:
 
 namespace Scaleform {
 namespace GFx {
-
 // A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2235,7 +2234,6 @@ public:
     ValueType Type;
     ValueUnion mValue;
 };
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -2253,7 +2251,7 @@ void PipboySubMenu::UpdateSimpleDataEntry<bool, bool>(PipboyObject* object, cons
                                                  Scaleform::GFx::Value& out)
 {
     PipboyPrimitiveValue<bool>* member = object->GetPrimitiveMember(memberName);
-    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(member->value)));
+    out.SetMember(fieldName.QString(), Scaleform::GFx::Value(member->value));
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntry_bool_bool
 
@@ -2461,7 +2459,6 @@ public:
 
 namespace Scaleform {
 namespace GFx {
-
 // A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
 class Value {
 public:
@@ -2518,7 +2515,6 @@ public:
     ValueType Type;
     ValueUnion mValue;
 };
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -2537,7 +2533,7 @@ void PipboySubMenu::UpdateSimpleDataEntryIfPresent<bool, bool>(PipboyObject* obj
 {
     PipboyPrimitiveValue<bool>* pValue = object->GetPrimitiveMember(memberName);
     if (pValue) {
-        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(static_cast<bool>(pValue->value)));
+        out.SetMember(fieldName.QString(), Scaleform::GFx::Value(pValue->value));
     }
 }
 }   // namespace ns_PipboySubMenu_UpdateSimpleDataEntryIfPresent_bool_bool

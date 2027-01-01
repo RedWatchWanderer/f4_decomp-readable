@@ -437,10 +437,16 @@ void BGSStoryEventMember_dtor(BGSStoryEventMember* self)
 
 // @f4 0x1407e6aa0
 namespace ns_BGSStoryEventMember_scalar_deleting_dtor {
-// Returns the block to the engine heap.  src: reasoned name
+extern "C" MemoryManager MemoryManager_Instance_cbuffer;
+extern "C" int MemoryManager_Instance_uiinitFence;
+extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
+
+// Returns the block to the engine heap.  Original: BGSStoryEventMember::scalar deleting destructor. src: reasoned name
 static inline void FreeBlock(void* block)
 {
-    MemoryManager::Instance().Deallocate(block, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    MemoryManager_Instance_cbuffer.Deallocate(block, false);
 }
 
 // An object owning one heap block at 0x08.  src: reasoned name
@@ -496,13 +502,13 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(BSTArray_BGSStoryE
         value1 = *destination2;
         if (value1 != 0) {
           if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+            MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
           }
-          MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+          MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
           *destination2 = 0;
         }
-        destination2 = destination2 + 3;
-        value3 = value3 - 1;
+        destination2 += 3;
+        --value3;
       } while (value3 != 0);
     }
     if (abFreeMemory != '\0') {
@@ -510,7 +516,6 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear(BSTArray_BGSStoryE
     }
     self->iSize = 0;
   }
-  return;
 }
 }   // namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_Clear
 
@@ -839,7 +844,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bc0120
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEvents()
 {
@@ -848,7 +853,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSCombatEv
 
 // @f4 0x142bc0130
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSCombatEvents()
 {

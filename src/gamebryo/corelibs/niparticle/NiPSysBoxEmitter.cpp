@@ -98,7 +98,6 @@ void NiPSysVolumeEmitter_LinkObject();
 void NiPSysBoxEmitter_LinkObject(void)
 {
     NiPSysVolumeEmitter_LinkObject();
-    return;
 }
 
 // @f4 0x141c6cb60  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:102
@@ -107,7 +106,6 @@ void NiPSysVolumeEmitter_RegisterStreamables();
 void NiPSysBoxEmitter_RegisterStreamables(void)
 {
     NiPSysVolumeEmitter_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c6cb70  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:107
@@ -126,7 +124,7 @@ public:
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
-struct PairStream {
+struct NiStream {
     uint8_t unk000[0x398];
     PairBinaryStream* m_pkIstr;   // 398
     PairBinaryStream* m_pkOstr;  // 3A0
@@ -134,14 +132,14 @@ struct PairStream {
 
 // src: modding community (NiStreamLoadBinary / NiStreamSaveBinary, inlined)
 template <class T>
-inline void PairLoadBinary(PairStream& stream, T& value)
+inline void PairLoadBinary(NiStream& stream, T& value)
 {
     PairBinaryStream* input = stream.m_pkIstr;
     input->Read(&value, sizeof(T));
 }
 
 template <class T>
-inline void PairSaveBinary(PairStream& stream, const T& value)
+inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
     reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
@@ -169,11 +167,11 @@ struct NiPSysBoxEmitterStreamView {
     float m_fEmitterDepth;  // 80
 };
 
-void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& stream);  // the base class's SaveBinary
+void NiPSysVolumeEmitter_SaveBinary(NiPSysBoxEmitterStreamView* object, NiStream& stream);  // the base class's SaveBinary
 
 // src: modding community (NiObject::SaveBinary, slot 30, overridden by NiPSysBoxEmitter) and RTTI. Streams the base part, then
 // 3 fields in the order the format keeps them.
-void SaveBinary(NiPSysBoxEmitterStreamView* object, PairStream& kStream)
+void SaveBinary(NiPSysBoxEmitterStreamView* object, NiStream& kStream)
 {
     NiPSysVolumeEmitter_SaveBinary(object, kStream);
     PairSaveBinary(kStream, object->m_fEmitterWidth);
@@ -245,7 +243,6 @@ void NiPSysVolumeEmitter_ProcessClone();
 void NiPSysBoxEmitter_ProcessClone(void)
 {
     NiPSysVolumeEmitter_ProcessClone();
-    return;
 }
 
 // @f4 0x141c6ce30  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:39
@@ -332,13 +329,12 @@ void NiPSysBoxEmitter::ComputeVolumeInitialPositionAndVelocity(NiTransform &kEmi
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c6d040  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysBoxEmitter::Create
 void NiPSysBoxEmitter_CreateObject();
 
 void CreateNS_NiPSysBoxEmitter_Create(void)
 {
     NiPSysBoxEmitter_CreateObject();
-    return;
 }
 
 // @f4 0x141c6d060

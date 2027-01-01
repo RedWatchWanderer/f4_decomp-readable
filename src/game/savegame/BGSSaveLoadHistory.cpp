@@ -38,12 +38,11 @@ char* BGSSaveLoadHistory_ctor(char* self)
     Local30 out1;
     BSTArrayHeapAllocator_ctor();
     BSTArrayBase_ctor((self + 0x10));
-    uint8_t value3 = bUseSaveGameHistory_uValue_str;
-    if (value3 != 0) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    if (bUseSaveGameHistory_uValue_str != 0) {
+        uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
         out1.f0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         out1.f8 = self;
-        BSTArrayBase_SetAllocSize((self + 0x10), &out1, value4, 0x40, 0x8);
+        BSTArrayBase_SetAllocSize((self + 0x10), &out1, allocSize, 0x40, 0x8);
     }
     return self;
 }
@@ -78,7 +77,6 @@ void ClearArrayOfArrays_char_BSTArrayHeapAllocator();
 void BGSSaveLoadHistory_Clear(void)
 {
     ClearArrayOfArrays_char_BSTArrayHeapAllocator();
-    return;
 }
 
 // @f4 0x140ce9c40  game/savegame/BGSSaveLoadHistory.cpp:38
@@ -156,31 +154,29 @@ void BGSSaveLoadHistory::Load(BGSSaveLoadFile * apFile)
     uint32_t addUninitialized;
     char *pstring;
     uint32_t i;
-    uint32_t icount;
     struct { uint8_t **f0; uint8_t *f1; } m_s58;
     uint8_t loadBuffer[48];
 
     BGSLoadGameBuffer_ctor(loadBuffer);
     ((BGSLoadGameBuffer *)(loadBuffer))->Load((BGSSaveLoadFile *)(a1));
-    icount = 0;
+    uint32_t icount = 0;
     ((BGSLoadGameBuffer *)(loadBuffer))->LoadDataEndian((void *)((uint8_t *)(&icount)), 4, 4);
     if (*(int *)(self + 0x10) + icount > *(uint32_t *)(self + 8)) {
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        BSTArrayBase_SetAllocSize((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
+        BSTArrayBase_SetAllocSize(self + 0x10,(uint8_t *)&m_s58.f0,*(uint32_t *)(self + 8), *(int *)(self + 0x10) + icount,8);
     }
-    for (i = 0; i < icount; i = i + 1) {
+    for (i = 0; i < icount; ++i) {
         pstring = ((BGSLoadGameBuffer *)(loadBuffer))->LoadStringA((char *)0x0);
         m_s58.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
         m_s58.f1 = self;
-        addUninitialized = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x10),(uint8_t *)&m_s58.f0, acc_8_1((uint8_t *)(self)),8);
+        addUninitialized = BSTArrayBase_AddUninitialized(self + 0x10,(uint8_t *)&m_s58.f0, acc_8_1(self),8);
         m_s58.f0 = (uint8_t **)(&BSTArrayBase_IAllocatorFunctor_vftable);
-        if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != (uint64_t *)0x0)) {
+        if ((addUninitialized != 0xffffffff) && (v1 = (uint64_t *)(*(int64_t *)self + (uint64_t)addUninitialized * 8), v1 != nullptr)) {
             *v1 = (uint64_t)(pstring);
         }
     }
     BGSLoadGameBuffer_dtor(loadBuffer);
-    return;
 }
 }   // namespace ns_BGSSaveLoadHistory_Load
 
@@ -230,37 +226,22 @@ void BGSSaveLoadHistory::Rewind(unsigned int aiCount)
 // @f4 0x140cea030  game/savegame/BGSSaveLoadHistory.cpp:122
 namespace ns_BGSSaveLoadHistory_AddHistory {
 struct BGSSaveLoadHistory { layout::BSTArray_char Notes; };   // the members used here
-
 void BGSSaveLoadHistory_AddNote(uint64_t, uint64_t);
 
 void BGSSaveLoadHistory_AddHistory(uint64_t self,BGSSaveLoadHistory* apHistory)
-
 {
-
   int64_t index;
-
   uint64_t value2;
 
   if (apHistory->Notes.iSize != 0) {
-
     value2 = (uint64_t)apHistory->Notes.iSize;
-
     index = 0;
-
     do {
-
-      BGSSaveLoadHistory_AddNote((uint64_t)(self),(uint64_t)(*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index)));
-
-      index = index + 8;
-
-      value2 = value2 - 1;
-
+      BGSSaveLoadHistory_AddNote(self,*(uint64_t *)(reinterpret_cast<int64_t>(apHistory->Notes.pBuffer) + index));
+      index += 8;
+      --value2;
     } while (value2 != 0);
-
   }
-
-  return;
-
 }
 }   // namespace ns_BGSSaveLoadHistory_AddHistory
 

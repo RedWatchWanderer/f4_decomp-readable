@@ -67,29 +67,23 @@ void Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack(uint8_t*, uint8_
 void Scaleform_Render_TextLayout_Builder_AddSelection(uint8_t* self, layout::Render_Rect_float* r, uint32_t color)
 {
     uint8_t l28[24];
-    uint8_t* v0;
-    uint32_t v1;
-    float t0;
-    float t1;
-    float t2;
-    float t3;
-    t0 = r->x1;
-    t1 = r->y1;
+    float t0 = r->x1;
+    float t1 = r->y1;
     ((uint32_t*)(l28))[0] = 5;
     ((uint32_t*)(l28 + 0x4))[0] = color;
     ((float*)(l28 + 0x8))[0] = t0;
-    t2 = r->x2;
+    float t2 = r->x2;
     ((float*)(l28 + 0xc))[0] = t1;
-    t3 = r->y2;
+    float t3 = r->y2;
     ((float*)(l28 + 0x10))[0] = t2;
     ((float*)(l28 + 0x14))[0] = t3;
-    v0 = (l28);
-    v1 = 0x18;
+    uint8_t* v0 = (l28);
+    uint32_t v1 = 0x18;
     do {
         Scaleform_ArrayStaticBuffPOD_unsigned_char_1024_2_PushBack((self + 0x60), v0);
         v0 = (uint8_t*)((uint64_t)v0 + (uint64_t)1);
         v1 = (v1 - 1);
-    } while ((v1 != 0));
+    } while (v1 != 0);
 }
 
 // @f4 0x1423e6530  Scaleform/render/Render_TextLayout.cpp:248

@@ -27,14 +27,10 @@
 #include "types/hkLoader.h"
 #include "types/ScrapHeap.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141710dc0  bsanimation/BSSubBehaviorGraphSingleton.cpp:398
 namespace ns_BSSubBehaviorGraphSingleton_RemoveSubGraph {
-inline bool operator==(const SubgraphHandle& arLeft, const SubgraphHandle& arRight)
-{
-    return arLeft.ulHandle == arRight.ulHandle;
-}
-
 enum IO_TASK_PRIORITY
 {
     IO_TASK_PRIORITY_HIGH = 2
@@ -1332,13 +1328,6 @@ public:
 
 
 
-template <class T, class ALLOC, unsigned int PAGE_SIZE>
-class BSTObjectArena
-{
-public:
-    ~BSTObjectArena();
-};
-
 namespace BSTLocklessQueue
 {
 // src: PC_PDB_2019 (ObjMultiProdCons: the item slots come first)
@@ -1826,18 +1815,16 @@ public:
 void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t self,int64_t *aItem)
 {
     int *v1;
-    uint64_t *v3;
 
     MemoryContextScope ctx0(0x73);
-    v3 = (uint64_t *)*aItem;
-    if (v3 != (uint64_t *)0x0) {
+    uint64_t *v3 = (uint64_t *)*aItem;
+    if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
         v1 = (int *)(v3 + 6);
         if (_InterlockedDecrement((long *)&*v1) == 0) {
-            (*(vfunc_t *)(*(vfunc_t **)*v3))(v3,1);
+            (**(vfunc_t **)*v3)(v3,1);
         }
     }
-    return;
 }
 }   // namespace ns_CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy
 

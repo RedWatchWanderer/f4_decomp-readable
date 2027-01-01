@@ -506,8 +506,8 @@ void BSMagicShaderParticles::Remove()
         if (spParticlesRoot_m_pObject->m_pkParent != 0)
         {
             NiNode* pparent = spParticlesRoot_m_pObject->m_pkParent;
-            BSXFlags* result2 = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
-            result2->m_iValue &= -0x401;
+            BSXFlags* pflags = BSXFlags_Find(spParticlesRoot_m_pObject->m_pkParent);
+            pflags->m_iValue &= -0x401;
             BSFadeNode* result3 = BSFadeNode_FindParentFadeNode(spParticlesRoot_m_pObject);
             if (result3 != 0)
             {
@@ -1689,23 +1689,23 @@ int BSMagicShaderParticles_lambda_dd558914_operator_call(TraversalVisitor* visit
 int BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMagicShaderParticles_lambda_dd558914_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_dd558914(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_dd558914
 
@@ -2169,7 +2169,7 @@ void init_MSParticleRootName()
 
 // @f4 0x142b59be0
 namespace ns_atexit_MSParticleRootName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MSParticleRootName'
 
 extern char MSParticleRootName;
 void BSFixedString_dtor(void *object);

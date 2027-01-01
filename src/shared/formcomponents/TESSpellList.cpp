@@ -76,12 +76,12 @@ void** TESSpellList_ctor(void** apThis)
 
 // @f4 0x1401667f0  shared/formcomponents/TESSpellList.cpp:44
 namespace ns_TESSpellList_dtor {
-struct SpellListData;
+struct TESSpellList_SpellData;
 
 struct TESSpellList
 {
     const void* dispatch;
-    SpellListData* pSpellData;
+    TESSpellList_SpellData* pSpellData;
 };
 
 
@@ -90,14 +90,14 @@ extern const char TESSpellList_vftable;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern int32_t MemoryManager_Instance_uiinitFence;
 
-void TESSpellList_SpellData_dtor(SpellListData* data);
+void TESSpellList_SpellData_dtor(TESSpellList_SpellData* data);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void TESSpellList_dtor(TESSpellList* list)
 {
     list->dispatch = &TESSpellList_vftable;
-    SpellListData* data = list->pSpellData;
+    TESSpellList_SpellData* data = list->pSpellData;
     if (data)
     {
         TESSpellList_SpellData_dtor(data);
@@ -712,8 +712,7 @@ extern void * TESShout_RTTI_Type_Descriptor; // TESShout RTTI Type Descriptor
 // Load a TESShout form ID from the save buffer and dynamic-cast the result // src: PDB 1.10.155
 int8_t __fastcall BGSLoadGameBuffer_LoadFormID_TESShout(void *thisPtr, TESShout **arpForm) // src: PDB 1.10.155
 {
-    uint32_t iformID;
-    iformID = 0;
+    uint32_t iformID = 0;
     int8_t bresult = BGSLoadGameBuffer_LoadFormID(thisPtr, &iformID);
     TESForm *formByNumericID = TESForm_GetFormByNumericID(iformID);
     *arpForm = RTDynamicCast(formByNumericID, 0, (void *)&TESForm_RTTI_Type_Descriptor, (void *)&TESShout_RTTI_Type_Descriptor, 0);
@@ -1017,7 +1016,7 @@ extern "C" float vBS2HkScaleSC_TESSpellList;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESSpellList;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESSpellList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESSpellList()
 {
     float v = fBS2HkScaleSC_TESSpellList;
@@ -1034,7 +1033,7 @@ extern "C" float vHk2BSScaleSC_TESSpellList;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESSpellList;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESSpellList;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESSpellList()
 {
     float v = fHk2BSScaleSC_TESSpellList;
@@ -1063,7 +1062,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 
 // @f4 0x142b58480
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellList()
 {
@@ -1072,7 +1071,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESSpellLis
 
 // @f4 0x142b58490
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList()
 {
@@ -1080,7 +1079,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESSpellList
 
 // @f4 0x142b584a0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESSpellList()
 {

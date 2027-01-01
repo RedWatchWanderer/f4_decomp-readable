@@ -11,7 +11,7 @@
 
 // src: PC_PDB_2019 0x141c67d30
 void NiPSysAirFieldAirFrictionCtlr_SetTargetFloatValue(void* self, float fValue) {
-    void* rax = *(void* *)&((fields::NiPSysAirFieldAirFrictionCtlr *)self)->m_pkModifier;
+    void* rax = *&((fields::NiPSysAirFieldAirFrictionCtlr *)self)->m_pkModifier;
     float zero = 0.0f;
     float value = fValue;
     if (value < zero) {

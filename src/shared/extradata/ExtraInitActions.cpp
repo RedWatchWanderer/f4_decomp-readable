@@ -123,8 +123,7 @@ void InitActionI_Prepend(Object2* apArg1, std_unique_ptr_InitActionI* aAction)
     apArg1->_Myptr = aAction->_Myptr;
     aAction->_Myptr = 0;
     {
-        void* tmp;
-        tmp = value;
+        void* tmp = value;
         InitActionI_Append(apArg1, &tmp, value);
     }
     if (aAction->_Myptr != 0)
@@ -271,7 +270,7 @@ struct InitActionI {
     VTable* m_pVTable;   // +0x00
 };
 
-// The owner.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct ExtraInitActions {
     uint8_t m_pad000[0x18];
     InitActionI* upHead;   // +0x18
@@ -1558,21 +1557,21 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraInitActions()
 }
 
 // @f4 0x142b52740
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_ExtraInitActions()
 {
 }
 
 // @f4 0x142b52750
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_ExtraInitActions()
 {
 }
 
 // @f4 0x142b52760
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<unsigned int,IBSTCreator<InitActionI>,16,BSTSingletonImplicit> >::QInstance::i...'
 
 extern char instance_at_8_ExtraInitActions;
 void BSTScatterTableBase_dtor_InitActionI(void *object);

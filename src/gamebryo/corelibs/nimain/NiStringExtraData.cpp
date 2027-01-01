@@ -109,7 +109,6 @@ void NiExtraData_LinkObject();
 void NiStringExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141ba9f60  gamebryo/corelibs/nimain/NiStringExtraData.cpp:63

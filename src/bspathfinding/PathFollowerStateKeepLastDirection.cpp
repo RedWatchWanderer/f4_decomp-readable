@@ -89,7 +89,7 @@ void PathFollowerStateKeepLastDirection_Init(void* object, const __m128* arLastD
 
 // @f4 0x142569210  bspathfinding/PathFollowerStateKeepLastDirection.cpp:85
 // src: reasoned layout from this function: the save stream's virtual writers (slot 1 a float, slot 4 a 32-bit value)
-class KeepDirectionSaveStream {
+class BSPathingStreamWrite {
 public:
     virtual void v00();
     virtual void WriteFloat(float value);
@@ -119,7 +119,7 @@ struct PathFollowerStateKeepLastDirectionView {
 
 // src: RTTI (slot 2 of PathFollowerStateKeepLastDirection's vtable). Saves the
 // direction, the float at +0x20 and the saved ID of the object at +0x28.
-void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, KeepDirectionSaveStream* arStream, KeepDirectionIDMap* arFunctorMapper)
+void PathFollowerStateKeepLastDirection_SaveGame(PathFollowerStateKeepLastDirectionView* state, BSPathingStreamWrite* arStream, KeepDirectionIDMap* arFunctorMapper)
 {
     arStream->WriteFloat(state->x);
     arStream->WriteFloat(state->y);

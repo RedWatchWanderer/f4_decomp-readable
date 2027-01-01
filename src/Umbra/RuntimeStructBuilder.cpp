@@ -450,35 +450,20 @@ uint64_t Umbra_getAllocator();
 void Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_reset(uint64_t, uint64_t);
 
 void Umbra_RuntimeStructBuilder_init(int64_t *argument1,int64_t argument2)
-
 {
-
   int64_t allocator;
 
   *argument1 = argument2;
-
   argument1[0x12] = argument2;
-
   if (argument2 == 0) {
-
     allocator = Umbra_getAllocator();
-
     argument1[0x12] = allocator;
-
   }
-
   Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_reset((uint64_t)(argument1 + 0x12),(uint64_t)(0x10));
-
   Umbra_Array_Umbra_RuntimeStructBuilder_HeapBlock_reset((uint64_t)(argument1 + 0x12),(uint64_t)(0));
-
   argument1[1] = 0;
-
   *(uint32_t *)(argument1 + 0x11) = 0;
-
   *(uint16_t *)((int64_t)argument1 + 0x8c) = 0;
-
-  return;
-
 }
 
 namespace Umbra { class OutOfMemoryException {}; }

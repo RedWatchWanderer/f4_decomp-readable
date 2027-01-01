@@ -388,10 +388,9 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        Object5* value3 = value1->m320;
-        if (value3 != (void*)value2)
+        if (value1->m320 != (void*)value2)
         {
-            Object5* value4 = value3;
+            Object5* value4 = value1->m320;
             if (value2 != 0)
             {
                 _InterlockedIncrement((long*)&value2->m8);
@@ -581,9 +580,9 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         NiCamera* value10 = apThis->spCamera_m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apThis->spCamera_m_pObject;
+            void* camera = apThis->spCamera_m_pObject;
             _InterlockedIncrement((long*)&value8->m8);
-            value10 = (NiCamera*)value9;
+            value10 = (NiCamera*)camera;
         }
         apThis->spCamera_m_pObject = (NiCamera*)value8;
         if (value10 != 0)
@@ -599,7 +598,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = (Object4*)(BSShaderAccumulator_ctor(result9, BRCM_NORMAL));
+        Object4* result10 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
         value15 = result10;
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)
@@ -607,9 +606,9 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         BSShaderAccumulator* value17 = apThis->spAccumulator_m_pObject;
         if (value15 != 0)
         {
-            void* value16 = apThis->spAccumulator_m_pObject;
+            void* accumulator = apThis->spAccumulator_m_pObject;
             _InterlockedIncrement((long*)&value15->m8);
-            value17 = (BSShaderAccumulator*)value16;
+            value17 = (BSShaderAccumulator*)accumulator;
         }
         apThis->spAccumulator_m_pObject = (BSShaderAccumulator*)value15;
         if (value17 != 0)
@@ -2030,7 +2029,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
     Page* value231 = self->pCurr;
-    if (!(value131 != value231)) {
+    if (value131 == value231) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2038,7 +2037,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     } else {
         self->pCurrHeadPos = reinterpret_cast<char*>(pnext);
     }
-    if (!(static_cast<uint8_t>(abFreeMemory) == 0)) {
+    if (static_cast<uint8_t>(abFreeMemory) != 0) {
         const uint64_t callResult571 = BSCullingGroup_CullerArenaAlloc_Deallocate(value131);
         self->pHead = pnext;
         result = callResult571;
@@ -2444,11 +2443,13 @@ void BSCullingGroup::StartAdding(const NiCamera* apCamera)
 }   // namespace ns_BSCullingGroup_StartAdding
 
 // @f4 0x14064bb00  WindowsKits/8.0/include/um/directxmathmatrix.inl:388
-struct Matrix4 {
+namespace DirectX {
+struct XMMATRIX {
     __m128 r[4];
 };
+}
 
-static inline __m128 TransformRow(__m128 row, const Matrix4& b)
+static inline __m128 TransformRow(__m128 row, const DirectX::XMMATRIX& b)
 {
     __m128 x = _mm_shuffle_ps(row, row, 0x00);
     __m128 y = _mm_shuffle_ps(row, row, 0x55);
@@ -2457,14 +2458,14 @@ static inline __m128 TransformRow(__m128 row, const Matrix4& b)
     return _mm_add_ps(_mm_add_ps(_mm_mul_ps(w, b.r[3]), _mm_mul_ps(y, b.r[1])), _mm_add_ps(_mm_mul_ps(z, b.r[2]), _mm_mul_ps(x, b.r[0])));
 }
 
-Matrix4 DirectX_XMMatrixMultiplyTranspose(const Matrix4& M1, const Matrix4& M2)
+DirectX::XMMATRIX DirectX_XMMatrixMultiplyTranspose(const DirectX::XMMATRIX& M1, const DirectX::XMMATRIX& M2)
 {
     __m128 r0 = TransformRow(M1.r[0], M2);
     __m128 r1 = TransformRow(M1.r[1], M2);
     __m128 r2 = TransformRow(M1.r[2], M2);
     __m128 r3 = TransformRow(M1.r[3], M2);
     _MM_TRANSPOSE4_PS(r0, r1, r2, r3);
-    Matrix4 result;
+    DirectX::XMMATRIX result;
     result.r[0] = r0;
     result.r[1] = r1;
     result.r[2] = r2;
@@ -2478,7 +2479,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pre
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2487,7 +2488,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precip
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Precipitation);
 }
 
 // @f4 0x1429da3b0  bsmain/bspointerhandlemanager.h:614
@@ -2495,8 +2496,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_Precipitation
 
@@ -2505,8 +2506,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Preci
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation
 
@@ -2515,8 +2516,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation
 
@@ -2524,8 +2525,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precip
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation);
 }
 
 // @f4 0x1429da3f0  bsresource/bsresourcestreamer.h:162
@@ -2533,8 +2534,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipit
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
@@ -2583,10 +2584,9 @@ void init_PrecipLoadArgs()
 extern float fHk2BSScaleSC_Precipitation;
 extern float fBS2HkScaleSC_Precipitation;
 
-float init_bhkConvert_fBS2HkScaleSC_Precipitation()
+void init_bhkConvert_fBS2HkScaleSC_Precipitation()
 {
     fBS2HkScaleSC_Precipitation = 1.0f / fHk2BSScaleSC_Precipitation;
-    return 1.0f / fHk2BSScaleSC_Precipitation;
 }
 
 // @f4 0x1429da510  bshavok/bhkconvert.h:61
@@ -2622,7 +2622,7 @@ void init_bhkConvert_vHk2BSScaleSC_Precipitation()
 // @f4 0x142b709d0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2636,7 +2636,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142b70a30
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitation()
 {
@@ -2644,7 +2644,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Precipitati
 
 // @f4 0x142b70a40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Precipitation()
 {
@@ -2653,7 +2653,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Preci
 
 // @f4 0x142b70a50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitation()
 {
@@ -2662,7 +2662,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_Precipitatio
 
 // @f4 0x142b70a60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation()
 {
@@ -2670,7 +2670,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation(
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_Precipitation
 
 // @f4 0x142b70a70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::PrecipLoadArgs'
 
 void atexit_PrecipLoadArgs()
 {

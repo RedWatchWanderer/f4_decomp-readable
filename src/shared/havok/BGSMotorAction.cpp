@@ -91,9 +91,8 @@ int BGSMotorAction_Add(TESObjectREFR& arReference, const BSFixedString& arTarget
 {
     int ret_p2;
 
-    ExtraInitActions* actions;
     FanMotor* action;
-    actions = ExtraInitActions_GetOrCreate(arReference);
+    ExtraInitActions* actions = ExtraInitActions_GetOrCreate(arReference);
     InitActionI* found = ExtraInitActions_Find(actions, 1);
 
     if (!found)
@@ -424,9 +423,9 @@ bool BGSMotorAction::SetOn(TESObjectREFR& arReference, bool abOn)
 // @f4 0x140059e80  shared/extradata/ExtraInitActions.h:136
 namespace ns_BGSMotorAction_lambda_571b29cc_operator_call {
 struct LocalVT { char pad[8]; void (*OnInit)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnInit(arAction, *(void**)a);
     return true;
@@ -436,9 +435,9 @@ bool BGSMotorAction_lambda_571b29cc_operator_call(void* a, Obj* arAction)
 // @f4 0x140059eb0  shared/extradata/ExtraInitActions.h:139
 namespace ns_BGSMotorAction_lambda_3d8b9731_operator_call {
 struct LocalVT { char pad[0x10]; void (*OnDetach)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnDetach(arAction, *(void**)a);
     return true;
@@ -448,9 +447,9 @@ bool BGSMotorAction_lambda_3d8b9731_operator_call(void* a, Obj* arAction)
 // @f4 0x140059ee0  shared/extradata/ExtraInitActions.h:150
 namespace ns_BGSMotorAction_lambda_21e5af72_operator_call {
 struct LocalVT { char pad[0x28]; void (*OnFinishLoadGame)(void*, void*); };
-struct Obj { LocalVT* vt; };
+struct InitActionI { LocalVT* vt; };
 
-bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, Obj* arAction)
+bool BGSMotorAction_lambda_21e5af72_operator_call(void* a, InitActionI* arAction)
 {
     arAction->vt->OnFinishLoadGame(arAction, *(void**)a);
     return true;
@@ -1251,12 +1250,11 @@ void hknpBSWorld_unmarkForRead(__int64);
 
 int BGSMotorAction_Action_Attach(__int64 obj, __int64 apWorld)
 {
-    bool bres;
     __int64 value2;
     unsigned int value3;
     __int64 value4;
     __int64 value5;
-    bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
+    bool bres = ((BGSMotorAction::Action*)obj)->bAttached == 0;
     if (bres) {
         value2 = apWorld;
         value3 = 1;
@@ -2118,7 +2116,7 @@ extern "C" float vBS2HkScaleSC_BGSMotorAction;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSMotorAction;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSMotorAction;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSMotorAction()
 {
     float v = fBS2HkScaleSC_BGSMotorAction;
@@ -2135,7 +2133,7 @@ extern "C" float vHk2BSScaleSC_BGSMotorAction;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSMotorAction;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSMotorAction;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSMotorAction()
 {
     float v = fHk2BSScaleSC_BGSMotorAction;
@@ -2147,7 +2145,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSMotorAction()
 
 // @f4 0x142b529e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction()
 {
@@ -2155,7 +2153,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAct
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMotorAction
 
 // @f4 0x142b529f0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorAction()
 {
@@ -2163,7 +2161,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMotorActi
 
 // @f4 0x142b52a00
 namespace ns_atexit_BGSMotorAction_registerFanMotor {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSMotorAction::registerFanMotor'
 
 extern char IBSTCreator_InitActionI_vftable;
 extern void* BGSMotorAction_registerFanMotor;

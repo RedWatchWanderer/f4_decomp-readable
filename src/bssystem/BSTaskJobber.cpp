@@ -666,28 +666,28 @@ private:
 bool BSTaskJobber::AddTaskJob(Task* apTask)
 {
 	unsigned int uiJobList = uiWhichJoblistAdding;
-	unsigned int uiAdded = uiAddedCount[uiJobList];
-	if (uiAdded < uiMaxJobs)
+	unsigned int uicount = uiAddedCount[uiJobList];
+	if (uicount < uiMaxJobs)
 	{
 		BSJobs_JobList_AddJob(pJobListA[uiJobList], JobFn, apTask, 0);
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pOwner = this;
 		apTask->pNext = 0;
 		if (bSharedSlots)
 		{
-			pJobListAddingHeads[uiAdded] = apTask;
-			ppJobListAddingTails[uiAdded] = &apTask->pNext;
+			pJobListAddingHeads[uicount] = apTask;
+			ppJobListAddingTails[uicount] = &apTask->pNext;
 		}
 		return true;
 	}
 
 	if (bSharedSlots)
 	{
-		unsigned int uipos = (uiMaxJobs - 1) & uiAdded;
+		unsigned int uipos = (uiMaxJobs - 1) & uicount;
 		Task** ppTail = ppJobListAddingTails[uipos];
 		*ppTail = apTask;
 		ppJobListAddingTails[uipos] = &apTask->pNext;
-		uiAddedCount[uiWhichJoblistAdding] = uiAdded + 1;
+		uiAddedCount[uiWhichJoblistAdding] = uicount + 1;
 		apTask->pNext = 0;
 		apTask->pOwner = this;
 		return true;
@@ -738,16 +738,15 @@ uint64_t BSJobs_JobList_Submit(uint64_t, uint32_t, uint32_t);
 
 void BSTaskJobber_SubmitCurrentJobListAndSwap(BSTaskJobber* self)
 {
-    const uint32_t value1 = self->uiWhichJoblistAdding;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 4) + 0x40);
+    const uint32_t oldWhichJoblistAdding = self->uiWhichJoblistAdding;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldWhichJoblistAdding) * 4) + 0x40);
     if (value2 == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value1) * 8) + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(oldWhichJoblistAdding) * 8) + 0x8);
     BSJobs_JobList_Submit(value3, 0, 0);
     self->uiWhichJoblistAdding = (self->uiWhichJoblistAdding ^ 1);
-    const uint32_t value6 = self->uiWhichJoblistAdding;
-    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(value6) * 4) + 0x40) = 0;
-    return;
+    const uint32_t whichJoblistAdding = self->uiWhichJoblistAdding;
+    *reinterpret_cast<uint32_t*>(reinterpret_cast<uint64_t>(self) + (static_cast<uint64_t>(whichJoblistAdding) * 4) + 0x40) = 0;
 }
 }   // namespace ns_BSTaskJobber_SubmitCurrentJobListAndSwap

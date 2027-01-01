@@ -67,7 +67,6 @@ void NiExtraDataController_LoadBinary();
 void NiColorExtraDataController_LoadBinary(void)
 {
     NiExtraDataController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c39e60  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:131
@@ -76,7 +75,6 @@ void NiExtraDataController_LinkObject();
 void NiColorExtraDataController_LinkObject(void)
 {
     NiExtraDataController_LinkObject();
-    return;
 }
 
 // @f4 0x141c39e70  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:136
@@ -85,7 +83,6 @@ void NiExtraDataController_RegisterStreamables();
 void NiColorExtraDataController_RegisterStreamables(void)
 {
     NiExtraDataController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c39e80  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:141
@@ -94,7 +91,6 @@ void NiExtraDataController_SaveBinary();
 void NiColorExtraDataController_SaveBinary(void)
 {
     NiExtraDataController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c39e90  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:146
@@ -103,7 +99,6 @@ void NiExtraDataController_IsEqual();
 void NiColorExtraDataController_IsEqual(void)
 {
     NiExtraDataController_IsEqual();
-    return;
 }
 
 // @f4 0x141c39ea0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
@@ -155,14 +150,14 @@ void* Create_NiColorExtraDataController()
 
 // @f4 0x141c39f50  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:30
 // Base constructor of the object.
-void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object);
+void NiExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString&);
 
 extern const char NiColorExtraDataController_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object)
+ConstructedObject* NiColorExtraDataController_ctor_BSFixedString(ConstructedObject* object, const BSFixedString& kColorExtraDataName)
 {
-    NiExtraDataController_ctor_BSFixedString(object);
+    NiExtraDataController_ctor_BSFixedString(object, kColorExtraDataName);
     object->vtable = &NiColorExtraDataController_vftable;
     return object;
 }
@@ -361,11 +356,11 @@ void NiColorExtraDataController_SynchronizePoseInterpolator(NiColorExtraDataCont
 // @f4 0x141c3a120  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:63
 namespace ns_NiColorExtraDataController_CreateBlendInterpolator {
 struct ColorInterpolator;
-struct ColorExtraDataController;
+struct NiColorExtraDataController;
 
 ColorInterpolator* NiBlendColorInterpolator_ctor_bool(void* memory, bool useDefault, float time, bool initialize);
 
-ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(ColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
+ColorInterpolator* NiColorExtraDataController_CreateBlendInterpolator(NiColorExtraDataController* controller, void* usIndex, bool bManagerControlled,
                                 void* bAccumulateAnimations, float fWeightThreshold, bool ucArraySize)
 {
     void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
@@ -396,7 +391,7 @@ CombatInventoryItem* CombatInventoryItem::NiColorExtraDataController_ctor()
 }   // namespace ns_NiColorExtraDataController_ctor
 
 // @f4 0x141c3a1c0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:100
-// NiColorExtraDataController_InterpolatorIsCorrectType: calls virtual function 50 of the given object (this object is not used).
+// NiColorExtraDataController_InterpolatorIsCorrectType: calls IsColorAValueSupported of the given object (this object is not used).
 // src: reasoned (name unknown)
 class Inner {
 public:
@@ -456,12 +451,12 @@ public:
 struct Object {
     uint64_t unk00;  // 00
 
-    void NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
+    bool NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object);
 };
 
-void Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
+bool Object::NiColorExtraDataController_InterpolatorIsCorrectType(Inner* a_object)
 {
-    a_object->IsColorAValueSupported();
+    return a_object->IsColorAValueSupported();
 }
 
 // @f4 0x141c3a1e0  gamebryo/corelibs/nianimation/NiColorExtraDataController.cpp:122
@@ -470,7 +465,6 @@ void NiColorExtraDataController_CreateObject();
 void CreateNS_NiColorExtraDataController_Create(void)
 {
     NiColorExtraDataController_CreateObject();
-    return;
 }
 
 // @f4 0x141c3a1f0
@@ -480,7 +474,6 @@ void NiExtraDataController_dtor();
 void NiColorExtraDataController_dtor(void)
 {
     NiExtraDataController_dtor();
-    return;
 }
 }   // namespace ns_NiColorExtraDataController_dtor
 

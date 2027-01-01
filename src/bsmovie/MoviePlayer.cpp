@@ -117,8 +117,8 @@ Object* Movie_PlaybackSettings_Create(Object* apThis, unsigned __int64 apFilenam
 {
 	apThis->pFilename = apFilename;
 	apThis->pSuffix = apSuffix;
-	apThis->PreferredAudioTrack = (unsigned int)aPreferredAudioTrack;
-	apThis->Options = (unsigned char)aOptions;
+	apThis->PreferredAudioTrack = aPreferredAudioTrack;
+	apThis->Options = aOptions;
 	return apThis;
 }
 
@@ -172,7 +172,6 @@ void Movie_dtor(Movie* apThis)
 {
 	apThis->pVtable = Movie_vftable;
 	unsigned __int64 stop = Movie_Stop();
-	unsigned __int64 v0 = stop;
 	unsigned __int64 instance = BSAudioManager_QInstance();
 	BSAudioManager_MasterVolumeChangedSinkRegistrar(instance, 0, apThis);
 	apThis->pVtable = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
@@ -677,14 +676,13 @@ public:
 
 void MoviePlayer_ClearPreloaded(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 == 0) {
+    const uint64_t oldThreadLoadedMovie = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldThreadLoadedMovie == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldThreadLoadedMovie);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
-    return;
 }
 
 // @f4 0x142484260  bsmovie/MoviePlayer.cpp:520
@@ -792,7 +790,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -815,7 +812,7 @@ float MoviePlayer::CalculateXOffset(float afScale, unsigned int afWidth, bool ab
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenWidth();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afWidth))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afWidth))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateXOffset
 
@@ -825,7 +822,6 @@ class MoviePlayer;
 
 class MoviePlayer
 {
-
 public:
 	virtual void V0();
 	virtual void MuteAudio();
@@ -849,7 +845,7 @@ float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool a
 	return 0.0f;
 	}
 	unsigned int r0 = GetScreenHeight();
-	return ((float)((__int64)((unsigned __int64)((unsigned int)r0))) - ((float)((__int64)((unsigned __int64)((unsigned int)afHeight))) * afScale)) * 0.5f;
+	return ((float)((__int64)((unsigned __int64)(r0))) - ((float)((__int64)((unsigned __int64)(afHeight))) * afScale)) * 0.5f;
 }
 }   // namespace ns_MoviePlayer_CalculateYOffset
 
@@ -1241,8 +1237,7 @@ void* Movie_scalar_deleting_dtor(Movie* apArg1, int apArg2)
 {
     apArg1->m0 = Movie_vftable;
     Movie_Stop(apArg1, apArg2);
-    void* result2 = BSAudioManager_QInstance();
-    BSAudioManager_MasterVolumeChangedSinkRegistrar(result2, 0, apArg1);
+    BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), 0, apArg1);
     apArg1->m0 = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
     if ((apArg2 & 1) != 0)
     {

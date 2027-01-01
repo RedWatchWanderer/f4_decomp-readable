@@ -195,7 +195,7 @@ int SubtitleManager_lambda_108e8e09_operator_call(Target** slot)
 
 // @f4 0x1412b3950  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -206,7 +206,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int SubtitleManager_lambda_bbd91feb_operator_call(void* self, Closable21e* apAlias)
+int SubtitleManager_lambda_bbd91feb_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -572,15 +572,12 @@ void BSFixedStringCS_ctor_2(char*, void*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 SubtitleInfo* SubtitleInfo_ctor_SubtitleManager(SubtitleInfo* self, SubtitleInfo* p1)
 {
-    uint32_t v1 = p1->hSpeaker.iBits;
-    self->hSpeaker.iBits = v1;
+    self->hSpeaker.iBits = p1->hSpeaker.iBits;
     BSFixedStringCS_ctor_2((reinterpret_cast<char*>(&self->strSubtitleText)), (&p1->strSubtitleText));
-    TESTopicInfo* v3 = p1->pTopicInfo;
-    self->pTopicInfo = v3;
-    uint32_t v4 = p1->ePriority;
-    self->ePriority = v4;
-    uint32_t v5 = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
-    *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = v5;
+    self->pTopicInfo = p1->pTopicInfo;
+    uint32_t priority = p1->ePriority;
+    self->ePriority = priority;
+    *reinterpret_cast<uint32_t*>(&self->fDistFromPlayer) = *reinterpret_cast<uint32_t*>(&p1->fDistFromPlayer);
     return self;
 }
 }   // namespace ns_SubtitleInfo_ctor_SubtitleManager
@@ -590,8 +587,7 @@ uint64_t BSFixedStringCS_ctor_2(uint64_t, uint64_t);
 
 uint64_t SubtitleInfo_ctor_BSPointerHandle(uint64_t self, uint64_t ahSpeaker, uint64_t arSubtitleText, uint64_t apTopicInfo, uint64_t aePriority, float afDistFromPlayer)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahSpeaker);
-    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = value1;
+    *reinterpret_cast<uint32_t*>((self + 8) - 0x8) = *reinterpret_cast<const uint32_t*>(ahSpeaker);
     BSFixedStringCS_ctor_2((self + 8), arSubtitleText);
     *reinterpret_cast<uint64_t*>(self + 0x10) = apTopicInfo;
     *reinterpret_cast<float*>(self + 0x1c) = afDistFromPlayer;
@@ -885,7 +881,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_S
 // @f4 0x142acef70  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -1086,7 +1082,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sub
 
 // @f4 0x142bf55a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleManager()
 {
@@ -1095,7 +1091,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SubtitleMan
 
 // @f4 0x142bf55b0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager()
 {
@@ -1103,7 +1099,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleMana
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SubtitleManager
 
 // @f4 0x142bf55c0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager()
 {
@@ -1111,7 +1107,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_SubtitleManager()
 
 // @f4 0x142bf55d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SubtitleManager()
 {

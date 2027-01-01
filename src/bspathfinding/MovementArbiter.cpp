@@ -176,7 +176,7 @@ void MovementArbiter_RegisterSaveType(unsigned char aucSaveType, void* asArbiter
     {
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
-        S4_MovementArbiter = S4_MovementArbiter | 1u;
+        S4_MovementArbiter |= 1u;
         kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, asArbiterType);
@@ -204,7 +204,7 @@ void MovementArbiter_GetTypeFromSaveType(unsigned char aucSaveType, void* arsArb
     {
         kRegisteredTypes_uiSize_MovementArbiter = 0;
         kRegisteredTypes_uiLastFree_MovementArbiter = 0;
-        S4_MovementArbiter = S4_MovementArbiter | 1u;
+        S4_MovementArbiter |= 1u;
         kRegisteredTypes_pTerminator_MovementArbiter = BSTScatterTableKernel_deadbeef_uchar_6;
         kRegisteredTypes_pTable_MovementArbiter = 0;
         atexit_atonexit(atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes, arsArbiterType);
@@ -644,9 +644,9 @@ BSTScatterTableEntry_unsigned_char_BSFixedString* BSTScatterTableKernel::BSTScat
 {
     BSTScatterTableEntry_unsigned_char_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -842,7 +842,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uchar_BSFixedString_Mov
 
 // @f4 0x142c032c0
 namespace ns_atexit_anonymous_namespace_QRegisteredArbiterTypesMap_kRegisteredTypes {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::QRegisteredArbiterTypesMap::kRegisteredTypes'
 
 extern char kRegisteredTypes_at_8_MovementArbiter;
 void BSTScatterTableBase_dtor_uchar_6(void *object);

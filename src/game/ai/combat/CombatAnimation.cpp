@@ -122,9 +122,8 @@ struct vc0 {
 
 void CombatAnimation_Execute(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoIt();
-    return;
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoIt();
 }
 
 // @f4 0x140ff98e0  game/ai/combat/CombatAnimation.cpp:141
@@ -135,7 +134,6 @@ struct Localm18;
 
 class CombatAnimation
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -152,7 +150,6 @@ public:
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -375,15 +372,15 @@ unsigned char CombatAnimation::ExecuteTween(unsigned __int64 arLocation)
 	kLocalm18.f8 = r0;
 	kLocalm18.u0 = 0;
 	unsigned char setupTweenerForNextIdleTargetLocAndOrient = Actor_SetupTweenerForNextIdleTargetLocAndOrient(v1, u482, arLocation, &kLocalm18);
-	if ((unsigned char)setupTweenerForNextIdleTargetLocAndOrient)
+	if (setupTweenerForNextIdleTargetLocAndOrient)
 	{
 	unsigned char r2 = V5();
-	unsigned int v2 = (unsigned char)r2;
-	if (!(unsigned char)r2)
+	unsigned int v2 = r2;
+	if (!r2)
 	{
 	Actor_ClearTweenerData(ActionData_spRef);
 	}
-	return (unsigned char)(unsigned char)v2;
+	return (unsigned char)v2;
 	}
 	return 0;
 }
@@ -792,15 +789,15 @@ void CombatAnimation_FindAnimation(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    CombatAnimation_FindAnimation_lambda_0dd91ace((__int64)((__int64)(self)), (__int64)(v1001));
+    CombatAnimation_FindAnimation_lambda_0dd91ace(self, v1001);
     return;
 }
 
 // @f4 0x140ffa080  game/ai/combat/CombatAnimation.cpp:366
 namespace ns_CombatAnimation_FindAnimation_float {
-struct SearchState;
+struct CombatAnimation;
 
 struct SearchBounds
 {
@@ -810,9 +807,9 @@ struct SearchBounds
     const float* afDirectionThreshold;
 };
 
-bool CombatAnimation_FindAnimation_lambda_a537aee3(SearchState* search, const SearchBounds& bounds);
+bool CombatAnimation_FindAnimation_lambda_a537aee3(CombatAnimation* search, const SearchBounds& bounds);
 
-bool CombatAnimation_FindAnimation_float(SearchState* search, float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
+bool CombatAnimation_FindAnimation_float(CombatAnimation* search, float afMinDistance, float afMaxDistance, float afDirection, float afDirectionThreshold)
 {
     const SearchBounds bounds = { &afMinDistance, &afMaxDistance, &afDirection, &afDirectionThreshold };
     return CombatAnimation_FindAnimation_lambda_a537aee3(search, bounds);
@@ -1238,7 +1235,6 @@ void CombatAnimation_LoadClipData();
 void CombatAnimation_lambda_0dd91ace_helper_func_cdecl(void)
 {
     CombatAnimation_LoadClipData();
-    return;
 }
 
 // @f4 0x140ffaa90  game/ai/combat/CombatAnimation.cpp:356
@@ -1279,11 +1275,7 @@ extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* 
     float* f1 = *reinterpret_cast<float**>(p + 0x08);
     float* f2 = *reinterpret_cast<float**>(p + 0x10);
     float* f3 = *reinterpret_cast<float**>(p + 0x18);
-    float v3 = f3[0];
-    float v2 = f2[0];
-    float v1 = f1[0];
-    float v0 = f0[0];
-    CombatAnimation_CheckAnimation(arAnim, v0, v1, v2, v3);
+    CombatAnimation_CheckAnimation(arAnim, f0[0], f1[0], f2[0], f3[0]);
 }
 
 // @f4 0x140ffab10  bsmain/BSQueuedResourceCollection.h:216
@@ -1919,7 +1911,7 @@ void init_bhkConvert_vHk2BSScaleSC_CombatAnimation()
 // @f4 0x142be9df0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1933,7 +1925,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142be9e50
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnimation()
 {
@@ -1941,7 +1933,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CombatAnima
 
 // @f4 0x142be9e60
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation()
 {
@@ -1949,7 +1941,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimat
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CombatAnimation
 
 // @f4 0x142be9e70
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CombatAnimation()
 {

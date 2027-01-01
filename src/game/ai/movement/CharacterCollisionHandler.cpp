@@ -224,14 +224,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char bhkCharacterCollisionHandler_vftable[];
 extern char* BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler;
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: bhkCharacterCollisionHandler::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* bhkCharacterCollisionHandler_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = bhkCharacterCollisionHandler_vftable;
     BSTSingletonExplicit_pInstanceS_bhkCharacterCollisionHandler = 0;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -427,7 +426,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Cha
 
 // @f4 0x142be4f90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCollisionHandler()
 {
@@ -436,7 +435,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_CharacterCo
 
 // @f4 0x142be4fa0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCollisionHandler()
 {
@@ -445,7 +444,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_CharacterCol
 
 // @f4 0x142be4fb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_CharacterCollisionHandler()
 {

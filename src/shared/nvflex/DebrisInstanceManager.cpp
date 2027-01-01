@@ -129,7 +129,7 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     __int64 ptr;
     __int64 value = obj + 16;
     if (value != 0) {
-        BSTSingletonSDMBase_pinstanceS_NVFlex = value + -16;
+        BSTSingletonSDMBase_pinstanceS_NVFlex = value - 16;
     } else {
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
@@ -154,9 +154,9 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     *(int*)(obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
     *(__int64*)(obj + 0x48) = 0;
     *(__int64*)(obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
-    __int64 ptr2 = *(__int64*)(obj + 0x18);
-    *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
-    *(int*)(ptr2 + 0xbc) = 1065353216;
+    __int64 debrisNode = *(__int64*)(obj + 0x18);
+    *(__int64*)(debrisNode + 0x108) |= (__int64)2048;
+    *(int*)(debrisNode + 0xbc) = 1065353216;
     ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
     return obj;
 }
@@ -270,8 +270,7 @@ void DebrisInstanceManager::Reset()
                     cur->pNext = 0;
                     if (value7)
                     {
-                        long count0;
-                        count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
                         if (0 == count0)
                         {
                             value7->DeleteThis();
@@ -995,30 +994,30 @@ uint32_t DebrisInstanceManager_lambda_1ae946bb_operator_call(Visitor* visitor, N
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1ae946bb
 
@@ -1155,21 +1154,23 @@ OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceMa
 // Private stand-ins (Q5 debt): reference-counted objects with the count at
 // +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
 // with 1 in edx to free).
-struct RefCounted42a {
+namespace NVFlex {
+struct DebrisInstanceGroup {
     virtual void reset();
     virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
+}
 
 struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
+    NVFlex::DebrisInstanceGroup* m_pObject;              // 0x00
 };
 
 // Replaces the held pointer: raises the newcomer's count, stores it, then
 // drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2(RefCell42a* self, RefCounted42a* apObject)
+RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2(RefCell42a* self, NVFlex::DebrisInstanceGroup* apObject)
 {
-    RefCounted42a* ptmp = self->m_pObject;
+    NVFlex::DebrisInstanceGroup* ptmp = self->m_pObject;
 
     if (ptmp != apObject) {
         if (apObject != NULL) {
@@ -1467,9 +1468,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_D
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1576,12 +1577,14 @@ void* BSTScatterTableEntry_QKey_DebrisInstanceGroup(void* value)
 }
 
 // @f4 0x140265610  bsshader/DebrisInstanceNode.h:40
-struct Obj {
+namespace NVFlex {
+struct DebrisInstanceNode {
     char m_pad_0x0[0x140];
     void* m_key;
 };
+}
 
-void* NVFlex_DebrisInstanceNode_QKey(Obj* self) { return self->m_key; }
+void* NVFlex_DebrisInstanceNode_QKey(NVFlex::DebrisInstanceNode* self) { return self->m_key; }
 
 // @f4 0x140265620  bscore/BSTScatterTable.h:163
 // src: reasoned name

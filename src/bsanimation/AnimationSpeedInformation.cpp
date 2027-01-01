@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationSpeedInformation in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <float.h>
@@ -33,6 +34,14 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "shared/RefCountedObject.h"
 #include "shared/NiBinaryStream.h"
+#include "BSTSmartPointer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+
+template <class T0, class T1> struct BSTTuple;
+namespace AnimationSpeedInformationTypes { struct RequestedSpeed; }
+
+template <unsigned N> class BSStaticStringT;
 
 // @f4 0x1416eb4d0  bsanimation/AnimationSpeedInformation.cpp:33
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
@@ -473,7 +482,7 @@ void* AnimationSpeedInformation_ctor(void* rcx)
 {
     *(uint64_t*)((uint8_t*)rcx + 0x0c) = 0;
     ((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_uiLastFree = 0;
-    *(void* *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
+    *&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTerminator = (void*)&BSTScatterTableKernel_deadbeef_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount;
     *(uint64_t *)&((fields::AnimationSpeedInformation *)rcx)->SpeedCountours_pTable = 0;
     return rcx;
 }
@@ -541,24 +550,24 @@ void LoadStringHelper_BSFixedString();
 void SaveLoadBinaryHelpers_LoadFixedString(void)
 {
     LoadStringHelper_BSFixedString();
-    return;
 }
 
 // @f4 0x1416ebdf0  bsanimation/AnimationSpeedInformation.cpp:448
-void LoadStringHelper_BSStaticStringT_260();
+void LoadStringHelper_BSStaticStringT_260(NiBinaryStream&, BSStaticStringT<260>&);
 
-void SaveLoadBinaryHelpers_LoadStringA(void)
+void SaveLoadBinaryHelpers_LoadStringA(NiBinaryStream& arStream, BSStaticStringT<260>& arString)
 {
-    LoadStringHelper_BSStaticStringT_260();
-    return;
+    LoadStringHelper_BSStaticStringT_260(arStream, arString);
 }
 
 // @f4 0x1416ec560  bscore/BSScrapArray.inl:84
-void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(void* apThis);
+void BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(void* apThis,
+    const BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>&);
 
-void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis)
+void* BSScrapArray_ctor_AnimationSpeedInformationTypes(void* apThis,
+    const BSTArray<BSTTuple<float,AnimationSpeedInformationTypes::RequestedSpeed>,BSTArrayHeapAllocator>& aCopy)
 {
-	BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(apThis);
+	BSTArray_ctor_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator(apThis, aCopy);
 	return apThis;
 }
 
@@ -1326,17 +1335,17 @@ void BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(void*
 
 void NiBinaryStream::LoadStringHelper_BSStaticStringT_260(void* arString)
 {
-    uint8_t length = 0;
-    m_uiAbsoluteCurrentPos += Read(&length, 1);
-    if (!length)
+    uint8_t ucsize = 0;
+    m_uiAbsoluteCurrentPos += Read(&ucsize, 1);
+    if (!ucsize)
     {
         BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, "");
         return;
     }
     ScrapBuffer stringBuffer;
-    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, length, 8);
+    MemoryManager_AutoScrapBuffer_ctor_uint64(&stringBuffer, ucsize, 8);
     char* preadString = (char*)stringBuffer.pPtr;
-    uint32_t n = length;
+    uint32_t n = ucsize;
     m_uiAbsoluteCurrentPos += Read(preadString, n);
     BSStringT_char_260_FixedLengthMemoryManagementPol_operator_add_assign(arString, preadString);
     MemoryManager_AutoScrapBuffer_dtor(&stringBuffer);
@@ -1447,7 +1456,7 @@ void NiStreamLoadBinary_char_uint(NiBinaryStream* binstream, void* value, unsign
 
 // @f4 0x1416ed000  gamebryo/corelibs/nisystem/NiBinaryStream.h:151
 namespace ns_NiStreamLoadBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1495,7 +1504,7 @@ void NiStreamSaveBinary_char(NiBinaryStream* binstream, const void* value, unsig
 
 // @f4 0x1416ed040  gamebryo/corelibs/nisystem/NiBinaryStream.h:164
 namespace ns_NiStreamSaveBinary_unsigned_char_NiBinaryStream {
-// A byte stream.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct NiBinaryStream {
     virtual void Unknown00();
     virtual void Unknown01();
@@ -1552,18 +1561,18 @@ struct Cls {
 
 extern "C" void SaveStringHelper_BSFixedString(Cls* arStream, void* arStringC)
 {
-    uint8_t flag;
+    uint8_t ucsize;
     if (BSFixedString_QLength(arStringC)) {
-        flag = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
+        ucsize = static_cast<uint8_t>(BSFixedString_QLength(arStringC) + 1);
     } else {
-        flag = 0;
+        ucsize = 0;
     }
     void** vtbl = arStream->vtbl;
-    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&flag, 1);
+    uint64_t r = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(&ucsize, 1);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r;
-    if (flag != 0) {
+    if (ucsize != 0) {
         void* p = BSFixedString_QString(arStringC);
-        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, flag);
+        uint64_t r2 = reinterpret_cast<NiBinaryStream*>(arStream)->DoWrite(p, ucsize);
         *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(arStream) + 8) += r2;
     }
 }
@@ -1682,17 +1691,8 @@ bool ScatterTable::SetAt(BSTScatterTableEntry* entries, uint32_t auiHashValue, c
 void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationSpeedInformation(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(table);
-    }
-}
+class AnimationSpeedContour;
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSFixedString&, const BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>&, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1416ed470  bscore/BSTArray.inl:43
 namespace ns_BSTArray_ctor_AnimationSpeedInformation {
@@ -2284,15 +2284,8 @@ uint32_t BSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountArr
 }   // namespace ns_BSTArray_AddUninitialized_AnimationSpeedContour
 
 // @f4 0x1416edf60  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationSpeedContour {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_AnimationSpeedContour(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimationSpeedContour
+class AnimationSpeedContour;
+template BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1416edfb0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTTuple_float_AnimationSpeedInformationTypes_RequestedSpeed_BSScrapArrayAllocator {
@@ -2451,11 +2444,13 @@ AnimationSpeedContour* BSTCreateFactoryManager_BSFixedString_AnimationSpeedConto
 }   // namespace ns_BSTCreateFactoryManager_BSFixedString_AnimationSpeedContour_32_Create
 
 // @f4 0x1416ee160  bscore/BSTScatterTable.h:1666
-
-void BSTScatterTableHeapAllocator_Deallocate_AnimationSpeedContour(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+class AnimationSpeedContour;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1416ee1c0  bscore/BSTScatterTable.h:211
 namespace ns_BSTScatterTableKernel_DestructEntry_AnimationSpeedContour {
@@ -2520,37 +2515,8 @@ void BSTArray_DestructItems_AnimationSpeedContour(RefObjectPtrArray* a_array, ui
 }
 
 // @f4 0x1416ee280  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_AnimationSpeedContour {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_AnimationSpeedInformation(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_AnimationSpeedContour(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_AnimationSpeedContour
+class AnimationSpeedContour;
+template bool BSTHashMap<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::MapBase::GetAt(const BSFixedString&, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x1416ee2e0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2 {
@@ -2583,34 +2549,8 @@ TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTr
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationSpeedInformation_2
 
 // @f4 0x1416ee340  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_AnimationSpeedInformation_2
+class AnimationSpeedContour;
+template const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1416ee3a0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedContour_32 {
@@ -2656,34 +2596,8 @@ bool ScatterTableGet(BSTScatterTableBase* table, const uint64_t& aKey, void*& aV
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedContour_32
 
 // @f4 0x1416ee440  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
-// Real name: BSTScatterTableBase<BSTScatterTableTraits<BSFixedString,
-// BSTSmartPointer<AnimationSpeedContour>, ...>, 8>::GetAtImpl  // src: PDB 1.10.155
-
-struct AnimationSpeedContour;
-
-struct SmartPtr {
-	void* pPtr;
-};
-
-struct BSTScatterTableBase {
-	char pad[0x20];
-	void* pTable;
-};
-
-// BSCRC32::GenerateCRC  // src: PDB 1.10.155
-void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t data, uint32_t seed);
-
-// BSTScatterTableKernel<...>::GetAt<BSTSmartPointer<AnimationSpeedContour> >  // src: PDB 1.10.155
-bool BSTScatterTableKernel_GetAt_AnimationSpeedInformation(BSTScatterTableBase* table, void* pTable, uint32_t hash,
-	const BSFixedString* key, SmartPtr* value);
-
-bool BSTScatterTableBase_GetAtImpl_AnimationSpeedContour(BSTScatterTableBase* self, const BSFixedString* aKey, SmartPtr* aValue) {
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey->pData, 0);
-	return BSTScatterTableKernel_GetAt_AnimationSpeedInformation(self, self->pTable, hash, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount
+class AnimationSpeedContour;
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableBase::GetAtImpl(const BSFixedString&, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>&) const;
 
 // @f4 0x1416ee4a0  bssystem/bstfactory.h:124
 namespace ns_BSTFactoryManager_GetFactory_AnimationSpeedContour {
@@ -2734,40 +2648,8 @@ void* ScatterTableFindValue(Owner* table, const uint64_t& arName)
 }   // namespace ns_BSTFactoryManager_GetFactory_AnimationSpeedContour
 
 // @f4 0x1416ee530  bscore/BSTScatterTable.h:236
-// BSTScatterTableEntry<BSFixedString, BSTSmartPointer<AnimationSpeedContour,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
-struct BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry {
-    void* Key;
-    void* Value;
-    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys BSFixedString and values BSTSmartPointer<AnimationSpeedContour,BSTSmartPointerIntrusiveRefCount>: the counts of a hash table.
-struct BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntryKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* apTable);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntryKernel::GetNewEntry(BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* apTable)
-{
-    BSFixedStringBSTSmartPointerAnimationSpeedContourBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
+class AnimationSpeedContour;
+template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry* BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1416ee610  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_float_AnimationSpeedInformationTypes_RequestedSpeed {
@@ -2799,12 +2681,8 @@ void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_32()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_32
 
 // @f4 0x1416ee680  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount
+class AnimationSpeedContour;
+template void BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableKernel::NoOpFunctor(const BSFixedString&, const BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1416ee690  bscore/bstsingleton.h:412
 namespace ns_BSTSingletonImplicit_QInstance_AnimationSpeedContour {
@@ -2897,67 +2775,8 @@ FactoryInstance& BSTSingletonImplicit<FactoryInstance>::QInstance()
 }   // namespace ns_BSTSingletonImplicit_QInstance_AnimationSpeedContour
 
 // @f4 0x1416ee810  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount {
-struct BSTScatterTableEntry
-{
-	void* Key;
-	void* Value;
-	BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint32_t uiFree;
-	uint32_t uiLastFree;
-	BSTScatterTableEntry* pTerminator;
-	void* unk18;
-	BSTScatterTableEntry* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
-
-// Doubles the table (8 entries when empty) and re-inserts every used entry.
-void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(BSTScatterTableBase* table)
-{
-	uint32_t oldCapacity = table->uiSize;
-	BSTScatterTableEntry* poldTable = table->pTable;
-	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
-	table->uiSize = uinewsize;
-	table->uiFree = uinewsize;
-	table->pTable = entries;
-	table->uiLastFree = uinewsize;
-	if (entries)
-	{
-		BSTScatterTableEntry* slot = entries;
-		for (uint32_t n = uinewsize; n != 0; --n)
-		{
-			slot->pNext = NULL;
-			++slot;
-		}
-	}
-	if (!poldTable)
-		return;
-	BSTScatterTableEntry* pentry = poldTable;
-	uint32_t uioldsize = oldCapacity;
-	while (uioldsize)
-	{
-		--uioldsize;
-		if (pentry->pNext)
-		{
-			uint32_t hash;
-			BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-			BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(table, table->pTable, hash, pentry);
-		}
-		++pentry;
-	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount
+class AnimationSpeedContour;
+template void BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableBase::Rehash();
 
 // @f4 0x1416ee920  bscore/BSTArray.inl:451
 namespace ns_BSTArray_SetAllocSize_AnimationSpeedContour {
@@ -2979,71 +2798,12 @@ void Array::BSTArray_SetAllocSize_AnimationSpeedContour(uint32_t aiAllocSize)
 }   // namespace ns_BSTArray_SetAllocSize_AnimationSpeedContour
 
 // @f4 0x1416ee970  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2 {
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_AnimationSpeedInformation_2
+class AnimationSpeedContour;
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableKernel::SetAt(BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry*, unsigned int, BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableEntry*);
 
 // @f4 0x1416eeac0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_AnimationSpeedInformation(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_AnimationSpeedInformation(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_AnimationSpeedContour_BSTSmartPointerIntrusiveRefCount(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_AnimationSpeedInformation_2
+class AnimationSpeedContour;
+template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>>::TableBase::SetAtImpl(const BSFixedString&, const BSTSmartPointer<AnimationSpeedContour, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x142ae0d00  bscore/bscoremath.h:53
 extern float DEG_1_AnimationSpeedInformation;
@@ -3139,7 +2899,7 @@ void DestroyINISetting_fSameBinAdjustment_Animation()
 
 // @f4 0x142bfc7c0
 namespace ns_atexit_BSTSingletonImplicit_instance_AnimationSpeedContour {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<BSTFactoryManager<BSFixedString,IBSTCreator<AnimationSpeedContour>,32,BSTSingletonImplicit> >::Q...'
 
 extern char instance_at_8_AnimationSpeedInformation;
 void BSTScatterTableBase_dtor_AnimationSpeedContour(void *object);

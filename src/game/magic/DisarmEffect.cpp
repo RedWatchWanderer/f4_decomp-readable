@@ -310,18 +310,17 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);
-	if ((unsigned char)canBeDisarmed)
+	if (canBeDisarmed)
 	{
 	unsigned short level = Actor_GetLevel(ptargetActor);
-	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude((unsigned short)level, arArgs);
-	if ((unsigned char)checkTargetLevelMagnitude)
+	unsigned char checkTargetLevelMagnitude = ActiveEffectFactory_CheckTargetLevelMagnitude(level, arArgs);
+	if (checkTargetLevelMagnitude)
 	{
 	return 1;
 	}
@@ -460,15 +459,13 @@ void DisarmEffect_Update(DisarmEffect* apArg1, float apArg2)
     uint32_t local;
     if (ptargetActor)
     {
-        uint64_t flags;
-        flags = ptargetActor->m134;
+        uint64_t flags = ptargetActor->m134;
         if (((uint8_t)(flags >> 9) & 1) != 0)
         {
             uint64_t actorHandle;
             local = apArg1->hCaster;
             void* taskQueue = TaskQueueInterface_pInstance;
-            void* handle;
-            handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
+            void* handle = Actor_GetActorHandle(ptargetActor, &actorHandle);
             TaskQueueInterface_QueueActorDisarm(taskQueue, handle, &local);
             ActiveEffect_Dispel(apArg1, 0);
         }
@@ -659,7 +656,7 @@ void init_bhkConvert_vHk2BSScaleSC_DisarmEffect()
 // @f4 0x142bd4e40
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -674,7 +671,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd4ea0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffect()
 {
@@ -683,7 +680,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_DisarmEffec
 
 // @f4 0x142bd4eb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect()
 {
@@ -692,7 +689,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_DisarmEffect
 
 // @f4 0x142bd4ec0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_DisarmEffect()
 {

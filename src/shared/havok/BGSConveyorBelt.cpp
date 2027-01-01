@@ -559,11 +559,11 @@ struct Ctx
     int* res;
 };
 
-struct Arg;
-void* bhkNPCollisionObject_AccessWorld(Arg* arg);
-void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(BGSConveyorBelt_ConveyorBelt* holder, void* obj, Arg* arg, int flag);
+struct bhkNPCollisionObject;
+void* bhkNPCollisionObject_AccessWorld(bhkNPCollisionObject* arg);
+void BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(BGSConveyorBelt_ConveyorBelt* holder, void* obj, bhkNPCollisionObject* arg, int flag);
 
-int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, Arg* apColObj)
+int BGSConveyorBelt_lambda_9ecf11c3_operator_call(Ctx* ctx, bhkNPCollisionObject* apColObj)
 {
     void* obj = bhkNPCollisionObject_AccessWorld(apColObj);
     if (obj)
@@ -592,8 +592,7 @@ uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t a
     if (pworld == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, pworld, apColObj, 0);
+    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(*reinterpret_cast<const uint64_t*>(self), pworld, apColObj, 0);
     return 0;
 }
 
@@ -1191,9 +1190,9 @@ uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWo
     *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = apWorld;
     self->eMark = static_cast<uint32_t>(aeMark);
     const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
-    if (!(value411 != 0)) {
-        if (!(apWorld == 0)) {
-            if (!(static_cast<uint32_t>(aeMark) != 0)) {
+    if (value411 == 0) {
+        if (apWorld != 0) {
+            if (static_cast<uint32_t>(aeMark) == 0) {
                 hknpBSWorld_markForRead(apWorld);
             } else {
                 hknpBSWorld_markForWrite(apWorld);
@@ -1335,7 +1334,7 @@ void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 
 // @f4 0x140058760  Havok/physics/physics/dynamics/modifier/surfacevelocity/linearsurfacevelocity/hknpLinearSurfaceVelocity.h:29
 namespace ns_hknpLinearSurfaceVelocity_operator_new_BGSConveyorBelt {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1666,9 +1665,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableK
 {
     BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2848,7 +2847,7 @@ extern "C" float vBS2HkScaleSC_BGSConveyorBelt;
 extern "C" float vBS2HkScaleSC_m128_f32_1_BGSConveyorBelt;
 extern "C" float vBS2HkScaleSC_m128_f32_2_BGSConveyorBelt;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_BGSConveyorBelt()
 {
     float v = fBS2HkScaleSC_BGSConveyorBelt;
@@ -2865,7 +2864,7 @@ extern "C" float vHk2BSScaleSC_BGSConveyorBelt;
 extern "C" float vHk2BSScaleSC_m128_f32_1_BGSConveyorBelt;
 extern "C" float vHk2BSScaleSC_m128_f32_2_BGSConveyorBelt;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 {
     float v = fHk2BSScaleSC_BGSConveyorBelt;
@@ -2876,7 +2875,7 @@ void init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt()
 }   // namespace ns_init_bhkConvert_vHk2BSScaleSC_BGSConveyorBelt
 
 // @f4 0x142b52990
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyorBelt()
 {
@@ -2884,7 +2883,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSConveyor
 
 // @f4 0x142b529a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorBelt()
 {
@@ -2893,7 +2892,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSConveyorB
 
 // @f4 0x142b529b0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltVelocityNodeNameSC'
 
 extern char ConveyorBeltVelocityNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2903,7 +2902,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltVelocityNodeNameSC() { BSFixedString_dto
 
 // @f4 0x142b529c0
 namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::ConveyorBeltsNodeNameSC'
 
 extern char ConveyorBeltsNodeNameSC;
 void BSFixedString_dtor(void *object);
@@ -2912,7 +2911,7 @@ void atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC() { BSFixedString_dtor(&Conv
 }   // namespace ns_atexit_BGSConveyorBelt_ConveyorBeltsNodeNameSC
 
 // @f4 0x142b529d0
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BGSConveyorBelt::registerConveyorBelt'
 
 extern char IBSTCreator_InitActionI_vftable;
 extern void* BGSConveyorBelt_registerConveyorBelt;

@@ -35,7 +35,7 @@ void NiBooleanExtraData::CopyMembers(Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
 	unsigned char u182 = m_bValue;
-	pDest->m_bValue = (unsigned char)u182;
+	pDest->m_bValue = u182;
 }
 }   // namespace ns_NiBooleanExtraData_CopyMembers
 
@@ -105,7 +105,6 @@ void NiExtraData_LinkObject();
 void NiBooleanExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd03c0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:56
@@ -114,7 +113,6 @@ void NiExtraData_RegisterStreamables();
 void NiBooleanExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd03d0  gamebryo/corelibs/nimain/NiBooleanExtraData.cpp:61

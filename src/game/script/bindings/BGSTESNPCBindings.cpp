@@ -189,13 +189,13 @@ unsigned __int64 GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_G
 }   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetRace_ActorBase_GetRace
 
 // @f4 0x1413f4d50  game/script/bindings/BGSTESNPCBindings.cpp:96
-class ScriptFormValue;
+class TESNPC;
 class FormValueData;
 
 uint16_t TESActorBaseData_GetLevel(const FormValueData* data);
 
 // src: reasoned name from returning the scaled 16-bit value in the form data.
-uint32_t ReadScaledFormValue(void*, void*, const ScriptFormValue* form)
+uint32_t ReadScaledFormValue(void*, void*, const TESNPC* form)
 {
     const FormValueData* data = reinterpret_cast<const FormValueData*>(
         reinterpret_cast<const unsigned char*>(form) + 0x68);
@@ -217,7 +217,7 @@ unsigned short GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBa
 }   // namespace ns_GameScript_BindTESNPCToScript_mem_ActorBase_GetLevelExact_ActorBase_GetLevelExact
 
 // @f4 0x1413f4d80  game/script/bindings/BGSTESNPCBindings.cpp:98
-// Same code as 0x14088d7f0 (matched). Original name unknown.
+// Same code as 0x14088d7f0 (matched). Original: GameScript::BindTESNPCToScript::mem_ActorBase_GetSex::ActorBase_GetSex
 
 void TESActorBase_GetSex(void*, void*, void*);
 
@@ -2894,7 +2894,8 @@ struct LocalE {
 };
 
 // 10-virtual class so Slot9 sits at vtable+0x48.
-class LocalV9 {
+namespace BSScript {
+class IVirtualMachine {
 public:
     virtual void Slot0();
     virtual void SetLoader();
@@ -2907,6 +2908,7 @@ public:
     virtual void Slot8();
     virtual bool GetScriptObjectType(int, void*);
 };
+}
 
 // Release target: vptr + refc@8, slot0(int).
 class ObjectTypeInfo {
@@ -2922,10 +2924,10 @@ class BSScript_TypeInfo {
 public:
     LocalE f00;         // +0x00 result store
 
-    BSScript_TypeInfo* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* p2);
+    BSScript_TypeInfo* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(BSScript::IVirtualMachine* p2);
 };
 
-BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(LocalV9* arVM)
+BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings(BSScript::IVirtualMachine* arVM)
 {
     uint64_t slot = 0;
     bool ok = arVM->GetScriptObjectType(13, &slot);
@@ -2986,7 +2988,8 @@ struct LocalE {
 };
 
 // 10-virtual class so Slot9 sits at vtable+0x48.
-class LocalV9 {
+namespace BSScript {
+class IVirtualMachine {
 public:
     virtual void Slot0();
     virtual void SetLoader();
@@ -2999,6 +3002,7 @@ public:
     virtual void Slot8();
     virtual bool GetScriptObjectType(int, void*);
 };
+}
 
 // Release target: vptr + refc@8, slot0(int).
 class ObjectTypeInfo {
@@ -3014,10 +3018,10 @@ class BSScript_TypeInfo {
 public:
     LocalE f00;         // +0x00 result store
 
-    BSScript_TypeInfo* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* p2);
+    BSScript_TypeInfo* BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(BSScript::IVirtualMachine* p2);
 };
 
-BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(LocalV9* arVM)
+BSScript_TypeInfo* BSScript_TypeInfo::BSScript_TypeTraits_TESClass_QTypeInfo_BGSTESNPCBindings_2(BSScript::IVirtualMachine* arVM)
 {
     uint64_t slot = 0;
     bool ok = arVM->GetScriptObjectType(13, &slot);
@@ -3300,7 +3304,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 
 // @f4 0x142bfa3d0
 namespace ns_atexit_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sBaseObjectNameC'
 
 extern char sBaseObjectNameC_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);
@@ -3310,7 +3314,7 @@ void atexit_BSScript_Constants_sBaseObjectNameC_BGSTESNPCBindings() { BSFixedStr
 
 // @f4 0x142bfa3e0
 namespace ns_atexit_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sEmptyStateNameC'
 
 extern char sEmptyStateNameC_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);
@@ -3320,7 +3324,7 @@ void atexit_BSScript_Constants_sEmptyStateNameC_BGSTESNPCBindings() { BSFixedStr
 
 // @f4 0x142bfa3f0
 namespace ns_atexit_BSScript_Constants_sSelfVarNameC_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sSelfVarNameC'
 
 extern char sSelfVarNameC_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);
@@ -3330,7 +3334,7 @@ void atexit_BSScript_Constants_sSelfVarNameC_BGSTESNPCBindings() { BSFixedString
 
 // @f4 0x142bfa400
 namespace ns_atexit_BSScript_Constants_sStateVarNameC_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sStateVarNameC'
 
 extern char sStateVarNameC_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);
@@ -3340,7 +3344,7 @@ void atexit_BSScript_Constants_sStateVarNameC_BGSTESNPCBindings() { BSFixedStrin
 
 // @f4 0x142bfa410
 namespace ns_atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSScript::Constants::sUngroupedPropertyGroupNameC'
 
 extern char sUngroupedPropertyGroupNameC_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);
@@ -3350,7 +3354,7 @@ void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSTESNPCBindings() 
 
 // @f4 0x142bfa420
 namespace ns_atexit_ScriptShared_sUserFlagConditional_BGSTESNPCBindings {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'ScriptShared::sUserFlagConditional'
 
 extern char sUserFlagConditional_BGSTESNPCBindings;
 void BSFixedString_dtor(void *object);

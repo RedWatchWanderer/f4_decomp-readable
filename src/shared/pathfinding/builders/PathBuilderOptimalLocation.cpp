@@ -151,7 +151,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_PathBuilderOptimalLocation()
 
 // @f4 0x142bbe800
 namespace ns_atexit_PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'PathBuilderOptimalLocation::autoRegisterPathBuilderOptimalLocationPath'
 
 extern char IPathBuilderFactoryBase_vftable;
 extern void* PathBuilderOptimalLocation_autoRegisterPathBuilderOptimalLocationPath;

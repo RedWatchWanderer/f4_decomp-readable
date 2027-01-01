@@ -23,6 +23,8 @@
 #include "enums/hkbNodeType.h"
 #include "hkbGeneratorOutput.h"
 
+class Dummy;
+
 // @f4 0x14173c7f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:327
 typedef uint16_t hkUint16;
 typedef uint32_t hkUint32;
@@ -691,13 +693,11 @@ extern "C" void hkbBehaviorGraph_setActiveGeneratorLocalTimeInternal(hkbBehavior
 // src: PC_PDB_2019 0x14173d450
 void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hkbGenerator* generatorTemplate, float localTime)
 {
-    hkArray_hkbNodeInfo_ptr* activeNodes;
-    activeNodes = m_activeNodes;
-    int index;
-    index = 0;
+    hkArray_hkbNodeInfo_ptr* activeNodes = m_activeNodes;
+    int index = 0;
     while (index < (&activeNodes->m_size)[0])
     {
-        *(uint8_t*)((uint8_t*)(*(index + (&activeNodes->m_data)[0])) + 0x3c) &= 0xdf;
+        *((uint8_t*)(*(index + (&activeNodes->m_data)[0])) + 0x3c) &= 0xdf;
         activeNodes = m_activeNodes;
         index++;
     }
@@ -708,7 +708,7 @@ void hkbBehaviorGraph::setActiveGeneratorLocalTime(hkbContext const& context, hk
     index = 0;
     while (index < (&activeNodes->m_size)[0])
     {
-        *(uint8_t*)((uint8_t*)(index[(&activeNodes->m_data)[0]]) + 0x3c) &= 0xdf;
+        *((uint8_t*)(index[(&activeNodes->m_data)[0]]) + 0x3c) &= 0xdf;
         activeNodes = m_activeNodes;
         index++;
     }
@@ -1419,11 +1419,11 @@ bool hkbGeneratorPartitionInfo_isAllPartitions(Record* record)
 }   // namespace ns_hkbGeneratorPartitionInfo_isAllPartitions
 
 // @f4 0x141747e70  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_int_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

@@ -254,10 +254,10 @@ public:
 
 uint8_t BSResourceFaceGenBinaryFile_seek(uint64_t self, uint64_t offsetFromBeginning)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (!(value1 == 0)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_13*>(value1)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
+    const uint64_t stream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (stream != 0) {
+        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream);
+        reinterpret_cast<DispatchInterface_13*>(stream)->Seek(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(offsetFromBeginning))));
         return 1;
     }
     return 0;
@@ -272,14 +272,13 @@ public:
 
 void BSResourceFaceGenBinaryFile_close(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x50);
-    if (value1 == 0) {
+    const uint64_t oldStream = *reinterpret_cast<const uint64_t*>(self + 0x50);
+    if (oldStream == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldStream);
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0;
-    return;
 }
 
 // @f4 0x14066a390  shared/facegen/BSFaceGenBinaryFile.cpp:225
@@ -403,16 +402,15 @@ extern uint32_t std_basic_string_char_std_char_traits_char_std_allocator_char_co
 
 bool std_operator_eq_char(std_basic_string_char* _Left,char *_Right)
 {
-  int uint;
-  int64_t value2;
+  int64_t length;
 
   if (*_Right == '\0') {
-    value2 = 0;
+    length = 0;
   }
   else {
-    value2 = strlen(_Right);
+    length = strlen(_Right);
   }
-  uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), (uint64_t)(_Left->_Mysize), (uint64_t)(_Right), (uint64_t)(value2));
+  int uint = std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64((uint64_t)(_Left), (uint64_t)(0), _Left->_Mysize, (uint64_t)(_Right), (uint64_t)(length));
   return uint == 0;
 }
 }   // namespace ns_std_operator_eq_char
@@ -455,9 +453,9 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* _First, void* _Last, void* _Dest)
 {
-    size_t count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
-    void* result = reinterpret_cast<uint8_t*>(_Dest) + count;
-    memmove(_Dest, _First, count);
+    size_t _Count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
+    void* result = reinterpret_cast<uint8_t*>(_Dest) + _Count;
+    memmove(_Dest, _First, _Count);
     return result;
 }
 }   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
@@ -471,8 +469,8 @@ void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* first, c
 
 // @f4 0x14066a720  VC/xmemory:458
 char* std_Uninit_move_char_char_char(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+    size_t _Count = end - begin;
+    return (char*)memmove(destination, begin, _Count) + _Count;
 }
 
 // @f4 0x14066a790  VC/xmemory:471
@@ -555,14 +553,14 @@ struct Object
 	char* _Mylast;
 	char* _Myend;
 };
-void std_vector_char_std_allocator_char_resize(Object* apThis);
+void std_vector_char_std_allocator_char_resize(Object* apThis, unsigned __int64);
 
-Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis)
+Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis, unsigned __int64 _Count)
 {
 	apThis->_Myfirst = 0;
 	apThis->_Mylast = 0;
 	apThis->_Myend = 0;
-	std_vector_char_std_allocator_char_resize(apThis);
+	std_vector_char_std_allocator_char_resize(apThis, _Count);
 	return apThis;
 }
 }   // namespace ns_std_vector_char_std_allocator_char_ctor_uint64
@@ -985,8 +983,8 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
     const char* data = this->_Myres < 16 ? this->_Bx : *reinterpret_cast<char* const*>(this->_Bx);
     size_t n = _N0 < _Count ? _N0 : _Count;
 
-    size_t ans = n == 0 ? 0 : memcmp_2(data + _Off, _Ptr, n);
-    return ans != 0 ? static_cast<int>(ans) : (_N0 < _Count ? -1 : (_N0 == _Count ? 0 : 1));
+    size_t _Ans = n == 0 ? 0 : memcmp_2(data + _Off, _Ptr, n);
+    return _Ans != 0 ? static_cast<int>(_Ans) : (_N0 < _Count ? -1 : (_N0 == _Count ? 0 : 1));
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64
 
@@ -1083,7 +1081,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BSFaceGenBinaryFile()
 }
 
 // @f4 0x142bb6f20
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBinaryFile()
 {
@@ -1091,7 +1089,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSFaceGenBin
 
 // @f4 0x142bb6f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSFaceGenBinaryFile()
 {

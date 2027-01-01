@@ -1,4 +1,5 @@
 // Functions of shared/animation/AnimationSystemUtils in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
@@ -30,7 +31,6 @@
 #include "Setting.h"
 #include "NiPoint4.h"
 #include "shared/TESObjectWEAP.h"
-#include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "Actor.h"
 #include "TESForm.h"
 #include "shared/Filter.h"
@@ -49,6 +49,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x1407ff740  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AnimationSystemUtils_lambda_3917b636_operator_call {
@@ -238,21 +240,18 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
     unsigned char clipGeneratorName[8];
     AnimationClipDataSingleton_AnimationClipData tmp2;
     unsigned char value7;
-    void* result;
-    unsigned char result2;
     void* result3;
     void* result4;
     unsigned char result5;
     unsigned char result6;
-    void* result7;
-    result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
-    result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
+    void* result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
+    unsigned char result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
     unsigned char value9;
     if (result2 != 0)
     {
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
-            BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+            BSFixedString_QEmptyString_local_static_guard |= 1;
             result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
             result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
@@ -273,7 +272,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         L_bb: ;
         value9 = 0;
     }
-    result7 = BSFixedString_dtor(clipGeneratorName);
+    void* result7 = BSFixedString_dtor(clipGeneratorName);
     return value9;
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
@@ -325,8 +324,8 @@ bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, Me
 // The same measurement when only the first result is wanted.
 bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, MeasureTarget* arEventName, float* arfTime, bool abRelativeToCurrent)
 {
-    float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &unused, abRelativeToCurrent);
+    float funused;
+    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &funused, abRelativeToCurrent);
 }
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
@@ -681,7 +680,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
     clipData.value1 = static_cast<uint64_t>(0);
     clipData.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&clipData));
-    if (!(static_cast<uint8_t>(callResult1) == 0)) {
+    if (static_cast<uint8_t>(callResult1) != 0) {
         const uint64_t value22 = clipData.value2;
         const uint64_t value12 = clipData.value1;
         BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
@@ -947,16 +946,16 @@ extern "C" NiControllerManager* NiControllerManager_GetNiControllerManager(void*
 // Checks whether any entry carries the wanted value.  src: reasoned name
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
-    bool found = false;
+    bool breturnVal = false;
     NiControllerManager* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
     if (pmanagerC != 0) {
         uint32_t uisequenceCountC = pmanagerC->m_kSequenceArray_m_usSize;
-        for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
+        for (uint32_t ui = 0; ui < uisequenceCountC && !breturnVal; ++ui) {
             NiControllerSequence* psequence = pmanagerC->m_kSequenceArray_m_pBase[ui];
-            found = psequence != 0 && psequence->m_eState == 1;
+            breturnVal = psequence != 0 && psequence->m_eState == 1;
         }
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 
@@ -1732,6 +1731,14 @@ void KillSDM()
 
 // @f4 0x140803440  shared/animation/AnimationSystemUtils.cpp:1522
 namespace ns_AnimationSystemUtils_PreloadAnimationData {
+class ScrapHeap;
+struct BSTObjectArenaScrapAllocBase
+{
+    BSTObjectArenaScrapAllocBase() throw();
+    BSTObjectArenaScrapAllocBase(ScrapHeap* apScrapHeap) throw();
+    ~BSTObjectArenaScrapAllocBase() throw();
+    ScrapHeap* pScrapHeap;
+};
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
@@ -1752,7 +1759,6 @@ struct BTreeNode {
   unsigned int uiCount;
 };
 extern void BSTBTreePolicy_IterateNode_SubgraphIdentifier(BTreeNode *apNode, void *apVisitor) throw();
-extern void BSTBTreePolicy_dtor_SubgraphIdentifier(void *self) throw();
 
 template <class T> class BSTScrapSet : public BSTObjectArenaScrapAlloc {
 public:
@@ -1762,7 +1768,7 @@ public:
     pNode->pChild = 0;
     pRoot = pNode;
   }
-  ~BSTScrapSet() { BSTBTreePolicy_dtor_SubgraphIdentifier(this); }
+  ~BSTScrapSet();
   template <class F> void ForEach(F &arFunctor) {
     struct Visitor {
       F *pFunctor;
@@ -2043,9 +2049,9 @@ void AnimationSystemUtils_ReleaseSubGraph(BSTSmartPointer_BSAnimationGraphManage
 
 // @f4 0x140804140  shared/animation/AnimationSystemUtils.cpp:891
 namespace ns_AnimationSystemUtils_lambda_a3494641_operator_call {
-class TrackedElement;
+class BShkbAnimationGraph;
 
-bool BShkbAnimationGraph_GetCurrentSpeedContourData(TrackedElement* element, void* first, void* second);  // the test run on the element
+bool BShkbAnimationGraph_GetCurrentSpeedContourData(BShkbAnimationGraph* element, void* first, void* second);  // the test run on the element
 
 // src: reasoned name. The test's arguments and where its answer goes.
 struct KindTestArguments {
@@ -2056,7 +2062,7 @@ struct KindTestArguments {
 
 // src: reasoned name (one instance of a visitor template). Runs the test on the element with the stored
 // arguments, stores the answer and stops (returns 0).
-uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, TrackedElement* arhkbAnimationGraph)
+uint32_t AnimationSystemUtils_lambda_a3494641_operator_call(KindTestArguments* arguments, BShkbAnimationGraph* arhkbAnimationGraph)
 {
     *arguments->bvalidContour = BShkbAnimationGraph_GetCurrentSpeedContourData(arhkbAnimationGraph, arguments->arIdentifier, arguments->arContourName);
     return BSContainer::Stop;
@@ -2365,9 +2371,9 @@ unsigned int BSTArray_Add_AnimationSystemUtils_UtilsClipData_BSScrapArrayAllocat
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm28(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm28, capacity2, 0x20);
-	if ((unsigned int)iindex != 0xffffffff)
+	if (iindex != 0xffffffff)
 	{
-	Elem1_8* v1 = (Elem1_8*)&((Elem1_8*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem1_8* v1 = &((Elem1_8*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (v1)
 	{
 	v1->f10 = aP2;
@@ -2599,7 +2605,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_SubBehaviorLoadedQueryFunctor
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2662,7 +2668,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_AnimationSystemUtils(BSAnimat
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[i];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -3925,7 +3931,12 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-// src: reasoned name. An object seen only as the parts its destructor destroys.
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
     char ClipGeneratorName[8];  // 8
@@ -3941,7 +3952,10 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(object, false);
     }
     return object;
 }
@@ -3986,58 +4000,7 @@ uint32_t BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized(S
 }   // namespace ns_BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_32_AddUninitialized
 
 // @f4 0x140806280  bscore/BSTObjectArena.h:554
-// src: reasoned name. A block of a chunked queue: 0x200 bytes of items, then the link to the next block.
-struct QueueBlock200 {
-    char cBuffer[0x200];    // 000
-    QueueBlock200* pNext;  // 200
-};
-
-// src: reasoned name. A position in a chunked queue: the item pointer and the block it lies in (null for "at the
-// read position").
-struct QueuePosition {
-    QueuePosition(char* item, QueueBlock200* block) : item(item), block(block) {}
-
-    char* item;            // 00
-    QueueBlock200* block;  // 08
-};
-
-// src: reasoned name. A chunked queue of 0x200-byte blocks.
-struct ChunkedQueue200 {
-    void* unk00;           // 00
-    QueueBlock200* first;  // 08
-    void* unk10;           // 10
-    QueueBlock200* last;   // 18
-    void* unk20;           // 20
-    char* readPosition;    // 28
-    char* writePosition;   // 30
-};
-
-class ChunkedQueue200Reader : public ChunkedQueue200 {
-public:
-    QueuePosition BSTObjectArena_Begin_BSFixedString_float();
-
-    // The read position, moved on to the next block when it sits at the end of the last one.
-    char* ReadStart() const
-    {
-        char* item = readPosition;
-        if (last) {
-            char* end = last->cBuffer + sizeof(last->cBuffer);
-            if (item >= end && last->pNext) {
-                item = reinterpret_cast<char*>(last->pNext);
-            }
-        }
-        return item;
-    }
-};
-
-// src: reasoned name (one instance of a chunked-queue template; the class exists only to make it a member). The
-// position to start reading from: when nothing is queued it is the read position, moved on to the next block when
-// it sits at the end of the last one; otherwise the write position in the first block.
-QueuePosition ChunkedQueue200Reader::BSTObjectArena_Begin_BSFixedString_float()
-{
-    return writePosition == readPosition ? QueuePosition(ReadStart(), 0)
-                                         : QueuePosition(first ? writePosition : 0, first);
-}
+template BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<BSTTuple<BSFixedString, float>, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x1408062f0  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_Begin_AnimationGraphData {
@@ -5650,7 +5613,7 @@ void init_bhkConvert_vHk2BSScaleSC_AnimationSystemUtils()
 
 // @f4 0x142bc2410
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSystemUtils()
 {
@@ -5659,7 +5622,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AnimationSy
 
 // @f4 0x142bc2420
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils()
 {
@@ -5667,7 +5630,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSys
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AnimationSystemUtils
 
 // @f4 0x142bc2430
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils()
 {
@@ -5675,7 +5638,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AnimationSystemUtils
 
 // @f4 0x142bc2440
 namespace ns_atexit_ActionChangeAnimArchetypeDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionChangeAnimArchetypeDO_SC'
 
 extern char ActionChangeAnimArchetypeDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5685,7 +5648,7 @@ void atexit_ActionChangeAnimArchetypeDO_SC() { BGSDefaultObject_dtor(&ActionChan
 
 // @f4 0x142bc2450
 namespace ns_atexit_ActionChangeAnimFlavorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionChangeAnimFlavorDO_SC'
 
 extern char ActionChangeAnimFlavorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5695,7 +5658,7 @@ void atexit_ActionChangeAnimFlavorDO_SC() { BGSDefaultObject_dtor(&ActionChangeA
 
 // @f4 0x142bc2460
 namespace ns_atexit_ActionDeferredKillDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionDeferredKillDO_SC'
 
 extern char ActionDeferredKillDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5705,7 +5668,7 @@ void atexit_ActionDeferredKillDO_SC() { BGSDefaultObject_dtor(&ActionDeferredKil
 
 // @f4 0x142bc2470
 namespace ns_atexit_ActionEnterDialogueCameraStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionEnterDialogueCameraStateDO_SC'
 
 extern char ActionEnterDialogueCameraStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5715,7 +5678,7 @@ void atexit_ActionEnterDialogueCameraStateDO_SC() { BGSDefaultObject_dtor(&Actio
 
 // @f4 0x142bc2480
 namespace ns_atexit_ActionFlinchStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionFlinchStartDO_SC'
 
 extern char ActionFlinchStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5725,7 +5688,7 @@ void atexit_ActionFlinchStartDO_SC() { BGSDefaultObject_dtor(&ActionFlinchStartD
 
 // @f4 0x142bc2490
 namespace ns_atexit_ActionIdleFlavorDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionIdleFlavorDO_SC'
 
 extern char ActionIdleFlavorDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5735,7 +5698,7 @@ void atexit_ActionIdleFlavorDO_SC() { BGSDefaultObject_dtor(&ActionIdleFlavorDO_
 
 // @f4 0x142bc24a0
 namespace ns_atexit_ActionInitializeToBaseStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInitializeToBaseStateDO_SC'
 
 extern char ActionInitializeToBaseStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5744,7 +5707,7 @@ void atexit_ActionInitializeToBaseStateDO_SC() { BGSDefaultObject_dtor(&ActionIn
 }   // namespace ns_atexit_ActionInitializeToBaseStateDO_SC
 
 // @f4 0x142bc24b0
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInstantAttackReset_DO'
 
 extern char ActionInstantAttackReset_DO;
 void BGSDefaultObject_dtor(void *object);
@@ -5753,7 +5716,7 @@ void atexit_ActionInstantAttackReset_DO() { BGSDefaultObject_dtor(&ActionInstant
 
 // @f4 0x142bc24c0
 namespace ns_atexit_ActionInstantInitializeToBaseStateDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionInstantInitializeToBaseStateDO_SC'
 
 extern char ActionInstantInitializeToBaseStateDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5763,7 +5726,7 @@ void atexit_ActionInstantInitializeToBaseStateDO_SC() { BGSDefaultObject_dtor(&A
 
 // @f4 0x142bc24d0
 namespace ns_atexit_ActionPerkCannibalDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionPerkCannibalDO_SC'
 
 extern char ActionPerkCannibalDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5773,7 +5736,7 @@ void atexit_ActionPerkCannibalDO_SC() { BGSDefaultObject_dtor(&ActionPerkCanniba
 
 // @f4 0x142bc24e0
 namespace ns_atexit_ActionPerkSandmanDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionPerkSandmanDO_SC'
 
 extern char ActionPerkSandmanDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5783,7 +5746,7 @@ void atexit_ActionPerkSandmanDO_SC() { BGSDefaultObject_dtor(&ActionPerkSandmanD
 
 // @f4 0x142bc24f0
 namespace ns_atexit_ActionUnconsciousStateEndDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionUnconsciousStateEndDO_SC'
 
 extern char ActionUnconsciousStateEndDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5793,7 +5756,7 @@ void atexit_ActionUnconsciousStateEndDO_SC() { BGSDefaultObject_dtor(&ActionUnco
 
 // @f4 0x142bc2500
 namespace ns_atexit_ActionUnconsciousStateStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ActionUnconsciousStateStartDO_SC'
 
 extern char ActionUnconsciousStateStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5803,7 +5766,7 @@ void atexit_ActionUnconsciousStateStartDO_SC() { BGSDefaultObject_dtor(&ActionUn
 
 // @f4 0x142bc2510
 namespace ns_atexit_IdleFemaleFrontBodyMenuDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleFemaleFrontBodyMenuDO_SC'
 
 extern char IdleFemaleFrontBodyMenuDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5813,7 +5776,7 @@ void atexit_IdleFemaleFrontBodyMenuDO_SC() { BGSDefaultObject_dtor(&IdleFemaleFr
 
 // @f4 0x142bc2520
 namespace ns_atexit_IdleFemaleToMaleSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleFemaleToMaleSwitchDO_SC'
 
 extern char IdleFemaleToMaleSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5822,7 +5785,7 @@ void atexit_IdleFemaleToMaleSwitchDO_SC() { BGSDefaultObject_dtor(&IdleFemaleToM
 }   // namespace ns_atexit_IdleFemaleToMaleSwitchDO_SC
 
 // @f4 0x142bc2530
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleMaleFrontBodyMenuDO_SC'
 
 extern char IdleMaleFrontBodyMenuDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5831,7 +5794,7 @@ void atexit_IdleMaleFrontBodyMenuDO_SC() { BGSDefaultObject_dtor(&IdleMaleFrontB
 
 // @f4 0x142bc2540
 namespace ns_atexit_IdleMaleToFemaleSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleMaleToFemaleSwitchDO_SC'
 
 extern char IdleMaleToFemaleSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5841,7 +5804,7 @@ void atexit_IdleMaleToFemaleSwitchDO_SC() { BGSDefaultObject_dtor(&IdleMaleToFem
 
 // @f4 0x142bc2550
 namespace ns_atexit_IdleSurgeryMenuBodyCamEndDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleSurgeryMenuBodyCamEndDO_SC'
 
 extern char IdleSurgeryMenuBodyCamEndDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5851,7 +5814,7 @@ void atexit_IdleSurgeryMenuBodyCamEndDO_SC() { BGSDefaultObject_dtor(&IdleSurger
 
 // @f4 0x142bc2560
 namespace ns_atexit_IdleSurgeryMenuBodyCamStartDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::IdleSurgeryMenuBodyCamStartDO_SC'
 
 extern char IdleSurgeryMenuBodyCamStartDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -5861,7 +5824,7 @@ void atexit_IdleSurgeryMenuBodyCamStartDO_SC() { BGSDefaultObject_dtor(&IdleSurg
 
 // @f4 0x142bc2570
 namespace ns_atexit_RobotModCameraSwitchDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::RobotModCameraSwitchDO_SC'
 
 extern char RobotModCameraSwitchDO_SC;
 void BGSDefaultObject_dtor(void *object);

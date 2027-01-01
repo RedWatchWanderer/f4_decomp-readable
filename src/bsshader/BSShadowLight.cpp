@@ -669,9 +669,8 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BS
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->spCamera;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m8 != 0)
@@ -692,7 +691,7 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BS
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0xf0);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value9 = cur;
         }
@@ -801,10 +800,10 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
     }
     if (apArg1->spCamera != 0)
     {
-        NiCamera* value2 = apArg1->spCamera;
+        NiCamera* oldCamera = apArg1->spCamera;
         if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldCamera->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)

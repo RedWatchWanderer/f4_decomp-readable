@@ -672,7 +672,7 @@ float CombatTargetSelectorStandard::CalculateTargetScore(Actor* apAttacker, cons
 
             fScore += ((unsigned int)apCombatTarget->usAttackerCount > (bcurrentTarget ? 1u : 0u)) ? fCombatTargetSelectorScoreTargetSharedBonus.uValue.f : 0.0f;
             fScore += (!btargetEngagedClose && !bCurrentFocusedTarget && apCombatTarget->usAttackerCount > iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u)
-                ? (float)(unsigned int)(apCombatTarget->usAttackerCount - iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u) * fCombatTargetSelectorScoreTargetSharedPenalty.uValue.f
+                ? (float)(apCombatTarget->usAttackerCount - iCombatTargetSelectorTargetSharedPenaltyThreshold.uValue.u) * fCombatTargetSelectorScoreTargetSharedPenalty.uValue.f
                 : 0.0f;
 
             CombatGroup* pCombatGroup = pCombatController->pCombatGroup;

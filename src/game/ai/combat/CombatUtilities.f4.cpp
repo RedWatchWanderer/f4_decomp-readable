@@ -1267,16 +1267,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_287b762c(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_287b762c(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);
@@ -1333,16 +1333,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_3a5c52fb(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_3a5c52fb(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);
@@ -1399,16 +1399,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_584bb344(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_584bb344(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);
@@ -1558,16 +1558,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_a25b16e5(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_a25b16e5(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);
@@ -1714,16 +1714,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_lambda_dc037346(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_lambda_dc037346(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);
@@ -1780,16 +1780,16 @@ private:
     BSSpinLock* lock;
 };
 
-class Owner;
+class AIProcess;
 class Container;
 
 class Visitor;
 
-BSSpinLock* AIProcess_GetEquippedItemArrayLock(Owner* owner);
-Container* AIProcess_GetEquippedItemArray(Owner* owner);
+BSSpinLock* AIProcess_GetEquippedItemArrayLock(AIProcess* owner);
+Container* AIProcess_GetEquippedItemArray(AIProcess* owner);
 uint32_t BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_CheckMagicFunctor(Container* container, Visitor& visitor);
 
-uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(Owner* owner, Visitor& arFunctor)
+uint32_t AIProcess_ForEachEquippedItem_CheckMagicFunctor(AIProcess* owner, Visitor& arFunctor)
 {
     AutoLock guard(AIProcess_GetEquippedItemArrayLock(owner));
     Container* parray = AIProcess_GetEquippedItemArray(owner);

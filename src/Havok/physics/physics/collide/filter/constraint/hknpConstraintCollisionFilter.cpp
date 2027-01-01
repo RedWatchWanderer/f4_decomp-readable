@@ -30,11 +30,12 @@ struct hknpConstraintCollisionFilter
 	unsigned __int64 m_subscribedWorld;
 };
 extern void* hknpConstraintCollisionFilter_vftable[];
-void hknpPairCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis);
+void hknpPairCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis, const hknpCollisionFilter*);
 
-hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis)
+hknpConstraintCollisionFilter* hknpConstraintCollisionFilter_ctor_hknpCollisionFilter(hknpConstraintCollisionFilter* apThis,
+    const hknpCollisionFilter* childFilter)
 {
-	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis);
+	hknpPairCollisionFilter_ctor_hknpCollisionFilter(apThis, childFilter);
 	apThis->pVtable = hknpConstraintCollisionFilter_vftable;
 	apThis->m_type = hknpCollisionFilter::TYPE_CONSTRAINT;
 	apThis->m_subscribedWorld = 0;
@@ -219,9 +220,7 @@ void hknpConstraintCollisionFilter::subscribeToWorld(hknpWorld* world)
 {
 	hknpConstraintCollisionFilter_unsubscribeFromWorld();
 	unsigned __int64 hknpConstraintCollisionFilter = hkSignal2_subscribe_hknpConstraintCollisionFilter(&world->m_signals_m_constraintEnabled, this, hknpConstraintCollisionFilter_onConstraintEnabledSignal, "hknpConstraintCollisionFilter");
-	unsigned __int64 v0 = hknpConstraintCollisionFilter;
 	unsigned __int64 hknpConstraintCollisionFilter2 = hkSignal2_subscribe_hknpConstraintCollisionFilter(&world->m_signals_m_constraintDisabled, this, hknpConstraintCollisionFilter_onConstraintDisabledSignal, "hknpConstraintCollisionFilter");
-	unsigned __int64 v1 = hknpConstraintCollisionFilter2;
 	m_subscribedWorld = world;
 }
 }   // namespace ns_hknpConstraintCollisionFilter_subscribeToWorld

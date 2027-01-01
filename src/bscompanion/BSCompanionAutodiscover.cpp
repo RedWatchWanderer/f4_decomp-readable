@@ -70,7 +70,6 @@ void BSCompanionAutodiscover_dtor(BSCompanionAutodiscover* apThis)
 {
 	apThis->pVtable = BSCompanionAutodiscover_vftable;
 	unsigned __int64 k182 = BSThread_dtor(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_dtor
@@ -142,14 +141,13 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
 
 void BSCompanionAutodiscover_KillSDM()
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    *reinterpret_cast<uint8_t*>((value1 + 0x18) + 0x60) = 0;
-    BSCompanionThread_Close((value1 + 0x18));
-    const uint64_t value4 = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
-    if (value4 == 0) {
+    const uint64_t companionAutodiscover = BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover;
+    *reinterpret_cast<uint8_t*>((companionAutodiscover + 0x18) + 0x60) = 0;
+    BSCompanionThread_Close((companionAutodiscover + 0x18));
+    if (BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover == 0) {
         return;
     }
-    reinterpret_cast<BSCompanionAutodiscover*>(value4)->Invoke(0);
+    reinterpret_cast<BSCompanionAutodiscover*>(BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover)->Invoke(0);
     BSTSingletonSDMBase_pinstanceS_BSCompanionAutodiscover = 0;
 }
 }   // namespace ns_BSCompanionAutodiscover_KillSDM
@@ -358,7 +356,7 @@ void BSCompanionAutodiscover::RespondToRequest(const sockaddr_in& clientAddr) co
     void* writerThis = Json_StyledWriter_ctor(&writer);
     void* vtable = *reinterpret_cast<void**>(writerThis);
     typedef void (__fastcall *WriteFn)(void*, char*, const void*);
-    WriteFn writeFn = (reinterpret_cast<WriteFn*>(vtable))[1];
+    WriteFn writeFn = reinterpret_cast<WriteFn*>(vtable)[1];
     writeFn(writerThis, reply.buffer, &jsonReply);
     Json_StyledWriter_dtor(&writer);
 
@@ -626,7 +624,7 @@ void InitializeMachineTypeFixedString()
 
 // @f4 0x142bfd130
 namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::IS_BUSY_KEY'
 
 extern char BSCompanionAutodiscover_IS_BUSY_KEY;
 void BSFixedString_dtor(void *object);
@@ -635,7 +633,7 @@ void atexit_BSCompanionAutodiscover_IS_BUSY_KEY() { BSFixedString_dtor(&BSCompan
 }   // namespace ns_atexit_BSCompanionAutodiscover_IS_BUSY_KEY
 
 // @f4 0x142bfd140
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSCompanionAutodiscover::MACHINE_TYPE_KEY'
 
 extern char BSCompanionAutodiscover_MACHINE_TYPE_KEY;
 void BSFixedString_dtor(void *object);

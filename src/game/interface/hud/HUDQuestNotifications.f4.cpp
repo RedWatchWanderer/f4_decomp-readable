@@ -522,7 +522,7 @@ public:
     ~BSTOptional() { Reset(); }
     void Reset() { if (hasValue) { value().~T(); hasValue=false; } }
     bool operator==(const T& x) const { return hasValue && value()==x; }
-    bool operator!=(const T& x) const { return !(*this==x); }
+    bool operator!=(const T& x) const { return *this!=x; }
     void operator=(const T& x) {
         if (hasValue) value()=x;
         else { ::new (&AlignedBuffer) T(x); hasValue=true; }

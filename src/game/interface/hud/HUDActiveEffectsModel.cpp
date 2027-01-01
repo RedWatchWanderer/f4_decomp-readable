@@ -123,17 +123,16 @@ struct InterlockedWord4At8 {
 
 PlayerActiveEffectData* PlayerActiveEffectData_ctor(PlayerActiveEffectData* self, BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    ActiveEffect* value1 = arspEffect->pPtr;
-    self->spEffect.pPtr = value1;
-    ActiveEffect* value3 = arspEffect->pPtr;
-    if (value3 == 0) {
+    self->spEffect.pPtr = arspEffect->pPtr;
+    ActiveEffect* effect = arspEffect->pPtr;
+    if (effect == 0) {
         const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
         self->eEffectID = static_cast<uint32_t>(callResult1);
         const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
         self->eColor = static_cast<uint32_t>(callResult2);
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value3)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(effect)->value);
     const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
     self->eEffectID = static_cast<uint32_t>(callResult1);
     const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
@@ -257,16 +256,16 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* destination, size_t 
                                                       size_t count);
 
 // src: reasoned name. A 0x20-byte value copied whole.
-struct AssignedBlock20 {
+struct PlayerActiveEffectIcons {
     char pEffectIconA[0x20];  // 00
 };
 
 // src: reasoned name (operator= on the 0x20-byte value). Copies the other value with memcpy_s unless it is this one;
 // returns this one.
-AssignedBlock20* PlayerActiveEffectIcons_operator_assign(AssignedBlock20* value, const AssignedBlock20* arRHS)
+PlayerActiveEffectIcons* PlayerActiveEffectIcons_operator_assign(PlayerActiveEffectIcons* value, const PlayerActiveEffectIcons* arRHS)
 {
     if (value != arRHS) {
-        memcpy_s(value, sizeof(AssignedBlock20), arRHS, sizeof(AssignedBlock20));
+        memcpy_s(value, sizeof(PlayerActiveEffectIcons), arRHS, sizeof(PlayerActiveEffectIcons));
     }
     return value;
 }
@@ -406,8 +405,8 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_PlayerActiveEffectChanged);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_EndLoadGameEvent);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
-    if (value3 == 0) {
+    const uint64_t endLoadGameEventSource = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+    if (endLoadGameEventSource == 0) {
         const uint64_t callResult1 = PlayerActiveEffectChanged_UnregisterSink(self);
         const uint64_t callResult2 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
         const uint64_t callResult3 = BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -415,7 +414,7 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
     }
-    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((value3 + 16), self + 0x8);
+    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((endLoadGameEventSource + 16), self + 0x8);
     const uint64_t callResult2 = PlayerActiveEffectChanged_UnregisterSink(self);
     const uint64_t callResult3 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
     BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -1263,16 +1262,18 @@ void MagicTarget::ForEachActiveEffect(Arg* arFunc)
 namespace ns_BSTSingletonSDM_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_EndLoadGameEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);
@@ -1284,16 +1285,18 @@ void BSTSingletonSDM_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDMBase_InitSDM_EndLoadGameEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EndLoadGameEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent) {
         BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = BSTGlobalEvent_EventSource_EndLoadGameEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_EndLoadGameEvent, aArg1);
@@ -1948,7 +1951,12 @@ struct PlayerActiveEffectData {
     ActiveEffect* spEffect;
 };
 
-// src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: PlayerActiveEffectData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
 PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActiveEffectData* holder, uint32_t flags)
@@ -1958,7 +1966,10 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
         delete object;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -3251,7 +3262,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a780a0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -3469,7 +3480,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 
 // @f4 0x142bc7f30
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEffectsModel()
 {
@@ -3478,7 +3489,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDActiveEf
 
 // @f4 0x142bc7f40
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEffectsModel()
 {
@@ -3487,7 +3498,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDActiveEff
 
 // @f4 0x142bc7f50
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_HUDActiveEffectsModel()
 {

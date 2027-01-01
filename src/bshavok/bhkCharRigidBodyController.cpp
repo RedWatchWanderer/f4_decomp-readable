@@ -580,12 +580,12 @@ void bhkCharRigidBodyController::BetweenPhysicsCollideAndSolve(void* arCollideOu
         if (pbhkWorld->spWorldNP != 0)
         {
             void* pnpWorld = pbhkWorld->spWorldNP;
-            void* value5 = CharRigidBody_spCharRigidObject;
+            void* charRigidObject = CharRigidBody_spCharRigidObject;
             newContactPointsA.m_data = 0;
             newContactPointsA.m_size = 0;
             newContactPointsA.m_capacityAndFlags = 0x80000000;
-            bhkCharRigidBodyController_PostCollide(this, value5, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
-            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(value5, pnpWorld, arCollideOut, &newContactPointsA);
+            bhkCharRigidBodyController_PostCollide(this, charRigidObject, arCollideOut, &newContactPointsA, apDeferredReleaseColObjs);
+            hknpBSCharacterRigidBody_BetweenPhysicsCollideAndSolve(charRigidObject, pnpWorld, arCollideOut, &newContactPointsA);
             newContactPointsA.m_size = 0;
             if ((int)newContactPointsA.m_capacityAndFlags >= 0)
             {
@@ -1478,8 +1478,7 @@ void bhkCharRigidBodyController::SyncCharRB()
 	unsigned __int64 accessWorld = bhkNPCollisionObject_AccessWorld();
 	hknpBSCharacterRigidBody_setWorld(p4702, accessWorld);
 	GetBodyIdImpl(&kLocal8);
-	unsigned int v1 = kLocal8.u0;
-	CharRigidBody_spCharRigidObject->u10 = v1;
+	CharRigidBody_spCharRigidObject->u10 = kLocal8.u0;
 }
 }   // namespace ns_bhkCharRigidBodyController_SyncCharRB
 
@@ -1498,7 +1497,6 @@ void bhkNPCollisionObject_GetBody();
 void bhkCharRigidBodyController_GetBodyImpl(void)
 {
     bhkNPCollisionObject_GetBody();
-    return;
 }
 
 // @f4 0x141dcae00  bshavok/bhkCharRigidBodyController.cpp:342
@@ -1602,7 +1600,7 @@ struct hknpSetBodyShapeCommand
     void* m_shape;
 };
 
-void* hkPrimaryCommandDispatcher_exec(void*, void*);
+void hkPrimaryCommandDispatcher_exec(void*, void*);
 
 bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1, void* apShape)
 {
@@ -1615,15 +1613,15 @@ bool bhkCharRigidBodyController_SetShapeImpl(bhkCharRigidBodyController* apArg1,
         if (result2->m_shape != apShape)
         {
             apArg1->GetBodyIdImpl(&tmp);
-            Object3* value4 = apArg1->CharRigidBody_spCharRigidObject;
+            Object3* charRigidObject = apArg1->CharRigidBody_spCharRigidObject;
             cmd.m_sizePaddedTo16 = 0x20;
             *(uint32_t*)cmd.m2Parts = 0x140100;
             cmd.m_shape = apShape;
             cmd.m_bodyId = tmp;
-            Object3* value5 = value4;
-            if (value4 != 0)
+            Object3* value5 = charRigidObject;
+            if (charRigidObject != 0)
             {
-                value5 = (Object3*)value4->m20;
+                value5 = (Object3*)charRigidObject->m20;
             }
             hkPrimaryCommandDispatcher_exec(value5->m598, &cmd);
             return true;
@@ -1790,16 +1788,16 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self);
     (*reinterpret_cast<const MemberCallback_11*>(value61 + 0x208))(self, reinterpret_cast<uintptr_t>(&outputValue1));
     const uint32_t value231 = outputValue1;
-    if (!(value231 == 0x7fffffff)) {
+    if (value231 != 0x7fffffff) {
         const uint64_t value331 = *reinterpret_cast<const uint64_t*>(self);
         const uint64_t callResult391 = (*reinterpret_cast<const MemberCallback_27*>(value331 + 0x210))(self);
         const uint32_t value451 = *reinterpret_cast<const uint32_t*>(callResult391 + 0x6c);
-        if (!((value451 + 1) != 0)) {
+        if ((value451 + 1) == 0) {
             const uint64_t callResult551 = bhkNPCollisionObject_IsPendingAddToWorld(self, (value451 + 1));
-            if (!(static_cast<uint8_t>(callResult551) == 0)) {
+            if (static_cast<uint8_t>(callResult551) != 0) {
                 const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
                 const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-                if (!(value711 == 0)) {
+                if (value711 != 0) {
                     const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                     return value801;
                 } else {
@@ -1811,7 +1809,7 @@ uint64_t bhkCharRigidBodyController_GetWorldImpl(uint64_t self)
         } else {
             const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x470);
             const uint64_t value711 = *reinterpret_cast<const uint64_t*>(value641 + 0x20);
-            if (!(value711 == 0)) {
+            if (value711 != 0) {
                 const uint64_t value801 = *reinterpret_cast<const uint64_t*>(value711 + 0x6d0);
                 return value801;
             } else {
@@ -2248,13 +2246,13 @@ void bhkCharRigidBodyController_GetTransformImpl(bhkCharRigidBodyController* obj
 
 // @f4 0x141dcb480  bshavok/bhkCharRigidBodyController.cpp:317
 namespace ns_bhkCharRigidBodyController_SetTransformImpl {
-struct Guarded;
+struct hknpBSWorld;
 extern __declspec(thread) char bhkAutoWorldMark_UseEmptyMarks;
 
-Guarded* bhkNPCollisionObject_GetWorld(void* self);
-void hknpBSWorld_markForWrite(Guarded* g);
-void hknpBSWorld_unmarkForWrite(Guarded* g);
-void hknpBSWorld_unmarkForRead(Guarded* g);
+hknpBSWorld* bhkNPCollisionObject_GetWorld(void* self);
+void hknpBSWorld_markForWrite(hknpBSWorld* g);
+void hknpBSWorld_unmarkForWrite(hknpBSWorld* g);
+void hknpBSWorld_unmarkForRead(hknpBSWorld* g);
 void bhkNPCollisionObject_SetTransform(void* self, void* arg);
 
 struct bhkCharRigidBodyController {
@@ -2263,7 +2261,7 @@ struct bhkCharRigidBodyController {
 
 void bhkCharRigidBodyController::SetTransformImpl(void* arTransformC)
 {
-    Guarded* guard = bhkNPCollisionObject_GetWorld(this);
+    hknpBSWorld* guard = bhkNPCollisionObject_GetWorld(this);
     int mode = 1;
     if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (guard) {
@@ -4114,10 +4112,10 @@ uint32_t BSTArray_AddUninitialized_bhkCharRigidBodyManager(char* self)
         char* f8;
     };
     Local20 out1;
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((self + 0x8));
+    uint32_t allocSize = *reinterpret_cast<uint32_t*>((self + 0x8));
     out1.f8 = self;
     out1.f0 = BSTAlignedHeapArrayAllocator_AllocatorFunctor_vftable;
-    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, value1, 0x30);
+    uint32_t result2 = BSTArrayBase_AddUninitialized((self + 0x10), &out1, allocSize, 0x30);
     return result2;
 }
 
@@ -4265,12 +4263,11 @@ void*bhkCharacterRigidBody::GethkLinearVelocity() const
         hknpThreadSafetyCheck_acquireReadAccess(&spCharRigidObject->m20->m690);
         Object4* value4 = (Object4*)((uint8_t*)value3->m20 + (((__int64)(t3)) * 144));
         hknpThreadSafetyCheck_releaseReadAccess(&value3->m690);
-        Object5* value7;
         Object3* value6 = (&value->m20)[0];
         auto t2 = (&value4->m68)[0];
         hknpThreadSafetyCheck_acquireReadAccess(&value->m20->m690);
         auto t1 = (char*)value6->me0;
-        value7 = (Object5*)((t1) + (((__int64)t2) << 7));
+        Object5* value7 = (Object5*)((t1) + (((__int64)t2) << 7));
         hknpThreadSafetyCheck_releaseReadAccess(&value6->m690);
         return &value7->m40;
     }
@@ -4286,7 +4283,7 @@ template bool BSTArray<NiPointer<bhkCharProxyController>, BSScrapArrayAllocator>
 namespace ns_bhkCharacterRigidBody_SetPosition {
 // src: RTTI (bhkWorld); its BSReadWriteLock sits at +0x6D8.
 class bhkWorld;
-class hkTransform;
+class hkVector4f;
 
 void hknpBSWorld_markForWrite(bhkWorld* world) throw();  // bhkWorld: lock for writing
 void hknpBSWorld_unmarkForWrite(bhkWorld* world) throw();  // bhkWorld: unlock after writing
@@ -4340,10 +4337,10 @@ struct bhkWorldBody {
     uint32_t stateWords[2];  // 70
 };
 
-void hknpCharacterRigidBody_setPosition(bhkWorldBody* body, const hkTransform& transform) throw();  // writes the transform into the table
+void hknpCharacterRigidBody_setPosition(bhkWorldBody* body, const hkVector4f& transform) throw();  // writes the transform into the table
 
 struct bhkCharacterRigidBody {
-    void bhkCharacterRigidBody_SetPosition(const hkTransform& transform);
+    void bhkCharacterRigidBody_SetPosition(const hkVector4f& transform);
 
     void* vtable;        // 00
     void* owner;         // 08
@@ -4352,7 +4349,7 @@ struct bhkCharacterRigidBody {
 
 // src: reasoned; no name is known, so the placeholder stays.
 // Moves the held body to a new transform under the world's write lock and tells the world it moved.
-void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkTransform& arPos)
+void bhkCharacterRigidBody::bhkCharacterRigidBody_SetPosition(const hkVector4f& arPos)
 {
     bhkWorldBody* pp = this->spCharRigidObject;
     if (pp) {
@@ -4510,8 +4507,8 @@ hkBool32 LocalMemberSlot<bhkCharRigidBodyController, LocalEventMethod>::matchMet
     const Rep* a = (const Rep*)methodData;
     const Rep* b = (const Rep*)&m_method;
     bool sizeMatch = methodLength == sizeof(LocalEventMethod);
-    bool mm = a->p == b->p && (a->p == 0 || a->d == b->d);
-    return sizeMatch && mm;
+    bool addrMatch = a->p == b->p && (a->p == 0 || a->d == b->d);
+    return sizeMatch && addrMatch;
 }
 }   // namespace ns_hkSignal2_MemberSlot_matchMethod_bhkCharRigidBodyController
 

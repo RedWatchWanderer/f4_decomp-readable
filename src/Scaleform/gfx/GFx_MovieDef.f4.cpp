@@ -6728,7 +6728,7 @@ protected:
     {
         DataDescUnion bits;
         bits.pData = pData;
-        bits.HeapTypeBits = bits.HeapTypeBits & ~static_cast<unsigned __int64>(3);
+        bits.HeapTypeBits &= ~static_cast<unsigned __int64>(3);
         return bits.pData;
     }
 

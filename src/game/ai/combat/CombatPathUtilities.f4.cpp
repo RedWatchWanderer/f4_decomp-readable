@@ -3642,7 +3642,7 @@ public:
     BSPathingSolution* pPtr;
 };
 
-class Unknown_Arg;
+class CombatPath;
 
 class Unknown_Source {
 public:
@@ -3701,16 +3701,16 @@ extern UnknownCopy* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 void BSPathingRequest_CopyTo(Unknown_Source* source, PathingRequestFlyAction* object);
 bool BSPathing_BuildPath(LocalUnknown* manager, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
-bool CombatPathManager_SetPath(UnknownCopy* owner, Unknown_Arg* arg, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
+bool CombatPathManager_SetPath(UnknownCopy* owner, CombatPath* arg, const BSTSmartPointer_BSPathingRequest& ref, BSTSmartPointer_BSPathingSolution* data);
 
 class CombatPathRequestAdapter_PathingRequestFlyAction {
 public:
     Unknown_Source* spRequest;
 
-    bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* arg);
+    bool CombatPathRequestAdapter_PathingRequestFlyAction_Build(CombatPath* arg);
 };
 
-bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_PathingRequestFlyAction_Build(Unknown_Arg* apPath)
+bool CombatPathRequestAdapter_PathingRequestFlyAction::CombatPathRequestAdapter_PathingRequestFlyAction_Build(CombatPath* apPath)
 {
     BSTSmartPointer_BSPathingRequest object(spRequest->unk168);
     BSPathingRequest_CopyTo(spRequest, object.pPtr);
@@ -8148,7 +8148,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;
@@ -8319,7 +8319,7 @@ public:
             aspObject = static_cast<T*>(rEntry.pObject);
             // The handle index is kept in the upper bits of the object's reference count.
             if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (static_cast<uint32_t>(aspObject->m_uiRefCount) >> 11) != uiIndex)
+                || (aspObject->m_uiRefCount >> 11) != uiIndex)
             {
                 ahHandle.uiHandle = 0;
                 aspObject = 0;

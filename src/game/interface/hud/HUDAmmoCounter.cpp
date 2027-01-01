@@ -534,9 +534,9 @@ struct HUDExplosiveAmmoCounter
 unsigned int HUDExplosiveAmmoCounter_ProcessEvent(HUDExplosiveAmmoCounter* apThis, HUDExplosiveAmmoCounterData* arEvent)
 {
 	apThis->u8 = arEvent->Count;
-	unsigned int v0 = arEvent->Type;
+	unsigned int type = arEvent->Type;
 	apThis->u10 = 1;
-	apThis->uc = v0;
+	apThis->uc = type;
 	return Continue;
 }
 }   // namespace ns_HUDExplosiveAmmoCounter_ProcessEvent
@@ -698,43 +698,24 @@ namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call {
 uint64_t BSTCachedCalculation_lambda_31be82fb_operator_call(uint64_t);
 
 uint64_t HUDAmmoCounter_lambda_ffbf4f07_operator_call(uint64_t *self)
-
 {
-
-  uint64_t *destination1;
-
   uint64_t *value2;
-
   uint64_t value3;
-
-  destination1 = (uint64_t *)*self;
+  uint64_t *destination1 = (uint64_t *)*self;
 
   if ((char)destination1[1] == '\0') {
-
-    value2 = (uint64_t *)BSTCachedCalculation_lambda_31be82fb_operator_call((uint64_t)(destination1[2]));
-
+    value2 = (uint64_t *)BSTCachedCalculation_lambda_31be82fb_operator_call(destination1[2]);
     value3 = *value2 & 0xffffffff;
-
     *destination1 = *value2;
-
     if ((char)destination1[1] == '\0') {
-
       *(uint8_t *)(destination1 + 1) = 1;
-
       return value3;
-
     }
-
   }
-
   else {
-
     value3 = (uint64_t)(uint32_t)*destination1;
-
   }
-
   return value3;
-
 }
 }   // namespace ns_HUDAmmoCounter_lambda_ffbf4f07_operator_call
 
@@ -1017,16 +998,11 @@ struct OutputRecord {
 
 uint32_t * HUDAmmoCounter_lambda_4010ab3c_operator_call(int64_t *argument1,uint32_t *argument2)
 {
-  OutputRecord *out;
-  uint32_t *value1;
-  int64_t value2;
-  uint8_t *foundSlot;
-
-  value2 = *argument1;
-  value1 = (uint32_t *)(value2 + 0x224);
+  int64_t value2 = *argument1;
+  uint32_t *value1 = (uint32_t *)(value2 + 0x224);
   SpinLockGuard guard((BSSpinLock *)(value1));
-  out = (OutputRecord *)argument2;
-  foundSlot = &out->found;
+  OutputRecord *out = (OutputRecord *)argument2;
+  uint8_t *foundSlot = &out->found;
   *foundSlot = 0;
   if (*(char *)(value2 + 0x21c) != '\0') {
     out->value = *(uint32_t *)(value2 + 0x218);
@@ -1726,7 +1702,7 @@ bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
     Object6* value15;
     Object7* value11;
     Object6* value12;
-    Object7* value7;
+    Object7* functor;
     Object8* result2;
     if (apArg1->__this->CurrentCrosshairMode_hasValue != 0)
     {
@@ -1774,14 +1750,14 @@ bool HUDAmmoCounter_lambda_ba15a9ef_operator_call(Object* apArg1)
         value12 = apArg1->nextIsWeaponReticle;
         if (apArg1->nextIsWeaponReticle->Functor->hasValue == 0)
         {
-            value7 = apArg1->nextIsWeaponReticle->Functor;
+            functor = apArg1->nextIsWeaponReticle->Functor;
             result2 = BSTCachedCalculation_lambda_2e96cedd_operator_call(apArg1->nextIsWeaponReticle->Functor->Functor);
-            value7->AlignedBuffer = result2->OptionalValue_AlignedBuffer;
-            if (value7->hasValue == 0)
+            functor->AlignedBuffer = result2->OptionalValue_AlignedBuffer;
+            if (functor->hasValue == 0)
             {
-                value7->hasValue = 1;
+                functor->hasValue = 1;
             }
-            value11 = value7;
+            value11 = functor;
         }
         value12->AlignedBuffer = (((unsigned int)(value11->AlignedBuffer - 1)) <= 5);
         if (value12->hasValue == 0)
@@ -2664,16 +2640,18 @@ int32_t Find_BSTEventSink_PlayerWeaponReloadEvent(const PointerArray* arArray, v
 namespace ns_BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
         BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, aArg1);
@@ -2685,16 +2663,18 @@ void BSTSingletonSDM_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1)
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, aArg1);
@@ -2706,16 +2686,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgum
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, aArg1);
@@ -2727,16 +2709,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyA
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, aArg1);
@@ -2748,16 +2732,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(Lazy
 namespace ns_BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, aArg1);
@@ -2769,16 +2755,18 @@ void BSTSingletonSDM_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyAr
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, aArg1);
@@ -2789,16 +2777,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerAmmoCountEvent(LazyArgument* a
 // @f4 0x140a10a10  bscore/bstsingleton.h:186
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(LazyArgument* argument)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* argument)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, argument);
@@ -2809,16 +2799,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerCrosshairModeEvent(LazyArgumen
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, aArg1);
@@ -2830,16 +2822,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerSetWeaponStateEvent(LazyArgume
 namespace ns_BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent(LazyArgument* aArg1)
+void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, aArg1);
@@ -2851,16 +2845,18 @@ void BSTSingletonSDM_InitSDM_BSTGlobalEvent_PlayerWeaponReloadEvent(LazyArgument
 namespace ns_BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData) {
         BSTSingletonSDMBase_pinstanceS_HUDExplosiveAmmoCounterData = BSTGlobalEvent_EventSource_HUDExplosiveAmmoCounterData_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDExplosiveAmmoCounterData, aArg1);
@@ -2872,16 +2868,18 @@ void BSTSingletonSDMBase_InitSDM_HUDExplosiveAmmoCounterData(LazyArgument* aArg1
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_ctor_PlayerAmmoCountEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerAmmoCountEvent, aArg1);
@@ -2893,16 +2891,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerAmmoCountEvent(LazyA
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_ctor_PlayerCrosshairModeEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerCrosshairModeEvent, aArg1);
@@ -2914,16 +2914,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerCrosshairModeEvent(L
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_ctor_PlayerSetWeaponStateEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerSetWeaponStateEvent, aArg1);
@@ -2935,16 +2937,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerSetWeaponStateEvent(
 namespace ns_BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent) {
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_ctor_PlayerWeaponReloadEvent(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_PlayerWeaponReloadEvent, aArg1);
@@ -2956,16 +2960,18 @@ void BSTSingletonSDMBase_InitSDM_BSTValueRequestEvent_PlayerWeaponReloadEvent(La
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerAmmoCountEvent = BSTGlobalEvent_EventSource_PlayerAmmoCountEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerAmmoCountEvent, aArg1);
@@ -2977,16 +2983,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerAmmoCountEvent(LazyArgument* 
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCrosshairModeEvent = BSTGlobalEvent_EventSource_PlayerCrosshairModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCrosshairModeEvent, aArg1);
@@ -2998,16 +3006,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerCrosshairModeEvent(LazyArgume
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerSetWeaponStateEvent = BSTGlobalEvent_EventSource_PlayerSetWeaponStateEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerSetWeaponStateEvent, aArg1);
@@ -3019,16 +3029,18 @@ void BSTSingletonSDMBase_InitSDM_EventSource_PlayerSetWeaponStateEvent(LazyArgum
 namespace ns_BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent {
 struct LazyStatic;
 struct LazyResult;
-struct LazyArgument;
+struct BSTGlobalEvent {
+struct KillSDMEventSource;
+};
 
-LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, LazyArgument* argument);  // sets up the static object
+LazyResult* BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(LazyStatic* object, BSTGlobalEvent::KillSDMEventSource* argument);  // sets up the static object
 
 extern LazyStatic BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent;   // the static object
 extern LazyResult* BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent;  // the cached result
 
 // src: reasoned name (one instance of a lazy initializer). Sets up the static object with the argument the first
 // time.
-void BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent(LazyArgument* aArg1)
+void BSTSingletonSDMBase_InitSDM_EventSource_PlayerWeaponReloadEvent(BSTGlobalEvent::KillSDMEventSource* aArg1)
 {
     if (!BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent) {
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerWeaponReloadEvent = BSTGlobalEvent_EventSource_PlayerWeaponReloadEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerWeaponReloadEvent, aArg1);
@@ -6846,7 +6858,12 @@ void* DeleteEventSourceOfPlayerWeaponReloadEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a154b0
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAmmoCountEvent {
-// src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x8.
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
+
+// Original: BSTValueEventSink<PlayerAmmoCountEvent>::BSTEventValueData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x8.
 struct BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData {
     char unk00[0x8];
     bool OptionalValue_hasValue;  // 8
@@ -6860,7 +6877,10 @@ BSTValueEventSink_PlayerAmmoCountEvent_BSTEventValueData* BSTValueEventSink_BSTE
         holder->OptionalValue_hasValue = false;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
     }
     return holder;
 }
@@ -9330,7 +9350,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_H
 // @f4 0x142a784e0  bsresource/BSResourceEntryDB.h:534
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -9375,7 +9395,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDAmmoCounter()
 // @f4 0x142bc8030
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -9389,7 +9409,7 @@ void DestroyNiPtrArray() {
 }
 
 // @f4 0x142bc8090
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCounter()
 {
@@ -9397,7 +9417,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_HUDAmmoCoun
 
 // @f4 0x142bc80a0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_HUDAmmoCounter()
 {

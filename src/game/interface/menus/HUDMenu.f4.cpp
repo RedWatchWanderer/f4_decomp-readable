@@ -1456,7 +1456,7 @@ public:
     }
 
     // the scale is kept as its magnitude, as the game's own copy of SetScale shows
-    void SetScale(float fScale) { m_kLocal.m_fScale = static_cast<float>(fabs(fScale)); }
+    void SetScale(float fScale) { m_kLocal.m_fScale = fabs(fScale); }
 
     uint8_t unknown028[8];
     NiTransform m_kLocal;  // 30
@@ -2749,7 +2749,7 @@ bool HUDLocationText_ProcessHUDMessage(uint8_t* self, uint8_t* event)
     if (*(void**)(event + 0x18) == HUDCRC32_HDT_SHOW_LOCATION) {
         uint8_t* text = event + 0x28;
         BSFixedString locationText(BSFixedStringCS_QString(text));
-        bool matched = *(void* *)&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
+        bool matched = *&((fields::HUDLocationText *)self)->MostRecentLocationText_pData == locationText.data;
         if (!matched) {
             BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8* set = (BSTObjectArena_ThrottleMessageData_BSTObjectArenaHeapAlloc_8*)(self + 0x110);
             BSTObjectArena_Page* chunk = set->pHead;

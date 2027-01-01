@@ -19,7 +19,7 @@ int atexit_atonexit(void (*function)());  // the CRT's atexit
 extern Setting fWorkshopShaderSolidBurstAmount;  // fWorkshopShaderSolidBurstAmount:Workshop
 void atexit_fWorkshopShaderSolidBurstAmount();  // its destructor, run at exit
 
-// src: STRING "fWorkshopShaderSolidBurstAmount:Workshop" (the setting's name) and a reasoned name: the dynamic initializer of that
+// Original: dynamic initializer for '(anonymous namespace)::fWorkshopShaderSolidBurstAmount'. src: STRING "fWorkshopShaderSolidBurstAmount:Workshop" (the setting's name) and a reasoned name: the dynamic initializer of that
 // setting. It adds the setting to the INI setting collection under allocation context 99 and registers its destructor to run
 // at exit.
 void InitINISetting_fWorkshopShaderSolidBurstAmount_Workshop()

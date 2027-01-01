@@ -24,12 +24,12 @@ extern float real_3f800000;
 float MagicFormulas_CalcConstantEffectMagnitude(float afEffectBaseCost, float afConstantEffectEnchantFactor, int)
 {
     float v = afEffectBaseCost * afConstantEffectEnchantFactor;
-    v = v + fMagicCEEnchantMagOffset_uValue_str;
-    v = v + 0.5f;
+    v += fMagicCEEnchantMagOffset_uValue_str;
+    v += 0.5f;
     int truncated = (int)v;
     float fresult = (float)truncated;
     float frac = v - fresult;
     if (frac < 0.0f)
-        fresult = fresult - real_3f800000;
+        fresult -= real_3f800000;
     return fresult;
 }

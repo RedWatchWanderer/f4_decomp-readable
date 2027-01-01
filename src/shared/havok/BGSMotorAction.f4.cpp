@@ -112,9 +112,9 @@ struct ExtraDataList
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
-struct Found;
-Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
-Result* ExtraInitActions_Find(Found* found, int arg);
+struct BSExtraData;
+BSExtraData* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
+Result* ExtraInitActions_Find(BSExtraData* found, int arg);
 
 struct TESObjectREFR
 {
@@ -127,7 +127,7 @@ struct TESObjectREFR
 bool TESObjectREFR::BGSMotorAction_IsOn()
 {
     ExtraDataList* t = spExtraList;
-    Found* pextra;
+    BSExtraData* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
         pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_INITACTIONS);
@@ -396,7 +396,7 @@ unsigned int FanMotor::OnInit(TESObjectREFR& arReference)
 {
     // Q4: the shared TESObjectREFR layout omits the Get3D virtual slot.
     unsigned int result = 1;
-    NiAVObject* pobject = reinterpret_cast<TESObjectREFR*>(&arReference)->Get3D();
+    NiAVObject* pobject = (&arReference)->Get3D();
     if (pobject) {
         BSFlattenedBoneRef refData;
         if (BSFlattenedBoneTree::GetBoneByName(pobject, Target, refData) && refData.spBaseObj) {

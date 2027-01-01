@@ -41,7 +41,7 @@
 #include "layout/BSTBTreePolicy_BSTriShape.h"
 #include "layout/BSTBTreePolicy_void.h"
 #include "BSTArray.inl"
-#include "MemoryManager.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -55,16 +55,16 @@ void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, u
 void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape, bool abPreserveMarkers, BSLeafAnimNode* apRootLeafAnim)
 {
     int addindex = -1;
-    uint16_t total = 0;
+    uint16_t uioffset = 0;
     uint32_t l = 0;
     while (l < 3) {
         uint32_t uicount = apShape->uiNumPrimitivesA[l];
         if (uicount != 0) {
-            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)uicount, l, apRootLeafAnim, &addindex);
+            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, uioffset, (int)uicount, l, apRootLeafAnim, &addindex);
         }
         uint16_t c = (uint16_t)uicount;
         c = (uint16_t)(c + c * 2);
-        total = (uint16_t)(total + c);
+        uioffset = (uint16_t)(uioffset + c);
         ++l;
     }
 }
@@ -546,12 +546,12 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, v
     if (pnode != nullptr) {
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            Node** p = pnode->children;
+            Node** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
-                ++p;
+                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry != 0);
-            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
@@ -1033,66 +1033,12 @@ bool BSTBTreePolicy_InsertEntryAtRoot_BSTriShape(BSTBTreePolicy* pool, void* arK
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_BSTriShape
 
 // @f4 0x14283f730  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSStaticTriShapeDB_CpuBuffer
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template void BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::KillTable(void (&)(BSStaticTriShapeDB::CpuBuffer* const&, const unsigned int&), bool);
 
 // @f4 0x14283f7f0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSGraphics_TriShape {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_BSGraphics_TriShape(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSGraphics_TriShape
+namespace BSGraphics { class TriShape; }
+template void BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::KillTable(void (&)(BSGraphics::TriShape* const&, const unsigned int&), bool);
 
 // @f4 0x14283f8b0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_ushort {
@@ -1124,23 +1070,23 @@ int BSMeshCombiner_lambda_54fc6ccb_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb
 
@@ -1670,98 +1616,19 @@ void BSTBTreePolicy::BSTBTreePolicy_dtor_MeshOffsetsEntry() {
 }   // namespace ns_BSTBTreePolicy_dtor_MeshOffsetsEntry
 
 // @f4 0x1428403d0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSStaticTriShapeDB {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BSStaticTriShapeDB(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x142840490  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TriShape {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TriShape(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TriShape(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TriShape(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TriShape
+namespace BSGraphics { class TriShape; }
+template BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x142840780
+extern int MemoryManager_Instance_uiinitFence;
+extern uint64_t MemoryManager_Instance_cbuffer;
+
+void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
+void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* object, uint32_t flags)
 {
@@ -1769,7 +1636,9 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -1778,8 +1647,18 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
 struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext; };   // the members used here
 
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* self, uint32_t flags) {
@@ -1793,6 +1672,10 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BS
 
 // @f4 0x142840820
 namespace ns_BSPackedCombinedGeomDataExtra_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSPackedCombinedGeomDataExtra_dtor(void*, int);
 
 void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1800,7 +1683,11 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedCombinedGeomDataExtra_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -1808,11 +1695,20 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142840880
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -1820,11 +1716,20 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned c
 
 // @f4 0x1428408d0
 namespace ns_MeshOffsetsEntry_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
 void* MeshOffsetsEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -1941,10 +1846,10 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
-	if ((unsigned int)iindex != 0xffffffff)
+	unsigned int v1 = iindex;
+	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
 	if (v2)
 	{
 	v2->p0 = aValue->spShape;
@@ -1954,7 +1859,7 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	_InterlockedIncrement(&v3->m_uiRefCount);
 	}
 	v2->p0 = v3;
-	v2->u8 = (unsigned short)aValue->uiOffset;
+	v2->u8 = aValue->uiOffset;
 	v2->uc = aValue->uiPrimCount;
 	}
 	}
@@ -2111,20 +2016,12 @@ void BSTBTreePolicy_ClearImpl_MeshOffsetsEntry(void* self, bool abFreeMemory)
 }
 
 // @f4 0x142840df0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB {
-void BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142840e30  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TriShape {
-void BSTScatterTableHeapAllocator_Deallocate_TriShape(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TriShape
+namespace BSGraphics { class TriShape; }
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x142840e70  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_BSTriShape {
@@ -2293,20 +2190,12 @@ void* BSTBTreePolicy_NewNode_MeshOffsetsEntry(layout::BSTBTreePolicy_void* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_MeshOffsetsEntry
 
 // @f4 0x142841100  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template void BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::NoOpFunctor(BSStaticTriShapeDB::CpuBuffer* const&, const unsigned int&);
 
 // @f4 0x142841110  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TriShape {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TriShape()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TriShape
+namespace BSGraphics { class TriShape; }
+template void BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::NoOpFunctor(BSGraphics::TriShape* const&, const unsigned int&);
 
 // @f4 0x142841120  bsshader/BSLeafAnimNode.h:56
 namespace ns_BSLeafAnimNode_QFrequency {
@@ -2317,32 +2206,20 @@ float BSLeafAnimNode_QFrequency(const BSLeafAnimNode* self)
 }   // namespace ns_BSLeafAnimNode_QFrequency
 
 // @f4 0x142841130  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB {
-// Returns the pointer it is given (identity).
-void* BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB(void* object)
-{
-    return object;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSStaticTriShapeDB::CpuBuffer* const& BSTScatterTableDefaultKVStorage<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::QKey() const;
 
 // @f4 0x142841140  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey {
-// BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey: hands its argument back unchanged.
-void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey(void* self)
-{
-    return self;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QKey
+namespace BSGraphics { class TriShape; }
+template BSGraphics::TriShape* const& BSTScatterTableDefaultKVStorage<BSGraphics::TriShape*, unsigned int>::QKey() const;
 
 // @f4 0x142841150  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_BSStaticTriShapeDB(void* self) {
-    return self;
-}
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSStaticTriShapeDB::CpuBuffer* const& BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x142841160  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_TriShape(void* self) {
-    return self;
-}
+namespace BSGraphics { class TriShape; }
+template BSGraphics::TriShape* const& BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x142841170  bscore/bstscrapset.h:41
 void* BSTScrapSet_Entry_QKey_BSTriShape(void* self) {
@@ -2465,84 +2342,28 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_ushort(uint32_t auiIndex) cons
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_ushort
 
 // @f4 0x142841200  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB {
-extern char BSTScatterTableKernel_deadbeef_BSStaticTriShapeDB;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB() const
-{
-    return &BSTScatterTableKernel_deadbeef_BSStaticTriShapeDB;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableEntry* BSTDefaultScatterTable<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x142841210  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TriShape {
-extern char BSTScatterTableKernel_deadbeef_TriShape;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_TriShape() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_TriShape() const
-{
-    return &BSTScatterTableKernel_deadbeef_TriShape;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TriShape
+namespace BSGraphics { class TriShape; }
+template BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableEntry* BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x142841220  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<BSStaticTriShapeDB::CpuBuffer*, unsigned int>::QValue() const;
 
 // @f4 0x142841230  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSGraphics_TriShape_unsigned_int_QValue
+namespace BSGraphics { class TriShape; }
+template const unsigned int& BSTScatterTableDefaultKVStorage<BSGraphics::TriShape*, unsigned int>::QValue() const;
 
 // @f4 0x142841240  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSStaticTriShapeDB(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSStaticTriShapeDB
+namespace BSStaticTriShapeDB { struct CpuBuffer; }
+template const unsigned int& BSTScatterTableEntry<BSStaticTriShapeDB::CpuBuffer*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x142841250  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_TriShape {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_TriShape(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_TriShape
+namespace BSGraphics { class TriShape; }
+template const unsigned int& BSTScatterTableEntry<BSGraphics::TriShape*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x142841260  bscore/bstscrapset.h:43
 namespace ns_BSTScrapSet_Entry_QValue_BSTriShape {
@@ -2601,7 +2422,6 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
 void BSTHashMapBase_SetAtIfNotPresent_BSTriShape(void)
 {
     BSTBTreePolicy_SetAtIfNotPresentImpl_BSTriShape_BSTScrapSet();
-    return;
 }
 }   // namespace ns_BSTHashMapBase_SetAtIfNotPresent_BSTriShape
 
@@ -2767,7 +2587,7 @@ void init_MarkerName()
 
 // @f4 0x142c094c0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombiner()
 {
@@ -2776,7 +2596,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSMeshCombi
 
 // @f4 0x142c094d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner()
 {
@@ -2785,7 +2605,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BSMeshCombiner()
 
 // @f4 0x142c094e0
 namespace ns_atexit_MarkerName {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::MarkerName'
 
 extern char MarkerName;
 void BSFixedString_dtor(void *object);

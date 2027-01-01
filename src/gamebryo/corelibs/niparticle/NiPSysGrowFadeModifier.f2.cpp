@@ -82,56 +82,33 @@ unsigned int field24;
 unsigned int field28;
 unsigned int field2c;
 float m_fGrowthTime;unsigned short m_usGrowGenerationLimit,field36;float m_fFadeDuration;unsigned short m_usFadeGenerationLimit,field3e;float m_fInitialScale;bool NiPSysGrowFadeModifier_Update(unsigned int,NiPSysData*);};
+
 bool Modifier::NiPSysGrowFadeModifier_Update(unsigned int, NiPSysData* pkData)
-
 {
-
-    float scaleRange = 1.0f - m_fInitialScale;
+    float finvBaseScale = 1.0f - m_fInitialScale;
 
     for (unsigned short i = 0; i < pkData->m_usActive; ++i)
-
     {
-
         const NiParticleInfo& particle = pkData->m_pkParticleInfo[i];
-
-        float fade = 1.0f;
-
+        float fGrow = 1.0f;
         if (particle.m_usGeneration == m_usGrowGenerationLimit && particle.m_fAge < m_fGrowthTime && m_fGrowthTime != 0.0f)
-
         {
-
-            fade = particle.m_fAge / m_fGrowthTime;
-
+            fGrow = particle.m_fAge / m_fGrowthTime;
         }
-
-        float grow = 1.0f;
-
+        float fFade = 1.0f;
         float remaining = particle.m_fLifeSpan - particle.m_fAge;
-
         if (particle.m_usGeneration == m_usFadeGenerationLimit && remaining < m_fFadeDuration && m_fFadeDuration != 0.0f)
-
         {
-
-            grow = remaining / m_fFadeDuration;
-
+            fFade = remaining / m_fFadeDuration;
         }
-
-        float ratio = grow > fade ? fade : grow;
-
-        float scale = ratio * scaleRange + m_fInitialScale;
-
+        float ratio = fFade > fGrow ? fGrow : fFade;
+        float scale = ratio * finvBaseScale + m_fInitialScale;
         if (scale < NiPSysModifier_ms_fEpsilon)
-
         {
-
             scale = NiPSysModifier_ms_fEpsilon;
-
         }
-
         pkData->m_pfSizes[i] = scale;
-
     }
-
     return true;
 }
 

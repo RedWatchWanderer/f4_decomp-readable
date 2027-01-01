@@ -412,19 +412,14 @@ Actor* MagicTarget_GetTargetAsActor(void*);
 
 void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
 {
-    void* spcaster;
-    int tmp2;
     Object4* value10;
     Actor* result;
-    int value3;
-    void* result2;
-    void* value8;
     Object3* value5;
     unsigned char result3;
     unsigned char result4;
     void* result5;
     NiRefObject* sub;
-    long result6;
+    long oldRefCount;
     void* result7;
     Actor* value2;
     if (apArg1->pTarget != 0)
@@ -436,11 +431,11 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     {
         value2 = 0;
     }
-    tmp2 = apArg1->hCaster;
-    value3 = apArg1->hCaster;
-    spcaster = 0;
-    result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
-    value8 = spcaster;
+    int tmp2 = apArg1->hCaster;
+    int casterHandle = apArg1->hCaster;
+    void* spcaster = 0;
+    void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    void* value8 = spcaster;
     if (value2 != 0)
     {
         value5 = (Object3*)spcaster;
@@ -462,8 +457,8 @@ L_83: ;
     if (value10 != 0)
     {
         sub = (NiRefObject*)&value10->m20;
-        result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             result7 = sub->DeleteThis();
         }
@@ -506,8 +501,6 @@ void* Actor_TrapSoul(void*, void*);
 
 void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
 {
-    void* spcaster;
-    int tmp2;
     void* value2;
     if (apArg1->pTarget != 0)
     {
@@ -518,8 +511,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
     {
         value2 = 0;
     }
-    tmp2 = apArg1->hCaster;
-    spcaster = 0;
+    int tmp2 = apArg1->hCaster;
+    void* spcaster = 0;
     BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
     void* value11 = spcaster;
     if (spcaster != 0)
@@ -532,8 +525,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
             value7 = (Object2*)value5;
         }
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -639,14 +632,14 @@ bool SoulTrapEffect_lambda_6d1ff493_helper_func_cdecl(EventSink* aHandle)
 
 // @f4 0x140c83fd0  game/magic/SoulTrapEffect.h:37
 // Base constructor of the object.
-void ActiveEffect_ctor(ConstructedObject* object);
+void ActiveEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char SoulTrapEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object)
+ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ActiveEffect_ctor(object);
+    ActiveEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &SoulTrapEffect_vftable;
     return object;
 }
@@ -845,7 +838,7 @@ void init_bhkConvert_vHk2BSScaleSC_SoulTrapEffect()
 // @f4 0x142bd6080
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -860,7 +853,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd60e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEffect()
 {
@@ -869,7 +862,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_SoulTrapEff
 
 // @f4 0x142bd60f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect()
 {
@@ -877,7 +870,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffe
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_SoulTrapEffect
 
 // @f4 0x142bd6100
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_SoulTrapEffect()
 {

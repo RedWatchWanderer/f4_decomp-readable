@@ -40,7 +40,6 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)pkDest;
     uint8_t * a2 = (uint8_t *)&kCloning;
-    uint32_t v1;
     uint8_t *v2;
 
     ((BSGeometry *)(self))->CopyMembers((BSGeometry *)(a1), *(NiCloningProcess *)(a2));
@@ -53,16 +52,15 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);
     *(uint16_t *)(a1 + 0x162) = *(uint16_t *)(self + 0x162);
-    v1 = *(uint32_t *)(self + 0x170);
-    if (v1 != *(uint32_t *)(a1 + 0x170)) {
+    uint32_t dynamicDataSize = *(uint32_t *)(self + 0x170);
+    if (dynamicDataSize != *(uint32_t *)(a1 + 0x170)) {
         NiFree((void *)(*(uint8_t **)(a1 + 0x180)));
-        v2 = ((uint8_t *)(NiMalloc((uint64_t)v1)));
+        v2 = ((uint8_t *)(NiMalloc((uint64_t)dynamicDataSize)));
         *(uint8_t **)(a1 + 0x180) = v2;
     }
-    *(uint32_t *)(a1 + 0x170) = v1;
+    *(uint32_t *)(a1 + 0x170) = dynamicDataSize;
 
     memcpy_s(*(uint8_t **)(a1 + 0x180),(uint64_t)*(uint32_t *)(self + 0x170),*(uint8_t **)(self + 0x180), (uint64_t)*(uint32_t *)(self + 0x170));
-    return;
 }
 }   // namespace ns_BSDynamicLines_CopyMembers
 
@@ -128,7 +126,7 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
     BSGeometry::LoadBinary(kStream);
 
     NiBinaryStream* stream = kStream.m_pkIstr;
-    uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void *)((void*)&uiDynamicDataSize), 4);
+    uint64_t read = ((::NiBinaryStream *)stream)->DoRead((void*)&uiDynamicDataSize, 4);
     stream->m_uiAbsoluteCurrentPos += read;
 
     uint32_t size = uiDynamicDataSize;
@@ -161,7 +159,6 @@ void BSGeometry_LinkObject();
 void BSDynamicLines_LinkObject(void)
 {
     BSGeometry_LinkObject();
-    return;
 }
 
 // @f4 0x142976b00  gamebryo/corelibs/nimain/BSDynamicLines.cpp:185
@@ -170,7 +167,6 @@ void BSGeometry_RegisterStreamables();
 void BSDynamicLines_RegisterStreamables(void)
 {
     BSGeometry_RegisterStreamables();
-    return;
 }
 
 // @f4 0x142976b10  gamebryo/corelibs/nimain/BSDynamicLines.cpp:190
@@ -306,7 +302,7 @@ void* BSDynamicLines_LockDynamicData(Object_142976db0* object)
 
 // @f4 0x142976de0  gamebryo/corelibs/nimain/BSDynamicLines.cpp:81
 // The object whose spin lock is released.  src: reasoned name
-struct LockOwner
+struct BSDynamicLines
 {
     char pad0[0x174];
     BSSpinLock DynamicDataAccessSpinLock;  // +0x174
@@ -314,7 +310,7 @@ struct LockOwner
 
 // Releases the lock, taking the owning-thread field with the last count.
 // src: reasoned name
-void BSDynamicLines_UnlockDynamicData(LockOwner* self)
+void BSDynamicLines_UnlockDynamicData(BSDynamicLines* self)
 {
     BSSpinLock* lock = &self->DynamicDataAccessSpinLock;
     uint32_t oldCount = lock->lockCount;

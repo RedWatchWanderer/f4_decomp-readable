@@ -158,7 +158,7 @@ struct AimModelPlayerComponent
 
 void AimModelPlayerComponent_ApplyAimAdjust(AimModelPlayerComponent* state, Point3* arRecoilEulerRad)
 {
-    arRecoilEulerRad->x = arRecoilEulerRad->x + state->SnapAimAdjustRad_x;
+    arRecoilEulerRad->x += state->SnapAimAdjustRad_x;
     arRecoilEulerRad->y = state->SnapAimAdjustRad_y + arRecoilEulerRad->y;
     *(uint64_t*)&state->SnapAimAdjustRad_x = NiPoint2_ZERO;
 }
@@ -210,18 +210,12 @@ ActorTargetCollector* AimModelPlayerComponent_ActorTargetCollector_ctor(ActorTar
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_96_vftable);
     localState1.value2 = reinterpret_cast<uint64_t>(self);
     BSTArrayBase_InitialReserve(reinterpret_cast<uint64_t>(self) + 0x68, reinterpret_cast<uintptr_t>(&localState1), static_cast<uint32_t>(static_cast<uint64_t>(0x18) - 0x14), 0x18);
-    const float value6 = NiPoint3_ZERO;
-    self->AimingPos.x = value6;
-    const float value8 = NiPoint3_ZERO_y;
-    self->AimingPos.y = value8;
-    const float value10 = NiPoint3_ZERO_z;
-    self->AimingPos.z = value10;
-    const float value12 = NiPoint3_ZERO;
-    self->AimingDir.x = value12;
-    const float value14 = NiPoint3_ZERO_y;
-    self->AimingDir.y = value14;
-    const float value16 = NiPoint3_ZERO_z;
-    self->AimingDir.z = value16;
+    self->AimingPos.x = NiPoint3_ZERO;
+    self->AimingPos.y = NiPoint3_ZERO_y;
+    self->AimingPos.z = NiPoint3_ZERO_z;
+    self->AimingDir.x = NiPoint3_ZERO;
+    self->AimingDir.y = NiPoint3_ZERO_y;
+    self->AimingDir.z = NiPoint3_ZERO_z;
     return self;
 }
 }   // namespace ns_AimModelPlayerComponent_ActorTargetCollector_ctor
@@ -681,13 +675,15 @@ void ProcessLists::ForHighProcessArray(void* destination)
 // @f4 0x1408455e0  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_AimModelPlayerComponent {
 class SortedArray;
-struct ArrayEntry;
-typedef int (*EntryCompare)(const ArrayEntry& left, const ArrayEntry& right);
+struct AimModelPlayerComponent {
+struct ActorTarget;
+};
+typedef int (*EntryCompare)(const AimModelPlayerComponent::ActorTarget& left, const AimModelPlayerComponent::ActorTarget& right);
 
-extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const ArrayEntry& entry, EntryCompare compare);
-extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const ArrayEntry& entry);
+extern int32_t FindFirstGreaterEqualSorted_AimModelPlayerComponent(const SortedArray* entries, const AimModelPlayerComponent::ActorTarget& entry, EntryCompare compare);
+extern void BSTArray_Insert_AimModelPlayerComponent(SortedArray* entries, uint32_t index, const AimModelPlayerComponent::ActorTarget& entry);
 
-int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const ArrayEntry& arValue, EntryCompare arFunctor)
+int32_t SortedInsert_AimModelPlayerComponent(SortedArray* arArray, const AimModelPlayerComponent::ActorTarget& arValue, EntryCompare arFunctor)
 {
     const int32_t index = FindFirstGreaterEqualSorted_AimModelPlayerComponent(arArray, arValue, arFunctor);
     if (index != -1)
@@ -1075,7 +1071,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_96_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_96_Deallocate
 
@@ -1543,7 +1538,7 @@ void init_bhkConvert_vHk2BSScaleSC_AimModelPlayerComponent()
 // @f4 0x142bc4b10
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -1558,7 +1553,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bc4b70
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPlayerComponent()
 {
@@ -1567,7 +1562,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_AimModelPla
 
 // @f4 0x142bc4b80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimModelPlayerComponent()
 {
@@ -1576,7 +1571,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_AimMo
 
 // @f4 0x142bc4b90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlayerComponent()
 {
@@ -1585,7 +1580,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_AimModelPlay
 
 // @f4 0x142bc4ba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerComponent()
 {
@@ -1594,7 +1589,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_AimModelPlayerCom
 
 // @f4 0x142bc4bb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent()
 {
@@ -1602,7 +1597,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayer
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_AimModelPlayerComponent
 
 // @f4 0x142bc4bc0
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_AimModelPlayerComponent()
 {

@@ -94,7 +94,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkaSkeletonPartition(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x1419b3ca0  Havok/animation/animation/classes/reflections/hkaSkeletonReflection.cpp:186

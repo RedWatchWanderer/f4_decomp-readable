@@ -1235,7 +1235,7 @@ public:
       spSmartPointerOut.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) ||
           ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
+          (spSmartPointerOut.m_pObject->refCount >> 11) !=
               index) {
         spSmartPointerOut.Set(0);
       }
@@ -2566,10 +2566,9 @@ int TESScriptFunctions_Console_lambda_700a3085_operator_call(Lambda* lambda, BGS
     auto printItemHeader = [&headerPrinted, arStack, capturedForm]() {
         headerPrinted = headerPrinted && (arStack != 0) && (capturedForm != 0);
     };
-    uint32_t baseID;
     headerPrinted = false;
     *reinterpret_cast<uint16_t*>(&uniqueID) = 0;
-    baseID = 0;
+    uint32_t baseID = 0;
 
     ExtraDataList_GetUniqueID(arStack->spExtra, reinterpret_cast<uint16_t*>(&uniqueID), &baseID);
     if ((uint16_t)uniqueID != 0)
@@ -3361,7 +3360,7 @@ ForEachResult TESScriptFunctions_Console_lambda_821bd9e7_operator_call(Context* 
 
         if (kpropTypeInfo.uiAutoVarIndex != -1) {
             TESScriptFunctions_Console_lambda_21844c15_operator_call(context->printLocalHeader);
-            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.uiAutoVarIndex);
+            uint32_t uivarIndex = kpropTypeInfo.uiAutoVarIndex;
             if (PrintPapyrusVariableToConsole(context->apObj, context->apType, uivarIndex, asPropertyName, context->apVM)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
@@ -3554,7 +3553,7 @@ ForEachResult TESScriptFunctions_Console_lambda_bb6ebe36_operator_call(Context* 
 
         if (kpropTypeInfo.uiAutoVarIndex != -1) {
             TESScriptFunctions_Console_lambda_f1c41846_operator_call(context->printLocalHeader);
-            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.uiAutoVarIndex);
+            uint32_t uivarIndex = kpropTypeInfo.uiAutoVarIndex;
             if (PrintPapyrusVariableToConsole(context->apObj, context->apType, uivarIndex, asPropertyName, context->apVM)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
@@ -3747,7 +3746,7 @@ ForEachResult TESScriptFunctions_Console_lambda_e531ef80_operator_call(Context* 
 
         if (kpropTypeInfo.uiAutoVarIndex != -1) {
             TESScriptFunctions_Console_lambda_92e73cb2_operator_call(context->printLocalHeader);
-            uint32_t index = static_cast<uint32_t>(kpropTypeInfo.uiAutoVarIndex);
+            uint32_t index = kpropTypeInfo.uiAutoVarIndex;
             if (PrintPapyrusVariableToConsole(context->apObj, context->apType, index, asPropertyName, context->apVM)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
@@ -3940,7 +3939,7 @@ ForEachResult TESScriptFunctions_Console_lambda_1b052bf3_operator_call(Context* 
 
         if (kpropTypeInfo.uiAutoVarIndex != -1) {
             TESScriptFunctions_Console_lambda_74861679_operator_call(context->printLocalHeader);
-            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.uiAutoVarIndex);
+            uint32_t uivarIndex = kpropTypeInfo.uiAutoVarIndex;
             if (PrintPapyrusVariableToConsole(context->apObj, context->apType, uivarIndex, asPropertyName, context->apVM)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);
@@ -4133,7 +4132,7 @@ ForEachResult TESScriptFunctions_Console_lambda_796055a1_operator_call(Context* 
 
         if (kpropTypeInfo.uiAutoVarIndex != -1) {
             TESScriptFunctions_Console_lambda_1ff37b2e_operator_call(context->printLocalHeader);
-            uint32_t uivarIndex = static_cast<uint32_t>(kpropTypeInfo.uiAutoVarIndex);
+            uint32_t uivarIndex = kpropTypeInfo.uiAutoVarIndex;
             if (PrintPapyrusVariableToConsole(context->apObj, context->apType, uivarIndex, asPropertyName, context->apVM)) {
                 BSFixedString variableName;
                 BSFixedString_ctor(&variableName);

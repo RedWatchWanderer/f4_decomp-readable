@@ -4,6 +4,8 @@
 #include "shared/Counted.h"
 #include "shared/Less.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 // @f4 0x1423bc480  Scaleform/gfx/as3/obj/accessibility/as3_obj_accessibility_isimpletextselection.cpp:60
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_accessibility_ISimpleTextSelection_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -564,15 +566,15 @@ extern const void* const Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibilit
 struct CombatInventoryItem {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor();
+    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item);
+void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor()
+CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(this);
+    Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_accessibility_Accessibility_vftable;
     return this;
 }
@@ -1194,7 +1196,7 @@ public:
 
 extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
-// src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
+// Original: Scaleform::GFx::AS3::InstanceTraits::fl_accessibility::AccessibilityImplementation::scalar deleting destructor. src: reasoned name (releases the owner's resources, then frees it from the global heap when flag bit 0 is set)
 void* Owner_Destroy(Owner* object, unsigned int flags)
 {
     object->ReleaseResources();
@@ -1390,15 +1392,15 @@ void* AccessibilityProperties_ScalarDeletingDestructor(AccessibilityProperties* 
     {
         Scaleform_GFx_ASStringNode_ReleaseNode(value);
     }
-    void* value3 = self->name;
+    void* oldName = self->name;
     if (--self->name->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value3);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldName);
     }
-    void* value5 = self->description;
+    void* oldDescription = self->description;
     if (--self->description->RefCount == 0)
     {
-        Scaleform_GFx_ASStringNode_ReleaseNode(value5);
+        Scaleform_GFx_ASStringNode_ReleaseNode(oldDescription);
     }
     Scaleform_GFx_AS3_Instance_dtor(self);
     if ((flags & 1) != 0)

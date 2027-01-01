@@ -174,7 +174,7 @@ BSVirtualPathingNode::BSVirtualPathingNode(const BSPathingLocation& arLocation, 
 
 // @f4 0x1424fb6c0  bspathfinding/BSVirtualPathingNode.cpp:104
 namespace ns_BSVirtualPathingNode_ctor_NiPoint3_BSTSmartPointer {
-struct Door;
+struct BSNavmeshInfo;
 struct DoorHandle;
 
 struct DoorMessage
@@ -203,7 +203,7 @@ class BSPathingCell;
 struct BSVirtualPathingNode
 {
     NiPoint3 Location;
-    Door* Location_pNavMesh;
+    BSNavmeshInfo* Location_pNavMesh;
     void* Location_pNavMeshes;
     BSPathingCell* Location_spCell;
     uint16_t Location_usTriangle;
@@ -214,14 +214,14 @@ struct BSVirtualPathingNode
 
 DoorMessage* MovementMessageActivateDoor_ctor(void* storage, const DoorHandle* handle);
 BSVirtualPathingNode* BSPathingLocation_ctor(BSVirtualPathingNode* request);
-void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, Door* target);
+void BSPathingLocation_SetNavMeshInfo(BSVirtualPathingNode* request, BSNavmeshInfo* target);
 
 inline void* AllocateDoorMessage()
 {
     return MemoryManager::Instance().Allocate(sizeof(DoorMessage), 0, false);
 }
 
-BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, Door* apNavMeshInfo,
+BSVirtualPathingNode* BSVirtualPathingNode_ctor_BSTSmartPointer(BSVirtualPathingNode* request, BSNavmeshInfo* apNavMeshInfo,
                            const NiPoint3& arLocation, const DoorHandle* aspDoor)
 {
     BSPathingLocation_ctor(request);
@@ -378,6 +378,10 @@ struct MovementMessage
     int uiRefCount;
 };
 
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+Object2* MemoryManager_Allocate(void*, int, int, int);
+void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_ctor_2(Object2*, BSVirtualPathingNode*);
 __forceinline void Help_1(Object2*& result2, MovementMessage*& action)
 {
@@ -391,7 +395,11 @@ __forceinline void Help_1(Object2*& result2, MovementMessage*& action)
 Object2* BSVirtualPathingNode::Copy()
 {
     Object2* ret_p2;
-    Object2* pretNode = (Object2*)MemoryManager::Instance().Allocate(0x38, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+    {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    Object2* pretNode = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
     if (pretNode != 0)
     {
         BSPathingLocation_ctor_2(pretNode, this);

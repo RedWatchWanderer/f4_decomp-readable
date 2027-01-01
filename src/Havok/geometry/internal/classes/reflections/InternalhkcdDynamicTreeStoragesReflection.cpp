@@ -1294,8 +1294,8 @@ hkcdDynamicTree_DefaultDynamicStorage* hkcdDynamicTree_DefaultDynamicStorage_sca
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x18);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }
@@ -1562,8 +1562,8 @@ DynamicStorage32* DynamicStorage32_ScalarDeletingDestructor(DynamicStorage32* se
     self->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((flags & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(self, 0x18);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(self, 0x18);
     }
     return self;
 }

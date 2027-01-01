@@ -585,8 +585,8 @@ bool NiGeometry::FixNormals(NiGeometry* apDest, float afTolerance, bool abDispla
     if (!pSrcVerts || !uiSrcVerts)
         return false;
     NiPoint3* pDestVerts = apDest->GetVertices();
-    unsigned int uiDestVerts = apDest->m_spModelData->m_usVertices;
-    if (!pDestVerts || !uiDestVerts)
+    unsigned int ivertsDest = apDest->m_spModelData->m_usVertices;
+    if (!pDestVerts || !ivertsDest)
         return false;
     // Q14: Acquire both views separately. The original reads VertexA for both.
     NiPoint3* pSrcPositions = GetVertices();
@@ -594,8 +594,8 @@ bool NiGeometry::FixNormals(NiGeometry* apDest, float afTolerance, bool abDispla
     NiPoint3* pSrcWorld = NiGeometry_CreateWorldVertices(this);
     if (!pSrcWorld)
         return false;
-    NiPoint3* pDestWorld = NiGeometry_CreateWorldVertices(apDest);
-    if (!pDestWorld) {
+    NiPoint3* pvertDestTest = NiGeometry_CreateWorldVertices(apDest);
+    if (!pvertDestTest) {
         delete[] pSrcWorld;
         return false;
     }
@@ -605,29 +605,29 @@ bool NiGeometry::FixNormals(NiGeometry* apDest, float afTolerance, bool abDispla
     kRotate = ComputeRotate(apDest->m_kWorld, m_kWorld.m_Rotate);
 
     // Q14: The original updates this running minimum but never consumes the final value.
-    float fOverallMin = FLT_MAX;
-    for (unsigned int i = 0; i < uiDestVerts; ++i) {
+    float fmindistTotal = FLT_MAX;
+    for (unsigned int i = 0; i < ivertsDest; ++i) {
         iminVert = uiSrcVerts;
-        float fMinDist = (afTolerance >= 0.0f) ? afTolerance : FLT_MAX;
+        float fmindist = (afTolerance >= 0.0f) ? afTolerance : FLT_MAX;
         for (unsigned int j = 0; j < uiSrcVerts; ++j) {
-            NiPoint3 kDiff = pDestWorld[i] - pSrcWorld[j];
+            NiPoint3 kDiff = pvertDestTest[i] - pSrcWorld[j];
             float fDist = sqrtf(kDiff.x * kDiff.x + kDiff.y * kDiff.y + kDiff.z * kDiff.z);
-            if (fDist < fMinDist) {
+            if (fDist < fmindist) {
                 iminVert = j;
-                fMinDist = fDist;
+                fmindist = fDist;
             }
-            if (fDist < fOverallMin)
-                fOverallMin = fDist;
+            if (fDist < fmindistTotal)
+                fmindistTotal = fDist;
         }
         if (iminVert < uiSrcVerts) {
             addstruct.iVertexDest = i;
-            addstruct.iVertexDest2 = uiDestVerts;
-            addstruct.fDistance = fMinDist;
+            addstruct.iVertexDest2 = ivertsDest;
+            addstruct.fDistance = fmindist;
             if (matches.GetAt(iminVert, checkstruct)) {
-                if (NearlyEqual(fMinDist, checkstruct.fDistance)) {
+                if (NearlyEqual(fmindist, checkstruct.fDistance)) {
                     addstruct.iVertexDest2 = checkstruct.iVertexDest;
                     matches.SetAt(iminVert, addstruct);
-                } else if (fMinDist < checkstruct.fDistance) {
+                } else if (fmindist < checkstruct.fDistance) {
                     matches.SetAt(iminVert, addstruct);
                 }
             } else {
@@ -644,13 +644,13 @@ bool NiGeometry::FixNormals(NiGeometry* apDest, float afTolerance, bool abDispla
         kIter.GetKeyValue(uiKey, usestruct);
         pDestVerts[usestruct.iVertexDest] = RotateNormal(kRotate, pSrcVerts[uiKey]);
         pDestVerts[usestruct.iVertexDest].Unitize();
-        if (usestruct.iVertexDest2 < uiDestVerts)
+        if (usestruct.iVertexDest2 < ivertsDest)
             pDestVerts[usestruct.iVertexDest2] = pDestVerts[usestruct.iVertexDest];
         if (abExtrudeMatches) {
             if (plastSource != this)
                 pSrcPositions[uiKey] += pSrcVerts[uiKey] * 10.0f;
             pDestPositions[usestruct.iVertexDest] += pDestVerts[usestruct.iVertexDest] * 10.0f;
-            if (usestruct.iVertexDest2 < uiDestVerts)
+            if (usestruct.iVertexDest2 < ivertsDest)
                 pDestPositions[usestruct.iVertexDest2] = pDestPositions[usestruct.iVertexDest];
         }
         bChanged = true;
@@ -662,7 +662,7 @@ bool NiGeometry::FixNormals(NiGeometry* apDest, float afTolerance, bool abDispla
         apDest->m_spModelData->MarkAsChanged(3);
     }
     delete[] pSrcWorld;
-    delete[] pDestWorld;
+    delete[] pvertDestTest;
     plastSource = this;
     return bChanged;
 }

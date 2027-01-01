@@ -261,17 +261,17 @@ struct WorldSpace
 
 bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 {
-    bool result = true;
+    bool bexterior = true;
     if (pParentCell)
     {
-        result = !pParentCell->loaded3D;
+        bexterior = !pParentCell->loaded3D;
     }
-    if (result)
+    if (bexterior)
     {
         WorldSpace* pworld = (WorldSpace*)GetWorldspace();
-        result = !pworld || !pworld->pLightingTemplate;
+        bexterior = !pworld || !pworld->pLightingTemplate;
     }
-    return result;
+    return bexterior;
 }
 }   // namespace ns_AiFormulas_GetInDetectionExterior
 
@@ -501,9 +501,9 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
     BGSObjectInstance itemInstance;
 
     float value = fPickPocketActorSkillMult_uValue_str * first + fPickPocketActorSkillBase_uValue_str;
-    value = value + (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
-    value = value + (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
-    value = value + (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
+    value += (fPickPocketTargetSkillMult_uValue_str * afTargetSkill + fPickPocketTargetSkillBase_uValue_str);
+    value += (static_cast<float>(auiValueStolen) * fPickPocketAmountMult_uValue_str + fPickPocketAmountBase_uValue_str);
+    value += (fPickPocketWeightMult_uValue_str * afWeightStolen + fPickPocketWeightBase_uValue_str);
 
     BGSObjectInstance_ctor_TESForm(&targetInstance, apTarget, false);
     BGSObjectInstance_ctor_TESForm(&itemInstance, apItemPickpocketing, false);
@@ -571,10 +571,10 @@ void __fastcall AiFormulas_ComputeRandomSandboxActivityStartAndDuration(
     float fStartMax = settings->StartMax->f;
     float fStartMin = settings->StartMin->f;
     if (fStartMin > fStartMax)
-        fStartMax = fStartMax + 24.0f;
+        fStartMax += 24.0f;
     float fStart = BSRandom_Float(fStartMin, fStartMax);
     if ((fStart - 24.0f) >= 0.0f)
-        fStart = fStart - 24.0f;
+        fStart -= 24.0f;
     *afStartOut = fStart;
     *afDurationOut = BSRandom_Float(settings->DurMin->f, settings->DurMax->f);
 }
@@ -697,7 +697,7 @@ float AiFormulas_AVDeriveRegenRate(void* secondary, void* arg)
 }
 
 // @f4 0x14065d7e0  shared/formulas/AiFormulas.cpp:1411
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveVoiceRate
 
 extern float fVoiceRateBase_uValue_str;
 
@@ -707,7 +707,7 @@ float AiFormulas_AVDeriveVoiceRate(const ActorValueOwner* apActor, const ActorVa
 }
 
 // @f4 0x14065d7f0  shared/formulas/AiFormulas.cpp:1668
-// Same code as 0x14007b910 (matched). Original name unknown.
+// Same code as 0x14007b910 (matched). Original: AiFormulas::AVDeriveBowSpeedBonus
 
 extern float fDefaultBowSpeedBonus_uValue_str;
 
@@ -913,17 +913,17 @@ public:
 };
 unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 {
-    unsigned int level = 0;
+    unsigned int eresult = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
     do {
-        if (level != 0) return level;
+        if (eresult != 0) return eresult;
         IntelligenceThreshold* p = *entry;
-        if (auiIntelligenceValue >= p->threshold) level = i;
+        if (auiIntelligenceValue >= p->threshold) eresult = i;
         --entry;
         --i;
     } while (i != 0);
-    return level;
+    return eresult;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 
@@ -1391,11 +1391,11 @@ void BSTArray_FollowerDist_BSScrapArrayAllocator::QuickSort_FollowerDist_BSScrap
 
 // @f4 0x14065e900  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_FollowerDist_ctor {
-void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_FollowerDist_ctor(void* apThis)
+void* BSScrapArray_FollowerDist_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_FollowerDist_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_FollowerDist_ctor
@@ -2031,7 +2031,7 @@ void init_bhkConvert_vHk2BSScaleSC_AiFormulas()
 // @f4 0x142b71a90
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2046,7 +2046,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b71b50
 namespace ns_atexit_CommandModeActivatePackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeActivatePackageDO_SC'
 
 extern char CommandModeActivatePackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2056,7 +2056,7 @@ void atexit_CommandModeActivatePackageDO_SC() { BGSDefaultObject_dtor(&CommandMo
 
 // @f4 0x142b71b60
 namespace ns_atexit_CommandModeTravelPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'CommandModeTravelPackageDO_SC'
 
 extern char CommandModeTravelPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2066,7 +2066,7 @@ void atexit_CommandModeTravelPackageDO_SC() { BGSDefaultObject_dtor(&CommandMode
 
 // @f4 0x142b71b70
 namespace ns_atexit_LeaveWorkstationPackageDO_SC {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LeaveWorkstationPackageDO_SC'
 
 extern char LeaveWorkstationPackageDO_SC;
 void BGSDefaultObject_dtor(void *object);
@@ -2076,7 +2076,7 @@ void atexit_LeaveWorkstationPackageDO_SC() { BGSDefaultObject_dtor(&LeaveWorksta
 
 // @f4 0x142b71b80
 namespace ns_atexit_LinkedRefBroadcastSpeaker_DO {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'LinkedRefBroadcastSpeaker_DO'
 
 extern char LinkedRefBroadcastSpeaker_DO;
 void BGSDefaultObject_dtor(void *object);

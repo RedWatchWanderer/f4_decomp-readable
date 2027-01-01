@@ -14,8 +14,7 @@ uint64_t base64_decode_bhvr(uint64_t, uint32_t, uint64_t, uint64_t);
 
 uint64_t bnet_ConversionUtil_Base64DecodedSize(uint64_t arg1, uint64_t arg2)
 {
-    uint32_t outputValue1;
-    outputValue1 = 0;
+    uint32_t outputValue1 = 0;
     const uint64_t callResult1 = base64_decode_bhvr(arg1, 0, arg2, reinterpret_cast<uintptr_t>(&outputValue1));
     return callResult1;
 }
@@ -74,7 +73,6 @@ extern void (*imp_atoi)(void);
 void bnet_ConversionUtil_ToInt(void)
 {
     imp_atoi();
-    return;
 }
 
 // @f4 0x14267fec0

@@ -128,13 +128,23 @@ NiSphereBV::NiSphereBV(float fRadius, NiPoint3& kCenter)
 
 // @f4 0x141bf0930  gamebryo/corelibs/nicollision/NiSphereBV.cpp:398
 namespace ns_NiSphereBV_ConvertLozengeToSphereBoundingVolume {
+class MemoryManager;
 class NiSphereBV;
+class MemoryManager {
+    friend class NiSphereBV;
+public:
+    void * Allocate(unsigned __int64, unsigned int, bool);
+protected:
+    static void UpdateInitState(char *, unsigned int *);
+};
 class NiSphereBV {
 public:
     static NiBoundingVolume * ConvertLozengeToSphereBoundingVolume(NiStream & kStream);
 };
 
 extern uint8_t NiSphereBV_vftable;
+extern uint8_t MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
@@ -149,9 +159,6 @@ struct SphereBV {
 NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & kStream)
 {
     uint8_t * a1 = (uint8_t *)&kStream;
-    int64_t *v1;
-    int64_t v2;
-    SphereBV *v3;
     float fRadius;
     uint64_t fExtent0;
     uint64_t fExtent1;
@@ -162,28 +169,31 @@ NiBoundingVolume * NiSphereBV::ConvertLozengeToSphereBoundingVolume(NiStream & k
     ((NiPoint3 *)(kCenter))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis0))->LoadBinary(*(NiStream *)(a1));
     ((NiPoint3 *)(kAxis1))->LoadBinary(*(NiStream *)(a1));
-    v1 = *(int64_t **)(a1 + 0x398);
-    v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
-    v1[1] = v1[1] + v2;
+    int64_t *v1 = *(int64_t **)(a1 + 0x398);
+    int64_t v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent0, 4));
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fExtent1, 4));
-    v1[1] = v1[1] + v2;
+    v1[1] += v2;
     v1 = *(int64_t **)(a1 + 0x398);
     v2 = (int64_t)(((NiBinaryStream *)v1)->DoRead(&fRadius, 4));
-    v1[1] = v1[1] + v2;
-    v3 = (SphereBV *)((uint8_t *)(MemoryManager::Instance().Allocate(0x18, 0, false)));
-    if (v3) {
+    v1[1] += v2;
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
+    }
+    SphereBV *memory = (SphereBV *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+    if (memory) {
         float r = fRadius;
-        v3->vt = &NiSphereBV_vftable;
-        v3->c[0] = NiPoint3_ZERO;
-        v3->c[1] = NiPoint3_ZERO_y;
-        v3->c[2] = NiPoint3_ZERO_z;
-        v3->r = 0;
-        v3->c[0] = kCenter[0];
-        v3->c[1] = kCenter[1];
-        v3->c[2] = kCenter[2];
-        v3->r = r;
-        return (NiBoundingVolume *)(v3);
+        memory->vt = &NiSphereBV_vftable;
+        memory->c[0] = NiPoint3_ZERO;
+        memory->c[1] = NiPoint3_ZERO_y;
+        memory->c[2] = NiPoint3_ZERO_z;
+        memory->r = 0;
+        memory->c[0] = kCenter[0];
+        memory->c[1] = kCenter[1];
+        memory->c[2] = kCenter[2];
+        memory->r = r;
+        return (NiBoundingVolume *)(memory);
     }
     return (NiBoundingVolume *)(0);
 }
@@ -341,7 +351,7 @@ bool BoundingVolume::NiSphereBV_operator_eq(BoundingVolume* kABV)
 }
 
 // @f4 0x141bf0ca0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:58
-struct VirtualObject {
+struct NiSphereBV {
   virtual void Unknown00();
   virtual void Unknown08();
   virtual void Unknown10();
@@ -354,7 +364,7 @@ struct VirtualObject {
   virtual bool Check();
 };
 
-bool NiSphereBV_operator_ne(VirtualObject *object) { return !object->Check(); }
+bool NiSphereBV_operator_ne(NiSphereBV *object) { return !object->Check(); }
 
 // @f4 0x141bf0cc0  gamebryo/corelibs/nicollision/NiSphereBV.cpp:77
 namespace ns_NiSphereBV_SphereSphereTestIntersect {
@@ -379,18 +389,18 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
     const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(kABV0);
     const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(kABV1);
     const NiPoint3 kDeltaV = kV1 - kV0;
-    const float speedSquared = kDeltaV.SqrLength();
+    const float fA = kDeltaV.SqrLength();
     const NiPoint3 kDeltaC = secondSphere.center - firstSphere.center;
     const float fC = kDeltaC.SqrLength();
-    const float radiusSum = firstSphere.radius + secondSphere.radius;
-    const float fRadiusSumSqr = radiusSum * radiusSum;
-    if (speedSquared > 0.0f) {
+    const float fRadiusSum = firstSphere.radius + secondSphere.radius;
+    const float fRadiusSumSqr = fRadiusSum * fRadiusSum;
+    if (fA > 0.0f) {
         const float fB = kDeltaC.Dot(kDeltaV);
         if (!(fB > 0.0f)) {
-            const float scaledTime = speedSquared * fTime;
+            const float scaledTime = fA * fTime;
             if (!(-scaledTime > fB)) {
-                return fC * speedSquared - fB * fB <=
-                    fRadiusSumSqr * speedSquared;
+                return fC * fA - fB * fB <=
+                    fRadiusSumSqr * fA;
             }
             return (fB * 2.0f + scaledTime) * fTime + fC <= fRadiusSumSqr;
         }

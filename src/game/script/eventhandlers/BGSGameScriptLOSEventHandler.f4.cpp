@@ -153,7 +153,7 @@ void LOSEventHandler::Update(unsigned &aruiTotalLOSCount) {
   if (LOSEventA.size) {
     if (uiNextLOSEventToCheck >= LOSEventA.size)
       uiNextLOSEventToCheck = 0;
-    unsigned uiStart = uiNextLOSEventToCheck;
+    unsigned uifirstEventChecked = uiNextLOSEventToCheck;
     bool bdone = false;
     do {
       if (bdone)
@@ -168,11 +168,11 @@ void LOSEventHandler::Update(unsigned &aruiTotalLOSCount) {
         LOSEventA.RemoveFast(uiNextLOSEventToCheck);
         if (uiNextLOSEventToCheck >= LOSEventA.size)
           uiNextLOSEventToCheck = 0;
-        if (uiStart >= LOSEventA.size)
-          uiStart = LOSEventA.size - 1;
+        if (uifirstEventChecked >= LOSEventA.size)
+          uifirstEventChecked = LOSEventA.size - 1;
       } else {
         uiNextLOSEventToCheck = ++uiNextLOSEventToCheck % LOSEventA.size;
-        bdone = bdone || uiNextLOSEventToCheck == uiStart;
+        bdone = bdone || uiNextLOSEventToCheck == uifirstEventChecked;
       }
     } while (LOSEventA.size > 0);
   }

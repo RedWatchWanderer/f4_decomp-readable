@@ -128,10 +128,9 @@ extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* se
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ProcessObjectsCheck_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x8));
-        (*reinterpret_cast<void (***)(char*, uint32_t)>((value1 + 0x8)))[0]((value1 + 0x8), 1);
+    char* process = *reinterpret_cast<char**>(self);
+    if (process != 0) {
+        (*reinterpret_cast<void (***)(char*, uint32_t)>((process + 0x8)))[0]((process + 0x8), 1);
     }
 }
 
@@ -195,7 +194,7 @@ void ProcessObjectsCheck_Run(ProcessObjectsCheck* self)
 {
     self->bRunning = true;
     ProcessObjectsLocal* value1 = self->pProcess;
-    reinterpret_cast<ProcessObjectsLocal*>(value1)->Run();
+    value1->Run();
 }
 
 // @f4 0x140d69940  game/misc/TextureManager.cpp:1571
@@ -496,11 +495,11 @@ void Main::ForceUpdateTextures()
     TextureUpdateStage::Reset();
 
     bool wasEnabled = TextureUpdateStage_bNoUpgradeS;
-    if (bCommitTexturesOnMenuLoad_uValue_str == false)
+    if (!bCommitTexturesOnMenuLoad_uValue_str)
         wasEnabled = false;
     TextureUpdateStage_bNoUpgradeS = wasEnabled;
 
-    if (TextureUpdateStage_bBatchSubmitted == false || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
+    if (!TextureUpdateStage_bBatchSubmitted || TextureUpdateStage_uiTextureBatchTag >= TextureUpdateStage_uiTextureBatchTagValue)
     {
         BSTextureStreamer::ReleaseBatch(*TextureUpdateStage_pCurTextureBatch);
         TextureUpdateStage_uiTextureBatchTag = 0;
@@ -513,7 +512,7 @@ void Main::ForceUpdateTextures()
     ResetAllToggles();
     Main::UpdateTextures(100000.0f);
     bool submitted = BSTextureStreamer::SubmitBatch(*TextureUpdateStage_pCurTextureBatch);
-    TextureUpdateStage_bBatchSubmitted = TextureUpdateStage_bBatchSubmitted | submitted;
+    TextureUpdateStage_bBatchSubmitted |= submitted;
     TextureUpdateStage::WaitBatch();
 
     long count = TextureUpdateInProgress_uiLockCount;
@@ -1312,8 +1311,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_2968b4ad(NiNode* self, lambda_296
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -1381,8 +1380,8 @@ extern "C" uint32_t NiNode_ForEachChild_lambda_5c1e66f3(NiNode* self, lambda_5c1
         void* pchild = self->m_kChildren_m_pBase[uicurChild];
         if (pchild != nullptr) {
             int32_t val = ProcessObjects_UpdateRec(aFunctor->__this, pchild);
-            *(int32_t*)aFunctor->eres = val;
-            econtinue = (*(int32_t*)aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
+            *aFunctor->eres = val;
+            econtinue = (*aFunctor->eres == 0) ? BSContainer::Continue : BSContainer::Stop;
         }
         ++uicurChild;
         if (econtinue == BSContainer::Continue) {
@@ -2092,14 +2091,13 @@ extern int MemoryManager_Instance_uiinitFence;            // its construction st
 extern char BSShaderProperty_ForEachVisitor_vftable[];
 extern char ProcessObjects_vftable[];
 
-// src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
+// Original: ProcessObjects::scalar deleting destructor. src: reasoned name (a short helper written out from its behaviour).
 char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 {
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -2786,7 +2784,7 @@ extern uint64_t BSShaderManager_St;
 uint64_t ProcessObjects2_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
         if (!(value2 <= 8)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
@@ -2808,7 +2806,7 @@ extern uint64_t BSShaderManager_St;
 uint64_t ProcessObjects3_Run(uint64_t self, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = BSShaderManager_St;
-    if (!(value1 == 0)) {
+    if (value1 != 0) {
         const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x132);
         if (!(value2 <= 9)) {
             const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1 + 0x128);
@@ -3704,7 +3702,7 @@ void init_DEG_1_TextureManager()
 // @f4 0x142aa46c0  game/misc/TextureManager.cpp:79
 namespace ns_init_DetachedCellIDA {
 // One element of the global array: an allocator block followed by the element
-// count (the BSTArray layout).  src: reasoned name
+// count (the BSTArray layout).  Original: dynamic initializer for '(anonymous namespace)::DetachedCellIDA'. src: reasoned name
 struct GlobalArray
 {
     uint8_t m_auAllocator[0x10];  // 0x00
@@ -4083,7 +4081,7 @@ void init_bhkConvert_vHk2BSScaleSC_TextureManager()
 // @f4 0x142bdcb20
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4098,7 +4096,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bdcb80
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureManager()
 {
@@ -4107,7 +4105,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TextureMana
 
 // @f4 0x142bdcb90
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TextureManager()
 {
@@ -4116,7 +4114,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_Textu
 
 // @f4 0x142bdcba0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManager()
 {
@@ -4125,7 +4123,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TextureManag
 
 // @f4 0x142bdcbb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager()
 {
@@ -4134,7 +4132,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TextureManager
 
 // @f4 0x142bdcbc0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager()
 {
@@ -4143,7 +4141,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TextureManager()
 
 // @f4 0x142bdcbd0
 namespace ns_atexit_TextureUpdateStage_TextureBatch {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TextureUpdateStage::TextureBatch'
 
 extern char TextureUpdateStage_TextureBatch;
 void BSTextureStreamer_TextureModifyBatch_dtor(void *object);
@@ -4201,7 +4199,7 @@ void DestroyINISetting_bUseTextureUpgrade_LOD()
 
 // @f4 0x142bdcc20
 namespace ns_atexit_CellWatcher {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::CellWatcher'
 
 extern char BSTEventSink_CellAttachDetachEvent_vftable;
 extern void* CellWatcher;
@@ -4767,7 +4765,7 @@ void DestroyINISetting_iTextureUpgradeDistance1_General()
 
 // @f4 0x142bdcfa0
 namespace ns_atexit_anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ArchiveCacheEvent::ProcessEvent::textures'
 
 extern char anonymous_namespace_ArchiveCacheEvent_ProcessEvent_textures;
 void BSFixedString_dtor(void *object);

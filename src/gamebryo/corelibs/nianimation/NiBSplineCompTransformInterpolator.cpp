@@ -39,12 +39,12 @@ extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTran
 // @f4 0x141c37e20  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:207
 struct SplineInterp;
 
-struct TransformInterpArg {
+struct NiStream {
     char pad00[0x398];
     SplineInterp* m_pkIstr;
 };
 
-struct TransformInterp {
+struct NiBSplineCompTransformInterpolator {
     char pad00[0x60];
     char m_afCompScalars[0x18];
 };
@@ -56,9 +56,9 @@ struct SplineInterp {
 
 typedef int64_t (*SplineFn)(SplineInterp*, void*, unsigned int);
 
-void NiBSplineTransformInterpolator_LoadBinary(TransformInterp*, TransformInterpArg*);
+void NiBSplineTransformInterpolator_LoadBinary(NiBSplineCompTransformInterpolator*, NiStream*);
 
-void NiBSplineCompTransformInterpolator_LoadBinary(TransformInterp* self, TransformInterpArg* kStream)
+void NiBSplineCompTransformInterpolator_LoadBinary(NiBSplineCompTransformInterpolator* self, NiStream* kStream)
 {
     NiBSplineTransformInterpolator_LoadBinary(self, kStream);
     SplineInterp* spline = kStream->m_pkIstr;
@@ -71,7 +71,6 @@ void NiBSplineTransformInterpolator_LinkObject();
 void NiBSplineCompTransformInterpolator_LinkObject(void)
 {
     NiBSplineTransformInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c37e80  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:218
@@ -145,7 +144,7 @@ void NiBSplineTransformInterpolator_ctor_NiBSplineData(Object*, unsigned __int64
 
 Object* NiBSplineCompTransformInterpolator_ctor(Object* apThis, unsigned __int64 pkData, unsigned __int64 kTransCPHandle, unsigned __int64 kRotCPHandle, unsigned int kScaleCPHandle, unsigned __int64 pkBasisData)
 {
-	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, pkData, kTransCPHandle, kRotCPHandle, (unsigned int)kScaleCPHandle, pkBasisData);
+	NiBSplineTransformInterpolator_ctor_NiBSplineData(apThis, pkData, kTransCPHandle, kRotCPHandle, kScaleCPHandle, pkBasisData);
 	apThis->pVtable = NiBSplineCompTransformInterpolator_vftable;
 	apThis->u60 = 0x7f7fffff7f7fffff;
 	apThis->u68 = 0x7f7fffff7f7fffff;
@@ -218,7 +217,6 @@ void NiBSplineCompTransformInterpolator_CreateObject();
 void CreateNS_NiBSplineCompTransformInterpolator_Create(void)
 {
     NiBSplineCompTransformInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c38470
@@ -227,7 +225,6 @@ void NiBSplineInterpolator_dtor();
 void NiBSplineCompTransformInterpolator_dtor(void)
 {
     NiBSplineInterpolator_dtor();
-    return;
 }
 
 // @f4 0x141c38480
@@ -236,7 +233,6 @@ void NiBSplineInterpolator_dtor();
 void NiBSplineTransformInterpolator_dtor(void)
 {
     NiBSplineInterpolator_dtor();
-    return;
 }
 
 // @f4 0x141c38490
@@ -275,7 +271,6 @@ void NiInterpolator_Update();
 void NiBSplineCompTransformInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c38510  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.h:52
@@ -284,7 +279,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBSplineCompTransformInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c38520  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.h:51
@@ -293,7 +287,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBSplineCompTransformInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c38530  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.h:53
@@ -302,7 +295,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBSplineCompTransformInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c38540  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.h:49
@@ -311,7 +303,6 @@ void NiInterpolator_Update_bool();
 void NiBSplineCompTransformInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1690  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:21

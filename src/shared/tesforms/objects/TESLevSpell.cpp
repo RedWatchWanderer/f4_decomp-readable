@@ -389,118 +389,118 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
     unsigned int v1176;
     __int64 v1177;
     __int64 v1194;
-    v1009 = (unsigned int)((unsigned int)0);
-    v1010 = (__int64)((__int64)(self));
-    v1011 = (unsigned int)((unsigned int)(v1009));
-    emagicSchool = (unsigned int)((unsigned int)(v1009));
+    v1009 = (unsigned int)0;
+    v1010 = self;
+    v1011 = (unsigned int)(v1009);
+    emagicSchool = (unsigned int)(v1009);
     do {
-        v1013 = (unsigned int)((unsigned int)0);
-        v1014 = (unsigned int)(emagicSchool);
-        v1015 = (__int64)(v1010);
-        v1020 = (__int64)TESLevSpell_GetLeveledSpells_MagicSystem((__int64)(v1015), (int)((int)(v1014)), (int)((int)(v1013)));
-        v1029 = (__int64)(v1020);
-        phead = (__int64)(v1020);
+        v1013 = (unsigned int)0;
+        v1014 = emagicSchool;
+        v1015 = v1010;
+        v1020 = TESLevSpell_GetLeveledSpells_MagicSystem(v1015, (int)(v1014), (int)(v1013));
+        v1029 = v1020;
+        phead = v1020;
         if (v1020 != (__int64)0) {
             do {
-                v1031 = (__int64)(*(__int64*)((char*)(v1029)));
+                v1031 = *(__int64*)((char*)(v1029));
                 if (v1031 != (__int64)0) {
                     bool baddIt;
                     if (v1011 == (__int64)0) {
-                        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                            v1032 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                            v1033 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            MemoryManager_UpdateInitState((__int64)(v1033), (__int64)(v1032));
+                        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                            v1032 = (__int64)MemoryManager_Instance_uiinitFence;
+                            v1033 = (__int64)MemoryManager_Instance_cbuffer;
+                            MemoryManager_UpdateInitState(v1033, v1032);
                         }
-                        v1047 = (unsigned int)((unsigned int)0);
-                        v1048 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        v1049 = (unsigned int)((unsigned int)0);
-                        v1050 = (unsigned int)(v1047 + (unsigned int)16);
-                        v1020 = (__int64)MemoryManager_Allocate((__int64)(v1048), (int)((int)(v1050)), (int)((int)(v1049)), (int)((int)(v1047)));
-                        v1011 = (__int64)(v1020);
+                        v1047 = (unsigned int)0;
+                        v1048 = (__int64)MemoryManager_Instance_cbuffer;
+                        v1049 = (unsigned int)0;
+                        v1050 = v1047 + (unsigned int)16;
+                        v1020 = MemoryManager_Allocate(v1048, (int)(v1050), (int)(v1049), (int)(v1047));
+                        v1011 = v1020;
                         if (v1020 != (__int64)0) {
-                            *(__int64*)((char*)(v1020)) = (__int64)(v1009);
-                            *(__int64*)((char*)(v1020) + 8) = (__int64)(v1009);
+                            *(__int64*)((char*)(v1020)) = v1009;
+                            *(__int64*)((char*)(v1020) + 8) = v1009;
                         } else {
-                            v1011 = (__int64)(v1009);
+                            v1011 = v1009;
                         }
                         baddIt = true;
                     } else {
-                        v1063 = (__int64)(v1011);
+                        v1063 = v1011;
                         LocalL:;
-                        if ((__int64)*(__int64*)((char*)(v1063)) != v1031) {
-                            v1063 = (__int64)(*(__int64*)((char*)(v1063) + 8));
+                        if (*(__int64*)((char*)(v1063)) != v1031) {
+                            v1063 = *(__int64*)((char*)(v1063) + 8);
                             if (v1063 != (__int64)0) goto LocalL;
                         }
                         baddIt = (v1063 == (__int64)0);
                     }
                     if (baddIt) {
-                        if ((__int64)*(__int64*)((char*)(v1011)) != v1009) {
-                            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                                v1064 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                                v1065 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                                MemoryManager_UpdateInitState((__int64)(v1065), (__int64)(v1064));
+                        if (*(__int64*)((char*)(v1011)) != v1009) {
+                            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                                v1064 = (__int64)MemoryManager_Instance_uiinitFence;
+                                v1065 = (__int64)MemoryManager_Instance_cbuffer;
+                                MemoryManager_UpdateInitState(v1065, v1064);
                             }
-                            v1079 = (unsigned int)((unsigned int)0);
-                            v1080 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            v1081 = (unsigned int)((unsigned int)0);
-                            v1082 = (unsigned int)(v1079 + (unsigned int)16);
-                            allocate = (__int64)MemoryManager_Allocate((__int64)(v1080), (int)((int)(v1082)), (int)((int)(v1081)), (int)((int)(v1079)));
-                            v1096 = (__int64)(allocate);
+                            v1079 = (unsigned int)0;
+                            v1080 = (__int64)MemoryManager_Instance_cbuffer;
+                            v1081 = (unsigned int)0;
+                            v1082 = v1079 + (unsigned int)16;
+                            allocate = MemoryManager_Allocate(v1080, (int)(v1082), (int)(v1081), (int)(v1079));
+                            v1096 = allocate;
                             if (allocate != (__int64)0) {
-                                v1097 = (__int64)(*(__int64*)((char*)(v1011)));
-                                *(__int64*)((char*)(v1096) + 8) = (__int64)(v1009);
-                                *(__int64*)((char*)(v1096)) = (__int64)(v1097);
+                                v1097 = *(__int64*)((char*)(v1011));
+                                *(__int64*)((char*)(v1096) + 8) = v1009;
+                                *(__int64*)((char*)(v1096)) = v1097;
                             } else {
-                                v1096 = (__int64)(v1009);
+                                v1096 = v1009;
                             }
-                            v1020 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-                            *(__int64*)((char*)(v1096) + 8) = (__int64)(v1020);
-                            *(__int64*)((char*)(v1011) + 8) = (__int64)(v1096);
+                            v1020 = *(__int64*)((char*)(v1011) + 8);
+                            *(__int64*)((char*)(v1096) + 8) = v1020;
+                            *(__int64*)((char*)(v1011) + 8) = v1096;
                         }
-                        *(__int64*)((char*)(v1011)) = (__int64)(v1031);
+                        *(__int64*)((char*)(v1011)) = v1031;
                     }
                 }
-                v1029 = (__int64)(*(__int64*)((char*)(v1029) + 8));
+                v1029 = *(__int64*)((char*)(v1029) + 8);
             } while (v1029 != (__int64)0);
-            if ((__int64)*(__int64*)((char*)(phead) + 8) != v1009) {
+            if (*(__int64*)((char*)(phead) + 8) != v1009) {
                 do {
-                    v1098 = (__int64)(*(__int64*)((char*)(phead) + 8));
-                    v1099 = (__int64)(*(__int64*)((char*)(v1098) + 8));
-                    *(__int64*)((char*)(v1098) + 8) = (__int64)(v1009);
-                    v1100 = (__int64)(*(__int64*)((char*)(phead) + 8));
+                    v1098 = *(__int64*)((char*)(phead) + 8);
+                    v1099 = *(__int64*)((char*)(v1098) + 8);
+                    *(__int64*)((char*)(v1098) + 8) = v1009;
+                    v1100 = *(__int64*)((char*)(phead) + 8);
                     if (v1100 != (__int64)0) {
-                        v1101 = (__int64)(v1100);
-                        BSSimpleList_SpellItem_dtor((__int64)(v1101));
-                        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                            v1115 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                            v1116 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            MemoryManager_UpdateInitState((__int64)(v1116), (__int64)(v1115));
+                        v1101 = v1100;
+                        BSSimpleList_SpellItem_dtor(v1101);
+                        if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                            v1115 = (__int64)MemoryManager_Instance_uiinitFence;
+                            v1116 = (__int64)MemoryManager_Instance_cbuffer;
+                            MemoryManager_UpdateInitState(v1116, v1115);
                         }
-                        v1130 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        v1131 = (unsigned int)((unsigned int)0);
-                        v1132 = (__int64)(v1100);
-                        MemoryManager_Deallocate((__int64)(v1130), (__int64)(v1132), (int)((int)(v1131)));
+                        v1130 = (__int64)MemoryManager_Instance_cbuffer;
+                        v1131 = (unsigned int)0;
+                        v1132 = v1100;
+                        MemoryManager_Deallocate(v1130, v1132, (int)(v1131));
                     }
-                    *(__int64*)((char*)(phead) + 8) = (__int64)(v1099);
+                    *(__int64*)((char*)(phead) + 8) = v1099;
                 } while (v1099 != (__int64)0);
             }
-            v1146 = (__int64)(phead);
-            *(__int64*)((char*)(phead)) = (__int64)(v1009);
-            BSSimpleList_SpellItem_dtor((__int64)(v1146));
-            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                v1160 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                v1161 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                MemoryManager_UpdateInitState((__int64)(v1161), (__int64)(v1160));
+            v1146 = phead;
+            *(__int64*)((char*)(phead)) = v1009;
+            BSSimpleList_SpellItem_dtor(v1146);
+            if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
+                v1160 = (__int64)MemoryManager_Instance_uiinitFence;
+                v1161 = (__int64)MemoryManager_Instance_cbuffer;
+                MemoryManager_UpdateInitState(v1161, v1160);
             }
-            v1175 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-            v1176 = (unsigned int)((unsigned int)0);
-            v1177 = (__int64)(phead);
-            MemoryManager_Deallocate((__int64)(v1175), (__int64)(v1177), (int)((int)(v1176)));
+            v1175 = (__int64)MemoryManager_Instance_cbuffer;
+            v1176 = (unsigned int)0;
+            v1177 = phead;
+            MemoryManager_Deallocate(v1175, v1177, (int)(v1176));
         }
-        emagicSchool = (unsigned int)(emagicSchool + (unsigned int)1);
-    } while ((int)(emagicSchool) < (int)5);
-    v1194 = (__int64)(v1011);
-    return (__int64)(v1194);
+        emagicSchool = emagicSchool + (unsigned int)1;
+    } while ((int)(emagicSchool) < 5);
+    v1194 = v1011;
+    return v1194;
 }
 }   // namespace ns_TESLevSpell_GetLeveledSpells_Actor
 
@@ -1219,10 +1219,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell {
 extern float fHk2BSScaleSC_TESLevSpell;
 extern float fBS2HkScaleSC_TESLevSpell;
 
-float init_bhkConvert_fBS2HkScaleSC_TESLevSpell()
+void init_bhkConvert_fBS2HkScaleSC_TESLevSpell()
 {
     fBS2HkScaleSC_TESLevSpell = 1.0f / fHk2BSScaleSC_TESLevSpell;
-    return 1.0f / fHk2BSScaleSC_TESLevSpell;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESLevSpell
 
@@ -1280,7 +1279,7 @@ extern "C" float vBS2HkScaleSC_TESLevSpell;
 extern "C" float vBS2HkScaleSC_m128_f32_1_TESLevSpell;
 extern "C" float vBS2HkScaleSC_m128_f32_2_TESLevSpell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vBS2HkScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vBS2HkScaleSC_TESLevSpell()
 {
     float v = fBS2HkScaleSC_TESLevSpell;
@@ -1297,7 +1296,7 @@ extern "C" float vHk2BSScaleSC_TESLevSpell;
 extern "C" float vHk2BSScaleSC_m128_f32_1_TESLevSpell;
 extern "C" float vHk2BSScaleSC_m128_f32_2_TESLevSpell;
 
-// src: reasoned name - copies the source float into the three component globals.
+// Original: dynamic initializer for 'bhkConvert::vHk2BSScaleSC'. src: reasoned name - copies the source float into the three component globals.
 void init_bhkConvert_vHk2BSScaleSC_TESLevSpell()
 {
     float v = fHk2BSScaleSC_TESLevSpell;
@@ -1310,7 +1309,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESLevSpell()
 // @f4 0x142b64250
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

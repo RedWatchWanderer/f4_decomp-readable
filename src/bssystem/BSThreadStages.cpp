@@ -49,17 +49,24 @@ struct BSThreadStagesManager
 	unsigned __int64 pElements;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 void BSThreadStagesManager_ForEach_lambda_89f1a5d9(BSThreadStagesManager*, void*);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void BSThreadStagesManager_dtor(BSThreadStagesManager* apThis)
 {
 	Local8 kLocal8;
 	BSThreadStagesManager_ForEach_lambda_89f1a5d9(apThis, &kLocal8);
-	unsigned __int64 v0 = apThis->pElements;
-	if (v0)
+	unsigned __int64 oldElements = apThis->pElements;
+	if (oldElements)
 	{
-	MemoryManager::Instance().Deallocate((void*)v0, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldElements, false);
 	apThis->pElements = 0;
 	BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager = 0;
 	return;
@@ -203,12 +210,11 @@ void BSThreadStagesManager_ResetThreadStages()
 {
     Object2* __restrict value7;
     auto t1 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-    value7 = (Object2*)(((t1))[(uint32_t)uiThreadStageIndex]);
-    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]))
+    value7 = (Object2*)((t1)[uiThreadStageIndex]);
+    if (0 != (((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[uiThreadStageIndex]))
     {
         auto t3 = (void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8;
-        Object2* sub;
-        sub = (Object2*)(((t3))[(unsigned int)uiThreadStageIndex]);
+        Object2* sub = (Object2*)((t3)[uiThreadStageIndex]);
         for (uint32_t cur = 0; cur < sub->m8; ++cur)
         {
             auto t2 = (void**)sub->m0;
@@ -241,7 +247,7 @@ extern "C" __declspec(dllimport) void __stdcall SetEvent(void*);
 void BSThreadStagesManager_SetThreadStage(unsigned int auiStage)
 {
     Object2* sub = (Object2*)(((void**)BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager->m8)[(unsigned int)uiThreadStageIndex]);
-    SetEvent(((void**)sub->m0)[(unsigned int)auiStage]);
+    SetEvent(((void**)sub->m0)[auiStage]);
 }
 }   // namespace ns_BSThreadStagesManager_SetThreadStage
 
@@ -250,10 +256,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
 
 bool BSThreadStagesManager_TestThreadStage(uint64_t auiIndex, uint64_t auiStage)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(BSTSingletonSDMBase_pinstanceS_BSThreadStagesManager + 0x8);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(auiIndex)) * 8));
-    if (!(value3 == 0)) {
+    if (value3 != 0) {
         const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3);
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + (static_cast<uint64_t>(static_cast<uint32_t>(auiStage)) * 8));
         const uint32_t callResult1 = static_cast<uint32_t>(WaitForSingleObject(reinterpret_cast<void*>(value5), static_cast<DWORD>(0)));
@@ -313,9 +318,9 @@ void BSThreadStagesManager_Kill(__int64 self)
     __int64 v1001;
     {
       __int64 v_lh1;
-      v1001 = (__int64)((__int64)&v_lh1);
+      v1001 = (__int64)&v_lh1;
     }
-    BSThreadStagesManager_ForEach_lambda_89f1a5d9((__int64)((__int64)(self)), (__int64)(v1001));
+    BSThreadStagesManager_ForEach_lambda_89f1a5d9(self, v1001);
     return;
 }
 
@@ -7313,7 +7318,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -7409,14 +7413,11 @@ local void putShortMSB(deflate_state *s, uInt b)
 int ZEXPORT deflate(z_streamp strm, int flush)
 
 {
-    int old_flush;
-    deflate_state *s;
-
     if (strm == Z_NULL || strm->state == Z_NULL ||
         flush > Z_BLOCK || flush < 0) {
         return Z_STREAM_ERROR;
     }
-    s = strm->state;
+    deflate_state *s = strm->state;
 
     if (strm->next_out == Z_NULL ||
         (strm->next_in == Z_NULL && strm->avail_in != 0) ||
@@ -7426,7 +7427,7 @@ int ZEXPORT deflate(z_streamp strm, int flush)
     if (strm->avail_out == 0) ERR_RETURN(strm, Z_BUF_ERROR);
 
     s->strm = strm;
-    old_flush = s->last_flush;
+    int old_flush = s->last_flush;
     s->last_flush = flush;
 
     if (s->status == INIT_STATE) {
@@ -7610,11 +7611,9 @@ int ZEXPORT deflate(z_streamp strm, int flush)
     if (s->pending != 0) {
         flush_pending_2(strm);
         if (strm->avail_out == 0) {
-
             s->last_flush = -1;
             return Z_OK;
         }
-
     } else if (strm->avail_in == 0 && RANK(flush) <= RANK(old_flush) &&
                flush != Z_FINISH) {
         ERR_RETURN(strm, Z_BUF_ERROR);
@@ -7640,7 +7639,6 @@ int ZEXPORT deflate(z_streamp strm, int flush)
                 s->last_flush = -1;
             }
             return Z_OK;
-
         }
         if (bstate == block_done) {
             if (flush == Z_PARTIAL_FLUSH) {
@@ -7700,7 +7698,6 @@ int ZEXPORT deflate(z_streamp strm, int flush)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -7709,9 +7706,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -7727,7 +7722,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -7753,7 +7747,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -7768,9 +7761,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -7786,7 +7777,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -7798,10 +7788,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -7825,7 +7813,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -7844,7 +7831,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -7853,7 +7839,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -7878,9 +7863,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -7890,7 +7873,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;
@@ -8150,7 +8132,6 @@ struct ZDeflateState {
 
 extern "C" zULong deflateBound(ZStream *strm, zULong sourceLen)
 {
-    ZDeflateState *s;
     zULong complen, wraplen;
     zByte *str;
 
@@ -8158,7 +8139,7 @@ extern "C" zULong deflateBound(ZStream *strm, zULong sourceLen)
     if (strm == 0 || strm->state == 0)
         return complen + 6;
 
-    s = (ZDeflateState *)strm->state;
+    ZDeflateState *s = (ZDeflateState *)strm->state;
     switch (s->wrap) {
     case 0:
         wraplen = 0;
@@ -9315,7 +9296,6 @@ typedef struct internal_state {
     int bi_valid;
 
     ulg high_water;
-
 } FAR deflate_state;
 
 #define put_byte(s, c) {s->pending_buf[s->pending++] = (c);}
@@ -9414,19 +9394,16 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
 #ifdef MAXSEG_64K
     return Z_STREAM_ERROR;
 #else
-    deflate_state *ds;
-    deflate_state *ss;
-    ushf *overlay;
 
     if (source == Z_NULL || dest == Z_NULL || source->state == Z_NULL) {
         return Z_STREAM_ERROR;
     }
 
-    ss = source->state;
+    deflate_state *ss = source->state;
 
     zmemcpy((voidpf)dest, (voidpf)source, sizeof(z_stream));
 
-    ds = (deflate_state *) ZALLOC(dest, 1, sizeof(deflate_state));
+    deflate_state *ds = (deflate_state *) ZALLOC(dest, 1, sizeof(deflate_state));
     if (ds == Z_NULL) return Z_MEM_ERROR;
     dest->state = (struct internal_state FAR *) ds;
     zmemcpy((voidpf)ds, (voidpf)ss, sizeof(deflate_state));
@@ -9435,7 +9412,7 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
     ds->window = (Bytef *) ZALLOC(dest, ds->w_size, 2*sizeof(Byte));
     ds->prev   = (Posf *)  ZALLOC(dest, ds->w_size, sizeof(Pos));
     ds->head   = (Posf *)  ZALLOC(dest, ds->hash_size, sizeof(Pos));
-    overlay = (ushf *) ZALLOC(dest, ds->lit_bufsize, sizeof(ush)+2);
+    ushf *overlay = (ushf *) ZALLOC(dest, ds->lit_bufsize, sizeof(ush)+2);
     ds->pending_buf = (uchf *) overlay;
 
     if (ds->window == Z_NULL || ds->prev == Z_NULL || ds->head == Z_NULL ||
@@ -9469,7 +9446,6 @@ int ZEXPORT deflateCopy(z_streamp dest, z_streamp source)
 
 local block_state deflate_stored(deflate_state *s, int flush)
 {
-
     ulg max_block_size = 0xffff;
     ulg max_start;
 
@@ -9478,9 +9454,7 @@ local block_state deflate_stored(deflate_state *s, int flush)
     }
 
     for (;;) {
-
         if (s->lookahead <= 1) {
-
             Assert(s->strstart < s->w_size+MAX_DIST(s) ||
                    s->block_start >= (long)s->w_size, "slide too late");
 
@@ -9496,7 +9470,6 @@ local block_state deflate_stored(deflate_state *s, int flush)
 
         max_start = s->block_start + max_block_size;
         if (s->strstart == 0 || (ulg)s->strstart >= max_start) {
-
             s->lookahead = (uInt)(s->strstart - max_start);
             s->strstart = (uInt)max_start;
             FLUSH_BLOCK(s, 0);
@@ -9522,7 +9495,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9537,9 +9509,7 @@ local block_state deflate_fast(deflate_state *s, int flush)
         }
 
         if (hash_head != NIL && s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
-
         }
         if (s->match_length >= MIN_MATCH) {
             check_match(s, s->strstart, s->match_start, s->match_length);
@@ -9555,7 +9525,6 @@ local block_state deflate_fast(deflate_state *s, int flush)
                 do {
                     s->strstart++;
                     INSERT_STRING(s, s->strstart, hash_head);
-
                 } while (--s->match_length != 0);
                 s->strstart++;
             } else
@@ -9567,10 +9536,8 @@ local block_state deflate_fast(deflate_state *s, int flush)
 #if MIN_MATCH != 3
                 Call UPDATE_HASH() MIN_MATCH-3 more times
 #endif
-
             }
         } else {
-
             Tracevv((stderr,"%c", s->window[s->strstart]));
             _tr_tally_lit (s, s->window[s->strstart], bflush);
             s->lookahead--;
@@ -9594,7 +9561,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
     int bflush;
 
     for (;;) {
-
         if (s->lookahead < MIN_LOOKAHEAD) {
             fill_window_2(s);
             if (s->lookahead < MIN_LOOKAHEAD && flush == Z_NO_FLUSH) {
@@ -9613,7 +9579,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
 
         if (hash_head != NIL && s->prev_length < s->max_lazy_match &&
             s->strstart - hash_head <= MAX_DIST(s)) {
-
             s->match_length = longest_match_2 (s, hash_head);
 
             if (s->match_length <= 5 && (s->strategy == Z_FILTERED
@@ -9622,7 +9587,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
                     s->strstart - s->match_start > TOO_FAR)
 #endif
                 )) {
-
                 s->match_length = MIN_MATCH-1;
             }
         }
@@ -9647,9 +9611,7 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->strstart++;
 
             if (bflush) FLUSH_BLOCK(s, 0);
-
         } else if (s->match_available) {
-
             Tracevv((stderr,"%c", s->window[s->strstart-1]));
             _tr_tally_lit(s, s->window[s->strstart-1], bflush);
             if (bflush) {
@@ -9659,7 +9621,6 @@ local block_state deflate_slow(deflate_state *s, int flush)
             s->lookahead--;
             if (s->strm->avail_out == 0) return need_more;
         } else {
-
             s->match_available = 1;
             s->strstart++;
             s->lookahead--;

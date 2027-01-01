@@ -59,13 +59,13 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
         reader->Read(buffer, (uint64_t)m_uiTriListLength * 2);
     }
 
-    uint16_t num;
+    uint16_t usnormals;
     reader = kStream.m_pkIstr;
-    reader->Read(&num, 2);
+    reader->Read(&usnormals, 2);
 
-    if (num)
+    if (usnormals)
     {
-        for (uint16_t usI = 0; usI < num; ++usI)
+        for (uint16_t usI = 0; usI < usnormals; ++usI)
         {
             NiBinaryStream* r = kStream.m_pkIstr;
             uint16_t usCount;
@@ -87,7 +87,6 @@ void NiTriBasedGeomData_LinkObject();
 void NiTriShapeData_LinkObject(void)
 {
     NiTriBasedGeomData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd5d20  gamebryo/corelibs/nimain/NiTriShapeData.cpp:239
@@ -96,7 +95,6 @@ void NiTriBasedGeomData_RegisterStreamables();
 void NiTriShapeData_RegisterStreamables(void)
 {
     NiTriBasedGeomData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd5d30  gamebryo/corelibs/nimain/NiTriShapeData.cpp:244
@@ -823,7 +821,6 @@ void NiTriShapeData_CreateObject();
 void CreateNS_NiTriShapeData_Create(void)
 {
     NiTriShapeData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd64e0

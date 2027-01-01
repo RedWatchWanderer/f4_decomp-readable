@@ -98,10 +98,10 @@ void* BSScrapNavmeshInfoPath_ctor(BSScrapNavmeshInfoPath* apArg1)
     sub->m8 = 0;
     sub->m10 = 0;
     BSTArrayBase_ctor(&sub->m18);
-    int value2 = apArg1->Infos_uiAllocSize;
+    int allocSize = apArg1->Infos_uiAllocSize;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
-    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, value2, 0 + 0x20, 8);
+    BSTArrayBase_SetAllocSize(&apArg1->m18, &tmp, allocSize, 0 + 0x20, 8);
     int value3 = sub->m10;
     tmp.m0 = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     tmp.m8 = sub;
@@ -234,8 +234,7 @@ BSPathing* BSPathing_ctor(BSPathing* apArg1)
     }
     apArg1->m0 = BSPathing_vftable;
     {
-      Object2* sub;
-      sub = (Object2*)hoist0;
+      Object2* sub = (Object2*)hoist0;
       sub->m8 = 0x43340000;
       sub->m0 = FindTriangleForLocationFilterCheckDeltaZ_vftable;
       sub->mc = 0x42800000;
@@ -522,7 +521,6 @@ unsigned char BSPathing_CheckLineOfSightRadius_BSPathfind_2(void* apArg1, void* 
 
 // @f4 0x14248f360  bspathfinding/BSPathfind.cpp:1471
 namespace ns_BSPathing_GetNavmeshNormalForLocation {
-
 struct BSTSmartPointerIntrusiveRefCount
 {
 };
@@ -537,7 +535,7 @@ public:
         T* p = pPtr;
         if (p && _InterlockedDecrement((long*)((uint8_t*)p + 8)) == 0)
         {
-            delete (BSNavmesh *)p;
+            delete p;
         }
     }
 
@@ -666,15 +664,15 @@ int BSPathing_CheckSphere(const BSPathing* apThis, BSPathingLocation& arLocation
 {
     StackObj30 checkSphereVisitor;
     float value = arLocation.Location_x;
-    float value2 = arLocation.Location_y;
+    float locationY = arLocation.Location_y;
     checkSphereVisitor.m0 = CheckSphereVisitor_vftable;
     checkSphereVisitor.Center_x = value;
-    float value3 = arLocation.Location_z;
-    checkSphereVisitor.Center_y = value2;
+    float locationZ = arLocation.Location_z;
+    checkSphereVisitor.Center_y = locationY;
     checkSphereVisitor.bSphereFits = 1;
-    checkSphereVisitor.Center_z = value3;
+    checkSphereVisitor.Center_z = locationZ;
     checkSphereVisitor.fRadius = afRadius;
-    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, value2, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
+    ForEachEdgeWithinRadius_BSPathingLocation(GatherOpenEdges_BSNavmesh, locationY, afRadius, aucActorTraversalFlags, &checkSphereVisitor);
     return checkSphereVisitor.bSphereFits;
 }
 }   // namespace ns_BSPathing_CheckSphere
@@ -945,10 +943,8 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
             Object3* value7 = (Object3*)ExpiredNavmeshArray_pBuffer;
             if (sub->m10 != 0)
             {
-                void* value2 = ExpiredNavmeshArray_pBuffer;
-                int value3 = sub->m10;
-                Object3* cur = (Object3*)value2;
-                unsigned __int64 cur2 = (unsigned int)value3;
+                Object3* cur = (Object3*)ExpiredNavmeshArray_pBuffer;
+                unsigned __int64 cur2 = (unsigned int)sub->m10;
                 do
                 {
                     if (cur->m0 != 0)
@@ -960,7 +956,7 @@ void BSPathing::UnlockExpiredNavMeshesForRead()
                         }
                     }
                     cur = (Object3*)((uint8_t*)cur + 0x8);
-                    cur2 = cur2 - 1;
+                    --cur2;
                 } while ((cur2) != 0);
                 value7 = cur;
             }
@@ -1048,8 +1044,7 @@ uint64_t TrianglePathWaterAndLedgeSplitter_ctor(uint64_t self, uint64_t arReques
 {
     *reinterpret_cast<uint64_t*>(self + 0x8) = arRequest;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrianglePathWaterAndLedgeSplitter_vftable);
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
-    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = value3;
+    *reinterpret_cast<uint32_t*>((self + 0x14) - 0x4) = *reinterpret_cast<const uint32_t*>(arRequest + 0xc0);
     GenerateNodeForArcParameters_ctor((self + 0x14));
     *reinterpret_cast<uint64_t*>(self + 0x28) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x30) = static_cast<uint64_t>(0);
@@ -1094,14 +1089,11 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Lock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 != 0) {
+    if (self->bLocked != 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSReadWriteLock_LockForRead((value2 + 0x30));
+    BSReadWriteLock_LockForRead((BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS + 0x30));
     self->bLocked = 1;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Lock
 
@@ -1113,14 +1105,11 @@ extern uint64_t BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
 
 void ExpiredNavmeshesReadLock_Unlock(ExpiredNavmeshesReadLock* self)
 {
-    const uint8_t value1 = self->bLocked;
-    if (value1 == 0) {
+    if (self->bLocked == 0) {
         return;
     }
-    const uint64_t value2 = BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS;
-    BSPathing_UnlockExpiredNavMeshesForRead(value2);
+    BSPathing_UnlockExpiredNavMeshesForRead(BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS);
     self->bLocked = 0;
-    return;
 }
 }   // namespace ns_ExpiredNavmeshesReadLock_Unlock
 
@@ -3006,11 +2995,11 @@ BSFastNavmeshEdgeLocationScrapArray* BSFastNavmeshEdgeLocationScrapArray::BSScra
 
 // @f4 0x142498b90  bscore/BSScrapArray.inl:48
 namespace ns_BSScrapArray_CrossedTriangle_ctor {
-void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis);
+void BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(void* apThis, unsigned int, unsigned int);
 
-void* BSScrapArray_CrossedTriangle_ctor(void* apThis)
+void* BSScrapArray_CrossedTriangle_ctor(void* apThis, unsigned int auiReserveSize, unsigned int auiInitialSize)
 {
-	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis);
+	BSTArray_CrossedTriangle_BSScrapArrayAllocator_ctor(apThis, auiReserveSize, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BSScrapArray_CrossedTriangle_ctor
@@ -3501,8 +3490,7 @@ void BSTArrayBase_SetAllocSize(void*, void*, int, int, int);
 SortIntersectingEdgesFunctor* SortIntersectingEdgesFunctor::SortIntersectingEdgesFunctor_ctor(void* arCenter, float afRadius, float afHeightBelow, float afHeightAbove, BSScrapArray_BSFastNavmeshEdgeLocation* arOutEdges)
 {
     StackObj30 tmp;
-    void* allocatorVtable;
-    allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
+    void* allocatorVtable = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
     auto t1 = (uint8_t*)this;
     Object2* sub = (Object2*)(t1 + 8);
     this->m0 = (SortIntersectingEdgesFunctor_vftable);
@@ -4817,14 +4805,13 @@ inline uint32_t acc_0x10_0(uint8_t *r) { return *(uint32_t *)(r + 0x10); }
 
 uint32_t BSTArray_FastNavMeshEdgeLocationProxy_BSScrapArrayAllocator_Add(uint8_t *self, uint8_t *aValue)
 {
-    uint32_t iindex;
     uint64_t *v2;
     struct { uint8_t **f0; uint8_t *f1; } m_s18;
 
     m_s18.f0 = (uint8_t **)(&BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable);
     m_s18.f1 = self;
-    iindex = BSTArrayBase_AddUninitialized((uint8_t *)(self + 0x18),(uint8_t *)&m_s18.f0, acc_0x10_0((uint8_t *)(self)),0x30);
-    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != (uint64_t *)0x0)) {
+    uint32_t iindex = BSTArrayBase_AddUninitialized(self + 0x18,(uint8_t *)&m_s18.f0, acc_0x10_0(self),0x30);
+    if ((iindex != 0xffffffff) && (v2 = (uint64_t *)((uint64_t)iindex * 0x30 + *(int64_t *)(self + 8)), v2 != nullptr)) {
         *v2 = *(uint64_t *)aValue;
         *(uint16_t *)(v2 + 1) = *(uint16_t *)(aValue + 8);
         *(uint32_t *)(v2 + 2) = *(uint32_t *)(aValue + 0x10);

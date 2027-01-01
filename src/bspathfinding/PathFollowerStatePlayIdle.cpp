@@ -53,12 +53,11 @@ void PathIdleData_Write(uint64_t self, uint64_t arStream)
 {
     MovementCorrection_Write((self + 4));
     IdleResultMovementData_Write(self + 0xa0, arStream);
-    const float value4 = *reinterpret_cast<const float*>(self + 0x180);
-    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(value4);
-    const uint8_t value7 = *reinterpret_cast<const uint8_t*>(self + 0x184);
-    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(value7));
-    const uint8_t value10 = *reinterpret_cast<const uint8_t*>(self + 0x185);
-    reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(value10));
+    reinterpret_cast<DispatchInterface142567a40_36*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x180));
+    const uint8_t usingGoalAngle = *reinterpret_cast<const uint8_t*>(self + 0x184);
+    reinterpret_cast<DispatchInterface142567a40_46*>(arStream)->DoWrite(static_cast<uint32_t>(usingGoalAngle));
+    const uint8_t strafingIdle = *reinterpret_cast<const uint8_t*>(self + 0x185);
+    reinterpret_cast<DispatchInterface142567a40_60*>(arStream)->DoWrite(static_cast<uint32_t>(strafingIdle));
 }
 
 // @f4 0x142567ab0  bspathfinding/PathFollowerStatePlayIdle.cpp:41
@@ -242,23 +241,15 @@ typedef void (*StoredCallback3)(uint64_t, uint64_t);
 void PathFollowerStatePlayIdle_SaveGame(int64_t self,int64_t *arStream)
 
 {
-
-  bool bhasIdleData;
-
-  bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
+  bool bhasIdleData = *(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr != 0;
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(bhasIdleData);
 
   if (bhasIdleData) {
-
     reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWriteNumericID(*(uint32_t *)(*(int64_t *)&((fields::PathFollowerStatePlayIdle *)self)->spIdleData_pPtr + 0x178));
-
   }
 
   reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(*(uint32_t *)&((fields::PathFollowerStatePlayIdle *)self)->eState);
-
-  return;
-
 }
 
 // @f4 0x142567f20  bspathfinding/PathFollowerStatePlayIdle.cpp:193

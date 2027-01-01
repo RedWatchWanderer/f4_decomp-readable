@@ -3274,7 +3274,7 @@ void* IMovementControllerDataTracker::MovementControllerNullDataTracker_scalar_d
 namespace ns_VelocityObstacle_ObstacleMovingSphere_scalar_deleting_dtor {
 extern void VelocityObstacle_ObstacleMovingSphere_dtor(void* object);
 
-// src: reasoned name; invokes destruction and optionally frees the object.
+// Original: VelocityObstacle::ObstacleMovingSphere::scalar deleting destructor. src: reasoned name; invokes destruction and optionally frees the object.
 void* DestroyAndOptionallyFreeObject(void* object, unsigned int flags)
 {
     VelocityObstacle_ObstacleMovingSphere_dtor(object);
@@ -3289,7 +3289,7 @@ void* DestroyAndOptionallyFreeObject(void* object, unsigned int flags)
 namespace ns_VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor {
 extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* a, int b);
 
-// VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object, name unknown.
+// Original: VelocityObstacle::ObstaclePolygon::scalar deleting destructor. VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor: staged object.
 void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int arg) {
     VelocityObstacle_ObstaclePolygon_dtor(thisPtr, arg);
     if (arg & 1) {
@@ -3932,11 +3932,11 @@ void BSTObjectArena_RemoveHeadPage_ObstaclePolygon(BSTObjectArena*, unsigned int
 void BSTObjectArena_ClearFront_ObstaclePolygon(BSTObjectArena* apThis, unsigned char abFreeMemory)
 {
 	VelocityObstacle_ObstaclePolygon_dtor(apThis->pCurrHeadPos);
-	unsigned __int64 v0 = apThis->pHead;
-	apThis->pCurrHeadPos = apThis->pCurrHeadPos + 0xa8;
-	if (apThis->pCurrHeadPos >= (v0 + 0x1500))
+	unsigned __int64 head = apThis->pHead;
+	apThis->pCurrHeadPos += 0xa8;
+	if (apThis->pCurrHeadPos >= (head + 0x1500))
 	{
-	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, (unsigned char)((unsigned char)abFreeMemory));
+	BSTObjectArena_RemoveHeadPage_ObstaclePolygon(apThis, abFreeMemory);
 	}
 	--apThis->Size;
 }
@@ -3970,7 +3970,6 @@ void BSTSmallArrayHeapAllocatorCore_Deallocate();
 void BSTSmallArrayHeapAllocator_176_Deallocate(void)
 {
     BSTSmallArrayHeapAllocatorCore_Deallocate();
-    return;
 }
 }   // namespace ns_BSTSmallArrayHeapAllocator_176_Deallocate
 
@@ -4256,14 +4255,11 @@ public:
 uint32_t MovementControllerAI_KillArbiter(ActiveArbiterSmartPtr* arArbiter)
 {
     arArbiter->uiPtrAndFlagsStorage = (arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL);
-    const uint64_t value2 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_17*>((value2 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value5 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_27*>((value5 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value8 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_34*>((value8 & 0xfffffffffffffffeULL))->Invoke();
-    const uint64_t value11 = arArbiter->uiPtrAndFlagsStorage;
-    reinterpret_cast<DispatchInterface_41*>((value11 & 0xfffffffffffffffeULL))->Invoke();
+    const uint64_t ptrAndFlagsStorage = arArbiter->uiPtrAndFlagsStorage;
+    reinterpret_cast<DispatchInterface_17*>((ptrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_27*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_34*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
+    reinterpret_cast<DispatchInterface_41*>((arArbiter->uiPtrAndFlagsStorage & 0xfffffffffffffffeULL))->Invoke();
     return BSContainer::Continue;
 }
 }   // namespace ns_MovementControllerAI_KillArbiter
@@ -4872,7 +4868,7 @@ void init_Movement_Constants_fSmallAngleSpeedS_MovementControllerAI()
 
 // @f4 0x142c022f0
 namespace ns_atexit_IMovementMessageInterface_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementMessageInterface::TypeString'
 
 extern char IMovementMessageInterface_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4882,7 +4878,7 @@ void atexit_IMovementMessageInterface_TypeString() { BSFixedString_dtor(&IMoveme
 
 // @f4 0x142c02300
 namespace ns_atexit_IMovementMotionDrivenControl_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementMotionDrivenControl::TypeString'
 
 extern char IMovementMotionDrivenControl_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4892,7 +4888,7 @@ void atexit_IMovementMotionDrivenControl_TypeString() { BSFixedString_dtor(&IMov
 
 // @f4 0x142c02310
 namespace ns_atexit_IMovementQueryAnimDeltas_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryAnimDeltas::TypeString'
 
 extern char IMovementQueryAnimDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4902,7 +4898,7 @@ void atexit_IMovementQueryAnimDeltas_TypeString() { BSFixedString_dtor(&IMovemen
 
 // @f4 0x142c02320
 namespace ns_atexit_IMovementQueryDesiredDeltas_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementQueryDesiredDeltas::TypeString'
 
 extern char IMovementQueryDesiredDeltas_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4912,7 +4908,7 @@ void atexit_IMovementQueryDesiredDeltas_TypeString() { BSFixedString_dtor(&IMove
 
 // @f4 0x142c02330
 namespace ns_atexit_IMovementSelectIdle_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSelectIdle::TypeString'
 
 extern char IMovementSelectIdle_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4922,7 +4918,7 @@ void atexit_IMovementSelectIdle_TypeString() { BSFixedString_dtor(&IMovementSele
 
 // @f4 0x142c02340
 namespace ns_atexit_IMovementSetTweener_TypeString {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'IMovementSetTweener::TypeString'
 
 extern char IMovementSetTweener_TypeString;
 void BSFixedString_dtor(void *object);
@@ -4932,7 +4928,7 @@ void atexit_IMovementSetTweener_TypeString() { BSFixedString_dtor(&IMovementSetT
 
 // @f4 0x142c02350
 namespace ns_atexit_BSTSingletonImplicit_instance_MovementControllerNullDataTracker {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'BSTSingletonImplicit<MovementControllerNullDataTracker>::QInstance::instance'
 
 extern char IMovementControllerDataTracker_vftable;
 extern void* BSTSingletonImplicit_instance_MovementControllerNullDataTracker;

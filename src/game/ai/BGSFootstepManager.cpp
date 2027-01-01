@@ -66,9 +66,9 @@ extern unsigned char ValidFootstepTags_at_8[];
 uint32_t BGSFootstepManager_lambda_c1bcd173_operator_call(uint64_t self, uint64_t apForm)
 {
     const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
+    if ((static_cast<uint8_t>((value41 >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
-        if (!(static_cast<uint32_t>(callResult261) == 0)) {
+        if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
@@ -84,10 +84,10 @@ extern unsigned char ValidFootstepTags_at_8[];
 
 uint32_t BGSFootstepManager_lambda_c1bcd173_helper_func_cdecl(uint64_t apForm)
 {
-    const uint32_t value41 = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
-    if (!((static_cast<uint8_t>((value41 >> 5)) & 1) != 0)) {
+    const uint32_t formFlags = *reinterpret_cast<const uint32_t*>(apForm + 0x10);
+    if ((static_cast<uint8_t>((formFlags >> 5)) & 1) == 0) {
         const uint64_t callResult261 = BSFixedString_QLength(apForm + 0x20);
-        if (!(static_cast<uint32_t>(callResult261) == 0)) {
+        if (static_cast<uint32_t>(callResult261) != 0) {
             BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(reinterpret_cast<uintptr_t>(ValidFootstepTags_at_8), apForm + 0x20, apForm + 0x20);
         }
     }
@@ -383,7 +383,7 @@ void init_ValidMidairTags()
 
 // @f4 0x142bdfeb0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 {
@@ -392,7 +392,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSFootstepManager()
 
 // @f4 0x142bdfec0
 namespace ns_atexit_ValidFootstepTags {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValidFootstepTags'
 
 extern char ValidFootstepTags_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);
@@ -402,7 +402,7 @@ void atexit_ValidFootstepTags() { BSTScatterTableBase_dtor_BSFixedString_BSTSetK
 
 // @f4 0x142bdfed0
 namespace ns_atexit_ValidMidairTags {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::ValidMidairTags'
 
 extern char ValidMidairTags_at_8;
 void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(void *object);

@@ -61,9 +61,9 @@ public:
 uint64_t NiBound_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_LoadBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(self + 0xc, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t istr = reinterpret_cast<uint64_t>(kStream->m_pkIstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(istr)->DoRead(self + 0xc, 4);
+    *reinterpret_cast<uint64_t*>(istr + 0x8) = (*reinterpret_cast<const uint64_t*>(istr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiBound_LoadBinary
@@ -85,9 +85,9 @@ public:
 uint64_t NiBound_SaveBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_SaveBinary();
-    const uint64_t value2 = reinterpret_cast<uint64_t>(kStream->m_pkOstr);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(self + 0xc, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
+    const uint64_t ostr = reinterpret_cast<uint64_t>(kStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(self + 0xc, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
     return callResult2;
 }
 }   // namespace ns_NiBound_SaveBinary

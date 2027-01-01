@@ -141,7 +141,6 @@ void NiAVObject_LinkObject();
 void NiLight_LinkObject(void)
 {
     NiAVObject_LinkObject();
-    return;
 }
 
 // @f4 0x141bb5940  gamebryo/corelibs/nimain/NiLight.cpp:99
@@ -150,7 +149,6 @@ void NiAVObject_RegisterStreamables();
 void NiLight_RegisterStreamables(void)
 {
     NiAVObject_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bb5950  gamebryo/corelibs/nimain/NiLight.cpp:107
@@ -387,7 +385,7 @@ void init_NiLight_ms_RTTI()
 }   // namespace ns_init_NiLight_ms_RTTI
 
 // @f4 0x142bfe080
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiLight()
 {

@@ -129,7 +129,6 @@ void NiBSplineInterpolator_LinkObject();
 void NiBSplineColorInterpolator_LinkObject(void)
 {
     NiBSplineInterpolator_LinkObject();
-    return;
 }
 
 // @f4 0x141c364c0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:175
@@ -218,7 +217,7 @@ void NiBSplineInterpolator_ctor(uint64_t, uint64_t, uint64_t);
 NiBSplineColorInterpolator* NiBSplineColorInterpolator_ctor_NiBSplineData(NiBSplineColorInterpolator* self,uint64_t pkData,uint32_t kColorACPHandle,uint64_t pkBasisData)
 
 {
-  NiBSplineInterpolator_ctor((uint64_t)(self),(uint64_t)(pkData),(uint64_t)(pkBasisData));
+  NiBSplineInterpolator_ctor((uint64_t)(self),pkData,pkBasisData);
   *reinterpret_cast<uint64_t*>(self) = (uint64_t)NiBSplineColorInterpolator_vftable;
   *reinterpret_cast<uint64_t*>(&self->m_kColorAValue) = 0;
   reinterpret_cast<uint64_t*>(self)[7] = 0;
@@ -460,7 +459,6 @@ void NiBSplineColorInterpolator_CreateObject();
 void CreateNS_NiBSplineColorInterpolator_Create(void)
 {
     NiBSplineColorInterpolator_CreateObject();
-    return;
 }
 
 // @f4 0x141c36940
@@ -469,7 +467,6 @@ void NiBSplineInterpolator_dtor();
 void NiBSplineColorInterpolator_dtor(void)
 {
     NiBSplineInterpolator_dtor();
-    return;
 }
 
 // @f4 0x141c36950  gamebryo/corelibs/nimain/nismartpointer.h:155
@@ -568,7 +565,6 @@ void NiInterpolator_Update();
 void NiBSplineColorInterpolator_Update(void)
 {
     NiInterpolator_Update();
-    return;
 }
 
 // @f4 0x141c36a70  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:66
@@ -577,7 +573,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBSplineColorInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c36a80  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:67
@@ -586,7 +581,6 @@ void NiInterpolator_Update_NiQuatTransform();
 void NiBSplineColorInterpolator_Update_NiQuatTransform(void)
 {
     NiInterpolator_Update_NiQuatTransform();
-    return;
 }
 
 // @f4 0x141c36a90  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:68
@@ -595,7 +589,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBSplineColorInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c36aa0  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.h:64
@@ -604,7 +597,6 @@ void NiInterpolator_Update_bool();
 void NiBSplineColorInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af1610  gamebryo/corelibs/nianimation/NiBSplineColorInterpolator.cpp:20

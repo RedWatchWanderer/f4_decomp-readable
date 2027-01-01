@@ -27,7 +27,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkMonitorStreamColorTableColorPair(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x141aa91c0  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:130
@@ -84,7 +83,6 @@ void hkStringPtr_dtor();
 void cleanupLoadedObjecthkMonitorStreamFrameInfo(void)
 {
     hkStringPtr_dtor();
-    return;
 }
 
 // @f4 0x141aa9230  Havok/common/base/classes/reflections/hkMonitorStreamhkMonitorStreamAnalyzerReflection.cpp:271
@@ -130,7 +128,6 @@ void hkMonitorStreamStringMap_dtor();
 void cleanupLoadedObjecthkMonitorStreamStringMap(void)
 {
     hkMonitorStreamStringMap_dtor();
-    return;
 }
 }   // namespace ns_cleanupLoadedObjecthkMonitorStreamStringMap
 

@@ -21,6 +21,8 @@
 #include "layout/Render_GlyphCache.h"
 #include "layout/Render_ImagePlane.h"
 
+namespace Scaleform { namespace Render { class GlyphCache; } }
+
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
 struct VectorGlyphKey {
@@ -1917,31 +1919,31 @@ struct GlyphTextureMapper {
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
     const uint64_t value91 = typed1->pFill;
-    if (!(value91 == 0)) {
+    if (value91 != 0) {
         Scaleform_RefCountNTSImpl_Release(value91);
     }
     const uint64_t value231 = typed1->pTexImg;
-    if (!(value231 == 0)) {
+    if (value231 != 0) {
         const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
         reinterpret_cast<RefCountVImpl*>(value231)->Release();
     }
     const uint64_t value381 = typed1->pRawImg;
-    if (!(value381 == 0)) {
+    if (value381 != 0) {
         const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
         reinterpret_cast<DispatchInterface_32*>(value381)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
-    const uint64_t value621 = typed1->Data_pPalette;
-    if (value621 == 0) {
+    const uint64_t oldPalette = typed1->Data_pPalette;
+    if (oldPalette == 0) {
         return callResult571;
     } else {
-        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(value621)->value));
+        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(oldPalette)->value));
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
             const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
             const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
+            return reinterpret_cast<MemoryHeap*>(value761)->Free(oldPalette);
         }
     }
 }
@@ -2654,7 +2656,7 @@ struct GlyphRaster {
 extern "C" GlyphRaster* Scaleform_Render_GlyphRaster_scalar_deleting_dtor(GlyphRaster* self, uint32_t flags)
 {
     void* mgr = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(reinterpret_cast<void*>(self->Raster_Data_Data));
+    reinterpret_cast<Scaleform::MemoryHeap*>(mgr)->Free(self->Raster_Data_Data);
     Scaleform_RefCountNTSImplCore_dtor(self);
     if (flags & 1) {
         void* mgr2 = Scaleform_Memory_pGlobalHeap;
@@ -2881,7 +2883,6 @@ namespace ns_Scaleform_Render_GlyphCache_ApplyInUseList {
 // src: Scaleform GFx 4.3.28, Src/Kernel/SF_List.h (ListNode, List), Src/Render/Render_TextMeshProvider.h (flags)
 // src: PC_PDB_2019 0x1424337d0
 namespace Scaleform {
-
 typedef size_t UPInt;
 
 template <class T>
@@ -2918,8 +2919,8 @@ public:
     {
         Root.pNext = Root.pPrev = (ValueType*)&Root;
     }
-    ValueType* GetFirst() { return (ValueType*)Root.pNext; }
-    bool IsNull(const ValueType* p) const { return p == (const T*)(const B*)&Root; }
+    ValueType* GetFirst() { return Root.pNext; }
+    bool IsNull(const ValueType* p) const { return p == (const B*)&Root; }
     void PushBack(ValueType* p)
     {
         p->pPrev          =  Root.pPrev;
@@ -2932,7 +2933,6 @@ public:
 };
 
 namespace Render {
-
 class MeshProvider
 {
 public:
@@ -2982,7 +2982,6 @@ void GlyphCache::ApplyInUseList()
     }
     TextInUse.Clear();
 }
-
 }
 }
 }   // namespace ns_Scaleform_Render_GlyphCache_ApplyInUseList
@@ -4288,15 +4287,15 @@ struct Font
 {
     char reserved[0x20];
     short cachedValue;
-    int GetLowerCaseTop();
+    int GetLowerCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* object);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* object, Scaleform::Render::GlyphCache*);
 
-int Font::GetLowerCaseTop()
+int Font::GetLowerCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (cachedValue == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     if (cachedValue <= 0)
         return 0;
     return cachedValue;
@@ -4432,9 +4431,9 @@ extern "C" uint8_t Scaleform_Render_ImgBlurWrapperX_GetPixel(Scaleform_Render_Im
 
     uint32_t eax = val10 + r8d;
     eax = (eax * val08) + val0c;
-    eax = eax + edx;
+    eax += edx;
 
-    return static_cast<uint8_t>(*(uint8_t*)(static_cast<uintptr_t>(base) + eax));
+    return *(uint8_t*)(base + eax);
 }
 
 // @f4 0x1424350e0  Scaleform/render/Render_GlyphCache.cpp:1281
@@ -4667,15 +4666,15 @@ struct Font
     char pad00[0x22];
     short count;                // 0x22
 
-    int Scaleform_Render_Font_GetUpperCaseTop();
+    int Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* self);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* self, Scaleform::Render::GlyphCache*);
 
-int Font::Scaleform_Render_Font_GetUpperCaseTop()
+int Font::Scaleform_Render_Font_GetUpperCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (count == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     short value = count;
     if (value <= 0)
         return 0;
@@ -7400,11 +7399,11 @@ struct Object
     uint64_t unknown008;
 };
 
-void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value);
+void Scaleform_ArrayUnsafeBase_Reserve_Texture(Object* object, uint64_t value, unsigned __int64);
 
-void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size)
+void Scaleform_ArrayUnsafeBase_Resize_Texture(Object* object, uint64_t size, unsigned __int64 extraTail)
 {
-    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size);
+    Scaleform_ArrayUnsafeBase_Reserve_Texture(object, size, extraTail);
     object->unknown008 = size;
 }
 }   // namespace ns_Scaleform_ArrayUnsafeBase_Resize_Texture
@@ -7469,34 +7468,20 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(params);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(params + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(params + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(params + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(params + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(params + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(params + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(params + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(params + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(params + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(params + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(params + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(params + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value27;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(params);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(params + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(params + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x14) = *reinterpret_cast<const uint32_t*>(params + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(params + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(params + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(params + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(params + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(params + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = *reinterpret_cast<const uint32_t*>(params + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(params + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x34) = *reinterpret_cast<const uint32_t*>(params + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = *reinterpret_cast<const uint32_t*>(params + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = *reinterpret_cast<const uint32_t*>(params + 0x34);
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value29 == 0) {
         return 1;
@@ -7704,7 +7689,7 @@ void Scaleform_Render_GlyphCache_TextureLost(unsigned __int64, unsigned int, uns
 void Scaleform_Render_GlyphTextureImage_TextureLost(GlyphTextureImage* apThis, unsigned int reason)
 {
 	Scaleform_Render_Image_releaseTexture();
-	Scaleform_Render_GlyphCache_TextureLost(apThis->pCache, apThis->TextureId, (unsigned int)reason);
+	Scaleform_Render_GlyphCache_TextureLost(apThis->pCache, apThis->TextureId, reason);
 }
 }   // namespace ns_Scaleform_Render_GlyphTextureImage_TextureLost
 
@@ -8612,7 +8597,7 @@ void Scaleform_Render_TextMeshProvider_AddNotifier(unsigned __int64, unsigned __
 
 unsigned __int64 Scaleform_Render_GlyphCache_allocateGlyph(GlyphCache* apThis, unsigned __int64 tm, unsigned __int64 gp, unsigned int w, unsigned int h)
 {
-	unsigned __int64 allocateGlyph = Scaleform_Render_GlyphQueue_AllocateGlyph(&apThis->k1098, gp, (unsigned int)w, (unsigned int)h);
+	unsigned __int64 allocateGlyph = Scaleform_Render_GlyphQueue_AllocateGlyph(&apThis->k1098, gp, w, h);
 	if (allocateGlyph)
 	{
 	unsigned __int64 createNotifier = Scaleform_Render_GlyphQueue_CreateNotifier(&apThis->k1098, allocateGlyph, tm);
@@ -8703,13 +8688,11 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_cacheFullWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterCacheWarning;
-    if (value1 == 0) {
+    if (self->RasterCacheWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
     self->RasterCacheWarning = false;
-    return;
 }
 
 // @f4 0x142437fb0  Scaleform/render/Render_GlyphCache.cpp:2146
@@ -8754,18 +8737,15 @@ void Scaleform_Render_GlyphCache_copyImageData(uint64_t self,layout::Render_Imag
                   int dstY,uint32_t w,uint32_t h)
 
 {
-  uint32_t index;
-
-  index = 0;
+  uint32_t index = 0;
   if (h != 0) {
     do {
-      memcpy_2((uint64_t)((uint64_t)(index + dstY) * pl->Pitch +
-                          (uint64_t)dstX + reinterpret_cast<int64_t>(pl->pData)),(uint64_t)(data),(uint64_t)(w));
-      index = index + 1;
-      data = data + (uint64_t)pitch;
+      memcpy_2((uint64_t)(index + dstY) * pl->Pitch +
+                          (uint64_t)dstX + reinterpret_cast<int64_t>(pl->pData),(uint64_t)(data),(uint64_t)(w));
+      ++index;
+      data += (uint64_t)pitch;
     } while (index < h);
   }
-  return;
 }
 
 // @f4 0x142438e90  Scaleform/render/Render_GlyphCache.cpp:1867
@@ -9351,13 +9331,11 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_rasterTooBigWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterTooBigWarning;
-    if (value1 == 0) {
+    if (self->RasterTooBigWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));
     self->RasterTooBigWarning = false;
-    return;
 }
 
 // @f4 0x14243a4f0  Scaleform/render/Render_GlyphCache.cpp:1383
@@ -9549,7 +9527,7 @@ void init_Scaleform_Render_RasterGlyphVertex_Format()
 // @f4 0x142b37ea0  Scaleform/kernel/sf_hash.h:1244
 extern Matrix3x4 Scaleform_Render_Matrix3x4_float_Identity;
 
-// src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name, twin of 0x142b212d0 (zeroes a 3x4 float matrix and sets its diagonal to 1)
 void InitIdentityMatrix()
 {
     memset(&Scaleform_Render_Matrix3x4_float_Identity, 0, sizeof(Scaleform_Render_Matrix3x4_float_Identity));
@@ -9559,7 +9537,7 @@ void InitIdentityMatrix()
 }
 
 // @f4 0x142c01be0
-// Same code as 0x1425b0830 (matched). Original name unknown.
+// Same code as 0x1425b0830 (matched). Original: dynamic atexit destructor for 'Scaleform::Render::RasterGlyphVertex::Format'
 
 extern void* Scaleform_Render_RasterGlyphVertex_Format_pSysFormat_pObject;
 

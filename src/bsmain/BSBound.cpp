@@ -45,11 +45,11 @@ struct Arg1
 	unsigned int Extents_z;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void BSBound_CopyMembers(Object* apThis, Arg1* pDest)
+void BSBound_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& arCloneData)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, arCloneData);
 	pDest->Center_x = apThis->Center_x;
 	pDest->Center_y = apThis->Center_y;
 	pDest->Center_z = apThis->Center_z;
@@ -101,7 +101,6 @@ void NiExtraData_LinkObject();
 void BSBound_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cd7790  bsmain/BSBound.cpp:87
@@ -126,8 +125,12 @@ void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127
 namespace ns_BSBound_CreateObject {
+extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
+void* MemoryManager_Allocate(void*, int, int, int);
+void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSBound_ctor(void*);
@@ -136,25 +139,28 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BSBound_CreateObject()
 {
-    void* result2 = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
-    void* value5;
-    if (result2 != 0)
+    if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* result3 = BSBound_ctor(result2);
-        value5 = result3;
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* pb;
+    if (memory != 0)
+    {
+        pb = BSBound_ctor(memory);
     }
     else
     {
-        value5 = 0;
+        pb = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
-        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
+        BSFixedString_QEmptyString_local_static_guard |= 1;
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(pb, BSFixedString_QEmptyString_empty);
+    return pb;
 }
 }   // namespace ns_BSBound_CreateObject
 
@@ -219,13 +225,12 @@ BSBound* BSBound_Find(NiObjectNET* apObject)
 
 // @f4 0x141cd79a0  bsmain/BSBound.cpp:135
 namespace ns_CreateNS_BSBound_Create {
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBound::Create
 void BSBound_CreateObject();
 
 void CreateNS_BSBound_Create(void)
 {
     BSBound_CreateObject();
-    return;
 }
 }   // namespace ns_CreateNS_BSBound_Create
 
@@ -381,7 +386,7 @@ void init_BSBound_ms_RTTI()
 }   // namespace ns_init_BSBound_ms_RTTI
 
 // @f4 0x142bfe730
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBound::TagS'
 
 extern char BSBound_TagS;
 void BSFixedString_dtor(void *object);

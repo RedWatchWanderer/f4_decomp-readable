@@ -11,8 +11,6 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/HashMap.h"
 #include "shared/ManagedObject.h"
 #include "shared/ScatterGrowSlot.h"
@@ -31,6 +29,8 @@
 #include "enums/MagicSystem.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140074fe0  bsmain/Setting.h:704
 namespace ns_IngredientItem_lambda_b4f61d57_operator_call {
@@ -635,6 +635,7 @@ void IngredientItem::SaveSharedData(BGSSaveGameBuffer* apSaveGameBuffer) {
 
 // @f4 0x140075800  shared/magic/IngredientItem.cpp:333
 namespace ns_IngredientItem_LoadSharedData {
+struct BSTSetKeyValuePolicy {};
 // src: PC_PDB_2019 0x140075800
 
 namespace BSCRC32 {
@@ -831,6 +832,8 @@ void IngredientItem::LoadSharedData(BGSLoadGameBuffer* apLoadGameBuffer)
 
 // @f4 0x140075a10  shared/magic/IngredientItem.cpp:350
 namespace ns_IngredientItem_RevertSharedData {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 
 // src: PC_PDB_2019 (BSTScatterTableDefaultHashPolicy<Key>)
 template <class Key>
@@ -1476,64 +1479,7 @@ void ItemPairSet::BSTScatterTableBase_ForEachImpl_ItemPairSaver<SetForEachShimFu
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_ItemPairSaver
 
 // @f4 0x1400763a0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    BSTScatterTableEntry* endOfChain;
-    void* allocator;
-    BSTScatterTableEntry* slots;
-};
-
-inline void FreeSlots(BSTScatterTableEntry* slots)
-{
-    MemoryManager::Instance().Deallocate(slots, false);
-}
-
-typedef void (*ClearSlot)(BSTScatterTableEntry* value, BSTScatterTableEntry* storage);
-
-void BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy(HashTable* table, ClearSlot aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->slots;
-    if (pentry)
-    {
-        uint32_t uisize = table->capacity;
-        while (uisize != 0)
-        {
-            --uisize;
-            if (pentry->pNext)
-            {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-
-        if (abFreeMemory)
-        {
-            FreeSlots(table->slots);
-            table->capacity = 0;
-            table->slots = 0;
-        }
-    }
-    else
-    {
-        table->capacity = 0;
-    }
-
-    table->freeCount = table->capacity;
-    table->nextFree = table->capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSTSetKeyValuePolicy
+template void BSTSet<unsigned __int64>::TableBase::KillTable(void (&)(const unsigned __int64&, const unsigned __int64&), bool);
 
 // @f4 0x140076460  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
@@ -1608,17 +1554,7 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(table);
-    }
-}
+template bool BSTSet<unsigned __int64>::TableBase::SetAtImpl(const unsigned __int64&, const unsigned __int64&, BSTSet<unsigned __int64>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140076700  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_IngredientItem_33_ctor {
@@ -1673,67 +1609,7 @@ ConcreteObjectFormFactory<IngredientItem, 33, 5, 1>::ConcreteObjectFormFactory(c
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_ctor
 
 // @f4 0x1400767c0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy {
-// Empties a scatter table whose entries hold one item (a set: the item is both key and value): destroys the item of
-// every used entry, frees the entry array and resets the counts.
-
-typedef unsigned int uint32_t;
-
-inline void FreeMemory(void* block)
-{
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
-// BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        unsigned char Item[8];
-        Entry* pNext;
-    };
-
-    void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy();
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    unsigned char unknown010[0x10];
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy(void* key, void* value);  // destroys an entry's key and value
-
-void BSTScatterTableBase::BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy()
-{
-    if (pTable)
-    {
-        Entry* entry = pTable;
-        for (uint32_t count = uiSize; count-- != 0;)
-        {
-            if (entry->pNext)
-            {
-                BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy(entry->Item, entry->Item);
-                entry->pNext = 0;
-            }
-            ++entry;
-        }
-        FreeMemory(pTable);
-        uiSize = 0;
-        uiFree = 0;
-        pTable = 0;
-        uiLastFree = 0;
-    }
-    else
-    {
-        uiSize = 0;
-        uiFree = 0;
-        uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy
+template BSTSet<unsigned __int64>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1400768f0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_IngredientItem_33_dtor {
@@ -2198,12 +2074,7 @@ void* IngredientItem::IngredientItem_scalar_deleting_dtor(unsigned int flags)
 }   // namespace ns_IngredientItem_scalar_deleting_dtor
 
 // @f4 0x140076c60  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy {
-void* BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy(void*, uint32_t auiCount)
-{
-    return MemoryManager::Instance().Allocate(static_cast<uint64_t>(auiCount) * 16, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_uint64_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140076d50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_IngredientItem_33_Create {
@@ -2237,60 +2108,15 @@ IngredientItem* ConcreteFormFactory<IngredientItem, static_cast<ENUM_FORM_ID>(33
 
 // @f4 0x140076da0  bscore/BSTScatterTable.h:1666
 // src: PDB 1.10.155 name BSTScatterTableHeapAllocator::Deallocate.
-
-// src: uses the global memory manager's deallocator with the aligned flag clear.
-void BSTScatterTableHeapAllocator_BSTScatterTableEntry_unsigned_int64_Deallocate(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
+class MemoryManager;
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
+void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140076e70  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableEntry {
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t f00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-    uint64_t f18;
-    BSTScatterTableEntry* pTable;
-
-    // Looks up a 64-bit key in the scatter table and stores it on hit.
-    // src: reasoned name
-    bool Find(const uint64_t* key, uint64_t* out);
-};
-
-bool BSTScatterTableBase::Find(const uint64_t* aKey, uint64_t* aValue) {
-    uint32_t h;
-    BSCRC32_GenerateCRC_uint64(&h, *aKey, 0);
-    BSTScatterTableEntry* found = 0;
-    if (pTable) {
-        BSTScatterTableEntry* cur = &pTable[h & (uiSize - 1)];
-        if (cur && cur->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (cur->Item == k) {
-                    found = cur;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur && cur != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Item;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint64_BSTSetKeyValuePolicy
+template bool BSTSet<unsigned __int64>::TableBase::GetAtImpl(const unsigned __int64&, unsigned __int64&) const;
 
 // @f4 0x140076f00  shared/magic/IngredientItem.h:92
 namespace ns_IngredientItem_GetCastingType {
@@ -2304,14 +2130,14 @@ unsigned int IngredientItem_GetCastingType(const IngredientItem*)
 
 // @f4 0x140076f10  game/savegame/buffers/BGSLoadFormBuffer.h:70
 // Source record holding the counter at 0x18.
-struct CountSource
+struct BGSLoadFormData
 {
     uint8_t unknown000[0x18];
     uint32_t iChangeFlags;   // 0x18
 };
 
 // Copies the source's counter out and returns the destination pointer.
-uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destination)
+uint32_t* BGSLoadFormData_GetChangeFlags(BGSLoadFormData* source, uint32_t* destination)
 {
     *destination = source->iChangeFlags;
     return destination;
@@ -2319,14 +2145,14 @@ uint32_t* BGSLoadFormData_GetChangeFlags(CountSource* source, uint32_t* destinat
 
 // @f4 0x140076f20  game/savegame/buffers/BGSSaveFormBuffer.h:38
 // Source record whose counter sits at 0x1b (byte aligned).
-struct CountSource1b
+struct BGSSaveFormBuffer
 {
     uint8_t unknown000[0x1b];
     uint8_t Header_iChangeFlags[4];   // 0x1b
 };
 
 // Copies the source's counter out and returns the destination pointer.
-uint32_t* BGSSaveFormBuffer_GetChangeFlags(CountSource1b* source, uint32_t* destination)
+uint32_t* BGSSaveFormBuffer_GetChangeFlags(BGSSaveFormBuffer* source, uint32_t* destination)
 {
     *destination = *(const uint32_t*)source->Header_iChangeFlags;
     return destination;
@@ -2400,48 +2226,7 @@ bool TestFlag(void* self, unsigned int bit)
 }
 
 // @f4 0x140076fb0  bscore/bstset.h:68
-namespace ns_BSTSetBase_GetIsElement_uint64 {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableEntry { uint64_t Item; BSTScatterTableEntry* pNext; };
-
-struct BSTScatterTable {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    BSTScatterTableEntry* pTerminator;
-    uint8_t pad18[8];
-    BSTScatterTableEntry* pTable;
-
-    __forceinline BSTScatterTableEntry* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        BSTScatterTableEntry* result = 0;
-        if (pTable) {
-            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->pNext) {
-                do {
-                    if (e->Item == key) { result = e; break; }
-                    e = e->pNext;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner {
-    uint8_t pad0[0x8];
-    BSTScatterTable table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
-{
-    return owner->table.find(arElem) ? true : false;
-}
-}   // namespace ns_BSTSetBase_GetIsElement_uint64
+template bool BSTSet<unsigned __int64>::SetBase::GetIsElement(const unsigned __int64&) const;
 
 // @f4 0x140077040  shared/magic/IngredientItem.h:101
 class IngredientItem;
@@ -2452,39 +2237,7 @@ unsigned int IngredientItem_GetMaxEffectCount(const IngredientItem*)
 }
 
 // @f4 0x140077050  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;     // 00
-    BSTScatterTableEntry* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint64_BSTSetKeyValuePolicy
+template BSTSet<unsigned __int64>::TableEntry* BSTSet<unsigned __int64>::TableKernel::GetNewEntry(BSTSet<unsigned __int64>::TableEntry*);
 
 // @f4 0x1400770a0  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectCategory {
@@ -2523,28 +2276,7 @@ extern "C" OBJECT_TYPE ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObject
 }   // namespace ns_ConcreteObjectFormFactory_IngredientItem_33_5_1_GetObjectType
 
 // @f4 0x1400770d0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy {
-// BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct BSTScatterTableEntry {
-    uint64_t Item;  // 00
-    void*    pNext;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
-{
-    return a_it < a_end && a_it->pNext == 0;
-}
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    while (IsEmpty(apStart, apEnd)) {
-        ++apStart;
-    }
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_uint64_BSTSetKeyValuePolicy
+template BSTSet<unsigned __int64>::TableEntry* BSTSet<unsigned __int64>::TableKernel::GetOccupied(BSTSet<unsigned __int64>::TableEntry*, const BSTSet<unsigned __int64>::TableEntry*);
 
 // @f4 0x1400770f0  game/savegame/buffers/BGSLoadFormBuffer.h:72
 // Source record holding the counter at 0x1c.
@@ -2578,227 +2310,53 @@ unsigned int IngredientItem_GetSpellType(const IngredientItem*)
 }
 
 // @f4 0x140077120  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash {
-void BSCRC32_GenerateCRC_uint64(void*, void*, int);
-uint32_t BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash(void*, void** aKey)
-{
-    uint32_t out;
-    BSCRC32_GenerateCRC_uint64(&out, *aKey, 0);
-    return out;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_unsigned_int64_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<unsigned __int64>::Hash(const unsigned __int64&) const;
 
 // @f4 0x1400771c0  shared/magic/IngredientItem.h:84
 struct FakeVtbl { void* pad[128]; void* (*GetData)(void*); };
-struct S { FakeVtbl* vtbl; };
-uint32_t IngredientItem_IsFood(S* self)
+struct IngredientItem { FakeVtbl* vtbl; };
+uint32_t IngredientItem_IsFood(IngredientItem* self)
 {
     void* p = self->vtbl->GetData(self);
     return (*(uint8_t*)((char*)p + 4) >> 1) & 1;
 }
 
 // @f4 0x1400771e0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy {
-void BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_uint64_BSTSetKeyValuePolicy
+template void BSTSet<unsigned __int64>::TableKernel::NoOpFunctor(const unsigned __int64&, const unsigned __int64&);
 
 // @f4 0x1400771f0  bscore/BSTScatterTable.h:77
-// Returns the object pointer unchanged.
-void* BSTScatterTableEntry_QKey_uint64_BSTSetKeyValuePolicy(void* object)
-{
-    return object;
-}
+template const unsigned __int64& BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>::QKey() const;
 
 // @f4 0x140077200  bscore/bstset.h:32
-// Returns the object pointer unchanged.
-void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QKey(void* object)
-{
-    return object;
-}
+template const unsigned __int64& BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::QKey() const;
 
 // @f4 0x140077210  bscore/bstset.h:91
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTSetBase_QSize_uint64(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
+template unsigned int BSTSet<unsigned __int64>::SetBase::QSize() const;
 
 // @f4 0x140077220  bscore/BSTScatterTable.h:1243
-// src: reasoned name (returns the difference between two counters stored four
-// bytes apart in the same object)
-struct CountPair
-{
-    int unk00;
-    int uiSize;
-    int uiFree;
-};
-
-int BSTScatterTableBase_QSizeImpl_uint64_BSTSetKeyValuePolicy(CountPair* counts)
-{
-    return counts->uiSize - counts->uiFree;
-}
+template unsigned int BSTSet<unsigned __int64>::TableBase::QSizeImpl() const;
 
 // @f4 0x140077230  bscore/BSTScatterTable.h:163
-// src: reasoned name
-
-extern unsigned char BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_uint64_BSTSetKeyValuePolicy()
-{
-    return BSTScatterTableKernel_deadbeef_uint64_BSTSetKeyValuePolicy;
-}
+template BSTSet<unsigned __int64>::TableEntry* BSTSet<unsigned __int64>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140077240  bscore/BSTScatterTable.h:78
-// Returns the object pointer unchanged.
-void* BSTScatterTableEntry_QValue_uint64_BSTSetKeyValuePolicy(void* object)
-{
-    return object;
-}
+template const unsigned __int64& BSTScatterTableEntry<unsigned __int64, unsigned __int64, BSTSetKeyValuePolicy>::QValue() const;
 
 // @f4 0x140077250  bscore/bstset.h:33
-// Returns the object pointer unchanged.
-void* BSTSetKeyValuePolicy_unsigned_int64_unsigned_int64_QValue(void* object)
-{
-    return object;
-}
+template const unsigned __int64& BSTSetKeyValuePolicy<unsigned __int64, unsigned __int64>::QValue() const;
 
 // @f4 0x140077260  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy {
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 8> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    Slot* allocated = static_cast<Slot*>(MemoryManager::Instance().Allocate(sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTSet<unsigned __int64>::TableBase::Rehash();
 
 // @f4 0x140077370  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
-{
-    BSTScatterTableEntry* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<unsigned __int64>::TableKernel::SetAt(BSTSet<unsigned __int64>::TableEntry*, unsigned int, BSTSet<unsigned __int64>::TableEntry*);
 
 // @f4 0x140077510  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_uint64_BSTSetKeyValuePolicy(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<unsigned __int64>::TableBase::SetAtImpl(const unsigned __int64&, const unsigned __int64&);
 
 // @f4 0x1429a41f0  shared/magic/IngredientItem.cpp:48
 namespace ns_init_IngredientItem_iIngredientAlchemyUses {
@@ -3051,7 +2609,7 @@ void DestroyGameSetting_iIngredientWortcraftUses()
 }   // namespace ns_atexit_IngredientItem_iIngredientWortcraftUses
 
 // @f4 0x142b53240
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for '(anonymous namespace)::KnownFailures'
 
 extern char KnownFailures_at_8;
 void BSTScatterTableBase_dtor_uint64_BSTSetKeyValuePolicy(void *object);

@@ -1070,8 +1070,8 @@ void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& 
 
 void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFlags, size_t& nImages, size_t& pixelSize)
 {
-    size_t totalPixelSize = 0;
-    size_t nimages = 0;
+    size_t _pixelSize = 0;
+    size_t _nimages = 0;
 
     switch (metadata.dimension)
     {
@@ -1087,8 +1087,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
                 size_t rowPitch, slicePitch;
                 DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
 
-                totalPixelSize += slicePitch;
-                ++nimages;
+                _pixelSize += slicePitch;
+                ++_nimages;
 
                 if (h > 1)
                     h >>= 1;
@@ -1111,8 +1111,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
 
                 for (size_t slice = 0; slice < d; ++slice)
                 {
-                    totalPixelSize += slicePitch;
-                    ++nimages;
+                    _pixelSize += slicePitch;
+                    ++_nimages;
                 }
 
                 if (h > 1)
@@ -1129,8 +1129,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
         break;
     }
 
-    nImages = nimages;
-    pixelSize = totalPixelSize;
+    nImages = _nimages;
+    pixelSize = _pixelSize;
 }
 }   // namespace ns_DirectX_DetermineImageArray
 

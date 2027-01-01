@@ -127,13 +127,13 @@ void BSEffectShaderPropertyFloatController_CopyMembers(TargetObject* self, Targe
 
 // @f4 0x1428c5c30  bsshader/BSEffectShaderPropertyFloatController.cpp:44
 namespace ns_BSEffectShaderPropertyFloatController_LoadBinary {
-// The file's stream sits at +0x398.  src: reasoned name
+// The file's stream sits at +0x398.  src: PDB 1.10.155 (name)
 struct NiStream {
     char unknown000[0x398];
     NiBinaryStream* m_pkIstr;
 };
 
-// A record with a 4-byte field at +0x50.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct BSEffectShaderPropertyFloatController {
     char unknown000[0x50];
     uint32_t uiType;
@@ -175,7 +175,6 @@ void NiFloatInterpController_RegisterStreamables();
 void BSEffectShaderPropertyFloatController_RegisterStreamables(void)
 {
     NiFloatInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x1428c5ce0  bsshader/BSEffectShaderPropertyFloatController.cpp:78
@@ -446,10 +445,9 @@ extern unsigned char BSEffectShaderPropertyFloatController_uiFloatOffsetTableA[]
 
 void BSEffectShaderPropertyFloatController_GetTargetFloatValue(BSEffectShaderPropertyFloatController* self, uint64_t fValue)
 {
-    const uint32_t value1 = self->uiType;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(value1) * 4));
-    NiObjectNET* value3 = self->m_pkTarget;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(value3) + 0x58);
+    const uint32_t type = self->uiType;
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uintptr_t>(BSEffectShaderPropertyFloatController_uiFloatOffsetTableA) + (static_cast<uint64_t>(type) * 4));
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(self->m_pkTarget) + 0x58);
     const uint32_t value5 = *reinterpret_cast<const uint32_t*>(value4 + (static_cast<uint64_t>(value2) * 4));
     *reinterpret_cast<uint32_t*>(fValue) = value5;
 }

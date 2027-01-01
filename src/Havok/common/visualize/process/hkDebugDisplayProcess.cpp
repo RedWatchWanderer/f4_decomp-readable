@@ -72,7 +72,6 @@ void hkDebugDisplayProcess_dtor(uint64_t *self)
   self[8] = reinterpret_cast<uint64_t>(hkDebugDisplayHandler_vftable);
   self[2] = reinterpret_cast<uint64_t>(hkProcess_vftable);
   *self = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
-  return;
 }
 
 // @f4 0x1418e9f80  Havok/common/visualize/process/hkDebugDisplayProcess.cpp:27
@@ -83,9 +82,7 @@ extern uint64_t hkDebugDisplayProcess_ctor(uint64_t);
 
 int64_t hkDebugDisplayProcess_create(void)
 {
-  int64_t value1;
-
-  value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
   value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x48);
   if (value1 != 0) {
     value1 = hkDebugDisplayProcess_ctor((uint64_t)(value1));
@@ -937,12 +934,12 @@ struct Holder {
     hkDebugDisplayHandler* handler;   // +0x00
 };
 
-struct SubObject {
+struct hkDebugDisplayProcess {
     unsigned long long opaque;
 };
 
 // src: PC_PDB_2019 0x1418ea570
-void* hkDebugDisplayProcess_displayAnnotation(SubObject* self, void* arg2, int text, int id, int tag)
+void* hkDebugDisplayProcess_displayAnnotation(hkDebugDisplayProcess* self, void* arg2, int text, int id, int tag)
 {
     Holder* holder = (Holder*)((char*)self - 0x10);
     holder->handler->displayAnnotation(arg2, text, id, tag);
@@ -1137,7 +1134,7 @@ void* hkDebugDisplayProcess_holdImmediate(Holder* holder, void* arg)
 
 // @f4 0x1418ea6d0  Havok/common/visualize/process/hkDebugDisplayProcess.h:22
 namespace ns_hkDebugDisplayProcess_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 
@@ -1187,13 +1184,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkProcess_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x30);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x30);
   }
-  return;
 }
 }   // namespace ns_hkProcess_operator_delete
 

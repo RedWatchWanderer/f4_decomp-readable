@@ -1,4 +1,5 @@
 // Functions of bsanimation/AnimationClipDataSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
@@ -27,6 +28,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "types/SubgraphClipData.h"
 #include "types/BoundAnimationData.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14160e050  bsanimation/AnimationClipDataSingleton.cpp:187
 namespace ns_AnimationClipDataSingleton_ctor {
@@ -1838,25 +1840,5 @@ void AnimBoundDataTemp_dtor_ref(AnimBoundDataTemp* p) { p->~AnimBoundDataTemp();
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1416182e0  bscore/BSTScatterTable.h:209
-namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData {
-// Placement-constructs a named entry: a BSFixedString name, a copied 8-byte value and an owner pointer.
-
-struct NamedEntry
-{
-    NamedEntry(void* a_owner, const BSFixedString& a_name, const uint64_t& a_value) :
-        name(a_name),
-        value(a_value),
-        owner(a_owner)
-    {
-    }
-
-    BSFixedString name;
-    uint64_t value;
-    void* owner;
-};
-
-void BSTScatterTableKernel_ConstructEntry_LoadedGraphData(void* apEntry, void* apNext, const BSFixedString& aKey, const uint64_t& aValue)
-{
-    new (apEntry) NamedEntry(apNext, aKey, aValue);
-}
-}   // namespace ns_BSTScatterTableKernel_ConstructEntry_LoadedGraphData
+struct LoadedGraphData;
+template void BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableKernel::ConstructEntry(BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableEntry*, BSTDefaultScatterTable<BSFixedString, LoadedGraphData const*>::TableEntry*, const BSFixedString&, const LoadedGraphData* const&);

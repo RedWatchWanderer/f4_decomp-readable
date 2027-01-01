@@ -111,13 +111,13 @@ struct EntryList {
     BSTArrayBase base;
 };
 
-extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target);
+extern void NiExtraData_CopyMembers(EntryList* list, EntryList* target, NiCloningProcess&);
 extern void BSBoneLODExtraData_AddBoneLODData(EntryList* target, uint32_t id, BSFixedString* name) throw();
 
 // src: reasoned name (copies the base data, then adds every entry to the target)
-void EntryList_CopyTo(EntryList* list, EntryList* pDest)
+void EntryList_CopyTo(EntryList* list, EntryList* pDest, NiCloningProcess& arCloneData)
 {
-    NiExtraData_CopyMembers(list, pDest);
+    NiExtraData_CopyMembers(list, pDest, arCloneData);
     for (uint32_t ui = 0; ui < list->base.size; ++ui) {
         BSBoneLODTuple boneLODData = static_cast<BSBoneLODTuple*>(list->allocator.data)[ui];
         BSBoneLODExtraData_AddBoneLODData(pDest, boneLODData.uiDistance, &boneLODData.BoneName);
@@ -131,7 +131,6 @@ void NiExtraData_LinkObject();
 void BSBoneLODExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141cf8e50  bsmain/BSBoneLODExtraData.cpp:119
@@ -225,7 +224,6 @@ void NiExtraData_IsEqual();
 void BSBoneLODExtraData_IsEqual(void)
 {
     NiExtraData_IsEqual();
-    return;
 }
 
 // @f4 0x141cf9070  bsmain/BSBoneLODExtraData.cpp:31
@@ -306,13 +304,12 @@ BSBoneLODExtraData::~BSBoneLODExtraData()
 }   // namespace ns_BSBoneLODExtraData_dtor
 
 // @f4 0x141cf9230  bsmain/BSBoneLODExtraData.cpp:174
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSBoneLODExtraData::Create
 void BSBoneLODExtraData_CreateObject();
 
 void CreateNS_BSBoneLODExtraData_Create(void)
 {
     BSBoneLODExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141cf9240  bscore/BSTArray.inl:1352
@@ -591,8 +588,7 @@ uint64_t BSFixedString_ctor_2(uint64_t, uint64_t);
 
 BSBoneLODTuple* BSBoneLODTuple_ctor_BSBoneLODExtraData(BSBoneLODTuple* self, const BSBoneLODTuple* aBoneLOD)
 {
-    const uint32_t value1 = aBoneLOD->uiDistance;
-    self->uiDistance = value1;
+    self->uiDistance = aBoneLOD->uiDistance;
     BSFixedString_ctor_2((reinterpret_cast<uint64_t>(&self->BoneName)), (reinterpret_cast<uint64_t>(aBoneLOD) + 8));
     return self;
 }
@@ -863,10 +859,10 @@ int BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_Insert(BSTArray_BSBoneLODTuple
 {
     StackObj30 tmp;
     int value = apArg1->iAllocSize;
-    void* value2 = apArg1->pBuffer;
+    void* buffer = apArg1->pBuffer;
     tmp.m8 = apArg1;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, value2, value, aiIndex, 0x10);
+    unsigned char bres = BSTArrayBase_InsertUninitialized(&apArg1->m10, &tmp, buffer, value, aiIndex, 0x10);
     if (bres != 0)
     {
         if (((uint8_t*)apArg1->pBuffer + (((unsigned __int64)(unsigned int)aiIndex) << 4)) != 0)
@@ -1007,7 +1003,7 @@ void init_BSBoneLODExtraData_ms_RTTI()
 
 // @f4 0x142bfebe0
 namespace ns_atexit_BSBoneLODExtraData_TagS {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'BSBoneLODExtraData::TagS'
 
 extern char BSBoneLODExtraData_TagS;
 void BSFixedString_dtor(void *object);

@@ -200,9 +200,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 void GameScript_PathingCallbackMgr_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = GameScript_PathingCallbackMgr_vftable;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
-    if (value1 != 0) {
-        BSTEventSource_BSPathEvent_UnregisterSink((value1 + 0x10), self);
+    if (BSTSingletonSDMBase_pinstanceS_BSPathEventManager != 0) {
+        BSTEventSource_BSPathEvent_UnregisterSink((BSTSingletonSDMBase_pinstanceS_BSPathEventManager + 0x10), self);
     }
     BSTScatterTableBase_dtor_LatentPathingCallback((self + 0x20));
     *reinterpret_cast<char**>(self) = BSTEventSink_BSPathEvent_vftable;
@@ -1261,9 +1260,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(BSTScatterTableKernel* t, BSTScatterTableEntry* apTable) {
     BSTScatterTableEntry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

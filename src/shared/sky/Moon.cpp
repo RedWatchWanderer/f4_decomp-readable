@@ -334,42 +334,42 @@ void Moon_dtor(Moon* apThis)
     } while (count >= 0);
     if (apThis->spShadowMesh_m_pObject != 0)
     {
-        BSTriShape* value21 = apThis->spShadowMesh_m_pObject;
+        BSTriShape* oldShadowMesh = apThis->spShadowMesh_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value21->DeleteThis();
+            oldShadowMesh->DeleteThis();
         }
     }
     if (apThis->spMoonMesh_m_pObject != 0)
     {
-        NiRefObject* value23 = apThis->spMoonMesh_m_pObject;
+        NiRefObject* oldMoonMesh = apThis->spMoonMesh_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonMesh_m_pObject->m_uiRefCount) == 0)
         {
-            value23->DeleteThis();
+            oldMoonMesh->DeleteThis();
         }
     }
     if (apThis->spShadowNode_m_pObject != 0)
     {
-        NiNode* value25 = apThis->spShadowNode_m_pObject;
+        NiNode* oldShadowNode = apThis->spShadowNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spShadowNode_m_pObject->m_uiRefCount) == 0)
         {
-            value25->DeleteThis();
+            oldShadowNode->DeleteThis();
         }
     }
     if (apThis->spMoonNode_m_pObject != 0)
     {
-        Object5* value27 = apThis->spMoonNode_m_pObject;
+        Object5* oldMoonNode = apThis->spMoonNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonNode_m_pObject->m_uiRefCount) == 0)
         {
-            value27->DeleteThis();
+            oldMoonNode->DeleteThis();
         }
     }
     if (apThis->spMoonBaseNode_m_pObject != 0)
     {
-        NiBillboardNode* value29 = apThis->spMoonBaseNode_m_pObject;
+        NiBillboardNode* oldMoonBaseNode = apThis->spMoonBaseNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spMoonBaseNode_m_pObject->m_uiRefCount) == 0)
         {
-            value29->DeleteThis();
+            oldMoonBaseNode->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);
@@ -716,7 +716,7 @@ const NiRTTI* NiBillboardNode::GetRTTI() const
 }
 
 // @f4 0x140648a40  shared/sky/Sky.h:449
-struct UnkObject {
+struct Sky {
     uint64_t unk00;
     uint64_t spRoot;
     uint64_t spMoonsRoot;
@@ -735,7 +735,7 @@ struct UnkObject {
     void* pStars;
 };
 
-void* Sky_GetStars(UnkObject* self) {
+void* Sky_GetStars(Sky* self) {
     return self->pStars;
 }
 
@@ -871,7 +871,7 @@ uint8_t TESClimate_GetTransTime_Object::TESClimate_GetTransTime(int32_t index) c
 // @f4 0x140648bb0  shared/sky/Stars.h:53
 // The object whose float value this accessor exposes; only the fields before
 // the returned one are named here.
-struct UnkFloatSource
+struct Stars
 {
     void* vtable;      // 00
     uint64_t spRoot;    // 08
@@ -879,7 +879,7 @@ struct UnkFloatSource
     float fAlpha;       // 18
 };
 
-float Stars_GetVisibility(UnkFloatSource* self)
+float Stars_GetVisibility(Stars* self)
 {
     return self->fAlpha;
 }
@@ -966,11 +966,10 @@ BitFieldMerge* BitFieldMerge::SetField(unsigned short aVal, unsigned short aMask
 }
 
 // @f4 0x140648c50  gamebryo/corelibs/nimain/NiBillboardNode.h:37
-uint64_t NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
+void NiBillboardNode_SetField(uint64_t self, uint64_t uVal, uint64_t uMask, uint64_t uPos)
 {
     const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x140);
     *reinterpret_cast<uint16_t*>(self + 0x140) = ((static_cast<uint16_t>(uVal) << static_cast<uint8_t>(static_cast<uint32_t>(static_cast<uint8_t>(uPos)))) | ((~static_cast<uint16_t>(uMask)) & value1));
-    return self;
 }
 
 // @f4 0x140648c80  gamebryo/corelibs/nimain/NiBillboardNode.inl:25
@@ -986,8 +985,8 @@ struct NiBillboardNode
 
 void NiBillboardNode::SetMode(unsigned short eMode)
 {
-	m_uFlags = m_uFlags & 0xfff8;
-	m_uFlags = m_uFlags | (unsigned short)eMode;
+	m_uFlags &= 0xfff8;
+	m_uFlags |= eMode;
 }
 }   // namespace ns_NiBillboardNode_SetMode
 
@@ -1015,12 +1014,12 @@ void NiAlphaProperty::NiAlphaProperty_SetNoSorter(bool bNoSort)
 }
 
 // @f4 0x140648cc0  bsshader/shaders/BSSkyShaderProperty.h:79
-struct Obj {
+struct BSSkyShaderProperty {
     char m_pad[0xa8];
     int SkyObjectType;
 };
 
-void BSSkyShaderProperty_SetSkyObjectType(Obj* self, int type) { self->SkyObjectType = type; }
+void BSSkyShaderProperty_SetSkyObjectType(BSSkyShaderProperty* self, int type) { self->SkyObjectType = type; }
 
 // @f4 0x1429da370  bsanimation/BSSubGraphDataTypes.h:71
 extern unsigned char EmptyIdentifierSC_Moon[];
@@ -1034,7 +1033,7 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_Moon()
 // @f4 0x142b70950
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

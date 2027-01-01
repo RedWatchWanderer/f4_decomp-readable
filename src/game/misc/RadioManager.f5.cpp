@@ -7,16 +7,17 @@
 #include <math.h>
 #include <string.h>
 #include <new>
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "BSPointerHandle.h"
 #include "NiPointer.h"
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/HandleManager.h"
 #include "BSHandleRefObject.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cc4510  game/misc/RadioManager.cpp:1022
 namespace ns_AddDetectedTransmitter {
+struct BSTSetKeyValuePolicy {};
 class BSHandleRefObject {
 public:
     virtual ~BSHandleRefObject();
@@ -1143,7 +1144,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.get())->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -1286,7 +1287,7 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
         HandleManager::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
         arspPointer = static_cast<T*>(rEntry.pObject);
         if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3E00000) != uiAge ||
-            (static_cast<unsigned int>(static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount) >> 11) != uiIndex)
+            (static_cast<BSHandleRefObject*>(arspPointer.getPtr())->m_uiRefCount >> 11) != uiIndex)
         {
             ahHandle.kHandle.uiHandle = 0;
             arspPointer = 0;
@@ -1377,78 +1378,4 @@ BSContainer::ForEachResult VisitTransmittersOnFrequencyLambda::operator()(BSPoin
 }   // namespace ns_RadioManager_lambda_b575ef25_operator_call
 
 // @f4 0x140ccc2d0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_float_int {
-    float Key;
-    uint32_t Value;
-    BSTScatterTableEntry_float_int* pNext;
-    __forceinline BSTScatterTableEntry_float_int(float k, const uint32_t& v, BSTScatterTableEntry_float_int* n)
-        : Key(k), Value(v), pNext(n) {}
-};
-
-extern "C" {
-    BSTScatterTableEntry_float_int* BSTScatterTableKernel_GetNewEntry_float_int(void* table, BSTScatterTableEntry_float_int* entries);
-    void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t keyBits, uint32_t seed);
-}
-
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t pad0c;
-    BSTScatterTableEntry_float_int* pTerminator;
-
-    // Inserts or updates a float-keyed entry in the scatter table, resolving bucket collisions.
-    // src: PC_PDB_2019 0x140ccc2d0
-    bool SetAt(BSTScatterTableEntry_float_int* entries, uint32_t hash, const float& key, const uint32_t& val, void* functor);
-};
-
-bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_float_int* entries, uint32_t auiHashValue, const float& aKey, const uint32_t& aValue, void* arPreviousValueHandler) {
-    (void)arPreviousValueHandler;
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_float_int* phead = &entries[(uiSize - 1) & auiHashValue];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
-            --uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_float_int* cur = phead;
-            float k = aKey;
-            bool found = false;
-            do {
-                if (cur->Key == k) {
-                    cur->Value = aValue;
-                    found = true;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != pTerminator);
-            if (found) {
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_float_int* spare = BSTScatterTableKernel_GetNewEntry_float_int(this, entries);
-                if (spare) {
-                    uint32_t homeHash;
-                    BSCRC32_GenerateCRC_2(&homeHash, *reinterpret_cast<const uint32_t*>(&phead->Key), 0);
-                    BSTScatterTableEntry_float_int* home = &entries[(uiSize - 1) & homeHash];
-                    if (phead == home) {
-                        new (spare) BSTScatterTableEntry_float_int(aKey, aValue, phead->pNext);
-                        phead->pNext = spare;
-                    } else {
-                        BSTScatterTableEntry_float_int* prev = home;
-                        while (prev->pNext != phead) {
-                            prev = prev->pNext;
-                        }
-                        memcpy_s(spare, sizeof(BSTScatterTableEntry_float_int), phead, sizeof(BSTScatterTableEntry_float_int));
-                        prev->pNext = spare;
-                        new (phead) BSTScatterTableEntry_float_int(aKey, aValue, pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<float, int>::TableKernel::SetAt(BSTDefaultScatterTable<float, int>::TableEntry*, unsigned int, const float&, const int&, BSTDefaultScatterTable<float, int>::TableKernel::NoOpPreviousValueFunctor&);

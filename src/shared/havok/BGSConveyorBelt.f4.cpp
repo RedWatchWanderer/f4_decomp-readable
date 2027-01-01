@@ -36,8 +36,8 @@ struct BSAutoReadLock {
     BSReadWriteLock* lock;
 };
 
-struct ExtraEntry;
-struct ExtraPart;
+struct BSExtraData;
+struct InitActionI;
 struct TESObjectREFR;
 
 struct ExtraDataList {
@@ -46,10 +46,10 @@ struct ExtraDataList {
     BSReadWriteLock ExtraRWLock;
 };
 
-ExtraEntry* BaseExtraList_GetExtraData(void* data, uint8_t type);
-ExtraPart* ExtraInitActions_Find(ExtraEntry* entry, uint32_t kind);
-uint32_t BGSConveyorBelt_ConveyorBelt_Remove(ExtraPart* part, TESObjectREFR* owner);
-void ExtraInitActions_RemoveAction(TESObjectREFR* owner, ExtraPart* part);
+BSExtraData* BaseExtraList_GetExtraData(void* data, uint8_t type);
+InitActionI* ExtraInitActions_Find(BSExtraData* entry, uint32_t kind);
+uint32_t BGSConveyorBelt_ConveyorBelt_Remove(InitActionI* part, TESObjectREFR* owner);
+void ExtraInitActions_RemoveAction(TESObjectREFR* owner, InitActionI* part);
 
 struct TESObjectREFR {
     uint32_t BGSConveyorBelt_Remove();
@@ -61,13 +61,13 @@ struct TESObjectREFR {
 // Applies the owner's type-0x16 extra data, or returns 5 when there is none.
 uint32_t TESObjectREFR::BGSConveyorBelt_Remove() {
     ExtraDataList* list = spExtraList;
-    ExtraEntry* entry;
+    BSExtraData* entry;
     {
         BSAutoReadLock guard(&list->ExtraRWLock);
         entry = BaseExtraList_GetExtraData(list->data, EXTRA_INITACTIONS);
     }
     if (entry) {
-        ExtraPart* part = ExtraInitActions_Find(entry, 2);
+        InitActionI* part = ExtraInitActions_Find(entry, 2);
         if (part) {
             uint32_t res = BGSConveyorBelt_ConveyorBelt_Remove(part, this);
             ExtraInitActions_RemoveAction(this, part);
@@ -329,9 +329,9 @@ struct ExtraDataList
     BSReadWriteLock ExtraRWLock;     // 0x20
 };
 
-struct Found;
-Found* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
-Result* ExtraInitActions_Find(Found* found, int arg);
+struct BSExtraData;
+BSExtraData* BaseExtraList_GetExtraData(void* entries, uint8_t kind);
+Result* ExtraInitActions_Find(BSExtraData* found, int arg);
 
 struct TESObjectREFR
 {
@@ -344,7 +344,7 @@ struct TESObjectREFR
 Result* TESObjectREFR::BGSConveyorBelt_GetConveyorBelt()
 {
     ExtraDataList* t = spExtraList;
-    Found* pextra;
+    BSExtraData* pextra;
     {
         BSAutoWriteLock guard(&t->ExtraRWLock);
         pextra = BaseExtraList_GetExtraData(t->ExtraData, EXTRA_INITACTIONS);

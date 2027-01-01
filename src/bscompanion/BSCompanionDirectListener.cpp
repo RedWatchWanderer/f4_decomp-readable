@@ -64,9 +64,9 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	Local10 kLocal10;
 	kLocal10.u0 = 0xffffffffffffffff;
 	BSListenSocket_Accept(&apThis->k8, &error, &kLocal10);
-	unsigned int v0 = error.PlatformCode;
+	unsigned int platformCode = error.PlatformCode;
 	apArg1->u0 = 0;
-	if (BSSocketError_NONE == v0)
+	if (BSSocketError_NONE == platformCode)
 	{
 	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x108, 0, false);
 	if (!r2)
@@ -74,9 +74,9 @@ unsigned int BSCompanionDirectListener_Accept(BSCompanionDirectListener* apThis,
 	return 0;
 	}
 	unsigned int r3 = BSCompanionDirectConnection_ctor(r2, kLocal10.u0);
-	return (unsigned int)r3;
+	return r3;
 	}
-	if (BSSocketError_INACTIVEDISABLED == v0)
+	if (BSSocketError_INACTIVEDISABLED == platformCode)
 	{
 	BSListenSocket_Renew(&apThis->k8);
 	apArg1->u0 = 1;

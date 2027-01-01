@@ -56,10 +56,10 @@ void NiPSysRotationModifier::CopyMembers(Arg1* pkDest)
 	NiPSysModifier_CopyMembers();
 	pkDest->m_fInitialRotSpeed = u30;
 	pkDest->m_fInitialRotSpeedVar = u34;
-	pkDest->m_bRandomRotSpeedSign = (unsigned char)u4d;
+	pkDest->m_bRandomRotSpeedSign = u4d;
 	pkDest->m_fInitialRotAngle = u38;
 	pkDest->m_fInitialRotAngleVar = u3c;
-	pkDest->m_bRandomInitialAxis = (unsigned char)u4c;
+	pkDest->m_bRandomInitialAxis = u4c;
 	pkDest->m_kInitialAxis_x = u40;
 	pkDest->m_kInitialAxis_y = u44;
 	unsigned int u482 = m_kInitialAxis_z;
@@ -150,9 +150,9 @@ void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
         kStream.ReadBytes(&bRandomRotSpeedSign, 1);
         m_bRandomRotSpeedSign = bRandomRotSpeedSign != 0;
     }
-    uint8_t signFlag;
-    kStream.ReadBytes(&signFlag, 1);
-    m_bRandomInitialAxis = signFlag != 0;
+    uint8_t bRandomInitialAxis;
+    kStream.ReadBytes(&bRandomInitialAxis, 1);
+    m_bRandomInitialAxis = bRandomInitialAxis != 0;
     NiPoint3_LoadBinary(m_kInitialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
@@ -163,7 +163,6 @@ void NiPSysModifier_LinkObject();
 void NiPSysRotationModifier_LinkObject(void)
 {
     NiPSysModifier_LinkObject();
-    return;
 }
 
 // @f4 0x141c78260  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:221
@@ -172,7 +171,6 @@ void NiPSysModifier_RegisterStreamables();
 void NiPSysRotationModifier_RegisterStreamables(void)
 {
     NiPSysModifier_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c78270  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:226
@@ -469,13 +467,12 @@ NiPSysRotationModifier::NiPSysRotationModifier()
 }   // namespace ns_NiPSysRotationModifier_ctor
 
 // @f4 0x141c78c30  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:170
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_NiPSysRotationModifier::Create
 void NiPSysRotationModifier_CreateObject();
 
 void CreateNS_NiPSysRotationModifier_Create(void)
 {
     NiPSysRotationModifier_CreateObject();
-    return;
 }
 
 // @f4 0x141c78c50
@@ -483,7 +480,7 @@ extern "C" void NiPSysModifier_dtor(void *obj);
 
 struct ObjStub
 {
-    // src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
+    // Original: NiPSysRotationModifier::scalar deleting destructor. src: reasoned name - runs the base teardown, then returns the block to the pool when the flag asks for it.
     void *DestroyAndRelease(unsigned int mode);
 };
 

@@ -10,35 +10,49 @@
 namespace ns_BSDFCompositeShaderEnvmapAccumulator_Kill {
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
 extern unsigned __int64 BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 extern char BSGraphics_gRenderer[];
 void BSGraphics_Renderer_DecRef_Texture(void*, unsigned __int64);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void BSDFCompositeShaderEnvmapAccumulator_Kill()
 {
-	unsigned __int64 v0 = BSDFCompositeShaderEnvmapAccumulator_pTextureArray;
-	if (v0)
+	if (BSDFCompositeShaderEnvmapAccumulator_pTextureArray)
 	{
-	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, v0);
+	BSGraphics_Renderer_DecRef_Texture(BSGraphics_gRenderer, BSDFCompositeShaderEnvmapAccumulator_pTextureArray);
 	BSDFCompositeShaderEnvmapAccumulator_pTextureArray = 0;
 	}
-	unsigned __int64 v1 = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
-	if (v1)
+	unsigned __int64 oldSliceInfo = BSDFCompositeShaderEnvmapAccumulator_sliceInfo;
+	if (oldSliceInfo)
 	{
-	MemoryManager::Instance().Deallocate((void*)v1, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_sliceInfo = 0;
 	}
-	unsigned __int64 v2 = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
-	if (v2)
+	unsigned __int64 oldClaimedSliceInfo = BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo;
+	if (oldClaimedSliceInfo)
 	{
-	MemoryManager::Instance().Deallocate((void*)v2, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)oldClaimedSliceInfo, false);
 	BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo = 0;
 	}
 	unsigned __int64 v3 = BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd;
 	if (v3)
 	{
-	MemoryManager::Instance().Deallocate((void*)v3, false);
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	MemoryManager_Instance_cbuffer.Deallocate((void*)v3, false);
 	BSDFCompositeShaderEnvmapAccumulator_textureIdxToAdd = 0;
 	}
 }
@@ -77,7 +91,7 @@ public:
 unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
 {
     unsigned int maxNumberOfCubemapsPerFrameC = BSDFCompositeShaderEnvmapAccumulator_iMaxNumberOfCubemapsPerFrame_uValue_str;
-    unsigned int uiOldestFrame = 0xffffffff;
+    unsigned int bestAge = 0xffffffff;
     bool bfound = false;
     unsigned int bestIndex = 0xff;
 
@@ -91,11 +105,11 @@ unsigned int Texture::FindIndexForTexture(BSGraphics::Texture* apTexture)
                 bfound = true;
                 bestIndex = i;
             }
-        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < uiOldestFrame) {
+        } else if (BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame < bestAge) {
             if (_InterlockedIncrement(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[i]) == 1) {
                 if (bestIndex < maxNumberOfCubemapsPerFrameC)
                     _InterlockedExchange(&BSDFCompositeShaderEnvmapAccumulator_claimedSliceInfo[bestIndex], 0);
-                uiOldestFrame = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
+                bestAge = BSDFCompositeShaderEnvmapAccumulator_sliceInfo[i].uiLastUsedFrame;
                 bestIndex = i;
             }
         }
@@ -315,7 +329,8 @@ struct Obj {
 void BSTAtomicValue_unsigned_int_default_ctor_closure(Obj* self) { self->Value = 0; }
 
 // @f4 0x14289ccb0  bsgraphics/win32/BSGraphicsRenderer.inl:617
-struct CompareRecord {
+namespace BSGraphics {
+struct Texture {
     uint8_t unk00[0x28];
     uint16_t Header_uiHeight;
     uint16_t field2a;
@@ -323,8 +338,9 @@ struct CompareRecord {
     uint8_t field2d;
     uint8_t field2e;
 };
+}
 
-bool BSGraphics_Renderer_CheckCompatibleWithArray(const CompareRecord* apSrcTexture, const CompareRecord* apArray)
+bool BSGraphics_Renderer_CheckCompatibleWithArray(const BSGraphics::Texture* apSrcTexture, const BSGraphics::Texture* apArray)
 {
     if (apSrcTexture->Header_uiHeight != apArray->Header_uiHeight || apSrcTexture->field2a != apArray->field2a) return false;
     if (apSrcTexture->field2d != apArray->field2d)

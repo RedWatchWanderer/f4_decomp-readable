@@ -21,10 +21,8 @@ extern uint64_t ArrayA;
 
 uint64_t TESFileArray_GetFileArrayByIndex(uint64_t aucIndex)
 {
-    const uint32_t value1 = ArrayA_iSize;
-    if (!(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex)) >= value1)) {
-        const uint64_t value2 = ArrayA;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex))) * 8));
+    if (!(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex)) >= ArrayA_iSize)) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(ArrayA + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex))) * 8));
         return value3;
     }
     return static_cast<uint64_t>(0);
@@ -596,7 +594,7 @@ void init_ArrayA()
 
 // @f4 0x142b57bb0
 namespace ns_atexit_ArrayA {
-// src: reasoned name. A global BSTArray of objects whose elements need destroying.
+// Original: dynamic atexit destructor for '(anonymous namespace)::ArrayA'. src: reasoned name. A global BSTArray of objects whose elements need destroying.
 struct GlobalArray {
     BSTArrayHeapAllocator allocator;  // 00
     BSTArrayBase base;                // 10

@@ -55,7 +55,7 @@ void BSMasterParticleSystem::CopyMembers(Arg1* apDest)
 {
 	NiNode_CopyMembers();
 	unsigned short u17a2 = usMaxEmitterObj;
-	apDest->usMaxEmitterObj = (unsigned short)u17a2;
+	apDest->usMaxEmitterObj = u17a2;
 }
 }   // namespace ns_BSMasterParticleSystem_CopyMembers
 
@@ -220,7 +220,7 @@ bool RegisterStreamables(BSMasterParticleSystem* master, NiStream& kStream)
 
 // @f4 0x141cf9f20  bsmain/BSMasterParticleSystem.cpp:507
 namespace ns_BSMasterParticleSystem_SaveBinary {
-struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t DoWrite(const void*,unsigned);size_t m_uiAbsoluteCurrentPos;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLinkID(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* m_pkSearchPath;void* field318;void* m_kObjects_m_pBase;void* field328;void* field330;void* field338;void* m_kObjectSizes_m_pBase;void* field348;void* field350;void* field358;void* m_kTopObjects_m_pBase;void* field368;void* field370;void* field378;void* m_kFixedStrings_m_pBase;void* field388;void* field390;void* m_pkIstr;NiBinaryStream* m_pkOstr;};struct BSMasterParticleSystem{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* m_kChildren_m_pBase;void* field130;void* field138;void* lEmitterObjList_pBuffer;void* field148;void* field150;void** ChildParticles_pBuffer;void* field160;unsigned ChildParticles_iSize,field16c;void* field170;unsigned short usActiveEmitterObjCount,usMaxEmitterObj;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->DoWrite(&usMaxEmitterObj,2);unsigned uichildCount=ChildParticles_iSize;writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->DoWrite(&uichildCount,4);for(unsigned i=0;i<uichildCount;++i)kStream->SaveLinkID(ChildParticles_pBuffer[i]);}
+struct NiBinaryStream{virtual void v0();virtual void v1();virtual void Seek();virtual void GetPosition();virtual void GetBufferInfo();virtual void DoRead();virtual size_t DoWrite(const void*,unsigned);size_t m_uiAbsoluteCurrentPos;};struct NiStream{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void RegisterFixedString();virtual void RegisterSaveObject();virtual void ChangeObject();virtual void GetLinkIDFromObject();virtual void SaveLinkID(void*);void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* field100;void* field108;void* field110;void* field118;void* field120;void* field128;void* field130;void* field138;void* field140;void* field148;void* field150;void* field158;void* field160;void* field168;void* field170;void* field178;void* field180;void* field188;void* field190;void* field198;void* field1a0;void* field1a8;void* field1b0;void* field1b8;void* field1c0;void* field1c8;void* field1d0;void* field1d8;void* field1e0;void* field1e8;void* field1f0;void* field1f8;void* field200;void* field208;void* field210;void* field218;void* field220;void* field228;void* field230;void* field238;void* field240;void* field248;void* field250;void* field258;void* field260;void* field268;void* field270;void* field278;void* field280;void* field288;void* field290;void* field298;void* field2a0;void* field2a8;void* field2b0;void* field2b8;void* field2c0;void* field2c8;void* field2d0;void* field2d8;void* field2e0;void* field2e8;void* field2f0;void* field2f8;void* field300;void* field308;void* m_pkSearchPath;void* field318;void* m_kObjects_m_pBase;void* field328;void* field330;void* field338;void* m_kObjectSizes_m_pBase;void* field348;void* field350;void* field358;void* m_kTopObjects_m_pBase;void* field368;void* field370;void* field378;void* m_kFixedStrings_m_pBase;void* field388;void* field390;void* m_pkIstr;NiBinaryStream* m_pkOstr;};struct BSMasterParticleSystem{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;void* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;void* m_kChildren_m_pBase;void* field130;void* field138;void* lEmitterObjList_pBuffer;void* field148;void* field150;void** ChildParticles_pBuffer;void* field160;unsigned ChildParticles_iSize,field16c;void* field170;unsigned short usActiveEmitterObjCount,usMaxEmitterObj;void NiNode_SaveBinary(NiStream*);void BSMasterParticleSystem_SaveBinary(NiStream*);};void BSMasterParticleSystem::BSMasterParticleSystem_SaveBinary(NiStream* kStream){NiNode_SaveBinary(kStream);NiBinaryStream* writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->DoWrite(&usMaxEmitterObj,2);unsigned uichildCount=ChildParticles_iSize;writer=kStream->m_pkOstr;writer->m_uiAbsoluteCurrentPos+=writer->DoWrite(&uichildCount,4);for(unsigned ui=0;ui<uichildCount;++ui)kStream->SaveLinkID(ChildParticles_pBuffer[ui]);}
 }   // namespace ns_BSMasterParticleSystem_SaveBinary
 
 // @f4 0x141cf9fd0  bsmain/BSMasterParticleSystem.cpp:524
@@ -380,7 +380,6 @@ void NiObjectNET_PostLinkObject();
 void BSMasterParticleSystem_PostLinkObject(void)
 {
     NiObjectNET_PostLinkObject();
-    return;
 }
 
 // @f4 0x141cfa3e0  bsmain/BSMasterParticleSystem.cpp:61
@@ -490,10 +489,8 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
         Object3* value8 = (Object3*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = sub->m0;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m0 != 0)
@@ -506,7 +503,7 @@ void BSMasterParticleSystem::ClearAllEmitterObj()
                     }
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x8);
-                cur2 = cur2 - 1;
+                --cur2;
             } while ((cur2) != 0);
             value8 = cur;
         }
@@ -1055,13 +1052,12 @@ bool BSMasterParticleSystem::BSMasterParticleSystem_ChildHasActiveParticles()
 }   // namespace ns_BSMasterParticleSystem_ChildHasActiveParticles
 
 // @f4 0x141cfab10  bsmain/BSMasterParticleSystem.cpp:451
-// Same code as 0x14019c020 (matched). Original name unknown.
+// Same code as 0x14019c020 (matched). Original: CreateNS_BSMasterParticleSystem::Create
 void BSMasterParticleSystem_CreateObject();
 
 void CreateNS_BSMasterParticleSystem_Create(void)
 {
     BSMasterParticleSystem_CreateObject();
-    return;
 }
 
 // @f4 0x141cfab20  bscore/bstarrayalg.inl:49
@@ -1294,23 +1290,23 @@ int FindNiParticlesFunctor_operator_call(TraversalVisitor* visitor, TraversalNod
 int BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = FindNiParticlesFunctor_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = FindNiParticlesFunctor_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_FindNiParticlesFunctor(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141cfaf80  bscore/BSTArray.inl:43

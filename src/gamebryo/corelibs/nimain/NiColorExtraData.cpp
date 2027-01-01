@@ -36,11 +36,11 @@ struct Arg1
 	unsigned int m_kColorA_a;
 };
 
-void NiExtraData_CopyMembers();
+void NiExtraData_CopyMembers(Object*, Arg1*, NiCloningProcess&);
 
-void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
+void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest, NiCloningProcess& kCloning)
 {
-	NiExtraData_CopyMembers();
+	NiExtraData_CopyMembers(apThis, pDest, kCloning);
 	pDest->m_kColorA_r = apThis->m_kColorA_r;
 	pDest->m_kColorA_g = apThis->m_kColorA_g;
 	pDest->m_kColorA_b = apThis->m_kColorA_b;
@@ -66,7 +66,6 @@ void NiExtraData_LinkObject();
 void NiColorExtraData_LinkObject(void)
 {
     NiExtraData_LinkObject();
-    return;
 }
 
 // @f4 0x141bd0f10  gamebryo/corelibs/nimain/NiColorExtraData.cpp:78
@@ -75,7 +74,6 @@ void NiExtraData_RegisterStreamables();
 void NiColorExtraData_RegisterStreamables(void)
 {
     NiExtraData_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141bd0f20  gamebryo/corelibs/nimain/NiColorExtraData.cpp:83
@@ -242,7 +240,6 @@ void NiColorExtraData_CreateObject();
 void CreateNS_NiColorExtraData_Create(void)
 {
     NiColorExtraData_CreateObject();
-    return;
 }
 
 // @f4 0x141bd11a0  gamebryo/corelibs/nimain/NiColorExtraData.inl:18
@@ -260,14 +257,10 @@ uint64_t NiColorExtraData_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    const uint32_t value5 = NiColorA_BLACK;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = NiColorA_BLACK_g;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = NiColorA_BLACK_b;
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = NiColorA_BLACK_a;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = NiColorA_BLACK;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = NiColorA_BLACK_g;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = NiColorA_BLACK_b;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = NiColorA_BLACK_a;
     return self;
 }
 

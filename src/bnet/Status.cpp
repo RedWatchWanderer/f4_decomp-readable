@@ -119,9 +119,8 @@ void* bnet_Status_StatusEntryValueStringToEnum(void* self, const char* ref)
     Optional* result = (Optional*)self;
     Scratch s;
     s.v = 0;
-    int cmp;
 
-    cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "Up");
+    int cmp = bnet_impl_StringUtil_AsciiCaseCompare(ref, "Up");
     if (cmp == 0) {
         result->hasValue = 1;
         int v = cmp;

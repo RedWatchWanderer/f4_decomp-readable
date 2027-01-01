@@ -71,7 +71,6 @@ void NiSingleInterpController_LoadBinary();
 void NiTransformController_LoadBinary(void)
 {
     NiSingleInterpController_LoadBinary();
-    return;
 }
 
 // @f4 0x141c26260  gamebryo/corelibs/nianimation/NiTransformController.cpp:159
@@ -80,7 +79,6 @@ void NiSingleInterpController_LinkObject();
 void NiTransformController_LinkObject(void)
 {
     NiSingleInterpController_LinkObject();
-    return;
 }
 
 // @f4 0x141c26270  gamebryo/corelibs/nianimation/NiTransformController.cpp:164
@@ -89,7 +87,6 @@ void NiSingleInterpController_RegisterStreamables();
 void NiTransformController_RegisterStreamables(void)
 {
     NiSingleInterpController_RegisterStreamables();
-    return;
 }
 
 // @f4 0x141c26280  gamebryo/corelibs/nianimation/NiTransformController.cpp:169
@@ -98,7 +95,6 @@ void NiSingleInterpController_SaveBinary();
 void NiTransformController_SaveBinary(void)
 {
     NiSingleInterpController_SaveBinary();
-    return;
 }
 
 // @f4 0x141c26290  gamebryo/corelibs/nianimation/NiTransformController.cpp:174
@@ -356,14 +352,12 @@ unsigned int NiTransformController_CreateBlendInterpolator(void*, void*, bool bM
 	{
 	return 0;
 	}
-	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
-
+	return NiBlendAccumTransformInterpolator_ctor_bool(r1, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
 	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x48, 0, false);
 	if (r4)
 	{
-	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)((unsigned char)bManagerControlled), fWeightThreshold, (unsigned char)ucArraySize);
-
+	return NiBlendTransformInterpolator_ctor_bool(r4, (unsigned char)bManagerControlled, fWeightThreshold, ucArraySize);
 	}
 	return 0;
 }
@@ -421,12 +415,12 @@ namespace ns_NiTransformController_InterpolatorIsCorrectType {
 struct NiTransformController {
     uint64_t unk00;  // 00
 
-    void NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
+    bool NiTransformController_InterpolatorIsCorrectType(NiInterpolator* a_object);
 };
 
-void NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
+bool NiTransformController::NiTransformController_InterpolatorIsCorrectType(NiInterpolator* pkInterpolator)
 {
-    pkInterpolator->IsTransformValueSupported();
+    return pkInterpolator->IsTransformValueSupported();
 }
 }   // namespace ns_NiTransformController_InterpolatorIsCorrectType
 
@@ -436,7 +430,6 @@ void NiTransformController_CreateObject();
 void CreateNS_NiTransformController_Create(void)
 {
     NiTransformController_CreateObject();
-    return;
 }
 
 // @f4 0x141c26890  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.inl:17
@@ -461,36 +454,22 @@ extern float NiQuatTransform_INVALID_SCALE;
 
 AccumArrayItem* NiBlendAccumTransformInterpolator_AccumArrayItem_ctor(AccumArrayItem* self)
 {
-    const float value1 = NiQuatTransform_INVALID_TRANSLATE;
-    self->m_kLastValue.m_kTranslate.x = value1;
-    const float value3 = NiQuatTransform_INVALID_TRANSLATE_y;
-    self->m_kLastValue.m_kTranslate.y = value3;
-    const float value5 = NiQuatTransform_INVALID_TRANSLATE_z;
-    self->m_kLastValue.m_kTranslate.z = value5;
-    const uint32_t value7 = NiQuatTransform_INVALID_ROTATE;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fW) = value7;
-    const uint32_t value9 = NiQuatTransform_INVALID_ROTATE_m_fX;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fX) = value9;
-    const uint32_t value11 = NiQuatTransform_INVALID_ROTATE_m_fY;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fY) = value11;
-    const uint32_t value13 = NiQuatTransform_INVALID_ROTATE_m_fZ;
-    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fZ) = value13;
-    const float value15 = NiQuatTransform_INVALID_SCALE;
-    self->m_kLastValue.m_fScale = value15;
-    const float value17 = NiQuatTransform_INVALID_TRANSLATE;
-    self->m_kDeltaValue.m_kTranslate.x = value17;
-    const float value19 = NiQuatTransform_INVALID_TRANSLATE_y;
-    self->m_kDeltaValue.m_kTranslate.y = value19;
+    self->m_kLastValue.m_kTranslate.x = NiQuatTransform_INVALID_TRANSLATE;
+    self->m_kLastValue.m_kTranslate.y = NiQuatTransform_INVALID_TRANSLATE_y;
+    self->m_kLastValue.m_kTranslate.z = NiQuatTransform_INVALID_TRANSLATE_z;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fW) = NiQuatTransform_INVALID_ROTATE;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fX) = NiQuatTransform_INVALID_ROTATE_m_fX;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fY) = NiQuatTransform_INVALID_ROTATE_m_fY;
+    *reinterpret_cast<uint32_t*>(&self->m_kLastValue.m_kRotate.m_fZ) = NiQuatTransform_INVALID_ROTATE_m_fZ;
+    self->m_kLastValue.m_fScale = NiQuatTransform_INVALID_SCALE;
+    self->m_kDeltaValue.m_kTranslate.x = NiQuatTransform_INVALID_TRANSLATE;
+    self->m_kDeltaValue.m_kTranslate.y = NiQuatTransform_INVALID_TRANSLATE_y;
     const float value21 = NiQuatTransform_INVALID_TRANSLATE_z;
     self->m_kDeltaValue.m_kTranslate.z = value21;
-    const uint32_t value23 = NiQuatTransform_INVALID_ROTATE;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fW) = value23;
-    const uint32_t value25 = NiQuatTransform_INVALID_ROTATE_m_fX;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fX) = value25;
-    const uint32_t value27 = NiQuatTransform_INVALID_ROTATE_m_fY;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fY) = value27;
-    const uint32_t value29 = NiQuatTransform_INVALID_ROTATE_m_fZ;
-    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fZ) = value29;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fW) = NiQuatTransform_INVALID_ROTATE;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fX) = NiQuatTransform_INVALID_ROTATE_m_fX;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fY) = NiQuatTransform_INVALID_ROTATE_m_fY;
+    *reinterpret_cast<uint32_t*>(&self->m_kDeltaValue.m_kRotate.m_fZ) = NiQuatTransform_INVALID_ROTATE_m_fZ;
     const float value31 = NiQuatTransform_INVALID_SCALE;
     self->m_kDeltaValue.m_fScale = value31;
     NiBlendAccumTransformInterpolator_AccumArrayItem_ClearValues(value31, value21);
@@ -772,7 +751,6 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
         return;
     }
     NiTransformData_ReplaceScaleAnim(value2, 0, 0, NiAnimationKey::NOINTERP);
-    return;
 }
 
 // @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
@@ -780,12 +758,9 @@ uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
 void NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(kTranslate);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value5;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kTranslate);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kTranslate + 0x8);
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value7 == 0) {
         return;
@@ -800,7 +775,6 @@ void NiInterpolator_Update();
 void NiBlendAccumTransformInterpolator_Update_NiTransformController(void)
 {
     NiInterpolator_Update();
-    return;
 }
 }   // namespace ns_NiBlendAccumTransformInterpolator_Update_NiTransformController
 
@@ -810,7 +784,6 @@ void NiInterpolator_Update_NiColorA();
 void NiBlendAccumTransformInterpolator_Update_NiColorA(void)
 {
     NiInterpolator_Update_NiColorA();
-    return;
 }
 
 // @f4 0x141c26dd0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:54
@@ -819,7 +792,6 @@ void NiInterpolator_Update_NiPoint3();
 void NiBlendAccumTransformInterpolator_Update_NiPoint3(void)
 {
     NiInterpolator_Update_NiPoint3();
-    return;
 }
 
 // @f4 0x141c26de0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:56
@@ -828,7 +800,6 @@ void NiInterpolator_Update_NiQuaternion();
 void NiBlendAccumTransformInterpolator_Update_NiQuaternion(void)
 {
     NiInterpolator_Update_NiQuaternion();
-    return;
 }
 
 // @f4 0x141c26df0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:52
@@ -837,7 +808,6 @@ void NiInterpolator_Update_bool();
 void NiBlendAccumTransformInterpolator_Update_bool(void)
 {
     NiInterpolator_Update_bool();
-    return;
 }
 
 // @f4 0x142af0cc0  gamebryo/corelibs/nianimation/NiTransformController.cpp:25

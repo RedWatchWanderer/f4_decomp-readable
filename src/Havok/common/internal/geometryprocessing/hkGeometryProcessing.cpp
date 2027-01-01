@@ -4004,8 +4004,8 @@ hkArray_hkGeometryProcessingInternals_HashedEdgeValue* hkArray_scalar_deleting_d
     apArg1->m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x10);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }
@@ -4065,8 +4065,8 @@ void* hkgpAbstractMesh_scalar_deleting_dtor_hkgpIndexedMeshDefinitions(hkgpAbstr
         {
             value5 = apArg1->ma;
         }
-        Object2* result5 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result5->m58->blockFree(apArg1, value5);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value5);
     }
     return apArg1;
 }
@@ -7877,9 +7877,9 @@ int32_t* hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_push(hkcdTreeQueriesStack
     if (array->m_stack_m_size == (int32_t)(array->m_stack_m_capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, array, 4);
 
-    int64_t index = (int64_t)(int32_t)array->m_stack_m_size;
+    int64_t index = (int64_t)array->m_stack_m_size;
     int32_t* slot = array->m_stack_m_data + index;
-    array->m_stack_m_size = (int32_t)array->m_stack_m_size + 1;
+    ++array->m_stack_m_size;
     return slot;
 }
 }   // namespace ns_hkcdTreeQueriesStacks_Dynamic_64_unsigned_int_push
@@ -7927,9 +7927,8 @@ void hkSortedTree_removeNode_hkGeometryProcessingInternals(void*, int);
 void hkSortedTree::hkSortedTree_remove_hkGeometryProcessingInternals(int nodeIndex)
 {
     hkSortedTree_removeNode_hkGeometryProcessingInternals(this, nodeIndex);
-    int value2;
     (((int*)this->m_nodes_m_data))[(__int64)nodeIndex * 5 + 4] = this->m_free;
-    value2 = this->m_free;
+    int value2 = this->m_free;
     this->m_free = nodeIndex;
     --this->m_size;
 }
@@ -8407,7 +8406,7 @@ template void hkArray<hkVector4f, hkContainerHeapAllocator>::setSize(int, const 
 
 // @f4 0x142bfcac0
 namespace ns_atexit_hkGeometryProcessing_generateUniformDistribution_unityFunction {
-// Same code as 0x141b0f540 (matched). Original name unknown.
+// Same code as 0x141b0f540 (matched). Original: dynamic atexit destructor for 'hkGeometryProcessing::generateUniformDistribution::unityFunction'
 
 extern char hkGeometryProcessing_IFunction_hkVector4f_float_vftable;
 extern void* unityFunction;

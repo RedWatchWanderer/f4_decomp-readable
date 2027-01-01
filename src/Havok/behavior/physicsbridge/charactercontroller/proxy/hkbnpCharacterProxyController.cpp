@@ -83,13 +83,12 @@ void* hkbnpCharacterProxyController_ctor(hkbnpCharacterProxyController* apArg1, 
     apArg1->m0 = hkbnpCharacterProxyController_vftable;
     apArg1->m_characterProxy = 0;
     characterProxyCinfo.m_presenceInWorld = 1;
-    Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0x130);
+    Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0x130);
     void* value5 = 0;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        void* result4 = hknpCharacterProxy_ctor(result3, &characterProxyCinfo);
-        value5 = result4;
+        value5 = hknpCharacterProxy_ctor(memory, &characterProxyCinfo);
     }
     if (apArg1->m_characterProxy != 0 && apArg1->m_characterProxy != value5)
     {
@@ -506,7 +505,7 @@ hkRefPtr::~hkRefPtr() {
 
 // @f4 0x1419bff10  Havok/physics/physics/extensions/charactercontrol/proxy/hknpCharacterProxy.h:109
 namespace ns_hknpCharacterProxy_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

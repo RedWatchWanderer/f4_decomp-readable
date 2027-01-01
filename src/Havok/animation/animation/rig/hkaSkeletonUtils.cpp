@@ -74,8 +74,7 @@ extern void hkaSkeletonUtils_transformLocalPoseToWorldPose(uint64_t, uint64_t, u
 
 void hkaSkeletonUtils_transformLocalPoseToModelPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseLocal,uint64_t poseModelOut)
 {
-  hkaSkeletonUtils_transformLocalPoseToWorldPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseLocal), (uint64_t)(poseModelOut));
-  return;
+  hkaSkeletonUtils_transformLocalPoseToWorldPose(numTransforms, parentIndices, (uint64_t)(hkQsTransformf_identityStorage), poseLocal, poseModelOut);
 }
 
 // @f4 0x1418853d0  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:33
@@ -114,8 +113,7 @@ extern void hkaSkeletonUtils_transformWorldPoseToLocalPose(uint64_t, uint64_t, u
 
 void hkaSkeletonUtils_transformModelPoseToLocalPose(uint64_t numTransforms,uint64_t parentIndices,uint64_t poseModel,uint64_t poseLocalOut)
 {
-  hkaSkeletonUtils_transformWorldPoseToLocalPose((uint64_t)(numTransforms), (uint64_t)(parentIndices), (uint64_t)(hkQsTransformf_identityStorage), (uint64_t)(poseModel), (uint64_t)(poseLocalOut));
-  return;
+  hkaSkeletonUtils_transformWorldPoseToLocalPose(numTransforms, parentIndices, (uint64_t)(hkQsTransformf_identityStorage), poseModel, poseLocalOut);
 }
 
 // @f4 0x141885580  Havok/animation/animation/rig/hkaSkeletonUtils.cpp:72
@@ -916,7 +914,7 @@ static __forceinline void bf_andWith(BF& ret, const BF& a)
     int len = a.m_words.getSize();
     while ( len-- )
     {
-        wThis[len] = wThis[len] & wOther[len];
+        wThis[len] &= wOther[len];
     }
 }
 
@@ -927,7 +925,7 @@ static __forceinline void bf_orWith(BF& ret, const BF& a)
     int len = a.m_words.getSize();
     while ( len-- )
     {
-        wThis[len] = wThis[len] | wOther[len];
+        wThis[len] |= wOther[len];
     }
 }
 
@@ -1357,7 +1355,6 @@ template struct hkArray<Elem>;
 
 // @f4 0x1418883a0
 namespace ns_hkBitFieldStorage_dtor {
-
 class hkMemoryAllocator
 {
 public:
@@ -1398,7 +1395,7 @@ hkBitFieldStorage<hkInplaceArray<unsigned int, 8, hkContainerHeapAllocator> >::~
     if (m_words.m_capacityAndFlags >= 0)
     {
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(m_words.m_data, static_cast<int>((m_words.m_capacityAndFlags & 0x3fffffff) * 4));
+        allocator->bufFree(m_words.m_data, (m_words.m_capacityAndFlags & 0x3fffffff) * 4);
     }
     m_words.m_data = nullptr;
     m_words.m_capacityAndFlags = static_cast<int>(0x80000000u);

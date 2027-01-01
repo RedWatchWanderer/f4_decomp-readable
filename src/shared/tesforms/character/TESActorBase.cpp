@@ -523,9 +523,8 @@ void TESActorBase_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
     if ((static_cast<uint8_t>((value5 >> 5)) & 1) == 0) {
         return;
     }
-    const uint64_t callResult5 = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
-    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, callResult5, 0);
-    return;
+    const uint64_t pfullname = reinterpret_cast<DispatchInterface_53*>(self + 0x120)->GetFullName();
+    BGSSaveGameBuffer_SaveString(apSaveGameBuffer, pfullname, 0);
 }
 
 // @f4 0x1405a2ac0  shared/tesforms/character/TESActorBase.cpp:202
@@ -539,7 +538,7 @@ struct SourceFile
     bool HasExtraData() const { return ((iChangeFlags >> 5) & 1) != 0; }
 };
 
-struct LoadedForm
+struct TESActorBase
 {
     char base00[0x68];
     char component68[0x80];
@@ -548,7 +547,7 @@ struct LoadedForm
     char strFullName[8];
 };
 
-void TESForm_LoadGame(LoadedForm* form, SourceFile* file);
+void TESForm_LoadGame(TESActorBase* form, SourceFile* file);
 void TESActorBaseData_LoadGame(void* component, SourceFile* file);
 void TESSpellList_LoadGame(void* component, SourceFile* file);
 void TESAIForm_LoadGame(void* component, SourceFile* file);
@@ -556,7 +555,7 @@ void BGSLoadGameBuffer_LoadStringA_char(SourceFile* file, char* buffer);
 void BGSLocalizedString_SetString(void* extraData, char* buffer);
 
 // Loads the form's base data and components, then its extra data when the file has it.
-void TESActorBase_LoadGame(LoadedForm* form, SourceFile* file)
+void TESActorBase_LoadGame(TESActorBase* form, SourceFile* file)
 {
     TESForm_LoadGame(form, file);
     TESActorBaseData_LoadGame(form->component68, file);
@@ -578,7 +577,6 @@ void TESForm_Revert();
 void TESActorBase_Revert(void)
 {
     TESForm_Revert();
-    return;
 }
 
 // @f4 0x1405a2b90  shared/tesforms/character/TESActorBase.cpp:243
@@ -826,19 +824,19 @@ void* Reset3DMobIterator_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 namespace ns_Reset3DMobIterator_Operate {
 uint64_t AIProcess_Set3DUpdateFlag(uint64_t, uint32_t, uint64_t, uint64_t);
 
-uint64_t Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, uint64_t arg4)
+void Reset3DMobIterator_Operate(uint64_t self, uint64_t apMob, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t actorBase = *reinterpret_cast<const uint64_t*>(self + 0x10);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(apMob + 0xe0);
-    if (value2 != value1) {
-        return value1;
+    if (value2 != actorBase) {
+        return;
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apMob + 0x300);
     if (value3 == 0) {
-        return value1;
+        return;
     }
     const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    return AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), self, arg4);
+    AIProcess_Set3DUpdateFlag(value3, static_cast<uint32_t>(value4), self, arg4);
 }
 }   // namespace ns_Reset3DMobIterator_Operate
 
@@ -1001,10 +999,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActorBase {
 extern float fHk2BSScaleSC_TESActorBase;
 extern float fBS2HkScaleSC_TESActorBase;
 
-float init_bhkConvert_fBS2HkScaleSC_TESActorBase()
+void init_bhkConvert_fBS2HkScaleSC_TESActorBase()
 {
     fBS2HkScaleSC_TESActorBase = 1.0f / fHk2BSScaleSC_TESActorBase;
-    return 1.0f / fHk2BSScaleSC_TESActorBase;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESActorBase
 
@@ -1079,7 +1076,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESActorBase()
 // @f4 0x142b6e170
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;

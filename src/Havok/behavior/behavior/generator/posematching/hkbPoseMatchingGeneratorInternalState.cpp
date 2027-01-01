@@ -53,7 +53,6 @@ void hkbPoseMatchingGenerator_getInternalState(int64_t self,int64_t internalStat
   *(uint32_t *)(internalStateOut + 0x18) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_timeSinceBetterMatch;
   *(uint32_t *)(internalStateOut + 0x1c) = *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_error;
   *(uint8_t *)(internalStateOut + 0x20) = *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool;
-  return;
 }
 
 // @f4 0x1419bd9f0  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGeneratorInternalState.cpp:32
@@ -64,12 +63,11 @@ void hkbPoseMatchingGenerator_setInternalState(int64_t self,int64_t internalStat
   *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_timeSinceBetterMatch = *(uint32_t *)(internalStateIn + 0x18);
   *(uint32_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_error = *(uint32_t *)(internalStateIn + 0x1c);
   *(uint8_t *)&((fields::hkbPoseMatchingGenerator *)self)->m_resetCurrentMatchLocalTime_m_bool = *(uint8_t *)(internalStateIn + 0x20);
-  return;
 }
 
 // @f4 0x1419bda20  Havok/behavior/behavior/generator/posematching/hkbPoseMatchingGeneratorInternalState.h:24
 namespace ns_hkbPoseMatchingGeneratorInternalState_operator_new {
-// Passes a value to the current thread's handler (vtable slot 1); the thread's data comes from a TLS slot.
+// Passes a value to the current thread's handler; the thread's data comes from a TLS slot.
 
 typedef unsigned int uint32_t;
 

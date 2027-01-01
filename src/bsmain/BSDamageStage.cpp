@@ -17,26 +17,33 @@ struct NiObject
 	void** pVtable;
 };
 
+extern unsigned int MemoryManager_Instance_uiinitFence;
+extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDamageStage_vftable[];
+void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 void BSRangeNode_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
 NiObject* BSDamageStage_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
-	NiObject* v0;
+	if (MemoryManager_Instance_uiinitFence != 2)
+	{
+	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+	}
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* result;
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
 	r1->pVtable = BSDamageStage_vftable;
-	v0 = r1;
+	result = r1;
 	}
 	else
 	{
-	v0 = 0;
+	result = 0;
 	}
-	BSRangeNode_CopyMembers(auiArg0, v0, arCloneData);
-	return v0;
+	BSRangeNode_CopyMembers(auiArg0, result, arCloneData);
+	return result;
 }
 }   // namespace ns_BSDamageStage_CreateClone
 
@@ -46,7 +53,6 @@ void BSRangeNode_LoadBinary();
 void BSDamageStage_LoadBinary(void)
 {
     BSRangeNode_LoadBinary();
-    return;
 }
 
 // @f4 0x141cc0850  bsmain/BSDamageStage.cpp:85
@@ -55,7 +61,6 @@ void BSRangeNode_LinkObject();
 void BSDamageStage_LinkObject(void)
 {
     BSRangeNode_LinkObject();
-    return;
 }
 
 // @f4 0x141cc0860  bsmain/BSDamageStage.cpp:97
@@ -73,7 +78,6 @@ void BSRangeNode_SaveBinary();
 void BSDamageStage_SaveBinary(void)
 {
     BSRangeNode_SaveBinary();
-    return;
 }
 
 // @f4 0x141cc0890  bsmain/BSDamageStage.cpp:121
@@ -82,7 +86,6 @@ void BSRangeNode_IsEqual();
 void BSDamageStage_IsEqual(void)
 {
     BSRangeNode_IsEqual();
-    return;
 }
 
 // @f4 0x141cc08a0  bsmain/BSDamageStage.cpp:132
@@ -168,7 +171,6 @@ void BSDamageStage_CreateObject();
 void CreateNS_BSDamageStage_Create(void)
 {
     BSDamageStage_CreateObject();
-    return;
 }
 
 // @f4 0x141cc0980  bsmain/BSDamageStage.h:44

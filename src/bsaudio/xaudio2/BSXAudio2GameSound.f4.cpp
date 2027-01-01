@@ -16,6 +16,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/IUnknown.h"
 #include "types/tWAVEFORMATEX.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x141afaf40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:161
 namespace ns_BSXAudio2GameSound_SyncOpen {
@@ -497,66 +498,6 @@ namespace ns_BSXAudio2GameSound_RecalcAttenuationCurveImpl {
 
 
 
-template <class T, class Allocator, unsigned PageSize>
-class BSTObjectArena : public Allocator {
-    struct Page {
-        T items[PageSize];
-        Page* next;
-    };
-
-public:
-    struct Iterator {
-        T* item;
-        Page* page;
-
-        Iterator(T* item, Page* page) : item(item), page(page) {}
-
-        void operator++()
-        {
-            ++item;
-            if (item >= page->items + PageSize) {
-                page = page->next;
-                if (page) {
-                    item = page->items;
-                }
-            }
-        }
-
-        bool operator!=(const Iterator& rhs) const { return item != rhs.item; }
-        const T& operator*() const { return *item; }
-    };
-
-    BSTObjectArena() : pHead(nullptr), ppTail(&pHead), tail(nullptr), pAvail(nullptr),
-                       pCurrAddPos(nullptr), pCurrHeadPos(nullptr), Size(0)
-    {}
-    ~BSTObjectArena();
-
-    Iterator end() const
-    {
-        T* item = pCurrAddPos;
-        if (tail && item >= tail->items + PageSize && tail->next) {
-            item = tail->next->items;
-        }
-        return Iterator(item, nullptr);
-    }
-
-    Iterator begin() const
-    {
-        return pCurrHeadPos == pCurrAddPos ? end() : Iterator(pHead ? pCurrHeadPos : nullptr, pHead);
-    }
-
-    uint32_t size() const { return Size; }
-
-private:
-    Page* pHead;
-    Page** ppTail;
-    Page* tail;
-    Page* pAvail;
-    T* pCurrAddPos;
-    T* pCurrHeadPos;
-    uint32_t Size;
-};
-
 class BSISoundOutputModel {
 public:
     struct BSAttenuationCurvePoint {
@@ -625,7 +566,7 @@ void BSXAudio2GameSound::RecalcAttenuationCurveImpl()
         pattenChars->GetAttenCurve(attenCurve);
         const float maxDistance = pattenChars->GetMaxDistance();
         Emitter_CurveDistanceScaler = maxDistance;
-        attenuationPointCount = attenCurve.size();
+        attenuationPointCount = attenCurve.QSize();
 
         uint32_t index = 0;
         for (const auto& point : attenCurve) {

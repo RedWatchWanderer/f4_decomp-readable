@@ -3613,7 +3613,6 @@ unsigned syncsearch_2 (unsigned FAR *have, unsigned char FAR *buf,
 int ZEXPORT inflateInit2_(z_streamp strm, int windowBits, const char *version, int stream_size)
 
 {
-    int ret;
     struct inflate_state FAR *state;
 
     if (version == Z_NULL || version[0] != ZLIB_VERSION[0] ||
@@ -3633,7 +3632,7 @@ int ZEXPORT inflateInit2_(z_streamp strm, int windowBits, const char *version, i
     Tracev((stderr, "inflate: allocated\n"));
     strm->state = (struct internal_state FAR *)state;
     state->window = Z_NULL;
-    ret = inflateReset2_2(strm, windowBits);
+    int ret = inflateReset2_2(strm, windowBits);
     if (ret != Z_OK) {
         ZFREE(strm, state);
         strm->state = Z_NULL;
@@ -3643,7 +3642,6 @@ int ZEXPORT inflateInit2_(z_streamp strm, int windowBits, const char *version, i
 
 local void fixedtables(struct inflate_state FAR *state)
 {
-
     extern const code fixedtables_lenfix[512];
 
     extern const code fixedtables_distfix[32];
@@ -6407,7 +6405,6 @@ unsigned syncsearch_2 (unsigned FAR *have, unsigned char FAR *buf,
 
 local void fixedtables(struct inflate_state FAR *state)
 {
-
     extern const code fixedtables_lenfix[512];
 
     extern const code fixedtables_distfix[32];
@@ -6451,9 +6448,7 @@ int ZEXPORT inflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt d
 {
     struct inflate_state FAR *state;
     unsigned long dictid;
-    unsigned char *next;
     unsigned avail;
-    int ret;
 
     if (strm == Z_NULL || strm->state == Z_NULL) return Z_STREAM_ERROR;
     state = (struct inflate_state FAR *)strm->state;
@@ -6467,11 +6462,11 @@ int ZEXPORT inflateSetDictionary(z_streamp strm, const Bytef *dictionary, uInt d
             return Z_DATA_ERROR;
     }
 
-    next = strm->next_out;
+    unsigned char *next = strm->next_out;
     avail = strm->avail_out;
     strm->next_out = (Bytef *)dictionary + dictLength;
     strm->avail_out = 0;
-    ret = updatewindow_2(strm, dictLength);
+    int ret = updatewindow_2(strm, dictLength);
     strm->avail_out = avail;
     strm->next_out = next;
     if (ret) {
@@ -10555,10 +10550,8 @@ extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 
 void BSStorage_dtor(uint64_t *self)
 {
-  int64_t value1;
-
   *self = reinterpret_cast<uint64_t>(BSStorage_vftable);
-  value1 = self[2];
+  int64_t value1 = self[2];
   if (value1 == 0) {
     return;
   }
@@ -10567,7 +10560,6 @@ void BSStorage_dtor(uint64_t *self)
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
   MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
-  return;
 }
 
 // @f4 0x141b58f10  bssystem/BSMemStorage.cpp:21

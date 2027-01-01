@@ -969,14 +969,14 @@ bool BSDiskConstructor::CreateTriangleData(
   float invTurn = 1.0f / DEG_360_BSShapeConstructor;
   float start = fStartAngle * uiSlices * invTurn;
   float lo = float(int(start));
-  int first = int(start - lo < 0 ? lo - 1.0f : lo);
+  int istart = int(start - lo < 0 ? lo - 1.0f : lo);
   float end = fEndAngle * uiSlices * invTurn;
   float hi = float(int(end));
   int last = int(hi - end < 0 ? hi + 1.0f : hi);
   if (fStartAngle >= fEndAngle)
-    first -= uiSlices;
-  for (int i = first; i <= last; ++i) {
-    float fangle = i == first  ? fStartAngle
+    istart -= uiSlices;
+  for (int i = istart; i <= last; ++i) {
+    float fangle = i == istart  ? fStartAngle
                   : i == last ? fEndAngle
                               : i * increment;
     float x = fRadius * sinf(fangle);
@@ -984,7 +984,7 @@ bool BSDiskConstructor::CreateTriangleData(
     arVertexArray.append(NiPoint3(x, y, 0), true);
   }
   unsigned center = arVertexArray.append(NiPoint3(0, 0, 0), true);
-  unsigned uicount = last - first + 1;
+  unsigned uicount = last - istart + 1;
   for (unsigned i = 0; i < uicount; ++i) {
     arIndicesArray.append(i + 1, false);
     arIndicesArray.append(i, false);

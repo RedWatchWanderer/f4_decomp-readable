@@ -14,7 +14,6 @@
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "shared/ArenaPage.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
@@ -29,7 +28,6 @@
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/NodeQueue.h"
-#include "shared/ObjectArena.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/PointerBlockPool.h"
 #include "shared/PoolBlock.h"
@@ -64,6 +62,9 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
+#include "BSTObjectArena.h"
 
 // @f4 0x140618860  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESTopic_lambda_3917b636_operator_call {
@@ -534,14 +535,14 @@ class TESTopic;
 
 extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float afPriority)
 {
-    uint32_t eax = 0;
+    uint32_t uipriority = 0;
     if (afPriority > 100.0f) {
-        eax = 0xFF;
+        uipriority = 0xFF;
     } else if (afPriority >= 1.0f) {
-        eax = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
+        uipriority = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
     }
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x34);
-    *field = (*field & 0xFFFFFF) | (eax << 24);
+    *field = (*field & 0xFFFFFF) | (uipriority << 24);
 }
 }   // namespace ns_TESTopic_SetTopicPriority
 
@@ -938,24 +939,24 @@ namespace ns_TESTopic_RemoveTopicInfo {
 // Clears the slot that holds the given item and, when one was found, refreshes the owner and tells every
 // remaining item its slot number.
 
-class SlotItem;
+class TESTopicInfo;
 
 class TESTopic
 {
 public:
-    void TESTopic_RemoveTopicInfo(SlotItem* item);
+    void TESTopic_RemoveTopicInfo(TESTopicInfo* item);
 
     char       unknown_00[0x50];
-    SlotItem** pTopicInfosA;               // 0x50
+    TESTopicInfo** pTopicInfosA;               // 0x50
     uint32_t   unknown_58;
     uint32_t   unknown_5c;
     uint32_t   uiNumTopicInfos;               // 0x60
 };
 
 void TESTopic_Compact(TESTopic* owner, uint32_t flags);
-void TESTopicInfo_SetInfoIndex(SlotItem* item, uint16_t slot);
+void TESTopicInfo_SetInfoIndex(TESTopicInfo* item, uint16_t slot);
 
-void TESTopic::TESTopic_RemoveTopicInfo(SlotItem* apInfo)
+void TESTopic::TESTopic_RemoveTopicInfo(TESTopicInfo* apInfo)
 {
     uint32_t zero = 0;
     bool bfound = false;
@@ -1120,11 +1121,9 @@ uint64_t TESTopic_GetMatchingInfo_TESTopicInfo(uint64_t, uint64_t, uint64_t, uin
 
 uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t apTarget)
 {
-    bool bInfoRefusal;
-    bInfoRefusal = false;
+    bool bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
-    const uint8_t value3 = bInfoRefusal;
-    return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
+    return (bInfoRefusal != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
 }
 }   // namespace ns_TESTopic_GetMatchingInfo
 
@@ -1406,6 +1405,11 @@ bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
 
 // @f4 0x14061afb0  shared/tesforms/character/TESTopic.cpp:2075
 namespace ns_TESTopic_KillSDM {
+extern uint8_t MemoryManager_Instance_cbuffer[];   // the block allocator
+extern int32_t MemoryManager_Instance_uiinitFence;     // its init state, 2 once ready
+
+void MemoryManager_UpdateInitState(void* allocator, int32_t* state);
+void MemoryManager_Deallocate(void* allocator, void* block, int flags);
 void BSFixedString_dtor(void* str); // releases a fixed string
 
 // src: reasoned (a table entry: an allocated name and its data)
@@ -1427,7 +1431,11 @@ void TESTopic_KillSDM()
         if (name)
         {
             BSFixedString_dtor(name);
-            MemoryManager::Instance().Deallocate(name, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+            {
+                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            }
+            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, name, 0);
         }
         ++entry;
     }
@@ -1451,6 +1459,16 @@ void* TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem(void* apTopic, void* ab
 // @f4 0x14061c0d0  shared/tesforms/character/TESTopic.cpp:1924
 namespace ns_TESTopic_InsertTopicInfoAt {
 class TESTopicInfo;
+class MemoryManager {
+public:
+    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
+};
+
+void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
+void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // allocates from the heap
+
+extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
+extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // One slot of the owner's list (a pointer), allocated on the engine heap.
 struct C0D0Slot {
@@ -1458,12 +1476,18 @@ struct C0D0Slot {
 
     static void* operator new[](size_t size)
     {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
 
     static void operator delete[](void* block)
     {
-        MemoryManager::Instance().Deallocate(block, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(block, false);
     }
 };
 
@@ -1525,18 +1549,16 @@ uint64_t TESTopic_InfoTree_ctor(uint64_t, uint64_t, uint64_t);
 void TESTopic_InitInfoTree(int64_t self)
 
 {
-  uint32_t uiNumTopicInfos2;
-  int64_t value2;
   uint64_t uiNumTopicInfos3;
 
-  value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
+  int64_t value2 = *(int64_t *)&((fields::TESTopic *)self)->pInfoTree;
   if (value2 != 0) {
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
     }
     MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value2),(uint64_t)(0));
   }
-  uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
+  uint32_t uiNumTopicInfos2 = ((fields::TESTopic *)self)->uiNumTopicInfos;
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
   }
@@ -1547,13 +1569,12 @@ void TESTopic_InitInfoTree(int64_t self)
     return;
   }
   *(uint64_t *)&((fields::TESTopic *)self)->pInfoTree = 0;
-  return;
 }
 }   // namespace ns_TESTopic_InitInfoTree
 
 // @f4 0x14061c4b0  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
-struct Closable21e {
+struct BGSBaseAlias {
     virtual void open();
     virtual void close0();
     virtual void sync0();
@@ -1564,7 +1585,7 @@ struct Closable21e {
 };
 
 // Closes the given object when present; the owning cell is untouched.
-int TESTopic_lambda_8de6e4b6_operator_call(void* self, Closable21e* apAlias)
+int TESTopic_lambda_8de6e4b6_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias != NULL) {
         apAlias->UpdateFromExternalAlias();
@@ -1873,92 +1894,10 @@ uint32_t BSCRC32_CRC_TESTopic_BSIntToType(Key** aData, int aInitialValue, Contex
 }   // namespace ns_BSCRC32_CRC_TESTopic_BSIntToType
 
 // @f4 0x14061c950  bscore/BSTScatterTable.h:606
-// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry64* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    ScatterTableEntry64* pfree = pentry->next;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->next = table->sentinel;
-                        }
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
-                        pfree->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, TESTopic* const&, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14061ca80  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_TESTopic {
-struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_TESTopic(BSTScatterTableKernel* t, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESTopic
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, TESTopic* const&, unsigned int&) const;
 
 // @f4 0x14061caf0  bscore/bstarrayalg.inl:148
 namespace ns_HeapSort_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator {
@@ -1993,222 +1932,19 @@ void HeapSort_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator(FormArray&
 }   // namespace ns_HeapSort_TESForm_int_cdecl_TESForm_TESForm_BSTArrayHeapAllocator
 
 // @f4 0x14061cb90  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TESTopic_uint {
-// Clears a scatter table: hands every occupied entry's key and value to a_destroy and unlinks it, optionally returns
-// the entry storage to the pooled heap, then resets the free counters to the capacity.
-
-struct HeapPool
-{
-	void MemoryManager_UpdateInitState(int32_t* a_initState);
-	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
-};
-
-static inline void PoolFree(void* a_memory)
-{
-	MemoryManager::Instance().Deallocate(a_memory, false);
-}
-
-typedef void (*EntryDestroyer)(uint64_t& a_key, uint64_t& a_value);
-
-struct BSTScatterTableBase
-{
-	void BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer a_destroy, bool a_release);
-
-	uint32_t unk00;        // 00
-	uint32_t uiSize;     // 04
-	uint32_t uiFree;    // 08
-	uint32_t uiLastFree;   // 0C
-	TableEntry* pTerminator;    // 10
-	uint64_t unk18;        // 18
-	TableEntry* pTable;   // 20
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESTopic_uint(EntryDestroyer aFunctor, bool abFreeMemory)
-{
-	if (pTable) {
-		TableEntry* pentry = pTable;
-		uint32_t uisize = uiSize;
-		while (uisize) {
-			--uisize;
-			if (pentry->next) {
-				aFunctor(pentry->key, pentry->value);
-				pentry->next = 0;
-			}
-			++pentry;
-		}
-		if (abFreeMemory) {
-			PoolFree(pTable);
-			uiSize = 0;
-			pTable = 0;
-		}
-	} else {
-		uiSize = 0;
-	}
-	uiFree = uiSize;
-	uiLastFree = uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESTopic_uint
+template void BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::KillTable(void (&)(TESTopic* const&, const unsigned int&), bool);
 
 // @f4 0x14061cc50  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TESTopic_BGSScene {
-struct PoolAllocator;
-
-void BSTScatterTableBase_KillTable_TESTopic_BGSScene(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            MemoryManager::Instance().Deallocate(block, false);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESTopic_BGSScene
+template void BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableBase::KillTable(void (&)(const TESTopic* const&, BGSScene* const&), bool);
 
 // @f4 0x14061cd10  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;
-};
-
-extern BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_TESTopic_ptr_unsigned_int* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_TESTopic_ptr_unsigned_int* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, TESTopic* const&, const unsigned int&, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14061ce80  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_TESTopic_uint(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TESTopic_uint(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::SetAtImpl(TESTopic* const&, const unsigned int&, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14061d030  bscore/BSTObjectArena.h:145
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor {
-void BSTObjectArenaScrapAllocBase_ctor(void*);
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
-    void* field3;
-    void* field4;
-    void* field5;
-    void* field6;
-    int32_t field7;
-};
-
-void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor(void* apArg1)
-{
-    BSTObjectArenaScrapAllocBase_ctor(apArg1);
-    Object* obj = static_cast<Object*>(apArg1);
-    obj->field3 = nullptr;
-    obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
-    obj->field6 = nullptr;
-    obj->field7 = 0;
-    return apArg1;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ctor
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::BSTObjectArena();
 
 // @f4 0x14061d1a0  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_TESTopic_78_ctor {
@@ -2289,6 +2025,11 @@ InfoTree* InfoTree::TESTopic_InfoTree_ctor(Item** apInfoA, uint32_t auiNumTopicI
 
 // @f4 0x14061d340  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESTopic_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern char MemoryManager_Instance_cbuffer;
+void MemoryManager_UpdateInitState(void* heap, void* state);
+void MemoryManager_Deallocate(void* heap, void* memory, int flags);
+
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESTopic_dtor(ListNode* list)
 {
@@ -2298,7 +2039,9 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESTopic_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            if (MemoryManager_Instance_uiinitFence != 2)
+                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
         }
         list->next = next;
     }
@@ -2307,144 +2050,13 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
 }   // namespace ns_BSSimpleList_TESTopic_dtor
 
 // @f4 0x14061d440  bscore/BSTObjectArena.h:149
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor {
-void BSTObjectArenaScrapAlloc_Deallocate(ObjectArena* arena, ArenaPage* page);
-void BSTObjectArenaScrapAllocBase_dtor(ObjectArena* arena);
-
-inline void ReleaseHead(ObjectArena* arena, ArenaPage* page, ArenaPage* next)
-{
-    if (page == arena->current) {
-        arena->writePos = 0;
-        arena->readPos = 0;
-        arena->tailLink = &arena->head;
-        arena->current = 0;
-    } else {
-        arena->readPos = next->slots;
-    }
-    BSTObjectArenaScrapAlloc_Deallocate(arena, page);
-    arena->head = next;
-}
-
-// Drops every queued slot, frees all blocks (used and spare), then finishes the clear.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor(ObjectArena* arena)
-{
-    while (arena->count) {
-        ArenaPage* page = arena->head;
-        ++arena->readPos;
-        if (arena->readPos >= page->slots + 32) {
-            ArenaPage* next = page->next;
-            ReleaseHead(arena, page, next);
-        }
-        --arena->count;
-    }
-    while (arena->head) {
-        ArenaPage* next = arena->head->next;
-        ReleaseHead(arena, arena->head, next);
-    }
-    arena->current = 0;
-    arena->writePos = 0;
-    arena->readPos = 0;
-    arena->tailLink = &arena->head;
-    while (arena->freePages) {
-        ArenaPage* next = arena->freePages->next;
-        BSTObjectArenaScrapAlloc_Deallocate(arena, arena->freePages);
-        arena->freePages = next;
-    }
-    BSTObjectArenaScrapAllocBase_dtor(arena);
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_dtor
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::~BSTObjectArena();
 
 // @f4 0x14061d580  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TESTopic_uint {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TESTopic_uint(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TESTopic_uint(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESTopic_uint(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TESTopic_uint
+template BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14061d640  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TESTopic_BGSScene {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene(Entry* entry, void** owner);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_TESTopic_BGSScene(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        MemoryManager::Instance().Deallocate(memory, false);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TESTopic_BGSScene
+template BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14061d770  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESTopic_78_dtor {
@@ -2473,17 +2085,39 @@ ConcreteFormFactory<TESTopic, 78>::~ConcreteFormFactory()
 
 // @f4 0x14061d7c0  shared/tesforms/character/TESTopic.cpp:195
 namespace ns_TESTopic_InfoTree_operator_new {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
+
 void* TESTopic_InfoTree_operator_new(size_t auiSize, uint32_t auiNodeCount)
 {
-    return MemoryManager::Instance().Allocate(auiSize + static_cast<size_t>(auiNodeCount) * 4, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize + static_cast<size_t>(auiNodeCount) * 4, 0, false);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_new
 
 // @f4 0x14061d810  shared/tesforms/character/TESTopic.cpp:198
 namespace ns_TESTopic_InfoTree_operator_delete {
+class MemoryManager;
+
+extern MemoryManager MemoryManager_Instance_cbuffer;
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
+extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
+extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
+
 void TESTopic_InfoTree_operator_delete(void* apMem)
 {
-    MemoryManager::Instance().Deallocate(apMem, false);
+    if (MemoryManager_Instance_uiinitFence != 2)
+        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+
+    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_delete
 
@@ -2517,7 +2151,13 @@ template TopicDeletion<TopicForm, TopicFullName>::TopicDeletion();
 
 // @f4 0x14061d900
 namespace ns_BSSimpleList_TESTopic_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void BSSimpleList_TESTopic_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2525,7 +2165,9 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     BSSimpleList_TESTopic_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -2535,8 +2177,18 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage {
 struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext; };   // the members used here
 
+extern "C" {
+extern uint32_t MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
+void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
+void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
+}
+
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* self, uint32_t flags) {
@@ -2553,6 +2205,10 @@ namespace ns_ConcreteFormFactory_TESTopic_78_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESTopic_78_vftable[];
 void IFormFactory_dtor(void* object);
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
+void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfTESTopic; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
@@ -2560,7 +2216,10 @@ void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(78);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
     }
     return object;
 }
@@ -2568,11 +2227,20 @@ void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
 
 // @f4 0x14061da20
 namespace ns_TESTopic_InfoTree_scalar_deleting_dtor {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
+
 void* TESTopic_InfoTree_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
     }
     return apArg1;
 }
@@ -2580,7 +2248,13 @@ void* TESTopic_InfoTree_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x14061da70
 namespace ns_TESTopic_scalar_deleting_dtor {
+// Engine globals for the heap hooks and the shared heap state.
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer;
+
 void TESTopic_dtor(void* object);
+void MemoryManager_UpdateInitState(void* allocator, int* state);
+void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2588,7 +2262,9 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTopic_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
     }
     return object;
 }
@@ -2598,21 +2274,16 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db30  bscore/BSTObjectArena.h:176
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add {
-void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(PointerBlockPool* pool);
-
-// Stores the pointer in a fresh slot and returns the slot's index.
-uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add(PointerBlockPool* pool, void* const* arElem)
-{
-    void** slot = BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(pool);
-    if (slot)
-        *slot = *arElem;
-    return pool->count - 1;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Add
+template unsigned int BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Add(TESTopicInfo* const&);
 
 // @f4 0x14061db60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESTopic_AddHead {
+extern char MemoryManager_Instance_cbuffer;
+extern int MemoryManager_Instance_uiinitFence;
+
+void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
+void MemoryManager_UpdateInitState(void* heap, int* guard);
+
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -2629,7 +2300,10 @@ void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2640,6 +2314,12 @@ void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChain
 
 // @f4 0x14061dc00  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESTopic_AddTail {
+// The global heap and its singleton state (2 = initialised).
+extern char MemoryManager_Instance_cbuffer[];
+extern int MemoryManager_Instance_uiinitFence;
+void MemoryManager_UpdateInitState(void* heap, int* state);
+void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
+
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESTopic_ptr {
     explicit BSSimpleList_TESTopic_ptr(void* const& value)
@@ -2674,7 +2354,11 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESTopic_ptr), 0, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESTopic_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESTopic_ptr(item) : NULL;
         return;
     }
@@ -2686,116 +2370,13 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
 template unsigned int BSTArray<TESTopicInfo*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x14061dd10  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage {
-class ArrayAllocator;
-
-void* BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    const size_t elementSize = 24;
-    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESTopic_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14061dd60  bscore/BSTObjectArena.h:554
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Begin
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Begin() const;
 
 // @f4 0x14061ddd0  bscore/BSTObjectArena.h:367
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear {
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page {
-    void* cBuffer[32];
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pNext;
-};
-
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32 {
-    uint64_t pScrapHeap;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pHead;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page** ppTail;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pCurr;
-    BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pAvail;
-    void** pCurrAddPos;
-    void** pCurrHeadPos;
-    uint32_t Size;
-};
-
-void BSTObjectArenaScrapAlloc_Deallocate(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block);
-
-inline void DiscardBlock(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block, BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* next, bool release)
-{
-    if (block == list->pCurr) {
-        list->pCurrAddPos = 0;
-        list->pCurrHeadPos = 0;
-        list->ppTail = &list->pHead;
-        list->pCurr = 0;
-    } else {
-        list->pCurrHeadPos = reinterpret_cast<void**>(next);
-    }
-    if (release) {
-        BSTObjectArenaScrapAlloc_Deallocate(list, block);
-    } else {
-        block->pNext = list->pAvail;
-        list->pAvail = list->pHead;
-    }
-    list->pHead = next;
-}
-
-// Releases the chained blocks of a list, optionally freeing them.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear(BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* list, bool abFreeMemory)
-{
-    if (list->Size != 0) {
-        do {
-            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* block = list->pHead;
-            list->pCurrHeadPos += 1;
-            if (list->pCurrHeadPos >= block->cBuffer + 32)
-                DiscardBlock(list, block, block->pNext, abFreeMemory);
-            --list->Size;
-        } while (list->Size != 0);
-    }
-    if (list->pHead != 0) {
-        do {
-            DiscardBlock(list, list->pHead, list->pHead->pNext, abFreeMemory);
-        } while (list->pHead != 0);
-    }
-    list->pCurr = 0;
-    list->pCurrAddPos = 0;
-    list->pCurrHeadPos = 0;
-    list->ppTail = &list->pHead;
-    if (abFreeMemory) {
-        while (list->pAvail != 0) {
-            BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32_Page* pnext = list->pAvail->pNext;
-            BSTObjectArenaScrapAlloc_Deallocate(list, list->pAvail);
-            list->pAvail = pnext;
-        }
-    }
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Clear
+template void BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Clear(bool);
 
 // @f4 0x14061df20  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_ClearFront {
@@ -2859,11 +2440,19 @@ void BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena
 
 // @f4 0x14061dfd0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESTopic_78_Create {
+extern unsigned char MemoryManager_Instance_cbuffer[];
+extern uint32_t MemoryManager_Instance_uiinitFence;
+
 void TESTopic_ctor(void*, int);
+void* MemoryManager_Allocate(void*, int, int, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteFormFactory_TESTopic_78_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(120, 0, false);
+    if (MemoryManager_Instance_uiinitFence != 2) {
+        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+    }
+    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 120, 0, 0);
     if (result != 0) {
         TESTopic_ctor(result, DT_PLAYERDIALOGUE);
     }
@@ -2871,94 +2460,18 @@ void ConcreteFormFactory_TESTopic_78_Create()
 }   // namespace ns_ConcreteFormFactory_TESTopic_78_Create
 
 // @f4 0x14061e020  bscore/BSTScatterTable.h:1666
-
+class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_TESTopic_uint(void*, void* apBlock)
-{
-    MemoryManager::Instance().Deallocate(apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14061e0c0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_TESTopic_2 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
-    uint64_t Key;          // 00
-    uint64_t value;        // 08
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline BSTScatterTableEntry_TESTopic_ptr_unsigned_int* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetAt_TESTopic_2(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable, uint32_t aHashValue, const uint64_t* aKey)
-{
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* presult = NULL;
-    if (apTable) {
-        BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = SlotFor(table, apTable, aHashValue);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *aKey) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_TESTopic_2
+template const BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry* BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, TESTopic* const&) const;
 
 // @f4 0x14061e120  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_TESTopic_uint {
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_TESTopic_uint(uint8_t* self, const uint64_t* aKey, uint32_t* aValue) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *aKey;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *aValue = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESTopic_uint
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::GetAtImpl(TESTopic* const&, unsigned int&) const;
 
 // @f4 0x14061e1c0  shared/tesforms/character/TESTopic.h:445
 namespace ns_TESTopic_GetFormEditorIDLength {
@@ -2972,9 +2485,9 @@ struct TESTopic
 
 int BSFixedString_QLength(void*);
 
-void TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
+unsigned int TESTopic_GetFormEditorIDLength(TESTopic* apArg1)
 {
-    BSFixedString_QLength(&apArg1->cFormEditorID);
+    return BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 }   // namespace ns_TESTopic_GetFormEditorIDLength
 
@@ -3037,63 +2550,10 @@ void* BSSimpleList_TESTopic_GetItem(void* self) { return self; }
 }   // namespace ns_BSSimpleList_TESTopic_GetItem
 
 // @f4 0x14061e220  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_uint {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int {
-    uint64_t Key;          // 00
-    uint64_t value;        // 08
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry_TESTopic_ptr_unsigned_int* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(BSTScatterTableKernel* table, BSTScatterTableEntry_TESTopic_ptr_unsigned_int* apTable)
-{
-    BSTScatterTableEntry_TESTopic_ptr_unsigned_int* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESTopic_uint
+template BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry* BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*);
 
 // @f4 0x14061e2b0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESTopic_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_TESTopic_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESTopic_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<TESTopic*>::Hash(TESTopic* const&) const;
 
 // @f4 0x14061e340  bscore/BSTArray.inl:745
 template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Insert(unsigned int, DialogueResponse* const&);
@@ -3111,11 +2571,11 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x8);
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, allocSize, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
@@ -3124,7 +2584,6 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
         return;
     }
     *reinterpret_cast<uint64_t*>(value6) = apResponse;
-    return;
 }
 }   // namespace ns_DialogueItem_InsertResponse
 
@@ -3132,43 +2591,16 @@ void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
 
 // @f4 0x14061e4d0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_uint {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESTopic_uint()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_uint
+template void BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::NoOpFunctor(TESTopic* const&, const unsigned int&);
 
 // @f4 0x14061e4e0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene
+template void BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableKernel::NoOpFunctor(const TESTopic* const&, BGSScene* const&);
 
 // @f4 0x14061e4f0  bscore/BSTObjectArena.h:66
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd {
-// An object with an embedded member at offset 0x100.
-struct Object {
-    uint8_t unk000[0x100];
-    uint8_t unk100[8];
-
-    void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd();
-};
-
-// Returns the address of the embedded member at 0x100.
-void* Object::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd()
-{
-    return unk100;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEnd
+template const char* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::PageEnd(const BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14061e500  bscore/BSTObjectArena.h:68
-void* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_PageEndT(void* apPage)
-{
-    return (void*)((uintptr_t)apPage + 0x100);
-}
+template TESTopicInfo* const* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::PageEndT(const BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Page*);
 
 // @f4 0x14061e510  shared/tesforms/character/TESTopic.h:230
 namespace ns_TESTopic_QDoAllBeforeRepeating {
@@ -3252,19 +2684,7 @@ bool TESTopicInfo::TESTopicInfo_QDoAllBeforeRepeating() const
 }   // namespace ns_TESTopicInfo_QDoAllBeforeRepeating
 
 // @f4 0x14061e530  bscore/BSTObjectArena.h:157
-class NiAVObject {
-public:
-    bool BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty();
-
-    void* pScrapHeap;
-    uint8_t pad8[0x30];
-    uint32_t Size;
-};
-
-bool NiAVObject::BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QEmpty()
-{
-    return Size == 0;
-}
+template bool BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::QEmpty() const;
 
 // @f4 0x14061e540  shared/tesforms/character/TESTopic.cpp:204
 namespace ns_TESTopic_InfoTree_QFirstChild {
@@ -3354,14 +2774,10 @@ bool TESTopicInfo::TESTopicInfo_QHasTimeUntilReset() const
 }   // namespace ns_TESTopicInfo_QHasTimeUntilReset
 
 // @f4 0x14061e5a0  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QKey {
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QKey(void* self) { return self; }
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QKey
+template TESTopic* const& BSTScatterTableDefaultKVStorage<TESTopic*, unsigned int>::QKey() const;
 
 // @f4 0x14061e5b0  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESTopic(void* self) { return self; }
+template TESTopic* const& BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14061e5c0  shared/tesforms/character/TESTopic.cpp:123
 namespace ns_TESTopic_InfoTree_Node_QLeft {
@@ -3431,148 +2847,30 @@ unsigned short GetEntryFirstValue(const TESTopic_InfoTree* entries, unsigned sho
 }   // namespace ns_TESTopic_InfoTree_QSibling
 
 // @f4 0x14061e610  bscore/BSTObjectArena.h:154
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize {
-struct BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32
-{
-    uint8_t unk00[0x38];
-    uint32_t Size; // 0x38
-};
-
-// Returns the 32-bit field at offset 0x38.
-uint32_t BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize(const BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32* object)
-{
-    return object->Size;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_QSize
+template unsigned int BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::QSize() const;
 
 // @f4 0x14061e620  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESTopic_uint {
-extern void* BSTScatterTableKernel_deadbeef_TESTopic_uint;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437178f4.
-void* BSTScatterTableKernel_QTerminatorAddr_TESTopic_uint()
-{
-    return &BSTScatterTableKernel_deadbeef_TESTopic_uint;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESTopic_uint
+template BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry* BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14061e630  bscore/BSTScatterTable.h:163
-extern void* BSTScatterTableKernel_deadbeef_TESTopic_BGSScene;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x1437178f0.
-void* BSTScatterTableKernel_QTerminatorAddr_BGSScene()
-{
-    return &BSTScatterTableKernel_deadbeef_TESTopic_BGSScene;
-}
+template BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableEntry* BSTDefaultScatterTable<TESTopic const*, BGSScene*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14061e640  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESTopic_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<TESTopic*, unsigned int>::QValue() const;
 
 // @f4 0x14061e650  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_TESTopic_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint
+template const unsigned int& BSTScatterTableEntry<TESTopic*, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14061e660  bscore/BSRandom.h:66
-void BSRandom_UnsignedInt_uint_2();
+void BSRandom_UnsignedInt_uint_2(unsigned int, unsigned int);
 
-void RandomUnsignedInt(void)
+void RandomUnsignedInt(unsigned int aiMin, unsigned int aiMax)
 {
-    BSRandom_UnsignedInt_uint_2();
-    return;
+    BSRandom_UnsignedInt_uint_2(aiMin, aiMax);
 }
 
 // @f4 0x14061e670  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TESTopic_uint {
-// src: modding community
-// src: reasoned
-// src: reasoned
-// src: reasoned
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-// src: reasoned
-
-// src: modding community
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_TESTopic_uint();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_TESTopic_uint() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager::Instance().Allocate(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager::Instance().Deallocate(poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TESTopic_uint
+template void BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::Rehash();
 
 // @f4 0x14061e780  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_TESTopic_Remove {
@@ -3639,45 +2937,10 @@ void BSSimpleList_TESTopic_Remove(BSSimpleList_TESTopic_ptr* list, void** itemPo
 }   // namespace ns_BSSimpleList_TESTopic_Remove
 
 // @f4 0x14061e8b0  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_TESTopic_uint {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_TESTopic_uint(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_TESTopic_uint
+template bool BSTHashMap<TESTopic*, unsigned int>::MapBase::Remove(TESTopic* const&);
 
 // @f4 0x14061e900  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage {
-uintptr_t BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_TESTopic_BSTScatterTableDefaultKVStorage
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::Remove(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, TESTopic* const&);
 
 // @f4 0x14061e920  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_TESTopic_RemoveAll {
@@ -3712,6 +2975,10 @@ void BSSimpleList_TESTopic_RemoveAll(BSSimpleList_TESTopic_ptr* list, NodeCallba
 // @f4 0x14061e9b0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESTopic_RemoveHead {
 extern "C" void BSSimpleList_TESTopic_dtor(void* self);
+extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
+extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
+extern "C" uint32_t MemoryManager_Instance_uiinitFence;
+extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* next;
@@ -3735,7 +3002,10 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self
             return;
         }
         BSSimpleList_TESTopic_dtor(pkNext);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
         return;
     }
     self->m_item = nullptr;
@@ -3743,178 +3013,30 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self
 }   // namespace ns_BSSimpleList_TESTopic_RemoveHead
 
 // @f4 0x14061ea30  bscore/BSTObjectArena.h:105
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage {
-void BSTObjectArenaScrapAlloc_Deallocate(NodeQueue* queue, QueueNode* node);
-
-// Removes the head node; frees it, or keeps it on the free list for reuse.
-void BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage(NodeQueue* queue, bool abFreeMemory)
-{
-	QueueNode* node = queue->head;
-	QueueNode* next = node->next;
-	if (node == queue->tail)
-	{
-		queue->tailLink = &queue->head;
-		queue->pCurrAddPos = NULL;
-		queue->cursor = NULL;
-		queue->tail = NULL;
-	}
-	else
-	{
-		queue->cursor = next;
-	}
-	if (abFreeMemory)
-	{
-		BSTObjectArenaScrapAlloc_Deallocate(queue, node);
-		queue->head = next;
-	}
-	else
-	{
-		node->next = queue->freeList;
-		QueueNode* reused = queue->head;
-		queue->head = next;
-		queue->freeList = reused;
-	}
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_RemoveHeadPage
+template void BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::RemoveHeadPage(bool);
 
 // @f4 0x14061eab0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_uint {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_TESTopic_uint(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_TESTopic_ptr_unsigned_int_ConditionalRemoveAt_AlwaysMatchFunctor(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_TESTopic_uint
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::RemoveImpl(TESTopic* const&);
 
 // @f4 0x14061eb00  bscore/BSTObjectArena.h:72
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve {
-void* BSTObjectArenaScrapAlloc_Allocate(BlockPool* pool, size_t size);
-
-void** BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve(BlockPool* pool)
-{
-    if (!pool->current || pool->cursor == pool->current->items + 32) {
-        PoolBlock* block = pool->freeList;
-        if (block) {
-            pool->freeList = block->next;
-        } else {
-            block = (PoolBlock*)BSTObjectArenaScrapAlloc_Allocate(pool, sizeof(PoolBlock));
-        }
-        if (block) {
-            block->next = 0;
-            *pool->tailLink = block;
-            pool->tailLink = &block->next;
-        }
-        pool->current = block;
-        pool->cursor = block->items;
-        if (!pool->first) {
-            pool->first = block;
-        }
-    }
-    void** slot = pool->cursor;
-    ++pool->count;
-    pool->cursor = slot + 1;
-    return slot;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_Reserve
+template void* BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Reserve();
 
 // @f4 0x14061ebb0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESTopic_uint(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESTopic_uint(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESTopic_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableKernel::SetAt(BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*, unsigned int, BSTDefaultScatterTable<TESTopic*, unsigned int>::TableEntry*);
 
 // @f4 0x14061ed00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESTopic_uint(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESTopic_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_TESTopic_uint(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESTopic_uint_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<TESTopic*, unsigned int>::TableBase::SetAtImpl(TESTopic* const&, const unsigned int&);
 
 // @f4 0x14061ee60  bscore/BSTObjectArena.h:555
-namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin {
-inline Cursor EmptyCursor(Container* container)
-{
-    char* begin = container->pCurrAddPos;
-    if (container->field_18 != 0) {
-        char* limit = container->field_18 + 0x100;
-        if (begin >= limit) {
-            char* target = *reinterpret_cast<char**>(limit);
-            if (target != 0) {
-                begin = target;
-            }
-        }
-    }
-    return Cursor(begin, 0);
-}
-
-inline Cursor FilledCursor(Container* container)
-{
-    void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
-}
-
-// Builds a cursor from the container's two position fields and stores it in the result.
-Cursor* BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin(Container* container, Cursor* result)
-{
-    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
-    return result;
-}
-}   // namespace ns_BSTObjectArena_TESTopicInfo_BSTObjectArenaScrapAlloc_32_begin
+template BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::Iterator BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32>::begin() const;
 
 // @f4 0x1429d83f0  shared/tesforms/character/TESTopic.cpp:238
 namespace ns_init_TESTopic_AllTopicInSceneMap {
 extern uint8_t atexit_TESTopic_AllTopicInSceneMap;
 void* atexit_atonexit(void*);
 
-void* init_TESTopic_AllTopicInSceneMap(void) {
-    return atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
+void init_TESTopic_AllTopicInSceneMap(void) {
+    atexit_atonexit(&atexit_TESTopic_AllTopicInSceneMap);
 }
 }   // namespace ns_init_TESTopic_AllTopicInSceneMap
 
@@ -3925,7 +3047,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TES
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3934,7 +3056,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTop
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopic
 
@@ -3943,8 +3065,8 @@ namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManag
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic
 
@@ -3953,8 +3075,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic
 
@@ -3963,8 +3085,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic
 
@@ -3973,8 +3095,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTop
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic
 
@@ -3983,8 +3105,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic
 
@@ -3993,8 +3115,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic
 
@@ -4033,8 +3155,8 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_TESTopic()
 extern uint8_t atexit_OldFileFormIDMap;
 void* atexit_atonexit(void*);
 
-void* init_OldFileFormIDMap(void) {
-    return atexit_atonexit(&atexit_OldFileFormIDMap);
+void init_OldFileFormIDMap(void) {
+    atexit_atonexit(&atexit_OldFileFormIDMap);
 }
 
 // @f4 0x1429d8550  shared/tesforms/character/TESTopic.cpp:68
@@ -4066,10 +3188,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic {
 extern float fHk2BSScaleSC_TESTopic;
 extern float fBS2HkScaleSC_TESTopic;
 
-float init_bhkConvert_fBS2HkScaleSC_TESTopic()
+void init_bhkConvert_fBS2HkScaleSC_TESTopic()
 {
     fBS2HkScaleSC_TESTopic = 1.0f / fHk2BSScaleSC_TESTopic;
-    return 1.0f / fHk2BSScaleSC_TESTopic;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_TESTopic
 
@@ -4122,13 +3243,13 @@ void atexit_sDefaultPlayerAddressDisplayMiss();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMiss; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMiss() {
+void RegisterSDefaultPlayerAddressDisplayMiss() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMiss);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMiss
 
@@ -4148,13 +3269,13 @@ void atexit_sDefaultPlayerAddressDisplayMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressDisplayMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressDisplayMr() {
+void RegisterSDefaultPlayerAddressDisplayMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressDisplayMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressDisplayMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressDisplayMr
 
@@ -4179,14 +3300,14 @@ void SettingT_GameSettingCollection_InitCollection();
 void atexit_sDefaultPlayerAddressFileMiss();
 int atexit_atonexit(void (*a_function)());
 
-int init_sDefaultPlayerAddressFileMiss()
+void init_sDefaultPlayerAddressFileMiss()
 {
     unsigned int saved = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMiss);
     etMemContextS = saved;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMiss);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMiss
 
@@ -4206,13 +3327,13 @@ void atexit_sDefaultPlayerAddressFileMr();
 int atexit_atonexit(void (*callback)());
 
 // src: string sDefaultPlayerAddressFileMr; registers the game setting and its exit handler.
-int RegisterSDefaultPlayerAddressFileMr() {
+void RegisterSDefaultPlayerAddressFileMr() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(sDefaultPlayerAddressFileMr);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
+    atexit_atonexit(atexit_sDefaultPlayerAddressFileMr);
 }
 }   // namespace ns_init_sDefaultPlayerAddressFileMr
 
@@ -4262,7 +3383,7 @@ void init_bhkConvert_vHk2BSScaleSC_TESTopic()
 
 // @f4 0x142b6f960
 namespace ns_atexit_TESTopic_AllTopicInSceneMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'TESTopic::AllTopicInSceneMap'
 
 extern char TESTopic_AllTopicInSceneMap_at_8;
 void BSTScatterTableBase_dtor_TESTopic_BGSScene(void *object);
@@ -4273,7 +3394,7 @@ void atexit_TESTopic_AllTopicInSceneMap() { BSTScatterTableBase_dtor_TESTopic_BG
 // @f4 0x142b6f970
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -4288,7 +3409,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142b6f9d0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic()
 {
@@ -4297,7 +3418,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_TESTopic()
 
 // @f4 0x142b6f9e0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BGSTerrainVisibilityData *,BSResource::EntryDBTr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTopic()
 {
@@ -4306,7 +3427,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_TESTo
 
 // @f4 0x142b6f9f0
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic()
 {
@@ -4315,7 +3436,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_TESTopic()
 
 // @f4 0x142b6fa00
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSTSmartPointer<BSPrecomputedVisibility::CellVis...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic()
 {
@@ -4324,7 +3445,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_TESTopic()
 
 // @f4 0x142b6fa10
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic()
 {
@@ -4333,7 +3454,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_TESTopic()
 
 // @f4 0x142b6fa20
 namespace ns_atexit_OldFileFormIDMap {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'OldFileFormIDMap'
 
 extern char OldFileFormIDMap_at_8;
 void BSTScatterTableBase_dtor_TESTopic_uint(void *object);
@@ -4343,14 +3464,22 @@ void atexit_OldFileFormIDMap() { BSTScatterTableBase_dtor_TESTopic_uint(&OldFile
 
 // @f4 0x142b6fa70
 namespace ns_atexit_cResult {
+extern int MemoryManager_Instance_uiinitFence;
+extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* cResult;
+void MemoryManager_Deallocate(void*, void*, int);
+void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_cResult()
 {
     void* rbx = cResult;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        if (MemoryManager_Instance_uiinitFence != 2)
+        {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
         cResult = 0;
     }
 }
@@ -4358,6 +3487,11 @@ void atexit_cResult()
 
 // @f4 0x142b6fad0
 namespace ns_atexit_cSoundFile {
+void MemoryManager_UpdateInitState(void* pool, int* initState);
+void MemoryManager_Deallocate(void* pool, void* block, int flags);
+
+extern int MemoryManager_Instance_uiinitFence;
+extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* cSoundFile;
 
 // Returns the global block to the memory pool and clears the pointer.
@@ -4365,7 +3499,10 @@ void atexit_cSoundFile()
 {
     void* block = cSoundFile;
     if (block) {
-        MemoryManager::Instance().Deallocate(block, false);
+        if (MemoryManager_Instance_uiinitFence != 2) {
+            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        }
+        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
         cSoundFile = 0;
     }
 }

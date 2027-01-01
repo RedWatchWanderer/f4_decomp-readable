@@ -112,9 +112,9 @@ bool BSPathingLOSGrid::SetLocationSeen(const BSPathingLocation& arLocation, bool
         spmesh->GetGridIndicesForTriangle(arLocation.GetTriangleIndex(), gridCells);
         const unsigned int gridSize = LOSGridCells.GetSize();
         for (unsigned int index = 0, count = gridCells.GetSize(); index < count; ++index) {
-            const unsigned int cellIndex = gridCells[index];
-            if (cellIndex < gridSize) {
-                if (LOSGridCells[cellIndex]->SetLocationSeen(arLocation, abSeen))
+            const unsigned int iindex = gridCells[index];
+            if (iindex < gridSize) {
+                if (LOSGridCells[iindex]->SetLocationSeen(arLocation, abSeen))
                     changed = true;
             }
         }

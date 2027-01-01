@@ -88,8 +88,7 @@ void Umbra_QueryExt_buildPlaneShadowCuller(void* a1, void* buffer, void* a3, voi
 {
     size_t av = !buffer ? 0 : (((size_t)buffer + 15) & ~(size_t)15);
     void* p = (void*)av;
-    Umbra_ImpShadowCuller_ctor::Obj* culler;
-    culler = new (p) Umbra_ImpShadowCuller_ctor::Obj();
+    Umbra_ImpShadowCuller_ctor::Obj* culler = new (p) Umbra_ImpShadowCuller_ctor::Obj();
     Umbra_QueryExt_buildMaskShadowCuller_helper(a1, culler, 0, a3, a4, 0, 0, p5, p6, p7, p8);
 }
 }   // namespace ns_Umbra_QueryExt_buildPlaneShadowCuller
@@ -1412,7 +1411,6 @@ typedef intptr_t IntPtr;
 namespace Umbra { struct QueryContext; }
 void Umbra_QueryContext_dtor(Umbra::QueryContext* context);
 namespace Umbra {
-
 struct QueryState {};
 
 class Vector3 {
@@ -1459,7 +1457,6 @@ public:
     ~PathFinder();
     void find(ImpPath& path, const Vector3& from, const Vector3& to, float maxDist);
 };
-
 }
 
 // src: PC_PDB_2019 0x1428b5800
@@ -1467,7 +1464,7 @@ S32 Umbra_QueryExt_queryShortestPath(void* ext, U32 flags, Umbra::Path* path, co
 {
     Umbra::QueryState* state;
     if (!ext)
-        state = (Umbra::QueryState*)0;
+        state = nullptr;
     else
         state = (Umbra::QueryState*)(((IntPtr)ext + 7) & ~(IntPtr)7);
     Umbra::QueryContext ctx(state, flags);
@@ -1475,7 +1472,7 @@ S32 Umbra_QueryExt_queryShortestPath(void* ext, U32 flags, Umbra::Path* path, co
         return ::Umbra::Query_ErrorCode::ERROR_NO_TOME;
     Umbra::Path* p;
     if (!path)
-        p = (Umbra::Path*)0;
+        p = nullptr;
     else
         p = (Umbra::Path*)(((IntPtr)path + 7) & ~(IntPtr)7);
     p->m_status = 0;

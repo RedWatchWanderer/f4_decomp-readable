@@ -650,27 +650,25 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     uint64_t v1;
     float v2;
     uint64_t v3;
-    uint64_t t0;
     float t1;
     uint64_t t2;
-    uint64_t t3;
     float t4;
     uint64_t t5;
-    if ((*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh != (uint64_t)0)) {
-        if ((*(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x488) > 0)) {
-            if (((*(uint32_t*)(arActor + 0x130) & 0x1c000) == 0)) {
-                if ((*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x4b5) == (uint8_t)0x0)) {
-                    *(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = (*(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) - afDelta);
-                    if (!(0.0f < *(float*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454))) {
-                        *(uint32_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = 0;
+    if (*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh != (uint64_t)0) {
+        if (*(uint32_t*)((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x488) > 0) {
+            if ((*(uint32_t*)(arActor + 0x130) & 0x1c000) == 0) {
+                if (*((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x4b5) == (uint8_t)0x0) {
+                    *(float*)((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = (*(float*)((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) - afDelta);
+                    if (!(0.0f < *(float*)((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454))) {
+                        *(uint32_t*)((uint8_t*)*(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh + 0x454) = 0;
                         AIProcess_EndDeferredKill(self, false, arActor);
                     }
                 }
             }
         }
     }
-    t0 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
-    if ((t0 != (uint64_t)0)) {
+    uint64_t t0 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
+    if (t0 != (uint64_t)0) {
         t1 = ((MiddleHighProcessData*)t0)->fKillMoveTimer;
         if (!(t1 <= 0.0f)) {
             ((MiddleHighProcessData*)t0)->fKillMoveTimer = (t1 - afDelta);
@@ -687,8 +685,8 @@ void AIProcess_UpdateTimers(uint8_t* self, uint8_t* arActor, float afDelta)
     } else {
         v1 = (uint64_t)0;
     }
-    t3 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
-    if ((t3 != (uint64_t)0)) {
+    uint64_t t3 = *(uint64_t *)&((fields::AIProcess *)self)->pMiddleHigh;
+    if (t3 != (uint64_t)0) {
         t4 = ((MiddleHighProcessData*)t3)->fStaggerTimer;
         if (!(t4 <= 0.0f)) {
             ((MiddleHighProcessData*)t3)->fStaggerTimer = (t4 - afDelta);

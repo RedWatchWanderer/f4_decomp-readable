@@ -106,11 +106,11 @@ float __thiscall CollisionGeometry::NiSphereTriIntersector_Pseudodistance(const 
     Vector3 offsetPoint(storedPos.x + scaledMotion.x, storedPos.y + scaledMotion.y, storedPos.z + scaledMotion.z);
     FloatMatrix3 adjustedBasis = m_kTri;
     Vector3 scaledTranslation(kV1->x * fTime, kV1->y * fTime, kV1->z * fTime);
-    adjustedBasis.m_kOrigin_x = adjustedBasis.m_kOrigin_x + scaledTranslation.x;
+    adjustedBasis.m_kOrigin_x += scaledTranslation.x;
     adjustedBasis.m_kOrigin_y = scaledTranslation.y + adjustedBasis.m_kOrigin_y;
     adjustedBasis.m_kOrigin_z = scaledTranslation.z + adjustedBasis.m_kOrigin_z;
-    return (float)(NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &m_fParameter0, &m_fParameter1) * m_fInvRadiusSqr -
-                   1.0f);
+    return NiSqrDistance_Compute_NiPoint3_NiTrigon(&offsetPoint, &adjustedBasis, &m_fParameter0, &m_fParameter1) * m_fInvRadiusSqr -
+                   1.0f;
 }
 
 // @f4 0x141c029e0  gamebryo/corelibs/nicollision/NiSphereTriIntersector.cpp:52

@@ -236,7 +236,7 @@ void MenuTopicManager_dtor(MenuTopicManager* apThis)
 	if (u202)
 	{
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
-	if (!(unsigned int)decRef)
+	if (!decRef)
 	{
 	MemoryManager::Instance().Deallocate((void*)u202, false);
 	}
@@ -383,12 +383,11 @@ int MenuTopicManager_ProcessEvent_MenuOpenCloseEvent(MenuTopicManager* manager, 
 {
     MenuTopicTarget* pspeaker = nullptr;
     MenuTopicTarget* temp = nullptr;
-    bool isTarget;
 
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&manager->hSpeaker_iBits, &temp);
     if (temp != nullptr && temp->unk1a == 0x41)
         pspeaker = temp;
-    isTarget = pspeaker != nullptr;
+    bool isTarget = pspeaker != nullptr;
     if (temp != nullptr)
     {
         MenuTopicRefCounted* ref = &temp->ref;
@@ -820,34 +819,34 @@ unsigned char MenuTopicManager_IsCraftingMenuOpen()
 	unsigned __int64 v0 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 workshopMenu = InterfaceStrings_QWorkshopMenu();
 	unsigned char bSFixedString = UI_GetMenuOpen_BSFixedString(v0, workshopMenu);
-	if (!(unsigned char)bSFixedString)
+	if (!bSFixedString)
 	{
 	unsigned __int64 v1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 cookingMenu = InterfaceStrings_QCookingMenu();
 	unsigned char bSFixedString2 = UI_GetMenuOpen_BSFixedString(v1, cookingMenu);
-	if (!(unsigned char)bSFixedString2)
+	if (!bSFixedString2)
 	{
 	unsigned __int64 v2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 craftingMenu = InterfaceStrings_QCraftingMenu();
 	unsigned char bSFixedString3 = UI_GetMenuOpen_BSFixedString(v2, craftingMenu);
-	if (!(unsigned char)bSFixedString3)
+	if (!bSFixedString3)
 	{
 	unsigned __int64 v3 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 examineMenu = InterfaceStrings_QExamineMenu();
 	unsigned char bSFixedString4 = UI_GetMenuOpen_BSFixedString(v3, examineMenu);
-	if (!(unsigned char)bSFixedString4)
+	if (!bSFixedString4)
 	{
 	unsigned __int64 v4 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 powerArmorModMenu = InterfaceStrings_QPowerArmorModMenu();
 	unsigned char bSFixedString5 = UI_GetMenuOpen_BSFixedString(v4, powerArmorModMenu);
-	if (!(unsigned char)bSFixedString5)
+	if (!bSFixedString5)
 	{
 	unsigned __int64 v5 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 	unsigned __int64 caravanMenu = InterfaceStrings_QWorkshop_CaravanMenu();
 	unsigned char bSFixedString6 = UI_GetMenuOpen_BSFixedString(v5, caravanMenu);
-	if (!(unsigned char)bSFixedString6)
+	if (!bSFixedString6)
 	{
-	return (unsigned char)bSFixedString6;
+	return bSFixedString6;
 	}
 	}
 	}
@@ -894,8 +893,7 @@ extern float appTimer_fDelta;
 
 void MenuTopicManager::UpdateOutofDialogueMenuTimer()
 {
-	float v0 = fNotInMenuTimer - appTimer_fDelta;
-	fNotInMenuTimer = v0;
+	fNotInMenuTimer = fNotInMenuTimer - appTimer_fDelta;
 }
 
 // @f4 0x140ca30f0  game/dialogue/MenuTopic.cpp:336
@@ -943,13 +941,11 @@ void MenuTopicManager_SetLastSpeaker(MenuTopicManager* self, char* apActor)
 {
     uint64_t out1;
     if (apActor != 0) {
-        char* result2 = TESObjectREFR_GetHandle(apActor, &out1);
-        uint32_t value3 = *reinterpret_cast<uint32_t*>(result2);
+        uint32_t value3 = *reinterpret_cast<uint32_t*>(TESObjectREFR_GetHandle(apActor, &out1));
         self->hLastSpeaker.iBits = value3;
         return;
     }
-    uint32_t value1 = BSUntypedPointerHandle_21_5_hNull;
-    self->hLastSpeaker.iBits = value1;
+    self->hLastSpeaker.iBits = BSUntypedPointerHandle_21_5_hNull;
 }
 }   // namespace ns_MenuTopicManager_SetLastSpeaker
 
@@ -1336,16 +1332,15 @@ uint32_t BSInputEnableLayer_DecRef(BSInputEnableLayer*);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 {
-    BSInputEnableLayer* value1 = self->pInputLayer.pPtr;
-    if (value1 != 0) {
+    BSInputEnableLayer* oldInputLayer = self->pInputLayer.pPtr;
+    if (oldInputLayer != 0) {
         self->pInputLayer.pPtr = nullptr;
-        uint32_t result2 = BSInputEnableLayer_DecRef(value1);
+        uint32_t result2 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result2 == 0) {
-            int value3 = MemoryManager_Instance_uiinitFence;
-            if (value3 != 2) {
+            if (MemoryManager_Instance_uiinitFence != 2) {
                 MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(value1), false);
+            MemoryManager_Instance_cbuffer.Deallocate(reinterpret_cast<char*>(oldInputLayer), false);
         }
         return;
     }
@@ -1353,7 +1348,7 @@ void MenuTopicManager_ResetInputLayer(MenuTopicManager* self)
 }   // namespace ns_MenuTopicManager_ResetInputLayer
 
 // @f4 0x140ca4810  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -1364,7 +1359,7 @@ struct Owner6 {
 };
 
 // MenuTopic_lambda_8d1841b5_operator_call: notify the optional object, then report success.
-int MenuTopic_lambda_8d1841b5_operator_call(void* self, Owner6* apAlias)
+int MenuTopic_lambda_8d1841b5_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -1884,7 +1879,7 @@ void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_M
 // @f4 0x142a9aa70  bscore/bstsingleton.h:138
 extern float Scaleform_Render_Matrix3x4_float_Identity[3][4];
 
-// src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
+// Original: dynamic initializer for 'Scaleform::Render::Matrix3x4<float>::Identity'. src: reasoned name (static initializer: zero a global 3x4 float matrix, then set its diagonal to 1)
 void InitIdentityMatrix()
 {
     for (int row = 0; row < 3; ++row)
@@ -2078,7 +2073,7 @@ void init_bhkConvert_vHk2BSScaleSC_MenuTopic()
 // @f4 0x142bd72a0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -2093,7 +2088,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bd7300
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSStaticTriShapeDB::CpuBuffer *,BSResource::Entr...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic()
 {
@@ -2102,7 +2097,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MenuTopic()
 
 // @f4 0x142bd7310
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSAnimationDBData *,BSResource::EntryDBTraits<BS...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic()
 {
@@ -2110,7 +2105,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic()
 }   // namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MenuTopic
 
 // @f4 0x142bd7320
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<BSShaderData *,BSResource::EntryDBTraits<BSMater...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 {
@@ -2118,7 +2113,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSShaderData_MenuTopic()
 
 // @f4 0x142bd7330
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<LipSynchAnim *,BSResource::EntryDBTraits<LipSync...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic()
 {
@@ -2127,7 +2122,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MenuTopic()
 
 // @f4 0x142bd7340
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiNode>,BSResource::EntryDBTraits<BSMo...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic()
 {
@@ -2136,7 +2131,7 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiNode_MenuTopic()
 
 // @f4 0x142bd7350
 namespace ns_atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuTopic {
-// Same code as 0x140043a30 (matched). Original name unknown.
+// Same code as 0x140043a30 (matched). Original: dynamic atexit destructor for 'BSResource::StreamerTraits<BSResource::RHandleType<BSResource::Entry<NiPointer<NiTexture>,BSResource::EntryDBTraits<B...'
 
 void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_NiTexture_MenuTopic()
 {

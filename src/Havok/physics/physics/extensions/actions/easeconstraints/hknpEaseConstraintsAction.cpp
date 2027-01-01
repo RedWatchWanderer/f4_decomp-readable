@@ -22,17 +22,17 @@ struct hknpEaseConstraintsAction {
     float m_duration;      // 28
     float m_timePassed;     // 2c
     char m_constraintIds_m_data[8];     // 30
-    void* loosenConstraints(void* source);
+    void loosenConstraints(void* source);
 };
 
 void* hknpEaseConstraintsAction_loosenConstraints_hkArray(void* source, void* data);
 
 // src: reasoned; resets scale to -1 and offset to 0, then fills the +0x30 data from the source.
-void*hknpEaseConstraintsAction::loosenConstraints(void* world)
+void hknpEaseConstraintsAction::loosenConstraints(void* world)
 {
     m_duration = -1.0f;
     m_timePassed = 0.0f;
-    return hknpEaseConstraintsAction_loosenConstraints_hkArray(world, m_constraintIds_m_data);
+    hknpEaseConstraintsAction_loosenConstraints_hkArray(world, m_constraintIds_m_data);
 }
 }   // namespace ns_hknpEaseConstraintsAction_loosenConstraints
 
@@ -377,11 +377,11 @@ void* hknpEaseConstraintsAction_dtor(hknpEaseConstraintsAction* apArg1)
     }
     apArg1->m_constraintIds_m_data = 0;
     (&apArg1->m_constraintIds_m_capacityAndFlags)[0] = 0x80000000;
-    int value3 = apArg1->m_bodyIds_m_capacityAndFlags;
+    int bodyIdsCapacityAndFlags = apArg1->m_bodyIds_m_capacityAndFlags;
     apArg1->m_bodyIds_m_size = 0;
-    if (value3 >= 0)
+    if (bodyIdsCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (value3 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_bodyIds_m_data, (bodyIdsCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_bodyIds_m_data = 0;
     (&apArg1->m_bodyIds_m_capacityAndFlags)[0] = 0x80000000;

@@ -91,9 +91,8 @@ void DisableHeavyItemsFunc_FindEncumbrance(void*, uint32_t*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void DisableHeavyItemsFunc_SetContainerRef(DisableHeavyItemsFunc* self, layout::BSPointerHandle_TESObjectREFR* arContainerRef)
 {
-    uint32_t l38;
     uint32_t v1 = arContainerRef->iBits;
-    l38 = v1;
+    uint32_t l38 = v1;
     DisableHeavyItemsFunc_FindEncumbrance(self, &l38);
 }
 }   // namespace ns_DisableHeavyItemsFunc_SetContainerRef
@@ -133,20 +132,20 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
                                            bool abIsDestPlayer) const
 {
     float fDestCurrEncumbrance;
-    float fMaxEncumbrance;
+    float fDestMaxEncumbrance;
     if (abIsDestPlayer) {
         fDestCurrEncumbrance = fPlayerCurrEncumbrance;
-        fMaxEncumbrance = fPlayerMaxEncumbrance;
+        fDestMaxEncumbrance = fPlayerMaxEncumbrance;
     } else {
         fDestCurrEncumbrance = fContainerCurrEncumbrance;
-        fMaxEncumbrance = fContainerMaxEncumbrance;
+        fDestMaxEncumbrance = fContainerMaxEncumbrance;
     }
 
     const TESForm* pForm = (const TESForm*)arItem.pObject;
     float fobjWeight = TESWeightForm::GetFormWeight(pForm, arItem.GetInstanceData(auiStackID));
-    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fMaxEncumbrance;
+    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fDestMaxEncumbrance;
     if (bTooHeavy)
-        auiValidAmount = (unsigned int)((fMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
+        auiValidAmount = (unsigned int)((fDestMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
     else
         auiValidAmount = auiAmount;
     return bTooHeavy;
@@ -243,8 +242,8 @@ void ContainerMenuBase_dtor(__int64 obj)
         Interface3D_Renderer_Release(byName);
     }
     *(int *)&((fields::ContainerMenuBase *)obj)->hContainerRef_iBits = (unsigned int)BSUntypedPointerHandle_21_5_hNull;
-    __int64 value7 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    UIMessageQueue_AddMessage(value7, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    __int64 uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
     Rumble_AutoRumblePause_dtor(obj + 1044);
     if (*(__int64 *)&((fields::ContainerMenuBase *)obj)->PartialContainerUpdateList_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 1016);
@@ -387,15 +386,13 @@ extern uint64_t IMenu_ShouldHandleEvent(uint64_t, uint64_t);
 
 uint8_t ContainerMenuBase_ShouldHandleEvent(int64_t self,int64_t *apEvent)
 {
-  int64_t *rightStick;
-  int64_t *value2;
   char value3;
 
   if ((*(char *)(self + 0x41d) != '\0') || (*(char *)(self + 0x41c) != '\0')) {
     return 0;
   }
-  rightStick = (int64_t *)UserEvents_QRightStick();
-  value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
+  int64_t *rightStick = (int64_t *)UserEvents_QRightStick();
+  int64_t *value2 = (int64_t *)(uint64_t)(&((InputEvent *)apEvent)->QUserEvent());
   if ((*value2 == *rightStick) || (value3 = (char)(IMenu_ShouldHandleEvent((uint64_t)(self), (uint64_t)(apEvent))), value3 != '\0')) {
     return 1;
   }
@@ -519,15 +516,14 @@ void BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink(char*, char*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ContainerMenuBase_SetContainerRef(layout::ContainerMenuBase* self, layout::BSPointerHandle_TESObjectREFR* ahContainerRef)
 {
-    uint32_t value1 = ahContainerRef->iBits;
-    self->hContainerRef.iBits = value1;
+    uint32_t containerRefBits = ahContainerRef->iBits;
+    self->hContainerRef.iBits = containerRefBits;
     {
-        uint32_t out1 = value1;
+        uint32_t out1 = containerRefBits;
         DisableHeavyItemsFunc_FindEncumbrance((&self->DisableHeavyFunc), &out1);
     }
-    uint32_t value3 = self->hContainerRef.iBits;
     {
-        uint32_t out1 = value3;
+        uint32_t out1 = self->hContainerRef.iBits;
         InventoryUserUIInterface_SetInventoryRef((reinterpret_cast<char*>(&self->ContainerInv)), &out1);
     }
     BSTEventSource_InvInterfaceStateChangeEvent_RegisterSink((reinterpret_cast<char*>(&self->ContainerInv)), (reinterpret_cast<char*>(self) + 0xE0));
@@ -540,11 +536,8 @@ void BSGFxShaderFXTarget_SetToHUDColor(BSGFxShaderFXTarget*, bool);
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void ContainerMenuBase_SetContainerMenuMode(layout::ContainerMenuBase* self, uint32_t aeMode)
 {
-    uint32_t value1 = aeMode - 1;
     self->eMode = aeMode;
-    BSGFxShaderFXTarget* value2 = self->pContainerList_mc._Myptr;
-    bool value3 = value1 <= 1;
-    BSGFxShaderFXTarget_SetToHUDColor(value2, value3);
+    BSGFxShaderFXTarget_SetToHUDColor(self->pContainerList_mc._Myptr, (aeMode - 1) <= 1);
 }
 
 // @f4 0x140b0ba00  game/interface/menus/ContainerMenuBase.cpp:1030
@@ -648,7 +641,7 @@ extern "C" uint32_t ContainerMenuBase_ProcessEvent(void* self, void* arg)
 {
     void* result = InterfaceStrings_QExamineMenu();
     uint64_t value = *reinterpret_cast<uint64_t*>(result);
-    if (*reinterpret_cast<uint64_t*>(arg) == value && *reinterpret_cast<uint8_t*>(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
+    if (*reinterpret_cast<uint64_t*>(arg) == value && *(reinterpret_cast<uint8_t*>(arg) + 8) == 0) {
         uint8_t* obj = reinterpret_cast<uint8_t*>(self) - 0xE8;
         void** vtable = *reinterpret_cast<void***>(obj);
         typedef void (*Func)(void*, void*);
@@ -938,7 +931,7 @@ int ContainerMenuBase_lambda_6f7e1503_operator_call(Target** slot)
 }   // namespace ns_ContainerMenuBase_lambda_6f7e1503_operator_call
 
 // @f4 0x140b0c680  shared/tesforms/character/BGSBaseAlias.h:166
-struct Owner6 {
+struct BGSBaseAlias {
     virtual void Slot0() = 0;
     virtual void Slot1() = 0;
     virtual void Slot2() = 0;
@@ -949,7 +942,7 @@ struct Owner6 {
 };
 
 // ContainerMenuBase_lambda_de12c324_operator_call: notify the optional object, then report success.
-int ContainerMenuBase_lambda_de12c324_operator_call(void* self, Owner6* apAlias)
+int ContainerMenuBase_lambda_de12c324_operator_call(void* self, BGSBaseAlias* apAlias)
 {
     if (apAlias) apAlias->UpdateFromExternalAlias();
     return 1;
@@ -984,8 +977,8 @@ uint32_t ContainerMenuBase_lambda_617a4a14_operator_call(uint64_t self, uint64_t
     uint32_t result;
     const uint64_t pname1 = BGSInventoryItem_GetDisplayFullName_uint(apItem1, static_cast<uint32_t>(auiStackID1));
     const uint64_t pname2 = BGSInventoryItem_GetDisplayFullName_uint(apItem2, static_cast<uint32_t>(auiStackID2));
-    if (!(pname1 == 0)) {
-        if (!(pname2 == 0)) {
+    if (pname1 != 0) {
+        if (pname2 != 0) {
             result = static_cast<uint32_t>(strncmp(reinterpret_cast<const char*>(pname1), reinterpret_cast<const char*>(pname2), static_cast<size_t>(0x104)));
         } else {
             result = (static_cast<uint32_t>(pname2) | 0xffffffffu);
@@ -1041,7 +1034,7 @@ int ContainerMenuBase_lambda_0a5a10cb_operator_call(void* apArg1, void* apItem1,
         unsigned int count1 = pstack1->uiCount;
         if (count2 > count1)
         {
-            iretVal = iretVal + 1;
+            ++iretVal;
         }
         else
         {
@@ -1091,11 +1084,11 @@ namespace ns_ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl {
 // by descending value: 1 when the right side's value is greater, -1 when the left side's is,
 // and 0 when they are equal.
 
-struct ValueSource;
+struct BGSInventoryItem;
 
-int BGSInventoryItem_GetInventoryValue_uint(ValueSource* a_source, unsigned int a_key, int a_unk);
+int BGSInventoryItem_GetInventoryValue_uint(BGSInventoryItem* a_source, unsigned int a_key, int a_unk);
 
-int ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl(ValueSource* apItem1, unsigned int auiStackID1, ValueSource* apItem2, unsigned int auiStackID2)
+int ContainerMenuBase_lambda_0310f5cb_helper_func_cdecl(BGSInventoryItem* apItem1, unsigned int auiStackID1, BGSInventoryItem* apItem2, unsigned int auiStackID2)
 {
     int lhs = BGSInventoryItem_GetInventoryValue_uint(apItem1, auiStackID1, 0);
     int rhs = BGSInventoryItem_GetInventoryValue_uint(apItem2, auiStackID2, 0);
@@ -1219,7 +1212,7 @@ public:
 	BSTArray<ComponentCount, BSTArrayHeapAllocator>* componentData;
 };
 
-struct InventoryItem {
+struct BGSInventoryItem {
 	TESForm* pObject;
 	Stack* spStackData;
 };
@@ -1227,11 +1220,11 @@ struct InventoryItem {
 struct ContainerItemLambda {
 	bool* hasJunk;
 
-	BSContainer::ForEachResult operator()(const InventoryItem& arItem);
+	BSContainer::ForEachResult operator()(const BGSInventoryItem& arItem);
 };
 
 // src: PC_PDB_2019 0x140b0cdb0
-BSContainer::ForEachResult ContainerItemLambda::operator()(const InventoryItem& arItem)
+BSContainer::ForEachResult ContainerItemLambda::operator()(const BGSInventoryItem& arItem)
 {
 	bool* flag = hasJunk;
 	Stack* entry = arItem.spStackData;
@@ -1597,10 +1590,8 @@ extern char* BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 bool ContainerMenuBase_lambda_d2e32f9e_operator_call()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface;
-    char* result2 = BGSInventoryInterface_GetObjectA(value1);
-    bool value3 = result2 == 0;
-    return value3;
+    char* result2 = BGSInventoryInterface_GetObjectA(BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface);
+    return result2 == 0;
 }
 }   // namespace ns_ContainerMenuBase_lambda_d2e32f9e_operator_call
 
@@ -3141,7 +3132,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct ContainerMenuBase
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: ContainerMenuBase::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *ContainerMenuBase_scalar_deleting_dtor(unsigned int flag);
 };
 
@@ -3244,7 +3235,7 @@ void* UserEvents_QRightStick()
 {
     if ((UserEvents_QRightStick_local_static_guard & 1) == 0)
     {
-        UserEvents_QRightStick_local_static_guard = UserEvents_QRightStick_local_static_guard | 1;
+        UserEvents_QRightStick_local_static_guard |= 1;
         BSFixedString_ctor_char(UserEvents_QRightStick_RightStickStr, "RightStick");
         atexit_atonexit(atexit_UserEvents_QRightStick_RightStickStr);
     }
@@ -3512,7 +3503,7 @@ void init_bhkConvert_vHk2BSScaleSC_ContainerMenuBase()
 // @f4 0x142bcbac0
 extern "C" extern NiPtrElem BSTSingletonSDMBase_pinstanceS_Pathing[];
 
-// src: reasoned name (atexit NiPointer array destructor)
+// Original: dynamic atexit destructor for 'BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::HandleEntries'. src: reasoned name (atexit NiPointer array destructor)
 void DestroyNiPtrArray() {
     int i = 0x1fffff;
     NiPtrElem* p = BSTSingletonSDMBase_pinstanceS_Pathing;
@@ -3527,7 +3518,7 @@ void DestroyNiPtrArray() {
 
 // @f4 0x142bcbb80
 namespace ns_atexit_UserEvents_QRightStick_RightStickStr {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'UserEvents::QRightStick::RightStickStr'
 
 extern char UserEvents_QRightStick_RightStickStr;
 void BSFixedString_dtor(void *object);
@@ -3537,7 +3528,7 @@ void atexit_UserEvents_QRightStick_RightStickStr() { BSFixedString_dtor(&UserEve
 
 // @f4 0x142bcbe50
 namespace ns_atexit_nsContainerMenuBase_strContainer3D {
-// Same code as 0x142a62da0 (matched). Original name unknown.
+// Same code as 0x142a62da0 (matched). Original: dynamic atexit destructor for 'nsContainerMenuBase::strContainer3D'
 
 extern char strContainer3D;
 void BSFixedString_dtor(void *object);

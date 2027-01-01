@@ -563,16 +563,15 @@ bool ControlMap::IsEventDefined(const BSFixedString& arSearchString) {
 // @f4 0x141b28970  bsdevices/ControlMap.cpp:963
 void ControlMap_SetTextEntryMode(ControlMap* self, uint64_t abAllow)
 {
-    if (!(static_cast<uint8_t>(abAllow) == 0)) {
+    if (static_cast<uint8_t>(abAllow) != 0) {
         self->byTextEntryCount = (self->byTextEntryCount + 1);
         return;
     }
     const uint8_t value1 = self->byTextEntryCount;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value1)) == 0)) {
+    if (static_cast<uint8_t>(static_cast<uint32_t>(value1)) != 0) {
         self->byTextEntryCount = (static_cast<uint8_t>(static_cast<uint32_t>(value1)) - 1);
         return;
     }
-    return;
 }
 
 // @f4 0x141b289a0  bsdevices/ControlMap.cpp:976
@@ -754,9 +753,9 @@ struct ControlMap {
 // src: REASONED, resolve linked user events for each input context and device.
 void ControlMap::RefreshLinkedMappings() {
   for (unsigned i = 0; i < 33; ++i) {
-    for (unsigned short device = 0; device < 3; ++device) {
+    for (unsigned short uiDevice = 0; uiDevice < 3; ++uiDevice) {
       if (contexts[i]) {
-        for (UserEventMapping &mapping : contexts[i]->DeviceMappings[device]) {
+        for (UserEventMapping &mapping : contexts[i]->DeviceMappings[uiDevice]) {
           if (mapping.bLinked)
             mapping.iInputKey = 0x7fffffff;
         }
@@ -795,23 +794,21 @@ void ControlMap_ClearControlMap(int64_t self)
 {
   int64_t *value1;
   int64_t value2;
-  int64_t value3;
   uint64_t value4;
-  int64_t *value5;
 
-  value3 = 0x21;
-  value5 = (int64_t *)(self + 8);
+  int64_t value3 = 0x21;
+  int64_t *value5 = (int64_t *)(self + 8);
   do {
     value1 = (int64_t *)*value5;
-    if (value1 != (int64_t *)0x0) {
+    if (value1 != nullptr) {
       value2 = *value1;
       if (value2 != 0) {
         if (*(uint32_t *)(value1 + 2) != 0) {
           value4 = (uint64_t)*(uint32_t *)(value1 + 2);
           do {
             BSFixedString_dtor((uint64_t)(value2));
-            value2 = value2 + 0x18;
-            value4 = value4 - 1;
+            value2 += 0x18;
+            --value4;
           } while (value4 != 0);
         }
         BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
@@ -826,11 +823,10 @@ void ControlMap_ClearControlMap(int64_t self)
         MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value2), (uint64_t)(0));
       }
     }
-    value5 = value5 + 1;
-    value3 = value3 + -1;
+    ++value5;
+    --value3;
   } while (value3 != 0);
-  memset((void *)((int64_t *)(self + 8)), (int)(0), (size_t)(0x108));
-  return;
+  memset((void *)((int64_t *)(self + 8)), 0, (size_t)(0x108));
 }
 
 // @f4 0x141b29a90  bsdevices/ControlMap.cpp:776
@@ -1808,18 +1804,17 @@ void BSTArrayHeapAllocator_dtor(uint64_t);
 void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(BSTArray_ControlMap_LinkedMapping* self)
 
 {
-  int64_t value1;
   uint64_t value2;
 
-  value1 = reinterpret_cast<int64_t>(self->pBuffer);
+  int64_t value1 = reinterpret_cast<int64_t>(self->pBuffer);
   if (value1 != 0) {
     if (self->iSize != 0) {
       value2 = (uint64_t)self->iSize;
       do {
         BSFixedString_dtor((uint64_t)(value1 + 0x18));
         BSFixedString_dtor((uint64_t)(value1));
-        value1 = value1 + 0x20;
-        value2 = value2 - 1;
+        value1 += 0x20;
+        --value2;
       } while (value2 != 0);
     }
     BSTArrayHeapAllocator_Deallocate((uint64_t)(self));
@@ -1827,7 +1822,6 @@ void BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor(BSTArray_Contr
   }
   BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(self) + 2));
   BSTArrayHeapAllocator_dtor((uint64_t)(self));
-  return;
 }
 }   // namespace ns_BSTArray_ControlMap_LinkedMapping_BSTArrayHeapAllocator_dtor
 
@@ -1989,9 +1983,9 @@ ControlMap_UserEventMapping* ControlMap_UserEventMapping_operator_assign(Control
 {
 	BSFixedString_operator_assign();
 	apThis->iInputKey = apArg1->iInputKey;
-	apThis->byIndexInContext = (unsigned char)apArg1->byIndexInContext;
-	apThis->bRemappable = (unsigned char)apArg1->bRemappable;
-	apThis->bLinked = (unsigned char)apArg1->bLinked;
+	apThis->byIndexInContext = apArg1->byIndexInContext;
+	apThis->bRemappable = apArg1->bRemappable;
+	apThis->bLinked = apArg1->bLinked;
 	apThis->eUserEventGroupFlag = apArg1->eUserEventGroupFlag;
 	return apThis;
 }

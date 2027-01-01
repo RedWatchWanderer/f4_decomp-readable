@@ -31,22 +31,21 @@ void SWFToCodeFunctionHandler_dtor(uint8_t*);
 void IMenu_dtor(uint8_t* self)
 {
     uint64_t v0;
-    uint64_t t0;
     uint64_t t1;
     uint8_t* currentThreadId;
     uint64_t t3;
     uint64_t t4;
     uint64_t r5;
-    t0 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
+    uint64_t t0 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
     *(uint64_t*)(self) = (uint64_t)IMenu_vftable_SWFToCodeFunctionHandler;
     *(uint64_t*)(self + 0x10) = (uint64_t)IMenu_vftable_BSInputEventUser;
-    if ((t0 != (uint64_t)0)) {
-        t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0);
+    if (t0 != (uint64_t)0) {
+        t1 = *(uint64_t*)((uint8_t*)t0);
         currentThreadId = Scaleform_GetCurrentThreadId();
-        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)(uint8_t*)t1 + 0xd8))(t0, currentThreadId);
+        ((void (*)(uint64_t, uint8_t*))*(uint8_t**)((uint8_t*)t1 + 0xd8))(t0, currentThreadId);
         t3 = *(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject;
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3);
-        r5 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)t4 + 0x180))(t3);
+        t4 = *(uint64_t*)((uint8_t*)t3);
+        r5 = ((uint64_t (*)(uint64_t))*(uint8_t**)((uint8_t*)t4 + 0x180))(t3);
         Scaleform_MemoryHeap_AssignToCurrentThread((uint8_t*)r5);
         v0 = t0;
     } else {
@@ -54,10 +53,10 @@ void IMenu_dtor(uint8_t* self)
     }
     BSFixedString_dtor((self + 0x50));
     BSFixedString_dtor((self + 0x48));
-    if ((*(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject != (uint64_t)0)) {
+    if (*(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject != (uint64_t)0) {
         Scaleform_GFx_Movie_Release((uint8_t*)*(uint64_t *)&((fields::IMenu *)self)->pUIMovie_pObject);
     }
-    if (((uint8_t)((uint8_t)(*(uint32_t *)&((fields::IMenu *)self)->MenuObj_Type >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0)) {
+    if ((uint8_t)((uint8_t)(*(uint32_t *)&((fields::IMenu *)self)->MenuObj_Type >> (uint8_t)0x6) & (uint8_t)0x1) != (uint8_t)0x0) {
         Scaleform_GFx_Value_ObjectInterface_ObjectRelease((uint8_t*)*(uint64_t *)&((fields::IMenu *)self)->MenuObj_pObjectInterface, (self + 0x20), (uint8_t*)*(uint64_t*)(self + 0x30));
         *(uint64_t *)&((fields::IMenu *)self)->MenuObj_pObjectInterface = (uint64_t)0;
     }
@@ -67,13 +66,17 @@ void IMenu_dtor(uint8_t* self)
 }
 
 // @f4 0x14210ee50  bsmenu/IMenu.cpp:205
-struct ContainerMovie;
-struct ContainerMessageData;
+namespace Scaleform {
+namespace GFx {
+struct Movie;
+}
+}
+struct IUIMessageData;
 
 struct ContainerMessage {
     virtual void Slot0();
     virtual void Slot1();
-    virtual ContainerMessageData* QData();
+    virtual IUIMessageData* QData();
 
     char unknown[8];
     uint32_t eType;
@@ -81,14 +84,14 @@ struct ContainerMessage {
 
 struct ContainerMenuBase {
     char unknown[0x40];
-    ContainerMovie* pUIMovie;
+    Scaleform::GFx::Movie* pUIMovie;
 
     int IMenu_ProcessMessage(ContainerMessage* message);
 };
 
 void IMenu_RefreshPlatform(ContainerMenuBase* menu, ContainerMessage* message);
-int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, ContainerMovie* movie,
-                   ContainerMessageData* data);
+int IMenu_ProcessScaleformEvent(ContainerMenuBase* menu, Scaleform::GFx::Movie* movie,
+                   IUIMessageData* data);
 
 int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
 {
@@ -97,8 +100,8 @@ int ContainerMenuBase::IMenu_ProcessMessage(ContainerMessage* message)
     case 3:
         return UIMR_HANDLED;
     case 5: {
-        ContainerMovie* view = pUIMovie;
-        ContainerMessageData* data = message->QData();
+        Scaleform::GFx::Movie* view = pUIMovie;
+        IUIMessageData* data = message->QData();
         return IMenu_ProcessScaleformEvent(this, view, data);
     }
     case 7:
@@ -219,7 +222,6 @@ void IMenu::DoAdvanceMovie(uint32_t afTimeDelta)
 
 // @f4 0x14210f0d0  bsmenu/IMenu.cpp:413
 namespace ns_IMenu_OnSetSafeRect {
-
 struct Scaleform_Render_Rect_float
 {
     float x1;
@@ -292,7 +294,7 @@ void IMenu::OnSetSafeRect()
     movie->vtable->GetSafeRect(movie, &safeRect);
 
     unsigned int menuType = MenuObj.Type & 0x8f;
-    if ((unsigned int)(menuType - 8) > 3)
+    if ((menuType - 8) > 3)
         return;
 
     if (!Scaleform_GFx_Value_ObjectInterface_HasMember(MenuObj.pObjectInterface, MenuObj.mValue.pObject, "SetSafeRect", menuType == 10))
@@ -556,7 +558,7 @@ struct Movie {
 
 extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
 {
-    void* obj = *(void* *)&((fields::IMenu *)self)->pUIMovie_pObject;
+    void* obj = *&((fields::IMenu *)self)->pUIMovie_pObject;
     if (obj) {
         Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
@@ -649,7 +651,7 @@ bool IMenu_IsShutdownRenderingComplete_Owner::IMenu_IsShutdownRenderingComplete(
 
 // @f4 0x14210f530  bsmenu/IMenu.cpp:79
 namespace ns_IMenu_UpdateFlag {
-// An object with 32-bit flags at +0x58.  src: PDB 1.10.155 (name)
+// src: PDB 1.10.155 (name)
 struct IMenu {
     char unknown000[0x58];
     uint32_t uiMenuFlags;
@@ -720,7 +722,6 @@ class IMenu;
 
 class IMenu
 {
-
 public:
 	virtual void V0();
 	virtual void Call();
@@ -739,7 +740,7 @@ public:
 
 void IMenu_OnAddedToMenuStack(IMenu* apThis)
 {
-	apThis->uiMenuFlags = apThis->uiMenuFlags | 0x40;
+	apThis->uiMenuFlags |= 0x40;
 	apThis->OnMenuDisplayStateChanged();
 }
 }   // namespace ns_IMenu_OnAddedToMenuStack
@@ -750,7 +751,6 @@ class IMenu;
 
 class IMenu
 {
-
 public:
 	virtual void V0();
 	virtual void Call();
@@ -769,7 +769,7 @@ public:
 
 void IMenu_OnRemovedFromMenuStack(IMenu* apThis)
 {
-	apThis->uiMenuFlags = apThis->uiMenuFlags & 0xffffffbf;
+	apThis->uiMenuFlags &= 0xffffffbf;
 	apThis->OnMenuDisplayStateChanged();
 }
 }   // namespace ns_IMenu_OnRemovedFromMenuStack
@@ -798,10 +798,10 @@ void IMenu_ReleaseMenu(uint64_t self)
     reinterpret_cast<IMenu*>(self)->OnMenuDisplayStateChanged();
     SWFToCodeFunctionHandler_UnregisterCodeObject(self, self + 0x20);
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x28);
-    if (!((static_cast<uint8_t>((value4 >> 6)) & 1) == 0)) {
+    if ((static_cast<uint8_t>((value4 >> 6)) & 1) != 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
+        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self + 0x20, value5);
         *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
         return;
@@ -1111,7 +1111,7 @@ extern "C" AllocatorStub *Scaleform_Memory_pGlobalHeap;
 
 struct IMenu
 {
-    // src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
+    // Original: IMenu::scalar deleting destructor. src: reasoned name - runs the base teardown and then, when the flag asks, returns the block to the global allocator.
     void *IMenu_scalar_deleting_dtor(unsigned int flag);
 };
 

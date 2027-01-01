@@ -26,12 +26,11 @@ extern void hkpConstraintData_ctor(void);
 
 void finishLoadedObjecthkpLimitedHingeConstraintData(uint64_t *p,uint32_t finishing)
 {
-  if (p != (uint64_t *)0x0) {
+  if (p != nullptr) {
     hkpConstraintData_ctor();
     *p = reinterpret_cast<uint64_t>(hkpLimitedHingeConstraintData_vftable);
     hkpLimitedHingeConstraintData_Atoms_ctor((uint64_t)(p + 4), (uint64_t)(finishing));
   }
-  return;
 }
 }   // namespace ns_finishLoadedObjecthkpLimitedHingeConstraintData
 
