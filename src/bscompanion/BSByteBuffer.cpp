@@ -21,10 +21,6 @@
 namespace ns_BSByteBuffer_ctor {
 extern "C" void* BSByteBuffer_vftable;
 extern "C" void BSFixedString_ctor_2(void* self, const void* other);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSByteBuffer {
     void* vftable;
@@ -41,10 +37,7 @@ extern "C" BSByteBuffer* BSByteBuffer_ctor(BSByteBuffer* self, uint64_t aCapacit
     self->vftable = &BSByteBuffer_vftable;
     BSFixedString_ctor_2(&self->unk08, arName);
     self->ExpansionFactor = aExpansionFactor;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aCapacity, false, false);
+    void* mem = MemoryManager::Instance().Allocate(aCapacity, false, false);
     self->Capacity = aCapacity;
     self->Offset = 0;
     self->pData = mem;
@@ -64,11 +57,7 @@ struct BSByteBuffer
     ~BSByteBuffer();
 };
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" unsigned char BSByteBuffer_vftable[];  // src: RTTI - BSByteBuffer's vtable
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-extern "C" void MemoryManager_Deallocate(void* heap, void* block, int32_t mode);
 extern "C" void BSFixedString_dtor(void* object);
 
 // Restores the buffer's vtable, returns the heap block and destroys the inline
@@ -78,9 +67,7 @@ BSByteBuffer::~BSByteBuffer()
 {
     void* block = this->pData;
     this->vtable = BSByteBuffer_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+    MemoryManager::Instance().Deallocate(block, false);
     BSFixedString_dtor(this->subobject08);
 }
 
@@ -131,9 +118,6 @@ struct BSByteBuffer
     void ExpandBy(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void*, size_t, const void*, size_t);
 unsigned __int64 BSFixedString_QString(void*);
 void BSCoreMessage_Warning(void*, unsigned __int64);
@@ -141,18 +125,10 @@ void BSCoreMessage_Warning(void*, unsigned __int64);
 void BSByteBuffer::ExpandBy(unsigned __int64 aAmount)
 {
 	unsigned __int64 newCapacity = Capacity + aAmount;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(newCapacity, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(newCapacity, 0, false);
 	memcpy_s((void*)r1, newCapacity, (const void*)pData, Capacity);
 	unsigned __int64 u182 = pData;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
+	MemoryManager::Instance().Deallocate((void*)u182, false);
 	pData = r1;
 	Capacity = newCapacity;
 	unsigned __int64 r5 = BSFixedString_QString(&Name);
@@ -241,30 +217,18 @@ struct BSByteBuffer
     void* pData; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSByteBuffer_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 BSByteBuffer* BSByteBuffer_scalar_deleting_dtor(BSByteBuffer* apArg1, int apArg2)
 {
     void* value = apArg1->pData;
     apArg1->m0 = BSByteBuffer_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+    MemoryManager::Instance().Deallocate(value, false);
     BSFixedString_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

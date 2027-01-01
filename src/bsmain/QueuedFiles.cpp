@@ -12,6 +12,7 @@
 #include "fields/QueuedFile.h"
 #include "enums/BS_TASK_STATE.h"
 #include "layout/NiPointer_QueuedFile.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ca7d00  bsmain/QueuedFiles.cpp:159
 namespace ns_QueuedFile_GetChildCount {
@@ -418,10 +419,6 @@ struct QueuedChildren
     unsigned char m8;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-Object2* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_Add(void*, void*);
 
@@ -430,11 +427,7 @@ void QueuedFile::AddChild(Object3* apChild)
     void* tmp;
     if (pChildren == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        Object2* result2 = (Object2*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0));
+        Object2* result2 = (Object2*)(MemoryManager::Instance().Allocate(0 + 0x40, 0, false));
         Object2* value5;
         if (result2 != 0)
         {
@@ -760,10 +753,6 @@ template class BSTArray<NiPointer<QueuedFile>, BSTSmallArrayHeapAllocator<40> >;
 
 // @f4 0x141ca8410
 namespace ns_QueuedChildren_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor(void*, int);
 
 void* QueuedChildren_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -771,21 +760,13 @@ void* QueuedChildren_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTArray_NiPointer_QueuedFile_BSTSmallArrayHeapAllocator_40_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_QueuedChildren_scalar_deleting_dtor
 
 // @f4 0x141ca8470
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void QueuedFile_dtor(void*, int);
 
 void* QueuedFile_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -793,11 +774,7 @@ void* QueuedFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     QueuedFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -805,20 +782,13 @@ void* QueuedFile_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141ca84d0
 namespace ns_QueuedNamedFile_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t QueuedNamedFile_vftable[];
 void BSFixedString_dtor(void* ptr);
 void QueuedFile_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* QueuedNamedFile_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -28,16 +28,9 @@ namespace ns_BSCompanionConnection_ctor {
 extern "C" __declspec(dllimport) void* __stdcall CreateSemaphoreA(void* apAttributes, long aiInitialCount,
                                                                   long aiMaximumCount, const char* apName);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apState);
-void* MemoryManager_Allocate(MemoryManager* apManager, size_t auiSize, uint32_t auiAlignment, bool abAligned);
-
 inline void* GameHeapAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 extern SettingT<INISettingCollection> iReceiveBufferInitialSize;
@@ -198,15 +191,7 @@ BSCompanionConnection::BSCompanionConnection()
 namespace ns_BSCompanionConnection_dtor {
 // BSCompanionConnection vftable  // src: PDB 1.10.155
 extern "C" const unsigned char BSCompanionConnection_vftable[];
-// MemoryManager::cbuffer  // src: PDB 1.10.155
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-// MemoryManager::uiinitFence  // src: PDB 1.10.155
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* memory, bool zero);
 // BSByteBuffer::~BSByteBuffer  // src: PDB 1.10.155
 extern "C" void BSByteBuffer_dtor(void* buffer);
 // Json::Value::~Value  // src: PDB 1.10.155
@@ -307,18 +292,14 @@ BSCompanionConnection::~BSCompanionConnection()
             if (node->Data.DeleteOnConsume)
             {
                 pData = node->Data.pData;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pData, false);
+                MemoryManager::Instance().Deallocate(pData, false);
             }
             node = node->pNext;
         } while (node != self->SendQueue.pList);
     }
 
     unsigned char* header = self->pSendMessageHeader;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, header, false);
+    MemoryManager::Instance().Deallocate(header, false);
 
     // Release the stored receive callback.
     std_function* callback = &self->ReceiveCoreFunc;
@@ -354,9 +335,7 @@ BSCompanionConnection::~BSCompanionConnection()
             {
                 next = receiveNode->pNext;
                 Json_Value_dtor(&receiveNode->Data);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, receiveNode, false);
+                MemoryManager::Instance().Deallocate(receiveNode, false);
                 receiveNode = next;
             } while (next != self->ReceptionQueue.pList);
         }
@@ -365,9 +344,7 @@ BSCompanionConnection::~BSCompanionConnection()
         BSTListNode_Json_Value* receiveHead = self->ReceptionQueue.pList;
         if (receiveHead != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, receiveHead, false);
+            MemoryManager::Instance().Deallocate(receiveHead, false);
             self->ReceptionQueue.pList = nullptr;
         }
     }
@@ -383,9 +360,7 @@ BSCompanionConnection::~BSCompanionConnection()
             do
             {
                 next = sendNode->pNext;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, sendNode, false);
+                MemoryManager::Instance().Deallocate(sendNode, false);
                 sendNode = next;
             } while (next != self->SendQueue.pList);
         }
@@ -394,9 +369,7 @@ BSCompanionConnection::~BSCompanionConnection()
         BSTListNode_BSCompanionConnection_BSCompanionMessage* sendHead = self->SendQueue.pList;
         if (sendHead != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, sendHead, false);
+            MemoryManager::Instance().Deallocate(sendHead, false);
             self->SendQueue.pList = nullptr;
         }
     }
@@ -1186,10 +1159,6 @@ namespace ns_std_Allocate_uchar {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1199,10 +1168,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return MemoryManager::Instance().Allocate(a_size, 0, false);
 }
 
 Item* std_Allocate_uchar(size_t _Count)
@@ -1253,11 +1219,7 @@ namespace ns_BSTList_dtor_BSCompanionConnection {
 class BSTListNode_BSCompanionMessage;
 struct BSTList { BSTListNode_BSCompanionMessage* pList; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_Clear_BSCompanionConnection(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTList_dtor_BSCompanionConnection(BSTList* apArg1)
 {
@@ -1265,11 +1227,7 @@ void BSTList_dtor_BSCompanionConnection(BSTList* apArg1)
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->pList = nullptr;
     }
 }
@@ -1280,11 +1238,7 @@ namespace ns_BSTList_Json_Value_BSTListHeapAllocator_dtor {
 class BSTListNode_Value;
 struct BSTList_Json_Value_BSTListHeapAllocator { BSTListNode_Value* pList; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTList_Json_Value_BSTListHeapAllocator_Clear(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Json_Value_BSTListHeapAllocator* apArg1)
 {
@@ -1292,11 +1246,7 @@ void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Json_Value_BSTListHeap
     void* obj = apArg1->pList;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->pList = nullptr;
     }
 }
@@ -1305,18 +1255,11 @@ void BSTList_Json_Value_BSTListHeapAllocator_dtor(BSTList_Json_Value_BSTListHeap
 // @f4 0x141b0bdc0
 namespace ns_std_Func_base_scalar_deleting_dtor_uchar {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_uchar[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_base_scalar_deleting_dtor_uchar(void** self, uint32_t flags) {
@@ -1331,18 +1274,11 @@ void* std_Func_base_scalar_deleting_dtor_uchar(void** self, uint32_t flags) {
 // @f4 0x141b0be10
 namespace ns_std_Func_impl_scalar_deleting_dtor_uchar {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_uchar[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_uchar(void** self, uint32_t flags) {
@@ -1356,11 +1292,6 @@ void* std_Func_impl_scalar_deleting_dtor_uchar(void** self, uint32_t flags) {
 
 // @f4 0x141b0be60
 namespace ns_BSCompanionConnection_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSCompanionConnection;
 
 void BSCompanionConnection_dtor(BSCompanionConnection* object);  // BSCompanionConnection's destructor
@@ -1371,10 +1302,7 @@ void* ScalarDeletingDestructor(BSCompanionConnection* object, unsigned int flags
 {
     BSCompanionConnection_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1382,22 +1310,14 @@ void* ScalarDeletingDestructor(BSCompanionConnection* object, unsigned int flags
 
 // @f4 0x141b0bec0
 namespace ns_Json_Value_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void Json_Value_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* Json_Value_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     Json_Value_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1405,12 +1325,6 @@ void* Json_Value_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b0bf50  bscore/bstlist.inl:311
 namespace ns_BSTList_AddBack_BSCompanionConnection {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-
 struct BSCompanionMessage
 {
     uint64_t pData;
@@ -1428,12 +1342,9 @@ struct BSTListNode
 static inline void* AllocateListNode()
 {
     uint32_t alignment = 0;
-    void* allocator = MemoryManager_Instance_cbuffer;
     uint32_t flags = 0;
     uint32_t size = alignment + 0x28;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(allocator, size, flags, alignment);
+    return MemoryManager::Instance().Allocate(size, flags, alignment);
 }
 
 struct BSTList
@@ -1476,20 +1387,9 @@ bool BSTList::BSTList_AddBack_BSCompanionConnection(const BSCompanionMessage& aV
 
 // @f4 0x141b0c190  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 40, 0, false);
+    return MemoryManager::Instance().Allocate(40, 0, false);
 }
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Allocate
 
@@ -1500,14 +1400,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTListHeapAllocator_Json_Value_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 56, 0, false);
+    return MemoryManager::Instance().Allocate(56, 0, false);
 }
 
 // @f4 0x141b0c230  bscore/bstlist.inl:970
@@ -1525,12 +1421,6 @@ struct BSTList
     BSTListNode_BSCompanionConnection_BSCompanionMessage* pList;
 };
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTList_Clear_BSCompanionConnection(BSTList* owner)
 {
     if (owner->pList != NULL)
@@ -1539,9 +1429,7 @@ void BSTList_Clear_BSCompanionConnection(BSTList* owner)
         while (pcurrent != owner->pList)
         {
             BSTListNode_BSCompanionConnection_BSCompanionMessage* pnext = pcurrent->pNext;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            MemoryManager::Instance().Deallocate(pcurrent, false);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -1553,10 +1441,6 @@ void BSTList_Clear_BSCompanionConnection(BSTList* owner)
 // @f4 0x141b0c2b0  bscore/bstlist.inl:970
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_Clear {
 extern "C" void Json_Value_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSTListNode_Json_Value {
     BSTListNode_Json_Value* pNext;
@@ -1578,10 +1462,7 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(BSTList_Json_Value
             do {
                 BSTListNode_Json_Value* pnext = pcurrent->pNext;
                 Json_Value_dtor(&pcurrent->Data_value_);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, false);
+                MemoryManager::Instance().Deallocate(pcurrent, false);
                 pcurrent = pnext;
             } while (pcurrent != self->pList);
         }
@@ -1595,11 +1476,6 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_Clear(BSTList_Json_Value
 
 // @f4 0x141b0c370  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BSCompanionConnection {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t a, uint32_t b);
-
 struct BSTListNode_BSCompanionConnection_BSCompanionMessage {
     BSTListNode_BSCompanionConnection_BSCompanionMessage* pNext;
     BSTListNode_BSCompanionConnection_BSCompanionMessage* pPrev;
@@ -1611,10 +1487,7 @@ struct BSTList {
 
 extern "C" bool BSTList_CreateList_BSCompanionConnection(BSTList* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    BSTListNode_BSCompanionConnection_BSCompanionMessage* node = static_cast<BSTListNode_BSCompanionConnection_BSCompanionMessage*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0));
+    BSTListNode_BSCompanionConnection_BSCompanionMessage* node = static_cast<BSTListNode_BSCompanionConnection_BSCompanionMessage*>(MemoryManager::Instance().Allocate(0x28, 0, false));
     self->pList = node;
     if (node != nullptr) {
         node->pNext = node;
@@ -1627,13 +1500,6 @@ extern "C" bool BSTList_CreateList_BSCompanionConnection(BSTList* self)
 
 // @f4 0x141b0c3d0  bscore/bstlist.inl:1057
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_CreateList {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct BSTListNode_Json_Value
 {
     BSTListNode_Json_Value* pNext;
@@ -1650,11 +1516,7 @@ struct BSTList_Json_Value_BSTListHeapAllocator
 int32_t BSTList_Json_Value_BSTListHeapAllocator::BSTList_Json_Value_BSTListHeapAllocator_CreateList()
 {
     const size_t nodeSize = 56;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    pList = static_cast<BSTListNode_Json_Value*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, nodeSize, 0, false));
+    pList = static_cast<BSTListNode_Json_Value*>(MemoryManager::Instance().Allocate(nodeSize, 0, false));
     if (pList)
     {
         pList->pNext = pList;
@@ -1719,18 +1581,11 @@ struct Result1
 	Value k10;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void Json_Value_ctor_jsoncpp(void*, unsigned __int64);
 
 Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __int64 aP0)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	if (&r1->k10)
@@ -1744,39 +1599,17 @@ Result1* BSTList_Json_Value_BSTListHeapAllocator_CreateNode(void*, unsigned __in
 
 // @f4 0x141b0c510  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate(void*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+    MemoryManager::Instance().Deallocate(apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_BSCompanionConnection_BSCompanionMessage_Deallocate
 
 // @f4 0x141b0c550  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_Json_Value_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTListHeapAllocator_Json_Value_Deallocate(void*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+    MemoryManager::Instance().Deallocate(apNode, false);
 }
 }   // namespace ns_BSTListHeapAllocator_Json_Value_Deallocate
 
@@ -1785,19 +1618,10 @@ namespace ns_BSTList_DestroyList_BSCompanionConnection {
 class BSTListNode_BSCompanionMessage;
 struct BSTList { BSTListNode_BSCompanionMessage* pList; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTList_DestroyList_BSCompanionConnection(BSTList* apArg1)
 {
     void* lValue = apArg1->pList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BSCompanionConnection
@@ -1807,19 +1631,10 @@ namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList {
 class BSTListNode_Value;
 struct BSTList_Json_Value_BSTListHeapAllocator { BSTListNode_Value* pList; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTList_Json_Value_BSTListHeapAllocator_DestroyList(BSTList_Json_Value_BSTListHeapAllocator* apArg1)
 {
     void* lValue = apArg1->pList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_DestroyList
@@ -1842,11 +1657,6 @@ struct BSTList
     NodeList* pList;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-
 void BSTList_RemoveFirst(BSTList* object)
 {
     NodeList* list = object->pList;
@@ -1857,20 +1667,13 @@ void BSTList_RemoveFirst(BSTList* object)
     pnode->pPrev = NULL;
     pnode->pNext = NULL;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Instance_cbuffer.Deallocate(pnode, false);
+    MemoryManager::Instance().Deallocate(pnode, false);
 }
 }   // namespace ns_BSTList_RemoveFirst
 
 // @f4 0x141b0c7a0  bscore/bstlist.inl:921
 namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst {
 extern "C" void Json_Value_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct BSTListNode_Json_Value {
     BSTListNode_Json_Value* pNext;
@@ -1890,21 +1693,13 @@ extern "C" void BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst(BSTList_Json
     pnode->pPrev = nullptr;
     pnode->pNext = nullptr;
     Json_Value_dtor(&pnode->unk10);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pnode, false);
+    MemoryManager::Instance().Deallocate(pnode, false);
 }
 }   // namespace ns_BSTList_Json_Value_BSTListHeapAllocator_RemoveFirst
 
 // @f4 0x141b0c810  VC/functional:239
 namespace ns_std_Func_impl_Copy_uchar {
 extern char std_Func_impl_vftable_uchar;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -1913,10 +1708,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Copy_uchar(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -1933,20 +1725,12 @@ namespace ns_std_Func_impl_Delete_this_uchar {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -2021,11 +1805,6 @@ void* std_Func_impl_Get_uchar(UnkObject* self) {
 // @f4 0x141b0c930  VC/functional:239
 namespace ns_std_Func_impl_Move_uchar {
 extern char std_Func_impl_vftable_uchar;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -2034,10 +1813,7 @@ __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 // Copies the payload of the source into a block; allocates the block when none is supplied.
 CopyableBlock* std_Func_impl_Move_uchar(CopyableBlock* source, CopyableBlock* _Where) {
     if (_Where == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = static_cast<CopyableBlock*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, false));
+        _Where = static_cast<CopyableBlock*>(MemoryManager::Instance().Allocate(0x18, 0, false));
         if (_Where == nullptr) {
             std::_Xbad_alloc();
         }
@@ -2090,7 +1866,6 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // src: reasoned name from the element size and bad_alloc on overflow or allocation failure.
 void* Allocate24ByteElements(GameAllocator*, size_t count)
@@ -2099,10 +1874,7 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
     void* memory = nullptr;
     if (count != 0) {
         if (count <= SIZE_MAX / elementSize) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * elementSize, 0, false);
+            memory = MemoryManager::Instance().Allocate(count * elementSize, 0, false);
         }
         if (!memory) {
             std::_Xbad_alloc();
@@ -2113,19 +1885,8 @@ void* Allocate24ByteElements(GameAllocator*, size_t count)
 
 // @f4 0x141b0ca90  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_uchar {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_uchar(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    MemoryManager::Instance().Deallocate(_Ptr, false);
 }
 }   // namespace ns_std_allocator_deallocate_uchar

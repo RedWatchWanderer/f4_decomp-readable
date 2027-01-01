@@ -11,24 +11,15 @@
 
 // @f4 0x141d02f40  bsmain/BSNiTriShapeConstructor.cpp:36
 namespace ns_BSNiTriShapeConstructor_dtor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (uiinitFence)
-
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     void Deallocate(void* apMemory, bool abAligned);
 
     static void Free(void* apMemory)
     {
-        GetSingleton().Deallocate(apMemory, false);
+        ::MemoryManager::Instance().Deallocate(apMemory, false);
     }
 
 protected:

@@ -2093,12 +2093,6 @@ bool IsInArray_NiPointer_BSMultiBoundRoom_BSPortalGraph_2(BSTEventSinkMovementMe
 namespace ns_BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
 void BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocator(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* pentry = owner->entries;
@@ -2114,10 +2108,7 @@ void BSTScatterTableBase_KillTable_BSCompoundFrustum_BSTScatterTableHeapAllocato
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -2146,12 +2137,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSCompoundFrustum_Free(void* value);
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries, int zero);
 
 void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* self, void*, bool abFreeMemory)
 {
@@ -2170,10 +2156,7 @@ void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* sel
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, 0);
+            MemoryManager::Instance().Deallocate(entries, false);
             self->uiSize = 0;
             self->pTable = NULL;
         }
@@ -2349,10 +2332,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum(BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_BSCompoundFrustum(Collection* object)
@@ -2367,9 +2346,7 @@ void BSTScatterTableBase_dtor_BSCompoundFrustum(Collection* object)
             ++entry;
         }
         BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -2394,11 +2371,6 @@ uint32_t DoClearVisibilityMap_operator_call(void*, void*, void* apItem)
 }   // namespace ns_DoClearVisibilityMap_operator_call
 
 // @f4 0x141cbe1b0
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* object, uint32_t flags)
 {
@@ -2406,27 +2378,15 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* o
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x141cbe200
 namespace ns_NiPointer_BSMultiBoundRoom_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiBoundRoom* self, uint32_t flags) {
@@ -2443,10 +2403,6 @@ void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiB
 
 // @f4 0x141cbe270
 namespace ns_BSPortalGraph_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalGraph_dtor(void*, int);
 
 void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2454,11 +2410,7 @@ void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2466,10 +2418,6 @@ void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cbe2d0
 namespace ns_BSPortalGraphEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalGraphEntry_dtor(void*, int);
 
 void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2477,11 +2425,7 @@ void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraphEntry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2495,22 +2439,12 @@ template unsigned int BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocato
 
 // @f4 0x141cbe3e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSCompoundFrustum
 
@@ -2519,20 +2453,9 @@ template void BSTArray<NiPointer<BSMultiBoundRoom>, BSTArrayHeapAllocator>::Clea
 
 // @f4 0x141cbe4d0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BSCompoundFrustum
 
@@ -2785,12 +2708,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSCompoundFrustum_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries, uint32_t hash, BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entry);
 
@@ -2800,10 +2717,8 @@ void BSTScatterTableBase_Rehash_BSCompoundFrustum(BSTScatterTableBase* table)
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries = static_cast<BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -2832,9 +2747,7 @@ void BSTScatterTableBase_Rehash_BSCompoundFrustum(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSCompoundFrustum
 

@@ -635,22 +635,12 @@ PairItem* PairItem::BSTScatterTableEntry_ctor_BSAttachTechniques(uint64_t apNext
 
 // @f4 0x141cc1040  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSAttachTechniques
 
@@ -807,12 +797,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSAttachTechniques_2(BSTScatterTableBase* table, BSTScatterTableEntry* entries, uint32_t hash, BSTScatterTableEntry* entry);
 
@@ -822,10 +806,8 @@ void BSTScatterTableBase_Rehash_BSAttachTechniques(BSTScatterTableBase* table)
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -854,9 +836,7 @@ void BSTScatterTableBase_Rehash_BSAttachTechniques(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSAttachTechniques
 

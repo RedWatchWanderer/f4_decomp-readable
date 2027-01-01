@@ -10,24 +10,13 @@
 #include "NiExtraData.h"
 #include "types/BSFurnitureMarker.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cc6bf0  bsmain/BSFurnitureMarker.cpp:207
 namespace ns_BSFurnitureMarkerNode_CreateObject {
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty_address();
-class MemoryManager {
-public:
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(uint64_t, unsigned int, bool);
-};
 class NiExtraData : public NiObject {
 public:
     NiExtraData();
@@ -50,7 +39,7 @@ public:
 };
 // src: PC_PDB_2019 0x141cc6bf0
 NiObject* BSFurnitureMarkerNode::CreateObject() {
-    void* storage = MemoryManager::GetInstance()->Allocate(sizeof(BSFurnitureMarkerNode), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BSFurnitureMarkerNode), 0, false);
     BSFurnitureMarkerNode* node = storage ? new(storage) BSFurnitureMarkerNode : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;

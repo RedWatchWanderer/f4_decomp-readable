@@ -528,13 +528,9 @@ BSInputDevice::~BSInputDevice()
 namespace ns_BSPCGamepadDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
     void BSTScatterTableBase_dtor_BSInputDevice(void* p);
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct BSPCGamepadDevice {
@@ -550,10 +546,7 @@ BSPCGamepadDevice* BSPCGamepadDevice_scalar_deleting_dtor(BSPCGamepadDevice* sel
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -594,9 +587,7 @@ BSInputDevice::BSInputDevice(int arg)
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&field48);
     BSTScatterTableBase_dtor_BSInputDevice(&field18);
     if (arg & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -611,13 +602,9 @@ struct Part18{void* field00;void* field08;void* DeviceButtons_pTerminator;void* 
 namespace ns_BSPCOrbisGamepadDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
     void BSTScatterTableBase_dtor_BSInputDevice(void* p);
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct BSPCOrbisGamepadDevice {
@@ -633,10 +620,7 @@ BSPCOrbisGamepadDevice* BSPCOrbisGamepadDevice_scalar_deleting_dtor(BSPCOrbisGam
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

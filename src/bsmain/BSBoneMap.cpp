@@ -237,11 +237,7 @@ bool BSBoneMap::IsEqual(NiObject* apObject)
 
 // @f4 0x141cdd680  bsmain/BSBoneMap.cpp:278
 namespace ns_BSBoneMap_CreateObject {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern const char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 extern BSFixedString BSBoneMap_TagS;
 
@@ -264,9 +260,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static NiObject* CreateObject();
@@ -527,15 +521,11 @@ void BSBoneMap_RefreshMap(BSBoneMap* table, NiAVObject* ap3D)
 namespace ns_BSBoneMap_Create {
 class NiAVObject;
 extern "C" void* NiObjectNET_GetExtraData(void* self, void* name);
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t flags, bool a4);
 extern "C" void* BSBoneMap_ctor_NiAVObject(void* entry, void* self);
 extern "C" bool NiObjectNET_AddExtraData(void* self, void* name, void* entry);
 extern "C" void BSBoneMap_RefreshMap(void* entry, void* self);
 
 extern "C" uint8_t BSBoneMap_TagS[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name — adds the object to the named table, creating the entry on demand.
 void BSBoneMap_Create(NiAVObject* ap3D)
@@ -550,10 +540,7 @@ void BSBoneMap_Create(NiAVObject* ap3D)
         return;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* created = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    void* created = MemoryManager::Instance().Allocate(0x48, 0, false);
     if (created)
         created = BSBoneMap_ctor_NiAVObject(created, ap3D);
 
@@ -943,7 +930,6 @@ int FillBoneMapFunctor_operator_call(FillBoneMapFunctor* a0, __int64 apObject)
 // @f4 0x141cde010
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSBoneMap_dtor(void*, int);
 
@@ -952,11 +938,7 @@ void* BSBoneMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSBoneMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

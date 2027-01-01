@@ -25,10 +25,6 @@ BSNavmeshGrid* InitializeFieldsCAnd0And28(BSNavmeshGrid* fields) {
 
 // @f4 0x14250c350  bspathfinding/BSNavmeshGrid.cpp:36
 namespace ns_BSNavmeshGrid_Clear {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, unsigned* state) throw();
 void BSTArrayBase_dtor(void* base) throw();
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();
 void BSTArrayHeapAllocator_Deallocate(void* allocator) throw();
@@ -73,9 +69,7 @@ void BSNavmeshGrid::Clear()
             --slot;
             slot->destroy();
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         GridData = 0;
     }
     iGridSize = 0;
@@ -617,10 +611,6 @@ bool BSPathingStreamWrite::Write(BSTArray_unsigned_short* arVal)
 
 // @f4 0x14250dee0
 namespace ns_BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, void* state);
 void BSTArrayBase_dtor(void* allocator);
 void BSTArrayHeapAllocator_dtor(void* array);
 
@@ -654,9 +644,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
         }
         if ((flags & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(header, false);
+            MemoryManager::Instance().Deallocate(header, false);
         }
         return header;
     }
@@ -670,9 +658,7 @@ void* BSTArray_unsigned_short_BSTArrayHeapAllocator_vector_deleting_dtor(Element
     BSTArrayHeapAllocator_dtor(element);
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(element, false);
+        MemoryManager::Instance().Deallocate(element, false);
     }
     return element;
 }

@@ -344,10 +344,6 @@ unsigned char BSInputDevice_LoadButtonInfoFromFile(unsigned __int64 auiArg0, uns
 
 // @f4 0x141b2ffb0  bsdevices/BSInputDevice.cpp:155
 namespace ns_BSInputDevice_ClearButtonMap {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 class BSFixedStringCS
 {
 public:
@@ -416,9 +412,7 @@ void BSInputDevice::ClearButtonMap()
                 if (button)
                 {
                     button->name.~BSFixedStringCS();
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(button, false);
+                    MemoryManager::Instance().Deallocate(button, false);
                 }
                 entry->next = 0;
             }
@@ -642,19 +636,12 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSInputDevice_InputButton
 // @f4 0x141b30420  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_InputButtonClearFunctor {
 struct InternedString;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSFixedStringCS_dtor(InternedString* text);
 
 inline void FreeTableMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr
@@ -992,42 +979,28 @@ InputButton* BSInputDevice_InputButton_ctor(InputButton* self)
 }   // namespace ns_BSInputDevice_InputButton_ctor
 
 // @f4 0x141b30a10  bsdevices/BSInputDevice.h:67
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*);
 
 void BSInputDevice_InputButtonClearFunctor_operator_call(void*, void*, void* object)
 {
     if (object != 0) {
         BSFixedStringCS_dtor(object);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 }
 
 // @f4 0x141b30a60
 namespace ns_BSInputDevice_InputButton_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedStringCS_dtor(FixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 FixedString* BSInputDevice_InputButton_scalar_deleting_dtor(FixedString* string, uint32_t deleteFlags)
 {
     BSFixedStringCS_dtor(string);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, string, false);
+        MemoryManager::Instance().Deallocate(string, false);
     }
     return string;
 }
@@ -1035,43 +1008,23 @@ FixedString* BSInputDevice_InputButton_scalar_deleting_dtor(FixedString* string,
 
 // @f4 0x141b30ac0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSInputDevice {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSInputDevice(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSInputDevice
 
 // @f4 0x141b30b10  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BSFixedStringCS_BSInputDevice
 
@@ -1326,12 +1279,6 @@ namespace ns_BSTScatterTableBase_Rehash_BSInputDevice {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr
@@ -1361,9 +1308,7 @@ void BSTScatterTableBase_Rehash_BSInputDevice(Table_BSTScatterTableBase_Rehash_B
     BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr), 0, false);
+    BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr* entries = (BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_unsigned_int_BSInputDevice_InputButton_ptr), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1392,9 +1337,7 @@ void BSTScatterTableBase_Rehash_BSInputDevice(Table_BSTScatterTableBase_Rehash_B
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSInputDevice
@@ -1419,12 +1362,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_BSFixedStringCS_unsigned_int* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_BSInputDevice_2(BSTScatterTableBase* table, BSTScatterTableEntry_BSFixedStringCS_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_BSFixedStringCS_unsigned_int* entry);
 
@@ -1434,10 +1371,8 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(BSTScatterTableBase* table)
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_BSFixedStringCS_unsigned_int* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_BSFixedStringCS_unsigned_int* entries = static_cast<BSTScatterTableEntry_BSFixedStringCS_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringCS_unsigned_int), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_BSFixedStringCS_unsigned_int), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1466,9 +1401,7 @@ void BSTScatterTableBase_Rehash_BSFixedStringCS_uint(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSFixedStringCS_uint
 

@@ -88,10 +88,6 @@ public:
 };
 
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 class bhkWorld;
 class bhkPhysicsSystem {
 public:
@@ -101,8 +97,7 @@ public:
   void *spSystemData, *spSystemInstance;
   bool ActivateOnAdd;
   void* operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   bhkPhysicsSystem(hknpPhysicsSystemData&) throw();
   bool CreateInstance(bhkWorld&, const hkTransformf&) throw();

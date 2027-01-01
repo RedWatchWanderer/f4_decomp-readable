@@ -19,6 +19,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -85,24 +86,6 @@ BSNavmeshInfo::BSNavmeshInfo()
 
 // @f4 0x14250e300  bspathfinding/BSNavmeshInfo.cpp:55
 namespace ns_BSNavmeshInfo_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 
@@ -155,7 +138,7 @@ void BSNavmeshInfo::BSNavmeshInfo_dtor()
     if (object)
     {
         object->BSCompressedNavmeshBounds_dtor();
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     BSPathingCell* reference = spCell;
     if (reference && _InterlockedDecrement(&reference->uiRefCount) == 0)

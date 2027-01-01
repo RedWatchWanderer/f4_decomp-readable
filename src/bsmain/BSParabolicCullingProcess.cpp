@@ -843,10 +843,6 @@ void BSParabolicCullingProcess_TestBaseVisibility_BSMultiBound(BSParabolicCullin
 
 // @f4 0x142977a40
 namespace ns_BSParabolicCullingProcess_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A reference-counted object released through its second virtual.
 struct NiRefObject
 {
@@ -891,9 +887,7 @@ BSParabolicCullingProcess* BSParabolicCullingProcess::BSParabolicCullingProcess_
     BSCullingProcess_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

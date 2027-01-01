@@ -20,6 +20,7 @@
 #include "fields/BSAnimationGraphVariableCache.h"
 #include "types/AnimVariableCacheInfo.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141721220  bsanimation/BSAnimationGraphVariableCache.cpp:25
 namespace ns_BSAnimationGraphVariableCacheNS_InitSDM {
@@ -549,13 +550,7 @@ void BSTArray_AnimVariableCacheInfo_BSTArrayHeapAllocator_dtor(BSTArray_AnimVari
 
 // @f4 0x141722280
 namespace ns_AnimVariableCacheInfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-
 void BSFixedString_dtor(OwnedObject* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t flags)
 {
@@ -563,9 +558,7 @@ void* AnimVariableCacheInfo_scalar_deleting_dtor(OwnedObject* object, uint32_t f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

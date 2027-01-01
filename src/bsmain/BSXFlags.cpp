@@ -85,14 +85,10 @@ struct Object
     int m18; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSXFlags_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSXFlags_TagS[];
-Object* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_ctor(Object*);
 void* NiExtraData_SetName(Object*, void*);
@@ -101,11 +97,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 Object* BSXFlags_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+    Object* result2 = (Object*)(MemoryManager::Instance().Allocate(0 + 0x20, 0, false));
     Object* value6;
     if (result2 != 0)
     {
@@ -244,13 +236,6 @@ NiIntegerExtraData* NiIntegerExtraData_ctor(NiIntegerExtraData* apThis, int iVal
 
 // @f4 0x141cadf70
 namespace ns_BSXFlags_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -267,9 +252,7 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiIntegerExtraData::~NiIntegerExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

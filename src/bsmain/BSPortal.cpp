@@ -13,10 +13,6 @@
 
 // @f4 0x141ccb040  bsmain/BSPortal.cpp:81
 namespace ns_BSPortalSharedNode_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class NiObject : public NiRefObject
 {
 public:
@@ -287,15 +283,9 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 inline void* allocate(size_t size, unsigned alignment = 0)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, alignment != 0);
+    return MemoryManager::Instance().Allocate(size, alignment, alignment != 0);
 }
 
 class NiRefObject
@@ -451,10 +441,6 @@ Portal* Portal::BSPortal_ctor()
 }
 
 // @f4 0x141ccb4b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalSharedNode_dtor(void*, int);
 
 void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -462,11 +448,7 @@ void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalSharedNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

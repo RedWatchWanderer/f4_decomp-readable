@@ -140,11 +140,6 @@ AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransform
 
 // @f4 0x14171c2f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BShkVisibilityController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class BShkNonTransformController;
@@ -195,10 +190,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BShkVisibilityController, BST
 {
     object->AutoRegisterCreator<BShkVisibilityController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -206,11 +198,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BShkVisibilityController, BST
 
 // @f4 0x14171c340
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BShkVisibilityController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class BShkNonTransformController;
@@ -252,10 +239,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BShkVisibil
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -263,11 +247,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BShkVisibil
 
 // @f4 0x14171c390
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BShkVisibilityController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BShkNonTransformController;
 
 class BShkVisibilityController;
@@ -296,10 +275,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BShkVisibilityController, BShkN
 {
     object->BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -307,9 +283,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BShkVisibilityController, BShkN
 
 // @f4 0x14171c3e0
 namespace ns_BShkVisibilityController_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -336,9 +309,7 @@ BShkVisibilityController* BShkVisibilityController_scalar_deleting_dtor(BShkVisi
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -348,10 +319,6 @@ BShkVisibilityController* BShkVisibilityController_scalar_deleting_dtor(BShkVisi
 namespace ns_BSTDerivedCreator_Create_BShkVisibilityController {
 // src: RTTI. BSTDerivedCreator<BShkVisibilityController, BShkNonTransformController>, virtual slot 1: creates a new
 // visibility controller (MemoryManager-allocated, fields cleared).
-
-extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
 
 // src: RTTI (BShkNonTransformController)
 class NiRefObject;
@@ -363,9 +330,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 

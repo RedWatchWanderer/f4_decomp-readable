@@ -6,6 +6,7 @@
 #include "shared/NiColorA.h"
 #include "types/BSNiLinesConstructor.h"
 #include "types/NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d03510  bsmain/BSNiLinesConstructor.cpp:25
 namespace ns_BSNiLinesConstructor_ctor {
@@ -17,12 +18,6 @@ public:
 protected:
     static void UpdateInitState(char* buffer, unsigned int* fence);
 };
-
-extern "C" {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-}
-
 
 class NiNode {
 public:
@@ -50,9 +45,7 @@ public:
 };
 
 void* MemoryManager::AllocateChecked(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return ::MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static inline NiColorA* InitColors(NiColorA* colors) {
@@ -443,10 +436,6 @@ struct NiNode
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, int);
 void* ScrapHeap_Deallocate(void*, void*);
 
@@ -454,11 +443,7 @@ void BSNiLinesConstructor::Flush()
 {
     if (uiVertexCount > 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pscrapheap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+        void* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
         void* vertices = ScrapHeap_Allocate(pscrapheap, (((unsigned __int64)(unsigned int)uiVertexCount) * 3) << 2, 8);
         void* normals = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)uiVertexCount) << 4, 8);
         void* indices = ScrapHeap_Allocate(pscrapheap, ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)) + ((unsigned __int64)(unsigned int)(uiVertexCount * 2 - 2)), 8);

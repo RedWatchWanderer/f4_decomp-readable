@@ -8,6 +8,7 @@
 #include <new>
 #include <intrin.h>
 #include "types/BSNavmeshBounds.h"
+#include "MemoryManager.h"
 
 // @f4 0x14250e890  bspathfinding/BSNavmeshInfo.cpp:200
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -264,26 +265,6 @@ void BSNavmeshInfo::Write(BSPathingStreamWrite& arStream) {
 
 // @f4 0x14250ee60  bspathfinding/BSNavmeshInfo.cpp:75
 namespace ns_BSNavmeshInfo_SetBounds {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* ptr, bool aligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-
 class BSCompressedNavmeshBounds
 {
 public:
@@ -315,11 +296,11 @@ void BSNavmeshInfo::SetBounds(BSNavmeshBounds* apBounds)
     if (oldBounds)
     {
         oldBounds->~BSCompressedNavmeshBounds();
-        MemoryManager::GetSingleton().Deallocate(oldBounds, false);
+        MemoryManager::Instance().Deallocate(oldBounds, false);
     }
     if (newBounds)
     {
-        void* mem = MemoryManager::GetSingleton().Allocate(0x30, 0, false);
+        void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
         BSCompressedNavmeshBounds* p = new (mem) BSCompressedNavmeshBounds;
         pBounds = p;
         p->FromBSNavmeshBounds(*newBounds);

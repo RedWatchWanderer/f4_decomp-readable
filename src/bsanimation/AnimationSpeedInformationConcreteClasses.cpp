@@ -1969,20 +1969,11 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, int flags);
-
 // Scalar deleting destructor: runs the base destructor and releases the block when bit 0 is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(IBSTCreator<AnimationSpeedContour>* self, unsigned char freeStorage) {
     self->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (freeStorage & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1999,12 +1990,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<IndividualClipAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2012,10 +1997,7 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_IndividualClipAnimationS
 {
     object->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2032,12 +2014,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<SpeedSampledAnimationSpeedContour, BSTCreateFactoryManager<BSFixedString, AnimationSpeedContour, 32>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2045,10 +2021,7 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_SpeedSampledAnimationSpe
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2056,13 +2029,6 @@ IBSTCreator<AnimationSpeedContour>* AutoRegisterCreator_SpeedSampledAnimationSpe
 
 // @f4 0x1416f2110
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CollectionAnimationSpeedContour {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2078,9 +2044,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2088,13 +2052,6 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 
 // @f4 0x1416f2160
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_IndividualClipAnimationSpeedContour {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2110,9 +2067,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2120,13 +2075,6 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 
 // @f4 0x1416f21b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_SpeedSampledAnimationSpeedContour {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -2142,9 +2090,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2152,13 +2098,7 @@ void* IBSTCreator<AnimationSpeedContour>::AutoRegisterFactory_scalar_deleting_dt
 
 // @f4 0x1416f2200
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_AnimationSpeedContour_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 struct IBSTCreatorAnimationSpeedContour {
     void* vtable;
@@ -2171,12 +2111,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_CollectionAnimationSpeedContour(IBS
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2194,12 +2129,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2207,10 +2136,7 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_IndividualClipAnimationSpe
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2227,12 +2153,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<SpeedSampledAnimationSpeedContour, AnimationSpeedContour>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2240,10 +2160,7 @@ IBSTCreator<AnimationSpeedContour>* BSTDerivedCreator_SpeedSampledAnimationSpeed
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2260,21 +2177,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<AnimationSpeedContour> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<AnimationSpeedContour>* IBSTCreator_AnimationSpeedContour_ScalarDeletingDestructor(IBSTCreator<AnimationSpeedContour>* creator, uint32_t flags)
 {
     creator->IBSTCreator<AnimationSpeedContour>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -2282,10 +2190,6 @@ IBSTCreator<AnimationSpeedContour>* IBSTCreator_AnimationSpeedContour_ScalarDele
 
 // @f4 0x1416f2340
 namespace ns_CollectionAnimationSpeedContour_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member58
 {
 	char data[0x8];
@@ -2308,9 +2212,7 @@ CollectionAnimationSpeedContour* CollectionAnimationSpeedContour_scalar_deleting
 	AnimationSpeedContour_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2318,13 +2220,8 @@ CollectionAnimationSpeedContour* CollectionAnimationSpeedContour_scalar_deleting
 
 // @f4 0x1416f23b0
 namespace ns_BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct DirectionSampleData {
@@ -2343,9 +2240,7 @@ void* BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor(DirectionS
     BSTArrayBase_dtor(&object->SpeedSampleA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2353,11 +2248,6 @@ void* BSSpeedSampleStateData_DirectionSampleData_scalar_deleting_dtor(DirectionS
 
 // @f4 0x1416f2430
 namespace ns_IndividualClipAnimationSpeedContour_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class AnimationContourBase_AnimationSpeedContour_dtor {
 public:
     virtual ~AnimationContourBase_AnimationSpeedContour_dtor() throw();
@@ -2373,10 +2263,7 @@ public:
     virtual ~IndividualClipAnimationSpeedContour() throw() {}
 
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* IndividualClipAnimationSpeedContour_scalar_deleting_dtor(unsigned int flags);
@@ -2395,22 +2282,14 @@ void* IndividualClipAnimationSpeedContour::IndividualClipAnimationSpeedContour_s
 }   // namespace ns_IndividualClipAnimationSpeedContour_scalar_deleting_dtor
 
 // @f4 0x1416f24a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void SpeedSampledAnimationSpeedContour_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* SpeedSampledAnimationSpeedContour_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     SpeedSampledAnimationSpeedContour_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2561,12 +2440,6 @@ void BSTScatterTableKernel_ConstructEntry_AnimationSpeedContour_32(ChainTarget* 
 
 // @f4 0x1416f2800  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CollectionAnimationSpeedContour {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -2603,9 +2476,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void Dummy0();
@@ -2633,12 +2504,8 @@ namespace ns_BSTDerivedCreator_Create_IndividualClipAnimationSpeedContour {
 // vtable of IndividualClipAnimationSpeedContour (src: RTTI)
 extern const void* const IndividualClipAnimationSpeedContour_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern float NiPoint3_ZERO[3];
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned);
 void AnimationSpeedContour_ctor(void* contour);
 void BSFixedString_ctor(void* member);
 
@@ -2654,10 +2521,8 @@ struct IndividualClipAnimationSpeedContour {
 // src: RTTI (BSTDerivedCreator<IndividualClipAnimationSpeedContour, AnimationSpeedContour>: creates one contour)
 IndividualClipAnimationSpeedContour* CreateIndividualClipAnimationSpeedContour()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     IndividualClipAnimationSpeedContour* contour = static_cast<IndividualClipAnimationSpeedContour*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(IndividualClipAnimationSpeedContour), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(IndividualClipAnimationSpeedContour), 0, false));
     if (contour) {
         AnimationSpeedContour_ctor(contour);
         contour->vtable = IndividualClipAnimationSpeedContour_vftable;
@@ -2674,12 +2539,6 @@ IndividualClipAnimationSpeedContour* CreateIndividualClipAnimationSpeedContour()
 
 // @f4 0x1416f2930  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_SpeedSampledAnimationSpeedContour {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-ins for the BSTArray constructors, which BSTArray.h does not declare yet (see its notes).
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -2719,9 +2578,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual ~SpeedSampledAnimationSpeedContour();

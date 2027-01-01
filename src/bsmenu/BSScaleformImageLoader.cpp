@@ -15,6 +15,7 @@
 #include "shared/BSTScatterTableHeapAllocator.h"
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1422e5860  bsmenu/BSScaleformImageLoader.cpp:65
 namespace ns_BSScaleformImageLoader_ctor {
@@ -709,12 +710,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry* pTable;           // +0x20
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern char MemoryManager_Instance_uiinitFence;
-
 extern "C" void Scaleform_RefCountImpl_Release(void* obj);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, bool c);
 
 // src: PC_PDB_2019 0x1422e6160
 void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* self, void (*aFunctor)(unsigned int&, void*&), unsigned char abFreeMemory)
@@ -736,9 +732,7 @@ void BSTScatterTableBase_KillTable_BSScaleformImageLoader(BSTScatterTableBase* s
         }
         if (doFree) {
             BSTScatterTableEntry* table = self->pTable;
-            if (*(unsigned int*)&MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, table, false);
+            MemoryManager::Instance().Deallocate(table, false);
             self->uiSize = zero;
             self->pTable = 0;
         }
@@ -1054,22 +1048,6 @@ void* BSScaleformImageLoader_TextureEntry_ctor(BSScaleformImageLoader_TextureEnt
 
 // @f4 0x1422e66c0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSScaleformImageLoader {
-extern char MemoryManager_Instance_cbuffer[];      // cbuffer
-extern uint32_t MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager {
-public:
-    void Deallocate(void*, bool) throw();
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char*, uint32_t*) throw();
-};
-
 void Scaleform_RefCountImpl_Release(void* p) throw();
 
 namespace BSScaleformImageLoader
@@ -1149,7 +1127,7 @@ BSTScatterTableBase<TextureEntryTraits>::~BSTScatterTableBase()
             ++e;
         }
         entry_type* table = pTable;
-        MemoryManager::GetSingleton().Deallocate(table, false);
+        MemoryManager::Instance().Deallocate(table, false);
         this->uiCapacity = 0;
         this->uiFreeCount = 0;
         pTable = 0;
@@ -1275,10 +1253,6 @@ struct BSTScatterTableEntry
     void* pNext; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void Scaleform_RefCountImpl_Release(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(BSTScatterTableEntry* apArg1, int apArg2)
@@ -1290,11 +1264,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSScaleformImageLoader(BSTScatte
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1410,16 +1380,11 @@ void BSTScatterTableKernel_ConstructEntry_BSScaleformImageLoader(BSTScatterTable
 // @f4 0x1422e6a70  bscore/BSTScatterTable.h:1666
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTScatterTableHeapAllocator_Deallocate_BSScaleformImageLoader(void* apArg1, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x1422e6ad0  bscore/bsthashmap.h:211
@@ -1656,12 +1621,6 @@ namespace ns_BSTScatterTableBase_Rehash_BSScaleformImageLoader {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct BSTScatterTableEntry
@@ -1691,9 +1650,7 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1722,9 +1679,7 @@ void BSTScatterTableBase_Rehash_BSScaleformImageLoader(Table_BSTScatterTableBase
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSScaleformImageLoader

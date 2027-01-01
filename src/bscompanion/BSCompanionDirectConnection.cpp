@@ -185,13 +185,6 @@ void BSCompanionDirectConnection_Disconnect(BSCompanionDirectConnection* apArg1)
 
 // @f4 0x141b0ced0
 namespace ns_BSCompanionDirectConnection_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-
 class Base_BSCompanionConnection_dtor
 {
 public:
@@ -205,9 +198,7 @@ class BSCompanionDirectConnection : public Base_BSCompanionConnection_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~BSCompanionDirectConnection() throw() {}

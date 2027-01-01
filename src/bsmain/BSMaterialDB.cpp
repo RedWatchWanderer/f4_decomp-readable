@@ -34,18 +34,11 @@
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSShaderData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSMaterialDB_DBTraits_Destroy(void** arpMaterialData) {
@@ -902,11 +895,7 @@ struct ShaderEntry;
 struct BSResource_REntryCache;
 
 extern ShaderEntry BSResource_REntryCache_deadbeef_BSShaderData;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ID& id);
@@ -951,9 +940,7 @@ struct BSTAtomicValue {
 
 inline void* MemoryAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct SpinWait {
@@ -1097,9 +1084,6 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
 // @f4 0x141c9dde0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1148,9 +1132,7 @@ public:
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -2500,11 +2482,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2 {
 // src: PC_PDB_2019 0x141c9f300
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,2>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSMaterialDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -2561,9 +2538,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -2576,10 +2551,6 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f390
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(void*, int);
 
 void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2587,33 +2558,21 @@ void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1
     BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141c9f3f0
 namespace ns_BSShaderData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSShaderData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSShaderData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2636,12 +2595,8 @@ struct ReleaseQueue
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(RefObject* obj);
 void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, RefObject* obj);
 void BSFixedString_dtor(BSFixedString* member);
-void MemoryManager_UpdateInitState(ObjectPool* pool, int* state);
-void MemoryManager_Deallocate(ObjectPool* pool, void* mem, int flags);
 
 extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSQueuedResourceCollection_HandleEntry
 {
@@ -2670,9 +2625,7 @@ BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry::
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -2692,12 +2645,6 @@ void QueuedFile_dtor(QueueBase* base) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// The engine's heap.  src: reasoned name
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
 
 // src: RTTI QueuedFile
 struct QueueBase {
@@ -2747,9 +2694,7 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -3629,18 +3574,12 @@ struct HeapObject {
     uint32_t field_28;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(MemoryManager::Instance().Allocate(sizeof(HeapObject), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;

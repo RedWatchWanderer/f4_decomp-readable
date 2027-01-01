@@ -301,25 +301,8 @@ public:
     void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type, std::unique_ptr<T>& message);
 };
 
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) unsigned int etMemContextS;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 class ScopedMemoryContext {
 public:
@@ -337,8 +320,8 @@ public:
     virtual ~BSUIMessageData();
     virtual void* GetData();
     virtual const void* GetData() const;
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    void operator delete(void* ptr) { MemoryManager::GetSingleton().Deallocate(ptr, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    void operator delete(void* ptr) { MemoryManager::Instance().Deallocate(ptr, false); }
 
     static void SendUIStringFloatMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type,
                                          const BSFixedString& text, float number);
@@ -509,24 +492,7 @@ class Event;
 
 enum UI_MESSAGE_TYPE { UIMT_SCALEFORM_EVENT = 5 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) uint32_t etMemContextS;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
 
 class MemoryContext {
 public:
@@ -552,7 +518,7 @@ class IUIMessageData : public UIMessage {
 public:
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* storage);
 };

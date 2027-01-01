@@ -930,11 +930,6 @@ void MasterTextureDB::BSTextureArray_MasterTextureDB_AddToPendingMappings(void* 
 
 // @f4 0x141ce9ef0  bsmain/BSTextureArray.cpp:986
 namespace ns_BSTextureArray_MasterTextureDB_Create {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
-
 namespace BSBTreeFile {
 template <class E, class K, int N> struct PGFSEDL {
     typedef E EntryType;
@@ -971,9 +966,7 @@ public:
 class MasterTexture : public Texture {
 public:
     static void *operator new(size_t aSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     MasterTexture(const Info &arInfo, unsigned auiRequiredSlices) throw();
     char pad10[0x188 - 0x10];

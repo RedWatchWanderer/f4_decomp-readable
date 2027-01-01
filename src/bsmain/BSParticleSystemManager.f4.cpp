@@ -19,18 +19,6 @@
 namespace ns_BSParticleSystemManager_CreateClone {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
 {
@@ -47,8 +35,8 @@ class NiCloningProcess;
 class __declspec(align(16)) NiAVObject : public NiObject
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0x10, true); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, true); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, true); }
 };
 
 class NiNode : public NiAVObject
@@ -92,10 +80,6 @@ public:
 class NiNode : public NiAVObject
 {
 };
-
-extern char MemoryManager_Instance_cbuffer[1];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* apBuffer, unsigned int* apInitFence);
 
 class BSMasterParticleSystem : public NiNode
 {
@@ -163,11 +147,7 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0x10, true);
+        return MemoryManager::Instance().Allocate(auiSize, 0x10, true);
     }
 
     BSMasterParticleSystem();

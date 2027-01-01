@@ -965,9 +965,6 @@ void BSTArray_dtor_bhkCharacterPointCollector(BSTArray* apArg1)
 
 // @f4 0x141e1c6c0
 namespace ns_bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -992,9 +989,7 @@ CollisionData* bhkCharacterPointCollector_CollisionData_scalar_deleting_dtor(Col
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

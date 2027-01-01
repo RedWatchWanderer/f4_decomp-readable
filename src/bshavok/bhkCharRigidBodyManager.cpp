@@ -1156,22 +1156,12 @@ template unsigned int BSTArray<bhkCharRigidBodyController*, BSTArrayHeapAllocato
 
 // @f4 0x141dd51f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkCharRigidBodyController
 
@@ -1406,12 +1396,6 @@ struct BSTScatterTableBase
 	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* pTable;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 void BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries, uint32_t hash, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entry);
 
@@ -1421,10 +1405,8 @@ void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(BSTScatterTableBase* 
 	uint32_t oldCapacity = table->uiSize;
 	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int* entries = static_cast<BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int*>(
-		MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uinewsize * sizeof(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int), 0, false));
+		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int), 0, false));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1453,9 +1435,7 @@ void BSTScatterTableBase_Rehash_bhkCharRigidBodyController(BSTScatterTableBase* 
 		}
 		++pentry;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+	MemoryManager::Instance().Deallocate(poldTable, false);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkCharRigidBodyController
 

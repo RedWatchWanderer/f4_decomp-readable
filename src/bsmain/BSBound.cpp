@@ -7,6 +7,7 @@
 #include "Setting.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd76e0  bsmain/BSBound.cpp:39
 namespace ns_BSBound_CreateClone {
@@ -125,12 +126,8 @@ void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127
 namespace ns_BSBound_CreateObject {
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSBound_ctor(void*);
@@ -139,11 +136,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BSBound_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* result2 = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
     void* value5;
     if (result2 != 0)
     {
@@ -281,10 +274,6 @@ BSBound* BSBound_ctor(BSBound* self)
 
 // @f4 0x141cd7a40
 namespace ns_BSBound_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(void*, int);
 
 void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -292,11 +281,7 @@ void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

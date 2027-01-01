@@ -9,6 +9,7 @@
 #include "types/InvMarkerData.h"
 #include "types/BSInvMarker.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cfc620  bsmain/BSInvMarker.cpp:180
 
@@ -317,14 +318,9 @@ void BSInvMarker_IsEqual(void)
 
 // @f4 0x141cfca80  bsmain/BSInvMarker.cpp:134
 namespace ns_BSInvMarker_CreateObject {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 extern uint8_t atexit_BSFixedString_QEmptyString_empty_address;
 extern uint8_t BSInvMarker_TagS;
-
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 struct Marker
 {
@@ -350,10 +346,7 @@ void atexit_atonexit(const void* obj);
 
 Marker* BSInvMarker_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Marker* pf = (Marker*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Marker* pf = (Marker*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if (pf)
     {
         NiExtraData_ctor(pf);
@@ -421,13 +414,6 @@ void CreateNS_BSInvMarker_Create(void)
 
 // @f4 0x141cfcc60
 namespace ns_BSInvMarker_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -444,9 +430,7 @@ void* BSInvMarker::BSInvMarker_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInvMarker::~BSInvMarker();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

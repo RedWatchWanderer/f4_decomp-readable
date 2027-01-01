@@ -18,11 +18,6 @@
 
 // @f4 0x141cfd060  bsmain/BSMultiBoundCapsule.cpp:42
 namespace ns_BSMultiBoundCapsule_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the shape base class; its constructor is BSMultiBoundShape_ctor.
 class BSMultiBoundShape_ctor_
 {
@@ -51,9 +46,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     NiPoint3 PointA;   // 0x18
@@ -165,19 +158,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundCapsule_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundShape_ctor(NiObject*);
 
 NiObject* BSMultiBoundCapsule_CreateObject()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);
@@ -314,19 +300,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundCapsule_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundShape_ctor(NiObject*);
 
 NiObject* CreateNS_BSMultiBoundCapsule_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x38, 0, false));
 	if (r1)
 	{
 	BSMultiBoundShape_ctor(r1);
@@ -341,20 +320,13 @@ NiObject* CreateNS_BSMultiBoundCapsule_Create()
 namespace ns_BSMultiBoundCapsule_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSMultiBoundCapsule; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSMultiBoundCapsule(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

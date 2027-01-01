@@ -147,11 +147,6 @@ void** BSTArrayHeapAllocator_ctor(void** apThis)
 
 // @f4 0x141b10ff0  bscore/BSTArray.cpp:43
 namespace ns_BSTArrayHeapAllocator_Allocate {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t count, uint32_t itemSize, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct BSTArrayHeapAllocator {
     void* pBuffer;
     uint32_t iAllocSize;
@@ -163,10 +158,7 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint
     if (aiMinNewSize > inewSize) {
         inewSize = aiMinNewSize;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* ptr = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, inewSize * aiElemSize, 0, false);
+    void* ptr = MemoryManager::Instance().Allocate(inewSize * aiElemSize, 0, false);
     self->pBuffer = ptr;
     if (ptr != nullptr) {
         self->iAllocSize = inewSize;
@@ -177,19 +169,10 @@ extern "C" bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator* self, uint
 
 // @f4 0x141b111f0  bscore/BSTArray.cpp:130
 namespace ns_BSTArrayHeapAllocator_Deallocate {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 void BSTArrayHeapAllocator_Deallocate(BSTArrayHeapAllocator* allocator)
 {
     void* data = allocator->data;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+    MemoryManager::Instance().Deallocate(data, false);
     allocator->data = 0;
     allocator->capacity = 0;
 }
@@ -215,11 +198,7 @@ void BSTArrayInternal_SwapElements(unsigned __int64 apBuffer1, unsigned __int64 
 
 // @f4 0x141b112d0  bscore/BSTArray.cpp:171
 namespace ns_BSScrapArrayAllocator_Allocate {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSScrapArrayAllocator {
     void* pScrapHeap;
@@ -229,10 +208,7 @@ struct BSScrapArrayAllocator {
 
 extern "C" bool BSScrapArrayAllocator_Allocate(BSScrapArrayAllocator* self, uint32_t auiMinNewSize, uint32_t auiElemSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     self->pScrapHeap = heap;
     void* data = ScrapHeap_Allocate(heap, auiMinNewSize * auiElemSize, 8);
     self->pBuffer = data;
@@ -377,20 +353,12 @@ struct BSTAlignedHeapArrayAllocatorBase
     void Deallocate();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTAlignedHeapArrayAllocatorBase::Deallocate()
 {
 	unsigned __int64 v0 = pBuffer;
 	if (v0)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)v0, true);
+	MemoryManager::Instance().Deallocate((void*)v0, true);
 	pBuffer = 0;
 	iAllocSize = 0;
 	return;
@@ -408,11 +376,6 @@ void BSTAlignedHeapArrayAllocatorBase_dtor()
 
 // @f4 0x141b117a0  bscore/BSTArray.cpp:392
 namespace ns_BSTAlignedScrapArrayAllocatorBase_ctor {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSTAlignedScrapArrayAllocatorBase {
     void* pScrapHeap;
     void* pBuffer;
@@ -421,10 +384,7 @@ struct BSTAlignedScrapArrayAllocatorBase {
 
 extern "C" BSTAlignedScrapArrayAllocatorBase* BSTAlignedScrapArrayAllocatorBase_ctor(BSTAlignedScrapArrayAllocatorBase* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    self->pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    self->pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     self->pBuffer = nullptr;
     self->iAllocSize = 0;
     return self;

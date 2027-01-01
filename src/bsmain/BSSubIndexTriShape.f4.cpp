@@ -14,8 +14,6 @@
 
 // @f4 0x141cd4b70  bsmain/BSSubIndexTriShape.cpp:174
 namespace ns_BSSubIndexTriShape_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" long _InterlockedIncrement(volatile long* addend);
 extern "C" long _InterlockedDecrement(volatile long* addend);
 
@@ -125,9 +123,6 @@ namespace ns_BSSubIndexTriShape_ctor_uint64 {
 // Builds an indexed triangle shape: the base shape takes the vertex data, then the segment records
 // are carved out of the engine heap and the custom-index members are cleared.
 
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 class MemoryManager
 {
 protected:
@@ -139,9 +134,7 @@ public:
 	// Carves a block for one engine object out of the shared heap.
 	static void* AllocateBlock(unsigned __int64 size)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+		return ::MemoryManager::Instance().Allocate(size, 0, false);
 	}
 };
 
@@ -273,10 +266,6 @@ BSSubIndexTriShape::~BSSubIndexTriShape()
 
 // @f4 0x141cd53a0  bsmain/BSSubIndexTriShape.cpp:115
 namespace ns_BSSubIndexTriShape_lambda_015c1785_operator_call {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitFence);
-
 extern "C" BSFixedString BSSegmentDataStorage_TagS;
 
 
@@ -294,9 +283,7 @@ class BSSegmentDataStorage : public NiExtraData
 public:
     static void* operator new(size_t aSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     BSSegmentDataStorage(BSGeometrySegmentData* apSegmentData)

@@ -19,6 +19,7 @@
 #include "BSTEventSource.h"
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -467,14 +468,10 @@ struct AnimationFileListener
     unsigned char StanceSubgraphsWithFileA[0x38]; // +0x80
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable[];
 extern unsigned char AnimationFileListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_RegisterArchive2RegisteredEvent(AnimationFileListener*, int);
 
 void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, int apArg2)
@@ -488,11 +485,7 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
     BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

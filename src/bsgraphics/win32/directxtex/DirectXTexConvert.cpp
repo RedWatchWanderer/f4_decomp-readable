@@ -1602,39 +1602,21 @@ HRESULT _Convert(const Image& srcImage, DWORD filter, const Image& destImage) th
 
 // @f4 0x141d458d0  VC/Memory:1398
 namespace ns_std_unique_ptr_m128_aligned_deleter_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint8_t* heap, uint32_t* state);
-void MemoryManager_Deallocate(uint8_t* heap, void* block, bool flag);
-
 void std_unique_ptr_m128_aligned_deleter_dtor(void** blockHolder) {
     void* block = *blockHolder;
     if (block == nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+    return MemoryManager::Instance().Deallocate(block, true);
 }
 }   // namespace ns_std_unique_ptr_m128_aligned_deleter_dtor
 
 // @f4 0x141d45930  bsgraphics/win32/directxtex/scoped.h:24
 namespace ns_aligned_deleter_operator_call {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_Deallocate(void*, void*, bool);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void aligned_deleter_operator_call(void*, void* p)
 {
     if (p != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, true);
+        MemoryManager::Instance().Deallocate(p, true);
     }
 }
 }   // namespace ns_aligned_deleter_operator_call
@@ -2506,19 +2488,11 @@ void XMStoreHalf4(XMHALF4* pDestination, FXMVECTOR V)
 
 // @f4 0x141d46d30  VC/Memory:1442
 namespace ns_std_unique_ptr_m128_aligned_deleter_Delete {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 extern "C" void std_unique_ptr_m128_aligned_deleter_Delete(void** self)
 {
     void* ptr = *self;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+        MemoryManager::Instance().Deallocate(ptr, true);
     }
 }
 }   // namespace ns_std_unique_ptr_m128_aligned_deleter_Delete

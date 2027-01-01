@@ -24,6 +24,7 @@
 #include "types/hknpRagdollData.h"
 #include "types/hkbnpSerializedRagdollInterface.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x141734a60  bsanimation/BSRagdollUtils.cpp:26
 namespace ns_hkbnpSerializedRagdollInterfaceClass_ctor {
@@ -484,13 +485,6 @@ namespace ns_BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator {
 // src: PC_PDB_2019 0x141735120
 // BSTScatterTableBase<...>::KillTable<void __cdecl(short const&, short const&)>
 
-extern "C" {
-    void MemoryManager_Deallocate(void* manager, void* block, bool release);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
 typedef struct
 {
     short key;             // +0
@@ -532,9 +526,7 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
         if (abFreeMemory)
         {
             Entry* tbl = s->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, tbl, false);
+            MemoryManager::Instance().Deallocate(tbl, false);
             s->count = z;
             s->pTable = (Entry*)z;
         }
@@ -649,10 +641,6 @@ struct BSTScatterTableBase
 };
 
 extern char BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
 BSTScatterTableBase* BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
@@ -675,9 +663,7 @@ BSTScatterTableBase* BSTScatterTableBase_ctor_short_BSTScatterTableHeapAllocator
     table->pTerminator = reinterpret_cast<BSTScatterTableEntry_short_short*>(&BSTScatterTableKernel_deadbeef_short_BSTScatterTableHeapAllocator);
     BSTScatterTableEntry_short_short* entries;
     if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry_short_short*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size_t(capacity) << 4, 0, false));
+        entries = static_cast<BSTScatterTableEntry_short_short*>(MemoryManager::Instance().Allocate(size_t(capacity) << 4, 0, false));
     } else {
         entries = 0;
     }
@@ -971,11 +957,7 @@ void MemoryManager_UpdateInitState(void*, void*);
 
 void BSTScatterTableHeapAllocator_Deallocate_short(void* apArg1, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 
 // @f4 0x141735ad0  bscore/BSTScatterTable.h:236
@@ -1135,33 +1117,6 @@ void* BSTScatterTableKernel_QTerminatorAddr_short()
 // @f4 0x141735ba0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_short_BSTScatterTableHeapAllocator {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

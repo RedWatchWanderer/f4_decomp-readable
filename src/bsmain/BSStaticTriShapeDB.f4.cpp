@@ -2497,30 +2497,10 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
 
 // @f4 0x141c86c80  bsmain/BSStaticTriShapeDB.cpp:508
 namespace ns_BSStaticTriShapeDB_CsgStream_ctor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Heap allocation through the engine's memory manager.
 inline void* MemoryAllocate(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // src: PC_PDB_2019 (class name)

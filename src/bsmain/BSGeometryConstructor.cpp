@@ -920,15 +920,9 @@ template BSTArray<NiColorA, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x141ce4970
 namespace ns_BSSupportedShapeConstructor_scalar_deleting_dtor {
-struct MemoryManager;
 struct ManagedObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSShapeConstructor_dtor(ManagedObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 // Scalar deleting destructor: destroys the object and frees its memory when bit 0 of flags is set.
 ManagedObject* BSSupportedShapeConstructor_scalar_deleting_dtor(ManagedObject* object, uint32_t flags)
@@ -936,11 +930,7 @@ ManagedObject* BSSupportedShapeConstructor_scalar_deleting_dtor(ManagedObject* o
     BSShapeConstructor_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -948,12 +938,6 @@ ManagedObject* BSSupportedShapeConstructor_scalar_deleting_dtor(ManagedObject* o
 
 // @f4 0x141ce49d0
 namespace ns_BSArrowConstructor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager init fence
-
-void MemoryManager_UpdateInitState(void *cbuffer, unsigned *initFence);   // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-
 void BSShapeConstructor_dtor(void *self);  // BSShapeConstructor::~BSShapeConstructor  // src: PDB 1.10.155
 
 // BSArrowConstructor::`scalar deleting destructor' (virtual slot 0)  // src: PDB 1.10.155
@@ -962,9 +946,7 @@ void *BSArrowConstructor_scalar_deleting_dtor(void *thisPtr, int shouldDeallocat
     BSShapeConstructor_dtor(thisPtr);
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -972,10 +954,6 @@ void *BSArrowConstructor_scalar_deleting_dtor(void *thisPtr, int shouldDeallocat
 
 // @f4 0x141ce4a30
 namespace ns_BSBoxConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -983,11 +961,7 @@ void* BSBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -995,10 +969,6 @@ void* BSBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4a90
 namespace ns_BSCapsuleConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSCapsuleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1006,11 +976,7 @@ void* BSCapsuleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1018,10 +984,6 @@ void* BSCapsuleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4af0
 namespace ns_BSCircleConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSCircleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1029,21 +991,13 @@ void* BSCircleConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSCircleConstructor_scalar_deleting_dtor
 
 // @f4 0x141ce4b50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSCylinderConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1051,21 +1005,13 @@ void* BSCylinderConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141ce4bb0
 namespace ns_BSDiskConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSDiskConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1073,11 +1019,7 @@ void* BSDiskConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1085,10 +1027,6 @@ void* BSDiskConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4c10
 namespace ns_BSFlatQuadConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSFlatQuadConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1096,11 +1034,7 @@ void* BSFlatQuadConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1108,10 +1042,6 @@ void* BSFlatQuadConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4c70
 namespace ns_BSOrientedBoxConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSOrientedBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1119,11 +1049,7 @@ void* BSOrientedBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1131,10 +1057,6 @@ void* BSOrientedBoxConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4cd0
 namespace ns_BSRingConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSRingConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1142,11 +1064,7 @@ void* BSRingConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1154,10 +1072,6 @@ void* BSRingConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4d30
 namespace ns_BSShapeConstructor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShapeConstructor_dtor(void*, int);
 
 void* BSShapeConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1165,11 +1079,7 @@ void* BSShapeConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShapeConstructor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1177,20 +1087,10 @@ void* BSShapeConstructor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141ce4d90
 namespace ns_BSSphereConstructor_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Builds bounding spheres; its destructor runs out of line.

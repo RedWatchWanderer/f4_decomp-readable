@@ -18,6 +18,7 @@
 #include "types/BSBoneLODExtraData.h"
 #include "shared/NiBinaryStream.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141cf8c00  bsmain/BSBoneLODExtraData.cpp:233
 namespace ns_BSBoneLODTuple_SaveBinary {
@@ -686,9 +687,6 @@ BSBoneLODTuple* BSBoneLODTuple_operator_assign(BSBoneLODTuple* apThis, BSBoneLOD
 namespace ns_BSBoneLODExtraData_scalar_deleting_dtor {
 // BSBoneLODExtraData vftable  // src: RTTI
 extern const unsigned char BSBoneLODExtraData_vftable[];
-// MemoryManager::Instance cbuffer and init fence  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BSBoneLODExtraData  // src: PDB 1.10.155
 struct BSBoneLODExtraData {
@@ -700,10 +698,6 @@ struct BSBoneLODExtraData {
 void BSTArray_BSBoneLODTuple_BSTArrayHeapAllocator_dtor(void* pBoneLODA);
 // NiExtraData::~NiExtraData  // src: PDB 1.10.155
 void NiExtraData_dtor(BSBoneLODExtraData* thisObj);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, bool zero);
 
 // BSBoneLODExtraData::`scalar deleting destructor'  // src: PDB 1.10.155
 BSBoneLODExtraData* BSBoneLODExtraData_scalar_deleting_dtor(BSBoneLODExtraData* thisObj, int flags)
@@ -713,9 +707,7 @@ BSBoneLODExtraData* BSBoneLODExtraData_scalar_deleting_dtor(BSBoneLODExtraData* 
     NiExtraData_dtor(thisObj);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisObj, false);
+        MemoryManager::Instance().Deallocate(thisObj, false);
     }
     return thisObj;
 }
@@ -723,10 +715,6 @@ BSBoneLODExtraData* BSBoneLODExtraData_scalar_deleting_dtor(BSBoneLODExtraData* 
 
 // @f4 0x141cf9700
 namespace ns_BSBoneLODTuple_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSBoneLODTuple_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -734,11 +722,7 @@ void* BSBoneLODTuple_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

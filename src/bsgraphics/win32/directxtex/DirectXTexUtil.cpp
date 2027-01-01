@@ -291,13 +291,6 @@ size_t DirectX_TexMetadata_ComputeIndex(const TexMetadata* self, size_t mip, siz
 
 // @f4 0x141d38330  bsgraphics/win32/directxtex/DirectXTexUtil.cpp:511
 namespace ns_DirectX_Blob_Initialize {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct Blob
 {
     void* _buffer;
@@ -316,10 +309,8 @@ int32_t Blob::DirectX_Blob_Initialize(size_t size)
         return invalidArgument;
 
     DirectX_Blob_Release(this);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    _buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    _buffer = MemoryManager::Instance().Allocate(size, 16, true);
     if (!_buffer)
     {
         DirectX_Blob_Release(this);
@@ -336,16 +327,10 @@ namespace ns_DirectX_Blob_Release {
 // src: DirectXTex (MIT License, Microsoft Corporation), Blob::Release in
 // DirectXTexUtil.cpp: frees a memory blob.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 // _aligned_free through the game's memory manager
 static inline void AlignedFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, true);
+    MemoryManager::Instance().Deallocate(memory, true);
 }
 
 struct Blob

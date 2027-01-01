@@ -31,6 +31,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "shared/BSStreamHeader.h"
 #include "types/NiStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd84e0  bsmain/BSMultiBoundNode.cpp:139
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -294,12 +295,6 @@ namespace ns_BSMultiBoundNode_CreateObject {
 // small-block pool, builds the NiNode base, installs the vtable and clears the multi-bound
 // fields.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void* MemoryManager_Allocate(InstancePool* a_pool, unsigned long long a_size, unsigned int a_alignment, bool a_aligned);
-
 class BSMultiBound;
 class BSMultiBoundNode
 {
@@ -316,10 +311,7 @@ public:
 
 BSMultiBoundNode* BSMultiBoundNode_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence.state != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true));
+    BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
     if (node) {
         node->BSNiNode_ctor();
         // The empty destructor emits no vptr store under Clang. The loader
@@ -970,8 +962,6 @@ void NiStreamSaveEnum_BSCullingProcess_BSCPCullingType(NiStream* kStream, const 
 namespace ns_BSMultiBoundNode_scalar_deleting_dtor {
 extern "C" {
 extern const void* const BSMultiBoundNode_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 }
 
 struct BSMultiBound
@@ -1028,8 +1018,6 @@ struct BSMultiBoundNode
 };
 
 void BSNiNode_dtor(BSMultiBoundNode* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, bool flag);
 
 void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t flags)
 {
@@ -1055,9 +1043,7 @@ void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

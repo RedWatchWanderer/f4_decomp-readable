@@ -9,6 +9,7 @@
 #include "types/D3D11_SUBRESOURCE_DATA.h"
 #include "types/DXGI_SAMPLE_DESC.h"
 #include "enums/D3D11_USAGE.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d47600  bsgraphics/win32/directxtex/DirectXTexD3D11.cpp:158
 namespace ns_DirectX_IsSupportedTexture {
@@ -279,24 +280,6 @@ bool IsSupportedTexture(ID3D11Device* pDevice, const TexMetadata& metadata) {
 namespace ns_DirectX_CreateTexture {
 void* operator new[](size_t size);
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* instanceBuf, unsigned int* initState);
-public:
-    void Deallocate(void* ptr, bool aligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 enum DXGI_FORMAT {
     DXGI_FORMAT_UNKNOWN = 0
 };
@@ -388,7 +371,7 @@ struct ScopedSubresourceArray {
     D3D11_SUBRESOURCE_DATA* _Myptr;
     __forceinline ScopedSubresourceArray(D3D11_SUBRESOURCE_DATA* p) : _Myptr(p) {}
     __forceinline ~ScopedSubresourceArray() {
-        MemoryManager::GetSingleton()->Deallocate(_Myptr, false);
+        MemoryManager::Instance().Deallocate(_Myptr, false);
     }
 };
 
@@ -1445,39 +1428,19 @@ void ScopedObject_ID3D11Texture3D_dtor(IUnknown** apObject)
 }   // namespace ns_ScopedObject_ID3D11Texture3D_dtor
 
 // @f4 0x141d48890  VC/Memory:1555
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_dtor_D3D11_SUBRESOURCE_DATA(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x141d48960  VC/Memory:1169
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_default_delete_D3D11_SUBRESOURCE_DATA_0_operator_call(void*, void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x141d489a0  bsgraphics/win32/directxtex/directxtex.inl:164
@@ -1527,20 +1490,10 @@ __int64 ScopedObject_ID3D11Texture3D_Get(const __int64* value)
 }
 
 // @f4 0x141d48a30  VC/Memory:1614
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_Delete_D3D11_SUBRESOURCE_DATA(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }

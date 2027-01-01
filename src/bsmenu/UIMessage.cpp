@@ -5,6 +5,7 @@
 #include "shared/Member8_Object.h"
 #include "BSFixedString.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x142050220  bsmenu/UIMessage.cpp:32
 namespace ns_UIMessage_ctor_BSFixedString {
@@ -90,19 +91,12 @@ UIMessage* UIMessage_ctor(UIMessage* apThis)
 
 // @f4 0x1420502e0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t UIMessage_vftable[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* UIMessage_scalar_deleting_dtor(void** self, uint32_t flags) {

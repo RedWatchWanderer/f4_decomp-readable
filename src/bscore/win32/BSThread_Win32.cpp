@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/CriticalSection.h"
 #include "types/BSCriticalSection.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b15970  bscore/win32/BSThread_Win32.cpp:56
 // Does nothing (an empty override or callback).
@@ -229,14 +230,10 @@ struct BSThread
     unsigned char bThreadIsActive; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSThread_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
 extern "C" __declspec(dllimport) void* __stdcall EnterCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, BSThread*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) void* __stdcall LeaveCriticalSection(void*);
 
 BSThread* BSThread_scalar_deleting_dtor(BSThread* apArg1, int apArg2)
@@ -253,11 +250,7 @@ BSThread* BSThread_scalar_deleting_dtor(BSThread* apArg1, int apArg2)
     DeleteCriticalSection(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

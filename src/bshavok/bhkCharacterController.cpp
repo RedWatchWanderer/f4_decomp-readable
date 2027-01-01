@@ -2996,10 +2996,6 @@ void* bhkCharacterController::GetBumpedCharacterController() { return spBumpedCh
 // @f4 0x141d9b5c0  bshavok/bhkCharacterController.cpp:2421
 namespace ns_bhkCharacterController_ClearHurtfulHits {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state) throw();
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -3073,9 +3069,7 @@ void bhkCharacterController::ClearHurtfulHits() throw()
                         NiRefObject* body = d->spColObj;
                         if (body && AtomicDecrement((long*)&body->m_uiRefCount) == 0)
                             body->DeleteThis();
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Instance_cbuffer.Deallocate(d, true);
+                        MemoryManager::Instance().Deallocate(d, true);
                     }
                     e->pNext = 0;
                 }
@@ -3427,16 +3421,10 @@ protected:
 // Per-thread memory-context id, saved and restored around the setup.  // src: reasoned
 extern __declspec(thread) int etMemContextS;
 
-// Head of the engine memory context handed to the allocator, and its init fence.
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // Shared biped orientation controller used when the info asks for no new one.
 extern bhkICharOrientationController* BSTSingletonSDMBase_pinstanceS_bhkBipedOrientationController;
 
 void bhkCharacterController_InitShapes(bhkCharacterController*, bhkCharacterControllerCinfo const&);      // InitShapes
-void MemoryManager_UpdateInitState(void*, unsigned int*);                                            // UpdateInitState
-void* MemoryManager_Allocate(void*, unsigned int, unsigned int, bool);                        // Allocate
 void* bhkQuadOrientationController_ctor(void*, bhkCharacterController*, NiAVObject*);                     // quad orientation controller ctor
 
 typedef void (*InitPhysicsSystemImplFn)(bhkCharacterController*, bhkCharacterControllerCinfo const&);
@@ -3493,11 +3481,8 @@ void bhkCharacterController::Init(bhkCharacterControllerCinfo const& arInfo)
 
     if ( (arInfo.uiFlags & 1) != 0 )
     {
-        if ( MemoryManager_Instance_uiinitFence != 2 )
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
         bhkICharOrientationController* ctrl =
-            (bhkICharOrientationController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xE0, 0x10, true);
+            (bhkICharOrientationController*)MemoryManager::Instance().Allocate(0xE0, 0x10, true);
         if ( ctrl )
             ctrl = (bhkICharOrientationController*)bhkQuadOrientationController_ctor(ctrl, this, arInfo.pObject);
 
@@ -5245,12 +5230,6 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_bhkCharacterController(B
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSTScatterTableHeapAllocator {
 struct PoolAllocator;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
 void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
 {
     PoolEntry* pentry = owner->entries;
@@ -5266,10 +5245,7 @@ void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFu
         }
         if (abFreeMemory) {
             PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             owner->count = 0;
             owner->entries = 0;
         }
@@ -5283,17 +5259,8 @@ void BSTScatterTableBase_KillTable_DamageImpactData(PoolOwner* owner, void (*aFu
 
 // @f4 0x141da0930  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_DamageImpactData_BSContainer {
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 __forceinline void BSFree(void* p, bool aligned) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, aligned);
+    MemoryManager::Instance().Deallocate(p, aligned);
 }
 
 struct bhkNPCollisionObject {
@@ -6627,10 +6594,6 @@ struct Collection {
 };
 
 void BSTScatterTableKernel_NoOpFunctor_DamageImpactData(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Releases every entry that still holds data, frees the entry storage and resets the collection.
 void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
@@ -6645,9 +6608,7 @@ void BSTScatterTableBase_dtor_DamageImpactData(Collection* object)
             ++entry;
         }
         Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+        MemoryManager::Instance().Deallocate(memory, false);
         object->size = 0;
         object->capacity = 0;
         object->entries = 0;
@@ -6810,39 +6771,17 @@ void bhkCharacterControllerShapeManager::bhkCharacterControllerShapeManager_dtor
 
 // @f4 0x141da21c0  bshavok/bhkCharacterController.h:135
 namespace ns_DamageImpactData_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DamageImpactData_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_DamageImpactData_operator_new
 
 // @f4 0x141da2210  bshavok/bhkQuadOrientationController.h:26
 namespace ns_bhkQuadOrientationController_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* bhkQuadOrientationController_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_bhkQuadOrientationController_operator_new
 
@@ -7020,58 +6959,25 @@ void* hknpCharacterStateManager_operator_new(hk_size_t nbytes)
 
 // @f4 0x141da22d0  bshavok/bhkCharacterController.h:135
 namespace ns_DamageImpactData_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DamageImpactData_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_DamageImpactData_operator_delete
 
 // @f4 0x141da2310  bshavok/bhkCharacterController.h:474
 namespace ns_bhkCharacterController_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkCharacterController_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkCharacterController_operator_delete
 
 // @f4 0x141da2350  bshavok/bhkCharacterController.h:171
 namespace ns_bhkCharacterControllerCinfo_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkCharacterControllerCinfo_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkCharacterControllerCinfo_operator_delete
 
@@ -7369,10 +7275,6 @@ public:
 	volatile long m_uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*, void*, DamageImpactData* apItem)
 {
 	if (apItem)
@@ -7385,11 +7287,7 @@ unsigned int BSContainer_HashMapDeleter_operator_call_bhkNPCollisionObject(void*
 	p302->DeleteThis();
 	}
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(apItem, true);
+	MemoryManager::Instance().Deallocate(apItem, true);
 	}
 	return BSContainer::Continue;
 }
@@ -7515,7 +7413,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint64_t MemoryManager_Instance_cbuffer;
 
 void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData(OwnedObject* object, uint32_t flags)
 {
@@ -7523,21 +7420,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_DamageImpactData(OwnedObject* ob
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x141da2a40
 namespace ns_DamageImpactData_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-
 // A reference counted object whose DeleteThis is the second virtual.
 // src: PDB 1.10.155 (name)
 struct NiRefObject {
@@ -7563,9 +7452,7 @@ void* DeleteOwned(DamageImpactData* self, uint32_t flags)
             payload->DeleteThis();
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }
@@ -7573,10 +7460,6 @@ void* DeleteOwned(DamageImpactData* self, uint32_t flags)
 
 // @f4 0x141da2ab0
 namespace ns_bhkCharacterController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterController_dtor(void*, int);
 
 void* bhkCharacterController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7584,11 +7467,7 @@ void* bhkCharacterController_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -7596,10 +7475,6 @@ void* bhkCharacterController_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141da2b10
 namespace ns_bhkCharacterControllerCinfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterControllerCinfo_dtor(void*, int);
 
 void* bhkCharacterControllerCinfo_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7607,11 +7482,7 @@ void* bhkCharacterControllerCinfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterControllerCinfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -7619,10 +7490,6 @@ void* bhkCharacterControllerCinfo_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141da2b70
 namespace ns_bhkCharacterControllerShapeManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterControllerShapeManager_dtor(void*, int);
 
 void* bhkCharacterControllerShapeManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7630,11 +7497,7 @@ void* bhkCharacterControllerShapeManager_scalar_deleting_dtor(void* apArg1, int 
     bhkCharacterControllerShapeManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7732,13 +7595,6 @@ void* DeletebhkCharacterStateFlying(void* object, uint32_t flags) {
 
 // @f4 0x141da2cf0
 namespace ns_bhkICharOrientationController_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 class bhkICharOrientationController
 {
 public:
@@ -7752,9 +7608,7 @@ bhkICharOrientationController* bhkICharOrientationController::bhkICharOrientatio
     this->bhkICharOrientationController::~bhkICharOrientationController();
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -8196,18 +8050,9 @@ hknpConvexShape* bhkCharacterControllerShapeManager::CreatePencilShape(NiPoint3A
 
 // @f4 0x141da3d80  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTScatterTableHeapAllocator_Deallocate_DamageImpactData(void* apArg1, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_DamageImpactData
 
@@ -8804,33 +8649,6 @@ bool bhkCharacterController::QUseZ() const
 // @f4 0x141da4e30  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_DamageImpactData {
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 namespace BSCRC32 {

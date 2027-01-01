@@ -49,6 +49,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141cf5110  bsmain/BSProceduralLightningController.cpp:498
 namespace ns_BSProceduralLightningController_CreateClone {
@@ -887,11 +888,7 @@ void BSProceduralLightningController_SynchronizePoseInterpolator(BSProceduralLig
 // @f4 0x141cf5f50  bsmain/BSProceduralLightningController.cpp:744
 namespace ns_BSProceduralLightningController_CreateBlendInterpolator {
 class BSProceduralLightningController;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void* AllocateDefaultAlignedBytes(size_t size);
 
 void* NiBlendFloatInterpolator_ctor_bool(void* memory, uint8_t flag, float value, uint8_t flag2);
@@ -908,9 +905,7 @@ void* BSProceduralLightningController_CreateBlendInterpolator(const BSProcedural
                     return NiBlendFloatInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
             }
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x50, 0, false);
             if (memory)
                 return NiBlendBoolInterpolator_ctor_bool(memory, abManagerControlled, afWeightThreshold, aucArraySize);
         }
@@ -1479,12 +1474,7 @@ void* BSProceduralLightningController::BSProceduralLightningController_GetProper
 
 // @f4 0x141cf6510  bsmain/BSProceduralLightningController.cpp:447
 namespace ns_BSProceduralLightningController_AddTasklet {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for the created object; its constructor is BSProceduralLightningTasklet_ctor.
 class BSProceduralLightningTasklet
@@ -1495,9 +1485,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -1909,10 +1897,6 @@ OwnedRef** NiPointer_NiShadeProperty_operator_assign_BSProceduralLightningContro
 
 // @f4 0x141cf6e60
 namespace ns_BSProceduralLightningController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningController_dtor(void*, int);
 
 void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1920,11 +1904,7 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
     BSProceduralLightningController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1932,10 +1912,6 @@ void* BSProceduralLightningController_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x141cf6ec0
 namespace ns_BSProceduralLightningTasklet_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSProceduralLightningTasklet_dtor(void*, int);
 
 void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1943,11 +1919,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
     BSProceduralLightningTasklet_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1955,11 +1927,7 @@ void* BSProceduralLightningTasklet_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x141cf6f20
 namespace ns_Jobber_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_Jobber;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTaskJobber_dtor(void*, int);
 
 void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1968,11 +1936,7 @@ void* Jobber_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTaskJobber_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

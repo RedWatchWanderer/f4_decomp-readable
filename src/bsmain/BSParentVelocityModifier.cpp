@@ -38,19 +38,12 @@ struct Result2
 	unsigned int u38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 Result2* BSParentVelocityModifier_ctor(unsigned __int64);
 void NiPSysModifier_CopyMembers(BSParentVelocityModifier*, Result2*, unsigned __int64);
 
 Result2* BSParentVelocityModifier_CreateClone(BSParentVelocityModifier* apThis, unsigned __int64 arCloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x58, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x58, 0, false);
 	Result2* v0;
 	if (r1)
 	{
@@ -169,19 +162,11 @@ void BSParentVelocityModifier::BSParentVelocityModifier_SaveBinary(NiStream& arS
 
 // @f4 0x141cfc080  bsmain/BSParentVelocityModifier.cpp:180
 namespace ns_BSParentVelocityModifier_CreateObject {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParentVelocityModifier_ctor(void*);
 
 void BSParentVelocityModifier_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(88, 0, false);
     if (result != 0) {
         BSParentVelocityModifier_ctor(result);
     }
@@ -351,19 +336,12 @@ void BSParentVelocityModifier::HandleReset()
 }   // namespace ns_BSParentVelocityModifier_HandleReset
 
 // @f4 0x141cfc540  bsmain/BSParentVelocityModifier.cpp:183
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParentVelocityModifier_ctor(void*);
 
 void CreateNS_BSParentVelocityModifier_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(88, 0, false);
     if (result != 0) {
         BSParentVelocityModifier_ctor(result);
     }
@@ -371,10 +349,6 @@ void CreateNS_BSParentVelocityModifier_Create()
 
 // @f4 0x141cfc5a0
 namespace ns_BSParentVelocityModifier_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* BSParentVelocityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -382,11 +356,7 @@ void* BSParentVelocityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

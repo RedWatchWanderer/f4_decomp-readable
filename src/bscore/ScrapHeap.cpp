@@ -1418,12 +1418,6 @@ void* std_move_ScrapHeap_FreeTreeNode(void* value)
 namespace ns_ScrapHeap_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int VirtualFree(void* address, size_t size, uint32_t type);
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class HeapBase_IMemoryStore_dtor
 {
 public:
@@ -1447,9 +1441,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* ScrapHeap_scalar_deleting_dtor(uint32_t flags);

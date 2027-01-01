@@ -89,14 +89,10 @@ struct Object
     void* m20; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
 extern unsigned char BSWArray_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
 extern unsigned char BSWArray_TagS[];
-Object* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_ctor(Object*);
 void* NiExtraData_SetName(Object*, void*);
@@ -105,11 +101,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 Object* BSWArray_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Object* result2 = (Object*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0));
+    Object* result2 = (Object*)(MemoryManager::Instance().Allocate(0 + 0x28, 0, false));
     Object* value6;
     if (result2 != 0)
     {
@@ -278,10 +270,6 @@ namespace ns_BSWArray_scalar_deleting_dtor {
 extern "C" void* NiIntegersExtraData_vftable;
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
 extern "C" void NiExtraData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraData* self, uint32_t flags)
 {
@@ -290,10 +278,7 @@ extern "C" NiIntegersExtraData* BSWArray_scalar_deleting_dtor(NiIntegersExtraDat
     self->unk20 = nullptr;
     NiExtraData_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

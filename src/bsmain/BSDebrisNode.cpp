@@ -9,12 +9,8 @@
 
 // @f4 0x141cc0570  bsmain/BSDebrisNode.cpp:33
 namespace ns_BSDebrisNode_CreateClone {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint32_t size, uint32_t align, bool flag);
 extern "C" void BSRangeNode_ctor(void* self);
 extern "C" void BSRangeNode_CopyMembers(void* self, void* node, void* arg);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSDebrisNode_vftable;
 
 struct BSDebrisNode {
@@ -23,10 +19,7 @@ struct BSDebrisNode {
 
 extern "C" void* BSDebrisNode_CreateClone(BSDebrisNode* self, void* arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true);
+    void* mem = MemoryManager::Instance().Allocate(0x150, 0x10, true);
     BSDebrisNode* node;
     if (mem != nullptr) {
         BSRangeNode_ctor(mem);
@@ -94,19 +87,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSDebrisNode_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 
 NiObject* BSDebrisNode_CreateObject()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
@@ -150,10 +136,6 @@ CombatInventoryItem* CombatInventoryItem::BSDebrisNode_ctor()
 }   // namespace ns_BSDebrisNode_ctor
 
 // @f4 0x141cc0730
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNiNode_dtor(void*, int);
 
 void* BSDebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -161,11 +143,7 @@ void* BSDebrisNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

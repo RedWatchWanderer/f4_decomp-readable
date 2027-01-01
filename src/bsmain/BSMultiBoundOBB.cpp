@@ -27,20 +27,13 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundOBB_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundAABB_ctor(NiObject*);
 void BSMultiBoundOBB_CopyMembers(unsigned __int64, NiObject*, unsigned __int64);
 
 NiObject* BSMultiBoundOBB_CreateClone(unsigned __int64 auiArg0, unsigned __int64 arCloneData)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x70, 0x10, true));
 	NiObject* v0;
 	if (r1)
 	{
@@ -247,25 +240,17 @@ bool BSMultiBoundOBB::IsEqual(NiObject* apObject)
 
 // @f4 0x141cacbe0  bsmain/BSMultiBoundOBB.cpp:138
 namespace ns_BSMultiBoundOBB_CreateObject {
-struct MemoryManager;
 struct NiObject {
     const void* const* dispatch;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const BSMultiBoundOBB_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void BSMultiBoundAABB_ctor(NiObject* bound);
 
 NiObject* BSMultiBoundOBB_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    auto* bound = static_cast<NiObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x70, 16, true));
+    auto* bound = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x70, 16, true));
     if (bound) {
         BSMultiBoundAABB_ctor(bound);
         bound->dispatch = BSMultiBoundOBB_vftable;
@@ -611,19 +596,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSMultiBoundOBB_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSMultiBoundAABB_ctor(NiObject*);
 
 NiObject* CreateNS_BSMultiBoundOBB_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x70, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x70, 0x10, true));
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);

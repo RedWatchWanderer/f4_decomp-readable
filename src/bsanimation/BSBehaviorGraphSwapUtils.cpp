@@ -551,11 +551,6 @@ void BehaviorGraphSwapSetupFunctor_operator_call(uint64_t arg1, uint64_t arg2, u
 // @f4 0x1416fd200
 namespace ns_BehaviorGraphSwapInstanceInitializationFunctor_scalar_deleting_dtor {
 // Globals bound by address in the shared data map.
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* registry, void* state);
-void MemoryManager_Deallocate(void* registry, void* instance, uint32_t flags);
 
 namespace BShkbUtils {
 
@@ -568,10 +563,7 @@ struct GraphInspectionFunctor {
 
 GraphInspectionFunctor::GraphInspectionFunctor(uint32_t flags) {
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 
@@ -583,11 +575,6 @@ namespace ns_BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor {
 // `anonymous namespace'::BehaviorGraphSwapSetupFunctor::`scalar deleting destructor'  // src: PDB 1.10.155
 
 extern const unsigned char BShkbUtils_GraphInspectionFunctor_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* param1, void* param2);
-extern "C" void MemoryManager_Deallocate(void* param1, void* param2, bool param3);
 
 struct BehaviorGraphSwapSetupFunctor {
   const unsigned char* vftable;
@@ -596,9 +583,7 @@ struct BehaviorGraphSwapSetupFunctor {
 BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dtor(BehaviorGraphSwapSetupFunctor* thisObj, char deleteFlag) {
   thisObj->vftable = BShkbUtils_GraphInspectionFunctor_vftable;
   if ((deleteFlag & 1) != 0) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisObj, false);
+    MemoryManager::Instance().Deallocate(thisObj, false);
   }
   return thisObj;
 }
@@ -606,11 +591,6 @@ BehaviorGraphSwapSetupFunctor* BehaviorGraphSwapSetupFunctor_scalar_deleting_dto
 
 // @f4 0x1416fd2a0
 namespace ns_BShkbUtils_SearchAllStateMachineChildrenFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -633,10 +613,7 @@ void* ScalarDeletingDestructor(BShkbUtils::SearchAllStateMachineChildrenFunctor*
 {
     object->BShkbUtils::SearchAllStateMachineChildrenFunctor::~SearchAllStateMachineChildrenFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -654,13 +631,9 @@ struct StateMachineDefaultConstruction
     unsigned char m150; // +0x150
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction;
 void* hkbStateMachine_dtor(void*);
 void* hkbGenerator_dtor(void*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultConstruction* apArg1, int apArg2)
 {
@@ -669,11 +642,7 @@ void* StateMachineDefaultConstruction_scalar_deleting_dtor(StateMachineDefaultCo
     BSTSingletonSDMBase_pinstanceS_StateMachineDefaultConstruction = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

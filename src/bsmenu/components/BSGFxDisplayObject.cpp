@@ -8,6 +8,7 @@
 #include <windows.h>
 #include <intrin.h>
 #include "types/BSGFxFunctionBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x14210cf40  bsmenu/components/BSGFxDisplayObject.cpp:34
 namespace ns_BSGFxDisplayObject_DisplayObjectInit_ctor {
@@ -974,26 +975,7 @@ public:
 }
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const void* const BSGFxDisplayObject_vftable[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* object, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -1026,7 +1008,7 @@ void* BSGFxDisplayObject::Destroy(unsigned int flags)
     value.Reset();
 
     if ((flags & 1) != 0)
-        MemoryManager::GetInstance()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
 
     return this;
 }
