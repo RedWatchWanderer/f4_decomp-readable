@@ -1162,11 +1162,11 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c45d90f3_dtor(CachedErrorMe
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_AutoMultiDispatchCallback_dtor(char* self)
 {
-    char* callback =reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback;
+    char* callback = *reinterpret_cast<char**>(self);
     if (callback != 0) {
         reinterpret_cast<BSScript::IStackCallbackFunctor*>(callback)->EndMultiDispatch();
     }
-    char* oldCallback =reinterpret_cast<BSScript::AutoMultiDispatchCallback*>(self)->spCallback;
+    char* oldCallback = *reinterpret_cast<char**>(self);
     if (oldCallback != 0) {
         long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldCallback + 0x8)));
         if (interlockedDecrement == 0) {
