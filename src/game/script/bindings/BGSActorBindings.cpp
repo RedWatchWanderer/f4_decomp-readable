@@ -7685,7 +7685,7 @@ struct PathingCallbackMgr {
 extern PathingCallbackMgr* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 
 // Destroys the singleton (without freeing it) in allocation context 0x17 and clears the pointer.
-void GameScript_CleanupActorBindings()
+void GameScript_CleanupActorBindings(const BSTSmartPointer<BSScript::IVirtualMachine,BSTSmartPointerIntrusiveRefCount>&)
 {
     AllocationContext context(0x17);
     if (BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr) {

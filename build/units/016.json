@@ -31037,7 +31037,7 @@
 },
 {
 "address":"0x14072c080",
-"symbol":"?CopyRecord@ns_TESConditionItem_Copy@@YAXPEAUTESConditionItem@1@PEBU21@@Z",
+"symbol":"?CopyRecord@ns_TESConditionItem_Copy@@YAXPEAUTESConditionItem@1@PEBU21@PEAVTESForm@@@Z",
 "size":74
 },
 {
@@ -116862,7 +116862,7 @@
 },
 {
 "address":"0x1406845b0",
-"symbol":"?AccessBaseVerts@BSFaceGenBaseMorphExtraData@ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts@@QEAAPEAXXZ",
+"symbol":"?AccessBaseVerts@BSFaceGenBaseMorphExtraData@ns_BSFaceGenBaseMorphExtraData_AccessBaseVerts@@QEAAPEAXAEAVAccessor@CompactingStore@@@Z",
 "size":5
 },
 {

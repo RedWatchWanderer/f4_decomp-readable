@@ -204613,7 +204613,7 @@
 },
 {
 "address":"0x141391590",
-"symbol":"?GameScript_CleanupActorBindings@ns_GameScript_CleanupActorBindings@@YAXXZ",
+"symbol":"?GameScript_CleanupActorBindings@ns_GameScript_CleanupActorBindings@@YAXAEBV?$BSTSmartPointer@VIVirtualMachine@BSScript@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":88
 },
 {
