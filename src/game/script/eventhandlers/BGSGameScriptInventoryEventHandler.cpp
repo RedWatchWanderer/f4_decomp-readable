@@ -3804,8 +3804,8 @@ struct ScriptArrayCallbackImpl_fde5815b {
 void ThreadScrapFunction_fde5815b_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_fde5815b));
-    function->impl = new (block) ScriptArrayCallbackImpl_fde5815b(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_fde5815b));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_fde5815b(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_fde5815b
 
@@ -5412,9 +5412,9 @@ BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGam
 {
     BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Internal_InventoryFilterBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

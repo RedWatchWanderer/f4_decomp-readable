@@ -340,11 +340,11 @@ bool IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransfor
     if (pkObject->m_usNumInterps != controller->m_usNumInterps) {
         return false;
     }
-    for (uint16_t i = 0; i < controller->m_usNumInterps; ++i) {
-        if ((controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]) || (!controller->m_ppkTargets[i] && pkObject->m_ppkTargets[i])) {
+    for (uint16_t us = 0; us < controller->m_usNumInterps; ++us) {
+        if ((controller->m_ppkTargets[us] && !pkObject->m_ppkTargets[us]) || (!controller->m_ppkTargets[us] && pkObject->m_ppkTargets[us])) {
             return false;
         }
-        if (controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]->IsEqual(controller->m_ppkTargets[i])) {
+        if (controller->m_ppkTargets[us] && !pkObject->m_ppkTargets[us]->IsEqual(controller->m_ppkTargets[us])) {
             return false;
         }
     }

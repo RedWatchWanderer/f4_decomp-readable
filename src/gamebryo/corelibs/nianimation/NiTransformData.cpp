@@ -654,32 +654,32 @@ void NiAnimationKey_GuaranteeKeyAtStartAndEnd(int, int, void*, void*, float, flo
 // src: PC_PDB_2019 0x141c2f720
 void NiTransformData::GuaranteeKeysAtStartAndEnd(float fStartTime, float fEndTime)
 {
-    int tmp;
+    int uitempKeys;
     void* pkKeys;
     if (this->m_usNumRotKeys != 0)
     {
         int value = this->m_eRotType;
-        tmp = this->m_usNumRotKeys;
+        uitempKeys = this->m_usNumRotKeys;
         pkKeys = this->m_pkRotKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::ROTKEY, value, &pkKeys, &tmp, fStartTime, fEndTime);
-        this->m_usNumRotKeys = (*(unsigned short*)&tmp);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::ROTKEY, value, &pkKeys, &uitempKeys, fStartTime, fEndTime);
+        this->m_usNumRotKeys = (*(unsigned short*)&uitempKeys);
         this->m_pkRotKeys = pkKeys;
     }
     if (this->m_usNumPosKeys != 0)
     {
-        tmp = this->m_usNumPosKeys;
+        uitempKeys = this->m_usNumPosKeys;
         pkKeys = this->m_pkPosKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, this->m_ePosType, &pkKeys, &tmp, fStartTime, fEndTime);
-        this->m_usNumPosKeys = (*(unsigned short*)&tmp);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::POSKEY, this->m_ePosType, &pkKeys, &uitempKeys, fStartTime, fEndTime);
+        this->m_usNumPosKeys = (*(unsigned short*)&uitempKeys);
         this->m_pkPosKeys = pkKeys;
     }
     if (this->m_usNumScaleKeys != 0)
     {
         int value3 = this->m_eScaleType;
-        tmp = this->m_usNumScaleKeys;
+        uitempKeys = this->m_usNumScaleKeys;
         pkKeys = this->m_pkScaleKeys;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &pkKeys, &tmp, fStartTime, fEndTime);
-        this->m_usNumScaleKeys = (*(unsigned short*)&tmp);
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value3, &pkKeys, &uitempKeys, fStartTime, fEndTime);
+        this->m_usNumScaleKeys = (*(unsigned short*)&uitempKeys);
         this->m_pkScaleKeys = pkKeys;
     }
 }

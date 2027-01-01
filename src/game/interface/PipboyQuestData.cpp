@@ -2393,9 +2393,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSInstancedQuestObjective(BSTScatterTableKernel* t, BSTScatterTableEntry* apTable) {
     BSTScatterTableEntry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

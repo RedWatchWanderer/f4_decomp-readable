@@ -149,9 +149,9 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
-    uint8_t value2 = self->cData & 0x3f;
-    if (value2 < iSaveGameFormTypeCount) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + value2 * 4));
+    uint8_t csaveGameFormType = self->cData & 0x3f;
+    if (csaveGameFormType < iSaveGameFormTypeCount) {
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + csaveGameFormType * 4));
         return value4;
     }
     return NO_FORM;
@@ -861,21 +861,21 @@ struct BGSSaveLoadStatsMap {
 };
 
 void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* apName, unsigned aiSize, unsigned aiDebugOverhead) {
-    MiscSaveStat* entry = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
-    strcpy_s(entry->pName, sizeof(entry->pName), apName);
-    entry->iSize = aiSize;
-    entry->iDebugOverhead = aiDebugOverhead;
+    MiscSaveStat* pmiscStat = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
+    strcpy_s(pmiscStat->pName, sizeof(pmiscStat->pName), apName);
+    pmiscStat->iSize = aiSize;
+    pmiscStat->iDebugOverhead = aiDebugOverhead;
     BSSimpleList_MiscSaveStat_ptr* firstNode = &MiscSaveStats;
     bool inserted = false;
     BSSimpleList_MiscSaveStat_ptr* node = firstNode;
     BSSimpleList_MiscSaveStat_ptr* previous = 0;
     for (; node && !inserted; previous = node, node = node->m_pkNext) {
         if (!node->m_item) {
-            node->m_item = entry;
+            node->m_item = pmiscStat;
             inserted = true;
-        } else if (MiscSaveStat::compare(*entry, *node->m_item) > 0) {
+        } else if (MiscSaveStat::compare(*pmiscStat, *node->m_item) > 0) {
             if (!node->m_pkNext) {
-                node->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(entry);
+                node->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(pmiscStat);
                 inserted = true;
             }
         } else {
@@ -886,9 +886,9 @@ void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* apName, unsigned aiSize, u
                     copy->m_pkNext = head.m_pkNext;
                     head.m_pkNext = copy;
                 }
-                head.m_item = entry;
+                head.m_item = pmiscStat;
             } else {
-                previous->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(entry);
+                previous->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(pmiscStat);
                 previous->m_pkNext->m_pkNext = node;
             }
             inserted = true;
@@ -3003,9 +3003,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_unsigned_int_BGSFormChanges* BSTScatterTableKernel_GetNewEntry_BGSFormChanges_BSTScatterTableScrapAllocator(BSTScatterTableKernel* t, BSTScatterTableEntry_unsigned_int_BGSFormChanges* apTable) {
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -3041,10 +3041,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;
@@ -3143,18 +3143,18 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_MiscSaveStat_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -3163,7 +3163,7 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }
@@ -3204,18 +3204,18 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_SavedFormData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -3224,7 +3224,7 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }

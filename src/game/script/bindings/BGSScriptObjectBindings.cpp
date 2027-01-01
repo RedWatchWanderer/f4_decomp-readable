@@ -8981,7 +8981,7 @@ bool DispatchFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &ar
                                            unsigned auiStackID, Variable &arRetVal,
                                            const StackFrame &arStackFrame) const {
   unsigned uipageHint = BSScript_Stack_GetPageForFrame(arStackFrame.rkParent, &arStackFrame);
-  Object *first = readObject(arStackFrame, 0, uipageHint);
+  Object *p1 = readObject(arStackFrame, 0, uipageHint);
   Object *p2 = readObject(arStackFrame, 1, uipageHint);
   TESForm *p3 = readForm(arStackFrame, 2, uipageHint, arVM);
   TESForm *p4 = readForm(arStackFrame, 3, uipageHint, arVM);
@@ -8990,7 +8990,7 @@ bool DispatchFunction::MarshallAndDispatch(Variable &arSelf, IVirtualMachine &ar
   int p7 = readInteger(arStackFrame, 6, uipageHint);
   int eighth = readInteger(arStackFrame, 7, uipageHint);
   bool p9 = readBoolean(arStackFrame, 8, uipageHint);
-  return BSScript_NativeFunction9_StubHandler_CallStub_Object(arSelf, pStub, first, p2, p3, p4, p5,
+  return BSScript_NativeFunction9_StubHandler_CallStub_Object(arSelf, pStub, p1, p2, p3, p4, p5,
                        p6, p7, eighth, p9, arVM, auiStackID, arRetVal);
 }
 }   // namespace ns_BSScript_NativeFunction9_MarshallAndDispatch_Object

@@ -1053,9 +1053,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_unsigned_int_BGSFormChanges* BSTScatterTableKernel_GetNewEntry_uint_BGSFormChanges(BSTScatterTableKernel* t, BSTScatterTableEntry_unsigned_int_BGSFormChanges* apTable) {
     BSTScatterTableEntry_unsigned_int_BGSFormChanges* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

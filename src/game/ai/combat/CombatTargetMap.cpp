@@ -11228,10 +11228,10 @@ BSTScatterTableEntry_unsigned_int_CombatTargetReservation_ptr* BSTScatterTableKe
     BSTScatterTableEntry_unsigned_int_CombatTargetReservation_ptr* presult = 0;
     if (uiFree)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext)
                 presult = &apTable[uiLastFree];
         } while (!presult);
@@ -11885,17 +11885,17 @@ bool CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_C
         result = candidate.pNavMesh == search->goal.pNavMesh && candidate.usTriangle == search->goal.usTriangle
             ? Accepted : Rejected;
 
-    const unsigned status = result;
-    if (status == UpdateSearch)
+    const unsigned eresult = result;
+    if (eresult == UpdateSearch)
     {
         CombatNavmeshSearch_AddWaypoint(search, apNode);
         AStarSearch_BuildPathStart_CombatNavmeshSearchNode(search);
     }
-    else if (status == Deferred)
+    else if (eresult == Deferred)
     {
         search->pAlternateGoalNode = &apNode;
     }
-    return status == Accepted;
+    return eresult == Accepted;
 }
 }   // namespace ns_CombatNavmeshSearchT_IsGoalNode_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel
 

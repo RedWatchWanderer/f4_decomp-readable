@@ -3319,9 +3319,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSCreatedObjectManager(BSTScatterTableKernel* t, BSTScatterTableEntry* apTable) {
     BSTScatterTableEntry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -3354,9 +3354,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_MagicItem_BSTSetKeyValue
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

@@ -11,9 +11,9 @@ extern "C" void TESObjectCELL_SetDataFogFarPlane(void* a3, float f);
 // Stores the ordered pair of the two floats on the object.  src: reasoned name
 void GameScript_mem_Cell_SetFogPlanes(void* apVM, float auiStackID, void* apSelf, float arg1, float arg2)
 {
-    float lo = arg1 < arg2 ? arg1 : arg2;
-    float hi = arg1 > arg2 ? arg1 : arg2;
+    float fnearPlane = arg1 < arg2 ? arg1 : arg2;
+    float ffarPlane = arg1 > arg2 ? arg1 : arg2;
 
-    TESObjectCELL_SetDataFogNearPlane(apSelf, lo);
-    TESObjectCELL_SetDataFogFarPlane(apSelf, hi);
+    TESObjectCELL_SetDataFogNearPlane(apSelf, fnearPlane);
+    TESObjectCELL_SetDataFogFarPlane(apSelf, ffarPlane);
 }

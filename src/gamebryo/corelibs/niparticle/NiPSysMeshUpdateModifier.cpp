@@ -257,10 +257,10 @@ void NiPSysModifier_SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& str
 void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
     NiPSysModifier_SaveBinary(modifier, kStream);
-    unsigned int count = modifier->m_kMeshes_m_usSize;
+    unsigned int uiSize = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->Write(&count, sizeof(count));
-    for (unsigned int ui = 0; ui < count; ++ui) {
+    output->Write(&uiSize, sizeof(uiSize));
+    for (unsigned int ui = 0; ui < uiSize; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }
 }

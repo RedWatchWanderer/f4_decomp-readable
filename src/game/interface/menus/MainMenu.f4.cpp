@@ -351,7 +351,7 @@ struct MemoryContextScope {
 UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
 {
     MemoryContextScope context(0x42);
-    UI_MESSAGE_RESULTS result = StartMenuBase::ProcessMessage(arMessage);
+    UI_MESSAGE_RESULTS eresult = StartMenuBase::ProcessMessage(arMessage);
     switch (arMessage.eType) {
     case kShow:
         bCreditScreen = false;
@@ -396,7 +396,7 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
                     ShowLoading(false);
                 }
             } else {
-                result = UIMR_PASS_ON;
+                eresult = UIMR_PASS_ON;
             }
         }
         break;
@@ -405,9 +405,9 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
             Scaleform::GFx::Value ignoreInput;
             uiMovie.GetMember("shouldIgnoreInput", &ignoreInput);
             if (ignoreInput.IsBool() && ignoreInput.GetBool())
-                result = UIMR_HANDLED;
+                eresult = UIMR_HANDLED;
             else
-                result = IMenu::ProcessMessage(arMessage);
+                eresult = IMenu::ProcessMessage(arMessage);
         }
         break;
     case kUserEvent:
@@ -468,10 +468,10 @@ UI_MESSAGE_RESULTS MainMenu::ProcessMessage(UIMessage& arMessage)
         AppResourceCaching_Resume();
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_MainMenu_ProcessMessage
 

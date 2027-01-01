@@ -806,7 +806,7 @@ void NiBSplineBasis_float_3::ComputeBasisWeights(float fTime, int& iMin, int& iM
     int i = !(fTime >= 1.0f) ? int(fTime * iQm3) + 3 : m_iQuantity - 1;
     m_iMin = iMin = i - 3;
     m_iMax = iMax = i;
-    float scaledTime = float(iQm3) * fTime;
+    float fT = float(iQm3) * fTime;
     const float third = 1.0f / 3.0f;
     if (m_iQuantity >= 7)
     {
@@ -818,24 +818,24 @@ void NiBSplineBasis_float_3::ComputeBasisWeights(float fTime, int& iMin, int& iM
         float d = float(i - 2);
         float fG4 = i < iQm2 ? float(i - 1) : float(iQm3);
         float f = i < iQm3 ? float(i) : float(iQm3);
-        float invDB = i == 3 ? 1.0f : 0.5f;
-        float invEC = i == iQm1 ? 1.0f : 0.5f;
+        float fInvG3mG1 = i == 3 ? 1.0f : 0.5f;
+        float fInvG4mG2 = i == iQm1 ? 1.0f : 0.5f;
         float fInvG3mG0 = i == 3 ? 1.0f : i == 4 ? 0.5f : third;
-        float invEB = i == 3 || i == iQm1 ? 0.5f : third;
+        float fInvG4mG1 = i == 3 || i == iQm1 ? 0.5f : third;
         float fInvG5mG2 = i == iQm1 ? 1.0f : i == iQm2 ? 0.5f : third;
-        float tb = scaledTime - b;
-        float tc = scaledTime - c;
-        float dt = d - scaledTime;
-        float et = fG4 - scaledTime;
-        float lower = dt * invDB;
-        float upper = tc * invEC;
+        float tb = fT - b;
+        float tc = fT - c;
+        float dt = d - fT;
+        float et = fG4 - fT;
+        float lower = dt * fInvG3mG1;
+        float upper = tc * fInvG4mG2;
         float left = dt * fInvG3mG0 * lower;
-        float middle = (lower * tb + upper * et) * invEB;
+        float middle = (lower * tb + upper * et) * fInvG4mG1;
         float right = upper * (tc * fInvG5mG2);
         weight0 = dt * left;
-        float ta = scaledTime - fG0;
-        weight1 = et * middle + left * ta;
-        float ft = f - scaledTime;
+        float fTmG0 = fT - fG0;
+        weight1 = et * middle + left * fTmG0;
+        float ft = f - fT;
         weight2 = middle * tb + ft * right;
         weight3 = tc * right;
     }
@@ -843,45 +843,45 @@ void NiBSplineBasis_float_3::ComputeBasisWeights(float fTime, int& iMin, int& iM
     {
         if (i == 3)
         {
-            float dt = 1.0f - scaledTime;
-            float et = 2.0f - scaledTime;
-            float upper = scaledTime * 0.5f;
+            float dt = 1.0f - fT;
+            float et = 2.0f - fT;
+            float upper = fT * 0.5f;
             float left = dt * dt;
-            float middle = 0.5f * (upper * et + dt * scaledTime);
-            float right = upper * (scaledTime * third);
+            float middle = 0.5f * (upper * et + dt * fT);
+            float right = upper * (fT * third);
             weight0 = dt * left;
-            weight1 = left * scaledTime + et * middle;
-            float ft = 3.0f - scaledTime;
-            weight2 = middle * scaledTime + ft * right;
-            weight3 = scaledTime * right;
+            weight1 = left * fT + et * middle;
+            float ft = 3.0f - fT;
+            weight2 = middle * fT + ft * right;
+            weight3 = fT * right;
         }
         else if (i == 4)
         {
-            float tc = scaledTime - 1.0f;
-            float et = 3.0f - scaledTime;
-            float fHalfT = scaledTime * 0.5f;
+            float tc = fT - 1.0f;
+            float et = 3.0f - fT;
+            float fHalfT = fT * 0.5f;
             float lower = 1.0f - fHalfT;
             float upper = 0.5f * tc;
             float left = lower * lower;
-            float middle = (lower * scaledTime + upper * et) * third;
+            float middle = (lower * fT + upper * et) * third;
             float right = upper * upper;
-            float dt = 2.0f - scaledTime;
+            float dt = 2.0f - fT;
             weight0 = dt * left;
-            weight1 = left * scaledTime + middle * et;
-            weight2 = scaledTime * middle + et * right;
+            weight1 = left * fT + middle * et;
+            weight2 = fT * middle + et * right;
             weight3 = right * tc;
         }
         else
         {
-            float tb = scaledTime - 1.0f;
-            float tc = scaledTime - 2.0f;
-            float dt = 3.0f - scaledTime;
+            float tb = fT - 1.0f;
+            float tc = fT - 2.0f;
+            float dt = 3.0f - fT;
             float lower = dt * 0.5f;
             float right = tc * tc;
             float left = (dt * third) * lower;
             float middle = 0.5f * (lower * tb + dt * tc);
             weight0 = left * dt;
-            weight1 = scaledTime * left + middle * dt;
+            weight1 = fT * left + middle * dt;
             weight2 = tb * middle + dt * right;
             weight3 = right * tc;
         }
@@ -890,41 +890,41 @@ void NiBSplineBasis_float_3::ComputeBasisWeights(float fTime, int& iMin, int& iM
     {
         if (i == 3)
         {
-            float dt = 1.0f - scaledTime;
-            float et = 2.0f - scaledTime;
-            float upper = scaledTime * 0.5f;
+            float dt = 1.0f - fT;
+            float et = 2.0f - fT;
+            float upper = fT * 0.5f;
             float left = dt * dt;
-            float middle = 0.5f * (upper * et + dt * scaledTime);
+            float middle = 0.5f * (upper * et + dt * fT);
             float right = upper * upper;
             weight0 = dt * left;
-            weight1 = left * scaledTime + middle * et;
-            weight2 = middle * scaledTime + et * right;
-            weight3 = scaledTime * right;
+            weight1 = left * fT + middle * et;
+            weight2 = middle * fT + et * right;
+            weight3 = fT * right;
         }
         else
         {
-            float tc = scaledTime - 1.0f;
-            float dt = 2.0f - scaledTime;
-            float fHalfT = scaledTime * 0.5f;
+            float tc = fT - 1.0f;
+            float dt = 2.0f - fT;
+            float fHalfT = fT * 0.5f;
             float right = tc * tc;
             float lower = 1.0f - fHalfT;
             float left = lower * lower;
             float middle = (fHalfT + tc) * lower;
             weight0 = left * dt;
-            weight1 = left * scaledTime + middle * dt;
-            weight2 = scaledTime * middle + dt * right;
+            weight1 = left * fT + middle * dt;
+            weight2 = fT * middle + dt * right;
             weight3 = right * tc;
         }
     }
     else if (m_iQuantity == 4)
     {
-        float lower = 1.0f - scaledTime;
-        float right = scaledTime * scaledTime;
+        float lower = 1.0f - fT;
+        float right = fT * fT;
         float left = lower * lower;
         weight0 = left * lower;
-        weight1 = left * (scaledTime * 3.0f);
+        weight1 = left * (fT * 3.0f);
         weight2 = lower * (3.0f * right);
-        weight3 = scaledTime * right;
+        weight3 = fT * right;
     }
 }
 }   // namespace ns_NiBSplineBasis_float_3_Compute

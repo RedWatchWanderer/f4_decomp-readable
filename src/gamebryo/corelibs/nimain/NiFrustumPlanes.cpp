@@ -91,27 +91,27 @@ void NiFrustumPlanes::Set(const NiFrustum& kFrust, const NiTransform& kXform)
         m_akCullingPlanes[kBottom] = NiPlane(kUVector, kPoint);
     } else {
         NiPoint3 kNormal;
-        float invLength = 1.0f / sqrtf(kFrust.m_fLeft * kFrust.m_fLeft + 1.0f);
-        float fC0 = kFrust.m_fLeft * invLength;
-        const NiPoint3 leftSide = kRVector * invLength;
+        float fInv = 1.0f / sqrtf(kFrust.m_fLeft * kFrust.m_fLeft + 1.0f);
+        float fC0 = kFrust.m_fLeft * fInv;
+        const NiPoint3 leftSide = kRVector * fInv;
         SetPointOnAxis(kNormal, kDVector, -fC0, leftSide);
         m_akCullingPlanes[kLeft] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(kFrust.m_fRight * kFrust.m_fRight + 1.0f);
-        fC0 = kFrust.m_fRight * invLength;
-        const NiPoint3 rightSide = kRVector * -invLength;
+        fInv = 1.0f / sqrtf(kFrust.m_fRight * kFrust.m_fRight + 1.0f);
+        fC0 = kFrust.m_fRight * fInv;
+        const NiPoint3 rightSide = kRVector * -fInv;
         SetPointOnAxis(kNormal, kDVector, fC0, rightSide);
         m_akCullingPlanes[kRight] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(kFrust.m_fTop * kFrust.m_fTop + 1.0f);
-        fC0 = kFrust.m_fTop * invLength;
-        const NiPoint3 topSide = kUVector * -invLength;
+        fInv = 1.0f / sqrtf(kFrust.m_fTop * kFrust.m_fTop + 1.0f);
+        fC0 = kFrust.m_fTop * fInv;
+        const NiPoint3 topSide = kUVector * -fInv;
         SetPointOnAxis(kNormal, kDVector, fC0, topSide);
         m_akCullingPlanes[kTop] = NiPlane(kNormal, kLoc);
 
-        invLength = 1.0f / sqrtf(kFrust.m_fBottom * kFrust.m_fBottom + 1.0f);
-        fC0 = kFrust.m_fBottom * invLength;
-        const NiPoint3 bottomSide = kUVector * invLength;
+        fInv = 1.0f / sqrtf(kFrust.m_fBottom * kFrust.m_fBottom + 1.0f);
+        fC0 = kFrust.m_fBottom * fInv;
+        const NiPoint3 bottomSide = kUVector * fInv;
         SetPointOnAxis(kNormal, kDVector, -fC0, bottomSide);
         m_akCullingPlanes[kBottom] = NiPlane(kNormal, kLoc);
     }

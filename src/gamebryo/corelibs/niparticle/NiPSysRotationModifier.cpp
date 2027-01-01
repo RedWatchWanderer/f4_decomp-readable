@@ -149,9 +149,9 @@ void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
         kStream.ReadBytes(&bRandomRotSpeedSign, 1);
         m_bRandomRotSpeedSign = bRandomRotSpeedSign != 0;
     }
-    uint8_t signFlag;
-    kStream.ReadBytes(&signFlag, 1);
-    m_bRandomInitialAxis = signFlag != 0;
+    uint8_t bRandomInitialAxis;
+    kStream.ReadBytes(&bRandomInitialAxis, 1);
+    m_bRandomInitialAxis = bRandomInitialAxis != 0;
     NiPoint3_LoadBinary(m_kInitialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary

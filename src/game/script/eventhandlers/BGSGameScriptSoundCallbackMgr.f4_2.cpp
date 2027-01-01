@@ -190,9 +190,9 @@ bool SoundCallbackMgr::LoadGame(const BSStorage &akStorage) {
   spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
   unsigned uiCount;
   const int iError = akStorage.Read(4, (unsigned char *)&uiCount);
-  unsigned uiNumSounds = iError == 0 ? uiCount : 0;
+  unsigned uicount = iError == 0 ? uiCount : 0;
   bool bretVal = iError == 0;
-  for (unsigned uicurItem = 0; uicurItem < uiNumSounds && bretVal; ++uicurItem) {
+  for (unsigned uicurItem = 0; uicurItem < uicount && bretVal; ++uicurItem) {
     unsigned uiSoundID;
     bretVal = akStorage.Read(4, (unsigned char *)&uiSoundID) == 0;
     if (bretVal) {

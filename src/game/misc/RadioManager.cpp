@@ -13981,9 +13981,9 @@ UintAnonymous_namespace_SceneChannelEntry* UintAnonymous_namespace_SceneChannelE
 {
     UintAnonymous_namespace_SceneChannelEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -14015,9 +14015,9 @@ BSTScatterTableEntry_float_int* BSTScatterTableKernel_GetNewEntry_float_int(BSTS
 {
     BSTScatterTableEntry_float_int* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_float_int* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -14050,9 +14050,9 @@ BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* BSTScatterTableKernel_Get
 {
     BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -14089,9 +14089,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeIn
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RangeInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -14127,10 +14127,10 @@ TableSlot* TakeFreeTableSlot(TableFreeList* list, TableSlot* apTable)
 {
     TableSlot* presult = nullptr;
     if (list->uiFree != 0) {
-        const uint32_t mask = list->uiSize - 1;
+        const uint32_t uimask = list->uiSize - 1;
         uint64_t index = list->uiLastFree;
         for (;;) {
-            uint32_t slot = uint32_t(index - 1) & mask;
+            uint32_t slot = uint32_t(index - 1) & uimask;
             index = slot;
             list->uiLastFree = uint32_t(index);
             TableSlot* pentry = &apTable[slot];
@@ -14170,9 +14170,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Repeate
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_RepeaterDataEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -14208,9 +14208,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_Transmi
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215Anonymous_namespace_TransmitterDataEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -14236,9 +14236,9 @@ struct Table {
 Entry* BSTScatterTableKernel_GetNewEntry_Handles(Table* t, Entry* apTable) {
     Entry* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

@@ -1316,27 +1316,27 @@ BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
     void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
-    BSPathingSolution* value5;
+    BSPathingSolution* ppath;
     if (result2 != 0)
     {
-        value5 = BSPathingSolution_ctor(result2);
+        ppath = BSPathingSolution_ctor(result2);
     }
     else
     {
-        value5 = 0;
+        ppath = 0;
     }
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, BSPathingLocation_ctor_2(tmp, arStart), 3);
-    BSTArray_Add_BSVirtualPathingNode_112_uchar(&value5->m8, BSPathingLocation_ctor_2(tmp, arDestination), 3);
-    BSPathingSolution_SetLoadedVirtualNodeIndices(value5, 0, 0 + 1);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&ppath->m8, BSPathingLocation_ctor_2(tmp, arStart), 3);
+    BSTArray_Add_BSVirtualPathingNode_112_uchar(&ppath->m8, BSPathingLocation_ctor_2(tmp, arDestination), 3);
+    BSPathingSolution_SetLoadedVirtualNodeIndices(ppath, 0, 0 + 1);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    BSTArray_Add_BSPathingNode(&value5->m90, BSPathingLocation_ctor_2(tmp, arStart), &tmp2);
+    BSTArray_Add_BSPathingNode(&ppath->m90, BSPathingLocation_ctor_2(tmp, arStart), &tmp2);
     tmp2.x = NiPoint3_ZERO;
     tmp2.y = NiPoint3_ZERO_y;
     tmp2.z = NiPoint3_ZERO_z;
-    BSTArray_Add_BSPathingNode(&value5->m90, BSPathingLocation_ctor_2(tmp, arDestination), &tmp2);
-    return value5;
+    BSTArray_Add_BSPathingNode(&ppath->m90, BSPathingLocation_ctor_2(tmp, arDestination), &tmp2);
+    return ppath;
 }
 }   // namespace ns_CombatPathUtilities_BuildStraightPath_BSPathingLocation
 

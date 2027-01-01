@@ -6929,11 +6929,11 @@ char* ExtraDataList_GetOwner(char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BGSTESObjectREFRBindings_lambda_6569a06e_operator_call(char* self, char* aExtra)
 {
-    char* result1 = ExtraDataList_GetOwner(aExtra);
-    if (result1 != 0) {
-        uint8_t value2 = *((result1 + 0x1A));
+    char* powner = ExtraDataList_GetOwner(aExtra);
+    if (powner != 0) {
+        uint8_t value2 = *((powner + 0x1A));
         if (value2 == 0xE) {
-            *reinterpret_cast<char**>(*reinterpret_cast<char**>(self)) = result1;
+            *reinterpret_cast<char**>(*reinterpret_cast<char**>(self)) = powner;
         }
     }
 }
@@ -12110,21 +12110,21 @@ bool GameScript_latentMem_ObjectReference_WaitFor3DLoad(IVirtualMachine* apVM, i
     if (handle->pContainer != 0ull)
         goto assignment;
 
-    TESObjectREFR* form = handle->pRef;
-    if (form == 0)
+    TESObjectREFR* pref = handle->pRef;
+    if (pref == 0)
         goto assignment;
 
-    if (form->Get3D() == 0)
+    if (pref->Get3D() == 0)
     {
-        bit = (uint8_t)(form->iFormFlags >> 0xB);
+        bit = (uint8_t)(pref->iFormFlags >> 0xB);
         if ((bit & 1) != 0)
             goto assignment;
 
-        if (!TES_IsCellLoaded(tes_2, form->pParentCell, false))
+        if (!TES_IsCellLoaded(tes_2, pref->pParentCell, false))
             goto assignment;
 
         memory = operator_new(0ull + 0x28);
-        functor = memory ? GameScript_WaitFor3DFunctor_ctor(memory, form, apVM, auiStackID) : 0;
+        functor = memory ? GameScript_WaitFor3DFunctor_ctor(memory, pref, apVM, auiStackID) : 0;
 
         ref.pPtr = functor;
         if (ref.pPtr)

@@ -321,8 +321,8 @@ bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, Me
 // The same measurement when only the first result is wanted.
 bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, MeasureTarget* arEventName, float* arfTime, bool abRelativeToCurrent)
 {
-    float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &unused, abRelativeToCurrent);
+    float funused;
+    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &funused, abRelativeToCurrent);
 }
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
@@ -941,16 +941,16 @@ extern "C" NiControllerManager* NiControllerManager_GetNiControllerManager(void*
 // Checks whether any entry carries the wanted value.  src: reasoned name
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
-    bool found = false;
+    bool breturnVal = false;
     NiControllerManager* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
     if (pmanagerC != 0) {
         uint32_t uisequenceCountC = pmanagerC->m_kSequenceArray_m_usSize;
-        for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
+        for (uint32_t ui = 0; ui < uisequenceCountC && !breturnVal; ++ui) {
             NiControllerSequence* psequence = pmanagerC->m_kSequenceArray_m_pBase[ui];
-            found = psequence != 0 && psequence->m_eState == 1;
+            breturnVal = psequence != 0 && psequence->m_eState == 1;
         }
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 

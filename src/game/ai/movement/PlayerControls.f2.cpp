@@ -2358,16 +2358,16 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
         if (!bActionTaken && !bInQuickContainer) {
             if (holotape) {
                 BGSNote* pholotape = static_cast<BGSNote*>(sppickRef->pObjectReference);
-                bool playImmediately = PowerArmor::QActorInPowerArmor(*pPlayer);
+                bool bplayDirect = PowerArmor::QActorInPowerArmor(*pPlayer);
                 switch (pholotape->GetType()) {
                 case BGSNote::Program:
                 case BGSNote::Terminal:
-                    playImmediately = false;
+                    bplayDirect = false;
                     break;
                 }
                 pPlayer->StopHolotape(0);
                 pPlayer->pCurrHolotape = pholotape;
-                if (playImmediately)
+                if (bplayDirect)
                     pPlayer->PlayHolotape(0);
                 else
                     BSTSingletonSDMBase_pinstanceS_PipboyManager->PlayPipboyLoadHolotapeAnim(static_cast<BGSNote*>(sppickRef->pObjectReference),false);

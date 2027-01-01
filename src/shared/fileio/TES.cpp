@@ -1132,11 +1132,11 @@ void TES_ClearOldestBufferedExterior(CellLoader* self, bool abDownToQueued)
     if (!bAllowClearOldestBufferedExterior_uValue_str || (pPlayer->flags & 0x10))
         return;
     uint32_t dimension = self->pGridCellA->iDimension;
-    uint32_t limit = dimension * dimension;
+    uint32_t min = dimension * dimension;
     if (abDownToQueued)
-        limit += dimension * 2 + 1;
+        min += dimension * 2 + 1;
     TESObjectCELL* cell = 0;
-    for (int n = iExteriorBufferSize_uValue_str - 1; (uint32_t)n >= limit; --n)
+    for (int n = iExteriorBufferSize_uValue_str - 1; (uint32_t)n >= min; --n)
     {
         if (cell)
             break;
@@ -3610,9 +3610,9 @@ public:
 
 const void* TES::TES_GetMapNameForLocation(const NiPoint3& arWorldLoc, TESWorldSpace* apWorldSpace) const
 {
-    TESWorldSpace* space = apWorldSpace ? apWorldSpace : pWorldSpace;
-    if (space != nullptr)
-        return TESWorldSpace_GetMapNameForLocation(space, arWorldLoc);
+    TESWorldSpace* pworldspace = apWorldSpace ? apWorldSpace : pWorldSpace;
+    if (pworldspace != nullptr)
+        return TESWorldSpace_GetMapNameForLocation(pworldspace, arWorldLoc);
     if (!(BGSLocalizedString_QEmptyString_local_static_guard & 1)) {
         BGSLocalizedString_QEmptyString_local_static_guard |= 1;
         BGSLocalizedString_ctor_char(BGSLocalizedString_QEmptyString_empty, "");
@@ -4343,9 +4343,9 @@ void TES::UpdateFadeNodesForAttachedCells() {
             if (uGrids != 0) {
                 do {
                     GridCell* pgridcell = GridCellArray_Get(this->pGridCellA, x, y);
-                    TESObjectCELL* pGridCellRef = pgridcell->pCell;
-                    if (pGridCellRef != nullptr && pGridCellRef->cCellState == 8)
-                        TESObjectCELL_UpdateFadeNodes(pGridCellRef);
+                    TESObjectCELL* pcell = pgridcell->pCell;
+                    if (pcell != nullptr && pcell->cCellState == 8)
+                        TESObjectCELL_UpdateFadeNodes(pcell);
                     uGrids = uGridsToLoad_uValue_str;
                     ++y;
                 } while (y < uGrids);
@@ -7437,7 +7437,7 @@ void TESWorldSpace_FreeLoadedWorldData(TESWorldSpace*);
 }
 unsigned int TES::FreeExteriorBuffer(bool abBufferedonly, TESWorldSpace* apWorldSpace) // src: PC_PDB_2019 0x1401008b0
 {
-    unsigned int freed = 0;
+    unsigned int inumFreedCells = 0;
     for (unsigned int index = 0; index < (unsigned int)iExteriorBufferSize_uValue_str; ++index) {
         TESObjectCELL* cell = pExteriorBuffer[index];
         if (!cell) continue;
@@ -7449,7 +7449,7 @@ unsigned int TES::FreeExteriorBuffer(bool abBufferedonly, TESWorldSpace* apWorld
             if (!apWorldSpace || ((pExteriorBuffer[index]->sCellFlags & 1) ? 0 : pExteriorBuffer[index]->pWorldSpace) == apWorldSpace) {
                 TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pExteriorBuffer[index]);
                 RemoveFirstEqualFast_TESObjectCELL_BSTArrayHeapAllocator_TESObjectCELL(&PreloadedExtCellA, &pExteriorBuffer[index]);
-                ++freed;
+                ++inumFreedCells;
                 pExteriorBuffer[index] = 0;
             }
         }
@@ -7472,7 +7472,7 @@ unsigned int TES::FreeExteriorBuffer(bool abBufferedonly, TESWorldSpace* apWorld
         TESWorldSpace_FreeLoadedWorldData(pWorldSpace);
         pWorldSpace = 0;
     }
-    return freed;
+    return inumFreedCells;
 }
 }   // namespace ns_TES_FreeExteriorBuffer
 
@@ -10758,11 +10758,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_Co
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_CollectReferences(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_CollectReferences(arCell, *a->rFunc);
@@ -10783,11 +10783,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_Fi
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesForAllKeywordsOfSet_FindClosestReference(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesForAllKeywordsOfSet_FindClosestReference(arCell, *a->rFunc);
@@ -10808,11 +10808,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_C
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_CollectReferences(arCell, *a->rFunc);
@@ -10833,11 +10833,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_F
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfAnyBaseObjectOfSet_FindClosestReference(arCell, *a->rFunc);
@@ -10858,11 +10858,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectRe
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_CollectReferences(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_CollectReferences(arCell, *a->rFunc);
@@ -10883,11 +10883,11 @@ extern int TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClose
 
 int TES_FilterCellByAABB_operator_call_FilterReferencesOfBaseObject_FindClosestReference(LocalA* a, LocalB* arCell)
 {
-    float x, fcellY;
-    TESObjectCELL_GetWorldXandY(arCell, &x, &fcellY);
+    float fcellX, fcellY;
+    TESObjectCELL_GetWorldXandY(arCell, &fcellX, &fcellY);
     float c = CELL_WIDTH_FLOAT;
-    NiPoint3 p = { x, fcellY };
-    NiPoint3 cellAABBMax = { c + x, c + fcellY };
+    NiPoint3 p = { fcellX, fcellY };
+    NiPoint3 cellAABBMax = { c + fcellX, c + fcellY };
     if (p.x >= a->rAABBMax[0] || !(a->rAABBMin[0] < cellAABBMax.x) || p.y >= a->rAABBMax[1] || !(a->rAABBMin[1] < cellAABBMax.y))
         return BSContainer::Continue;
     return TESObjectCELL_ForEachReference_FilterReferencesOfBaseObject_FindClosestReference(arCell, *a->rFunc);

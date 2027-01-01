@@ -266,9 +266,9 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 {
     NiParticles_SaveBinary(self);
 
-    uint8_t flag = self->m_bWorldSpace;
+    uint8_t bWorldSpace = self->m_bWorldSpace;
     Stream* stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &flag, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &bWorldSpace, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
     stream = serializer->m_pkOstr;

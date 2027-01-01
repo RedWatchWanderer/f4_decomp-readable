@@ -1801,25 +1801,25 @@ void TESAudio_DuckingMgmt_AddRemoveCategoryDucking(uint32_t mode, bool active);
 
 void DuckingModeManager::Update(unsigned int aVoiceCount)
 {
-    bool active = aVoiceCount != 0;
-    if (active) {
+    bool shouldDuck = aVoiceCount != 0;
+    if (shouldDuck) {
         if (CooldownStartTick != 0)
             CooldownStartTick = 0;
     } else {
         if (CooldownStartTick == 0) {
             CooldownStartTick = GetTickCount64();
-            active = true;
+            shouldDuck = true;
         } else if (CurrentlyDucking) {
             uint64_t elapsed = GetTickCount64() - CooldownStartTick;
             if (elapsed < CooldownMS)
-                active = true;
+                shouldDuck = true;
         }
     }
 
-    if (CurrentlyDucking == active)
+    if (CurrentlyDucking == shouldDuck)
         return;
 
-    if (active) {
+    if (shouldDuck) {
         if (DuckingType == 2) {
             BSReadWriteLock_LockForWrite(&TESAudio_DuckingMgmt_DuckingLock);
             TESAudio_DuckingMgmt_DialogueMenuDuckingQueued = true;
@@ -1836,7 +1836,7 @@ void DuckingModeManager::Update(unsigned int aVoiceCount)
         }
         TESAudio_DuckingMgmt_AddRemoveCategoryDucking(mode, false);
     }
-    CurrentlyDucking = active;
+    CurrentlyDucking = shouldDuck;
 }
 }   // namespace ns_TESAudio_VoiceCategoryMgmt_DuckingModeManager_Update
 

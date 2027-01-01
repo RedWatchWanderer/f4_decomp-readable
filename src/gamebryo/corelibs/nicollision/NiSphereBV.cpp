@@ -424,18 +424,18 @@ bool NiSphereBV::SphereSphereTestIntersect(float fTime, const NiBoundingVolume& 
     const NiSphereBV& firstSphere = static_cast<const NiSphereBV&>(kABV0);
     const NiSphereBV& secondSphere = static_cast<const NiSphereBV&>(kABV1);
     const NiPoint3 kDeltaV = kV1 - kV0;
-    const float speedSquared = kDeltaV.SqrLength();
+    const float fA = kDeltaV.SqrLength();
     const NiPoint3 kDeltaC = secondSphere.center - firstSphere.center;
     const float fC = kDeltaC.SqrLength();
-    const float radiusSum = firstSphere.radius + secondSphere.radius;
-    const float fRadiusSumSqr = radiusSum * radiusSum;
-    if (speedSquared > 0.0f) {
+    const float fRadiusSum = firstSphere.radius + secondSphere.radius;
+    const float fRadiusSumSqr = fRadiusSum * fRadiusSum;
+    if (fA > 0.0f) {
         const float fB = kDeltaC.Dot(kDeltaV);
         if (!(fB > 0.0f)) {
-            const float scaledTime = speedSquared * fTime;
+            const float scaledTime = fA * fTime;
             if (!(-scaledTime > fB)) {
-                return fC * speedSquared - fB * fB <=
-                    fRadiusSumSqr * speedSquared;
+                return fC * fA - fB * fB <=
+                    fRadiusSumSqr * fA;
             }
             return (fB * 2.0f + scaledTime) * fTime + fC <= fRadiusSumSqr;
         }

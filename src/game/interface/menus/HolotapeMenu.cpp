@@ -802,12 +802,12 @@ void HolotapeMenu_GetTextReplaceFormID(HolotapeMenu* a, void* apStringKey, Value
     TESForm* pvalueForm = HolotapeMenu_GetTextReplaceForm(a, apStringKey);
     if (pvalueForm) {
         TESFile* pownerFile = pvalueForm->GetFile(0);
-        uint32_t mask;
+        uint32_t idMask;
         if (pownerFile && TESFile_GetSmallFile(pownerFile))
-            mask = 0xfff;
+            idMask = 0xfff;
         else
-            mask = 0xffffff;
-        uint32_t valueID = pvalueForm->iFormID & mask;
+            idMask = 0xffffff;
+        uint32_t valueID = pvalueForm->iFormID & idMask;
         if ((bool)((apReturnVal->Type >> 6) & 1)) {
             Scaleform_GFx_Value_ObjectInterface_ObjectRelease(apReturnVal->pObjectInterface, apReturnVal, apReturnVal->mValue.data);
             apReturnVal->pObjectInterface = 0;

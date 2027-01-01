@@ -2310,16 +2310,16 @@ void VATS::CreateVATSLight()
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0x10, 1);
-        void* value5;
+        void* pnewlight;
         if (result2 != 0)
         {
-            value5 = NiPointLight_ctor(result2);
+            pnewlight = NiPointLight_ctor(result2);
         }
         else
         {
-            value5 = 0;
+            pnewlight = 0;
         }
-        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, value5, 1));
+        Object2* result4 = (Object2*)(ShadowSceneNode_AddLight_NiLight(BSShaderManager_St, pnewlight, 1));
         if (spVATSLight != (void*)result4)
         {
             BSLight* value8 = spVATSLight;
@@ -2339,7 +2339,7 @@ void VATS::CreateVATSLight()
                 }
             }
         }
-        BSShaderManager_St->AttachChild(value5, 1);
+        BSShaderManager_St->AttachChild(pnewlight, 1);
     }
 }
 }   // namespace ns_VATS_CreateVATSLight
@@ -2670,11 +2670,11 @@ void VATS_SetMagicTimeSlowdown(Component* component, float value, float scale);
 
 void VATS_LoadGame(Component* component, LoadStream* apLoadGameBuffer)
 {
-    float scale = 1.0f;
-    float value;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, sizeof(value), sizeof(value));
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &scale, sizeof(scale), sizeof(scale));
-    VATS_SetMagicTimeSlowdown(component, value, scale);
+    float fplayerMult = 1.0f;
+    float fmult;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fmult, sizeof(fmult), sizeof(fmult));
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &fplayerMult, sizeof(fplayerMult), sizeof(fplayerMult));
+    VATS_SetMagicTimeSlowdown(component, fmult, fplayerMult);
 }
 
 // @f4 0x140fe5d50  game/ai/combat/VATS.cpp:2267
@@ -5575,24 +5575,24 @@ int IdentifyNearestCombatantFunctor_operator_call(void* visitor, Item* item);
 
 int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = IdentifyNearestCombatantFunctor_operator_call(arFunctor, pgroup);
+            eresult = IdentifyNearestCombatantFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_IdentifyNearestCombatantFunctor
 
@@ -5613,24 +5613,24 @@ int WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(void* visitor, 
 
 int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(arFunctor, pgroup);
+            eresult = WouldKillAllCombatantsAlreadyHaveTargetFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsAlreadyHaveTargetFunctor
 
@@ -5651,24 +5651,24 @@ int WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(void* visit
 
 int CombatManager::ForEachCombatGroupTargetingActor(void* arFunctor, void* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(arFunctor, pgroup);
+            eresult = WouldKillAllCombatantsIdentifyNearestTargetFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_CombatManager_ForEachCombatGroupTargetingActor_WouldKillAllCombatantsIdentifyNearestTargetFunctor
 

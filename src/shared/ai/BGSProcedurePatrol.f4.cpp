@@ -468,21 +468,21 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
           bool brepeatableC = GetParamBool(arContext, 2);
           float fRadiusPadding = fAIPatrolHysteresisWidth_uValue_str;
           BGSAIWorldLocationRefRadius tempDest(spref, rexecState->GetPatrolPointRadius() + fRadiusPadding, 180.0f);
-          bool bTravel = true;
+          bool bstartTravelToRef = true;
           if (spref && tempDest.IsRefAt(ractor)) {
             if (!rexecState->spBuildingNextPathQueue) {
               CreateQueueAndBuildPathToNextAndPathToFuture(arContext, brepeatableC);
-              bTravel = rexecState->IsBuildQueueEmpty();
+              bstartTravelToRef = rexecState->IsBuildQueueEmpty();
             } else if (UpdateBuildQueue(arContext, *spref, brepeatableC) && !rexecState->spNextPath) {
-              bTravel = false;
+              bstartTravelToRef = false;
             }
-            if (bTravel && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
+            if (bstartTravelToRef && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
               rexecState->pPatrolData->SetNextReferenceForPatrol(brepeatableC, true);
               BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                   ppatrolData->GetCurrentReference(), spref);
             }
           }
-          if (bTravel) {
+          if (bstartTravelToRef) {
             if (rexecState->spNextPath) {
               StartUsingQueuedBuiltPath(arContext, brideHorse);
               ClearBuildQueueAndRequests(arContext);

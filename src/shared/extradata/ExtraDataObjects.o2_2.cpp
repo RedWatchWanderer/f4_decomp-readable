@@ -6173,19 +6173,19 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
     aInOutText.Set("", 0);
 
     char* ptext = pbuffer;
-    char* pTagStart = strchr(pbuffer, '<');
-    while (pTagStart)
+    char* ptag = strchr(pbuffer, '<');
+    while (ptag)
     {
         bool bReplaced = false;
-        char* pTagEnd = strchr(pTagStart, '>');
-        if (pTagEnd)
+        char* ptagend = strchr(ptag, '>');
+        if (ptagend)
         {
-            *pTagEnd = 0;
-            char* psubtag = strchr(pTagStart, '.');
-            if (psubtag && psubtag > pTagEnd)
+            *ptagend = 0;
+            char* psubtag = strchr(ptag, '.');
+            if (psubtag && psubtag > ptagend)
                 psubtag = NULL;
-            char* plabel = strchr(pTagStart, '=');
-            if (plabel && plabel > pTagEnd)
+            char* plabel = strchr(ptag, '=');
+            if (plabel && plabel > ptagend)
                 plabel = NULL;
             if (psubtag)
                 *psubtag++ = 0;
@@ -6203,10 +6203,10 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 }
             }
 
-            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(pTagStart + 1, psubtag, plabel);
+            const char* pswaptext = arReplaceFunc.TextPairParserFunc_operator_call(ptag + 1, psubtag, plabel);
             if (pswaptext)
             {
-                *pTagStart = 0;
+                *ptag = 0;
                 aInOutText += ptext;
                 unsigned int uiStart = 0;
                 if (bforcecap)
@@ -6214,12 +6214,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
                 aInOutText += pswaptext;
                 if (bforcecap && *pswaptext && !isupper(static_cast<unsigned char>(*pswaptext)))
                     aInOutText.SetChar(uiStart, static_cast<char>(toupper(static_cast<unsigned char>(*pswaptext))));
-                ptext = pTagEnd + 1;
+                ptext = ptagend + 1;
                 bReplaced = true;
             }
             else
             {
-                *pTagEnd = '>';
+                *ptagend = '>';
                 if (psubtag)
                     psubtag[-1] = '.';
                 if (plabel)
@@ -6228,12 +6228,12 @@ void ReplaceTagsWithText_TextPairParserFunc(BSString& aInOutText, TextPairParser
         }
         if (!bReplaced)
         {
-            *pTagStart = 0;
+            *ptag = 0;
             aInOutText += ptext;
             aInOutText += "<";
-            ptext = pTagStart + 1;
+            ptext = ptag + 1;
         }
-        pTagStart = strchr(ptext, '<');
+        ptag = strchr(ptext, '<');
     }
     aInOutText += ptext;
     MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pbuffer);

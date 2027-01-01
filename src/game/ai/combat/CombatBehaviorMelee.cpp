@@ -808,12 +808,12 @@ void CombatMeleeDebugData::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer) const
     const uint32_t saveGameArrayCount = results ? ResultArray.size : 0;
     apSaveGameBuffer->SaveVariableSizedValue(saveGameArrayCount);
     for (uint32_t i = 0; i < saveGameArrayCount; ++i) {
-        const AttackData& data = (*results)[i];
-        apSaveGameBuffer->SaveString(data.sAttack.QString(), 0);
-        apSaveGameBuffer->SaveDataEndian(&data.Limits, sizeof(data.Limits), sizeof(float), 0);
-        apSaveGameBuffer->Write(data.Location);
-        apSaveGameBuffer->Write(data.fScore);
-        apSaveGameBuffer->SaveDataEndian(&data.eResult, 4, 4, 0);
+        const AttackData& attackData = (*results)[i];
+        apSaveGameBuffer->SaveString(attackData.sAttack.QString(), 0);
+        apSaveGameBuffer->SaveDataEndian(&attackData.Limits, sizeof(attackData.Limits), sizeof(float), 0);
+        apSaveGameBuffer->Write(attackData.Location);
+        apSaveGameBuffer->Write(attackData.fScore);
+        apSaveGameBuffer->SaveDataEndian(&attackData.eResult, 4, 4, 0);
     }
 }
 }   // namespace ns_CombatMeleeDebugData_SaveGame

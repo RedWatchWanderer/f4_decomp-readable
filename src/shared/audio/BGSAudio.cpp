@@ -420,15 +420,15 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* a
 {
     if (apSound == 0) return;
 
-    float distance;
+    float fdistance;
     if (apPosition != 0)
     {
         void* mgr = BSAudioManager_QInstance();
-        distance = BSAudioManager_GetListenerDistance(mgr, apPosition);
+        fdistance = BSAudioManager_GetListenerDistance(mgr, apPosition);
     }
     else
     {
-        distance = 0.0f;
+        fdistance = 0.0f;
     }
 
     struct { uint32_t a; uint8_t b; uint8_t c; } soundHand;
@@ -438,7 +438,7 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* a
 
     aiOtherFlags |= 0x10;
 
-    BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &soundHand, (uint8_t*)apSound + 0x20, distance, aiOtherFlags, 0);
+    BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &soundHand, (uint8_t*)apSound + 0x20, fdistance, aiOtherFlags, 0);
 
     if (apToFollow != 0)
     {

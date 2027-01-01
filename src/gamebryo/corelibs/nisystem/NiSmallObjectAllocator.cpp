@@ -114,18 +114,18 @@ void NiFixedAllocator::NiFixedAllocator_DoDeallocate(char* p)
         Chunk* empty = m_pkEmptyChunk;
         if (empty)
         {
-            Chunk* back = &m_pkChunks[m_stNumChunks - 1];
-            if (back == m_pkDeallocChunk)
+            Chunk* pkLastChunk = &m_pkChunks[m_stNumChunks - 1];
+            if (pkLastChunk == m_pkDeallocChunk)
             {
                 m_pkDeallocChunk = empty;
             }
-            else if (back != empty)
+            else if (pkLastChunk != empty)
             {
                 Chunk tmp = *empty;
-                *empty = *back;
-                *back = tmp;
+                *empty = *pkLastChunk;
+                *pkLastChunk = tmp;
             }
-            NiExternalAlignedFree(back->m_pucData);
+            NiExternalAlignedFree(pkLastChunk->m_pucData);
             --m_stNumChunks;
             m_pkAllocChunk = m_pkDeallocChunk;
         }

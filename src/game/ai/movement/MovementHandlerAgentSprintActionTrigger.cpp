@@ -1287,8 +1287,8 @@ struct TargetVtbl {
 
 void IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
-    float zero = 0.0f;
-    self->FindClosestPointOnPath(arLocation, &zero, arRetPointOnPath, arRetTangent);
+    float fignore = 0.0f;
+    self->FindClosestPointOnPath(arLocation, &fignore, arRetPointOnPath, arRetTangent);
 }
 
 // @f4 0x140f3a740  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:284

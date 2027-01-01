@@ -498,15 +498,15 @@ bool NiString::Contains(const char* pcStr) const
 
 bool NiString::ContainsNoCase(const char* pcStr) const
 {
-    const char* pcHandle = m_kHandle;
-    if (pcHandle == pcStr && pcStr != NULL)
+    const char* pcMyString = m_kHandle;
+    if (pcMyString == pcStr && pcStr != NULL)
         return true;
-    if (pcStr == NULL || pcHandle == NULL)
+    if (pcStr == NULL || pcMyString == NULL)
         return false;
     size_t stOtherLength = strlen(pcStr);
     for (unsigned int uiMyIdx = 0; uiMyIdx < Length(); uiMyIdx++)
     {
-        if (_strnicmp(&pcHandle[uiMyIdx], pcStr, stOtherLength) == 0)
+        if (_strnicmp(&pcMyString[uiMyIdx], pcStr, stOtherLength) == 0)
             return true;
     }
     return false;
@@ -1362,12 +1362,12 @@ void NiString::TrimRight(char c) {
     }
     CopyOnWrite();
     uint32_t uiTrimCount = 0;
-    bool keepGoing = true;
-    for (int32_t i = Length() - 1; i >= 0 && keepGoing; --i) {
+    bool bContinue = true;
+    for (int32_t i = Length() - 1; i >= 0 && bContinue; --i) {
         if (m_kHandle[i] == c) {
             ++uiTrimCount;
         } else {
-            keepGoing = false;
+            bContinue = false;
         }
     }
     if (uiTrimCount > 0) {
@@ -2811,17 +2811,17 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
     else
         stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
-    int written = -1;
+    int numChars = -1;
     if (stBufferSize != 0)
         _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
 
     while (true)
     {
-        if (written >= 0)
+        if (numChars >= 0)
         {
             if (kHandle == nullptr)
                 goto allocate;
-            if ((unsigned int)written != stBufferSize - 1)
+            if ((unsigned int)numChars != stBufferSize - 1)
                 break;
         }
         if (kHandle != nullptr)
@@ -2859,11 +2859,11 @@ char* NiString::vformat(const char* fmt, char* argPtr)  // src: PC_PDB_2019 0x14
         else
             stBufferSize = *(size_t*)(kHandle - 0x18) - 0x18;
 
-        written = _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
+        numChars = _vsnprintf_s(kHandle, stBufferSize, stBufferSize - 1, fmt, argPtr);
     }
 
-    kHandle[written] = '\0';
-    *(long long*)(kHandle - 8) = written;
+    kHandle[numChars] = '\0';
+    *(long long*)(kHandle - 8) = numChars;
     return kHandle;
 }
 }   // namespace ns_NiString_vformat

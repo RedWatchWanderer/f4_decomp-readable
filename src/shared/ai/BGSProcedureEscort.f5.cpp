@@ -314,10 +314,10 @@ protected:
 // src: PC_PDB_2019 0x1406ce7c0
 void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   Actor *pleader = arContext.rParams->rProcessingActor;
-  AIProcess *process = pleader->pCurrentProcess;
-  if (!process)
+  AIProcess *pproc = pleader->pCurrentProcess;
+  if (!pproc)
     return;
-  TESPackage *package = AIProcess_GetPackageThatIsRunning_2(process);
+  TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pproc);
   BGSProcedureEscortExecState *state = arContext.rExecState;
   if (!state->bInitialized)
     InitState(arContext);
@@ -330,20 +330,20 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   DistanceData *range = static_cast<DistanceData *>(Param(arContext, 3));
   float frange = range ? range->value : 0.0f;
   DistanceData *minData = static_cast<DistanceData *>(Param(arContext, 4));
-  float fminRadius = minData ? minData->value : state->pDestination->GetRadius();
+  float ffollowMinDist = minData ? minData->value : state->pDestination->GetRadius();
   DistanceData *maxData = static_cast<DistanceData *>(Param(arContext, 5));
-  float fmaxRadius = maxData ? maxData->value : state->pDestination->GetRadius() + 100.0f;
+  float ffollowMaxDist = maxData ? maxData->value : state->pDestination->GetRadius() + 100.0f;
   float fleaderDistance = 0.0f;
   float ffollowerDistance = 0.0f;
   BSTSmartPointer<BSPathingRequest> spcurrentRequest;
   Actor_GetCurrentPathingRequest(pleader, spcurrentRequest);
-  bool bsamePath = spcurrentRequest.ptr == state->spPathRequest.ptr;
+  bool brequestIsCurrent = spcurrentRequest.ptr == state->spPathRequest.ptr;
   const IAIWorldLocation *ploc = state->pDestination;
   NiPoint3 destcoord = *ploc->GetLocation();
-  TESObjectCELL *pcell = ploc->GetCell();
+  TESObjectCELL *pdestcell = ploc->GetCell();
   TESWorldSpace *pworld = ploc->GetWorldSpace();
   BSPathingLocation leaderLocation = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pleader);
-  BSPathingLocation pdest = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pcell, pworld);
+  BSPathingLocation pdest = BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(destcoord, pdestcell, pworld);
   bool bwait = false;
   BSTSingletonSDMBase_pinstanceS_Pathing->ComputeLowPathDistance(leaderLocation, pdest, &fleaderDistance);
   unsigned index = 0;
@@ -380,7 +380,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       } else if (!IsFollowingLeader(pfollower, pleader)) {
         IPackageDataAIWorldLocationHandle *destination =
             static_cast<IPackageDataAIWorldLocationHandle *>(Param(arContext, 2));
-        CreateFollower(*pfollower, *pleader, destination, package, fminRadius, fmaxRadius,
+        CreateFollower(*pfollower, *pleader, destination, ppack, ffollowMinDist, ffollowMaxDist,
                        RideHorse(arContext));
       }
     }
@@ -389,7 +389,7 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
   if (bwait) {
     Actor_StopMoving(pleader, 1.0f);
     state->fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;
-  } else if (bsamePath && state->pDestination->IsAtLocation(pleader)) {
+  } else if (brequestIsCurrent && state->pDestination->IsAtLocation(pleader)) {
     unsigned count = state->EscortedActorsA.size;
     unsigned arrived = 0;
     for (EscortIterator iter = state->EscortedActorsA.begin(), end = state->EscortedActorsA.end();
@@ -403,23 +403,23 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       else if (!IsFollowingLeader(pfollower, pleader)) {
         IPackageDataAIWorldLocationHandle *destination =
             static_cast<IPackageDataAIWorldLocationHandle *>(Param(arContext, 2));
-        CreateFollower(*pfollower, *pleader, destination, package, fminRadius, fmaxRadius,
+        CreateFollower(*pfollower, *pleader, destination, ppack, ffollowMinDist, ffollowMaxDist,
                        RideHorse(arContext));
       }
     }
     if (arrived >= count) {
-      AIProcess_SetCurrentActionComplete(process, true);
+      AIProcess_SetCurrentActionComplete(pproc, true);
       Actor_StopMoving(pleader, 1.0f);
       arContext.SetNodeSucceeded();
       state->bSucceeded = true;
       CleanUpContext cleanUpContext = {arContext.rParams->rProcessingActor, arContext.rParams->rActorPackage};
       state->CleanUp(cleanUpContext);
     }
-  } else if (!bsamePath || Actor_IsPathingComplete(pleader)) {
+  } else if (!brequestIsCurrent || Actor_IsPathingComplete(pleader)) {
     const bool mount = RideHorse(arContext);
     if (!BGSProcedureBase_MountOrDismountHorse(arContext, mount)) {
       BSTSmartPointer<PathingRequest> sprequest(new PathingRequest);
-      Actor_BuildRequest_TESObjectCELL(pleader, sprequest, destcoord, pcell, pworld, state->pDestination->GetRadius(), 0,
+      Actor_BuildRequest_TESObjectCELL(pleader, sprequest, destcoord, pdestcell, pworld, state->pDestination->GetRadius(), 0,
                     false);
       PathingRequest *request = sprequest.ptr;
       BSTFlags<unsigned> &flags = request->pathFlags;
@@ -434,8 +434,8 @@ void BGSProcedureEscort::ProcessLow(BGSProcessContext &arContext) const {
       else
         avoid.Clear(8);
       if (state->pDestination->HasAngle()) {
-        float angle = state->pDestination->GetAngle();
-        request->Goal.SetAngleToFace(angle, state->pDestination->GetAngleTolerance());
+        float ftargetangle = state->pDestination->GetAngle();
+        request->Goal.SetAngleToFace(ftargetangle, state->pDestination->GetAngleTolerance());
       }
       Actor_SetPathfindingGoal_BSTSmartPointer(pleader, sprequest);
       state->fStartStopDelay = fAIEscortStartStopDelayTime_uValue_str;

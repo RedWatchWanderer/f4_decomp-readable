@@ -679,24 +679,24 @@ extern FunctionInfo scriptFunctions_0_sParamCount[];
 // src: PC_PDB_2019 0x14072de60
 void* FUNCTION_DATA::GetParameter(const Object& arFuncData, unsigned int auiParam)
 {
-    void* result = 0;
+    void* presult = 0;
     if (scriptFunctions_0_sParamCount[arFuncData.iFunction].paramCount <= 2) {
-        result = arFuncData.pParam[auiParam];
+        presult = arFuncData.pParam[auiParam];
     } else {
         // More than two parameters: they are packed into the slots.
         switch (auiParam) {
         case 0:
-            result = (void*)(uint64_t)*(const uint16_t*)&arFuncData.pParam[0];
+            presult = (void*)(uint64_t)*(const uint16_t*)&arFuncData.pParam[0];
             break;
         case 1:
-            result = (void*)((uint64_t)arFuncData.pParam[0] >> 16);
+            presult = (void*)((uint64_t)arFuncData.pParam[0] >> 16);
             break;
         case 2:
-            result = arFuncData.pParam[1];
+            presult = arFuncData.pParam[1];
             break;
         }
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_TESParameters_GetParameter
 

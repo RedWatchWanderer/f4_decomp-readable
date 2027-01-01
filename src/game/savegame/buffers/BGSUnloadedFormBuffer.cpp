@@ -137,19 +137,19 @@ uint32_t BGSUnloadedFormBuffer_CopyData(const uint8_t** cursor, void* apBuffer, 
     const uint8_t* p = *cursor;
     uint32_t esizeType = *p >> 6;
     p += 2;
-    uint32_t rawSize = 0;
-    p += LoadGameSizeFromBuffer_char_uint(p, &rawSize, esizeType);
-    uint32_t packedSize = 0;
-    p += LoadGameSizeFromBuffer_char_uint(p, &packedSize, esizeType);
-    uint32_t uicopySize = packedSize ? packedSize : rawSize;
+    uint32_t uidataSize = 0;
+    p += LoadGameSizeFromBuffer_char_uint(p, &uidataSize, esizeType);
+    uint32_t uiuncompressedSize = 0;
+    p += LoadGameSizeFromBuffer_char_uint(p, &uiuncompressedSize, esizeType);
+    uint32_t uicopySize = uiuncompressedSize ? uiuncompressedSize : uidataSize;
     if (auiSize < uicopySize)
         uicopySize = auiSize;
-    if (packedSize == 0)
+    if (uiuncompressedSize == 0)
     {
         memcpy(apBuffer, p, uicopySize);
         return uicopySize;
     }
-    BGSSaveLoadUtilities_DecompressBuffer(p, rawSize, apBuffer, uicopySize, true);
+    BGSSaveLoadUtilities_DecompressBuffer(p, uidataSize, apBuffer, uicopySize, true);
     return uicopySize;
 }
 
@@ -193,13 +193,13 @@ int32_t BGSUnloadedFormBuffer::GetUncompressedSize()
     uint32_t esizeType = *pData >> 6;
     uint8_t* pBase = pData + 2;
 
-    int32_t iFirst = 0;
-    uint32_t uiSize = (uint32_t)LoadGameSizeFromBuffer_char_uint(pBase, &iFirst, esizeType);
+    int32_t uidataSize = 0;
+    uint32_t uiSize = (uint32_t)LoadGameSizeFromBuffer_char_uint(pBase, &uidataSize, esizeType);
 
-    int32_t iSecond = 0;
-    LoadGameSizeFromBuffer_char_uint(pBase + uiSize, &iSecond, esizeType);
+    int32_t uiuncompressedSize = 0;
+    LoadGameSizeFromBuffer_char_uint(pBase + uiSize, &uiuncompressedSize, esizeType);
 
-    return iSecond != 0 ? iSecond : iFirst;
+    return uiuncompressedSize != 0 ? uiuncompressedSize : uidataSize;
 }
 
 // @f4 0x140d0b070  game/savegame/buffers/BGSUnloadedFormBuffer.cpp:168

@@ -5190,9 +5190,9 @@ BGSKeywordUintEntry* BGSKeywordUintEntryKernel::GetNewEntry(BGSKeywordUintEntry*
 {
     BGSKeywordUintEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -5224,9 +5224,9 @@ BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* BSTScatterTableKernel_GetN
     uint32_t count = table->uiFree;
     BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int* presult = 0;
     if (count != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             if (apTable[table->uiLastFree].pNext == 0)
                 presult = &apTable[table->uiLastFree];
         } while (presult == 0);

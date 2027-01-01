@@ -6940,10 +6940,10 @@ struct FormOrderCompare
 int FormOrderCompare::ChargenUtils_lambda_842d50aa_operator_call(const TESForm* apForm1, const TESForm* apForm2) const
 {
     int uifind1 = apForm1 ? (*psortedOptionList)->BGSListForm_GetItemIndex(apForm1) : -2;
-    int secondIndex = apForm2 ? (*psortedOptionList)->BGSListForm_GetItemIndex(apForm2) : -2;
-    if (uifind1 < secondIndex)
+    int uifind2 = apForm2 ? (*psortedOptionList)->BGSListForm_GetItemIndex(apForm2) : -2;
+    if (uifind1 < uifind2)
         return -1;
-    return uifind1 > secondIndex;
+    return uifind1 > uifind2;
 }
 }   // namespace ns_ChargenUtils_lambda_842d50aa_operator_call
 
@@ -13470,9 +13470,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -13508,9 +13508,9 @@ BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Group_ptr* BSTScatterTableKe
 {
     BSTScatterTableEntry_unsigned_int_BGSCharacterMorph_Group_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13546,9 +13546,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13583,10 +13583,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;
@@ -13618,9 +13618,9 @@ BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* BSTScatterTableKerne
 {
     BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_LooksMenuEvent_EventType* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -13657,9 +13657,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -13695,9 +13695,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

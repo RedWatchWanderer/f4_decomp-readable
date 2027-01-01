@@ -484,12 +484,12 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                 const float fdistanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
                 const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
-                const float baseDistance = poutputModel && poutputModel->pAttenuation
+                const float fmaxDistance = poutputModel && poutputModel->pAttenuation
                     ? poutputModel->pAttenuation->GetMaxDistance()
                     : FLT_MAX;
                 const float distanceSquared = CombatUtilities::CalculateDistanceSquared(speaker, BSAudioManager_GetListenerPosition(BSAudioManager_QInstance()));
                 BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                const float maxDistance = baseDistance * fdistanceMult;
+                const float maxDistance = fmaxDistance * fdistanceMult;
 
                 result = distanceSquared > maxDistance * maxDistance
                     ? nullptr

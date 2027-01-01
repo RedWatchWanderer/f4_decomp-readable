@@ -126,16 +126,16 @@ void TransitionState::Update(StatePtr &aspNextState) {
     else
       rot.Slerp(fProgress, StartRotation, EndRotation);
     rot.ToRotation(spcameraRoot.m_pObject->m_kLocal_m_Rotate);
-    NiPoint3 delta = EndTranslation - StartTranslation;
-    float length = delta.Normalize();
+    NiPoint3 translation = EndTranslation - StartTranslation;
+    float length = translation.Normalize();
     float scale = length * fProgress;
-    delta.x *= scale;
-    delta.y *= scale;
-    delta.z *= scale;
-    spcameraRoot.m_pObject->m_kLocal_m_Translate = StartTranslation + delta;
+    translation.x *= scale;
+    translation.y *= scale;
+    translation.z *= scale;
+    spcameraRoot.m_pObject->m_kLocal_m_Translate = StartTranslation + translation;
     CameraUpdate update;
     ProcessForwardableRequest(spcameraRoot.m_pObject, &update);
-    Translation = StartTranslation + delta;
+    Translation = StartTranslation + translation;
   }
   if (1.0f == fProgress)
     aspNextState = spTargetState;

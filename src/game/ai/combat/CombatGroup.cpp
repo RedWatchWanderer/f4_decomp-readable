@@ -7370,17 +7370,17 @@ extern float fCombatClusterDistanceMultSingleCluster_uValue_str;
 
 float CombatGroup_lambda_fb071d15_operator_call(void* self, ClusterMember* arClusterMember1, ClusterMember* arClusterMember2)
 {
-    float scale;
+    float fmult;
     if (arClusterMember1->link == arClusterMember2->link)
-        scale = arClusterMember1->link ? fCombatClusterDistanceMultSharedCluster_uValue_str : fCombatClusterDistanceMultDefault_uValue_str;
+        fmult = arClusterMember1->link ? fCombatClusterDistanceMultSharedCluster_uValue_str : fCombatClusterDistanceMultDefault_uValue_str;
     else if (arClusterMember1->link && arClusterMember2->link)
-        scale = fCombatClusterDistanceMultDoubleCluster_uValue_str;
+        fmult = fCombatClusterDistanceMultDoubleCluster_uValue_str;
     else
-        scale = fCombatClusterDistanceMultSingleCluster_uValue_str;
+        fmult = fCombatClusterDistanceMultSingleCluster_uValue_str;
     float dx = arClusterMember1->x - arClusterMember2->x;
     float dy = arClusterMember1->y - arClusterMember2->y;
     float dz = arClusterMember1->z - arClusterMember2->z;
-    return (dy * dy + dx * dx + dz * dz) * scale * scale;
+    return (dy * dy + dx * dx + dz * dz) * fmult * fmult;
 }
 }   // namespace ns_CombatGroup_lambda_fb071d15_operator_call
 

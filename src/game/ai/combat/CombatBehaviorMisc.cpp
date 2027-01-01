@@ -869,10 +869,10 @@ extern "C" void* CombatBlackboardManager_GetFlag(void* self, uint32_t value);
 
 extern "C" void CombatBehaviorEnableBlackboardFlag_LoadGame(CombatBehaviorEnableBlackboardFlag* out, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint32_t value = 0;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &value, 4, 4);
+    uint32_t uiflag = 0;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uiflag, 4, 4);
     void* obj = BSTSingletonImplicit_CombatBlackboardManager_QInstance();
-    out->pFlag = reinterpret_cast<const CombatBlackboardFlag*>(CombatBlackboardManager_GetFlag(obj, value));
+    out->pFlag = reinterpret_cast<const CombatBlackboardFlag*>(CombatBlackboardManager_GetFlag(obj, uiflag));
 }
 }   // namespace ns_CombatBehaviorEnableBlackboardFlag_LoadGame
 

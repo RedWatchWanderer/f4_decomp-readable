@@ -7341,9 +7341,9 @@ int BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add(Obj
     unsigned int value = aValue->m8;
     tmp.m8 = aValue;
     tmp.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int result = BSTArrayBase_AddUninitialized(&aValue->m10, &tmp, value, 0x14);
-    uint64_t index = (uint32_t)result;
-    if (result != -1)
+    unsigned int iindex = BSTArrayBase_AddUninitialized(&aValue->m10, &tmp, value, 0x14);
+    uint64_t index = (uint32_t)iindex;
+    if (iindex != -1)
     {
         Object3* sub = (Object3*)((uint8_t*)aValue->m0 + index * 20);
         if (sub != 0)
@@ -7353,7 +7353,7 @@ int BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add(Obj
             sub->m8 = apArg1->m8;
         }
     }
-    return result;
+    return iindex;
 }
 }   // namespace ns_BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add
 
@@ -8672,9 +8672,9 @@ uint64_t CombatPathingGoalPolicyFollow_Update(uint64_t, uint64_t);
 
 uint64_t CombatPathRequestGeneric_CloneRequest()
 {
-    const uint64_t callResult1 = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow();
-    CombatPathingGoalPolicyFollow_Update(callResult1 + 0x168, callResult1);
-    return callResult1;
+    const uint64_t prequest = CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFollow();
+    CombatPathingGoalPolicyFollow_Update(prequest + 0x168, prequest);
+    return prequest;
 }
 }   // namespace ns_CombatPathRequestGeneric_CloneRequest
 

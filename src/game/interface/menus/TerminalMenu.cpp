@@ -4845,23 +4845,23 @@ int TerminalMenu_lambda_a6a7630a_operator_call(TraversalVisitor* visitor, Traver
 int BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = TerminalMenu_lambda_a6a7630a_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = TerminalMenu_lambda_a6a7630a_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a6a7630a
 
@@ -6542,9 +6542,9 @@ template<class T, class Allocator>
 // src: PC_PDB_2019 0x140bd2870
 void BSTArray<T, Allocator>::DestructItems(unsigned aiStartIndex, unsigned aiCount)
 {
-    T* item = static_cast<T*>(this->data) + aiStartIndex;
-    for (unsigned i = 0; i < aiCount; ++i, ++item)
-        item->~T();
+    T* ploc = static_cast<T*>(this->data) + aiStartIndex;
+    for (unsigned i = 0; i < aiCount; ++i, ++ploc)
+        ploc->~T();
 }
 
 template void BSTArray<HackingGame::WordBucket, BSTArrayHeapAllocator>::DestructItems(unsigned, unsigned);
@@ -6697,9 +6697,9 @@ BSTScatterTableEntry_void_ptr_unsigned_int* BSTScatterTableKernel::GetNewEntry(B
 {
     BSTScatterTableEntry_void_ptr_unsigned_int* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

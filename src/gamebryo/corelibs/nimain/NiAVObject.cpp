@@ -1927,11 +1927,11 @@ public:
 // whether any controller has flag 0x100 set).
 bool NiObjectNET::HasControllerWithFlag100() const
 {
-    bool found = false;
-    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !found; pcontroller = pcontroller->m_spNext) {
-        found = (pcontroller->m_uFlags & 0x100) != 0;
+    bool bupdateNode = false;
+    for (NiTimeController* pcontroller = m_spControllers; pcontroller && !bupdateNode; pcontroller = pcontroller->m_spNext) {
+        bupdateNode = (pcontroller->m_uFlags & 0x100) != 0;
     }
-    return found;
+    return bupdateNode;
 }
 }   // namespace ns_NiAVObject_ShouldMandatoryUpdate
 

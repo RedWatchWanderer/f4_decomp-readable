@@ -3443,9 +3443,9 @@ BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* BSTScatterTableKerne
 {
     BSTScatterTableEntry_unsigned_int_CombatBehaviorThread_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3473,10 +3473,10 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatBehaviorReso
     ScatterEntry* presult = 0;
     if (freeCount)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         do
         {
-            freeHint = (freeHint - 1) & mask;
+            freeHint = (freeHint - 1) & uimask;
             ScatterEntry* pentry = &apTable[freeHint];
             if (!pentry->next)
             {

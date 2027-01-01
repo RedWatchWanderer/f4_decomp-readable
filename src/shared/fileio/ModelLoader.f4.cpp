@@ -7954,22 +7954,22 @@ bool QueuedHead::TryCompleteTask()
 {
     ScopedMemoryContext scope(0x4d);
     BSPointerHandleSmartPointer<RefManager> spref(hRef);
-    TESNPC* pBaseNPC = pNPC;
-    if (spref.getPtr() && pBaseNPC)
+    TESNPC* pnpc = pNPC;
+    if (spref.getPtr() && pnpc)
     {
         if (!bGeneticsApplied)
         {
-            if (pBaseNPC->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
+            if (pnpc->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
             {
                 TESNPC* pMale = PlayerSpouseFemale_pForm;
                 TESNPC* pFemale = PlayerSpouseMale_pForm;
-                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
+                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pnpc);
                 if (pMale && pFemale && pFaceNPC)
                 {
                     if (pPlayer->GetSex() == SEX_MALE)
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     else
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     bFaceChanged = true;
                 }
             }
@@ -7977,7 +7977,7 @@ bool QueuedHead::TryCompleteTask()
         }
         if (!bCustomMorphsApplied)
         {
-            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pBaseNPC))
+            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pnpc))
                 bFaceChanged = true;
             bCustomMorphsApplied = true;
         }

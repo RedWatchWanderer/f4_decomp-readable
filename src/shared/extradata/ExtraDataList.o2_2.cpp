@@ -6696,9 +6696,9 @@ Slot* BSTScatterTableKernel_GetNewEntry_uint_BSTSetKeyValuePolicy(BSTScatterTabl
   int n = self->uiFree;
   Slot* presult = nullptr;
   if (n) {
-    uint32_t mask = self->uiSize - 1;
+    uint32_t uimask = self->uiSize - 1;
     do {
-      self->uiLastFree = (self->uiLastFree - 1) & mask;
+      self->uiLastFree = (self->uiLastFree - 1) & uimask;
       Slot* pentry = &apTable[self->uiLastFree];
       if (pentry->pNext == 0) presult = pentry;
     } while (!presult);

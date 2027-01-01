@@ -1251,7 +1251,7 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     NiPoint3 playerLoc;
     NiPoint3 minExtent;
     NiPoint3 maxExtent;
-    float minFrustum;
+    float ffrustumWidth;
 
     if (2 != MemoryManager_Instance_uiinitFence)
     {
@@ -1270,22 +1270,22 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     {
         if (abIsCompanion)
         {
-            minFrustum = fLocalCompanionMapMinFrustumWidth_Interior_G_uValue_str * fLocalCompanionMapRatio_uValue_str;
+            ffrustumWidth = fLocalCompanionMapMinFrustumWidth_Interior_G_uValue_str * fLocalCompanionMapRatio_uValue_str;
         }
         else
         {
-            minFrustum = fLocalMapMinFrustumWidth_Interior_G_uValue_str;
+            ffrustumWidth = fLocalMapMinFrustumWidth_Interior_G_uValue_str;
         }
     }
     else
     {
         if (abIsCompanion)
         {
-            minFrustum = fLocalCompanionMapMinFrustumWidth_G_uValue_str * fLocalCompanionMapRatio_uValue_str;
+            ffrustumWidth = fLocalCompanionMapMinFrustumWidth_G_uValue_str * fLocalCompanionMapRatio_uValue_str;
         }
         else
         {
-            minFrustum = fLocalMapMinFrustumWidth_G_uValue_str;
+            ffrustumWidth = fLocalMapMinFrustumWidth_G_uValue_str;
         }
     }
     Object3* player = (Object3*)pPlayer;
@@ -1302,7 +1302,7 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
     }
     auto t1 = (uint8_t*)pmapRenderer;
     LocalMapCamera_SetInitialPosition(t1 + 0x1a0, &playerLoc);
-    LocalMapCamera_SetMinFrustum((uint8_t*)pmapRenderer + 0x1a0, minFrustum, minFrustum * 0.5625f);
+    LocalMapCamera_SetMinFrustum((uint8_t*)pmapRenderer + 0x1a0, ffrustumWidth, ffrustumWidth * 0.5625f);
     nsPipboy_LocalMap_GetLoadedAreaExtents_bool(&minExtent, &maxExtent, abIsCompanion);
     LocalMapCamera_SetExtents((uint8_t*)pmapRenderer + 0x1a0, &maxExtent, &minExtent);
     Object4* __restrict playerObj = (Object4*)pPlayer;

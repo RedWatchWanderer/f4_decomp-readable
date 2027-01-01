@@ -387,21 +387,21 @@ struct NiStream {
 
 extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStream* self, NiStream& kStream)
 {
-    uint32_t tmp;
+    uint32_t uivalue;
     NiBinaryStream* w;
     void** vtbl;
     uint64_t n;
 
-    tmp = self->m_uiType;
+    uivalue = self->m_uiType;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->m_uiUnitSize;
+    uivalue = self->m_uiUnitSize;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
@@ -409,16 +409,16 @@ extern "C" void NiAdditionalGeometryData_NiAGDDataStream_SaveBinary(NiAGDDataStr
     n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &self->m_uiTotalSize, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
-    tmp = self->m_uiStride;
+    uivalue = self->m_uiStride;
     w = kStream.m_pkOstr;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;
-    tmp = 0;
+    uivalue = 0;
     vtbl = *reinterpret_cast<void***>(w);
-    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &tmp, 4);
+    n = reinterpret_cast<uint64_t(*)(NiBinaryStream*, uint32_t*, uint32_t)>(vtbl[6])(w, &uivalue, 4);
     w->m_uiAbsoluteCurrentPos += n;
 
     w = kStream.m_pkOstr;

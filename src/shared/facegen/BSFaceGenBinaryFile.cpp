@@ -454,9 +454,9 @@ extern "C" void* imp_memmove;
 
 extern "C" void* std_Move_char_char_Scalar_ptr_iterator_tag(void* _First, void* _Last, void* _Dest)
 {
-    size_t count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
-    void* result = reinterpret_cast<uint8_t*>(_Dest) + count;
-    memmove(_Dest, _First, count);
+    size_t _Count = reinterpret_cast<uint8_t*>(_Last) - reinterpret_cast<uint8_t*>(_First);
+    void* result = reinterpret_cast<uint8_t*>(_Dest) + _Count;
+    memmove(_Dest, _First, _Count);
     return result;
 }
 }   // namespace ns_std_Move_char_char_Scalar_ptr_iterator_tag
@@ -470,8 +470,8 @@ void* std_vector_char_std_allocator_char_Umove_char(void* unused, char* first, c
 
 // @f4 0x14066a720  VC/xmemory:458
 char* std_Uninit_move_char_char_char(const char* begin, const char* end, char* destination) {
-    size_t count = end - begin;
-    return (char*)memmove(destination, begin, count) + count;
+    size_t _Count = end - begin;
+    return (char*)memmove(destination, begin, _Count) + _Count;
 }
 
 // @f4 0x14066a790  VC/xmemory:471
@@ -1032,8 +1032,8 @@ int std::basic_string<char, std::char_traits<char>, std::allocator<char> >::comp
     const char* data = this->_Myres < 16 ? this->_Bx : *reinterpret_cast<char* const*>(this->_Bx);
     size_t n = _N0 < _Count ? _N0 : _Count;
 
-    size_t ans = n == 0 ? 0 : memcmp_2(data + _Off, _Ptr, n);
-    return ans != 0 ? static_cast<int>(ans) : (_N0 < _Count ? -1 : (_N0 == _Count ? 0 : 1));
+    size_t _Ans = n == 0 ? 0 : memcmp_2(data + _Off, _Ptr, n);
+    return _Ans != 0 ? static_cast<int>(_Ans) : (_N0 < _Count ? -1 : (_N0 == _Count ? 0 : 1));
 }
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_compare_uint64
 

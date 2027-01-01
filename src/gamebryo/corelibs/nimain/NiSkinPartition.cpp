@@ -949,8 +949,8 @@ bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions*
         uint64_t offset = b;
         do
         {
-            uint16_t key = *(uint16_t*)((char*)kVertex->m_pBase + offset);
-            if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
+            uint16_t usBone = *(uint16_t*)((char*)kVertex->m_pBase + offset);
+            if (!bsearch(&usBone, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
             ++b;
             offset += sizeof(Interaction);
@@ -1355,24 +1355,24 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
     if (uiNewSize == self->m_uiAlloced) {
         return;
     }
-    uint16_t* rdi;
+    uint16_t* pNewBase;
     uint32_t i;
     if (uiNewSize != 0) {
-        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
+        pNewBase = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
         i = 0;
         if (self->m_uiUsed > 0) {
             do {
                 uint32_t idx = i;
                 ++i;
-                rdi[idx] = self->m_pBase[idx];
+                pNewBase[idx] = self->m_pBase[idx];
             } while (i < self->m_uiUsed);
         }
     } else {
         i = 0;
-        rdi = nullptr;
+        pNewBase = nullptr;
     }
     NiFree_NiMemoryDefines(self->m_pBase);
-    self->m_pBase = rdi;
+    self->m_pBase = pNewBase;
     self->m_uiAlloced = uiNewSize;
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc

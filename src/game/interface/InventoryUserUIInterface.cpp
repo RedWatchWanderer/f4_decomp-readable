@@ -1206,11 +1206,11 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 		return false;
 
 	TESForm* pForm = TESForm::GetFormByNumericID(arItem.pObject->iFormID);
-	bool bFound = pForm != 0;
+	bool bvalid = pForm != 0;
 	if (pForm) {
 		if (apStack->spExtra->HasQuestObjectAlias() && pPlayer->uiCount > 0)
 			return false;
-		if (bFound) {
+		if (bvalid) {
 			TBO_InstanceData* pInstance = apStack->spExtra->GetInstanceData();
 			TESBoundObject* pobject = arItem.pObject;
 			TESObjectWEAP* pweap = pobject->cFormType == WEAP_ID ? (TESObjectWEAP*)pobject : 0;
@@ -1233,14 +1233,14 @@ bool InventoryUserUIUtils::IsValidItem(const BGSInventoryItem& arItem, const BGS
 			}
 			if (pobject->GetPlayable(pInstance)) {
 				if (!TESContainer::IsGold(pobject)) {
-					bFound = true;
-					return bFound;
+					bvalid = true;
+					return bvalid;
 				}
 			}
 			return false;
 		}
 	}
-	return bFound;
+	return bvalid;
 }
 }   // namespace ns_InventoryUserUIUtils_IsValidItem_Stack
 

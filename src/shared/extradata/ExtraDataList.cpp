@@ -873,7 +873,7 @@ public:
 // src: PC_PDB_2019 0x1400824e0
 bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
 {
-    bool result = false;
+    bool bclear = false;
     switch (aeType) {
     case EXTRA_PERSISTENT_CELL:
     case EXTRA_KEYWORDS:
@@ -905,16 +905,16 @@ bool ExtraDataList::ShouldClearFor(EXTRA_DATA_TYPE aeType, CLEAR_FOR aeFor)
     case EXTRA_BOUND_ARMOR:
     case EXTRA_FAVORITE:
     case EXTRA_FROMALIAS:
-        result = aeFor != ::ExtraDataList::CF_CONTAINER;
+        bclear = aeFor != ::ExtraDataList::CF_CONTAINER;
         break;
     case EXTRA_LIGHT_DATA:
-        result = aeFor != ::ExtraDataList::CF_REFERENCE;
+        bclear = aeFor != ::ExtraDataList::CF_REFERENCE;
         break;
     default:
-        result = true;
+        bclear = true;
         break;
     }
-    return result;
+    return bclear;
 }
 }   // namespace ns_ExtraDataList_ShouldClearFor
 
@@ -10260,12 +10260,12 @@ struct ExtraDataList
 
 void ExtraDataList::RemoveTrespassPackage()
 {
-    ExtraTresPassPackage *entry = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, EXTRA_TRESPASS_PACKAGE);
-    if (entry)
+    ExtraTresPassPackage *pextra = (ExtraTresPassPackage *)ExtraDataList_UnlinkExtra(this, EXTRA_TRESPASS_PACKAGE);
+    if (pextra)
     {
-        TESPackage_SetIsCreated(entry->pPack, 1);
-        entry->pPack = 0;
-        delete entry;
+        TESPackage_SetIsCreated(pextra->pPack, 1);
+        pextra->pPack = 0;
+        delete pextra;
     }
 }
 }   // namespace ns_ExtraDataList_RemoveTrespassPackage

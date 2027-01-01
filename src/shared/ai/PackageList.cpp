@@ -188,15 +188,15 @@ void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
         head->m_item = inserted;
       }
     } else {
-      BSSimpleList_TESPackage_ptr *found = 0;
-      for (BSSimpleList_TESPackage_ptr *node = this; node && node->m_item && !found;
-           node = node->m_pkNext)
-        if (node->m_item == apInsertAt)
-          found = node;
-      if (found) {
+      BSSimpleList_TESPackage_ptr *pMoveTo = 0;
+      for (BSSimpleList_TESPackage_ptr *pList = this; pList && pList->m_item && !pMoveTo;
+           pList = pList->m_pkNext)
+        if (pList->m_item == apInsertAt)
+          pMoveTo = pList;
+      if (pMoveTo) {
         if (abAfter) {
-          if (found->m_pkNext) {
-            BSSimpleList_TESPackage_ptr *head = found->m_pkNext;
+          if (pMoveTo->m_pkNext) {
+            BSSimpleList_TESPackage_ptr *head = pMoveTo->m_pkNext;
             if (head->m_item) {
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
@@ -208,10 +208,10 @@ void PackageList::InsertPackageAt(TESPackage *apPack, TESPackage *apInsertAt,
             }
             head->m_item = inserted;
           } else
-            found->BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
+            pMoveTo->BSSimpleList_TESPackage_AddTail(apPack, 0, 0);
         } else {
           {
-            BSSimpleList_TESPackage_ptr *head = found;
+            BSSimpleList_TESPackage_ptr *head = pMoveTo;
             if (head->m_item) {
               if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);

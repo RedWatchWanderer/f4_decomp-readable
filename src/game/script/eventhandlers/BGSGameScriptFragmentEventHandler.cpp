@@ -3378,8 +3378,8 @@ struct ScriptArrayCallbackImpl_099db766 {
 void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
-    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_099db766(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_099db766
 
@@ -3549,8 +3549,8 @@ struct std__Func_class
 void std__Func_class::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
     BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = _Ax;
-    Lambda672a9e28FuncImpl* ptr = al.allocate(1);
-    _Impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
+    Lambda672a9e28FuncImpl* _Vptr = al.allocate(1);
+    _Impl = ::new (_Vptr) Lambda672a9e28FuncImpl(_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_672a9e28
 
@@ -3775,12 +3775,12 @@ struct std__Func_class {
 void std_Func_class_Do_alloc_SingleActorArgument(std__Func_class* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
 {
     std::BSTThreadScrapSTLAllocator<void> allocator;
-    void* block = allocator.allocate(0x20);
+    void* _Vptr = allocator.allocate(0x20);
     void* result;
-    if (block) {
-        result = block;
-        *reinterpret_cast<const void**>(block) = &std_Func_impl_vftable_SingleActorArgument;
-        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(block) + 8, &_Val);
+    if (_Vptr) {
+        result = _Vptr;
+        *reinterpret_cast<const void**>(_Vptr) = &std_Func_impl_vftable_SingleActorArgument;
+        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(_Vptr) + 8, &_Val);
     } else {
         result = 0;
     }
@@ -3859,8 +3859,8 @@ struct ScriptArrayCallbackFunction_30dce0 {
 void std_Func_class_Do_alloc_TopicInfoEventArguments(ScriptArrayCallbackFunction_30dce0* function, const TopicInfoEventArguments& _Val)
 {
     ThreadScrapSTLAllocator_30dce0 allocator;
-    void* block = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
-    function->impl = block ? new (block) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
+    void* _Vptr = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
+    function->impl = _Vptr ? new (_Vptr) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_TopicInfoEventArguments
 

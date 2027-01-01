@@ -4080,9 +4080,9 @@ struct TimeHolder {
 
 int SaveFileSort(TimeHolder* apCompare1, TimeHolder* apCompare2)
 {
-    FILETIME firstTime = apCompare1->FileTime;
+    FILETIME time1 = apCompare1->FileTime;
     FILETIME time2 = apCompare2->FileTime;
-    return CompareFileTime(&firstTime, &time2);
+    return CompareFileTime(&time1, &time2);
 }
 
 // @f4 0x140cf4900  bsmain/BSQueuedResourceCollection.h:216
@@ -8312,9 +8312,9 @@ BSTScatterTableEntry_unsigned_int_BSFixedString* BSTScatterTableKernel::GetNewEn
 {
     BSTScatterTableEntry_unsigned_int_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -8346,9 +8346,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSLocation_BSTSetKeyVal
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -8385,9 +8385,9 @@ BSTScatterTableEntry_unsigned___int64_BSFixedString* BSTScatterTableKernel::GetN
 {
     BSTScatterTableEntry_unsigned___int64_BSFixedString* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

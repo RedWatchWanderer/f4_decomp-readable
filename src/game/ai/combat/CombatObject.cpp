@@ -49,9 +49,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatObjectBase_GenerateClassType(const char* apClassName)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apClassName, 0, 0);
+    return uicrc;
 }
 
 // @f4 0x14108a580  bscore/BSTScatterTable.h:342
@@ -634,9 +634,9 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
 {
     UInt64NiPointerCombatObjectBaseEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

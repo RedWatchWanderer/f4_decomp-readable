@@ -6381,30 +6381,30 @@ float TESPackage::GetPackageRadiusActorToLocation(Actor* apMobileObject, bool ab
         ploc = pPackLoc;
     if (ploc) {
         float fRadius = (float)ploc->GetRadius();
-        int iRadius = ploc->GetRadius();
-        if (!iRadius) {
+        int iradius = ploc->GetRadius();
+        if (!iradius) {
             TESObjectREFR* pRef = ploc->GetRunningPackageLocReference(apMobileObject);
             if (pRef) {
                 Actor* pact = pRef->cFormType == ACHR_ID ? static_cast<Actor*>(pRef) : 0;
                 if (pRef->IsFurniture())
-                    iRadius = 10;
+                    iradius = 10;
                 else if (pact) {
                     if (pact->actorState.GetSitSleepState() == SIT_SLEEP_IS_SLEEPING)
-                        iRadius = 90;
+                        iradius = 90;
                     else
-                        iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
+                        iradius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
                 } else if (pRef->pObjectReference->IsHeadingMarker() || pRef->pObjectReference == pXMarker)
-                    iRadius = 20;
+                    iradius = 20;
                 else
-                    iRadius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
-                if (iRadius < 0)
-                    iRadius = 0;
+                    iradius = (int)pRef->TESObjectREFR_GetModelBoundSize() + 20;
+                if (iradius < 0)
+                    iradius = 0;
             } else if (ploc->GetLocType() == PLT_EDITORLOC) {
-                iRadius = 10;
+                iradius = 10;
             }
         }
-        if (iRadius)
-            fRadius = (float)iRadius;
+        if (iradius)
+            fRadius = (float)iradius;
         else
             fRadius = 100.0f;
         return fRadius;
@@ -6678,31 +6678,31 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
     Actor* apActor = apMobileObject->cFormType == ACHR_ID ? apMobileObject : 0;
     NiPointer<TESObjectREFR> sptargref = GetRefFromHandle(apMobileObject->GetCurrentTarget());
     NiPointer<TESObjectREFR> spref = sptargref;
-    int iRadius = 0;
+    int iradius = 0;
     if (spref.m_pObject) {
         if (spref.m_pObject->IsFurniture()) {
-            iRadius = 10;
+            iradius = 10;
         } else if (spref.m_pObject->pObjectReference->IsHeadingMarker() || spref.m_pObject->pObjectReference == pXMarker) {
-            iRadius = 20;
+            iradius = 20;
         } else {
             TESPackage* pedipack = apActor->pExtraList->GetPackageExtra();
             if (PackData.cPackType == PTYPE_IN_GAME_DIALOGUE && pedipack && pedipack->pPackTarg)
-                iRadius = pedipack->pPackTarg->GetTargValue();
+                iradius = pedipack->pPackTarg->GetTargValue();
             else if (pPackTarg && ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_ACQUIRE_GENERIC)
-                iRadius = pPackTarg->GetTargValue();
-            if (!iRadius) {
+                iradius = pPackTarg->GetTargValue();
+            if (!iradius) {
                 Actor* pTargActor = spref.m_pObject->cFormType == 0x41 ? static_cast<Actor*>(spref.m_pObject) : 0;
                 if (!pTargActor) {
-                    iRadius = (int)spref.m_pObject->TESObjectREFR_GetModelBoundSize();
+                    iradius = (int)spref.m_pObject->TESObjectREFR_GetModelBoundSize();
                     const int type = spref.m_pObject->pObjectReference->cFormType;
                     if (type != 0x1b && type != 0x1f && type != 0x24 && type != 0x25) {
                         float freach = apActor->GetReach();
-                        iRadius += (int)freach;
+                        iradius += (int)freach;
                         float fHeight = apActor->GetEyeLevel() + apActor->location.z - freach;
                         if (fHeight > spref.m_pObject->location.z) {
                             fHeight -= spref.m_pObject->location.z;
                             if (!(fHeight >= apMobileObject->GetBoundMax().z * 0.5f))
-                                iRadius += (int)(apMobileObject->GetBoundMax().z * 0.5f);
+                                iradius += (int)(apMobileObject->GetBoundMax().z * 0.5f);
                         }
                     }
                 }
@@ -6710,8 +6710,8 @@ float TESPackage::GetPackageRadiusActorToRefTarget(Actor* apMobileObject, bool)
         }
     }
     float fRadius;
-    if (iRadius)
-        fRadius = (float)iRadius;
+    if (iradius)
+        fRadius = (float)iradius;
     else
         fRadius = 100.0f;
     if (spref.m_pObject)

@@ -1252,15 +1252,15 @@ public:
 
 bool PackageLocation::IsLocationGeneric()
 {
-    bool bGeneric = false;
+    bool bflag = false;
     switch (GetLocType())
     {
     case PLT_OBJECT:
     case PLT_TYPE:
-        bGeneric = true;
+        bflag = true;
         break;
     }
-    return bGeneric;
+    return bflag;
 }
 }   // namespace ns_PackageLocation_IsLocationGeneric
 

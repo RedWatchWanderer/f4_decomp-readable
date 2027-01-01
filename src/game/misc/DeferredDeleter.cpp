@@ -8823,11 +8823,11 @@ public:
 // pool is exhausted.
 bool PooledQueue::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject(void* const* apObj)
 {
-    void** slot = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next((SlotPool*)(this + 0x800));
-    if (!slot)
+    void** pallocedObj = BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Next((SlotPool*)(this + 0x800));
+    if (!pallocedObj)
         return false;
-    *slot = *apObj;
-    BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add((SlotList*)(this + 0x200), slot);
+    *pallocedObj = *apObj;
+    BSTLocklessQueue_PtrMultiProdCons_TESBoundObject_128_0_Add((SlotList*)(this + 0x200), pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESBoundObject
@@ -8848,15 +8848,15 @@ void** BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(uint8_t*);  // Ri
 
 bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash(Object* object, void** apObj)
 {
-    void** node;
+    void** pallocedObj;
 
-    node = BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(object->unknown500);
-    if (node == NULL)
+    pallocedObj = BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Next(object->unknown500);
+    if (pallocedObj == NULL)
     {
         return false;
     }
-    *node = *apObj;
-    BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(object->unknown100, node);
+    *pallocedObj = *apObj;
+    BSTLocklessQueue_PtrMultiProdCons_MuzzleFlash_64_0_Add(object->unknown100, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MuzzleFlash
@@ -8877,12 +8877,12 @@ struct MovieObjQueue {
 };
 
 bool MovieObjQueue::AllocAndProduce(MovieResource const& apObj) {
-    MovieResource* node = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(Free);
-    if (node == 0) {
+    MovieResource* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Next(Free);
+    if (pallocedObj == 0) {
         return false;
     }
-    *node = apObj;
-    BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(Queued, node);
+    *pallocedObj = apObj;
+    BSTLocklessQueue_PtrMultiProdCons_MovieResource_8_0_Add(Queued, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_MovieResource
@@ -8894,12 +8894,12 @@ extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectR
 
 extern "C" bool BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR(void* self, layout::BSPointerHandle_TESObjectREFR* apObj)
 {
-    layout::BSPointerHandle_TESObjectREFR* result = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0xa200);
-    if (result == nullptr) {
+    layout::BSPointerHandle_TESObjectREFR* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0xa200);
+    if (pallocedObj == nullptr) {
         return false;
     }
-    result->iBits = apObj->iBits;
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0x2000, result);
+    pallocedObj->iBits = apObj->iBits;
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_4096((uint8_t*)self + 0x2000, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_TESObjectREFR_4096
@@ -8918,11 +8918,11 @@ void BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntyp
 // src: reasoned name (takes a node from the pool, stores the value in it and queues it; false when the pool is empty)
 bool QueueValue(ValueQueueOwner* owner, const layout::BSPointerHandle_TESObjectREFR* apObj)
 {
-    layout::BSPointerHandle_TESObjectREFR* node = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->pool);
-    if (!node)
+    layout::BSPointerHandle_TESObjectREFR* pallocedObj = BSTLocklessQueue_PtrMultiProdCons_Next_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->pool);
+    if (!pallocedObj)
         return false;
-    node->iBits = apObj->iBits;
-    BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->Queued, node);
+    pallocedObj->iBits = apObj->iBits;
+    BSTLocklessQueue_PtrMultiProdCons_Add_BSPointerHandle_TESObjectREFR_BSUntypedPointerHandle_21_5_128(owner->Queued, pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSPointerHandle_TESObjectREFR
@@ -9119,11 +9119,11 @@ public:
 
 bool BSTLocklessQueue_ObjQueueBase::BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096(const TempEffectPtr& apObj)
 {
-    TempEffectPtr* pSlot = Free.BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next();
-    if (!pSlot)
+    TempEffectPtr* pallocedObj = Free.BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Next();
+    if (!pallocedObj)
         return false;
-    *pSlot = apObj;
-    Queued.BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(pSlot);
+    *pallocedObj = apObj;
+    Queued.BSTLocklessQueue_PtrMultiProdCons_NiPointer_BSTempEffect_4096_0_Add(pallocedObj);
     return true;
 }
 }   // namespace ns_BSTLocklessQueue_ObjQueueBase_AllocAndProduce_BSTempEffect_4096

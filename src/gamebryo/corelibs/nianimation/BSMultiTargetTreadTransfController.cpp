@@ -370,18 +370,18 @@ struct BSMultiTargetTreadTransfController
 
 uint16_t BSMultiTargetTreadTransfController::BSMultiTargetTreadTransfController_AddInterpolatorTarget(NiAVObject* apTarget, uint16_t ausBlendIdx, uint64_t apLink)
 {
-    uint16_t i = 0;
-    while ((int)i < (int)usNumLinks)
+    uint16_t usIndex = 0;
+    while ((int)usIndex < (int)usNumLinks)
     {
-        if (!pLinksA[i]->pTarget)
+        if (!pLinksA[usIndex]->pTarget)
         {
-            pLinksA[i]->pLink = apLink;
-            pLinksA[i]->usBlendIdx = ausBlendIdx;
-            pLinksA[i]->pTarget = apTarget;
+            pLinksA[usIndex]->pLink = apLink;
+            pLinksA[usIndex]->usBlendIdx = ausBlendIdx;
+            pLinksA[usIndex]->pTarget = apTarget;
             apTarget->m_uFlags |= 0x80;
-            return i;
+            return usIndex;
         }
-        ++i;
+        ++usIndex;
     }
     return NiInterpController_INVALID_INDEX;
 }

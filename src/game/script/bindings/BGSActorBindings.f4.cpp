@@ -4352,7 +4352,7 @@ namespace GameScript
         // src: PC_PDB_2019 0x14138a4e0
         bool latentMem_Actor_Resurrect(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, Actor* apSelf)
         {
-            bool bResult = true;
+            bool bretval = true;
             if (apSelf->GetEditorDead())
             {
                 LogFormError(apSelf,
@@ -4369,9 +4369,9 @@ namespace GameScript
             else
             {
                 BSTSmartPointer<DelayFunctor> spFunctor(new ResurrectFunctor(apSelf->GetActorHandle(), apVM, auiStackID));
-                bResult = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
+                bretval = BSTSingletonSDMBase_pinstanceS_GameVM->QueuePostRenderCall(spFunctor);
             }
-            return bResult;
+            return bretval;
         }
     }
 }

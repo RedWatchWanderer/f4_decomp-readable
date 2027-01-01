@@ -189,8 +189,8 @@ NiPoint3* NiPosKey_GenInterpDefault(NiPoint3* out, float fTime, const char* pkKe
             out->z = ((const Key_141c2ebf0*)(pkKeys + offset))->z;
             return out;
         }
-        uint32_t index = 0;
-        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &index, ucSize);
+        uint32_t uiLastIdx = 0;
+        NiPosKey_GenInterp(out, fTime, pkKeys, eType, uiNumKeys, &uiLastIdx, ucSize);
         return out;
     }
     out->x = NiPosKey_ms_kDefault;

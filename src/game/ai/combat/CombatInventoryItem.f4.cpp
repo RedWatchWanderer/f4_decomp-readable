@@ -226,12 +226,12 @@ CombatInventoryItemRanged::CombatInventoryItemRanged(const BGSObjectInstance& ar
     {
         fRange = fCap;
     }
-    float fOptimal = (Range.fMaxRange - Range.fMinRange) * fCombatInventoryOptimalRangePercent_uValue_str + Range.fMinRange;
-    if (fOptimal >= fRange)
+    float foptimalRange = (Range.fMaxRange - Range.fMinRange) * fCombatInventoryOptimalRangePercent_uValue_str + Range.fMinRange;
+    if (foptimalRange >= fRange)
     {
-        fOptimal = fRange;
+        foptimalRange = fRange;
     }
-    fOptimalRange = fOptimal;
+    fOptimalRange = foptimalRange;
 }
 }   // namespace ns_CombatInventoryItemRanged_ctor_BGSObjectInstance
 

@@ -2411,24 +2411,24 @@ int EnterIntoCombatToProtectLeaderFunctor_operator_call(void* visitor, Item* ite
 
 int CombatManager_ForEachCombatGroupTargetingActor_EnterIntoCombatToProtectLeaderFunctor(Container* self, void* arFunctor, void* apTarget)
 {
-    int result = 1;
+    int eresult = 1;
     for (uint32_t i = 0; i < self->CombatGroups_m_usSize; i++)
     {
-        if (result != 1)
+        if (eresult != 1)
         {
             break;
         }
         Item* pgroup = self->CombatGroups_m_pBase[i];
         if (pgroup && CombatGroup_IsTarget(pgroup, apTarget))
         {
-            result = EnterIntoCombatToProtectLeaderFunctor_operator_call(arFunctor, pgroup);
+            eresult = EnterIntoCombatToProtectLeaderFunctor_operator_call(arFunctor, pgroup);
         }
         else
         {
-            result = 1;
+            eresult = 1;
         }
     }
-    return result;
+    return eresult;
 }
 
 // @f4 0x1406dfce0  bssystem/bstcreatefactory.h:124

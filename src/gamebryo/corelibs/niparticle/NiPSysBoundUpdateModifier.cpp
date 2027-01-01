@@ -130,9 +130,9 @@ void NiPSysBoundUpdateModifier_LoadBinary(NiPSysBoundUpdateModifier* self, NiStr
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
 	if (kStream.m_uiNifFileVersion <= 0x0A010064) {
-		uint16_t skip;
-		StreamRead(&kStream, &skip, 2);
-		NiPSysBoundUpdateModifier_SetUpdateSkip(self, skip);
+		uint16_t usUpdateSkip;
+		StreamRead(&kStream, &usUpdateSkip, 2);
+		NiPSysBoundUpdateModifier_SetUpdateSkip(self, usUpdateSkip);
 	} else {
 		StreamRead(&kStream, &self->m_sUpdateSkip, 2);
 		NiPSysBoundUpdateModifier_SetUpdateSkip(self, self->m_sUpdateSkip);

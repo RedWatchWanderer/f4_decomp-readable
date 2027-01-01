@@ -250,7 +250,7 @@ public:
 // src: PC_PDB_2019 0x140bc5980
 UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_StreamingInstallMenu);
@@ -281,10 +281,10 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
         }
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_StreamingInstallMenu_ProcessMessage
 

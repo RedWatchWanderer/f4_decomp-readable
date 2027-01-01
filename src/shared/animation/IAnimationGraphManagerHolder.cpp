@@ -2093,13 +2093,13 @@ void BSAnimationGraphManager::ForEachAnimationGraph(SetGraphVariableFunctor* arF
     LockHolder holder(this);
     BSSpinLock_Lock(holder.lock, nullptr);
 
-    for (unsigned int i = 0; i < spGraphA.iSize; ++i)
+    for (unsigned int uigraph = 0; uigraph < spGraphA.iSize; ++uigraph)
     {
         void** buffer = &spGraphA.buffer.internal[0];
         if (!(spGraphA.flags & 0x80000000u))
             buffer = spGraphA.buffer.pExternal;
 
-        void* graph = buffer[i];
+        void* graph = buffer[uigraph];
         if (graph != nullptr)
         {
             arFunctor->bSuccessful = BShkbAnimationGraph_SetVariableImpl_NiQuaternion(graph, &arFunctor->VariableName, &arFunctor->Variable) || arFunctor->bSuccessful;
@@ -2180,13 +2180,13 @@ struct BSAnimationGraphManager {       // src: PDB 1.10.155
         LockHolder holder(&slUpdateLock);
         BSSpinLock_Lock(holder.lock, nullptr);
 
-        for (unsigned int i = 0; i < spGraphA.iSize; ++i)
+        for (unsigned int uigraph = 0; uigraph < spGraphA.iSize; ++uigraph)
         {
             void** buffer = &spGraphA.buffer.internal[0];
             if (!(spGraphA.flags & 0x80000000u))
                 buffer = spGraphA.buffer.pExternal;
 
-            void* graph = buffer[i];
+            void* graph = buffer[uigraph];
             if (graph != nullptr)
             {
                 arFunctor.bSuccessful = BShkbAnimationGraph_SetVariableImpl_bool(graph, &arFunctor.VariableName, arFunctor.Variable) || arFunctor.bSuccessful;

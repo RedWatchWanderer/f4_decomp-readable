@@ -1311,9 +1311,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_CombatPositionMap_Key_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x1408c2780  bscore/BSTScatterTable.h:606
@@ -2461,9 +2461,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* BSTScatterTableKernel_GetNewEntry_CombatPositionMap(BSTScatterTableKernel* t, BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* apTable) {
     BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_CombatPositionMap_Key_CombatPosition* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

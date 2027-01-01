@@ -2142,9 +2142,9 @@ BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* BSTScatterTableKernel_GetNewE
     BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_NiAVObject_ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

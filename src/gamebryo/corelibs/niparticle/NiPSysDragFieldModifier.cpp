@@ -143,9 +143,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream* str
 void NiPSysDragFieldModifier_LoadBinary(NiPSysDragFieldModifier* self, NiStream& kStream)
 {
 	NiPSysFieldModifier_LoadBinary(self, &kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseDirection = value != 0;
+	char bBool;
+	StreamRead(&kStream, &bBool, 1);
+	self->m_bUseDirection = bBool != 0;
 	NiPoint3_LoadBinary(&self->m_kDirection, &kStream);
 }
 }   // namespace ns_NiPSysDragFieldModifier_LoadBinary
@@ -447,14 +447,14 @@ struct NiPSysDragFieldModifier {
 // src: reasoned name
 void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData* pkData)
 {
-    uint16_t i = 0;
-    if (i >= pkData->m_usActive)
+    uint16_t us = 0;
+    if (us >= pkData->m_usActive)
         return;
 
     const float limit = 1.0f;
 
     do {
-        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[i];
+        NiParticleInfo* pkCurrentParticle = &pkData->m_pkParticleInfo[us];
 
         float weight = fTime - pkCurrentParticle->m_fLastUpdate;
         if (!(weight >= 0.0f))
@@ -470,8 +470,8 @@ void Effect_FadeParticles(NiPSysDragFieldModifier* self, float fTime, NiPSysData
             pkCurrentParticle->m_kVelocity.z = NiPoint3_ZERO_z;
         }
 
-        ++i;
-    } while (i < pkData->m_usActive);
+        ++us;
+    } while (us < pkData->m_usActive);
 }
 }   // namespace ns_NiPSysDragFieldModifier_UpdateNoAttenuationNoDirNoDist
 

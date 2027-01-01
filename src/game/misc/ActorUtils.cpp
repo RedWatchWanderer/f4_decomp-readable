@@ -814,9 +814,9 @@ void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFirst, bool abTarget)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
-    if (result2 != 0) {
-        ActorUtils_GetBodyPart3D_BGSBodyPartData(Actor_GetBodyPartData(arActor), result2, arePart, abTarget);
+    char* p3d = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
+    if (p3d != 0) {
+        ActorUtils_GetBodyPart3D_BGSBodyPartData(Actor_GetBodyPartData(arActor), p3d, arePart, abTarget);
     }
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
@@ -4247,17 +4247,17 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
     {
         ScatterTable* table = &resistances;
         BGSDamageType const* const pdamageType = reinterpret_cast<BGSDamageType const*>(apForm);
-        int resistance = 0;
+        int ivalue = 0;
         {
             unsigned int hash;
             BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(apForm), 0);
 
             BSTScatterTableEntry_BGSDamageType_ptr_int const* found = table->GetAt(table->entries, hash, apForm);
             if (found)
-                resistance = found->Value;
+                ivalue = found->Value;
         }
 
-        const int value = resistance + static_cast<int>(auiValue);
+        const int value = ivalue + static_cast<int>(auiValue);
         const unsigned int insertHash = Hash(apForm);
         table->SetAt(insertHash, pdamageType, value);
     }
@@ -4636,11 +4636,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];

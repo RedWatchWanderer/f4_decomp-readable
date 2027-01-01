@@ -3877,10 +3877,10 @@ extern "C" bool BSTBTreePolicy_RemoveEntry_Setting(void* self, void* node, uint3
 bool RemoveEntry(void* self, void** arpNode, void* arKey, void* arFunctor)
 {
     void* pnode = *arpNode;
-    uint32_t changed = 0;
-    bool bresult = BSTBTreePolicy_RemoveEntry_Setting(self, pnode, &changed, arKey, arFunctor);
+    uint32_t uiheightModified = 0;
+    bool bresult = BSTBTreePolicy_RemoveEntry_Setting(self, pnode, &uiheightModified, arKey, arFunctor);
 
-    if (changed != 0) {
+    if (uiheightModified != 0) {
         uint8_t* nodeBytes = static_cast<uint8_t*>(pnode);
         uint32_t& count = *reinterpret_cast<uint32_t*>(nodeBytes + 0x68);
         if (count == 0) {
@@ -8849,9 +8849,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_R
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -8887,9 +8887,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_R
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

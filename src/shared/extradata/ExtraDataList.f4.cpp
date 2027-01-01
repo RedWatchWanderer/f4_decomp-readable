@@ -152,20 +152,20 @@ void BaseExtraList::RemoveAllDefault(bool abDelete)
 {
     ScopedMemoryContext scope(0x5e);
     BSExtraData** ppiter = &pHead;
-    while (BSExtraData* pExtra = *ppiter) {
-        unsigned char ucType = pExtra->cEtype;
+    while (BSExtraData* pwork = *ppiter) {
+        unsigned char ucType = pwork->cEtype;
         switch (ucType) {
         case 0x10: case 0x2d: case 0x37: case 0x4e: case 0x51: case 0x53: case 0x61:
         case 0x6d: case 0x74: case 0x75: case 0x77: case 0x79: case 0x80: case 0x91:
         case 0xa2: case 0xa5: case 0xaa: case 0xad: case 0xd4:
-            ppiter = &pExtra->pNext;
+            ppiter = &pwork->pNext;
             break;
         default:
-            if (&pExtra->pNext == ppTail)
+            if (&pwork->pNext == ppTail)
                 ppTail = ppiter;
-            *ppiter = pExtra->pNext;
+            *ppiter = pwork->pNext;
             if (abDelete)
-                delete pExtra;
+                delete pwork;
             if (pFlags) {
                 unsigned int uiIndex = ucType >> 3;
                 if (uiIndex < 0x1b)

@@ -190,9 +190,9 @@ void ParalysisEffect::ParalysisEffect_Finish()
         Actor* ptargetActor = MagicTarget_GetTargetAsActor(pTarget);
         if (ptargetActor)
         {
-            bhkCharacterController* process = Actor_GetCharController(ptargetActor);
-            if (process)
-                process->paralysisTime[0] = process->paralysisTime[1] = 0.0f;
+            bhkCharacterController* pcon = Actor_GetCharController(ptargetActor);
+            if (pcon)
+                pcon->paralysisTime[0] = pcon->paralysisTime[1] = 0.0f;
         }
     }
     ValueModifierEffect_Finish(this);

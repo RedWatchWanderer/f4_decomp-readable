@@ -129,9 +129,9 @@ void NiPSysModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* stream);
 void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bSpawnOnDeath = value != 0;
+	char bSpawnOnDeath;
+	StreamRead(&kStream, &bSpawnOnDeath, 1);
+	self->m_bSpawnOnDeath = bSpawnOnDeath != 0;
 	NiStream_ReadLinkID(&kStream);
 	self->m_uiOrder = 0;
 }

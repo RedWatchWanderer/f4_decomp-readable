@@ -686,7 +686,7 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         BSFile *pnewFile =
             new BSFile(pnewSavePath, NiFile::WriteOnly, 0x200000, false);
         pnewFile->Open(false, false);
-        void *buffer =
+        void *pbuffer =
             MemoryManager_Allocate(MemoryManager::GetSingleton(), 0xaa000, 0, false);
         size_t remaining = data.nFileSizeLow;
         pfile->Seek(0xd000, NiFile_ms_iSeekSet);
@@ -696,9 +696,9 @@ void BGSSaveLoadManager::ConvertSaveGames() {
           unsigned bytes = 0xaa000;
           if (first)
             bytes -= 0x1000;
-          size_t n = pfile->Read(buffer, bytes);
+          size_t n = pfile->Read(pbuffer, bytes);
           if (n)
-            pnewFile->Write(buffer, n);
+            pnewFile->Write(pbuffer, n);
           unsigned ibytesToSkip = first ? 0x4000 : 0x2000;
           pfile->Seek(ibytesToSkip, NiFile_ms_iSeekCur);
           remaining -= n + ibytesToSkip;
@@ -706,7 +706,7 @@ void BGSSaveLoadManager::ConvertSaveGames() {
         }
         delete pnewFile;
         delete pfile;
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), buffer, false);
+        MemoryManager_Deallocate(MemoryManager::GetSingleton(), pbuffer, false);
         DeleteFileA(poldSavePath);
       }
     } while (FindNextFileA(handle, &data));

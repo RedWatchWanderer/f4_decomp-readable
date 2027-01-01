@@ -1183,22 +1183,22 @@ bool RaceSubGraphData::AddData(unsigned int aAddingRaceFormIDC, const Role& areR
     if (areRole == BGSAnimationSubGraphDataSingleton::ROLE_2 && arTargetKeywordA.empty()) {
         bshouldInsert = false;
     }
-    SubGraphDataArray& rArray = SubGraphDataArrayA[(areRole * 2) | static_cast<unsigned int>(abFirst)];
+    SubGraphDataArray& subGraphDataArray = SubGraphDataArrayA[(areRole * 2) | static_cast<unsigned int>(abFirst)];
     unsigned int i = 0;
     if (bshouldInsert) {
-        const unsigned int uiCount = rArray.size;
+        const unsigned int uiCount = subGraphDataArray.size;
         for (; bshouldInsert && i < uiCount; ++i) {
-            SubGraphData* data = rArray.buffer();
+            SubGraphData* data = subGraphDataArray.buffer();
             if (CompareArraysIgnoreOrder(arActorKeywordA, data[i].ActorKeywordA) &&
                 CompareArraysIgnoreOrder(arTargetKeywordA, data[i].TargetKeywordA)) {
                 bshouldInsert = false;
             }
         }
         if (bshouldInsert) {
-            unsigned int uiIndex = BSTArray_Add_SubGraphData(&rArray, areRole, arActorKeywordA, arTargetKeywordA, arGraphName, arAnimationPathA);
-            rArray[uiIndex].uiOrder = uiIndex;
-            rArray[uiIndex].OwnedRaceIndex = GetOrCreateAddingRaceIndex(aAddingRaceFormIDC);
-            rArray[uiIndex].bFirst = abFirst;
+            unsigned int uiIndex = BSTArray_Add_SubGraphData(&subGraphDataArray, areRole, arActorKeywordA, arTargetKeywordA, arGraphName, arAnimationPathA);
+            subGraphDataArray[uiIndex].uiOrder = uiIndex;
+            subGraphDataArray[uiIndex].OwnedRaceIndex = GetOrCreateAddingRaceIndex(aAddingRaceFormIDC);
+            subGraphDataArray[uiIndex].bFirst = abFirst;
             for (const BGSKeyword* keyword : arActorKeywordA) {
                 TESForm_SetInGameFormFlags(const_cast<BGSKeyword*>(keyword), 1, true);
             }
@@ -1302,7 +1302,7 @@ private:
 void RaceSubGraphData::RemoveData(uint32_t aAddingRaceFormIDC, const SubGraphData& arData)
 {
     const uint32_t uiInvalid = uint32_t(-1);
-    SubGraphDataArray& rArray = SubGraphDataArrayA[uint32_t(arData.eRole) * 2 | uint32_t(arData.bFirst)];
+    SubGraphDataArray& subGraphDataArray = SubGraphDataArrayA[uint32_t(arData.eRole) * 2 | uint32_t(arData.bFirst)];
     uint32_t uiEntry = 0;
     uint32_t uiRaceIndex = uiInvalid;
     const uint32_t uiRaceCount = OwnedRaceA.size;
@@ -1312,23 +1312,23 @@ void RaceSubGraphData::RemoveData(uint32_t aAddingRaceFormIDC, const SubGraphDat
         if (OwnedRaceA[i] == aAddingRaceFormIDC)
             uiRaceIndex = i;
     }
-    uint32_t uiDataIndex = uiInvalid;
+    uint32_t uimatch = uiInvalid;
     if (uiRaceIndex < OwnedRaceA.size) {
-        const uint32_t uiDataCount = rArray.size;
+        const uint32_t uiDataCount = subGraphDataArray.size;
         const ArrayEqualFunctor<const BGSKeyword*, const BGSKeyword*> Equal;
         // Q14: the loop condition goes through a lambda: written in the for statement itself it compiles to another loop
-        auto Searching = [&]() -> bool { return uiEntry < uiDataCount && uiDataIndex == uiInvalid; };
+        auto Searching = [&]() -> bool { return uiEntry < uiDataCount && uimatch == uiInvalid; };
         for (; Searching(); ++uiEntry) {
-            const SubGraphData& rEntry = rArray[uiEntry];
+            const SubGraphData& rEntry = subGraphDataArray[uiEntry];
             // Q14: the entry is indexed again in the first two tests instead of going through rEntry: that is the code the original has
-            if (rArray[uiEntry].OwnedRaceIndex == uiRaceIndex &&
-                CompareArraysIgnoreOrder(arData.ActorKeywordA, rArray[uiEntry].ActorKeywordA, Equal) &&
+            if (subGraphDataArray[uiEntry].OwnedRaceIndex == uiRaceIndex &&
+                CompareArraysIgnoreOrder(arData.ActorKeywordA, subGraphDataArray[uiEntry].ActorKeywordA, Equal) &&
                 CompareArraysIgnoreOrder(arData.TargetKeywordA, rEntry.TargetKeywordA, Equal)) {
-                uiDataIndex = uiEntry;
+                uimatch = uiEntry;
             }
         }
-        if (uiDataIndex != uiInvalid)
-            rArray.Remove(uiDataIndex, uiDataCount);
+        if (uimatch != uiInvalid)
+            subGraphDataArray.Remove(uimatch, uiDataCount);
     }
 }
 }   // namespace ns_RaceSubGraphData_RemoveData
@@ -1717,14 +1717,14 @@ namespace
         const BGSKeyword* const* keywordEnd = arKeywordA.end();
         while (keyword != keywordEnd)
         {
-            const BGSKeyword* pKeyword = *keyword;
-            if (pKeyword->IsType(BGSKeyword::kAnimArchetype))
+            const BGSKeyword* pkeyword = *keyword;
+            if (pkeyword->IsType(BGSKeyword::kAnimArchetype))
             {
                 rank |= 2;
                 ++keyword;
                 continue;
             }
-            if (pKeyword->IsType(BGSKeyword::kAnimGender))
+            if (pkeyword->IsType(BGSKeyword::kAnimGender))
                 rank |= 1;
             ++keyword;
         }
@@ -4444,10 +4444,10 @@ BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNe
     Entry* presult = 0;
     if (uiFree != 0)
     {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             Entry* pentry = &apTable[uiLastFree];
             if (pentry->pNext == 0)
                 presult = pentry;

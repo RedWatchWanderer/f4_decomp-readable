@@ -1892,9 +1892,9 @@ BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* BSTScatterTableKerne
     BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

@@ -377,36 +377,36 @@ extern "C" {
 // src: PC_PDB_2019 0x141ba5350
 const char* NiTexture_GetFormatString(const void* tex) {
     unsigned int eformat = IRendererResourceManager_pInstance->GetTextureFormat(tex);
-    unsigned int idx;
+    unsigned int uiindex;
     switch (eformat) {
     case 28:
-        idx = 6;
+        uiindex = 6;
         break;
     case 71:
     case 72:
-        idx = 1;
+        uiindex = 1;
         break;
     case 74:
     case 75:
-        idx = 2;
+        uiindex = 2;
         break;
     case 77:
     case 78:
-        idx = 3;
+        uiindex = 3;
         break;
     case 83:
     case 84:
-        idx = 4;
+        uiindex = 4;
         break;
     case 87:
     case 91:
-        idx = 5;
+        uiindex = 5;
         break;
     default:
-        idx = 0;
+        uiindex = 0;
         break;
     }
-    return ppixelFormatNamesA[idx];
+    return ppixelFormatNamesA[uiindex];
 }
 
 // @f4 0x141ba54a0  gamebryo/corelibs/nimain/NiTexture.cpp:334

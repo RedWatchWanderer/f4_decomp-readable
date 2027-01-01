@@ -506,10 +506,10 @@ bool NiUnionBV::UnionUnionFindIntersect(float fTime, const NiBoundingVolume& kAB
     NiUnionBV& kUnion0 = (NiUnionBV&)kABV0;
     NiUnionBV& kUnion1 = (NiUnionBV&)kABV1;
     for (unsigned int i = 0; i < kUnion0.m_kBoundingVolume.m_usSize; i++) {
-        NiBoundingVolume* pkBV0 = kUnion0.m_kBoundingVolume.m_pBase[i];
+        NiBoundingVolume* pkABV0 = kUnion0.m_kBoundingVolume.m_pBase[i];
         for (unsigned int j = 0; j < kUnion1.m_kBoundingVolume.m_usSize; j++) {
             NiBoundingVolume* pkBV1 = kUnion1.m_kBoundingVolume.m_pBase[j];
-            if (NiBoundingVolume::FindIntersect(fTime, *pkBV0, kV0, *pkBV1, kV1, fIntrTime, kIntrPt,
+            if (NiBoundingVolume::FindIntersect(fTime, *pkABV0, kV0, *pkBV1, kV1, fIntrTime, kIntrPt,
                 bCalcNormals, kNormal0, kNormal1)) {
                 kUnion0.m_uiWhichObjectIntersect = i;
                 kUnion1.m_uiWhichObjectIntersect = j;

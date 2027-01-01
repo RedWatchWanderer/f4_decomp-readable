@@ -85,14 +85,14 @@ bool NiSphereBV::SphereTriTestIntersect(float fTime, const NiBoundingVolume& kAB
     kTri.m_kEdge0 = kVert1 - kVert0;
     kTri.m_kEdge1 = kVert2 - kVert0;
 
-    NiPoint3 relativeVelocity = kV0 - kV1;
+    NiPoint3 kDeltaV = kV0 - kV1;
 
-    if (relativeVelocity != NiPoint3_ZERO)
+    if (kDeltaV != NiPoint3_ZERO)
     {
         float fS0;
         NiSegment kSeg;
         kSeg.m_kOrigin = sphere.GetCenter();
-        kSeg.m_kDirection = fTime * relativeVelocity;
+        kSeg.m_kDirection = fTime * kDeltaV;
 
         fSqrDist = NiSqrDistance::Compute(kSeg, kTri, fS0, fT0, fT1);
     }
@@ -162,24 +162,24 @@ bool NiSphereBV_SphereSphereFindIntersect(float fTime, const NiBoundingVolume& k
     const NiSphereBV& sphereA = static_cast<const NiSphereBV&>(kABV0);
     const NiSphereBV& sphereB = static_cast<const NiSphereBV&>(kABV1);
 
-    NiPoint3 relativeVelocity = kV1 - kV0;
+    NiPoint3 kDeltaV = kV1 - kV0;
     NiPoint3 kDeltaC = sphereB.GetCenter() - sphereA.GetCenter();
-    float speedSquared = relativeVelocity.SqrLength();
+    float fA = kDeltaV.SqrLength();
     float fC = kDeltaC.SqrLength();
-    float radiusSum = sphereA.GetRadius() + sphereB.GetRadius();
-    float fRadiusSumSqr = radiusSum * radiusSum;
+    float fRadiusSum = sphereA.GetRadius() + sphereB.GetRadius();
+    float fRadiusSumSqr = fRadiusSum * fRadiusSum;
 
-    if (speedSquared > 0.0f) {
-        float fB = kDeltaC * relativeVelocity;
+    if (fA > 0.0f) {
+        float fB = kDeltaC * kDeltaV;
         if (!(fB > 0.0f)) {
-            float travel = speedSquared * fTime;
+            float travel = fA * fTime;
             if (-travel > fB && (fB * 2.0f + travel) * fTime + fC > fRadiusSumSqr + 1e-5f)
                 return false;
 
-            float gap = fC - fRadiusSumSqr;
-            float fDiscr = fB * fB - gap * speedSquared;
+            float fCDiff = fC - fRadiusSumSqr;
+            float fDiscr = fB * fB - fCDiff * fA;
             if (fDiscr >= 0.0f) {
-                if (!(gap > 0.0f)) {
+                if (!(fCDiff > 0.0f)) {
                     fIntrTime = 0.0f;
                     kIntrPt = (sphereA.GetCenter() + sphereB.GetCenter()) * 0.5f;
                     if (bCalcNormals) {
@@ -194,15 +194,15 @@ bool NiSphereBV_SphereSphereFindIntersect(float fTime, const NiBoundingVolume& k
                     return true;
                 }
 
-                float time = -((sqrtf(fDiscr) + fB) / speedSquared);
+                float time = -((sqrtf(fDiscr) + fB) / fA);
                 fIntrTime = time;
                 if (!(time >= 0.0f))
                     fIntrTime = 0.0f;
                 else if (time > fTime)
                     fIntrTime = fTime;
 
-                NiPoint3 kCenDiff = kDeltaC + relativeVelocity * fIntrTime;
-                kIntrPt = sphereA.GetCenter() + kV0 * fIntrTime + kCenDiff * (sphereA.GetRadius() / radiusSum);
+                NiPoint3 kCenDiff = kDeltaC + kDeltaV * fIntrTime;
+                kIntrPt = sphereA.GetCenter() + kV0 * fIntrTime + kCenDiff * (sphereA.GetRadius() / fRadiusSum);
                 if (bCalcNormals) {
                     kNormal0 = kCenDiff;
                     kNormal0.Unitize();

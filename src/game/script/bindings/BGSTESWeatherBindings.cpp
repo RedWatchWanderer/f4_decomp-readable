@@ -2217,14 +2217,14 @@ extern IObjectHandlePolicy* BSScript_Object_pHandlePolicy;
 bool BSScript_TypeTraits_TESWeather_TypeMatches(const ScriptVariable* akVar, BSScript::IVirtualMachine&)
 {
     ScriptObject* object = 0;
-    bool valid = akVar->IsObject();
-    if (valid)
+    bool bisObj = akVar->IsObject();
+    if (bisObj)
     {
         object = akVar->BSScript_Variable_AsObjectReference().object;
         if (!object)
-            valid = false;
+            bisObj = false;
     }
-    if (valid && BSScript_Object_pHandlePolicy->HandleIsType(0x39, object->BSScript_Object_GetHandle()))
+    if (bisObj && BSScript_Object_pHandlePolicy->HandleIsType(0x39, object->BSScript_Object_GetHandle()))
         return true;
     return false;
 }

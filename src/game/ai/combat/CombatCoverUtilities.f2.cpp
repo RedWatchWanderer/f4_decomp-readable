@@ -676,20 +676,20 @@ void CombatCoverLocation::Initialize(const CombatCoverSearchData &arSearchData,
     bCanPeek = (Flags.Flags & 0x60) && eActorStance != STANCE_COVER_MID;
   Flags.SetFlag(0x800, bCanPeek);
 
-  bool bCanStand = false;
+  bool bcanChangeStance = false;
   switch (eType) {
   case 3:
   case 4:
-    bCanStand = bonEdge;
+    bcanChangeStance = bonEdge;
     break;
   case 5:
-    bCanStand = (Flags.Flags & 0xe0) != 0;
+    bcanChangeStance = (Flags.Flags & 0xe0) != 0;
     break;
   case 6:
-    bCanStand = true;
+    bcanChangeStance = true;
     break;
   }
-  Flags.SetFlag(0x100, bCanStand);
+  Flags.SetFlag(0x100, bcanChangeStance);
 }
 }   // namespace ns_CombatCoverLocation_Initialize
 
@@ -1051,16 +1051,16 @@ float CombatCoverUtilities::CalculateCoverAttackOffset(const CombatCoverEdge& ar
         float fNormalAngle = (-arCoverEdge.Normal).GetZAngleFromVector();
         float fAngle = targetAttackVec.GetZAngleFromVector() - fNormalAngle;
 
-        float fSign = 0.0f;
+        float fdirection = 0.0f;
         if (fAngle != 0.0f)
         {
-            fSign = 1.0f;
+            fdirection = 1.0f;
             if (fAngle < 0.0f)
             {
                 if (fAngle > -3.1415927f)
                 {
                     fAngle = -fAngle;
-                    fSign = -1.0f;
+                    fdirection = -1.0f;
                 }
                 else
                 {
@@ -1070,13 +1070,13 @@ float CombatCoverUtilities::CalculateCoverAttackOffset(const CombatCoverEdge& ar
             else if (fAngle > 3.1415927f)
             {
                 fAngle = TWOPI_CombatCoverUtilities - fAngle;
-                fSign = -1.0f;
+                fdirection = -1.0f;
             }
         }
         fAngle = fabsf(fAngle);
 
-        float fMaxAngle = ((fSign > 0.0f) != (auiDirection == 0)) ? fCombatCoverAttackOffsetOuterAngle_uValue_str : fCombatCoverAttackOffsetInnerAngle_uValue_str;
-        fattackOffset = afCoverOffset - CombatAIFormulas_Interpolate(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fMaxAngle, 0.0f, afActorRadius) * fSign;
+        float fangle = ((fdirection > 0.0f) != (auiDirection == 0)) ? fCombatCoverAttackOffsetOuterAngle_uValue_str : fCombatCoverAttackOffsetInnerAngle_uValue_str;
+        fattackOffset = afCoverOffset - CombatAIFormulas_Interpolate(fAngle, 0.0f, DEG_1_CombatCoverUtilities * fangle, 0.0f, afActorRadius) * fdirection;
     }
     else
     {

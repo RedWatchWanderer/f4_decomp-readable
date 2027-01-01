@@ -355,16 +355,16 @@ public:
 // src: PC_PDB_2019 0x140683e40
 bool BSFaceGenMorphDataHead::MorphExists(unsigned char aeIndex) const
 {
-    bool bFound = false;
+    bool bresult = false;
     for (unsigned int i = 0; i < sizeof(MorphMapping) / 2; ++i)
     {
-        if (bFound)
+        if (bresult)
         {
             break;
         }
-        bFound = MorphMapping[i * 2] == aeIndex;
+        bresult = MorphMapping[i * 2] == aeIndex;
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_BSFaceGenMorphDataHead_MorphExists
 

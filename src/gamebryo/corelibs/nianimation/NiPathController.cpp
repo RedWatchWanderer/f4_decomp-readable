@@ -1159,10 +1159,10 @@ float NiPathController::NiPathController_GetTotalPathLength() const
         m_pfPartialLength[0] = 0.0f;
 
         unsigned int uiNumKeysMinus1 = uiNumPathKeys - 1;
-        for (unsigned int ui = 0, uiNext = 1; ui < uiNumKeysMinus1; ui++, uiNext++)
+        for (unsigned int ui0 = 0, uiNext = 1; ui0 < uiNumKeysMinus1; ui0++, uiNext++)
         {
-            float fLength = NiPathController_PathLength(this, ui, uiNext, 1.0f);
-            m_pfPartialLength[uiNext] = fLength + m_pfPartialLength[ui];
+            float fLength = NiPathController_PathLength(this, ui0, uiNext, 1.0f);
+            m_pfPartialLength[uiNext] = fLength + m_pfPartialLength[ui0];
         }
 
         const_cast<NiPathController*>(this)->m_fTotalLength = m_pfPartialLength[uiNumKeysMinus1];

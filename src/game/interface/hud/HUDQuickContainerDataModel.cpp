@@ -14318,12 +14318,12 @@ uint64_t HealthiestBatteryCollector_operator_call_Stack(HealthiestBatteryCollect
     TESBoundObject* value201 = arg1->pCurrItem->pObject;
     const uint64_t callResult231 = PowerArmor_IsPowerArmorBattery(value201);
     if (!(static_cast<uint8_t>(callResult231) == 0)) {
-        const float callResult361 = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
-        if (callResult361 >= _mm_cvtss_f32(_mm_setzero_ps())) {
-            if (!(!(callResult361 > arg1->fBestHealth))) {
+        const float fcurHealth = ExtraDataList_GetHealthPerc(arStack->spExtra.pPtr);
+        if (fcurHealth >= _mm_cvtss_f32(_mm_setzero_ps())) {
+            if (!(!(fcurHealth > arg1->fBestHealth))) {
                 const uint64_t value671 = *reinterpret_cast<const uint64_t*>(arg1->pCurrItem);
                 const uint32_t value701 = arg1->uiStackID;
-                arg1->fBestHealth = callResult361;
+                arg1->fBestHealth = fcurHealth;
                 arg1->uiBestStackID = value701;
                 arg1->pBestObj = reinterpret_cast<TESBoundObject*>(value671);
             }

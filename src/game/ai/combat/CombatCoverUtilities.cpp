@@ -3468,8 +3468,8 @@ static unsigned coverSide(float encoded) {
 float ComputeCoverSamplePoints(const CombatCoverEdge* arCoverEdge, const CombatCoverEdgeSegment* arCoverEdgeSegment, const CombatCoverSearchData* arSearchData,
                     float afCoverOffset, NiPoint3& arCoverLocation, NiPoint3& arAttackLocation) {
     arCoverLocation = arCoverEdge->origin + arCoverEdge->EdgeVector * afCoverOffset;
-    float margin = (arCoverEdgeSegment->eCoverType == 2 ? fCombatCoverCrouchEdgeOffsetDistance_uValue_str : fCombatCoverEdgeOffsetDistance_uValue_str) + arSearchData->fActorRadius;
-    NiPoint3 edgeOffsetVector = arCoverEdge->Normal * margin;
+    float fedgeOffsetDistance = (arCoverEdgeSegment->eCoverType == 2 ? fCombatCoverCrouchEdgeOffsetDistance_uValue_str : fCombatCoverEdgeOffsetDistance_uValue_str) + arSearchData->fActorRadius;
+    NiPoint3 edgeOffsetVector = arCoverEdge->Normal * fedgeOffsetDistance;
     arCoverLocation += edgeOffsetVector;
     arAttackLocation = arCoverLocation;
     unsigned edgeType = arCoverEdgeSegment->eCoverType;
@@ -3477,10 +3477,10 @@ float ComputeCoverSamplePoints(const CombatCoverEdge* arCoverEdge, const CombatC
     if (edgeType == 1) {
         float fledgeCoverDistance = CombatCoverUtilities_CalculateLedgeCoverDistance(arCoverEdge, afCoverOffset, &arSearchData->ThreatAimLocation,
                                        static_cast<float>(arSearchData->heightLimits[7]));
-        if (!(fledgeCoverDistance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
+        if (!(fledgeCoverDistance >= fedgeOffsetDistance + fCombatCoverLedgeOffsetDistance_uValue_str)) {
             arCoverLocation += arCoverEdge->Normal * fCombatCoverLedgeOffsetDistance_uValue_str;
             fattackOffset = afCoverOffset;
-        } else if (!(fCombatCoverLedgePartialHeightMult_uValue_str * fledgeCoverDistance >= margin + fCombatCoverLedgeOffsetDistance_uValue_str)) {
+        } else if (!(fCombatCoverLedgePartialHeightMult_uValue_str * fledgeCoverDistance >= fedgeOffsetDistance + fCombatCoverLedgeOffsetDistance_uValue_str)) {
             arCoverLocation += (arCoverEdge->Normal * fledgeCoverDistance) * fCombatCoverLedgePartialHeightMult_uValue_str;
             arAttackLocation = arCoverLocation;
         } else {
@@ -7236,15 +7236,15 @@ struct BSNavmesh
 
 unsigned int BSNavmesh::BSNavmeshCoverUtilities_ForEachContinuousCoverEdge_lambda_d07c7cfd(RunVisitor* arFunctor)
 {
-    unsigned int result = 1;
+    unsigned int eresult = 1;
     unsigned short start = 0;
-    for (unsigned short i = start; i < BSNavmesh_QCoverEdgeCount() && result == 1; ++i) {
+    for (unsigned short i = start; i < BSNavmesh_QCoverEdgeCount() && eresult == 1; ++i) {
         if (!(BSNavmesh_QCoverEdge(i)->uiData & BSNavmeshCoverEdgeBase_CONTINUOUS_MASK_1_uiMask)) {
-            result = CombatCoverUtilities_lambda_d07c7cfd_operator_call(arFunctor, start, i);
+            eresult = CombatCoverUtilities_lambda_d07c7cfd_operator_call(arFunctor, start, i);
             start = i + 1;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSNavmeshCoverUtilities_ForEachContinuousCoverEdge_lambda_d07c7cfd
 

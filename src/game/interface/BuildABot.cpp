@@ -8130,9 +8130,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == OMOD_ID) {
-            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.apExclusionMod)->iFormID, pListForm->iFormID));
+        TESForm* pform = pForm;
+        if (pform && pform->cFormType == OMOD_ID) {
+            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.apExclusionMod)->iFormID, pform->iFormID));
         }
     }
 }
@@ -8401,9 +8401,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* pListForm = pForm;
-        if (pListForm && pListForm->cFormType == OMOD_ID) {
-            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.pexclusionListItem)->iFormID, pListForm->iFormID));
+        TESForm* pform = pForm;
+        if (pform && pform->cFormType == OMOD_ID) {
+            BuildABot_ModExclusionA.Add(Unknown_Tuple((*arFunc.pexclusionListItem)->iFormID, pform->iFormID));
         }
     }
 }
@@ -9699,23 +9699,23 @@ int BuildABot_lambda_0d46497f_operator_call(TraversalVisitor* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BuildABot_lambda_0d46497f_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BuildABot_lambda_0d46497f_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_0d46497f
 
@@ -12697,9 +12697,9 @@ BSTScatterTableEntry_unsigned_int_unsigned_char* BSTScatterTableKernel_GetNewEnt
 {
     BSTScatterTableEntry_unsigned_int_unsigned_char* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_unsigned_char* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -12732,9 +12732,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_Bu
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -12767,9 +12767,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSMod_Attachment_Mod_BS
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -12802,9 +12802,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiPointer_BSGeometry(BST
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

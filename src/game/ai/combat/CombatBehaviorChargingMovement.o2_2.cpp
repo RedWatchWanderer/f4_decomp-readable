@@ -2781,9 +2781,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatPathingGoalPolicy::GenerateClassType(const char* apString)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apString, 0, 0);
+    return uicrc;
 }
 
 
@@ -2795,9 +2795,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatPathingRequest::GenerateClassType(const char* apString)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apString, 0, 0);
+    return uicrc;
 }
 
 
@@ -2809,9 +2809,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatPathingSearchPolicy::GenerateClassType(const char* apString)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apString, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apString, 0, 0);
+    return uicrc;
 }
 
 
@@ -4825,9 +4825,9 @@ UintBSTSmallArrayCombatDelegateBase2Entry* UintBSTSmallArrayCombatDelegateBase2E
 {
     UintBSTSmallArrayCombatDelegateBase2Entry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -4854,10 +4854,10 @@ ScatterEntry* ScatterTable::BSTScatterTableKernel_GetNewEntry_CombatObjectBase_5
     ScatterEntry* presult = 0;
     if (freeCount)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         do
         {
-            freeHint = (freeHint - 1) & mask;
+            freeHint = (freeHint - 1) & uimask;
             ScatterEntry* pentry = &apTable[freeHint];
             if (pentry->next == 0)
                 presult = pentry;
@@ -4890,9 +4890,9 @@ BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* BSTScatterTableKe
 {
     BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_unsigned_int_BSTTuple_unsigned_char_bool* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

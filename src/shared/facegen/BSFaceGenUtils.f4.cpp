@@ -4337,8 +4337,8 @@ NiColor BSFaceGenUtils::GetBlendedSkinTone(const TESNPC& arNPC1, const TESNPC& a
     else if (pEntry1)
         uiColor2 = pEntry1->uiColor;
     NiColor kColor1((uiColor1 & 0xff) * (1.0f / 255.0f), ((uiColor1 >> 8) & 0xff) * (1.0f / 255.0f), ((uiColor1 >> 16) & 0xff) * (1.0f / 255.0f));
-    NiColor kColor2((uiColor2 & 0xff) * (1.0f / 255.0f), ((uiColor2 >> 8) & 0xff) * (1.0f / 255.0f), ((uiColor2 >> 16) & 0xff) * (1.0f / 255.0f));
-    return kColor1 * BSFaceGenUtils_fGeneticBlendFactorSkinTone_uValue_str + kColor2 * (1.0f - BSFaceGenUtils_fGeneticBlendFactorSkinTone_uValue_str);
+    NiColor kcolor2((uiColor2 & 0xff) * (1.0f / 255.0f), ((uiColor2 >> 8) & 0xff) * (1.0f / 255.0f), ((uiColor2 >> 16) & 0xff) * (1.0f / 255.0f));
+    return kColor1 * BSFaceGenUtils_fGeneticBlendFactorSkinTone_uValue_str + kcolor2 * (1.0f - BSFaceGenUtils_fGeneticBlendFactorSkinTone_uValue_str);
 }
 }   // namespace ns_BSFaceGenUtils_GetBlendedSkinTone
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")

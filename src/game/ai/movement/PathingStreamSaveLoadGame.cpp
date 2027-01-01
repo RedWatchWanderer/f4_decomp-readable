@@ -1249,12 +1249,12 @@ template <>
 const IdleResultPtr& IdleResultPtr::operator=(const IdleResultPtr& aRhs) {
     IMovementPlayIdleResult* next = aRhs.pPtr;
     if (next != pPtr) {
-        IMovementPlayIdleResult* previous = pPtr;
+        IMovementPlayIdleResult* ptmp = pPtr;
         if (next)
             next->SelectIdleResultIncRef();
         pPtr = next;
-        if (previous && previous->SelectIdleResultDecRef() == 0)
-            delete previous;
+        if (ptmp && ptmp->SelectIdleResultDecRef() == 0)
+            delete ptmp;
     }
     return *this;
 }

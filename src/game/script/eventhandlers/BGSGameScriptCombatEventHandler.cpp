@@ -2209,9 +2209,9 @@ void BSTArray_ConditionalRemove_lambda_d99059b8(void* target, void** args, bool 
 bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* apCause, void* apSource, void* apProjectile,
                    void* abPowerHit, void* abSneakHit, void* abBashHit, void* abBlockHit, void* aHandlePolicy)
 {
-    bool result = false;
+    bool bretVal = false;
     void* args[9];
-    args[0] = &result;
+    args[0] = &bretVal;
     args[1] = &apCause;
     args[2] = &apSource;
     args[3] = &apProjectile;
@@ -2221,7 +2221,7 @@ bool GameScript_HitFilterSet_CheckFilterAndRemove(NativeThunk* thunk, void* apCa
     args[7] = &abBlockHit;
     args[8] = aHandlePolicy;
     BSTArray_ConditionalRemove_lambda_d99059b8(&thunk->target, args, true);
-    return result;
+    return bretVal;
 }
 
 // @f4 0x1412ed110  game/script/eventhandlers/BGSGameScriptCombatEventHandler.cpp:522
@@ -15295,8 +15295,8 @@ struct ScriptArrayCallbackImpl_898abd29 {
 void ThreadScrapFunction_898abd29_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda3* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_898abd29));
-    function->impl = new (block) ScriptArrayCallbackImpl_898abd29(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_898abd29));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_898abd29(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_RadiationDamageRegistrationList
 
@@ -19696,9 +19696,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_Object_BSTSetKeyValuePol
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -19735,9 +19735,9 @@ BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGam
 {
     BSTSmartPointerBSScript_ObjectBSTSmartPointerIntrusiveRefCountBSTSmartPointerGameScript_Anonymous_namespace_HitFilterSetBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -19772,10 +19772,10 @@ ScatterSlot* ScatterTableState::BSTScatterTableKernel_GetNewEntry_MagicEffectApp
     ScatterSlot* presult = 0;
     if (available)
     {
-        const uint32_t mask = capacity - 1;
+        const uint32_t uimask = capacity - 1;
         do
         {
-            freeHint = (freeHint - 1) & mask;
+            freeHint = (freeHint - 1) & uimask;
             ScatterSlot* pentry = &apTable[freeHint];
             if (!pentry->pNext)
                 presult = pentry;
@@ -19811,9 +19811,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -19849,9 +19849,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -19887,9 +19887,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

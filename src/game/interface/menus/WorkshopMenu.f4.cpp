@@ -3900,8 +3900,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         obj.SetMember("requiresWorker", brequiresWorker);
         const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
         obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
-        const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
-        obj.SetMember("bpowerRequired", bPowerRequired);
+        const bool bpowerRequired = PowerUtils::ItemCanBePowered(*spref);
+        obj.SetMember("bpowerRequired", bpowerRequired);
         const float fPowerGenerated = QActorValue(*spref, &ActorValue::pPowerGenerated);
         obj.SetMember("powerGenerated", static_cast<unsigned int>(fPowerGenerated));
         const float fFood = QActorValue(*spref, &ActorValue::pFood);
@@ -3920,13 +3920,13 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
         }
 
-        if (bAssigned || brequiresWorker || bPowerRequired
+        if (bAssigned || brequiresWorker || bpowerRequired
             || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
         {
             MenuObj.SetMember("showIconCard", obj);
-            const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
+            const bool bPowerWarning = !Workshop::QNewItemMode() && bpowerRequired && !Workshop::IsPowered(*spref);
             const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
-            if (bPowerRequired)
+            if (bpowerRequired)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
                 if (brequiresWorker)

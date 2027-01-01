@@ -1520,12 +1520,12 @@ public:
 // src: PC_PDB_2019 0x1412c4ab0
 void RobotSelectionCallback::BuildBotList(Unknown_StringArray& ButtonA)
 {
-    BGSKeyword* pKeyword = ModdableBotKeyword_pForm;
+    BGSKeyword* pmoddableBotKeyword = ModdableBotKeyword_pForm;
     NiPointer_Actor spActor;
     for (uint32_t i = 0; i < BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorCount; ++i) {
         spActor = Unknown_GetActor(BSTSingletonSDMBase_pinstanceS_ProcessLists->highActorHandles[i]);
-        if (spActor.m_pObject && !spActor->IsDead(false) && ActorUtils::IsRobot(*spActor.m_pObject) && pKeyword
-            && spActor->HasKeywordWithInstance(pKeyword)) {
+        if (spActor.m_pObject && !spActor->IsDead(false) && ActorUtils::IsRobot(*spActor.m_pObject) && pmoddableBotKeyword
+            && spActor->HasKeywordWithInstance(pmoddableBotKeyword)) {
             Bots.Add(spActor);
             ButtonA.BSTArray_Add_MainMenu_ModManager(spActor->GetDisplayFullName());
         }

@@ -4942,8 +4942,8 @@ const char* BSFixedString_QString(void* self);
 bool ValidateUserLogName(void* asLogName)
 {
     bool bretVal = true;
-    for (const char* s = BSFixedString_QString(asLogName); *s && bretVal; ++s) {
-        char ccurChar = *s;
+    for (const char* pcurPos = BSFixedString_QString(asLogName); *pcurPos && bretVal; ++pcurPos) {
+        char ccurChar = *pcurPos;
         if (isalnum(ccurChar) || ccurChar == ' ' || ccurChar == '_')
             bretVal = true;
         else
@@ -14781,9 +14781,9 @@ BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* BSTScatterTableKern
 {
     BSTScatterTableEntry_BSFixedString_BSScript_ErrorLogger_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

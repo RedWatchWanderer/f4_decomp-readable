@@ -1244,17 +1244,17 @@ extern void* pSPECIAL_ActorValues[];
 
 int UIUtils_GetSPECIALIndex(const ActorValueInfo* apInfo)
 {
-    int result = -1;
+    int uiindex = -1;
     void** array = pSPECIAL_ActorValues;
     for (uint32_t i = 0; i < 7; ++i)
     {
-        if (result != -1)
+        if (uiindex != -1)
             break;
         if (*array == apInfo)
-            result = i;
+            uiindex = i;
         ++array;
     }
-    return result;
+    return uiindex;
 }
 }   // namespace ns_UIUtils_GetSPECIALIndex
 
@@ -4167,9 +4167,9 @@ BSTScatterTableEntry_BSFixedStringCS_char* BSTScatterTableKernel::GetNewEntry(BS
 {
     BSTScatterTableEntry_BSFixedStringCS_char* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -371,9 +371,9 @@ extern "C" void SlowTimeEffect_LoadGame(Cls* self, void* apLoadGameBuffer)
     ScriptEffect_LoadGame(self);
     uint8_t result = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (result >= 0xc) {
-        uint32_t out = 0;
-        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &out, 4, 4);
-        self->CurrUpdateStatus = out;
+        uint32_t uistatus = 0;
+        BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &uistatus, 4, 4);
+        self->CurrUpdateStatus = uistatus;
     }
 }
 

@@ -1612,9 +1612,9 @@ public:
 // src: PC_PDB_2019 0x140c4fe80
 void ActiveEffect::ForEachHitEffect(HitEffectVisitor& arVisitor)
 {
-    int result = 1;
-    for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && result == 1; plist = plist->m_pkNext)
-        result = arVisitor.Visit(plist->m_item);
+    int eresult = 1;
+    for (BSSimpleList<ReferenceEffect*>* plist = pHitEffects; plist && (plist->m_pkNext || plist->m_item) && eresult == 1; plist = plist->m_pkNext)
+        eresult = arVisitor.Visit(plist->m_item);
 }
 }   // namespace ns_ActiveEffect_ForEachHitEffect
 

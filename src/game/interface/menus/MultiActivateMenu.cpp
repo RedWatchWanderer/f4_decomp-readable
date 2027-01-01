@@ -853,10 +853,10 @@ struct BSTSmallArray_MultiActivateManager_ButtonInfo_4
 bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateManager_ButtonInfo_4* arLHS, const BSTSmallArray_MultiActivateManager_ButtonInfo_4* arRHS)
 {
     uint32_t rightCount = arRHS->iSize;
-    bool equal = arLHS->iSize == rightCount;
+    bool areEqual = arLHS->iSize == rightCount;
     uint32_t i = 0;
 
-    while (equal && i < arLHS->iSize)
+    while (areEqual && i < arLHS->iSize)
     {
         const ButtonInfo* rhsData = arRHS->data();
         const ButtonInfo* lhsData = arLHS->data();
@@ -881,19 +881,19 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateM
 
             if (lhsItem->unk1c == rhsItem->unk1c && lhsItem->unk10 == rhsItem->unk10)
             {
-                equal = true;
+                areEqual = true;
                 goto next;
             }
         }
 
     mismatch:
-        equal = false;
+        areEqual = false;
 
     next:
         ++i;
     }
 
-    return equal;
+    return areEqual;
 }
 }   // namespace ns_UIUtils_ArraysEqual_MultiActivateManager
 

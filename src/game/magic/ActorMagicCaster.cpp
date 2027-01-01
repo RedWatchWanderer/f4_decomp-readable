@@ -570,13 +570,13 @@ public:
 // Starts the controller on its target; reports the state's start or stop id to the subject and records the result.
 void ActorMagicCaster::ActorMagicCaster_StartCastImpl()
 {
-    Target* current = pCurrentSpell;
-    if (!current) {
+    Target* pcurrentSpell = pCurrentSpell;
+    if (!pcurrentSpell) {
         MagicCaster_FinishCast();
         return;
     }
     uint32_t ereason = MagicSystem::NOCAST_OK;
-    bool started = Start(current, GetStartFlag(), 0, &ereason, false);
+    bool started = Start(pcurrentSpell, GetStartFlag(), 0, &ereason, false);
     int32_t currentState = eCastingSource;
     if (started) {
         Subject* subject = GetSubject();

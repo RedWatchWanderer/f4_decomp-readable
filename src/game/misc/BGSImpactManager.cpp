@@ -2067,13 +2067,13 @@ struct List
 
 BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* List::BSTList_RemoveAt(BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* result, BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* aWhere)
 {
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* node = aWhere->pCurrent;
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = node->pNext;
-    node->pPrev->pNext = pnext;
-    node->pNext->pPrev = node->pPrev;
-    node->pPrev = 0;
-    node->pNext = 0;
-    delete node;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnode = aWhere->pCurrent;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = pnode->pNext;
+    pnode->pPrev->pNext = pnext;
+    pnode->pNext->pPrev = pnode->pPrev;
+    pnode->pPrev = 0;
+    pnode->pNext = 0;
+    delete pnode;
     result->pCurrent = pnext;
     return result;
 }

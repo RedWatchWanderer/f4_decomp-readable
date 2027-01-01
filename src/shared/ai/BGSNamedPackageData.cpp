@@ -156,14 +156,14 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
     {
         if (pUIDsA[i] == aiUid)
         {
-            IPackageData* data = pDataA[i];
+            IPackageData* pdata = pDataA[i];
             for (uint32_t j = i + 1; j < uiDataSize; ++j)
             {
                 pDataA[j - 1] = pDataA[j];
                 pUIDsA[j - 1] = pUIDsA[j];
             }
-            if (data)
-                delete data;
+            if (pdata)
+                delete pdata;
             --uiDataSize;
             return;
         }

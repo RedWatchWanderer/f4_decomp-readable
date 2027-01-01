@@ -2688,8 +2688,8 @@ void BSGeometrySegmentData::BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(
     {
         unsigned int uistartChildArrayIndex = auiArrayIndex + 1;
         unsigned int uiendChildArrayIndex = uistartChildArrayIndex + uichildCount;
-        for (unsigned int index = uistartChildArrayIndex; index < uiendChildArrayIndex; ++index)
-            BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(index);
+        for (unsigned int uichildArrayIndex = uistartChildArrayIndex; uichildArrayIndex < uiendChildArrayIndex; ++uichildArrayIndex)
+            BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(uichildArrayIndex);
     }
 }
 }   // namespace ns_BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled
@@ -3079,9 +3079,9 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
 
                 for (uint32_t moved = uistartChildArrayIndex; moved < uiTotalNumSegments - 1; ++moved) {
                     const uint32_t source = moved + 1;
-                    const Segment& sourceSegment = pSegments[source];
+                    const Segment& rnextSegment = pSegments[source];
                     Segment& destinationSegment = pSegments[moved];
-                    destinationSegment = sourceSegment;
+                    destinationSegment = rnextSegment;
                     const BSGeometrySegmentSharedData::Segment& sourceShared = spSharedData->pPerSegmentSharedData[source];
                     BSGeometrySegmentSharedData::Segment& destinationShared = spSharedData->pPerSegmentSharedData[moved];
                     destinationShared = sourceShared;

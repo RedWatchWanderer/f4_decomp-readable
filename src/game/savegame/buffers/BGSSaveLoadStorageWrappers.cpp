@@ -111,15 +111,15 @@ struct Sub {
 
 extern "C" uint64_t SaveStorageWrapper_GetPosition(const SaveStorageWrapper* self)
 {
-    uint64_t rdi = 0;
+    uint64_t currentPositionAdjust = 0;
     if (self->UseStreamBuffer != 0) {
         Sub* p = static_cast<Sub*>(self->upStreamBuffer);
         if (p != nullptr) {
-            rdi = p->unk10 - p->unk08;
+            currentPositionAdjust = p->unk10 - p->unk08;
         }
     }
     uint32_t v = BGSSaveLoadFile_GetFilePosition(self->rFile);
-    return static_cast<uint64_t>(v - self->uiStartingFilePosition) + rdi;
+    return static_cast<uint64_t>(v - self->uiStartingFilePosition) + currentPositionAdjust;
 }
 }   // namespace ns_SaveStorageWrapper_GetPosition
 

@@ -369,8 +369,8 @@ namespace GameScript {
                 const uint32_t len = static_cast<uint32_t>(strlen(asObjName));
                 char* seditableBuffer = static_cast<char*>(MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(len + 1, 8));
                 strcpy_s(seditableBuffer, len + 1, asObjName);
-                for (char* p = seditableBuffer + (sfirstPositionChar - asObjName); p; p = strchr(p, ':')) {
-                    *p = static_cast<char>(BSResource::QPathSeparator());
+                for (char* scurrentDelimiter = seditableBuffer + (sfirstPositionChar - asObjName); scurrentDelimiter; scurrentDelimiter = strchr(scurrentDelimiter, ':')) {
+                    *scurrentDelimiter = static_cast<char>(BSResource::QPathSeparator());
                 }
                 arsObjPath = seditableBuffer;
                 MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(seditableBuffer);

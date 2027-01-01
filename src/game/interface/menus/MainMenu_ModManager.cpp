@@ -4233,17 +4233,17 @@ DownloadedTextureData* ModManager_GetFreeDownloadedTexture()
 {
     DownloadedTextureData* slots = ModManager_DownloadedTexturesA;
     DownloadedTextureData* preturnVal = 0;
-    uint32_t best = 0;
+    uint32_t oldestSlotIdx = 0;
     for (uint32_t thumbIdx = 0; thumbIdx < 0x7d; ++thumbIdx)
     {
         preturnVal = ModManager_DownloadedTextureData_GetBestDataToUse(preturnVal, &slots[thumbIdx]);
         if (preturnVal && preturnVal->_Usage == 3)
             break;
-        if (slots[best]._Usage == 2 && slots[best]._CurrAge > slots[thumbIdx]._CurrAge)
-            best = thumbIdx;
+        if (slots[oldestSlotIdx]._Usage == 2 && slots[oldestSlotIdx]._CurrAge > slots[thumbIdx]._CurrAge)
+            oldestSlotIdx = thumbIdx;
     }
     if (!preturnVal)
-        preturnVal = &slots[best];
+        preturnVal = &slots[oldestSlotIdx];
     if (preturnVal)
         ModManager_DownloadedTextureData_FreeTexture(preturnVal);
     return preturnVal;
@@ -4267,16 +4267,16 @@ static inline bool IsEmpty(const char* s)
 
 DownloadedTextureData* ModManager_GetDownloadedTexture(const char* astrTextureName)
 {
-    DownloadedTextureData* result = nullptr;
-    for (uint32_t thumbIdx = 0; !result && thumbIdx < 0x7d; ++thumbIdx) {
+    DownloadedTextureData* preturnVal = nullptr;
+    for (uint32_t thumbIdx = 0; !preturnVal && thumbIdx < 0x7d; ++thumbIdx) {
         DownloadedTextureData* entry = &ModManager_DownloadedTexturesA[thumbIdx];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
-            result = &ModManager_DownloadedTexturesA[thumbIdx];
+            preturnVal = &ModManager_DownloadedTexturesA[thumbIdx];
         }
     }
-    return result;
+    return preturnVal;
 }
 }   // namespace ns_ModManager_GetDownloadedTexture
 

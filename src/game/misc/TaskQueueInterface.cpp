@@ -8149,9 +8149,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_NiNodeSetHashPolicy(Hash
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -8292,11 +8292,11 @@ bool BSPackedTaskQueue::Process()
     uint8_t task[0x80];
     memset(task, 0, 0x80);
 
-    bool more = true;
-    while (more)
+    bool bResult = true;
+    while (bResult)
     {
-        more = m_pVTable->TryPop(this, task);
-        if (more)
+        bResult = m_pVTable->TryPop(this, task);
+        if (bResult)
             pUnpackFunc(task);
     }
 

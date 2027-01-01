@@ -3850,14 +3850,14 @@ public:
 // src: PC_PDB_2019 0x1400b9ff0
 bool ExtraLinkedRef::HasLinkedRef(BGSKeyword* apKey) const
 {
-    bool found = false;
+    bool bretval = false;
     for (const LinkedRef* it = LinkedRefsA.begin(), *end = LinkedRefsA.end(); it != end; ++it) {
         if (it->pKeyword == apKey) {
-            found = it->pREFR != 0;
+            bretval = it->pREFR != 0;
             break;
         }
     }
-    return found;
+    return bretval;
 }
 }   // namespace ns_ExtraLinkedRef_HasLinkedRef
 
@@ -12408,20 +12408,20 @@ public:
 bool ExtraWaterData::CompareImpl(const BSExtraData& arCompare) const
 {
     const ExtraWaterData& other = (const ExtraWaterData&)arCompare;
-    bool bDiff = false;
+    bool bdiff = false;
     if (!pCurrentArray || !other.pCurrentArray) {
         if (pCurrentArray || other.pCurrentArray)
-            bDiff = true;
+            bdiff = true;
     } else if (pCurrentArray->uiEffectiveSize != other.pCurrentArray->uiEffectiveSize) {
-        bDiff = true;
+        bdiff = true;
     } else {
-        for (uint32_t i = 0; !bDiff && i < pCurrentArray->uiEffectiveSize; ++i) {
+        for (uint32_t i = 0; !bdiff && i < pCurrentArray->uiEffectiveSize; ++i) {
             __m128 vec = pCurrentArray->pBuffer[i];
             __m128 vcomp = other.pCurrentArray->pBuffer[i];
-            bDiff = memcmp(&vec, &vcomp, sizeof(vec)) ? 1 : bDiff;
+            bdiff = memcmp(&vec, &vcomp, sizeof(vec)) ? 1 : bdiff;
         }
     }
-    return bDiff;
+    return bdiff;
 }
 }   // namespace ns_ExtraWaterData_CompareImpl
 

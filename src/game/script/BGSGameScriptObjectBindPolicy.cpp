@@ -2096,8 +2096,8 @@ void MemoryManager_UpdateInitState(void* aBuffer, void* pState);
 // QueuedObjectArray::Add  // src: PDB 1.10.155
 void BSTSmallSharedArray_Add_GameScript(BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject* array, const void* arItemInitializer1, const void* arItemInitializer2)
 {
-    unsigned int uiSize = array->uiSize;
-    if (uiSize == 0)
+    unsigned int uioldSize = array->uiSize;
+    if (uioldSize == 0)
     {
         QueuedObject* pLocal = &array->local;
         if (pLocal != nullptr)
@@ -2106,27 +2106,27 @@ void BSTSmallSharedArray_Add_GameScript(BSTSmallSharedArray_GameScript_ObjectBin
         return;
     }
 
-    size_t uiNewSize = uiSize + 1;
+    size_t uiNewSize = uioldSize + 1;
     array->uiSize = (unsigned int)uiNewSize;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     size_t uiByteSize = uiNewSize * sizeof(QueuedObject);
     QueuedObject* pnewArray = (QueuedObject*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, uiByteSize, nullptr, false);
-    if (uiSize == 1)
+    if (uioldSize == 1)
     {
         memcpy_s(pnewArray, uiByteSize, &array->local, sizeof(QueuedObject));
     }
     else
     {
-        memcpy_s(pnewArray, uiByteSize, array->pExternalStorage, (size_t)uiSize * sizeof(QueuedObject));
+        memcpy_s(pnewArray, uiByteSize, array->pExternalStorage, (size_t)uioldSize * sizeof(QueuedObject));
         QueuedObject* pExternalStorage = array->pExternalStorage;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pExternalStorage, false);
     }
 
-    QueuedObject* pItem = &pnewArray[uiSize];
+    QueuedObject* pItem = &pnewArray[uioldSize];
     if (pItem != nullptr)
         GameScript_ObjectBindPolicy_QueuedObject_ctor_BSTSmartPointer(pItem, arItemInitializer1, arItemInitializer2);
     array->pExternalStorage = pnewArray;
@@ -2372,16 +2372,16 @@ uint64_t* BSScript_MergedBoundScript_GetType(void* p) throw();
 int BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject::BSTSmallSharedArray_ForEach_lambda_a06d8d10(void* arFunctor)
 {
     Visitor* visitor = (Visitor*)arFunctor;
-    QueuedObject* base = data();
-    int result = 1;
-    for (uint32_t uiindex = 0; uiindex < uiSize && result == 1; ++uiindex)
+    QueuedObject* plist = data();
+    int eresult = 1;
+    for (uint32_t uiindex = 0; uiindex < uiSize && eresult == 1; ++uiindex)
     {
         uint64_t* wanted = BSScript_MergedBoundScript_GetType(visitor->key);
-        uint64_t* actual = BSScript_MergedBoundScript_GetType(&base[uiindex].key);
+        uint64_t* actual = BSScript_MergedBoundScript_GetType(&plist[uiindex].key);
         *visitor->out = *actual == *wanted;
-        result = *visitor->out == 0;
+        eresult = *visitor->out == 0;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_BSTSmallSharedArray_ForEach_lambda_a06d8d10
 
@@ -2550,14 +2550,14 @@ struct ResolveQueuedObjectFunctor {
 int BSTSmallSharedArray_ForEach_ResolveQueuedObjectFunctor(BSTSmallSharedArray_GameScript_ObjectBindPolicy_QueuedObject* list, ResolveQueuedObjectFunctor* arFunctor)
 {
     uint32_t count = list->uiSize;
-    QueuedObject* items;
+    QueuedObject* plist;
     if (count > 1)
-        items = list->items;
+        plist = list->items;
     else
-        items = &list->inlineItem;
+        plist = &list->inlineItem;
 
     for (uint32_t uiindex = 0; uiindex < list->uiSize; ++uiindex) {
-        QueuedObject* item = &items[uiindex];
+        QueuedObject* item = &plist[uiindex];
         if (item->unk00 != 0) {
             void** values = &item->unk08;
             if (values[0] != 0 || values[1] != 0)
@@ -7540,9 +7540,9 @@ BSTScatterTableEntry_BSFixedString_BSScript_Variable* BSTScatterTableKernel_GetN
     BSTScatterTableEntry_BSFixedString_BSScript_Variable* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_BSScript_Variable* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;

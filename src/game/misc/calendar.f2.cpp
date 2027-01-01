@@ -332,18 +332,18 @@ int FindTimeSpanForHour(float afHour, __int64 unused, int value)
 {
     __int64 ptr;
     __int64 ptr2;
-    unsigned int result;
+    unsigned int eretspan;
     int i;
     __int64 cursor;
     float f;
     float f2;
     ptr = pGSTimeSpan_2_pEnd;
     ptr2 = pGSTimeSpan_0_pStart;
-    result = value | (unsigned int)-1;
+    eretspan = value | (unsigned int)-1;
     i = 0;
     cursor = (__int64)pGSTimeSpan_0_pEnd;
     again:
-    if (result == -1) {
+    if (eretspan == -1) {
         if (i >= 0) {
             f = (float)0;
             f2 = (float)0;
@@ -366,12 +366,12 @@ int FindTimeSpanForHour(float afHour, __int64 unused, int value)
             done2:
             if (!(afHour >= f) && afHour >= f2) goto done4;
             done3:
-            result = i;
+            eretspan = i;
         }
         done4:
         ++i;
         cursor += 24;
         if (i < 7) goto again;
     }
-    return result;
+    return eretspan;
 }

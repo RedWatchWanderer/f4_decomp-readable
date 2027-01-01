@@ -1832,16 +1832,16 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
     BSScrapArray<ReceiverData*> activeReceiversA(ReceiverMap_at_8.GetSize());
     ObjectRefHandle htransRef = arTransmitterRef.GetHandle();
 
-    TransmitterData* ptransmitter = 0;
-    TransmitterMap.GetAt(htransRef, ptransmitter);
-    if (ptransmitter) {
-        ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransmitter, activeReceiversA));
+    TransmitterData* ptransData = 0;
+    TransmitterMap.GetAt(htransRef, ptransData);
+    if (ptransData) {
+        ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransData, activeReceiversA));
 
         if (activeReceiversA.QSize() > 0) {
             SceneChannel* pchannel = 0;
-            if (!ptransmitter->SceneMap.GetAt(auiSceneID, pchannel)) {
+            if (!ptransData->SceneMap.GetAt(auiSceneID, pchannel)) {
                 pchannel = SceneChannelCache_2.StaticObjectCache_SceneChannel_32_Acquire();
-                ptransmitter->SceneMap.table.SetAtCh(auiSceneID, pchannel);
+                ptransData->SceneMap.table.SetAtCh(auiSceneID, pchannel);
             }
 
             for (BSScrapArray<ReceiverData*>::iterator it = activeReceiversA.begin(), end = activeReceiversA.end(); it != end; ++it) {
@@ -2985,8 +2985,8 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
             float ffrequency = radioData.fFrequency;
             if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
                 bool binRange = false;
-                for (TESObjectREFR* preceiver : rReceivers) {
-                    if (!preceiver->IsDisabled() && !(RadioPathSearch(*sptrans, *preceiver, radioData.fRange) > radioData.fRange)) {
+                for (TESObjectREFR* pdoorRef : rReceivers) {
+                    if (!pdoorRef->IsDisabled() && !(RadioPathSearch(*sptrans, *pdoorRef, radioData.fRange) > radioData.fRange)) {
                         binRange = true;
                         break;
                     }

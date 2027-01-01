@@ -2232,9 +2232,9 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   unsigned locations = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize(&UnreachableLocations, locations);
   for (unsigned i = 0; i < locations; ++i) {
-    UnreachableLocation &entry = UnreachableLocations[i];
-    entry.Location.LoadGame(apLoadGameBuffer);
-    entry.fTimeStamp.LoadGame(apLoadGameBuffer);
+    UnreachableLocation &unreachableLocation = UnreachableLocations[i];
+    unreachableLocation.Location.LoadGame(apLoadGameBuffer);
+    unreachableLocation.fTimeStamp.LoadGame(apLoadGameBuffer);
   }
   unsigned threats = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize(&AnticipatedThreatArray, threats);

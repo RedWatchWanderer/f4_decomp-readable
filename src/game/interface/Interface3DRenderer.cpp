@@ -4054,7 +4054,7 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
 
     uint32_t count = Interface3D_Renderer_Create_data;
-    uint32_t matched = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < count; ++i)
     {
         if (abEnabledOnly)
@@ -4070,11 +4070,11 @@ uint32_t Interface3D_EnumerateRenderersT_lambda_2487eac1(Query* arFn, uint8_t ab
             *arFn->pr = entry;
             count = Interface3D_Renderer_Create_data;
         }
-        ++matched;
+        ++uicount;
     }
 
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return matched;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_2487eac1
 
@@ -4115,7 +4115,7 @@ public:
 
 unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
     Interface3D_RenderersRWLock.LockForRead();
-    unsigned int count = 0;
+    unsigned int uicount = 0;
     for (unsigned int i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->unk4c != 0) {
             Interface3D::Renderer* r = Interface3D_Renderers[i];
@@ -4126,11 +4126,11 @@ unsigned int Interface3DEnumHelper::Enumerate(void* arFn, bool abEnabledOnly) {
                 }
                 MemoryManager_Instance_cbuffer.Deallocate(r, false);
             }
-            ++count;
+            ++uicount;
         }
     }
     Interface3D_RenderersRWLock.UnlockRead();
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT_lambda_b1e03932
 
@@ -4160,15 +4160,15 @@ void BSReadWriteLock_UnlockRead(void*);
 uint32_t Interface3D_EnumerateRenderersT(const std::function<void(Item*)>& arFn, bool abEnabledOnly)
 {
     BSReadWriteLock_LockForRead(&Interface3D_RenderersRWLock);
-    uint32_t count = 0;
+    uint32_t uicount = 0;
     for (uint32_t i = 0; i < Interface3D_Renderer_Create_data; ++i) {
         if (!abEnabledOnly || Interface3D_Renderers[i]->flag) {
             arFn(Interface3D_Renderers[i]);
-            ++count;
+            ++uicount;
         }
     }
     BSReadWriteLock_UnlockRead(&Interface3D_RenderersRWLock);
-    return count;
+    return uicount;
 }
 }   // namespace ns_Interface3D_EnumerateRenderersT
 

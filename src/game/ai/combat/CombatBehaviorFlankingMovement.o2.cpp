@@ -12131,10 +12131,10 @@ bool CombatPathingRequestGeneric::CombatPathingRequestGeneric_SetupSearch_Combat
 {
     bool bresult = CombatPathingRequest_SetupSearch(this, apSearch);
     if (bresult) {
-        if (CombatPathingGoalPolicyFlankDistant* pGoal = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlankDistant(apSearch))
-            *pGoal = GoalData;
-        if (CombatPathingSearchPolicyStandard* pSearch = apSearch->GetSearchPolicy<CombatPathingSearchPolicyStandard>())
-            *pSearch = SearchData;
+        if (CombatPathingGoalPolicyFlankDistant* pgoalPolicy = CombatNavmeshSearch_GetGoalPolicy_CombatPathingGoalPolicyFlankDistant(apSearch))
+            *pgoalPolicy = GoalData;
+        if (CombatPathingSearchPolicyStandard* psearchPolicy = apSearch->GetSearchPolicy<CombatPathingSearchPolicyStandard>())
+            *psearchPolicy = SearchData;
     }
     return bresult;
 }

@@ -132,20 +132,20 @@ bool DisableHeavyItemsFunc::IsItemTooHeavy(const BGSInventoryItem& arItem, unsig
                                            bool abIsDestPlayer) const
 {
     float fDestCurrEncumbrance;
-    float fMaxEncumbrance;
+    float fDestMaxEncumbrance;
     if (abIsDestPlayer) {
         fDestCurrEncumbrance = fPlayerCurrEncumbrance;
-        fMaxEncumbrance = fPlayerMaxEncumbrance;
+        fDestMaxEncumbrance = fPlayerMaxEncumbrance;
     } else {
         fDestCurrEncumbrance = fContainerCurrEncumbrance;
-        fMaxEncumbrance = fContainerMaxEncumbrance;
+        fDestMaxEncumbrance = fContainerMaxEncumbrance;
     }
 
     const TESForm* pForm = (const TESForm*)arItem.pObject;
     float fobjWeight = TESWeightForm::GetFormWeight(pForm, arItem.GetInstanceData(auiStackID));
-    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fMaxEncumbrance;
+    bool bTooHeavy = fobjWeight > 0.0f && (float)auiAmount * fobjWeight + fDestCurrEncumbrance > fDestMaxEncumbrance;
     if (bTooHeavy)
-        auiValidAmount = (unsigned int)((fMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
+        auiValidAmount = (unsigned int)((fDestMaxEncumbrance - fDestCurrEncumbrance) / fobjWeight);
     else
         auiValidAmount = auiAmount;
     return bTooHeavy;

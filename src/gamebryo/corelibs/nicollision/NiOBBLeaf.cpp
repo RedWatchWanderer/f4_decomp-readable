@@ -246,15 +246,15 @@ public:
 void NiOBBLeaf::ComputeBarycenter(const NiPoint3& v0, const NiPoint3& v1, const NiPoint3& v2, const NiPoint3& p,
                                   float* pCenter)
 {
-    NiPoint3 firstEdge = v0 - v2;
-    NiPoint3 secondEdge = v1 - v2;
+    NiPoint3 e0 = v0 - v2;
+    NiPoint3 e1 = v1 - v2;
     NiPoint3 e2 = p - v2;
 
-    float fM00 = firstEdge * firstEdge;
-    float fM01 = firstEdge * secondEdge;
-    float fM11 = secondEdge * secondEdge;
-    float fR0 = e2 * firstEdge;
-    float fR1 = e2 * secondEdge;
+    float fM00 = e0 * e0;
+    float fM01 = e0 * e1;
+    float fM11 = e1 * e1;
+    float fR0 = e2 * e0;
+    float fR1 = e2 * e1;
     float fInvdet = 1.0f / (fM00 * fM11 - fM01 * fM01);
 
     pCenter[0] = fInvdet * (fM11 * fR0 - fM01 * fR1);
@@ -326,12 +326,12 @@ int NiOBBLeaf::FindIntersection(const NiPoint3* pVer0[3], const NiPoint3* pVer1[
     NiPoint3 N = edge0.Cross(edge1);
     float fC = N * *pVer1[0];
 
-    int result = 0;
-    result |= TestEdgeTri(*pVer0[0], *pVer0[1], pVer1, N, fC, V, fDT, fTMin, pmin);
-    result |= TestEdgeTri(*pVer0[0], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
-    result |= TestEdgeTri(*pVer0[1], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
+    int iResult = 0;
+    iResult |= TestEdgeTri(*pVer0[0], *pVer0[1], pVer1, N, fC, V, fDT, fTMin, pmin);
+    iResult |= TestEdgeTri(*pVer0[0], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
+    iResult |= TestEdgeTri(*pVer0[1], *pVer0[2], pVer1, N, fC, V, fDT, fTMin, pmin);
 
-    return result;
+    return iResult;
 }
 }   // namespace ns_NiOBBLeaf_FindIntersection
 

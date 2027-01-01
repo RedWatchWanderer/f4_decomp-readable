@@ -749,11 +749,11 @@ struct Crime_IsCrimeViolent_Object
 
 uint32_t Crime_IsCrimeViolent_Object::Crime_IsCrimeViolent() const
 {
-    bool result = false;
+    bool bviolent = false;
     int32_t s = ecrime;
     if (s >= 3 && s <= 4)
-        result = true;
-    return result;
+        bviolent = true;
+    return bviolent;
 }
 
 // @f4 0x140f50dd0  game/ai/custompackages/AlarmPackage.cpp:380

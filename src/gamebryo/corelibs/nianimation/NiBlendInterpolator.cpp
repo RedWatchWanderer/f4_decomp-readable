@@ -610,12 +610,12 @@ uint8_t WeightedSelector::NiBlendInterpolator_GetHighestWeightedIndex() const
 {
 	if (m_ucInterpCount == 1)
 		return m_ucSingleIdx;
-	float bestWeight = 0.0f;
+	float fHighestWeight = 0.0f;
 	uint8_t ucHighIndex = 0xFF;
 	for (uint8_t uc = 0; uc < m_ucArraySize; ++uc) {
-		if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > bestWeight) {
+		if (m_pkInterpArray[uc].m_spInterpolator && m_pkInterpArray[uc].m_fNormalizedWeight > fHighestWeight) {
 			ucHighIndex = uc;
-			bestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
+			fHighestWeight = m_pkInterpArray[uc].m_fNormalizedWeight;
 		}
 	}
 	if (ucHighIndex == 0xFF)

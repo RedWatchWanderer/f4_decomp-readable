@@ -358,7 +358,7 @@ void NiCollisionTraversals_DestroyWorldVertices(Scene* pkObj){if(!pkObj)return;i
 
 // @f4 0x141bdc760  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:337
 namespace ns_NiCollisionTraversals_UpdateWorldNormals {
-struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned i=0;i<pkObj->count;++i){Object* child=pkObj->children[i];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
+struct Property{void NiCollisionData_UpdateWorldNormals();};struct Object{virtual void slot0();virtual void DeleteThis();virtual void GetRTTI();virtual void slot3();virtual void* IsNode();void* field8;void* m_kName;void* m_spControllers;void* pExtra;void* m_pkParent;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* field90;void* field98;void* fielda0;void* fielda8;void* fieldb0;void* fieldb8;void* fieldc0;void* fieldc8;void* fieldd0;void* fieldd8;void* fielde0;void* fielde8;void* fieldf0;void* fieldf8;Property* m_spCollisionObject;void* m_uFlags;void* uiUserData;void* field118;void* field120;Object** children;unsigned short capacity,count;};void NiCollisionTraversals_UpdateWorldNormals(Object* pkObj){if(!pkObj)return;if(pkObj->m_spCollisionObject)pkObj->m_spCollisionObject->NiCollisionData_UpdateWorldNormals();if(pkObj->IsNode()){for(unsigned uiI=0;uiI<pkObj->count;++uiI){Object* child=pkObj->children[uiI];if(child)NiCollisionTraversals_UpdateWorldNormals(child);}}}
 }   // namespace ns_NiCollisionTraversals_UpdateWorldNormals
 
 // @f4 0x141bdc7e0  gamebryo/corelibs/nicollision/NiCollisionTraversals.cpp:362
@@ -1771,20 +1771,20 @@ namespace NiCollisionTraversals
             return 0;
         }
 
-        NiAVObject* secondObject = kRecord1.GetAVObject();
+        NiAVObject* pkObj2 = kRecord1.GetAVObject();
 
-        if (secondObject->GetCollisionObject() == 0 && secondObject->IsNode())
+        if (pkObj2->GetCollisionObject() == 0 && pkObj2->IsNode())
         {
-            NiNode* node = static_cast<NiNode*>(secondObject);
+            NiNode* node = static_cast<NiNode*>(pkObj2);
 
             unsigned int start = 0;
             unsigned int end = node->GetArrayCount();
 
-            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
+            for (const NiRTTI* rtti = pkObj2->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
             {
                 if (rtti == &NiSwitchNode_ms_RTTI)
                 {
-                    start = static_cast<NiSwitchNode*>(secondObject)->GetIndex();
+                    start = static_cast<NiSwitchNode*>(pkObj2)->GetIndex();
                     end = start + 1;
                     break;
                 }
@@ -1985,20 +1985,20 @@ namespace NiCollisionTraversals
             return 0;
         }
 
-        NiAVObject* secondObject = kRecord1.GetAVObject();
+        NiAVObject* pkObj2 = kRecord1.GetAVObject();
 
-        if (secondObject->GetCollisionObject() == 0 && secondObject->IsNode())
+        if (pkObj2->GetCollisionObject() == 0 && pkObj2->IsNode())
         {
-            NiNode* node = static_cast<NiNode*>(secondObject);
+            NiNode* node = static_cast<NiNode*>(pkObj2);
 
             unsigned int end = node->GetArrayCount();
 
             // a switch node: the children up to its active one
-            for (const NiRTTI* rtti = secondObject->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
+            for (const NiRTTI* rtti = pkObj2->GetRTTI(); rtti; rtti = rtti->GetBaseRTTI())
             {
                 if (rtti == &NiSwitchNode_ms_RTTI)
                 {
-                    end = static_cast<NiSwitchNode*>(secondObject)->GetIndex() + 1;
+                    end = static_cast<NiSwitchNode*>(pkObj2)->GetIndex() + 1;
                     break;
                 }
             }
@@ -2101,8 +2101,8 @@ unsigned int NiCollisionTraversals_Find_NIBOUNDvsNIBOUND(void*, NiAVObject* pkOb
 {
 	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
 	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
-	if ((unsigned char)k3c2)
+	unsigned char bResult = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
+	if ((unsigned char)bResult)
 	{
 	bCollision->u0 = 1;
 	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);
@@ -2529,8 +2529,8 @@ unsigned int NiCollisionTraversals_Find_ABVvsABV(void*, NiAVObject* pkObj1, Arg2
 {
 	Type5_100* pkCD1 = pkObj1->m_spCollisionObject;
 	Type4_100* pkCD2 = pkObj2->m_spCollisionObject;
-	unsigned char k3c2 = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
-	if ((unsigned char)k3c2)
+	unsigned char bResult = NiCollisionUtils_BoundingVolumeFindIntersect(&kIntr->kNormal0, pkObj1, pkObj2, &kIntr->fTime, &kIntr->kPoint, (unsigned char)((unsigned char)bCalcNormals), &kIntr->kNormal0, &kIntr->k3c);
+	if ((unsigned char)bResult)
 	{
 	bCollision->u0 = 1;
 	return NiCollisionData_FindCollisionProcessing(pkCD1, kIntr, pkCD1->u30, pkCD2->u30);

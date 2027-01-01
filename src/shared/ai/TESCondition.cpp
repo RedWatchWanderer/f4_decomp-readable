@@ -652,15 +652,15 @@ bool TESCondition_Compare(TESConditionItem* const& first, TESConditionItem* cons
 {
     TESConditionItem* pitem = first;
     TESConditionItem* pcompitem = apCompare;
-    bool different = false;
-    while (pcompitem && !different)
+    bool bcompfailed = false;
+    while (pcompitem && !bcompfailed)
     {
-        different = !pitem || TESConditionItem_Compare(pcompitem, pitem);
+        bcompfailed = !pitem || TESConditionItem_Compare(pcompitem, pitem);
         if (pitem)
             pitem = pitem->pNext;
         pcompitem = pcompitem->pNext;
     }
-    return different || pitem != nullptr;
+    return bcompfailed || pitem != nullptr;
 }
 
 // @f4 0x14072ad90  shared/ai/TESCondition.cpp:455
@@ -718,11 +718,11 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
 {
     bool bResult = false;
     TESConditionItem* pitem = pHead;
-    TESConditionItem* pPrev = 0;
+    TESConditionItem* plastItem = 0;
     TESConditionItem* plastLastItem = 0;
     while (pitem && pitem != apCondItem) {
-        plastLastItem = pPrev;
-        pPrev = pitem;
+        plastLastItem = plastItem;
+        plastItem = pitem;
         pitem = pitem->pNext;
     }
     if (pitem) {
@@ -730,22 +730,22 @@ bool TESCondition::MoveConditionItem(TESConditionItem* apCondItem, bool abDown)
             TESConditionItem* pNext = pitem->pNext;
             if (pNext) {
                 TESConditionItem* pAfter = pNext->pNext;
-                if (!pPrev)
+                if (!plastItem)
                     pHead = pNext;
                 else
-                    pPrev->pNext = pNext;
+                    plastItem->pNext = pNext;
                 pitem->pNext->pNext = pitem;
                 pitem->pNext = pAfter;
                 bResult = true;
             }
-        } else if (pPrev) {
+        } else if (plastItem) {
             if (plastLastItem)
                 plastLastItem->pNext = pitem;
             else
                 pHead = pitem;
             TESConditionItem* pNext = pitem->pNext;
-            pitem->pNext = pPrev;
-            pPrev->pNext = pNext;
+            pitem->pNext = plastItem;
+            plastItem->pNext = pNext;
             bResult = true;
         }
     }

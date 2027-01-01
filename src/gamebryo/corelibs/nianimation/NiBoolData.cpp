@@ -195,19 +195,19 @@ bool NiFloatData::Equals(NiFloatData* pkObject)
         return false;
     }
     KeyCompare pfnEqualFunc = NiAnimationKey_ms_equals_30[m_eRequestType];
-    unsigned int iKeyIndex = 0;
+    unsigned int ui = 0;
     if (m_uiNumKeys > 0)
     {
         do
         {
-            void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
-            void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
+            void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * ui;
+            void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * ui;
             if (!pfnEqualFunc(n, a))
             {
                 return false;
             }
-            ++iKeyIndex;
-        } while (iKeyIndex < m_uiNumKeys);
+            ++ui;
+        } while (ui < m_uiNumKeys);
     }
     return true;
 }

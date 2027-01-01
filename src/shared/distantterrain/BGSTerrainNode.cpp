@@ -750,13 +750,13 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
     corner.x -= halfWidth;
     corner.y -= halfWidth;
 
-    float dx = 0.0f;
+    float distx = 0.0f;
     if (aPt.x > corner.x) {
         corner.x += afWidth;
         if (aPt.x > corner.x)
-            dx = aPt.x - corner.x;
+            distx = aPt.x - corner.x;
     } else {
-        dx = corner.x - aPt.x;
+        distx = corner.x - aPt.x;
     }
 
     float disty = 0.0f;
@@ -768,7 +768,7 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
         disty = corner.y - aPt.y;
     }
 
-    return disty * disty + dx * dx;
+    return disty * disty + distx * distx;
 }
 
 // @f4 0x1407c6900  shared/distantterrain/BGSTerrainNode.cpp:1507
@@ -1470,23 +1470,23 @@ extern "C" uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 // them and copying the remaining settings.
 void BGSTerrainNode_RefreshSettings()
 {
-    float a = fBlockLevel0Distance_uValue_str;
-    float b = fBlockLevel1Distance_uValue_str;
-    float c = fBlockLevel2Distance_uValue_str;
+    float level0Distance = fBlockLevel0Distance_uValue_str;
+    float level1Distance = fBlockLevel1Distance_uValue_str;
+    float level2Distance = fBlockLevel2Distance_uValue_str;
 
     BGSTerrainNode_Settings_uLockedTerrainLOD = uLockedTerrainLOD_uValue_str;
     BGSTerrainNode_Settings_uLockedObjectMapLOD = uLockedObjectMapLOD_uValue_str;
 
-    BGSTerrainNode_Settings = a * a;
-    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = b * b;
+    BGSTerrainNode_Settings = level0Distance * level0Distance;
+    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = level1Distance * level1Distance;
     BGSTerrainNode_Settings_uGridsToLoad = uGridsToLoad_uValue_str;
-    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = c * c;
+    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = level2Distance * level2Distance;
 
-    float d = fBlockMaximumDistance_uValue_str;
-    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = d * d;
+    float blockMaximumDistance = fBlockMaximumDistance_uValue_str;
+    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = blockMaximumDistance * blockMaximumDistance;
 
-    float e = fTreeLoadDistance_uValue_str;
-    BGSTerrainNode_Settings_fTreeLoadDistanceSq = e * e;
+    float treeLoadDistance = fTreeLoadDistance_uValue_str;
+    BGSTerrainNode_Settings_fTreeLoadDistanceSq = treeLoadDistance * treeLoadDistance;
 
     BGSTerrainNode_Settings_fSplitDistanceMult = fSplitDistanceMult_uValue_str;
 }

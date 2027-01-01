@@ -1238,9 +1238,9 @@ BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* BSTScatterTableKernel::GetNewEnt
 {
     BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1276,9 +1276,9 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableKernel::GetNewEntry(BSTSc
 {
     BSTScatterTableEntry_NiObject_ptr_bool* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1323,11 +1323,11 @@ struct DeepCopyStream {
 extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 {
     void* obj = self->m_pkIstr;
-    uint32_t value;
+    uint32_t uiObjects;
     typedef uint64_t(__fastcall* LocalFn)(void*, uint32_t*, uint32_t);
-    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&value, 4);
+    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&uiObjects, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
-    NiTLargeArray_SetSize(self->field318, value);
+    NiTLargeArray_SetSize(self->field318, uiObjects);
     return true;
 }
 }   // namespace ns_DeepCopyStream_LoadHeader

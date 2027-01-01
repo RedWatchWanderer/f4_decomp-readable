@@ -3820,9 +3820,9 @@ extern "C" void BGSInventoryItem_ForEachStack_lambda_26edd084(void* a2, void** a
 // src: reasoned name
 int CombatInventory_lambda_259552b6_operator_call(void* self, void* arItem)
 {
-    unsigned char flag = 0;
+    unsigned char bnullInstanceData = 0;
     void* context[3];
-    context[0] = &flag;
+    context[0] = &bnullInstanceData;
     context[1] = arItem;
     context[2] = self;
     BGSInventoryItem_ForEachStack_lambda_26edd084(arItem, context);
@@ -9747,9 +9747,9 @@ struct BSTScatterTableKernel {
 BSTScatterTableEntry_BGSObjectInstance_unsigned_int* BSTScatterTableKernel_GetNewEntry_BGSObjectInstance_uint(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSObjectInstance_unsigned_int* apTable) {
     BSTScatterTableEntry_BGSObjectInstance_unsigned_int* presult = 0;
     if (t->uiFree) {
-        uint32_t mask = t->uiSize - 1;
+        uint32_t uimask = t->uiSize - 1;
         do {
-            t->uiLastFree = (t->uiLastFree - 1) & mask;
+            t->uiLastFree = (t->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BGSObjectInstance_unsigned_int* pentry = &apTable[t->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -9781,9 +9781,9 @@ BSFixedStringIBSTCreatorIProcedureEntry* BSTScatterTableKernel::BSTScatterTableK
 {
     BSFixedStringIBSTCreatorIProcedureEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }

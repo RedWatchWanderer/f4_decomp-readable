@@ -294,11 +294,11 @@ extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345(void*
 
 uint32_t BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection(BGSObjectInstanceExtra* self, const void* arQueuedModel, const void* arArgs, bool abForPlayer)
 {
-    uint32_t count = 0;
-    CountVisitor visitor = { count, arQueuedModel, arArgs, abForPlayer };
+    uint32_t uiqueued = 0;
+    CountVisitor visitor = { uiqueued, arQueuedModel, arArgs, abForPlayer };
     CountVisitor* callback = &visitor;
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_01bd8345(self, &callback);
-    return count;
+    return uiqueued;
 }
 }   // namespace ns_BGSObjectInstanceExtra_Queue_BSAutoQueuedResourceCollection
 
@@ -1499,17 +1499,17 @@ extern uint32_t BGSMod_Attachment_Mod_Attach3D_LoadData(void* owner, void* arg, 
 
 uint32_t AttachModAndIndex(void* apMod, uint8_t aucIndex, void* arData)
 {
-    uint32_t ret = 0;
+    uint32_t uiattached = 0;
     if (apMod) {
         const char* psuffix = 0;
         if (aucIndex) {
             char suffixA[8];
-            FormatTextBuffer(suffixA, ret + 8, "%u", static_cast<uint32_t>(aucIndex));
+            FormatTextBuffer(suffixA, uiattached + 8, "%u", static_cast<uint32_t>(aucIndex));
             psuffix = suffixA;
         }
-        ret = BGSMod_Attachment_Mod_Attach3D_LoadData(apMod, arData, psuffix);
+        uiattached = BGSMod_Attachment_Mod_Attach3D_LoadData(apMod, arData, psuffix);
     }
-    return ret;
+    return uiattached;
 }
 }   // namespace ns_AttachModAndIndex
 
@@ -2149,14 +2149,14 @@ extern "C" void BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9(void*
 
 int BGSObjectInstanceExtra_lambda_fec9d5bb_operator_call(CallbackOwner* self, void* arCheckMod, uint32_t auiCheckIndex, bool acCheckRank)
 {
-    bool found = false;
+    bool bfound = false;
     bool active = true;
-    CallbackArguments arguments = { &found, arCheckMod, &auiCheckIndex, &acCheckRank };
+    CallbackArguments arguments = { &bfound, arCheckMod, &auiCheckIndex, &acCheckRank };
     CallbackState state = { &active, &arguments };
     Callback callback = { &state };
 
     BGSObjectInstanceExtra_ForEachModIndexData_lambda_94790ec9(self->arThis, &callback);
-    *self->bdifferent = !found;
+    *self->bdifferent = !bfound;
     return !*self->bdifferent;
 }
 }   // namespace ns_BGSObjectInstanceExtra_lambda_fec9d5bb_operator_call
@@ -8458,9 +8458,9 @@ BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* BSTScatterTableKer
 {
     BSTScatterTableEntry_BGSKeyword_ptr_BGSAttachParentArray_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -9754,10 +9754,10 @@ void BSTDataBuffer<N, Allocator>::_AllocateBuffer(unsigned int auiSize)
         unsigned int uiAllocSize = auiSize + N * sizeof(Block);  // Q14: total size taken first (instruction order)
         uiSize = auiSize;
         pBuffer = static_cast<char*>(Allocator::Allocate(uiAllocSize));
-        Block* pEnd = QEnd();
+        Block* pblock = QEnd();
         Block kEnd(0xFF, 0);  // Q14: end marker built once and copied (one dword store)
         for (unsigned int i = 0; i < N; ++i)
-            new (&pEnd[i]) Block(kEnd);
+            new (&pblock[i]) Block(kEnd);
     }
 }
 

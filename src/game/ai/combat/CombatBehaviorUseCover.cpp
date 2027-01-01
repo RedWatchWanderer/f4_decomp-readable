@@ -729,14 +729,14 @@ extern "C" float fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str;
 // CombatBehaviorContextCover::CalcChangeStanceChance  // src: PDB 1.10.155
 float CombatBehaviorContextCover::CalcChangeStanceChance()
 {
-  float chance = 0.0f;
+  float fchance = 0.0f;
   if (spCoverLocation.getPtr() != nullptr && ucAttackFromCoverFailedCount <= 0)
   {
-    chance = CombatAIFormulas_CalcCoverChangeStanceChance();
-    if (chance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
-      chance = CombatAIFormulas_Approach(chance, 1.0f, fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str);
+    fchance = CombatAIFormulas_CalcCoverChangeStanceChance();
+    if (fchance > 0.0f && (bAttackLocationThreatened || bAttackLocationInvalid))
+      fchance = CombatAIFormulas_Approach(fchance, 1.0f, fCombatCoverChangeStanceThreatenedInvalidBonus_uValue_str);
   }
-  return chance;
+  return fchance;
 }
 }   // namespace ns_CombatBehaviorContextCover_CalcChangeStanceChance
 

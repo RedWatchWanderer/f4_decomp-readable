@@ -874,7 +874,7 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
     const CameraPoint kCenter(kSBound.m_kCenter.x, kSBound.m_kCenter.y, kSBound.m_kCenter.z);
     const CameraPoint kCSmLoc = kCenter - camera.translation;
     const float nearDepth = camera.nearDepth;
-    const float reciprocal = 1.0f / (camera.farDepth - nearDepth);
+    const float fInvFmN = 1.0f / (camera.farDepth - nearDepth);
     CameraPoint forward;
     camera.forward.direction(forward);
     const float depth = kCSmLoc.dot(forward) - nearDepth;
@@ -882,8 +882,8 @@ void NiCamera_ScreenSpaceBoundBoundNoClip(const CameraProjection& camera, const 
         kMinBound.z = 0.0f;
         kMaxBound.z = 0.0f;
     } else {
-        kMinBound.z = (depth - fRadius) * reciprocal;
-        kMaxBound.z = (depth + fRadius) * reciprocal;
+        kMinBound.z = (depth - fRadius) * fInvFmN;
+        kMaxBound.z = (depth + fRadius) * fInvFmN;
     }
 
     auto project = [&](const CameraPoint& point, unsigned row, float& screen) {
@@ -1219,22 +1219,22 @@ void NiCamera::WorldToCameraMatrix()
 
     float fV03 = -(kRVector.Dot(kLoc));
     float fV13 = -(kUVector.Dot(kLoc));
-    float directionOffset = -(kDVector.Dot(kLoc));
+    float fV23 = -(kDVector.Dot(kLoc));
 
     float fRpL = m_kViewFrustum.m_fRight + m_kViewFrustum.m_fLeft;
     float fTpB = m_kViewFrustum.m_fTop + m_kViewFrustum.m_fBottom;
-    float inverseWidth = 1.0f / (m_kViewFrustum.m_fRight - m_kViewFrustum.m_fLeft);
-    float inverseHeight = 1.0f / (m_kViewFrustum.m_fTop - m_kViewFrustum.m_fBottom);
-    float inverseDepth = 1.0f / (m_kViewFrustum.m_fFar - m_kViewFrustum.m_fNear);
+    float fRmL = 1.0f / (m_kViewFrustum.m_fRight - m_kViewFrustum.m_fLeft);
+    float fTmB = 1.0f / (m_kViewFrustum.m_fTop - m_kViewFrustum.m_fBottom);
+    float fFmN = 1.0f / (m_kViewFrustum.m_fFar - m_kViewFrustum.m_fNear);
 
     if (m_kViewFrustum.m_bOrtho)
     {
         // parallel projection
-        float fP00 = 2.0f * inverseWidth;
-        float fP03 = fRpL * inverseWidth;
-        float fP11 = 2.0f * inverseHeight;
-        float fP13 = fTpB * inverseHeight;
-        float scaleZ = inverseDepth;
+        float fP00 = 2.0f * fRmL;
+        float fP03 = fRpL * fRmL;
+        float fP11 = 2.0f * fTmB;
+        float fP13 = fTpB * fTmB;
+        float scaleZ = fFmN;
         float fP23 = -m_kViewFrustum.m_fNear * scaleZ;
 
         m_aafWorldToCam[0][0] = fP00 * kRVector.x;
@@ -1248,7 +1248,7 @@ void NiCamera::WorldToCameraMatrix()
         m_aafWorldToCam[2][0] = scaleZ * kDVector.x;
         m_aafWorldToCam[2][1] = scaleZ * kDVector.y;
         m_aafWorldToCam[2][2] = scaleZ * kDVector.z;
-        m_aafWorldToCam[2][3] = scaleZ * directionOffset + fP23;
+        m_aafWorldToCam[2][3] = scaleZ * fV23 + fP23;
         m_aafWorldToCam[3][0] = 0.0f;
         m_aafWorldToCam[3][1] = 0.0f;
         m_aafWorldToCam[3][2] = 0.0f;
@@ -1257,32 +1257,32 @@ void NiCamera::WorldToCameraMatrix()
     else
     {
         // perspective projection: the depth row's w is the distance along the view direction
-        float fP00 = 2.0f * inverseWidth;
-        float fP02 = -fRpL * inverseWidth;
-        float fP11 = 2.0f * inverseHeight;
-        float fP12 = -fTpB * inverseHeight;
-        float scaleZ = m_kViewFrustum.m_fFar * inverseDepth;
+        float fP00 = 2.0f * fRmL;
+        float fP02 = -fRpL * fRmL;
+        float fP11 = 2.0f * fTmB;
+        float fP12 = -fTpB * fTmB;
+        float scaleZ = m_kViewFrustum.m_fFar * fFmN;
         float fP23 = -m_kViewFrustum.m_fNear * scaleZ;
 
         m_aafWorldToCam[0][0] = fP00 * kRVector.x + fP02 * kDVector.x;
         m_aafWorldToCam[0][1] = fP00 * kRVector.y + fP02 * kDVector.y;
         m_aafWorldToCam[0][2] = fP00 * kRVector.z + fP02 * kDVector.z;
-        m_aafWorldToCam[0][3] = fP00 * fV03 + fP02 * directionOffset;
+        m_aafWorldToCam[0][3] = fP00 * fV03 + fP02 * fV23;
 
         m_aafWorldToCam[1][0] = fP11 * kUVector.x + fP12 * kDVector.x;
         m_aafWorldToCam[1][1] = fP11 * kUVector.y + fP12 * kDVector.y;
         m_aafWorldToCam[1][2] = fP11 * kUVector.z + fP12 * kDVector.z;
-        m_aafWorldToCam[1][3] = fP11 * fV13 + fP12 * directionOffset;
+        m_aafWorldToCam[1][3] = fP11 * fV13 + fP12 * fV23;
 
         m_aafWorldToCam[2][0] = scaleZ * kDVector.x;
         m_aafWorldToCam[2][1] = scaleZ * kDVector.y;
         m_aafWorldToCam[2][2] = scaleZ * kDVector.z;
-        m_aafWorldToCam[2][3] = scaleZ * directionOffset + fP23;
+        m_aafWorldToCam[2][3] = scaleZ * fV23 + fP23;
 
         m_aafWorldToCam[3][0] = kDVector.x;
         m_aafWorldToCam[3][1] = kDVector.y;
         m_aafWorldToCam[3][2] = kDVector.z;
-        m_aafWorldToCam[3][3] = directionOffset;
+        m_aafWorldToCam[3][3] = fV23;
     }
 }
 }   // namespace ns_NiCamera_WorldToCameraMatrix

@@ -11769,9 +11769,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_Q
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -16072,7 +16072,7 @@ PooledEntry* BSResource_Streamer::BSResource_Streamer_TableFind_BGSCombinedCellG
 	uint32_t active = TableActive;
 	uint32_t index = (uint32_t)(apEntry >> 4) & 0x1FFF;
 	PooledEntry* preq = 0;
-	for (uint32_t tries = 0x2000; active != 0 && tries != 0; --tries) {
+	for (uint32_t count = 0x2000; active != 0 && count != 0; --count) {
 		PooledEntry* entry = pTableA[index];
 		if (!entry) {
 			active = 0;

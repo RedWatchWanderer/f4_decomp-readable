@@ -467,14 +467,14 @@ protected:
 void PipboyManager::SmoothInput()
 {
     // Q14: Compute the rotation step before reading the follow speed.
-    const float step = fPipboyRotateSpeed.uValue.f * appTimer_fRealTimeDelta;
+    const float fspeedMult = fPipboyRotateSpeed.uValue.f * appTimer_fRealTimeDelta;
     const float follow = fPipboyRotateFollowSpeed.uValue.f;
     const float whole = floorf(follow);
-    const float oldWeight = whole * step;
-    const float newWeight = (follow - whole) * step;
-    const float fsmoothingMult = follow * step;
-    BSTPoint2<float> weighted = InputVector * oldWeight;
-    weighted += NewInput * newWeight;
+    const float fsmoothingMultFloor = whole * fspeedMult;
+    const float fsmoothingMultRemainder = (follow - whole) * fspeedMult;
+    const float fsmoothingMult = follow * fspeedMult;
+    BSTPoint2<float> weighted = InputVector * fsmoothingMultFloor;
+    weighted += NewInput * fsmoothingMultRemainder;
     InputVector = weighted / fsmoothingMult;
 }
 }   // namespace ns_PipboyManager_SmoothInput

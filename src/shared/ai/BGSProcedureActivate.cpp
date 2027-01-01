@@ -1862,7 +1862,7 @@ bool IsDogmeatFetching(Actor& arActor, TESObjectREFR* apTarget, TESBoundObject* 
                 ? 1 : static_cast<int>(apTarget->GetInventoryObjectCount(apActivateObject));
             const BGSKeyword* pdogmeatKeyword = DogmeatKeyword_pForm;
             const BGSKeyword* noFetchKeyword = DogmeatCanNotRetrieveKeyword_pForm;
-            const BGSKeywordForm* targetKeywords = BGSKeywordForm::GetFormAsKeywordForm(apTarget->data.pObjectReference);
+            const BGSKeywordForm* ptargetKeywordForm = BGSKeywordForm::GetFormAsKeywordForm(apTarget->data.pObjectReference);
             if (count < auiNumToActivate)
                 auiNumToActivate = count;
             if (auiNumToActivate == 1 && pdogmeatKeyword)
@@ -1871,10 +1871,10 @@ bool IsDogmeatFetching(Actor& arActor, TESObjectREFR* apTarget, TESBoundObject* 
                 const IKeywordFormBase& actorKeywords = arActor.keywordForm;
                 if (actorKeywords.HasKeyword(pdogmeatKeyword, actorData))
                 {
-                    if (noFetchKeyword && targetKeywords)
+                    if (noFetchKeyword && ptargetKeywordForm)
                     {
                         const TBO_InstanceData* targetData = apTarget->spExtraList->GetInstanceData();
-                        const IKeywordFormBase& targetKeywordForm = *targetKeywords;
+                        const IKeywordFormBase& targetKeywordForm = *ptargetKeywordForm;
                         if (!targetKeywordForm.HasKeyword(noFetchKeyword, targetData))
                             bResult = true;
                     }

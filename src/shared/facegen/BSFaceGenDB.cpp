@@ -10792,18 +10792,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x1406762d0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_CoordData()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_CoordData
 
@@ -10840,18 +10840,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x140676320
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_TRI()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_TRI
 
@@ -12313,12 +12313,12 @@ void BSResource_EntryDBBase_ForceLoadEntry_CoordData(void* database, Rec* rec, O
 // the two transient states; a null record returns 1.
 int BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_WaitFor(Owner* self, Rec** arHandle, bool abFlush, int auiMaxPriority)
 {
-    Rec* rec = *arHandle;
+    Rec* pentry = *arHandle;
     BSResource::ErrorCode eresult = BSResource::EC_NOT_EXIST;
-    if (rec != 0) {
-        if (!BSResource_EntryDBBaseUtil_WaitForEntry(rec, abFlush, auiMaxPriority, self))
-            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, rec, self);
-        unsigned int state = rec->state0c & 0x70000000u;
+    if (pentry != 0) {
+        if (!BSResource_EntryDBBaseUtil_WaitForEntry(pentry, abFlush, auiMaxPriority, self))
+            BSResource_EntryDBBase_ForceLoadEntry_CoordData((char*)self + 0x100, pentry, self);
+        unsigned int state = pentry->state0c & 0x70000000u;
         if (state == 0x30000000u || state == 0x40000000u)
             eresult = BSResource::EC_NONE;
     }

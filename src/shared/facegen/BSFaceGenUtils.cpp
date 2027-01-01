@@ -675,8 +675,8 @@ BSFaceGenAnimationData* GetFaceGenAnimationData(BSTriShape* apGeom)
     BSFaceGenAnimationData* result = 0;
     if (apGeom) {
         if (const unsigned short count = apGeom->GetExtraDataSize()) {
-            for (unsigned short i = 0; !result && i < count; ++i) {
-                NiExtraData* extra = apGeom->GetExtraDataAt(i);
+            for (unsigned short iextra = 0; !result && iextra < count; ++iextra) {
+                NiExtraData* extra = apGeom->GetExtraDataAt(iextra);
                 if (extra) {
                     const NiRTTI* rtti = extra->GetRTTI();
                     result = rtti->IsKindOf(BSFaceGenAnimationData_ms_RTTI) ? static_cast<BSFaceGenAnimationData*>(extra) : 0;
@@ -786,16 +786,16 @@ namespace BSFaceGenUtils
 
 bool BSFaceGenUtils::CoordsEqual(const FR2MatrixVTC<float> (*apCoord1)[2][2], const FR2MatrixVTC<float> (*apCoord2)[2][2])
 {
-    bool bEqual = true;
+    bool bequal = true;
     if (apCoord1 != apCoord2)
     {
-        for (int i = 0; bEqual && i < 2; i++)
+        for (int i = 0; bequal && i < 2; i++)
         {
-            for (int j = 0; bEqual && j < 2; j++)
-                bEqual = (*apCoord1)[i][j] == (*apCoord2)[i][j];
+            for (int j = 0; bequal && j < 2; j++)
+                bequal = (*apCoord1)[i][j] == (*apCoord2)[i][j];
         }
     }
-    return bEqual;
+    return bequal;
 }
 }   // namespace ns_BSFaceGenUtils_CoordsEqual
 
@@ -1219,12 +1219,12 @@ public:
 // src: PC_PDB_2019 0x14068aa60
 bool PollFaceCustomizationLoads(const FaceGenData& arFaceGenData)
 {
-    bool ready = !arFaceGenData.HairLookupTexture.IsLoading();
-    for (unsigned ui = 0; ui < 4 && ready; ++ui) {
+    bool bresult = !arFaceGenData.HairLookupTexture.IsLoading();
+    for (unsigned ui = 0; ui < 4 && bresult; ++ui) {
         if (arFaceGenData.spTexturesA[ui])
-            ready &= arFaceGenData.spTexturesA[ui]->PollLoadSlices();
+            bresult &= arFaceGenData.spTexturesA[ui]->PollLoadSlices();
     }
-    return ready;
+    return bresult;
 }
 }
 }   // namespace ns_BSFaceGenUtils_PollFaceCustomizationLoads
@@ -2809,10 +2809,10 @@ bool FileShenanigans(char* apDest, const char* apOriginal, const char* apAdditio
 {
 	char porigFilename[260];
 	strcpy_s(porigFilename, 260, apOriginal);
-	char* dot = strrchr(porigFilename, '.');
-	if (!dot)
+	char* pextension = strrchr(porigFilename, '.');
+	if (!pextension)
 		return false;
-	*dot = 0;
+	*pextension = 0;
 	FormatTextBuffer(apDest, 260, "%s%s%s", porigFilename, apAdditional, apExt);
 	*arpOut = apDest;
 	return true;
@@ -7424,30 +7424,30 @@ uint32_t BSFaceGenUtils_lambda_801245ce_operator_call(Visitor* visitor, NiNode* 
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_801245ce(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = BSFaceGenUtils_lambda_801245ce_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = BSFaceGenUtils_lambda_801245ce_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_801245ce(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_801245ce(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_801245ce
 
@@ -7499,9 +7499,9 @@ unsigned int *std_Move_float_float_BSFaceGenUtils(unsigned int *source, unsigned
 // src: reasoned name - moves a range of 4-byte elements onto another buffer and returns the position after them.
 unsigned int *std_Move_float_float_Scalar_ptr_iterator_tag(unsigned int *source, unsigned int *end, unsigned int *target)
 {
-    size_t count = (size_t)(end - source);
-    memmove(target, source, count * sizeof(unsigned int));
-    return target + count;
+    size_t _Count = (size_t)(end - source);
+    memmove(target, source, _Count * sizeof(unsigned int));
+    return target + _Count;
 }
 
 // @f4 0x140692bd0  VC/vector:1557
@@ -7523,8 +7523,8 @@ void std_Uninit_def_fill_n_float_unsigned_int64_float(uint32_t* destination, uin
 // @f4 0x140692c20  VC/xmemory:458
 uint32_t* std_Uninit_move_float_float_float(uint32_t* sourceBegin, uint32_t* sourceEnd, uint32_t* destination)
 {
-    size_t count = sourceEnd - sourceBegin;
-    return (uint32_t*)memmove(destination, sourceBegin, count * sizeof(uint32_t)) + count;
+    size_t _Count = sourceEnd - sourceBegin;
+    return (uint32_t*)memmove(destination, sourceBegin, _Count * sizeof(uint32_t)) + _Count;
 }
 
 // @f4 0x140692c50  VC/xmemory:668
@@ -8126,11 +8126,11 @@ int BSFaceGenUtils_UpdateHairColorFunctor_operator_call(Vec3** self, Holder* apG
     Mid* pprop = apGeometry->node;
     if (pprop) {
         if (pprop->GetType() == &BSLightingShaderProperty_ms_RTTI) {
-            BSLightingShaderMaterialBase* c = pprop->child;
-            if (c) {
-                if (c->GetKind() == 6) {
+            BSLightingShaderMaterialBase* pmat = pprop->child;
+            if (pmat) {
+                if (pmat->GetKind() == 6) {
                     Vec3* v = *self;
-                    Mid* m = (Mid*)c;
+                    Mid* m = (Mid*)pmat;
                     m->x = v->x;
                     m->y = v->y;
                     m->z = v->z;
@@ -8572,13 +8572,13 @@ void FloatVector::std_vector_float_std_allocator_float_Reallocate(unsigned __int
 
     memmove(ptr, this->first, (this->_Mylast - this->first) * sizeof(float));
 
-    unsigned __int64 size = this->_Mylast - this->first;
+    unsigned __int64 _Size = this->_Mylast - this->first;
     if (this->first)
         operator delete(this->first);
 
     _Orphan_all();
     this->_Myend = ptr + _Count;
-    this->_Mylast = ptr + size;
+    this->_Mylast = ptr + _Size;
     this->first = ptr;
 }
 }   // namespace ns_std_vector_float_std_allocator_float_Reallocate
@@ -8791,12 +8791,12 @@ void UIntVector::std_vector_float_std_allocator_float_push_back(const uint32_t& 
 {
     if (&value < _Mylast && _Myfirst <= &value)
     {
-        size_t index = &value - _Myfirst;
+        size_t _Idx = &value - _Myfirst;
         if (_Mylast == _Myend)
         {
             std_vector_float_std_allocator_float_Reserve(this, 1);
         }
-        new (_Mylast) uint32_t(_Myfirst[index]);
+        new (_Mylast) uint32_t(_Myfirst[_Idx]);
         ++_Mylast;
     }
     else

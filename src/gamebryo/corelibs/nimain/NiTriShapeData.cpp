@@ -58,13 +58,13 @@ void NiTriShapeData::LoadBinary(NiStream& kStream)
         reader->Read(buffer, (uint64_t)m_uiTriListLength * 2);
     }
 
-    uint16_t num;
+    uint16_t usnormals;
     reader = kStream.m_pkIstr;
-    reader->Read(&num, 2);
+    reader->Read(&usnormals, 2);
 
-    if (num)
+    if (usnormals)
     {
-        for (uint16_t usI = 0; usI < num; ++usI)
+        for (uint16_t usI = 0; usI < usnormals; ++usI)
         {
             NiBinaryStream* r = kStream.m_pkIstr;
             uint16_t usCount;

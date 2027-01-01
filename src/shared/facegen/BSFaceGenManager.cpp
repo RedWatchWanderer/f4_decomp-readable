@@ -1536,8 +1536,8 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
         RenderProperty* pprop = apGeom->property;
         if (pprop && pprop->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
         {
-            BSLightingShaderMaterialBase* material = pprop->material;
-            if (material && (material->GetKind() == 5 || material->GetKind() == 4))
+            BSLightingShaderMaterialBase* pmat = pprop->material;
+            if (pmat && (pmat->GetKind() == 5 || pmat->GetKind() == 4))
                 BSShaderUtil_ClearRenderPasses(apGeom);
         }
     }

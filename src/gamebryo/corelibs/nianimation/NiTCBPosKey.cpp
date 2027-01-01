@@ -401,9 +401,9 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1
 
     float opb = 1.0f + m_fBias;
     float omb = 1.0f - m_fBias;
-    float tension = (1.0f - this->m_fTension) * 0.5f;
-    float homtopc = (1.0f + m_fContinuity) * tension;
-    float homtomc = (1.0f - m_fContinuity) * tension;
+    float homt = (1.0f - this->m_fTension) * 0.5f;
+    float homtopc = (1.0f + m_fContinuity) * homt;
+    float homtomc = (1.0f - m_fContinuity) * homt;
 
     m_DS = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
     m_DD = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);

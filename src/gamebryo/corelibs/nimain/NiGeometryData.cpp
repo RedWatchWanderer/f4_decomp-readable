@@ -524,13 +524,13 @@ struct NiGeometryData {
 
 extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitialize)
 {
-    uint32_t stride = 1;
+    uint32_t uiFactor = 1;
     if ((self->m_usDataFlags & 0xf000U) != 0) {
-        stride = 3;
+        uiFactor = 3;
     }
     if (self->NormalA == nullptr) {
         uint32_t count = self->m_usVertices;
-        uint32_t size = count * stride;
+        uint32_t size = count * uiFactor;
         size = size * 3;
         size = size << 2;
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -540,7 +540,7 @@ extern "C" void NiGeometryData_CreateNormals(NiGeometryData* self, bool bInitial
     }
     if (bInitialize != 0) {
         uint64_t count = self->m_usVertices;
-        uint64_t size = count * stride;
+        uint64_t size = count * uiFactor;
         size = size * 3;
         size = size << 2;
         memset_2(self->NormalA, 0, size);
@@ -1299,11 +1299,11 @@ struct Cls {
 
 extern "C" Cls* NiGeometryData_AllocateTextures_bool(Cls* self, uint32_t auiCount, uint32_t auiAlign)
 {
-    uint32_t size = auiCount * 8;
+    uint32_t uisize = auiCount * 8;
     if (MemoryManager_Instance_uiinitFence != 2U) {
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, auiAlign, true);
+    self->data = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, auiAlign, true);
     return self;
 }
 }   // namespace ns_NiGeometryData_AllocateTextures_bool

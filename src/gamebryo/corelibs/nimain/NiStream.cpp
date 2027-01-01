@@ -337,16 +337,16 @@ struct Reader {
 extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
 {
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
-    int32_t count;
-    uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&count, 4);
+    int32_t iLength;
+    uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&iLength, 4);
     reader->m_uiAbsoluteCurrentPos += read;
-    if (count > 0) {
-        void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
+    if (iLength > 0) {
+        void* buf = NiMalloc_uint64(static_cast<int64_t>(iLength + 1));
         *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
-        uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(count));
+        uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(iLength));
         reader2->m_uiAbsoluteCurrentPos += read2;
-        reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
+        reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(iLength)] = 0;
         return;
     }
     *pcString = nullptr;
@@ -1241,16 +1241,16 @@ bool NiStream_LoadHeader(NiStream* state) {
             if (state->m_uiNifFileVersion == 0x0a000102)
                 state->m_uiNifFileVersion = 0x0a000101;
         }
-        unsigned char length;
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pAuthor, length);
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pProcessScript, length);
-        state->m_pkIstr->read(&length, 1);
-        state->m_pkIstr->read(state->m_BSStreamHeader_pExportScript, length);
+        unsigned char ucsize;
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pAuthor, ucsize);
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pProcessScript, ucsize);
+        state->m_pkIstr->read(&ucsize, 1);
+        state->m_pkIstr->read(state->m_BSStreamHeader_pExportScript, ucsize);
         if (state->m_BSStreamHeader_uiVersion >= 103) {
-            state->m_pkIstr->read(&length, 1);
-            state->m_pkIstr->read(state->maxFilePath, length);
+            state->m_pkIstr->read(&ucsize, 1);
+            state->m_pkIstr->read(state->maxFilePath, ucsize);
         }
         if (state->m_BSStreamHeader_uiVersion < 72)
             return state->fail(3, "NIF BSversion is too old");
@@ -2039,9 +2039,9 @@ bool NiStream_SaveObjectSizeTable(WriterObj* self, uint64_t auiStartOffset) {
     int64_t iOffsetFromCurrentPosition = (int64_t)(self->m_pkOstr->GetPosition() - auiStartOffset);
     self->m_pkOstr->Seek((uint64_t)(-iOffsetFromCurrentPosition));
     for (uint32_t ui = 0; ui < self->m_kObjectSizes_m_uiSize; ++ui) {
-        uint32_t val = self->m_kObjectSizes_m_pBase[ui];
+        uint32_t uiObjectSize = self->m_kObjectSizes_m_pBase[ui];
         OutStream3* s = self->m_pkOstr;
-        s->m_uiAbsoluteCurrentPos += s->DoWrite(&val, 4);
+        s->m_uiAbsoluteCurrentPos += s->DoWrite(&uiObjectSize, 4);
     }
     return true;
 }
@@ -2097,9 +2097,9 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
     for (; ui < self->m_kObjects_m_uiSize; ++ui)
     {
         NiBinaryStream* s = self->m_pkIstr;
-        uint32_t v = 0;
-        s->Read(&v, 4);
-        values->SetAt(ui, v);
+        uint32_t uiSizeInBytes = 0;
+        s->Read(&uiSizeInBytes, 4);
+        values->SetAt(ui, uiSizeInBytes);
     }
     return true;
 }
@@ -2226,7 +2226,7 @@ extern uint64_t BSFixedString_QString(uint64_t);
 
 uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
 {
-  uint32_t index;
+  uint32_t ui;
   int64_t string;
   int64_t *value3;
   uint32_t stringCount;
@@ -2235,17 +2235,17 @@ uint32_t NiStream_GetStringID(int64_t self,int64_t *kString)
   string = BSFixedString_QString((uint64_t)(kString));
   if (string != 0) {
     stringCount = ((fields::NiStream *)self)->m_kFixedStrings_m_uiSize;
-    index = 0;
+    ui = 0;
     if (stringCount != 0) {
       stringHandle = *kString;
       value3 = *(int64_t * *)&((fields::NiStream *)self)->m_kFixedStrings_m_pBase;
       do {
         if (stringHandle == *value3) {
-          return index;
+          return ui;
         }
-        index = index + 1;
+        ui = ui + 1;
         value3 = value3 + 1;
-      } while (index < stringCount);
+      } while (ui < stringCount);
     }
   }
   return 0xffffffff;
@@ -5452,17 +5452,17 @@ bool NiTMapBase<uint64_t, uint64_t>::NiTMapBase_RemoveAt_char(uint64_t key)
 			m_uiCount--;
 			return true;
 		} else {
-			Item* prev = pkItem;
-			Item* pkCurr = prev->m_pkNext;
+			Item* pkPrev = pkItem;
+			Item* pkCurr = pkPrev->m_pkNext;
 			while (pkCurr) {
 				if (IsKeysEqual(key, pkCurr->m_key)) {
-					prev->m_pkNext = pkCurr->m_pkNext;
+					pkPrev->m_pkNext = pkCurr->m_pkNext;
 					ClearValue(pkCurr);
 					DeleteItem(pkCurr);
 					m_uiCount--;
 					return true;
 				}
-				prev = pkCurr;
+				pkPrev = pkCurr;
 				pkCurr = pkCurr->m_pkNext;
 			}
 		}

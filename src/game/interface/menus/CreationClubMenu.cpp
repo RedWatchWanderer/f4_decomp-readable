@@ -4362,18 +4362,18 @@ CreationClub::DownloadedTextureData* CreationClub::GetFreeDownloadedTexture()
 {
     DownloadedTextureData* textures = CreationClub_DownloadedTexturesA;
     DownloadedTextureData* preturnVal = 0;
-    uint32_t oldest = 0;
+    uint32_t oldestSlotIdx = 0;
     for (uint32_t thumbIdx = 0; thumbIdx < 125; ++thumbIdx) {
         preturnVal = DownloadedTextureData::GetBestDataToUse(preturnVal, &textures[thumbIdx]);
         if (preturnVal && preturnVal->_Usage == ::CreationClub::DownloadedTextureData_USAGE::U_NOT_IN_USE) {
             break;
         }
-        if (textures[oldest]._Usage == DownloadedTextureData::kUnused && textures[oldest]._CurrAge > textures[thumbIdx]._CurrAge) {
-            oldest = thumbIdx;
+        if (textures[oldestSlotIdx]._Usage == DownloadedTextureData::kUnused && textures[oldestSlotIdx]._CurrAge > textures[thumbIdx]._CurrAge) {
+            oldestSlotIdx = thumbIdx;
         }
     }
     if (!preturnVal) {
-        preturnVal = &textures[oldest];
+        preturnVal = &textures[oldestSlotIdx];
     }
     if (preturnVal) {
         preturnVal->FreeTexture();
@@ -4399,16 +4399,16 @@ static inline bool IsEmpty(const char* s)
 
 DownloadedTextureData* CreationClub_GetDownloadedTexture(const char* astrTextureName)
 {
-    DownloadedTextureData* result = nullptr;
-    for (uint32_t thumbIdx = 0; !result && thumbIdx < 0x7d; ++thumbIdx) {
+    DownloadedTextureData* preturnVal = nullptr;
+    for (uint32_t thumbIdx = 0; !preturnVal && thumbIdx < 0x7d; ++thumbIdx) {
         DownloadedTextureData* entry = &CreationClub_DownloadedTexturesA[thumbIdx];
         if ((!IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && _stricmp(BSScaleformExternalTexture_GetTextureName(entry), astrTextureName) == 0) ||
             (IsEmpty(BSScaleformExternalTexture_GetTextureName(entry)) && (!astrTextureName || !*astrTextureName)))
         {
-            result = &CreationClub_DownloadedTexturesA[thumbIdx];
+            preturnVal = &CreationClub_DownloadedTexturesA[thumbIdx];
         }
     }
-    return result;
+    return preturnVal;
 }
 }   // namespace ns_CreationClub_GetDownloadedTexture
 

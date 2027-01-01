@@ -3851,19 +3851,19 @@ struct CombatController
 
 float CombatInventoryItemMagic_CalculateScoreMult(CombatController* apCombatController, float value, uint32_t aeType, float afMaxRange)
 {
-    float result = 1.0f;
+    float fscoreMult = 1.0f;
     switch (aeType)
     {
     case 4:
-        result = apCombatController->pCurrentCombatStyle->GeneralData_fMagicScoreMult;
+        fscoreMult = apCombatController->pCurrentCombatStyle->GeneralData_fMagicScoreMult;
         break;
     case 6:
-        result = apCombatController->pCurrentCombatStyle->GeneralData_fStaffScoreMult;
+        fscoreMult = apCombatController->pCurrentCombatStyle->GeneralData_fStaffScoreMult;
         break;
     }
     if (fCombatRangedDistance_uValue_str[0] < afMaxRange)
-        result *= fCombatInventoryRangedScoreMult_uValue_str;
-    return result;
+        fscoreMult *= fCombatInventoryRangedScoreMult_uValue_str;
+    return fscoreMult;
 }
 }   // namespace ns_CombatInventoryItemMagic_CalculateScoreMult
 

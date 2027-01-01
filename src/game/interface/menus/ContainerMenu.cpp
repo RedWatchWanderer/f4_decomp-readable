@@ -352,16 +352,16 @@ void ContainerMenu::AddTempFusionCore()
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
             void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x28, 0, 0);
-            void* value7 = 0;
+            void* spnewExtra = 0;
             if (result4 != 0)
             {
-                value7 = ExtraDataList_ctor(result4);
+                spnewExtra = ExtraDataList_ctor(result4);
             }
-            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, value7, 1);
+            BGSInventoryItem_ctor_ExtraDataList(newItem, pfusionObject, spnewExtra, 1);
             TESObjectREFR_AddTemporaryInventoryItem(value2, newItem);
             bAddedTempItems = 1;
             BGSInventoryItem_dtor(newItem);
-            value11 = value7;
+            value11 = spnewExtra;
         }
         NiRefObject* sub = (NiRefObject*)&value2->m20;
         long result9 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);

@@ -5468,16 +5468,16 @@ class TESBoundObject;
 // src: PC_PDB_2019 0x141402950
 bool GameScript_mem_ObjectReference_Activate(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, TESObjectREFR* apSelf, TESObjectREFR* arg1, bool arg2)
 {
-    bool bResult = false;
+    bool bretVal = false;
     if (!arg1)
     {
         apVM->PostCachedErrorToLogger(BSScript::Internal::CachedErrorMessageImpl<const char*>("Action ref cannot be None"), auiStackID, BSScript::Severity_Error);
     }
     else
     {
-        bResult = apSelf->ActivateRef(arg1, 0, 1, arg2, true, false);
+        bretVal = apSelf->ActivateRef(arg1, 0, 1, arg2, true, false);
     }
-    return bResult;
+    return bretVal;
 }
 }   // namespace ns_GameScript_mem_ObjectReference_Activate
 
@@ -23144,8 +23144,8 @@ struct ExtraDataFunction {
 // Stores the lambda on the thread's scrap heap (it does not fit the inline space).
 void ExtraDataFunction::std_Func_class_Do_alloc_lambda_d82ec403(const ExtraDataCapture& _Val) {
     ScrapAllocator allocator;
-    void* memory = allocator.Allocate(sizeof(ExtraDataFunctionImpl));
-    impl = memory ? ::new (memory) ExtraDataFunctionImpl(_Val) : 0;
+    void* _Vptr = allocator.Allocate(sizeof(ExtraDataFunctionImpl));
+    impl = _Vptr ? ::new (_Vptr) ExtraDataFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_d82ec403
 

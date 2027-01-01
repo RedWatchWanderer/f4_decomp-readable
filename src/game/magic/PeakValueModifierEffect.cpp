@@ -538,8 +538,8 @@ void PeakValueModifierEffect::EvaluateActiveStatus(float afTimeDelta, bool abFor
     {
         if (!IsActive())
         {
-            for (PeakValueModifierEffect* pEffect = pnext; pEffect; pEffect = pEffect->spNext)
-                pEffect->uiFlags &= ~kFlag_PeakSuppressed;
+            for (PeakValueModifierEffect* peffect = pnext; peffect; peffect = peffect->spNext)
+                peffect->uiFlags &= ~kFlag_PeakSuppressed;
             if (GetFlag(17) && !GetFlag(18))
                 uiFlags &= ~(kFlag_HasRecovered | kFlag_RecoverPending);
         }

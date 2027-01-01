@@ -1971,11 +1971,11 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(desired, resolved);
                 NiPointer<TESObjectREFR> spcollidee(resolved);
                 if (spcollidee.p) {
-                    Actor *collidee = AsActor(spcollidee.p);
-                    if (collidee) {
-                        AIProcess *proc = collidee->pCurrentProcess;
+                    Actor *ptarget = AsActor(spcollidee.p);
+                    if (ptarget) {
+                        AIProcess *proc = ptarget->pCurrentProcess;
                         if (proc)
-                            AIProcess_SetActorsDetectionEvent(proc, collidee, this->data.Location, BGSExplosion_GetSoundLevelValue(pExplosion), this);
+                            AIProcess_SetActorsDetectionEvent(proc, ptarget, this->data.Location, BGSExplosion_GetSoundLevelValue(pExplosion), this);
                     }
                 }
             }

@@ -397,19 +397,19 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* apUpdateCell)
     if (!apUpdateCell)
         return;
 
-    float x;
+    float fx;
     float fy;
     uint32_t iy;
     Local ix;
 
-    TESObjectCELL_GetWorldXandY(apUpdateCell, &x, &fy);
+    TESObjectCELL_GetWorldXandY(apUpdateCell, &fx, &fy);
 
     void* manager = pRootNode;
 
-    x += HALF_CELL_WIDTH_FLOAT;
+    fx += HALF_CELL_WIDTH_FLOAT;
     fy += HALF_CELL_WIDTH_FLOAT;
 
-    ix.point.x = x;
+    ix.point.x = fx;
     ix.point.y = fy;
     ix.point.z = 0.0f;
 
@@ -898,17 +898,17 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
     float slope = tanf(Main_spWorldRoot->fieldOfView * DEG_TO_RAD_BGSTerrainManager * 0.5f);
     const Vector3 worldPosition = apCamera->position.xyz();
     const Vector3 worldDirection = apCamera->forward.xyz();
-    float nearWidth = slope * nearPlane;
-    float farWidth = slope * farPlane;
+    float fonear = slope * nearPlane;
+    float fofar = slope * farPlane;
     NiPoint2 pos2d(worldPosition);
     NiPoint2 right2d(apCamera->right.x, apCamera->right.y);
     NiPoint2 dir2d(worldDirection);
     NiPoint2 posnear = pos2d + dir2d * nearPlane;
     NiPoint2 posfar = pos2d + dir2d * farPlane;
-    CullData_FrustNearLeft = posnear + right2d * nearWidth;
-    CullData_FrustNearRight = posnear + right2d * -nearWidth;
-    CullData_FrustFarRight = posfar + right2d * farWidth;
-    CullData_FrustFarLeft = posfar + right2d * -farWidth;
+    CullData_FrustNearLeft = posnear + right2d * fonear;
+    CullData_FrustNearRight = posnear + right2d * -fonear;
+    CullData_FrustFarRight = posfar + right2d * fofar;
+    CullData_FrustFarLeft = posfar + right2d * -fofar;
 }
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 

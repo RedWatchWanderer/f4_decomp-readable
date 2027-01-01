@@ -130,13 +130,13 @@ void NiPSysAirFieldModifier_LoadBinary(NiPSysAirFieldModifier* self, NiStream& k
 	NiPSysAirFieldModifier_SetDirection(self, &self->m_kDirection);
 	StreamRead(&kStream, &self->m_fAirFriction, 4);
 	StreamRead(&kStream, &self->m_fInheritVelocity, 4);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bInheritRotation = value != 0;
-	StreamRead(&kStream, &value, 1);
-	self->m_bComponentOnly = value != 0;
-	StreamRead(&kStream, &value, 1);
-	self->m_bEnableSpread = value != 0;
+	char kBool;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bInheritRotation = kBool != 0;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bComponentOnly = kBool != 0;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bEnableSpread = kBool != 0;
 	StreamRead(&kStream, &self->m_fSpread, 4);
 }
 }   // namespace ns_NiPSysAirFieldModifier_LoadBinary

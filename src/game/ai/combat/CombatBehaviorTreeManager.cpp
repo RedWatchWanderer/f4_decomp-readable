@@ -1643,10 +1643,10 @@ BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* BSTScatterTableKernel
     BSTScatterTableEntry_BSFixedString_CombatBehaviorTree_ptr* presult = nullptr;
     if (freeCount != 0)
     {
-        unsigned int mask = uiSize - 1;
+        unsigned int uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (apTable[uiLastFree].pNext == nullptr)
                 presult = &apTable[uiLastFree];
         } while (presult == nullptr);

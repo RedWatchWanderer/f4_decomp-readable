@@ -367,15 +367,15 @@ void TargetValueModifierEffect::Start()
 {
     Actor* pActor = pTarget ? pTarget->GetTargetAsActor() : 0;
     const ActorValueInfo* pAV = pWhichActorValue;
-    float fDelta = GetTargetValue() - pActor->avOwner.GetValue(pAV);
+    float fmagnitude = GetTargetValue() - pActor->avOwner.GetValue(pAV);
     if (ShouldModifyOnStart())
     {
-        fMagnitude = fDelta;
+        fMagnitude = fmagnitude;
         ModifyOnStart();
     }
     else if (!pWhichActorValue->IsFlag2())
     {
-        fMagnitude = fDelta / fDuration;
+        fMagnitude = fmagnitude / fDuration;
     }
 }
 }   // namespace ns_TargetValueModifierEffect_Start

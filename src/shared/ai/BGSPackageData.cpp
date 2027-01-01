@@ -374,9 +374,9 @@ struct BGSPackageDataBool {
 
 extern "C" void BGSPackageDataBool_LoadGame(BGSPackageDataBool* self, BGSLoadFormBuffer* apLoadGameBuffer)
 {
-    uint8_t v = static_cast<uint8_t>((self->NameAndFlags >> 1) & 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &v, 1, 1);
-    if (v != 0) {
+    uint8_t data = static_cast<uint8_t>((self->NameAndFlags >> 1) & 1);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &data, 1, 1);
+    if (data != 0) {
         self->NameAndFlags |= 2;
     } else {
         self->NameAndFlags &= 0xFFFFFFFFFFFFFFFDULL;
@@ -5814,9 +5814,9 @@ BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* BSTScatterTabl
     BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry_BSFixedString_IBSTCreator_IPackageData__ptr* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

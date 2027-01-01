@@ -690,14 +690,14 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     NiRefObject* sub;
     long result9;
     result = ActiveEffect_FinishLoadGame(apThis, apLoadGameBuffer);
-    Object4* value4;
+    Object4* pownerActor;
     if (apThis->pTarget != 0)
     {
-        value4 = MagicTarget_GetTargetAsActor(apThis->pTarget);
+        pownerActor = MagicTarget_GetTargetAsActor(apThis->pTarget);
     }
     else
     {
-        value4 = 0;
+        pownerActor = 0;
     }
     tmp2 = apThis->hSummonedCreature_iBits;
     spsummonedCreature = 0;
@@ -707,7 +707,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
     {
         apThis->spSummonVisual_m_pObject->FinishLoadGame(apLoadGameBuffer);
         ProcessLists_AddTempEffect(BSTSingletonSDMBase_pinstanceS_ProcessLists, apThis->spSummonVisual_m_pObject);
-        if (value4 != 0)
+        if (pownerActor != 0)
         {
             apThis->bSummonVisualPlaced = 0;
         }
@@ -721,7 +721,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             goto L_ed;
         }
         Object5* value12;
-        if (value4 != 0 && (value4->m_uiRefCount & 0x3ff) == 0)
+        if (pownerActor != 0 && (pownerActor->m_uiRefCount & 0x3ff) == 0)
         {
             tmp3 = BSUntypedPointerHandle_21_5_hNull;
             value12 = (Object5*)spsummonedCreature;
@@ -729,7 +729,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
         else
         {
             value9 = spsummonedCreature;
-            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, value4);
+            BSPointerHandleManagerInterface_Actor_HandleManager_CreateHandle(&tmp3, pownerActor);
             value12 = (Object5*)value9;
         }
         AIProcess_SetCommandingActor(value12->m300, &tmp3, value12, apThis);
@@ -742,7 +742,7 @@ void SummonCreatureEffect_FinishLoadGame(SummonCreatureEffect* apThis, BGSLoadFo
             return;
         }
         value14 = spsummonedCreature;
-        Actor_InitCommandedActor(spsummonedCreature, value4, apThis);
+        Actor_InitCommandedActor(spsummonedCreature, pownerActor, apThis);
         value17 = value14;
     }
     value18 = (Object6*)value17;

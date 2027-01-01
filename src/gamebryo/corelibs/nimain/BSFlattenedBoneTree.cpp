@@ -1672,23 +1672,23 @@ int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2d90  bsmain/bsnodevisitation.h:431
@@ -1700,23 +1700,23 @@ int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             TraversalChildren* pnode = apAVObject->GetChildren();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2e60  bscore/BSScrapArray.inl:35

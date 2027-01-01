@@ -94,9 +94,9 @@ void NiPSysFieldModifier_LoadBinary(NiPSysFieldModifier* self, NiStream& kStream
 	NiStream_ReadLinkID(&kStream);
 	StreamRead(&kStream, &self->m_fMagnitude, 4);
 	StreamRead(&kStream, &self->m_fAttenuation, 4);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bUseMaxDistance = value != 0;
+	char kBool;
+	StreamRead(&kStream, &kBool, 1);
+	self->m_bUseMaxDistance = kBool != 0;
 	StreamRead(&kStream, &self->m_fMaxDistance, 4);
 	self->m_fMaxDistanceSqr = self->m_fMaxDistance * self->m_fMaxDistance;
 }

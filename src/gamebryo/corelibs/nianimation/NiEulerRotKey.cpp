@@ -621,22 +621,22 @@ bool NiEulerRotKey::Equal(const NiAnimationKey& key0, const NiAnimationKey& key1
     const NiEulerRotKey& eul0 = (const NiEulerRotKey&)key0;
     const NiEulerRotKey& eul1 = (const NiEulerRotKey&)key1;
 
-    for (unsigned int i = 0; i < 3; i++)
+    for (unsigned int uiI = 0; uiI < 3; uiI++)
     {
-        if (eul0.m_uiNumKeys[i] != eul1.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI] != eul1.m_uiNumKeys[uiI])
             return false;
-        if (eul0.m_eType[i] != eul1.m_eType[i])
+        if (eul0.m_eType[uiI] != eul1.m_eType[uiI])
             return false;
-        if (eul0.m_ucSizes[i] != eul1.m_ucSizes[i])
+        if (eul0.m_ucSizes[uiI] != eul1.m_ucSizes[uiI])
             return false;
 
-        if (eul0.m_uiNumKeys[i])
+        if (eul0.m_uiNumKeys[uiI])
         {
-            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[i]);
-            for (unsigned int ui = 0; ui < eul0.m_uiNumKeys[i]; ui++)
+            NiAnimationKey::EqualFunction equal = NiFloatKey::GetEqualFunction(eul0.m_eType[uiI]);
+            for (unsigned int uiJ = 0; uiJ < eul0.m_uiNumKeys[uiI]; uiJ++)
             {
-                if (!equal(*eul0.m_apkKeys[i]->GetKeyAt(ui, eul0.m_ucSizes[i]),
-                        *eul1.m_apkKeys[i]->GetKeyAt(ui, eul1.m_ucSizes[i])))
+                if (!equal(*eul0.m_apkKeys[uiI]->GetKeyAt(uiJ, eul0.m_ucSizes[uiI]),
+                        *eul1.m_apkKeys[uiI]->GetKeyAt(uiJ, eul1.m_ucSizes[uiI])))
                 {
                     return false;
                 }

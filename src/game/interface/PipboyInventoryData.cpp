@@ -217,7 +217,7 @@ namespace PipboyInventoryUtils
 bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
 {
     unsigned int uifilledSlots = apArmor != nullptr ? apArmor->GetFilledSlots() : 0;
-    bool result = false;
+    bool bmatch = false;
 
     if (aSlot < 9)
     {
@@ -231,35 +231,35 @@ bool MatchesSlot(TESObjectARMO const* apArmor, unsigned int aSlot)
             }
             return true;
         case 1:
-            result = (uifilledSlots & 0x4000) != 0;
+            bmatch = (uifilledSlots & 0x4000) != 0;
             break;
         case 2:
-            result = (uifilledSlots & 0x8000) != 0;
+            bmatch = (uifilledSlots & 0x8000) != 0;
             break;
         case 3:
-            result = (uifilledSlots & 0x1000) != 0;
+            bmatch = (uifilledSlots & 0x1000) != 0;
             break;
         case 4:
-            result = (uifilledSlots & 0x2000) != 0;
+            bmatch = (uifilledSlots & 0x2000) != 0;
             break;
         case 5:
-            result = (uifilledSlots & 0x800) != 0;
+            bmatch = (uifilledSlots & 0x800) != 0;
             break;
         case 6:
-            result = (uifilledSlots & 0x10001) != 0;
+            bmatch = (uifilledSlots & 0x10001) != 0;
             break;
         case 7:
-            result = (uifilledSlots & 0x20000) != 0;
+            bmatch = (uifilledSlots & 0x20000) != 0;
             break;
         case 8:
-            result = (uifilledSlots & 0xC0000) == 0xC0000;
+            bmatch = (uifilledSlots & 0xC0000) == 0xC0000;
             break;
         default:
-            result = false;
+            bmatch = false;
             break;
         }
     }
-    return result;
+    return bmatch;
 }
 }   // namespace PipboyInventoryUtils
 }   // namespace ns_PipboyInventoryUtils_MatchesSlot
@@ -702,46 +702,46 @@ enum InventoryFilter {
 
 // src: PC_PDB_2019 0x140c0b610
 int GetFilterFlag(const BGSInventoryItem* apInventoryItem, const BGSInventoryItem::Stack* apStack) {
-    int filter;
+    int ifilterFlag;
     const TESBoundObject* pobj = apInventoryItem->pObject;
     switch (pobj->GetFormType()) {
     case WEAP_ID:
-        filter = kWeapon;
+        ifilterFlag = kWeapon;
         break;
     case AMMO_ID:
-        filter = kAmmo;
+        ifilterFlag = kAmmo;
         break;
     case ARMO_ID:
-        filter = kArmor;
+        ifilterFlag = kArmor;
         break;
     case INGR_ID:
     case ALCH_ID:
-        filter = kAid;
+        ifilterFlag = kAid;
         break;
     case NOTE_ID:
-        filter = kMisc | kNote;
+        ifilterFlag = kMisc | kNote;
         break;
     case MISC_ID: {
         const TESObjectMISC* pmisc = pobj->AsMisc();
         if (pmisc->IsLooseMod())
-            filter = kMod;
+            ifilterFlag = kMod;
         else if ((!apStack || !apStack->spExtra->HasQuestObjectAlias()) && pmisc->HasComponents())
-            filter = kJunk;
+            ifilterFlag = kJunk;
         else
-            filter = kMisc;
+            ifilterFlag = kMisc;
         break;
     }
     case BOOK_ID:
-        filter = kMisc | kBook;
+        ifilterFlag = kMisc | kBook;
         break;
     default:
-        filter = kMisc;
+        ifilterFlag = kMisc;
         break;
     }
 
     if (apStack && apStack->spExtra->GetQuickkeyIndex() != ExtraDataList::kNoQuickkey)
-        filter |= kFavorite;
-    return filter;
+        ifilterFlag |= kFavorite;
+    return ifilterFlag;
 }
 }
 }   // namespace ns_PipboyInventoryUtils_GetFilterFlag
@@ -10161,9 +10161,9 @@ BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* BSTScatterTableKerne
 {
     BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -10199,9 +10199,9 @@ BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* BSTScatterTableKernel::G
 {
     BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -10233,9 +10233,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSInventoryItem(BSTScat
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;
@@ -10268,9 +10268,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyVa
 {
     BSTScatterTableEntry* presult = 0;
     if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
+        uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (pentry->pNext == 0) {
                 presult = pentry;

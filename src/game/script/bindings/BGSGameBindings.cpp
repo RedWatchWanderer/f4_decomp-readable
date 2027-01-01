@@ -5291,9 +5291,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* apForm = pForm;
-        if (apForm && apForm->IsBoundObject()) {
-            arFunc.rForms.Add(apForm);
+        TESForm* pform = pForm;
+        if (pform && pform->IsBoundObject()) {
+            arFunc.rForms.Add(pform);
         }
     }
 }
@@ -5393,9 +5393,9 @@ public:
 void BGSListForm::ForEachInList(const Unknown_Lambda& arFunc)
 {
     for (auto& pForm : ArrayOfForms) {
-        TESForm* apForm = pForm;
-        if (apForm && apForm->IsBoundObject()) {
-            arFunc.rForms.Add(apForm);
+        TESForm* pform = pForm;
+        if (pform && pform->IsBoundObject()) {
+            arFunc.rForms.Add(pform);
         }
     }
 }

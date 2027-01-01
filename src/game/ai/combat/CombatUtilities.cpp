@@ -3123,15 +3123,15 @@ extern const float fCombatPathingHeightOffsetMult_uValue_str;
 float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, const NiPoint3& arLocation2, float afLocationHeight1, float afLocationHeight2) {
     float aZ = arLocation1.z;
     float bZ = arLocation2.z;
-    float gap;
+    float fheightOffset;
     if (!(aZ + afLocationHeight1 >= bZ)) {
-        gap = bZ - aZ - afLocationHeight1;
+        fheightOffset = bZ - aZ - afLocationHeight1;
     } else if (!(bZ + afLocationHeight2 >= aZ)) {
-        gap = aZ - bZ - afLocationHeight2;
+        fheightOffset = aZ - bZ - afLocationHeight2;
     } else {
-        gap = 0.0f;
+        fheightOffset = 0.0f;
     }
-    return fCombatPathingHeightOffsetMult_uValue_str * gap;
+    return fCombatPathingHeightOffsetMult_uValue_str * fheightOffset;
 }
 }   // namespace ns_CombatUtilities_CalculatePathingHeightOffset
 
@@ -5004,12 +5004,12 @@ void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first,
 // Converts a copy of the point into the given space and passes it on.
 void CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& arVector, Space* arActorRotation, void* arfHorizontalAngle, void* arfVerticalAngle)
 {
-    NiPoint3 local;
-    local.x = arVector.x;
-    local.y = arVector.y;
-    local.z = arVector.z;
-    ActorUtils_ApplyActorRotationInverse(arActorRotation, &local);
-    CombatUtilities_GetAimAnglesFromVector(&local, arfHorizontalAngle, arfVerticalAngle);
+    NiPoint3 vector;
+    vector.x = arVector.x;
+    vector.y = arVector.y;
+    vector.z = arVector.z;
+    ActorUtils_ApplyActorRotationInverse(arActorRotation, &vector);
+    CombatUtilities_GetAimAnglesFromVector(&vector, arfHorizontalAngle, arfVerticalAngle);
 }
 
 // @f4 0x1410b8c70  game/ai/combat/CombatPathingRequest.h:70
