@@ -350,8 +350,9 @@ bool CombatMathUtilities_CheckIntersection_LineSegment_Sphere(const float* arLin
 }   // namespace ns_CombatMathUtilities_CheckIntersection_LineSegment_Sphere
 
 // @f4 0x1408c51a0  game/ai/combat/CombatMathUtilities.cpp:158
+// src: PDB 1.10.155 name CombatMathUtilities::CheckIntersection.
 void CombatMathUtilities_CalculateIntersection_LineSegment_Box(void* self, void* arg, float* a, float* b);
-void QueryPair(void* arLineSegment, void* arBox) { float a = 0.0f; float fignore2 = 0.0f; CombatMathUtilities_CalculateIntersection_LineSegment_Box(arLineSegment, arBox, &a, &fignore2); }
+void CombatMathUtilities_CheckIntersection(void* arLineSegment, void* arBox) { float a = 0.0f; float fignore2 = 0.0f; CombatMathUtilities_CalculateIntersection_LineSegment_Box(arLineSegment, arBox, &a, &fignore2); }
 
 // @f4 0x1408c5320  game/ai/combat/CombatMathUtilities.cpp:200
 namespace ns_CombatMathUtilities_CheckIntersection_Capsule_Point {
@@ -536,13 +537,13 @@ bool CombatMathUtilities_CheckIntersection_Cone_Sphere(const void* arCone, Spher
 }
 
 // @f4 0x1408c55c0  game/ai/combat/CombatMathUtilities.cpp:291
-float CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(const void* shape, const float* point);  // squared distance from the point to the shape
+float CombatMathUtilities_CalculateDistanceSquared(const void* shape, const float* point);  // squared distance from the point to the shape
 
 // src: reasoned name (one instance of a shape-test template). True when the two shapes overlap (squared distance at most the radius squared).
 bool CombatMathUtilities_CheckIntersection_AABB_Sphere(const void* arAABB, SphereShape* arSphere)
 {
     float radius = arSphere->radius;
-    return CombatMathUtilities_CalculateDistanceSquared_AABB_NiPoint3(arAABB, arSphere->center) <= radius * radius;
+    return CombatMathUtilities_CalculateDistanceSquared(arAABB, arSphere->center) <= radius * radius;
 }
 
 // @f4 0x1408c5650  game/ai/combat/CombatMathUtilities.cpp:310
@@ -687,6 +688,7 @@ extern "C" float CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoin
 }   // namespace ns_CombatMathUtilities_CalculateDistanceSquared_LineSegment_NiPoint3
 
 // @f4 0x1408c6df0  game/ai/combat/CombatMathUtilities.cpp:767
+// src: PDB 1.10.155 name CombatMathUtilities::CalculateDistanceSquared.
 struct BoundsAABB {
     int type;
     float Min[3];
@@ -702,8 +704,8 @@ inline float AxisSqrDistance(float value, const float& lo, const float& hi)
     return 0.0f;
 }
 
-// src: reasoned name (squared distance from a point to an axis-aligned box)
-float BoundsAABB_SqrDistanceToPoint(const BoundsAABB* arAABB, const NiPoint3* arPoint)
+// description (ours): (squared distance from a point to an axis-aligned box)
+float CombatMathUtilities_CalculateDistanceSquared(const BoundsAABB* arAABB, const NiPoint3* arPoint)
 {
     float fdistanceSquared = AxisSqrDistance(arPoint->x, arAABB->Min[0], arAABB->Max[0]);
     fdistanceSquared += AxisSqrDistance(arPoint->y, arAABB->Min[1], arAABB->Max[1]);
@@ -1662,8 +1664,8 @@ void CombatMathUtilities_Shutdown()
 }   // namespace ns_CombatMathUtilities_Shutdown
 
 // @f4 0x1408cb7a0  game/ai/combat/CombatMathUtilities.cpp:1499
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword4To0And8To4AndCTo8(uint32_t* dest, const uint32_t* src, const NiPoint3& arDirection) {
+// src: PDB 1.10.155 name CombatMathUtilities::CalculateSupport; description (ours): copies the observed fields in order.
+uint32_t* CombatMathUtilities_CalculateSupport(uint32_t* dest, const uint32_t* src, const NiPoint3& arDirection) {
     dest[0] = src[1];
     dest[1] = src[2];
     dest[2] = src[3];
@@ -1687,7 +1689,7 @@ struct Simplex : SimplexStorage, BSTArrayBase {
     }
 };
 
-extern void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(Simplex* simplex, unsigned first, unsigned count);
+extern void BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(Simplex* simplex, unsigned first, unsigned count);
 
 bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection)
 {
@@ -1713,15 +1715,15 @@ bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection
         if (!outsideABC && !outsideACD && !outsideADB) {
             containsOrigin = true;
         } else if (outsideABC) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 1);
             arDirection = abc;
             containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         } else if (outsideACD) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 2, 1);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 2, 1);
             arDirection = acd;
             containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         } else if (outsideADB) {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 1, 1);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 1, 1);
             arDirection = adb;
             containsOrigin = CombatMathUtilities_UpdateSimplex(arSimplex, arDirection);
         }
@@ -1734,21 +1736,21 @@ bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection
 
         if (abc.Cross(ac).Dot(ao) > 0.0f) {
             if (ac.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 1, 1);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 1, 1);
                 arDirection = ac.Cross(ao).Cross(ac);
             } else if (ab.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 1);
                 arDirection = ab.Cross(ao).Cross(ab);
             } else {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 2);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 2);
                 arDirection = ao;
             }
         } else if (ab.Cross(abc).Dot(ao) > 0.0f) {
             if (ab.Dot(ao) > 0.0f) {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 1);
                 arDirection = ab.Cross(ao).Cross(ab);
             } else {
-                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 2);
+                BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 2);
                 arDirection = ao;
             }
         } else if (abc.Dot(ao) > 0.0f) {
@@ -1767,7 +1769,7 @@ bool CombatMathUtilities_UpdateSimplex(Simplex* arSimplex, NiPoint3& arDirection
         if (ab.Dot(ao) > 0.0f) {
             arDirection = ab.Cross(ao).Cross(ab);
         } else {
-            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_48_Remove(arSimplex, 0, 1);
+            BSTArray_NiPoint3_BSTSmallArrayHeapAllocator_Remove(arSimplex, 0, 1);
             arDirection = ao;
         }
     }

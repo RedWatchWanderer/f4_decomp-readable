@@ -270,8 +270,8 @@ LineBuffer::LineBuffer()
 }   // namespace ns_Scaleform_Render_Text_LineBuffer_ctor
 
 // @f4 0x1423e9320  Scaleform/render/text/Text_LineBuffer.h:70
-// src: REASONED initializes the selected object fields to their observed default values.
-uint8_t* InitializeFields0And10And18And20And24(uint8_t* fields) {
+// src: PDB 1.10.155 name Scaleform::Render::Text::LineBufferGeometry::LineBufferGeometry; description (ours): initializes the selected object fields to their observed default values.
+uint8_t* Scaleform_Render_Text_LineBufferGeometry_ctor(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
     *reinterpret_cast<uint64_t*>(fields + 24) = 0;
@@ -3146,7 +3146,7 @@ struct MemoryHeap {
     virtual void s9();
     virtual void s10();
     virtual void s11();
-    virtual __int64 s12(__int64, __int64, __int64);
+    virtual __int64 Free(__int64, __int64, __int64);
 };
 
 extern unsigned char Scaleform_Memory_pGlobalHeap[];
@@ -3186,7 +3186,7 @@ void Scaleform_ArrayBase_RemoveMultipleAt_Text(ArrayBase* self, __int64 index, _
                 if (v1009 != (__int64)0) {
                     v1010 = (__int64)((__int64)(*(__int64*)Scaleform_Memory_pGlobalHeap));
                     v1011 = (__int64)(*(__int64*)((char*)(v1010)));
-                    v1001 = (__int64)((MemoryHeap*)(v1010))->s12((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
+                    v1001 = (__int64)((MemoryHeap*)(v1010))->Free((__int64)(v1009), (__int64)(v1005), (__int64)(v1006));
                     v1007->Data.Data = reinterpret_cast<Line**>((__int64)(v1008));
                 }
                 v1007->Data.Policy.Capacity = (__int64)(v1008);

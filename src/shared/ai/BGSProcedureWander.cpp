@@ -1184,7 +1184,7 @@ public:
     virtual void ReservedSlot23() = 0;
     virtual void ReservedSlot24() = 0;
     virtual void ReservedSlot25() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t InitLoadGame() = 0;
 };
 
 void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
@@ -1192,7 +1192,7 @@ void BGSProcedureWanderExecState_InitLoadGame(uint64_t self)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (!(value1 == 0)) {
         const uint64_t value91 = *reinterpret_cast<const uint64_t*>(value1);
-        reinterpret_cast<DispatchInterface_c*>(value1)->Invoke();
+        reinterpret_cast<DispatchInterface_c*>(value1)->InitLoadGame();
     }
 }
 

@@ -98,8 +98,8 @@ Position BSTObjectArena::BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaSc
 }   // namespace ns_BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_32_end
 
 // @f4 0x1403df220  bscore/BSTObjectArena.h:551
-// src: REASONED builds the current iterator state, following the next chunk when needed.
-uintptr_t* GetCurrentChunkIteratorAtBoundary200(const uintptr_t* fields, uintptr_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::end; description (ours): builds the current iterator state, following the next chunk when needed.
+uintptr_t* BSTObjectArena_NiPointer_TESObjectREFR_BSTObjectArenaScrapAlloc_end(const uintptr_t* fields, uintptr_t* result) {
     const uintptr_t chunk = fields[3];
     uintptr_t current = fields[5];
     if (chunk && current >= chunk + 0x200) {
@@ -134,8 +134,8 @@ struct Owner {
 uint64_t NiPointer_BSLeafAnimNode_getPtr(Owner* p) { return p->m_pObject; }
 
 // @f4 0x1403df280  Havok/common/base/types/hkPtrAndInt.inl:36
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint64_t MaskQwordAt0ByFFFFFFFFFFFFFFFC(const layout::hkPtrAndInt_hkSlot* fields) {
+// src: PDB 1.10.155 name hkPtrAndInt::getPtr; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint64_t hkPtrAndInt_hkSlot_unsigned_int_getPtr(const layout::hkPtrAndInt_hkSlot* fields) {
     return static_cast<uint64_t>(fields->m_ptrAndInt) & 0xfffffffffffffffc;
 }
 

@@ -4615,7 +4615,7 @@ OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destinatio
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;
@@ -4632,7 +4632,7 @@ OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destin
         }
         *destination = next;
         if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->OnLastReference();
+            ptmp->DeleteThis();
         }
     }
     return destination;

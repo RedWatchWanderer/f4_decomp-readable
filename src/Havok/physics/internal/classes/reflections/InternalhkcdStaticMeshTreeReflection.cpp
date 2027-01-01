@@ -1341,18 +1341,20 @@ void cleanupLoadedObjecthkcdStaticMeshTreeBasePrimitiveDataRunBasehknpCompressed
 }
 
 // @f4 0x141e122f0  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:139
+// src: PDB 1.10.155 name finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun.
 void hkcdStaticMeshTreeBase_ctor(void* object);
 
-void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hkn(void* object)
+void finishLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun(void* object)
 {
     if (object != 0)
         hkcdStaticMeshTreeBase_ctor(object);
 }
 
 // @f4 0x141e12310  Havok/physics/internal/classes/reflections/InternalhkcdStaticMeshTreeReflection.cpp:145
+// src: PDB 1.10.155 name cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun.
 void hkcdStaticMeshTree_dtor();
 
-void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hk(void)
+void cleanupLoadedObjecthkcdStaticMeshTreehkcdStaticMeshTreeCommonConfigunsignedintunsignedlonglong1121hknpCompressedMeshShapeTreeDataRun(void)
 {
     hkcdStaticMeshTree_dtor();
     return;

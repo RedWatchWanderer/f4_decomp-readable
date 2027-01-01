@@ -951,10 +951,10 @@ extern "C" void BSTEventSource_HUDPerkVaultBoyData_Notify(void* source, const vo
 
 struct BSFixedString {
     // src: PC_PDB_2019 0x140ae2b70
-    static void ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm);
+    static void ShowPerkVaultBoyOnHUD(const BSFixedString& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm);
 };
 
-void BSFixedString::ShowPerkVaultBoyOnHUD(const BGSSoundDescriptorForm& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm)
+void BSFixedString::ShowPerkVaultBoyOnHUD(const BSFixedString& arPerkVaultBoySwfName, const BGSSoundDescriptorForm* apSoundForm)
 {
     HUDPerkVaultBoyData perkVBData;
     BSFixedString_ctor(&perkVBData.SwfName);

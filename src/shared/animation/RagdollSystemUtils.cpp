@@ -586,7 +586,7 @@ public:
     virtual void Unk0F();
     virtual void Unk10();
     virtual void Unk11();
-    virtual void Offer(OfferedValue* value);  // slot 0x12
+    virtual void RagdollInstanceCreatedImpl(OfferedValue* value);  // slot 0x12
 };
 
 // src: reasoned name. A visitor that offers its value to each object and remembers that it did.
@@ -602,7 +602,7 @@ uint32_t OfferVisitor::RagdollSystemUtils_RagdollInstanceCreated_operator_call(O
 {
     OfferTarget* object = aspGraph;
     if (object) {
-        object->Offer(pWorld);
+        object->RagdollInstanceCreatedImpl(pWorld);
         bSuccess = true;
     }
     return BSContainer::Continue;

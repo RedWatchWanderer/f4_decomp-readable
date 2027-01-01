@@ -70,7 +70,7 @@ struct Target {
 // First word of the singleton is a dispatch table; slot 12 releases a target.
 struct DispatchTable {
     void* reserved[12];
-    void (*release)(void* self, Target* target);
+    void (*Free)(void* self, Target* target);
 };
 
 struct GlobalObject {
@@ -84,7 +84,7 @@ Target* Scaleform_Render_ShapeDataFloatMP_scalar_deleting_dtor(Target* self, int
     Scaleform_Render_ShapeMeshProvider_dtor(self);
     if (flags & 1) {
         GlobalObject* manager = Scaleform_Memory_pGlobalHeap;
-        manager->table->release(manager, self);
+        manager->table->Free(manager, self);
     }
     return self;
 }

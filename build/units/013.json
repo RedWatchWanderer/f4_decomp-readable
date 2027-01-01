@@ -2800,7 +2800,7 @@
 "functions":[
 {
 "address":"0x141486a00",
-"symbol":"?use_wrap@@YAXPEAU?$_Wrap_alloc@V?$allocator@VPathArgument@Json@@@std@@@std@@PEAVPathArgument@Json@@AEBV34@@Z",
+"symbol":"?std_Wrap_alloc_allocator_PathArgument_construct_PathArgument@@YAXPEAU?$_Wrap_alloc@V?$allocator@VPathArgument@Json@@@std@@@std@@PEAVPathArgument@Json@@AEBV34@@Z",
 "size":100
 }
 ],

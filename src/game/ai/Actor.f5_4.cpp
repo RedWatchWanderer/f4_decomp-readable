@@ -489,7 +489,7 @@ public:
     virtual ~MovementControllerNPC();
     virtual void MovementControllerNPCSlot001();
     virtual void MovementControllerNPCSlot002();
-    virtual IMovementQueryState* QueryMovementInterface(const MovementInterfaceName& arName);
+    virtual IMovementQueryState* GetInterface(const MovementInterfaceName& arName);
 };
 
 template<> class BSTSmartPointer<MovementControllerNPC, BSTSmartPointerIntrusiveRefCount>
@@ -1073,7 +1073,7 @@ MOVE_RESULTS NavMeshMovement::Move(Actor& arActor, const NiPoint3& arPos, const 
                 }
                 else if (bcollisionDisabled)
                 {
-                    IMovementQueryState* pState = arActor.spMovementController->QueryMovementInterface(IMovementQueryPathFollowing_TypeString);
+                    IMovementQueryState* pState = arActor.spMovementController->GetInterface(IMovementQueryPathFollowing_TypeString);
                     NiPoint3A pathLocation;
                     if (pState && pState->GetCurrentLocation(0.0f, pathLocation))
                         fheightNavMesh = pathLocation.z;

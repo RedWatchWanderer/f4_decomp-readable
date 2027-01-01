@@ -689,13 +689,13 @@ struct Object;
 struct Operations
 {
     void* preceding[27];
-    void (*invoke)(Object*);
+    void (*GetKnown)(Object*);
 };
 struct Object { Operations* operations; };
 
 void GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows(void*, void*, Object* apSelf)
 {
-    apSelf->operations->invoke(apSelf);
+    apSelf->operations->GetKnown(apSelf);
 }
 }   // namespace ns_GameScript_BindTESFormToScript_mem_Form_PlayerKnows_Form_PlayerKnows
 

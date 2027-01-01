@@ -4305,7 +4305,7 @@ public:
     public:
         virtual void Unknown0() = 0;
         virtual char GetFrequencyShift() const = 0;
-        virtual unsigned char GetFrequencyBase() const = 0;
+        virtual unsigned char GetFrequencyVariance() const = 0;
         virtual unsigned char GetPriority() const = 0;
         virtual unsigned short GetStaticAttenuation() const = 0;
         virtual unsigned char GetStaticAttenuationVariancedB() const = 0;
@@ -4362,7 +4362,7 @@ void ApplyResolutionToGameSound(
     apSound->pCategory = arResolution.pCategory;
 
     if (arResolution.pPlayback) {
-        apSound->ucFreqBase = arResolution.pPlayback->GetFrequencyBase();
+        apSound->ucFreqBase = arResolution.pPlayback->GetFrequencyVariance();
         signed char variance = arResolution.pPlayback->GetFrequencyShift();
         apSound->SetFrequency((float)variance * 0.01f + 1.0f);
 

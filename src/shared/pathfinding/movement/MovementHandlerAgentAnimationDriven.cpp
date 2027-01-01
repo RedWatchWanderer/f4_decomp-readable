@@ -582,7 +582,7 @@ void BSTScatterTableBase_KillTable_MovementAgent(BSTScatterTableBase* self, void
 namespace ns_BSPathingStreamRead_Read_NiPoint3 {
 struct VTable {
     void* pTraits;
-    void (*func08)(void* self, void* out);
+    void (*DoRead)(void* self, void* out);
 };
 
 struct BSPathingStreamRead {
@@ -591,9 +591,9 @@ struct BSPathingStreamRead {
 
 extern "C" bool BSPathingStreamRead_Read_NiPoint3(BSPathingStreamRead* self, uint8_t* arRetVal)
 {
-    self->vtable->func08(self, arRetVal);
-    self->vtable->func08(self, arRetVal + 4);
-    self->vtable->func08(self, arRetVal + 8);
+    self->vtable->DoRead(self, arRetVal);
+    self->vtable->DoRead(self, arRetVal + 4);
+    self->vtable->DoRead(self, arRetVal + 8);
     return true;
 }
 }   // namespace ns_BSPathingStreamRead_Read_NiPoint3
@@ -719,6 +719,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive
 
 // @f4 0x140281850  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outIndex, void* key, unsigned int flags);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_MovementHandlerAgentAnimationDrive(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -731,8 +732,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_MovementAgent_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
 

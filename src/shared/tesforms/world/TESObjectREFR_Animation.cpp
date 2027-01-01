@@ -320,7 +320,7 @@ struct SubObject;
 struct SubObjectVtable
 {
     void* m_pUnused[0x10 / 8];
-    void (*m_pRelease)(SubObject* aSelf);
+    void (*EventSuccessfullyProcessed)(SubObject* aSelf);
 };
 
 // The sub-object the call is made on.  src: reasoned name
@@ -339,7 +339,7 @@ struct SubHolder
 // Releases the sub-object.  src: reasoned name
 int TESObjectREFR_ProcessEvent_BSActiveGraphIfInactiveEvent(SubHolder* self)
 {
-    self->m_sub.m_pVtable->m_pRelease(&self->m_sub);
+    self->m_sub.m_pVtable->EventSuccessfullyProcessed(&self->m_sub);
     return Continue;
 }
 

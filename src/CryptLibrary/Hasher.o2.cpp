@@ -49,12 +49,13 @@ bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
 }   // namespace ns_CryptLibrary_Hasher_256_ConvertBytesToHexString
 
 // @f4 0x1425e72e0
+// src: PDB 1.10.155 name CryptLibrary::Hasher::ConvertBytesToHexString.
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
 extern "C" void CryptLibrary_CryptLogger_Log(const char* message, ...);
 
 // src: REASONED converts a 20-byte digest to uppercase hexadecimal
-bool FormatDigestHex(const unsigned char* digest, char* text, size_t capacity)
+bool CryptLibrary_Hasher_ConvertBytesToHexString(const unsigned char* digest, char* text, size_t capacity)
 {
     const size_t digestSize = 20;
     if (capacity < 2 * digestSize + 1) {

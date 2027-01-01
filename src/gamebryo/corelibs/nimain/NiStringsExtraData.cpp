@@ -204,6 +204,7 @@ void NiStringsExtraData_RegisterStreamables(void)
 }
 
 // @f4 0x141bd4dd0  gamebryo/corelibs/nimain/NiStringsExtraData.cpp:188
+// src: PDB 1.10.155 name NiStringsExtraData::SaveBinary.
 struct SaveStream {
     virtual void Unk00();
     virtual void Unk08();
@@ -230,11 +231,11 @@ struct ObjectList {
     uint32_t count;
     void** objects;
 
-    void Save(SaveContext* kStream);
+    void SaveBinary(SaveContext* kStream);
 };
 
-// src: reasoned name (writes the base data, the object count, then each object)
-void ObjectList::Save(SaveContext* context)
+// description (ours): (writes the base data, the object count, then each object)
+void ObjectList::SaveBinary(SaveContext* context)
 {
     NiExtraData_SaveBinary(this, context);
     SaveStream* stream = context->m_pkOstr;

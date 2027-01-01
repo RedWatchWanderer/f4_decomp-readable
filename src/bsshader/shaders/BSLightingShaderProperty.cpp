@@ -462,7 +462,7 @@ struct Cls {
 
 struct Vtbl {
     uint8_t unk00[0x38];
-    void* (__fastcall* fn38)(void* self, void* arg);
+    void* (__fastcall* RegisterFixedString)(void* self, void* arg);
 };
 
 struct Vtbl2 {
@@ -484,7 +484,7 @@ extern "C" bool BSLightingShaderProperty_RegisterStreamables(Cls* self, void* ar
         }
     }
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(arg);
-    vtbl->fn38(arg, &self->rootName);
+    vtbl->RegisterFixedString(arg, &self->rootName);
     return true;
 }
 

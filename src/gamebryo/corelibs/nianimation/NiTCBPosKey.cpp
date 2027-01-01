@@ -9,6 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiTCBPosKey.h"
 #include "types/NiPosKey.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c52d50  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 
@@ -116,25 +117,6 @@ void Obj::NiTCBPosKey_LoadBinary(NiStream* stream) {
 
 // @f4 0x141c53090  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:293
 namespace ns_NiTCBPosKey_SaveToStream {
-class NiBinaryStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(void* destination, uint32_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream {
     uint8_t unk00[0x3a0];
     NiBinaryStream* m_pkOstr;

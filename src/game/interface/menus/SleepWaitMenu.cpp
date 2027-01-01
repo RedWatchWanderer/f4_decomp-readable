@@ -80,10 +80,11 @@ void HoursPassed_RegisterSink(Object* apSink)
 }   // namespace ns_HoursPassed_RegisterSink
 
 // @f4 0x1412b0b70  game/interface/menus/SleepWaitMenu.cpp:62
+// src: PDB 1.10.155 name HoursPassed::UnregisterSink.
 extern void* HoursPassed_QEventSource();
 extern void BSTEventSource_HoursPassed_Event_UnregisterSink(void* manager, void* object);
-// src: reasoned name; forwards an object to a lazily initialized singleton manager.
-void DispatchObjectToSingletonManager(void* apSink)
+// description (ours): forwards an object to a lazily initialized singleton manager.
+void HoursPassed_UnregisterSink(void* apSink)
 {
     BSTEventSource_HoursPassed_Event_UnregisterSink(HoursPassed_QEventSource(), apSink);
 }
@@ -202,6 +203,7 @@ void SleepWaitMenu::Call(const Params& params)
 }   // namespace ns_SleepWaitMenu_Call
 
 // @f4 0x1412b1650  game/interface/menus/SleepWaitMenu.cpp:339
+// src: PDB 1.10.155 name SleepWaitMenu::ProcessEvent.
 struct Record
 {
     unsigned __int64 field00, field08, field10, field18;
@@ -211,7 +213,7 @@ struct Record
 };
 
 // src: reasoned - copies a byte into the record and returns zero.
-int CopyRecordByte(Record* record, const unsigned char* arEvent)
+int SleepWaitMenu_ProcessEvent(Record* record, const unsigned char* arEvent)
 {
     record->value = *arEvent;
     return Continue;

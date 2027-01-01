@@ -527,7 +527,7 @@ public:
     virtual bool WriteFloat(float) = 0;
     virtual bool WriteUnsigned64(uint64_t) = 0;
     virtual bool WriteSigned64(int64_t) = 0;
-    virtual bool WriteUnsigned32(unsigned int) = 0;
+    virtual bool DoWrite(unsigned int) = 0;
     virtual bool WriteSigned32(int) = 0;
     virtual bool WriteUnsigned16(unsigned short) = 0;
     virtual bool WriteSigned16(short) = 0;
@@ -677,14 +677,14 @@ void BSPathingRequest::Write(BSPathingStreamWrite& arStream) const
     ActorAttributes.Write(arStream);
     if (spDefaultParameters) {
         const unsigned int type = spDefaultParameters->GetType();
-        arStream.WriteUnsigned32(type);
+        arStream.DoWrite(type);
         spDefaultParameters->Write(arStream);
     } else {
-        arStream.WriteUnsigned32(0);
+        arStream.DoWrite(0);
     }
     ActorAvoidanceParameters.Write(arStream);
     const unsigned int inumOptionalStarts = OptionalStartArray.size;
-    arStream.WriteUnsigned32(inumOptionalStarts);
+    arStream.DoWrite(inumOptionalStarts);
     for (unsigned int index = 0; index < inumOptionalStarts; ++index)
         OptionalStartArray[index].Write(arStream);
     arStream.WriteBool(bShouldMotionCorrectStartIdle);
@@ -703,7 +703,7 @@ public:
     virtual void ReadU16(unsigned short& value) = 0;
     virtual void ReadU32(unsigned int& value) = 0;
     virtual void ReadI64(long long& value) = 0;
-    virtual void ReadU32At4(uint32_t& value) = 0;
+    virtual void DoRead(uint32_t& value) = 0;
     virtual void ReadF32(float& value) = 0;
     virtual void ReadF64(double& value) = 0;
     virtual void ReadText() = 0;
@@ -786,7 +786,7 @@ void BSPathingRequest_Read(BSPathingRequest* pThis, BSPathingStreamRead& arStrea
     MovementActorAvoidanceParameters_Read(pThis->ActorAvoidanceParameters, arStream);
 
     uint32_t inumOptionalStarts = 0;
-    arStream.ReadU32At4(inumOptionalStarts);
+    arStream.DoRead(inumOptionalStarts);
     for (uint32_t i = 0; i < inumOptionalStarts; ++i)
     {
         BSTArray_BSPathingStart_BSTArrayHeapAllocator_Add_BSPathingRequest_2(pThis->OptionalStartArray);
@@ -919,15 +919,25 @@ typedef void (*StoredCallback1)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t
 typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 void BSPathingLocation_PrintDebugText(uint64_t, uint64_t, uint64_t);
 
+struct IDebugText {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void PrintLine(uint64_t, uint64_t, uint64_t, uint64_t);
+};
+
 void BSPathingRequest_PrintDebugText(int64_t self,int64_t *apDebugText)
 
 {
   uint8_t buffer [272];
 
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x10),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback1*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Origin: %s"), (uint64_t)(buffer));
   BSPathingLocation_PrintDebugText((uint64_t)(self + 0x58),(uint64_t)(buffer),(uint64_t)(0x104));
-  (*reinterpret_cast<const StoredCallback2*>((*apDebugText + 0x30)))((uint64_t)(apDebugText), (uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
+  reinterpret_cast<IDebugText*>(apDebugText)->PrintLine((uint64_t)(0), (uint64_t)(1), (uint64_t)("Destination: %s"), (uint64_t)(buffer));
   return;
 }
 

@@ -906,9 +906,9 @@ struct Movie
 struct DisplayVtable
 {
     void* slots[39];
-    void (__fastcall* setFov)(void* self, double fov);
+    void (__fastcall* SetFOV)(void* self, double fov);
     void* unused;
-    void (__fastcall* setFocalLength)(void* self, double length);
+    void (__fastcall* SetFocalLength)(void* self, double length);
 };
 
 struct DisplayObject
@@ -951,8 +951,8 @@ void PerspectiveProjection::fieldOfViewSet(const Value& result, double value)
     DisplayObject* dispObj = pDispObj;
     if (dispObj)
     {
-        dispObj->vtable->setFov(dispObj, fieldOfView);
-        pDispObj->vtable->setFocalLength(pDispObj, focalLength * 20.0);
+        dispObj->vtable->SetFOV(dispObj, fieldOfView);
+        pDispObj->vtable->SetFocalLength(pDispObj, focalLength * 20.0);
     }
 }
 

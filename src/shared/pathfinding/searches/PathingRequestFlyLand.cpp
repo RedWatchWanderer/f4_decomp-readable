@@ -715,14 +715,14 @@ struct BSPathingStreamRead {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_unsigned_short_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Read
@@ -736,14 +736,14 @@ struct BSPathingStreamWrite {
     virtual void s3();
     virtual void s4();
     virtual void s5();
-    virtual void s6();
+    virtual void DoWrite();
 };
 
 
 void BSPathingStream_Trait_unsigned_short_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->s6();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_short_Write

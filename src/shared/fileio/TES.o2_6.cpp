@@ -170,13 +170,14 @@ void TES_GetLandMaterialType(void)
 }
 
 // @f4 0x1400fa420  shared/fileio/TES.cpp:7356
+// src: PDB 1.10.155 name TES::GetLandFrictionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
 extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
 
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
+// description (ours): reads the available provider or returns the shared default value.
+float TES_GetLandFrictionValue(ValueProviderOwner* owner)
 {
     ValueProvider* ptex = TES_GetLandTexture(owner);
     if (ptex)
@@ -185,13 +186,14 @@ float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
 }
 
 // @f4 0x1400fa450  shared/fileio/TES.cpp:7370
+// src: PDB 1.10.155 name TES::GetLandRestitutionValue.
 struct ValueProvider;
 struct ValueProviderOwner;
 extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
 extern float TESLandTexture_GetHavokRestitutionValue(ValueProvider* provider);
 
-// src: reasoned name; reads the available provider or returns the shared default value.
-float QuerySecondaryValueOrDefault(ValueProviderOwner* owner)
+// description (ours): reads the available provider or returns the shared default value.
+float TES_GetLandRestitutionValue(ValueProviderOwner* owner)
 {
     ValueProvider* ptex = TES_GetLandTexture(owner);
     if (ptex)
@@ -346,13 +348,13 @@ void* TES_GetMaterial(void* a)
 }
 
 // @f4 0x1400faa70  shared/fileio/TES.cpp:2234
+// src: PDB 1.10.155 name TES::PreCloneMove.
 extern "C" {
 int32_t Actor_GetDesiredProcessLevel(void* object);
 void Actor_ChangeProcessLevel_bool(void* object, void** result, uint32_t first, uint32_t second);
 }
 
-// src: reasoned name
-void ProcessType41ObjectWithLowCount(void*, TESObjectREFR* object)
+void TES_PreCloneMove(void*, TESObjectREFR* object)
 {
     if (object) {
         uint8_t* typedObject = object->cFormType == 0x41 ? reinterpret_cast<uint8_t*>(object) : 0;

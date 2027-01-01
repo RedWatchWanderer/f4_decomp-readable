@@ -1580,6 +1580,7 @@ void CompactingStore::Store::RemoveFreeBlock(BlockHeader* apFreeBlock, unsigned 
 }   // namespace ns_CompactingStore_Store_RemoveFreeBlock
 
 // @f4 0x141b18410  bscore/CompactingStore.cpp:467
+// src: PDB 1.10.155 name CompactingStore::Store::InsertFreeBlock.
 struct FreeNode {
     void* uiSize;
     FreeNode* pLeft; // here a list link: prev
@@ -1594,7 +1595,7 @@ struct FreeBins {
     unsigned int uiNumFreeBlocks;
 };
 
-void __fastcall LocalFn(FreeBins* self, FreeNode* node, unsigned long long size) {
+void __fastcall CompactingStore_Store_InsertFreeBlock(FreeBins* self, FreeNode* node, unsigned long long size) {
     unsigned long long idx = (size + 7) >> 3;
     unsigned int b = (unsigned int)idx - 1;
     FreeNode** plist = (b < 0x42) ? &self->pSmallFreeA[b] : &self->pCurrentFree;

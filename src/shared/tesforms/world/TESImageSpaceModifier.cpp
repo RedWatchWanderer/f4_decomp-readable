@@ -348,9 +348,9 @@ void TESImageSpaceModifier_SetupDefaultInterpolators(ObjectSlots* object)
 }
 
 // @f4 0x14039b5b0  shared/tesforms/world/TESImageSpaceModifier.cpp:762
-// src: reasoned — invokes the virtual initialization hook and marks the object
+// src: PDB 1.10.155 name TESImageSpaceModifier::MakeDefaultGetHit; description (ours): — invokes the virtual initialization hook and marks the object
 // ready.
-void InitializeAndMarkObjectReady(void *object) {
+void TESImageSpaceModifier_MakeDefaultGetHit(void *object) {
   typedef void (*Initialize)(void *);
   Initialize *methods = *static_cast<Initialize **>(object);
   methods[7](object);
@@ -543,7 +543,7 @@ namespace ns_NiPointer_NiColorInterpolator_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -564,7 +564,7 @@ NiPointer_NiColorInterpolator* NiPointer_NiColorInterpolator_operator_assign(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -580,7 +580,7 @@ namespace ns_NiPointer_NiFloatInterpolator_operator_assign {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -601,7 +601,7 @@ NiPointer_NiFloatInterpolator* NiPointer_NiFloatInterpolator_operator_assign(NiP
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -934,11 +934,12 @@ uint64_t TESImageSpaceModifier_GetFormEditorID(TargetStruct* self) {
 }
 
 // @f4 0x14039c250  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESImageSpaceModifier factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESImageSpaceModifierFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESImageSpaceModifier_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x5d);
 }

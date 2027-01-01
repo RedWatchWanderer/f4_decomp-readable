@@ -495,25 +495,6 @@ namespace ns_NiAdditionalGeometryData_NiAGDDataBlock_LoadBinary {
 // into, so it frees it when the data are replaced.
 
 
-// The stream's underlying byte source. Read fills the buffer and returns how many
-// bytes it took; written counts the bytes consumed so far.
-class NiBinaryStream {
-public:
-    virtual void slot0();
-    virtual void slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual size_t DoRead(void*, size_t);
-    size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     char pad0[0x398];
@@ -759,13 +740,14 @@ void NiAdditionalGeometryData::NiAGDDataBlock::SaveBinary(NiStream& kStream,
 #pragma pop_macro("MAX_STREAM_COMP_ARRAY_SIZE")
 
 // @f4 0x141bda090  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:554
+// src: PDB 1.10.155 name NiAdditionalGeometryData::NiAGDDataBlock::IsEqual.
 struct SizedData {
   uint32_t m_uiDataBlockSize;
   const void *m_pucDataBlock;
 };
 
-// src: reasoned name: compares byte buffers with 32-bit lengths.
-bool EqualSizedData(const SizedData *left, const SizedData *pkOther) {
+// description (ours): compares byte buffers with 32-bit lengths.
+bool NiAdditionalGeometryData_NiAGDDataBlock_IsEqual(const SizedData *left, const SizedData *pkOther) {
   if (left->m_uiDataBlockSize != pkOther->m_uiDataBlockSize) {
     return false;
   }
@@ -851,23 +833,6 @@ void NiBinaryStreamSave_NiTFlags(NiBinaryStream* os, const void* pValue, unsigne
 
 // @f4 0x141bda170  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];

@@ -62,7 +62,7 @@ BGSLOSData::~BGSLOSData()
 }   // namespace ns_BGSLOSData_dtor
 
 // @f4 0x1407fd660  shared/los/BGSLOSData.cpp:117
-bool IsBitSet(const unsigned char* data, unsigned int bit);
+bool BGSLOSUtilities_TestBit(const unsigned char* data, unsigned int bit);
 
 static unsigned int CountZeros(unsigned int word)
 {
@@ -83,7 +83,7 @@ bool BGSLOSData::CheckLOS(unsigned int auiOffset, unsigned short ausIndex) const
     uifactors[1] = *pdata >> 4;
     const unsigned char* bits = pdata + 1;
 
-    bool bzero = IsBitSet(bits, 0);
+    bool bzero = BGSLOSUtilities_TestBit(bits, 0);
     unsigned int uicurrentLength = 0;
     do
     {

@@ -1188,7 +1188,7 @@ public:
     virtual void ReservedSlot9() = 0;
     virtual void ReservedSlot10() = 0;
     virtual void ReservedSlot11() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t Free(uint64_t) = 0;
 };
 
 extern uint64_t Scaleform_Memory_pGlobalHeap;
@@ -1205,7 +1205,7 @@ uint64_t Scaleform_Render_ImageData_dtor(layout::Render_ImageData* self)
         return callResult1;
     }
     const uint64_t value4 = Scaleform_Memory_pGlobalHeap;
-    return reinterpret_cast<MemoryHeap*>(value4)->Invoke(reinterpret_cast<uint64_t>(value2));
+    return reinterpret_cast<MemoryHeap*>(value4)->Free(reinterpret_cast<uint64_t>(value2));
 }
 }   // namespace ns_Scaleform_Render_ImageData_dtor
 

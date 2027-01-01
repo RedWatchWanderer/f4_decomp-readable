@@ -79,6 +79,7 @@ DarknessEffect* DarknessEffect::DarknessEffect_ctor()
 }   // namespace ns_DarknessEffect_ctor
 
 // @f4 0x140c5a090  game/magic/DarknessEffect.cpp:86
+// src: PDB 1.10.155 name DarknessEffect::Instantiate.
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
     extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -100,8 +101,7 @@ struct Obj {
 };
 
 // Allocates and constructs an active effect instance under guarded TLS state.
-// src: reasoned name
-void* CreateEffect(void* a, void* b, void* c) {
+void* DarknessEffect_Instantiate(void* a, void* b, void* c) {
     Tls guard(0x5c);
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -125,7 +125,7 @@ struct MovieProperty;
 
 struct MovieDispatch {
     void* movieMethods[140];
-    MovieTarget* (*getTarget)(Movie*);
+    MovieTarget* (*Get3D)(Movie*);
 };
 
 struct PropertyProvider;
@@ -161,14 +161,14 @@ void DarknessEffect_Finish(Menu* menu)
     ValueModifierEffect_Finish(menu);
     if (menu->pTarget) {
         Movie* movie = MagicTarget_GetTargetAsActor(menu->pTarget);
-        if (movie && movie->dispatch->getTarget(movie)) {
+        if (movie && movie->dispatch->Get3D(movie)) {
             const float percent = movie->properties.dispatch->readNumber(&movie->properties, menu->pWhichActorValue);
             float fnewDarkness = 1.0f - percent * 0.01f;
             if (!(fnewDarkness >= 0.0f))
                 fnewDarkness = 0.0f;
             else if (fnewDarkness > 1.0f)
                 fnewDarkness = 1.0f;
-            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->getTarget(movie), fnewDarkness);
+            BSShaderManager_RecursiveSetForcedDarkness(movie->dispatch->Get3D(movie), fnewDarkness);
         }
     }
 }

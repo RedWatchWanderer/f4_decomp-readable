@@ -1611,13 +1611,13 @@ bool BSPathingLocation::BSPathingLocation_IsTraversable(uint8_t aActorTraversalF
 namespace ns_BSPathingLocation_Read {
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& value);
     virtual bool ReadDouble(double& value);
     virtual bool ReadInt64(__int64& value);
     virtual bool ReadUInt(unsigned int& value);
     virtual bool ReadInt(int& value);
-    virtual bool ReadUShort(unsigned short& value);
+    virtual bool DoRead(unsigned short& value);
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
@@ -1726,7 +1726,7 @@ void BSPathingLocation::Read(BSPathingStreamRead& aStream)
         pNavMesh = BSTSingletonExplicit_BSNavmeshInfoMap_QinstancePtr_pInstanceS->GetNavMeshInfo(formID);
     else
         pNavMesh = 0;
-    aStream.ReadUShort(usTriangle);
+    aStream.DoRead(usTriangle);
     aStream.ReadByte(uiFlags);
     aStream.ReadByte(uiClientData);
 
@@ -2110,6 +2110,7 @@ void* CreateByName(const BSFixedString& name)
 }
 
 // @f4 0x14248bd70  bscore/BSTScatterTable.h:301
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetAt.
 struct HashSetEntry {
     uint32_t Key;
     uint64_t Value;
@@ -2123,8 +2124,8 @@ struct HashSetHeader {
     HashSetEntry* pTerminator;
 };
 
-// src: reasoned name (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
-HashSetEntry* FindHashEntry(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
+// description (ours): (BSTScatterTable-style lookup of a 32-bit key in its hash bucket chain)
+HashSetEntry* BSTScatterTableKernel_unsigned_int_IBSTCreator_ptr_BSPathingCell_GetAt(HashSetHeader* table, HashSetEntry* entries, uint32_t hash, const uint32_t* key)
 {
     HashSetEntry* presult = 0;
     if (entries) {

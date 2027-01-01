@@ -851,13 +851,13 @@ struct Owner {
     char member[8];
 };
 
-int CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation();
+int CombatPathingRequestGeneric_GetClassType();
 bool CombatPathingRequestBuilder_BuildPath(void* member, const CountedPointer& pointer, BSTSmartPointer_BSPathingSolution& shared);
 
 bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation(Owner* owner, const CountedPointer& aspRequest, BSTSmartPointer_BSPathingSolution& aspRetSolution)
 {
     bool bret;
-    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType_CombatPathingGoalPolicyFindTargetLocation()) {
+    if (aspRequest.object && aspRequest.object->GetType() == CombatPathingRequestGeneric_GetClassType()) {
         CountedPointer local(aspRequest);
         bret = CombatPathingRequestBuilder_BuildPath(owner->member, CountedPointer(local), aspRetSolution);
     } else {
@@ -1137,7 +1137,7 @@ struct Source;
 struct SourceVtable
 {
     void* reserved[13];
-    void (*fetch)(Source* source, RefPtr* result);
+    void (*DoReadPathingRequest)(Source* source, RefPtr* result);
 };
 
 struct Source
@@ -1161,7 +1161,7 @@ void CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindTargetLocation(RefPtr
 {
     PathingStreamLoadGame stream;
     RefPtr fetched;
-    stream.source.vtable->fetch(&stream.source, &fetched);
+    stream.source.vtable->DoReadPathingRequest(&stream.source, &fetched);
     *destination = fetched;
 }
 }   // namespace ns_CombatPathRequest_LoadGame_CombatPathingGoalPolicyFindTargetLocation
@@ -1227,7 +1227,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1408,7 +1408,7 @@ template <> inline BSTSmartPointer<BSPathingSolution>::~BSTSmartPointer() throw(
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1590,7 +1590,7 @@ public:
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();
@@ -1763,7 +1763,7 @@ template <> inline BSTSmartPointer<BSPathingSolution>::~BSTSmartPointer() throw(
 
 class BSPathingStreamRead {
 public:
-  virtual ~BSPathingStreamRead();
+  virtual void Unk00();
   virtual void Slot1();
   virtual void Slot2();
   virtual void Slot3();

@@ -1916,12 +1916,12 @@ struct Actor
 struct ObjVtbl
 {
     char pad000[0x3e0];
-    Actor* (*m_pfn3e0)(Actor* aSelf, int aFlags);
+    Actor* (*GetMagicCaster)(Actor* aSelf, int aFlags);
 };
 
 bool LeftHandSpellCastHandler_executeHandler(void* self, Actor* arActor)
 {
-    Actor* r = arActor->m_pVtbl->m_pfn3e0(arActor, 0);
+    Actor* r = arActor->m_pVtbl->GetMagicCaster(arActor, 0);
     if (r != NULL && r->m_u30 == 1)
     {
         MagicCaster_StartCharge(r);
@@ -2374,14 +2374,14 @@ struct PlayerCamera {
 struct CameraStartEvent;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 extern const unsigned int* Actor_GetActorHandle(const CameraStartEvent*, unsigned int*);
-extern void UpdateManagedByteProperty(void*, unsigned char);
+extern void PlayerCamera_SetCameraOverride(void*, unsigned char);
 
 bool CameraOverrideStartHandler_executeHandler(void*, const CameraStartEvent* arActor, void*)
 {
     PlayerCamera* state = BSTSingletonSDMBase_pinstanceS_PlayerCamera;
     unsigned int id;
     if (*Actor_GetActorHandle(arActor, &id) == state->hCameraTarget)
-        UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
+        PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 1);
 
     return true;
 }
@@ -7202,7 +7202,7 @@ struct Actor
 struct VTable
 {
     char pad000[0x900];
-    void (*m_pVf900)(void* aObj, bool aFlag);   // 0x900
+    void (*SetSneaking)(void* aObj, bool aFlag);   // 0x900
 };
 
 // The comparison source.  src: reasoned name
@@ -7217,9 +7217,9 @@ bool SneakStateChangeHandler_executeHandler(SneakStateChangeHandler* self, Actor
 {
     void* p = *BSAnimationGraphEventUtils_QStateEnterPayload(self);
     if (arPayload->pData == p)
-        ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, true);
+        ((VTable*)arActor.m_pVtable)->SetSneaking(&arActor, true);
     else if (arPayload->pData == *BSAnimationGraphEventUtils_QStateExitPayload(p))
-        ((VTable*)arActor.m_pVtable)->m_pVf900(&arActor, false);
+        ((VTable*)arActor.m_pVtable)->SetSneaking(&arActor, false);
 
     return true;
 }
@@ -10387,7 +10387,7 @@ struct Resource;
 struct VTable
 {
     int8_t unk00[0x460];
-    void* (*unk460)(void* self);
+    void* (*Get3D)(void* self);
 };
 
 struct Worker2
@@ -10471,7 +10471,7 @@ int BSTArray_EquippedItem::BSTArray_EquippedItem_BSTArrayHeapAllocator_ForEach_l
         Worker2* worker = holder->arActor;
         uint64_t* state = &worker->unkD0;
         Resource* target = secondary ? secondary->target : it->Item_pObject->fallback;
-        void* res = worker->vtable->unk460(worker);
+        void* res = worker->vtable->Get3D(worker);
         BGSAudio_PlayOneShot_BGSSoundDescriptorForm(target, 0, state, res);
     }
     return BSContainer::Continue;
@@ -11270,6 +11270,7 @@ bool ScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedStri
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers
 
 // @f4 0x140f725e0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(unsigned int* outSlot, void*, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_IBSTCreator_AnimationEventHandlers(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -11282,8 +11283,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_BSFixedString_IBSTCreator_ptr_IHandlerFunctor_Actor_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, BSFixedString* item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;

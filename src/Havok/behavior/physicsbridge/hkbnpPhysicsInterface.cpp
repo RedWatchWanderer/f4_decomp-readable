@@ -4632,13 +4632,13 @@ struct ResourceVTable {
     void* unk00;
     void* unk08;
     void* unk10;
-    void (*unk18)(hkObjectResource* resource);
+    void (*deleteThisReferencedObject)(hkObjectResource* resource);
     void* unk20;
     void* unk28;
     void* unk30;
     void* unk38;
     void* unk40;
-    LocalFrame* (*unk48)(hkObjectResource* resource, const char* name, void* context);
+    LocalFrame* (*stealContentsPointer)(hkObjectResource* resource, const char* name, void* context);
 };
 
 struct RefCount {
@@ -4658,7 +4658,7 @@ struct GlobalVTable {
     void* unk08;
     void* unk10;
     void* unk18;
-    void* (*unk20)(GlobalObject* global);
+    void* (*getTypeInfoRegistry)(GlobalObject* global);
 };
 
 struct GlobalObject {
@@ -4683,10 +4683,10 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
     hkObjectResource* resource = hkSerializeUtil_loadOnHeap_hkStreamReader(reader, errorOut, options);
     if (resource != 0) {
         GlobalObject* global = hkSingleton_hkBuiltinTypeRegistry_s_instance;
-        void* context = global->vtable->unk20(global);
+        void* context = global->vtable->getTypeInfoRegistry(global);
         ResourceVTable* vtable = resource->vtable;
         char const* name = hkClass_getName(&hkLocalFrame_staticClass());
-        object = vtable->unk48(resource, name, context);
+        object = vtable->stealContentsPointer(resource, name, context);
 
         if (resource->refCount.flags != 0) {
             uint32_t oldCount;
@@ -4697,7 +4697,7 @@ LocalFrame* hkSerializeUtil_loadObject_hkLocalFrame(StreamReader* reader, ErrorD
             } while (_InterlockedCompareExchange((long*)&resource->refCount, (long)newCount, (long)oldCount) != (long)oldCount);
 
             if ((uint16_t)newCount == 0)
-                resource->vtable->unk18(resource);
+                resource->vtable->deleteThisReferencedObject(resource);
         }
     }
     return object;
@@ -5961,7 +5961,7 @@ void hkbnpRefCountedId_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9bd0  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:29
@@ -5977,7 +5977,7 @@ void hkbnpRefCountedId_hknpBodyId_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpRefCountedId_hknpBodyId_operator_delete
 
@@ -5994,7 +5994,7 @@ void hknpGroupCollisionFilterBase_operator_delete(GameObject* p, uint64_t nbytes
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpGroupCollisionFilterBase_operator_delete
 
@@ -6029,7 +6029,7 @@ void hkbPhysicsInterface_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9d00  Havok/behavior/physicsbridge/hkbnpPhysicsInterface.h:54
@@ -6045,7 +6045,7 @@ void hkbnpPhysicsInterface_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hkbnpPhysicsInterface_operator_delete
 
@@ -6062,7 +6062,7 @@ void hknpCharacterProxyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterProxyCinfo_operator_delete
 
@@ -6079,7 +6079,7 @@ void hknpCharacterRigidBodyCinfo_operator_delete(GameObject* p, uint64_t nbytes)
         nbytes = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(p, (unsigned int)nbytes);
+    handler->blockFree(p, (unsigned int)nbytes);
 }
 }   // namespace ns_hknpCharacterRigidBodyCinfo_operator_delete
 
@@ -6095,7 +6095,7 @@ void hknpGroupCollisionFilter_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1418d9e40  Havok/common/base/types/hkrefptr.inl:109

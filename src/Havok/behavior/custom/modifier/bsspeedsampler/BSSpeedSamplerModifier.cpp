@@ -293,7 +293,7 @@ class hkMemoryAllocator
 public:
     virtual ~hkMemoryAllocator();
     virtual void* BlockAlloc(int32_t bytes);
-    virtual void BlockFree(void* block, int32_t bytes);
+    virtual void blockFree(void* block, int32_t bytes);
 };
 
 struct StackAllocator
@@ -323,7 +323,7 @@ void BSSpeedSamplerModifier_operator_delete(AllocatedBlock* p, size_t nbytes)
     if (size != 0xffffu)
         nbytes = size;
     MemoryRouter* router = static_cast<MemoryRouter*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    return router->heap->BlockFree(p, static_cast<int32_t>(nbytes));
+    return router->heap->blockFree(p, static_cast<int32_t>(nbytes));
 }
 }   // namespace ns_BSSpeedSamplerModifier_operator_delete
 

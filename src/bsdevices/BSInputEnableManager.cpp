@@ -1292,7 +1292,7 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t Read(uint32_t, uint64_t) = 0;
 };
 class DispatchInterface_3d {
 public:
@@ -1300,18 +1300,18 @@ public:
     virtual void ReservedSlot1() = 0;
     virtual void ReservedSlot2() = 0;
     virtual void ReservedSlot3() = 0;
-    virtual uint64_t Invoke(uint32_t, uint64_t) = 0;
+    virtual uint64_t Read(uint32_t, uint64_t) = 0;
 };
 
 uint8_t BSInputEnableManager_EnableLayer_Load(uint64_t self, uint64_t akLoadBuffer)
 {
     uint32_t outputValue1;
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(akLoadBuffer)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_20*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
     if (!(static_cast<uint32_t>(callResult1) != 0)) {
         const uint32_t value3 = outputValue1;
         *reinterpret_cast<uint32_t*>(self) = value3;
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(akLoadBuffer);
-        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(akLoadBuffer)->Invoke(4, reinterpret_cast<uintptr_t>(&outputValue1));
+        const uint64_t callResult2 = reinterpret_cast<DispatchInterface_3d*>(akLoadBuffer)->Read(4, reinterpret_cast<uintptr_t>(&outputValue1));
         if (!(static_cast<uint32_t>(callResult2) != 0)) {
             const uint32_t value7 = outputValue1;
             *reinterpret_cast<uint32_t*>(self + 0x4) = value7;

@@ -650,7 +650,7 @@ struct ImageSpaceEffect;
 struct PassObjectVtbl
 {
 	char unk00[0x38];
-	void (*Apply)(ImageSpaceEffect* self, uint32_t mode);
+	void (*UpdateComputeShaderParam)(ImageSpaceEffect* self, uint32_t mode);
 };
 
 struct ImageSpaceEffect
@@ -669,9 +669,9 @@ struct RenderOwner;
 struct RenderOwnerVtbl
 {
 	char unk00[0x68];
-	void (*SetDefaultPass)(RenderOwner* self, bool useDefault);
-	void (*Begin)(RenderOwner* self);
-	void (*End)(RenderOwner* self);
+	void (*SetupComputeShaderResources)(RenderOwner* self, bool useDefault);
+	void (*PreRender)(RenderOwner* self);
+	void (*PostRender)(RenderOwner* self);
 };
 
 struct RenderOwner
@@ -726,17 +726,17 @@ void BSImagespaceShader_Dispatch(BSImagespaceShader* self, RenderView* apParam, 
 	BSGraphics_RenderTargetManager_SetCurrentRenderTarget(&BSGraphics_gRenderTargetManager, 0, -1, BSGraphics::SRTM_NO_CLEAR);
 
 	RenderOwner* owner = (RenderOwner*)((char*)self - 0x118);
-	owner->vtbl->Begin(owner);
+	owner->vtbl->PreRender(owner);
 	ImageSpaceEffect* pparent = apEffectDesc ? apEffectDesc->pParentEffect : 0;
-	owner->vtbl->SetDefaultPass(owner, pparent == 0);
+	owner->vtbl->SetupComputeShaderResources(owner, pparent == 0);
 	if (!BSShader_pCurrentComputeShader)
 		return;
 	for (uint32_t i = 0; i < self->targetCount; ++i)
 		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, ImageSpaceTexture_GetRenderTarget(self->VertexShaderMap_pTable[i]));
 	if (pparent)
-		pparent->vtbl->Apply(pparent, aEffect);
+		pparent->vtbl->UpdateComputeShaderParam(pparent, aEffect);
 	BSGraphics_Renderer_RunComputeShader(&BSGraphics_gRenderer, BSShader_pCurrentComputeShader, pCurrentParam->width, pCurrentParam->height, 1);
-	owner->vtbl->End(owner);
+	owner->vtbl->PostRender(owner);
 	for (uint32_t i = 0; i < self->targetCount; ++i)
 		BSGraphics_RenderTargetManager_SetCSUnorderedAccessTarget(&BSGraphics_gRenderTargetManager, i, -1);
 	if (bclear || pCurrentParam->clearTarget != bclear)

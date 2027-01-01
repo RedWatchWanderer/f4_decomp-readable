@@ -108,7 +108,7 @@ bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data
 bool Scaleform_GFx_Value_ObjectInterface_RemoveElements(void* objInterface, void* data, uint32_t index, int32_t count);
 void Scaleform_RefCountImpl_AddRef(void* movie);
 void Scaleform_GFx_Movie_Release(void* movie);
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 struct ObjectInterface
 {
@@ -200,7 +200,7 @@ void PipboyLogMenu::PipboyLogMenu_UpdateData()
         if (movie)
             Scaleform_RefCountImpl_AddRef(movie);
         ObjectWithValue28* categories = BSTSingletonSDMBase_pinstanceS_PipboyDataManager->categories;
-        for (uint32_t i = 0; i < ReadValue28(categories); ++i) {
+        for (uint32_t i = 0; i < PipboyArray_GetSize(categories); ++i) {
             Value sfStatTypeObj;
             Scaleform_GFx_Movie_CreateObject(movie, &sfStatTypeObj, 0, 0, 0);
             Value sfStatArray;
@@ -209,7 +209,7 @@ void PipboyLogMenu::PipboyLogMenu_UpdateData()
             ObjectWithValue28* statList = (ObjectWithValue28*)category->Find(PipboyLogData_StatArrayKeySC);
             sfStatTypeObj.SetMember("text", TextRef_BSFixedStringCS_ctor_3(FindMember<TextCopy_BSFixedStringCS_ctor_2>(category, PipboyLogData_StatTypeNameKeySC)->GetValue()).c_str());
             sfStatTypeObj.SetMember("statArray", sfStatArray);
-            for (uint32_t j = 0; j < ReadValue28(statList); ++j) {
+            for (uint32_t j = 0; j < PipboyArray_GetSize(statList); ++j) {
                 PipboyObject* stat = statList->Elements_pBuffer[j];
                 uint32_t value = FindMember<uint32_t>(stat, PipboyLogData_StatValueKeySC)->value;
                 bool show = FindMember<bool>(stat, PipboyLogData_StatShowIfZeroKeySC)->value;

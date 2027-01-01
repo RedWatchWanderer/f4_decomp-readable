@@ -240,26 +240,6 @@ bool BSValueNode_RegisterStreamables()
 
 // @f4 0x141cae1e0  bsmain/BSValueNode.cpp:152
 namespace ns_BSValueNode_SaveBinary {
-class NiBinaryStream
-{
-public:
-    virtual void v0();
-    virtual void v1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual size_t DoWrite(const void* data, uint32_t size);
-
-    size_t m_uiAbsoluteCurrentPos;                // 0x08
-    size_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
     char pad000[0x3a0];
@@ -503,6 +483,7 @@ BSValueNode* BSValueNode_ctor_NiNode(BSValueNode* pNode, ValueObject* apNode)
 }   // namespace ns_BSValueNode_ctor_NiNode
 
 // @f4 0x141cae440  bsmain/BSValueNode.cpp:250
+// src: PDB 1.10.155 name BSValueNode::ParseNameForValue.
 // src: modding community (BSFixedString: one pooled string)
 struct ValueNodeName {
     const char* pData;
@@ -580,7 +561,7 @@ inline bool IsValueCharacter(char c)
 
 // src: modding community (BSValueNode: its value comes from the number at the end of its name) and RTTI (slot 67).
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
-bool ParseValue(ValueNodeView* node)
+bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
     bool found = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
@@ -971,23 +952,6 @@ void NiBinaryStreamSave_NiTFlags_unsigned_char_BSValueNode(NiBinaryStream* os, c
 
 // @f4 0x141cae980  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_NiTFlags_unsigned_char_BSValueNode {
-// A byte stream.  src: reasoned name
-struct NiBinaryStream {
-    virtual void Unknown00();
-    virtual void Unknown01();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual uint64_t DoRead(void* buffer, uint32_t size) = 0;  // vtable +0x28
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Read(void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 // The reader's stream sits at +0x398.  src: reasoned name
 struct NiStream {
     char unknown000[0x398];
@@ -1142,8 +1106,8 @@ const NiRTTI* BSValueNode::GetRTTI() const
 }   // namespace ns_BSValueNode_GetRTTI
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetByteBitAt140Mask1(uint8_t* fields, bool abBillboard) {
+// src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
+void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
     if (abBillboard) {
         fields[320] |= 0x1;
     } else {

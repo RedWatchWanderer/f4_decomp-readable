@@ -17,6 +17,7 @@ float TESRegionNoiseFunction::CosineInterpolate(float afVal1, float afVal2, floa
 }
 
 // @f4 0x1402937a0  shared/regions/TESRegionNoiseFunction.cpp:52
+// src: PDB 1.10.155 name TESRegionNoiseFunction::GetValue.
 struct HomogeneousPoint {
   float x;
   float y;
@@ -26,7 +27,7 @@ extern void TESRegionNoiseFunction_GetValue_float(void *owner, float x, float y,
                           bool second);
 // src: reasoned — normalizes a homogeneous point before forwarding its planar
 // coordinates.
-void ForwardNormalizedPoint(void *owner, const HomogeneousPoint *arCheck,
+void TESRegionNoiseFunction_GetValue(void *owner, const HomogeneousPoint *arCheck,
                             bool abInterp, bool abSmooth) {
   if (arCheck->z != 0.0f) {
     float inverse = 1.0f / arCheck->z;

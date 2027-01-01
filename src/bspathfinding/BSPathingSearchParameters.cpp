@@ -32,13 +32,18 @@ InitRecord* BSPathingSearchParameters_ctor(InitRecord* record) {
 
 // @f4 0x142562460  bspathfinding/BSPathingSearchParameters.cpp:45
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void DoWrite(float);
+};
+
 extern "C" void BSPathingSearchParameters_Write(const BSPathingSearchParameters* self, void* arStream)
 {
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, float);
-    reinterpret_cast<Fn8>(vtable[1])(arStream, self->fPreferredCostFactor);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->fPreferredCostFactor);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtable[1])(arStream, self->fTangentSmoothingFactor);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(self->fTangentSmoothingFactor);
     vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn30)(void*, uint16_t);
     reinterpret_cast<Fn30>(vtable[6])(arStream, self->uiRetryCount);
@@ -62,14 +67,19 @@ struct BSPathingSearchParameters {
     uint16_t uiFlags;
 };
 
+struct BSPathingStreamRead {
+    virtual void Unk00();
+    virtual void DoRead(void*);
+};
+
 extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, void* arStream)
 {
     void** vtable = *reinterpret_cast<void***>(arStream);
     typedef void (*Fn8)(void*, void*);
     typedef void (*Fn30)(void*, void*);
-    reinterpret_cast<Fn8>(vtable[1])(arStream, self);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn8>(vtable[1])(arStream, &self->unk04);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->unk04);
     vtable = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk08);
     vtable = *reinterpret_cast<void***>(arStream);

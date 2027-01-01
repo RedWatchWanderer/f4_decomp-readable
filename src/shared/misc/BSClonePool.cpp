@@ -2068,7 +2068,7 @@ bool BSTScatterTableBase_RemoveImpl_BSClonePools(HashTable* table, const uint64_
 struct Element
 {
     virtual void unknown000();
-    virtual void unknown008();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2086,7 +2086,7 @@ void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_RemoveLast(Container* c
     if (element != NULL)
     {
         if (_InterlockedDecrement(&element->m_uiRefCount) == 0)
-            element->unknown008();
+            element->DeleteThis();
     }
     --container->iSize;
 }

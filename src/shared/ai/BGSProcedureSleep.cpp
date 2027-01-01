@@ -1282,7 +1282,7 @@ namespace ns_BGSProcedureSitSleepExecState_RecycleChildren {
 struct BGSProcedureActivateExecState;
 struct KeyOwnerVtbl {
     char pad00[0x28];
-    void* (*getKey)(BGSProcedureActivateExecState* self);   // +0x28
+    void* (*QType)(BGSProcedureActivateExecState* self);   // +0x28
 };
 struct BGSProcedureActivateExecState {
     KeyOwnerVtbl* vtbl;   // +0x00
@@ -1292,7 +1292,7 @@ struct BGSProcedureActivateExecState {
 struct Entry;
 struct EntryVtbl {
     char pad00[0x10];
-    void (*finish)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
+    void (*Destroy)(Entry* self, BGSProcedureActivateExecState* owner);   // +0x10
 };
 struct Entry {
     EntryVtbl* vtbl;   // +0x00
@@ -1319,10 +1319,10 @@ void BGSProcedureSitSleepExecState_RecycleChildren(BGSProcedureSitSleepExecState
     self->bSleep = 1;
 
     if (owner) {
-        void* key = owner->vtbl->getKey(owner);
+        void* key = owner->vtbl->QType(owner);
         Entry* entry = BSTFactoryManager_GetFactory_IProcedureTreeExecState(BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), key);
         if (entry)
-            entry->vtbl->finish(entry, owner);
+            entry->vtbl->Destroy(entry, owner);
     }
 
     self->pActivateExecState = NULL;

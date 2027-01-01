@@ -4919,7 +4919,7 @@ extern "C" void* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
 
 struct Vtbl {
     uint8_t unk00[0x168];
-    void* (__fastcall* fn168)(void* self, uint8_t flag);
+    void* (__fastcall* SetAppCulled)(void* self, uint8_t flag);
 };
 
 struct NiAVObject {
@@ -4932,7 +4932,7 @@ extern "C" void PlayerCharacter_Setup3rdPerson3D(PlayerCharacter* a, NiAVObject*
         return;
     }
     if (abCull3rdPerson3D) {
-        ap3rdPerson3D->vtable->fn168(ap3rdPerson3D, 1);
+        ap3rdPerson3D->vtable->SetAppCulled(ap3rdPerson3D, 1);
     }
     PlayerCamera_Init3rdPersonCamera3D(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ap3rdPerson3D);
 }
@@ -5343,7 +5343,7 @@ public:
 	void QueueNodeDetach(NiAVObject* __restrict apNode);
 };
 
-void UpdateManagedByteProperty(void* apOwner, unsigned char aucValue);
+void PlayerCamera_SetCameraOverride(void* apOwner, unsigned char aucValue);
 void ShadowSceneNode_RemoveObject(void* apScene, NiAVObject* apObject, bool abFirst, bool abSecond);
 
 extern Main* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
@@ -5578,7 +5578,7 @@ void PlayerCharacter::Set3D(NiAVObject* apObject, bool abQueue3DTasks)
 	{
 		BSTSingletonSDMBase_pinstanceS_PlayerCamera->Clear1stPersonCamera3D();
 		if (!(static_cast<uint8_t>(pSaveLoadGame->uiFlags >> 1) & 1))
-			UpdateManagedByteProperty(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
+			PlayerCamera_SetCameraOverride(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0);
 
 		if (sp1stPerson3D)
 		{
@@ -7281,7 +7281,7 @@ namespace ns_PlayerCharacter_GetLevelProgressPct {
 // second entry.  src: reasoned name
 struct ProviderVtbl {
     char pad00[0x08];
-    float (__fastcall* get)(void* self, void* argument);  // +0x08
+    float (__fastcall* GetActorValue)(void* self, void* argument);  // +0x08
 };
 
 struct Provider {
@@ -7317,7 +7317,7 @@ extern "C" float PlayerCharacter_GetLevelProgressPct(PlayerCharacter* self, floa
         if (!(afProgress >= 0.0f)) {
             ActorValue* manager = BSTSingletonImplicit_ActorValue_QInstance();
             Provider* provider = &self->provider;
-            afProgress = provider->vtbl->get(provider, manager->pEXPERIENCE);
+            afProgress = provider->vtbl->GetActorValue(provider, manager->pEXPERIENCE);
 
             int current = Actor_GetLevel(self);
             afProgress = afProgress - GamePlayFormulas_GetRequiredExperiencePoints(current);
@@ -7391,7 +7391,7 @@ struct PlayerCharacter
 
 extern uint32_t BGSIncreaseLevelEvent_uiIndex;
 Object* BSTSingletonImplicit_ActorValue_QInstance();
-void TESActorBaseData_SetLevel(uint8_t*, uint16_t);  // SetFormComponentWord7 (src: f4decomp symbol map)
+void TESActorBaseData_SetLevel(uint8_t*, uint16_t);
 Object* BSTSingletonImplicit_BGSStoryEventManager_QInstance();
 void BGSIncreaseLevelEvent_ctor(uint8_t*, uint32_t);  // BGSIncreaseLevelEvent::BGSIncreaseLevelEvent (src: PDB 1.10.155)
 uint32_t BGSStoryEventManager_AddEvent(Object*, uint32_t, uint8_t*);  // BGSStoryEventManager::AddEvent (src: PDB 1.10.155)
@@ -9973,11 +9973,11 @@ static __forceinline void UpdateRoot(NiAVObject *root, NiCamera *camera) {
 class PlayerCharacter;
 struct PlayerMethods {
   void *beforeUpdate[108];
-  void (*updateAnimation)(PlayerCharacter *, float);
+  void (*UpdateRefLight)(PlayerCharacter *, float);
   void *referenceMethods[30];
   NiAVObject *(*Get3D)(PlayerCharacter *, bool);
   void *actorMethods[158];
-  void (*updateRoot)(PlayerCharacter *);
+  void (*UpdateActor3DPosition)(PlayerCharacter *);
 };
 // The movement query returns a full integer at slot 36.
 struct StateMethods {
@@ -10002,7 +10002,7 @@ void PlayerCharacter::UpdateScenegraph() {
   const StateMethods *movement = *reinterpret_cast<const StateMethods *const *>(&state);
   if (movement->GetSitSleepState(state) == 0 && !Actor_ShouldBeRagdolled(this))
     FootIKUtils::ApplyFootIKErrorFeedback(*this);
-  methods()->updateRoot(this);
+  methods()->UpdateActor3DPosition(this);
   NiAVObject *root = methods()->Get3D(this, false);
   if (root) {
     NiPoint3 rootOffset;
@@ -10035,7 +10035,7 @@ void PlayerCharacter::UpdateScenegraph() {
   root = methods()->Get3D(this, true);
   if (root)
     UpdateRoot(root, DrawWorld_Q1stPersonCamera());
-  methods()->updateAnimation(this, appTimer_fDelta);
+  methods()->UpdateRefLight(this, appTimer_fDelta);
   if (root) {
     NiAVObject *child = 0;
     NiNode *node = root->IsNode();
@@ -13939,8 +13939,8 @@ Actor * PlayerCharacter::GetBumpedActor()
 }   // namespace ns_PlayerCharacter_GetBumpedActor
 
 // @f4 0x140eb2010  game/ai/PlayerCharacter.cpp:3866
-// src: REASONED sets the field to the observed constant.
-void SetDwordAtBA4To3F000000(uint32_t* fields) {
+// src: PDB 1.10.155 name PlayerCharacter::StartPivotToFaceCamera; description (ours): sets the field to the observed constant.
+void PlayerCharacter_StartPivotToFaceCamera(uint32_t* fields) {
     fields[745] = 0x3f000000;
 }
 
@@ -15635,7 +15635,7 @@ class PlayerCharacter;
 
 struct PlayerCharacterVTable {
     unsigned char reserved[0x760];
-    void (*HandleNote)(PlayerCharacter* apSelf, TESForm* apNote, int aiValue, bool abFlag);
+    void (*PickUpObject)(PlayerCharacter* apSelf, TESForm* apNote, int aiValue, bool abFlag);
 };
 
 class PlayerCharacter {
@@ -15656,7 +15656,7 @@ void PlayerCharacter::AddNote(TESForm* apNote) {
         break;
     case 0x40: {
         PlayerCharacterVTable* vtable = *(PlayerCharacterVTable**)this;
-        vtable->HandleNote(this, apNote, 1, true);
+        vtable->PickUpObject(this, apNote, 1, true);
         break;
     }
     }
@@ -16058,7 +16058,7 @@ struct PlayerCharacter;
 struct PlayerVtbl
 {
     void* slots0[214];
-    void (*unk6b0)(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
+    void (*SetCrimeGoldValue)(PlayerCharacter* self, TESFaction* apFaction, bool abViolent, unsigned int auiValue);
     void* slots215[93];
     int (*unk9a0)(PlayerCharacter* self, TESFaction* apFaction);
     int (*unk9a8)(PlayerCharacter* self, TESFaction* apFaction);
@@ -16078,7 +16078,7 @@ unsigned int PlayerCharacter_ModCrimeGoldValue(PlayerCharacter* self, TESFaction
         int itempvalue = (abViolent ? self->vtbl->unk9a0(self, apFaction)
                               : self->vtbl->unk9a8(self, apFaction)) + aiValue;
         uiNewValue = itempvalue > 0 ? itempvalue : 0;
-        self->vtbl->unk6b0(self, apFaction, abViolent, uiNewValue);
+        self->vtbl->SetCrimeGoldValue(self, apFaction, abViolent, uiNewValue);
     }
     return uiNewValue;
 }
@@ -18962,7 +18962,7 @@ extern "C" uint32_t iCrimeMaxNumberofDaysinJail_uValue_str;
 
 struct VTable {
     uint64_t unk_field_1[217];
-    uint32_t (*func_6c8)(void*);
+    uint32_t (*GetCrimeGoldValue)(void*);
 };
 
 struct PlayerCharacter {
@@ -18972,7 +18972,7 @@ struct PlayerCharacter {
 extern "C" uint32_t PlayerCharacter_CalculateDaysInJail(PlayerCharacter* self)
 {
     uint32_t divisor = iCrimeDaysInPrisonMod_uValue_str;
-    uint32_t result = self->vtable->func_6c8(self);
+    uint32_t result = self->vtable->GetCrimeGoldValue(self);
     uint32_t limit = iCrimeMaxNumberofDaysinJail_uValue_str;
     int ijailsentence = result / divisor;
     if (ijailsentence > (int32_t)limit) {
@@ -19394,7 +19394,7 @@ struct ObjectReferenceVtbl
     void* slots000[0xfe];
     bool (*IsFocusable)(Actor* self);     // 7f0
     void* slot7f8;
-    void (*OnFocusGained)(Actor* self);   // 800
+    void (*StopCombat)(Actor* self);   // 800
 };
 
 struct Actor
@@ -19505,7 +19505,7 @@ void PlayerCharacter::PlayerCharacter_SetActorDoingPlayerCommand(Actor* referenc
         }
         if (reference)
         {
-            reference->vtbl->OnFocusGained(reference);
+            reference->vtbl->StopCombat(reference);
             Actor_DropDogItems(reference);
             reference->pCurrentProcess->AIProcess_CalculateIgnoreCombatState(reference, reference->pCurrentProcess->CurrentPackage_pPackage);
             uint32_t handle;
@@ -19547,6 +19547,11 @@ struct PlayerCharacter {
     uint32_t eCurrentCommand;
 };
 
+struct NiRefObject {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, TESObjectREFR* apTarget)
 {
     self->pCommandTarget = apTarget;
@@ -19559,8 +19564,7 @@ extern "C" void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* self, T
             long old = _InterlockedExchangeAdd(&rc->refCount, -1);
             long val = old - 1;
             if ((val & 0x3ff) == 0) {
-                void** vtbl = *reinterpret_cast<void***>(rc);
-                reinterpret_cast<void(*)(void*)>(vtbl[1])(rc);
+                reinterpret_cast<NiRefObject*>(rc)->DeleteThis();
             }
             ptr = result;
         }

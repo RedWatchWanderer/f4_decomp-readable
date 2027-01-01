@@ -1582,7 +1582,7 @@ class StepVtable
 {
 public:
     void* m_apSlots[0xc6];                    // 0x000..0x62f
-    void (*m_pfnDispatch)(StepBase* pSelf);   // 0x630
+    void (*Initialize)(StepBase* pSelf);   // 0x630
 };
 
 class StepBase
@@ -1610,7 +1610,7 @@ void Explosion_InitLoadGame(StepBase* pSelf)
             return;
     }
 
-    pSelf->m_pVtable->m_pfnDispatch(pSelf);
+    pSelf->m_pVtable->Initialize(pSelf);
 }
 
 // @f4 0x140facd70  game/ai/combat/Explosion.cpp:2386
@@ -5137,9 +5137,9 @@ struct Context;
 
 struct NodeVtable {
     void* slots_00_1f[4];
-    NiAVObject* (*getOwner)(NiAVObject* self);
+    NiAVObject* (*IsNode)(NiAVObject* self);
     void* slots_28_c7[20];
-    void* (*queryChild)(NiAVObject* self);
+    void* (*IsbhkNPCollisionObject)(NiAVObject* self);
 };
 
 struct NiAVObject {
@@ -5161,13 +5161,13 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_306420c5(NiAVObject* apAVObject
     int econtrol = 0;
     if (apAVObject) {
         NiAVObject* child = apAVObject->m_spCollisionObject;
-        if (child && child->vtable->queryChild(child)) {
+        if (child && child->vtable->IsbhkNPCollisionObject(child)) {
             econtrol = Explosion_lambda_306420c5_operator_call(visitor, child);
         }
         if (econtrol == 2) {
             econtrol = 0;
         } else {
-            NiAVObject* owner = apAVObject->vtable->getOwner(apAVObject);
+            NiAVObject* owner = apAVObject->vtable->IsNode(apAVObject);
             if (owner) {
                 unsigned int icount = owner->itemCount;
                 for (; i < icount && econtrol != 1; ++i) {

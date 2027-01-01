@@ -2619,7 +2619,7 @@ struct AllocVTable {
     void* (*BlockAlloc)(void*, int);                // +0x08
     void (*BlockFree)(void*, void*, int);           // +0x10
     void* (*BufAlloc)(void*, int);                  // +0x18
-    void (*BufFree)(void*, void*, int);             // +0x20
+    void (*bufFree)(void*, void*, int);             // +0x20
 };
 
 struct AllocObject {
@@ -2639,7 +2639,7 @@ void hkArray_hkSurfaceConstraintInfo_hkContainerHeapAllocator_dtor(hkArray_hkSur
     int32_t cap = self->m_capacityAndFlags;
     self->m_size = 0;
     if (cap >= 0) {
-        hkContainerHeapAllocator_s_alloc.vtable->BufFree(&hkContainerHeapAllocator_s_alloc, self->m_data, (cap & 0x3fffffff) * 64);
+        hkContainerHeapAllocator_s_alloc.vtable->bufFree(&hkContainerHeapAllocator_s_alloc, self->m_data, (cap & 0x3fffffff) * 64);
     }
     self->m_data = nullptr;
     self->m_capacityAndFlags = 0x80000000;

@@ -156,23 +156,6 @@ namespace ns_NiPSysGravityModifier_LoadBinary {
 // modifier data, the gravity object link, axis, decay, strength, force type,
 // turbulence (10.0.1.14 and up) and the world-aligned flag.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void v02();
-	virtual void v03();
-	virtual void v04();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -577,6 +560,7 @@ void NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType(NiBinaryStream* is, 
 }   // namespace ns_NiBinaryStreamLoadEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c60380  gamebryo/corelibs/nisystem/nibinaryloadsave.h:130
+// src: PDB 1.10.155 name NiBinaryStreamSaveEnum.
 struct PositionTrackingStream {
     typedef size_t (*Transfer)(PositionTrackingStream*, void*, size_t);
 
@@ -584,8 +568,8 @@ struct PositionTrackingStream {
     size_t m_uiAbsoluteCurrentPos;
 };
 
-// src: reasoned name from transferring four bytes and advancing by the actual transfer count.
-void TransferStreamWord(PositionTrackingStream* os, void* value)
+// description (ours): from transferring four bytes and advancing by the actual transfer count.
+void NiBinaryStreamSaveEnum_ForceType(PositionTrackingStream* os, void* value)
 {
     reinterpret_cast<NiBinaryStream*>(os)->Write(value, 4);
 }
@@ -620,7 +604,7 @@ struct NiStream
 void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 4);
+    uint64_t value = vo->DoWrite(context, 4);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType

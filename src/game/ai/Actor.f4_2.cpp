@@ -1575,7 +1575,7 @@ protected:
 private:
     struct VTable {
         void (*beforeApply[0x568 / sizeof(void*)])();
-        void (*ApplyMovementData)(Actor*, float, const NiPoint3A&, const NiPoint3&);
+        void (*ApplyMovementDelta)(Actor*, float, const NiPoint3A&, const NiPoint3&);
         void (*beforeModify[(0x928 - 0x570) / sizeof(void*)])();
         void (*ModifyMovementData)(Actor*, float, NiPoint3&, NiPoint3&);
     };
@@ -1681,7 +1681,7 @@ void Actor::UpdateMovement_Primary(float afTimeDelta)
     }
 
     if (!bgetTransformFromGraphC)
-        GetMovementVirtuals().ApplyMovementData(this, afTimeDelta, NiPoint3A(moveDelta), angleDelta);
+        GetMovementVirtuals().ApplyMovementDelta(this, afTimeDelta, NiPoint3A(moveDelta), angleDelta);
     else if (bknockDownDelta)
         StoreMovementDeltaDerivedInfoOnProcess(this, afTimeDelta, moveDelta, angleDelta);
 }
@@ -2446,7 +2446,7 @@ extern Actor* TESObjectREFR_pPlayerRefr;
 extern PlayerCharacter* pPlayer;
 extern BGSAction* ActionSwimStart_pForm;
 extern BGSAction* ActionSwimStop_pForm;
-void SetDwordAtBA4To3F000000(unsigned int* player);
+void PlayerCharacter_StartPivotToFaceCamera(unsigned int* player);
 
 // src: PC_PDB_2019 0x140db80d0
 bool Actor::SetSwimming(bool abTF)
@@ -2464,7 +2464,7 @@ bool Actor::SetSwimming(bool abTF)
         } else {
             action = ActionSwimStop_pForm;
             if (this == TESObjectREFR_pPlayerRefr && !UseScreenSpaceMovement())
-                SetDwordAtBA4To3F000000(reinterpret_cast<unsigned int*>(pPlayer));
+                PlayerCharacter_StartPivotToFaceCamera(reinterpret_cast<unsigned int*>(pPlayer));
         }
 
         TESActionData actionData(ActionInput::kTry, this, action, nullptr, ActionInput::Data());

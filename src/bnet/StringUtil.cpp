@@ -47,8 +47,8 @@ void bnet_impl_StringUtil_AsciiCaseCompare_uint64(void)
 // @f4 0x14259b6f0
 // Converts a narrowed string into the caller's buffer and returns the number of
 // wide characters written, not counting the terminator, or -1 on failure.
-// src: reasoned name
-size_t Convert(wchar_t* dst, size_t size, const char* src, size_t count)
+// src: PDB 1.10.155 name bnet::_impl::StringUtil::CharToWChar.
+size_t bnet_impl_StringUtil_CharToWChar(wchar_t* dst, size_t size, const char* src, size_t count)
 {
     size_t written = 0;
     if (mbsrtowcs_s(&written, dst, size, &src, count, NULL) != 0)
@@ -163,8 +163,8 @@ uint64_t bnet_impl_StringUtil_Count(const uint8_t* str, uint8_t ch)
 }
 
 // @f4 0x14259b860
-// src: reasoned - finds a signed-byte character in a null-terminated string.
-const char* FindSignedCharacter(const char* text, signed char character)
+// src: PDB 1.10.155 name bnet::_impl::StringUtil::FindChar; description (ours): finds a signed-byte character in a null-terminated string.
+const char* bnet_impl_StringUtil_FindChar(const char* text, signed char character)
 {
     return strchr(text, character);
 }
@@ -262,8 +262,8 @@ void bnet_impl_StringUtil_SafeCopy_wchar_t(const wchar_t* source, wchar_t* desti
 }
 
 // @f4 0x14259b980
-// src: reasoned - applies the C character lowercase conversion to a signed byte.
-int LowercaseSignedCharacter(signed char character)
+// src: PDB 1.10.155 name bnet::_impl::StringUtil::ToLower; description (ours): applies the C character lowercase conversion to a signed byte.
+int bnet_impl_StringUtil_ToLower(signed char character)
 {
     return tolower(character);
 }

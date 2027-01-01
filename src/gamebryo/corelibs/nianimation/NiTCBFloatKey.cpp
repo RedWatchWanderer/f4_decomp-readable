@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <new>
 #include "shared/NiAnimationKey.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c52200  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:23
 namespace ns_NiTCBFloatKey_RegisterLoader {
@@ -90,23 +91,6 @@ extern "C" void NiTCBFloatKey_RegisterSupportedFunctions(int row, int slot)
 // @f4 0x141c52490  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:216
 // LoadBinary-style loader: base class data, then three 4-byte values.
 
-struct NiBinaryStream
-{
-	virtual void v00();
-	virtual void v01();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual size_t DoRead(void* buffer, size_t bytes);
-	size_t m_uiAbsoluteCurrentPos;
-    size_t Read(void* apBuffer, size_t auiBytes)
-    {
-        const size_t uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 struct NiStream
 {
 	char pad000[0x200];
@@ -154,24 +138,6 @@ struct Record {
     uint32_t word10;
     uint32_t word14;
     uint32_t word18;
-};
-
-// A sink with a fixed vtable; slot 6 appends a block of bytes.
-struct NiBinaryStream {
-    virtual void unused0() {}
-    virtual void unused1() {}
-    virtual void unused2() {}
-    virtual void unused3() {}
-    virtual void unused4() {}
-    virtual void unused5() {}
-    virtual uint64_t DoWrite(const void* data, uint64_t size) { return size; }
-    uint64_t m_uiAbsoluteCurrentPos;
-    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
 };
 
 struct NiStream {

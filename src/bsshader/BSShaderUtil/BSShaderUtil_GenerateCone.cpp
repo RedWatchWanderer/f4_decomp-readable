@@ -113,7 +113,7 @@ extern BSEffectShaderProperty *BSEffectShaderProperty_ctor(void *);
 
 struct BSTriShapeMethods {
   void *inherited[42];
-  void (*attach)(BSTriShape *, NiProperty *);
+  void (*AttachProperty)(BSTriShape *, NiProperty *);
 };
 class BSGeometry {};
 class BSTriShape : public BSGeometry {
@@ -209,7 +209,7 @@ BSGeometry *BSShaderUtil::GenerateCone(float afRadiusNear, float afRadiusFar,
   alpha->SetAlphaBlending(true);
   alpha->SetSourceBlendMode(6);
   alpha->SetDestBlendMode(7);
-  ptrishape->methods->attach(ptrishape, alpha);
+  ptrishape->methods->AttachProperty(ptrishape, alpha);
 
   void *storage = MemoryManager::Instance().Allocate(0x88, 0, false);
   BSEffectShaderProperty *pshaderProp = storage ? BSEffectShaderProperty_ctor(storage) : 0;

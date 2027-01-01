@@ -630,6 +630,81 @@ struct Cls_sub {
     uint32_t unk180;
 };
 
+struct BSMultiStreamInstanceTriShape {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void RemoveGroup(uint32_t);
+};
+
 extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(BGSDistantTreeBlock* self)
 {
     uint32_t i = 0;
@@ -641,8 +716,7 @@ extern "C" void BGSDistantTreeBlock_UpdateShaderProperties(BGSDistantTreeBlock* 
         if (pgroup->bShaderPropertyUpToDate == 0) {
             Cls_sub* sub = static_cast<Cls_sub*>(pgroup->spGeometry);
             if (sub != nullptr && sub->unk180 > 0) {
-                void** vtbl = *reinterpret_cast<void***>(sub);
-                reinterpret_cast<void(*)(void*, uint32_t)>(vtbl[0x238 / 8])(sub, 0);
+                reinterpret_cast<BSMultiStreamInstanceTriShape*>(sub)->RemoveGroup(0);
                 BGSDistantTreeBlock_SetupInstanceVB(self, pgroup);
             }
         }
@@ -1293,7 +1367,7 @@ struct BSResource_REntryCache {
     uint32_t MaxActive;
     uint32_t Misses;
 
-    void LockRead(SpinWait& arWait)
+    void AcquireReadCtrl(SpinWait& arWait)
     {
         long iCurrent = Ctrl.value & 0x7fffffff;
         for (;;) {
@@ -1335,7 +1409,7 @@ DistantTreeEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BGSDist
     DistantTreeEntry* pEntry = 0;
     SpinWait kWait = { 0 };
     do {
-        LockRead(kWait);
+        AcquireReadCtrl(kWait);
         DistantTreeEntry** ppresult = BSResource_REntryCache_Search_BGSDistantTreeBlock(this, arID, &BSResource_REntryCache_deadbeef_BGSDistantTreeBlock);
         uint32_t uiTombstone = 0;
         if (ppresult) {
@@ -3660,7 +3734,7 @@ void TreeGroup::BGSDistantTreeBlock_TreeGroup_dtor() throw()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3681,7 +3755,7 @@ RefCell42a* NiPointer_BSMultiStreamInstanceTriShape_operator_assign(RefCell42a* 
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -4137,7 +4211,7 @@ extern "C" {
 struct Lock {
     VolInt lock;
 
-    __forceinline void LockRead() {
+    __forceinline void AcquireReadCtrl() {
         uint32_t spins = 0;
         int32_t cur = lock.v & 0x7FFFFFFF;
         long prev = Cas(&lock.v, cur + 1, cur);
@@ -4163,7 +4237,7 @@ struct Lock {
 };
 
 void Lock::WithReadLock(void* arg) {
-    LockRead();
+    AcquireReadCtrl();
     BSResource_REntryCache_AcquireIfExistImpl_BGSDistantTreeBlock(this, arg);
     _InterlockedDecrement(&lock.v);
 }
@@ -5571,6 +5645,7 @@ void BSResource_EntryDBBGSBttDB_DBTraitsSDMBase::KillSDM()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSBttDB
 
 // @f4 0x1407b5f30  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 struct RingQueueCursor {
     __declspec(align(128)) volatile long sequence;
 };
@@ -5583,8 +5658,8 @@ struct PointerRingQueue {
     RingQueueCursor writeCompleted;
 };
 
-// src: reasoned name from claiming a readable ring slot and advancing the completed reads.
-void* PopPointerRingQueue(PointerRingQueue* queue)
+// description (ours): from claiming a readable ring slot and advancing the completed reads.
+void* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(PointerRingQueue* queue)
 {
     const uint32_t slotMask = PointerRingQueue::capacity - 1;
     unsigned int i = queue->readClaimed.sequence;
@@ -6860,7 +6935,7 @@ extern StreamRequest BSResource_StreamerTraits_MaxKeyValue_BGSDistantTreeBlock;
 extern StreamRequest* BSTIntrusiveRBTree_Search_BGSDistantTreeBlock(StreamRequest*, const StreamRequestKey&);
 extern void BSTIntrusiveRBTree_Remove_BGSDistantTreeBlock(StreamRequest*);
 extern void BSTIntrusiveRBTree_Insert_BGSDistantTreeBlock(StreamRequest**, StreamRequest*, StreamRequest**);
-extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(IncomingQueue*);
+extern StreamRequest* BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(IncomingQueue*);
 extern void BSResource_Streamer_ReleaseRequestList_BGSDistantTreeBlock(Streamer*, StreamRequest**);
 
 struct Streamer {
@@ -6948,7 +7023,7 @@ void BSResource_Streamer_Reschedule_BGSDistantTreeBlock(Streamer* queue, unsigne
             queue->insert(node);
             node = next;
         }
-        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_Next_BGSDistantTreeBlock(&queue->Queue_Queued)) {
+        while (StreamRequest* entry = BSTLocklessQueue_PtrMultiProdCons_StreamRequest_2048_Next_3(&queue->Queue_Queued)) {
             _mm_mfence();
             if (entry->active()) {
                 unsigned priority = entry->priority();

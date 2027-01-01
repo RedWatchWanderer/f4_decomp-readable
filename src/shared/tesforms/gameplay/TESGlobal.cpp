@@ -580,11 +580,12 @@ const char* TESGlobal_GetFormEditorID(const TESGlobal* self) { return (unsigned 
 }   // namespace ns_TESGlobal_GetFormEditorID
 
 // @f4 0x1404df660  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: TESGlobal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetTESGlobalFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_TESGlobal_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0xb);
 }
@@ -620,11 +621,12 @@ struct ObjectWithPointer8 {
 void *ConcreteObjectFormFactory_TESGlobal_11_58_4_GetObjectName(ObjectWithPointer8 *object) { return object->pName; }
 
 // @f4 0x1404df6a0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESGlobal factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESGlobalFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESGlobal_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x3a);
 }

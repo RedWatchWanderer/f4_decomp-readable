@@ -619,7 +619,7 @@ public:
     virtual void ReservedSlot29() = 0;
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
-    virtual uint64_t Invoke(uint64_t) = 0;
+    virtual uint64_t ProcessClone(uint64_t) = 0;
 };
 
 void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
@@ -629,7 +629,7 @@ void NiPSysEmitterCtlr_ProcessClone(uint64_t self, uint64_t kCloning)
     if (value2 == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_24*>(value2)->Invoke(kCloning);
+    reinterpret_cast<DispatchInterface_24*>(value2)->ProcessClone(kCloning);
 }
 
 // @f4 0x141c5e270  gamebryo/corelibs/niparticle/NiPSysEmitterCtlr.cpp:55

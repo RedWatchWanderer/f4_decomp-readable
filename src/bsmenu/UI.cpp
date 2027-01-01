@@ -240,8 +240,8 @@ UI::~UI()
 }   // namespace ns_UI_dtor
 
 // @f4 0x142042030  bsmenu/UI.cpp:146
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1E4Positive(const uint32_t* fields) {
+// src: PDB 1.10.155 name UI::QItemMenuOpen; description (ours): compares the selected unsigned field with zero.
+bool UI_QItemMenuOpen(const uint32_t* fields) {
     return fields[121] > 0;
 }
 
@@ -466,8 +466,8 @@ extern "C" uint8_t UI_GetMenuOpen_BSTArray(UI* self, void* arMenusNamesA)
 }   // namespace ns_UI_GetMenuOpen_BSTArray
 
 // @f4 0x1420422c0  bsmenu/UI.cpp:1311
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1ECPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::UseFreezeFrameMenuBackground; description (ours): compares the selected unsigned field with zero.
+bool UI_UseFreezeFrameMenuBackground(const UI* fields) {
     return fields->uiFreezeFrameMenuBG > 0;
 }
 
@@ -567,8 +567,8 @@ bool UI::UI_GetSavingAllowed()
 }   // namespace ns_UI_GetSavingAllowed
 
 // @f4 0x142042320  bsmenu/UI.cpp:1216
-// src: REASONED compares the selected unsigned field with zero.
-bool IsDwordAt1FCPositive(const UI* fields) {
+// src: PDB 1.10.155 name UI::QUseLargeCacheRenderMode; description (ours): compares the selected unsigned field with zero.
+bool UI_QUseLargeCacheRenderMode(const UI* fields) {
     return fields->uiLargeCacheRenderModeCount > 0;
 }
 
@@ -1718,6 +1718,22 @@ struct UI {
     bool RemoveFromMenuStack(Scaleform_Ptr_IMenu* item);
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void OnRemovedFromMenuStack();
+};
+
 bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
 {
     void* found;
@@ -1729,7 +1745,7 @@ bool UI::RemoveFromMenuStack(Scaleform_Ptr_IMenu* item)
         BSTArray_Scaleform_Ptr_IMenu_BSTArrayHeapAllocator_Remove(arr, ((uint8_t*)found - *arr) >> 3, 1);
         MenuStackRWLock.UnlockWrite();
         ItemBase* b = item->pObject;
-        ((void(*)(ItemBase*))b->vtbl[12])(b);
+        reinterpret_cast<IMenu*>(b)->OnRemovedFromMenuStack();
         UI_OnMenuStackChanged(this);
     }
     if (item->pObject)
@@ -2329,12 +2345,22 @@ struct Cls {
     void* arCustomRenderName;
 };
 
+struct IMenu {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual bool PassesRenderConditionText(int, void*);
+};
+
 extern "C" int UI_lambda_cac9fe86_operator_call(Cls* self, void* arMenu)
 {
-    void** vtable = *reinterpret_cast<void***>(arMenu);
     void* r8 = self->arCustomRenderName;
     typedef bool (*Fn38)(void*, int, void*);
-    bool ok = reinterpret_cast<Fn38>(vtable[7])(arMenu, 3, r8);
+    bool ok = reinterpret_cast<IMenu*>(arMenu)->PassesRenderConditionText(3, r8);
     if (ok) {
         *self->bFoundAtLeastOneMovieToRender = 1;
         void** vt2 = *reinterpret_cast<void***>(arMenu);
@@ -3046,7 +3072,7 @@ public:
     virtual void MenuSlot4();
     virtual void MenuSlot5();
     virtual void Render();
-    virtual bool ShouldRender(int stage, const BSFixedString& name);
+    virtual bool PassesRenderConditionText(int stage, const BSFixedString& name);
     void DisplayMenu(bool);
 };
 
@@ -3097,7 +3123,7 @@ void UI_EnumerateMenuStack_lambda_ea11dcdf(UI* ui)
             BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
             atexit(atexit_BSFixedString_QEmptyString_empty);
         }
-        if (item->ShouldRender(5, BSFixedString_QEmptyString_empty)) {
+        if (item->PassesRenderConditionText(5, BSFixedString_QEmptyString_empty)) {
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->BeginScene();
             item->DisplayMenu(false);
             BSTSingletonSDMBase_pinstanceS_BSScaleformManager->renderer->EndScene();

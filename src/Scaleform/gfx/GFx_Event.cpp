@@ -1009,7 +1009,7 @@ public:
     virtual void unknown000() = 0;
     virtual void unknown008() = 0;
     virtual void unknown010() = 0;
-    virtual void unknown018() = 0;
+    virtual void Update() = 0;
 };
 
 class KeyboardState
@@ -1024,7 +1024,7 @@ void KeyboardState::UpdateListeners(const EventId& evt)
 {
     ListenerNode* node = pListener;
     if (node != NULL)
-        node->unknown018();
+        node->Update();
 }
 
 } }

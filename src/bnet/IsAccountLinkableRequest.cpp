@@ -85,6 +85,7 @@ IsAccountLinkableRequest::IsAccountLinkableRequest(const void* apContext, const 
 }
 
 // @f4 0x1426562e0
+// src: PDB 1.10.155 name bnet::IsAccountLinkableRequest::ApplyResponse.
 struct BNetResponseData;
 
 struct BNetResultPtr {
@@ -142,7 +143,7 @@ struct BNetHandler {
     uint8_t pad[0x22648 - 8];
     BNetResponseData* result;
 
-    BNetResultPtr HandleResponse(BNetHttpResponse* resp);
+    BNetResultPtr ApplyResponse(BNetHttpResponse* resp);
 };
 
 extern "C" {
@@ -161,8 +162,7 @@ inline BNetResultPtr::BNetResultPtr(const BNetResultPtr& other) {
 }
 
 // Parses a BNet JSON response payload, logs errors on failure, and stores the parsed object in the result holder.
-// src: reasoned name
-BNetResultPtr BNetHandler::HandleResponse(BNetHttpResponse* resp) {
+BNetResultPtr BNetHandler::ApplyResponse(BNetHttpResponse* resp) {
     bnet_HttpRequest_SetResponseInfo_bool(this, resp);
     uint32_t status = resp->statusCode;
     uint32_t sub = bnet_HttpResponse_GetCode(resp);

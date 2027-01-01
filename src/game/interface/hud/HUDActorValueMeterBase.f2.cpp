@@ -10,9 +10,9 @@ struct ActorValueOwner;
 struct ActorValueVTable
 {
     uint64_t slot00;
-    float (*getActorValue)(ActorValueOwner* self, ActorValueInfo const& info);
+    float (*GetActorValue)(ActorValueOwner* self, ActorValueInfo const& info);
     uint64_t slot10, slot18, slot20, slot28, slot30;
-    float (*getAdjustedMaximum)(ActorValueOwner* self, int type, ActorValueInfo const& info);
+    float (*GetModifier)(ActorValueOwner* self, int type, ActorValueInfo const& info);
 };
 
 struct ActorValueOwner
@@ -38,7 +38,7 @@ float CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInf
 // src: PC_PDB_2019 0x140a0da30
 float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInfo const& arInfo)
 {
-    float fCurrentValue = pPlayer->actorValues.vtable->getActorValue(
+    float fCurrentValue = pPlayer->actorValues.vtable->GetActorValue(
         &pPlayer->actorValues, arInfo);
     if (fCurrentValue > 0.0f)
     {
@@ -49,8 +49,8 @@ float HUDMenuUtils::CalculatePercentRelativeToAdjustedMaximumValue(ActorValueInf
     }
 
     ActorValueOwner* owner = &pPlayer->actorValues;
-    float maximum = owner->vtable->getActorValue(owner, arInfo);
-    float adjusted = owner->vtable->getAdjustedMaximum(owner, 2, arInfo);
+    float maximum = owner->vtable->GetActorValue(owner, arInfo);
+    float adjusted = owner->vtable->GetModifier(owner, 2, arInfo);
     float fAdjustedMaximumValue = maximum - adjusted;
 
     float result;

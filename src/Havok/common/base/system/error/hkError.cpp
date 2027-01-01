@@ -66,7 +66,7 @@ struct Vtbl {
     void* slot1;
     void* slot2;
     void* slot3;
-    void (*dispatch)(void* self, int, int, int64_t, void*, int);
+    void (*message)(void* self, int, int, int64_t, void*, int);
 };
 
 struct Obj {
@@ -78,7 +78,7 @@ extern Obj* hkSingleton_hkError_s_instance;
 void hkError_messageAssert(int id, int64_t description, void* file, int line) // src: hkError_messageAssert
 {
     Obj* obj = hkSingleton_hkError_s_instance;
-    obj->vtbl->dispatch(obj, 2, id, description, file, line);
+    obj->vtbl->message(obj, 2, id, description, file, line);
 }
 }   // namespace ns_hkError_messageAssert
 

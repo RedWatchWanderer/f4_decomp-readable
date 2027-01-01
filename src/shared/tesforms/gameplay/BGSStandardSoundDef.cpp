@@ -357,7 +357,7 @@ struct SoundArg {
 // The sound definition's virtual table; slot 1 starts the sound.  src: reasoned name
 struct SoundDefVTable {
     void* m_pad000;
-    bool (*m_pMethod1)(void* self, void* a2, float a3, void* a4);   // +0x08
+    bool (*DoResolve)(void* self, void* a2, float a3, void* a4);   // +0x08
 };
 
 // The sound definition.  src: RTTI (BGSStandardSoundDef)
@@ -371,7 +371,7 @@ bool BGSStandardSoundDef_DoMultiResolve(SoundDef* self, SoundArg* arg, void* apD
     BSTArray_BSISoundDescriptor_Resolution_BSScrapArrayAllocator_SetSize(arg, 1);
 
     void* field8 = arg->pBuffer;
-    return self->m_pVTable->m_pMethod1(self, field8, 0.0f, apData);
+    return self->m_pVTable->DoResolve(self, field8, 0.0f, apData);
 }
 
 // @f4 0x1404c2440  shared/tesforms/gameplay/BGSStandardSoundDef.cpp:300
@@ -900,14 +900,14 @@ struct vc0 {
     virtual void s4();
     virtual void s5();
     virtual void s6();
-    virtual void s7();
+    virtual void DoGetAudibility();
 };
 
 
 void BSISoundOutputModel_GetAudibility(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s7();
+    ((vc0*)((__int64)(self)))->DoGetAudibility();
     return;
 }
 

@@ -461,7 +461,8 @@ extern "C" bool bnet_impl_JsonBuilder_IsEmpty(TargetStruct* self)
 }
 
 // @f4 0x142675d50
-// One entry of the small array: a 32-bit key and a flag byte.  src: reasoned name
+// src: PDB 1.10.155 name bnet::_impl::JsonBuilder::IsSeparatorNeeded.
+// One entry of the small array: a 32-bit key and a flag byte.
 struct SmallArrayEntry {
     uint32_t m_key;   // +0x00
     uint8_t m_flag;   // +0x04
@@ -470,7 +471,7 @@ struct SmallArrayEntry {
 
 // A small array that stores its elements inline until it grows to the heap.
 // The heap pointer and its limit sit at +0x1020/+0x1028, the count at +0x1038
-// and the inline elements at +0x1040.  src: reasoned name
+// and the inline elements at +0x1040.
 struct SmallArrayList {
     uint8_t m_pad0000[0x1020];
     SmallArrayEntry* m_pItems;  // +0x1020
@@ -481,8 +482,8 @@ struct SmallArrayList {
 };
 
 // Returns the flag of the current (last) entry, from the heap block when the
-// array has grown and from the inline storage otherwise.  src: reasoned name
-uint8_t GetCurrentFlag(const SmallArrayList* self)
+// array has grown and from the inline storage otherwise.
+uint8_t bnet_impl_JsonBuilder_IsSeparatorNeeded(const SmallArrayList* self)
 {
     const SmallArrayEntry* items;
     if (self->m_pItems != self->m_pLimit)

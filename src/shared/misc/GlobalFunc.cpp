@@ -170,7 +170,7 @@ struct NiNode;
 
 struct NiObjectVTable {
     char pad0[0x20];
-    NiNode* (*IsNode_2)(NiObject* self);  // 0x20
+    NiNode* (*IsNode)(NiObject* self);  // 0x20
 };
 
 struct NiTObjectArray_NiPointer_NiAVObject {
@@ -188,7 +188,7 @@ struct NiNode {
 
 struct NiNodeVTable {
     char pad0[0x1f8];
-    void (*DetachChildAt_2)(NiNode* self, unsigned int index);  // 0x1f8
+    void (*DetachChildAt)(NiNode* self, unsigned int index);  // 0x1f8
 };
 
 extern "C" const char* BSFixedString_QString(BSFixedString* self);  // BSFixedString::QString  src: PDB 1.10.155
@@ -212,12 +212,12 @@ extern "C" char RemoveScabbard(NiNode* apNode)
 
             if (_stricmp(pname, "Scb") == 0)
             {
-                ((NiNodeVTable*)node->vtable)->DetachChildAt_2(node, n);
+                ((NiNodeVTable*)node->vtable)->DetachChildAt(node, n);
                 return true;
             }
             if (_strnicmp(pname, "FadeNode ", 9) == 0)
             {
-                node = ((NiObjectVTable*)child->vtable)->IsNode_2(child);
+                node = ((NiObjectVTable*)child->vtable)->IsNode(child);
                 if (node != nullptr)
                     goto restart;
                 break;
@@ -593,11 +593,12 @@ int GetObjectCountInSceneGraph(NiAVObject* apRoot, bool abIgnoreDecals, bool abI
 }   // namespace ns_GetObjectCountInSceneGraph
 
 // @f4 0x1401cf010  shared/misc/GlobalFunc.cpp:791
+// src: PDB 1.10.155 name GetObjectIndexInSceneGraph.
 extern bool RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(void *owner, const void *key, uint32_t *index,
                           bool firstOption, bool secondOption);
 
 // src: reasoned optional index lookup with an invalid-index sentinel.
-int32_t FindOptionalKeyIndex(void *apRoot, const void *apObject, bool abIgnoreDecals,
+int32_t GetObjectIndexInSceneGraph(void *apRoot, const void *apObject, bool abIgnoreDecals,
                             bool abIgnoreSkinnedDecals) {
   uint32_t index = 0;
   if (RecurseAndGetObjectIndexInSceneGraph_NiAVObject_int(apRoot, apObject, &index, abIgnoreDecals, abIgnoreSkinnedDecals))
@@ -1960,14 +1961,14 @@ struct Self
 struct SelfVtbl
 {
     char pad000[0x10];
-    void* (*m_pfn10)(Self* self);
+    void* (*GetRTTI)(Self* self);
 };
 
 int ResetParticleSystems(Self* apGeom)
 {
     if (apGeom == NULL)
         return BSVisit::Continue;
-    void* p = apGeom->m_pVtbl->m_pfn10(apGeom);
+    void* p = apGeom->m_pVtbl->GetRTTI(apGeom);
     if (p == NULL)
         return BSVisit::Continue;
     do
@@ -3112,7 +3113,7 @@ void Json_Reader_dtor(Reader* self)
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -3133,7 +3134,7 @@ RefCell42a* NiPointer_NiAVObjectPalette_operator_assign(RefCell42a* self, RefCou
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }

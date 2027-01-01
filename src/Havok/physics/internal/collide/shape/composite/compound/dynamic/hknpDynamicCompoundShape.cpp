@@ -23938,7 +23938,7 @@ struct Object4
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(hknpDynamicCompoundShapeData*, int);
+    virtual void* blockFree(hknpDynamicCompoundShapeData*, int);
 };
 
 extern int hkMemoryRouter_s_memoryRouter;
@@ -23966,7 +23966,7 @@ hknpDynamicCompoundShapeData* hknpDynamicCompoundShapeData_scalar_deleting_dtor(
             value3 = apArg1->ma;
         }
         Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->vf2(apArg1, value3);
+        result2->m58->blockFree(apArg1, value3);
         value6 = value3;
     }
     return apArg1;
@@ -25329,8 +25329,8 @@ void* hknpCompoundShapeInternalsKeyMask_getInstanceMask(const List* list, int in
 }
 
 // @f4 0x14153d060  Havok/physics/physics/collide/shape/composite/compound/hknpShapeInstance.inl:79
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt3CByC0FFFFFF(const uint32_t* fields) {
+// src: PDB 1.10.155 name hknpShapeInstance::getLeafIndex; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t hknpShapeInstance_getLeafIndex(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[15]) & 0xc0ffffff;
 }
 
@@ -25648,8 +25648,8 @@ hknpDynamicCompoundShapeTree* hknpDynamicCompoundShape::hknpDynamicCompoundShape
 }   // namespace ns_hknpDynamicCompoundShapeInternals_getTree_2
 
 // @f4 0x14153d160  Havok/common/base/math/vector/sse/hksseintvector.inl:210
-// src: REASONED reads a 32-bit element at a signed index.
-uint32_t ReadSignedIndexDword(const uint32_t* values, int32_t index) {
+// src: PDB 1.10.155 name hkIntVector::getU32; description (ours): reads a 32-bit element at a signed index.
+uint32_t hkIntVector_getU32(const uint32_t* values, int32_t index) {
     return values[index];
 }
 
@@ -27654,8 +27654,8 @@ void Codec32::setAabb(const hkAabb& aabb)
 }   // namespace ns_hkcdDynamicTree_Codec32_setAabb
 
 // @f4 0x141541b50  Havok/geometry/internal/datastructures/dynamictree/hkcddynamictreecodecs.h:122
-// src: reasoned - writes an indexed 16-bit slot after fourteen leading slots.
-void SetIndexedWord(unsigned short* values, int index, unsigned short value)
+// src: PDB 1.10.155 name hkcdDynamicTree::Codec32::setChild; description (ours): writes an indexed 16-bit slot after fourteen leading slots.
+void hkcdDynamicTree_Codec32_setChild(unsigned short* values, int index, unsigned short value)
 {
     values[static_cast<__int64>(index) + 14] = value;
 }

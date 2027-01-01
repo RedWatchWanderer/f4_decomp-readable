@@ -8241,9 +8241,9 @@ struct Member
     char data[0x80];
 };
 
-struct Elem : Base_bnet_impl_detail_FixedString_ctor_char_70
+struct MediaLink : Base_bnet_impl_detail_FixedString_ctor_char_70
 {
-    Elem(const Elem& src) : Base_bnet_impl_detail_FixedString_ctor_char_70(src), a68(src.a68)
+    MediaLink(const MediaLink& src) : Base_bnet_impl_detail_FixedString_ctor_char_70(src), a68(src.a68)
     {
         Member* d = &m70;
         const Member* s = &src.m70;
@@ -8257,12 +8257,12 @@ struct Elem : Base_bnet_impl_detail_FixedString_ctor_char_70
 
 struct Allocator
 {
-    void std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, const Elem& src);
+    void std_Alloc_construct_Fn_MediaLink(void* unused, MediaLink* where, const MediaLink& src);
 };
 
-void Allocator::std_Alloc_construct_Fn_MediaLink(void* unused, Elem* where, const Elem& src)
+void Allocator::std_Alloc_construct_Fn_MediaLink(void* unused, MediaLink* where, const MediaLink& src)
 {
-    new (where) Elem(src);
+    new (where) MediaLink(src);
 }
 }   // namespace ns_std_Alloc_construct_Fn_MediaLink
 

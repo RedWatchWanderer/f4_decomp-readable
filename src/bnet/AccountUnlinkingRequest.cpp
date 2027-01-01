@@ -29,6 +29,7 @@ HttpRequest::~HttpRequest() {
 }
 
 // @f4 0x1426c4c50
+// src: PDB 1.10.155 name bnet::AccountUnlinkingRequest::ApplyResponse.
 namespace bnet
 {
 struct HttpResponse;
@@ -62,7 +63,7 @@ struct AccountUnlinkingRequest {
     virtual void Unk03();
     virtual RequestResult HandleSuccess(ErrorInfo* error);
 
-    RequestResult OnResponse(HttpResponse* response, void* extra);
+    RequestResult ApplyResponse(HttpResponse* response, void* extra);
 
     char unknown08[0x22640];
     RequestResult result;
@@ -74,7 +75,7 @@ struct HttpResponse {
 };
 
 // src: RTTI bnet::AccountUnlinkingRequest (vtable slot 3), reasoned name: handles the HTTP response
-RequestResult AccountUnlinkingRequest::OnResponse(HttpResponse* response, void* extra)
+RequestResult AccountUnlinkingRequest::ApplyResponse(HttpResponse* response, void* extra)
 {
     bnet_HttpRequest_SetResponseInfo_bnet_std(this, response, response, extra, 0);
     int status = response->status;

@@ -164,7 +164,7 @@ bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* objInterface, void* dat
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* objInterface, GFxValue* val, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_PushBack(void* objInterface, void* data, const GFxValue* val);
 ObjectWithValue28* PipboyObject_GetMember_PipboyArray_PipboyLogMenu(PipboyObject* object, FixedText* name);
-uint32_t ReadValue28(const ObjectWithValue28* object);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* object);
 
 struct GFxValue
 {

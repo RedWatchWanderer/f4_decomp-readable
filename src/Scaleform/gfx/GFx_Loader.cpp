@@ -884,7 +884,7 @@ struct EventData;
 
 struct ReceiverDispatch {
     void* lifecycle[4];
-    void (*deliver)(EventReceiver*, const EventSource*, const EventData*, uint32_t);
+    void (*GetStatesAddRef)(EventReceiver*, const EventSource*, const EventData*, uint32_t);
 };
 
 struct EventReceiver {
@@ -900,7 +900,7 @@ void Scaleform_GFx_StateBag_GetStatesAddRef(ReceiverProvider* provider, const Ev
 {
     EventReceiver* receiver = provider->GetStateBagImpl();
     if (receiver)
-        receiver->dispatch->deliver(receiver, source, event, flags);
+        receiver->dispatch->GetStatesAddRef(receiver, source, event, flags);
 }
 
 // @f4 0x1420414b0  Scaleform/gfx/GFx_Loader.cpp:449

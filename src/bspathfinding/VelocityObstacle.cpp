@@ -325,7 +325,7 @@ struct Polygon {
 class BSPathingStreamWrite {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
     virtual void unk02();
     virtual void unk03();
     virtual void unk20(uint32_t value);
@@ -333,21 +333,21 @@ public:
 
 void VelocityObstacle_Polygon_Write(Polygon* shape, BSPathingStreamWrite& arStream)
 {
-    arStream.unk08(shape->BoundsMin_x);
-    arStream.unk08(shape->BoundsMin_y);
-    arStream.unk08(shape->BoundsMin_z);
-    arStream.unk08(shape->BoundsMax_x);
-    arStream.unk08(shape->BoundsMax_y);
-    arStream.unk08(shape->BoundsMax_z);
+    arStream.DoWrite(shape->BoundsMin_x);
+    arStream.DoWrite(shape->BoundsMin_y);
+    arStream.DoWrite(shape->BoundsMin_z);
+    arStream.DoWrite(shape->BoundsMax_x);
+    arStream.DoWrite(shape->BoundsMax_y);
+    arStream.DoWrite(shape->BoundsMax_z);
     arStream.unk20(shape->Vertices_iSize);
 
     for (uint32_t i = 0; i < shape->Vertices_iSize; ++i) {
         Object_1425638f0* points = shape->inlinePoints;
         if ((shape->flags & 0x80000000) == 0)
             points = shape->points;
-        arStream.unk08(points[i].x);
-        arStream.unk08(points[i].y);
-        arStream.unk08(points[i].z);
+        arStream.DoWrite(points[i].x);
+        arStream.DoWrite(points[i].y);
+        arStream.DoWrite(points[i].z);
     }
 }
 }   // namespace ns_VelocityObstacle_Polygon_Write
@@ -1622,11 +1622,12 @@ uint32_t AppendDefaultScrapEntryOfSizeA8(uint8_t* fields) {
 }   // namespace ns_BSTArray_VelocityObstacle_ObstaclePolygon_BSScrapArrayAllocator_Add
 
 // @f4 0x142566e40  bscore/BSTArray.inl:616
+// src: PDB 1.10.155 name BSTArray::Add.
 extern const void* const BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern void BSTArray_ConstructDefaultItems_VelocityObstacle(uint8_t*, uint32_t, uint32_t);
 
 // src: REASONED adds a slot, initializes one new entry on success, and returns the index.
-uint32_t AppendDefaultHeapEntryOfSizeA8(uint8_t* fields) {
+uint32_t BSTArray_ObstaclePolygon_BSTArrayHeapAllocator_Add(uint8_t* fields) {
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable, fields};
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields + 0x8);
     BSTArrayBase* entries = reinterpret_cast<BSTArrayBase*>(fields + 0x10);

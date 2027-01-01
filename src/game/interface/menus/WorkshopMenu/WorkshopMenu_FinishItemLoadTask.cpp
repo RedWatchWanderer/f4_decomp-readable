@@ -73,7 +73,7 @@ class TESModel {
 public:
     struct Methods {
         void *base[9];
-        BGSModelMaterialSwap *(*asMaterialSwap)(TESModel *);
+        BGSModelMaterialSwap *(*GetAsModelMaterialSwap)(TESModel *);
     } *methods;
 };
 // The reference dispatches these three operations through its primary virtual table.
@@ -222,7 +222,7 @@ void WorkshopMenu::FinishItemLoadTask(unsigned uiIndex) {
         }
         TESModel *base = ReferenceTable(ptempRef)->GetTESModel(ptempRef);
         if (base) {
-            BGSModelMaterialSwap *pswap = base->methods->asMaterialSwap(base);
+            BGSModelMaterialSwap *pswap = base->methods->GetAsModelMaterialSwap(base);
             if (pswap)
                 pswap->SwapMaterials(spnewModel.ptr);
         }

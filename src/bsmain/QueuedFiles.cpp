@@ -572,15 +572,16 @@ uint64_t QueuedNamedFile_dtor(uint64_t self)
 }
 
 // @f4 0x141ca8220  bsmain/QueuedFiles.cpp:355
+// src: PDB 1.10.155 name QueuedNamedFile::GetDescription.
 // QueuedNamedFile, virtual function slot 1.  src: RTTI
 class QueuedNamedFile {
 public:
-    bool GetName(char* apDescription, uint32_t aBufferSize);
+    bool GetDescription(char* apDescription, uint32_t aBufferSize);
 };
 
 extern "C" const char* BSFixedString_QString(void* aObj);
 
-bool QueuedNamedFile::GetName(char* apDescription, uint32_t aBufferSize)
+bool QueuedNamedFile::GetDescription(char* apDescription, uint32_t aBufferSize)
 {
     bool bresult = true;
     const char* name = BSFixedString_QString(this + 0x60);

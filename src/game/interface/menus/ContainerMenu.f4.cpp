@@ -933,7 +933,7 @@ inline TESObjectREFR *ResolveRef(const ObjectRefHandle &ahRef) {
   return pref;
 }
 extern TBO_InstanceData *BGSInventoryItem_GetInstanceData(const BGSInventoryItem *, unsigned int);
-extern bool BGSInventoryItem_IsEquipped_uint(const BGSInventoryItem *, unsigned int);
+extern bool BGSInventoryItem_IsEquipped(const BGSInventoryItem *, unsigned int);
 extern const BGSInventoryItem::Stack *BGSInventoryItem_GetStackAt(const BGSInventoryItem *, unsigned int);
 extern bool BGSInventoryItem_IsQuestObject(const BGSInventoryItem *, unsigned int);
 extern void BGSInventoryItem_SetEquipStateLocked(BGSInventoryItem *, bool);
@@ -1067,7 +1067,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
   if (pitem) {
     TBO_InstanceData *pinst = BGSInventoryItem_GetInstanceData(pitem, arEntry.usStackIndexA[0]);
     pobj = pitem->pObject;
-    bwasEquipped &= BGSInventoryItem_IsEquipped_uint(pitem, arEntry.usStackIndexA[0]);
+    bwasEquipped &= BGSInventoryItem_IsEquipped(pitem, arEntry.usStackIndexA[0]);
     eresult = (pobj && spcontainer) ? SUCCESS : INVALID_CONTAINER;
     if (!abFromContainer && eresult == SUCCESS) {
       TESBoundObject *pcontainerObject = spcontainer->pObjectReference;

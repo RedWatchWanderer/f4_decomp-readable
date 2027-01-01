@@ -19,6 +19,7 @@ void finishLoadedObjecthknpShapeInstance()
 }
 
 // @f4 0x141a5e760  Havok/physics/physics/classes/reflections/hknpShapeInstanceReflection.cpp:97
+// src: PDB 1.10.155 name cleanupLoadedObjecthknpShapeInstance.
 // src: PC_PDB_2019 0x141a5e760
 
 struct hkbClipTrigger {
@@ -26,7 +27,7 @@ struct hkbClipTrigger {
     hkRefObj* m_pntr;
 };
 
-void target(hkbClipTrigger* p) {
+void cleanupLoadedObjecthknpShapeInstance(hkbClipTrigger* p) {
     if (p->m_pntr) {
         p->m_pntr->removeReference();
     }

@@ -5633,7 +5633,7 @@ struct MemoryHeap {
     virtual void s11();
     virtual void s12();
     virtual void s13();
-    virtual __int64 s14(__int64, int, int);
+    virtual __int64 AllocAutoHeap(__int64, int, int);
 };
 
 extern unsigned char Scaleform_Render_MatrixPoolImpl_HMatrix_NullHandle[];
@@ -5723,7 +5723,7 @@ unsigned char Scaleform_Render_Primitive_Insert(__int64 self, unsigned int index
             v1053 = (__int64)(v1009);
             v1054 = (__int64)(*(__int64*)((char*)(v1051)));
             v1055 = (unsigned int)(v1052 + (unsigned int)80);
-            v1060 = (__int64)((MemoryHeap*)(v1051))->s14((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
+            v1060 = (__int64)((MemoryHeap*)(v1051))->AllocAutoHeap((__int64)(v1053), (int)((int)(v1055)), (int)((int)(v1052)));
             *(__int64*)((char*)(v1060) + 32) = (__int64)((__int64)0);
             *(int*)((char*)(v1060) + 40) = (int)((int)3);
             *(__int64*)((char*)(v1060) + 48) = (__int64)((__int64)0);
@@ -5984,8 +5984,8 @@ bool HMatrix::Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull() const
 }   // namespace ns_Scaleform_Render_MatrixPoolImpl_HMatrix_IsNull
 
 // @f4 0x14232dc30  Scaleform/render/Render_Primitive.cpp:157
-// src: REASONED checks the unsigned upper bound of two.
-bool IsIndexAtMostTwo(uint32_t index) {
+// src: PDB 1.10.155 name Scaleform::Render::PrimitiveFill::IsSolid; description (ours): checks the unsigned upper bound of two.
+bool Scaleform_Render_PrimitiveFill_IsSolid(uint32_t index) {
     return index <= 2;
 }
 
@@ -6080,7 +6080,7 @@ void Scaleform_Render_MeshStagingNode_OnStagingNodeEvict(void* self)
 }
 
 // @f4 0x14232dcb0  Scaleform/render/Render_Primitive.cpp:1069
-bool IsInValueSet2_7_13_14(uint32_t value);
+bool Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(uint32_t value);
 
 class EventTarget;
 
@@ -6167,7 +6167,7 @@ class WatchedOwner : public WatchedObject, public StateWatcher {
 uint32_t StateWatcher::Scaleform_Render_BlendPrimitive_Prepare(void* unused, EventTarget** target) {
     if (state == 0x15) {
         (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), true);
-    } else if (IsInValueSet2_7_13_14(state)) {
+    } else if (Scaleform_Render_BlendState_IsTargetAllocationNeededForBlendMode(state)) {
         (*target)->PrepareCacheable(static_cast<WatchedOwner*>(this), false);
     }
     return Scaleform::Render::RenderQueueItem_QIPrepareResult::QIP_Done;

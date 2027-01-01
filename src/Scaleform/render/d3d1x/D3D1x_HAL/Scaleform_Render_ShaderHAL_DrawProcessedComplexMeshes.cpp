@@ -5,10 +5,10 @@
 //  String::DataDesc::Release is inline in the SDK (Kernel/SF_String.h:99-103) and calls AtomicOps<SInt32>::ExchangeAdd_NoSync (Kernel/SF_Atomic.h:171 raw Win32 impl, :713 AtomicOps wrapper);
 //  it frees through the global heap pointer Scaleform_Memory_pGlobalHeap (Memory::Free, SF_Memory.h:~140; MemoryHeap virtual order SF_MemoryHeap.h:301-414). SetUniform/SetUniform0/SetMatrix as in Render_Shader.h:104-182.
 //  Only device left: explicit template instantiation at the end (owner-approved 2026-12-05). Scaleform_Memory_pGlobalHeap name is ours.
-//  DrawProcessedComplexMeshes: checkState/pmesh return precedes ScopedRenderEvent; no GetProfileFlag test; the fr setVertexArray call is after Finish at ShaderHAL slot 89 (setLinearStreamSource 91, setInstancedStreamSource 92, drawPrimitive 93, drawIndexedPrimitive 94, drawIndexedInstanced 95 in the game vtable); PrimitiveFill::IsSolid calls IsIndexAtMostTwo; RequiresBlend binds to the PDB name LocalPrimitiveFillData.
+//  DrawProcessedComplexMeshes: checkState/pmesh return precedes ScopedRenderEvent; no GetProfileFlag test; the fr setVertexArray call is after Finish at ShaderHAL slot 89 (setLinearStreamSource 91, setInstancedStreamSource 92, drawPrimitive 93, drawIndexedPrimitive 94, drawIndexedInstanced 95 in the game vtable); PrimitiveFill::IsSolid calls Scaleform_Render_PrimitiveFill_IsSolid; RequiresBlend binds to the PDB name LocalPrimitiveFillData.
 #include <d3d11_1.h>
 #include <intrin.h>
-bool IsIndexAtMostTwo(unsigned index);
+bool Scaleform_Render_PrimitiveFill_IsSolid(unsigned index);
 namespace Scaleform {
 typedef size_t              UPInt;
 typedef unsigned short      UInt16;
@@ -594,7 +594,7 @@ public:
   ImageFillMode       GetFillMode(unsigned index = 0) const   { return Data.FillModes[index]; }
   UByte               GetTextureCount() const             { return Data.GetTextureCount(); }
   bool                RequiresBlend() const               { return Data.RequiresBlend(); }
-  static bool         IsSolid(PrimitiveFillType type)     { return IsIndexAtMostTwo(type); }
+  static bool         IsSolid(PrimitiveFillType type)     { return Scaleform_Render_PrimitiveFill_IsSolid(type); }
   static bool         HasTexture(PrimitiveFillType type);
 };
 class CacheBase

@@ -2965,15 +2965,15 @@ struct ChildCall {
 struct HandlePolicy {
   struct Methods {
     void *typeChecks[6];
-    Handle (*empty)(HandlePolicy *);
+    Handle (*EmptyHandle)(HandlePolicy *);
     void *other[2];
-    Handle (*parent)(HandlePolicy *, Handle);
+    Handle (*GetParentHandle)(HandlePolicy *, Handle);
   } *methods;
 };
 struct IVirtualMachine {
   struct Methods {
     void *operations[51];
-    HandlePolicy *(*getPolicy)(IVirtualMachine *);
+    HandlePolicy *(*GetObjectHandlePolicy)(IVirtualMachine *);
   } *methods;
 };
 struct LockGuard {
@@ -2999,9 +2999,9 @@ public:
 bool ObjectBindPolicy::FindBoundObject(
     Handle auiCObjHandle, const IFindBoundObjectFunctor &akFunctor) const {
   bool result = false;
-  HandlePolicy *rhandlePolicy = pVM->methods->getPolicy(pVM);
-  if (auiCObjHandle != rhandlePolicy->methods->empty(rhandlePolicy)) {
-    Handle parent = rhandlePolicy->methods->parent(rhandlePolicy, auiCObjHandle);
+  HandlePolicy *rhandlePolicy = pVM->methods->GetObjectHandlePolicy(pVM);
+  if (auiCObjHandle != rhandlePolicy->methods->EmptyHandle(rhandlePolicy)) {
+    Handle parent = rhandlePolicy->methods->GetParentHandle(rhandlePolicy, auiCObjHandle);
     LockGuard guard(&kAttachedScriptsLock);
     Scripts childScripts;
     {
@@ -3012,7 +3012,7 @@ bool ObjectBindPolicy::FindBoundObject(
       }
     }
     Scripts parentScripts;
-    if (parent != rhandlePolicy->methods->empty(rhandlePolicy)) {
+    if (parent != rhandlePolicy->methods->EmptyHandle(rhandlePolicy)) {
       const ScriptMap::Entry *entry =
           kAttachedScripts.Find(parent, ScriptMap::Hash(parent));
       if (entry) {

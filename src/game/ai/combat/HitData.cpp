@@ -1432,7 +1432,7 @@ struct BSPHandle
 struct HandleRefVtbl
 {
     void* destructor;
-    void (*deleteThis)(void* self);
+    void (*DeleteThis)(void* self);
 };
 
 struct BSHandleRefObject
@@ -1589,7 +1589,7 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
                 bcritical = true;
             BSHandleRefObject* ref = &spsource.m_pObject->handleRef;
             if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-                ref->vtable->deleteThis(ref);
+                ref->vtable->DeleteThis(ref);
         }
     }
 
@@ -1632,14 +1632,14 @@ float HitData::DetermineCriticalDamage()  // src: PC_PDB_2019 0x140fc1b00
     {
         BSHandleRefObject* ref = &sptarget.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     if (spaggressor.m_pObject != nullptr)
     {
         BSHandleRefObject* ref = &spaggressor.m_pObject->handleRef;
         if ((_InterlockedDecrement(&ref->m_uiRefCount) & 0x3ff) == 0)
-            ref->vtable->deleteThis(ref);
+            ref->vtable->DeleteThis(ref);
     }
 
     return result;

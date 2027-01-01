@@ -180,7 +180,7 @@ struct BSPathingStreamWrite
     virtual void* vf1(float);
     virtual void vf2();
     virtual void vf3();
-    virtual void* vf4(int) throw();
+    virtual void* DoWrite(int) throw();
     virtual void vf5();
     virtual void* vf6(int) throw();
 };
@@ -203,7 +203,7 @@ struct BSNavmeshGrid
 
 void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
 {
-    arStream->vf4((&this->iGridSize)[0]);
+    arStream->DoWrite((&this->iGridSize)[0]);
     arStream->vf1((&this->fColumnSectionLen)[0]);
     arStream->vf1(this->fRowSectionLen);
     arStream->vf1(((&this->GridBoundsMin_x)[0]));
@@ -225,7 +225,7 @@ void BSNavmeshGrid::BSNavmeshGrid_Write(BSPathingStreamWrite* arStream)
             uint32_t esi;
             esi = (*(int32_t*)(0x10u + ((uint8_t*)rbp) + r14));
             auto t1 = (uint8_t*)rbp;
-            arStream->vf4((*(int*)(t1 + r14 + 0x10)));
+            arStream->DoWrite((*(int*)(t1 + r14 + 0x10)));
             if (esi)
             {
                 unsigned __int64 rsi;
@@ -541,8 +541,8 @@ void HeapSort_unsigned_short_BSTArrayHeapAllocator(BSTArray<uint16_t, BSTArrayHe
 }   // namespace ns_HeapSort_unsigned_short_BSTArrayHeapAllocator
 
 // @f4 0x14250dda0  bscore/bstarrayalg.h:305
-// src: REASONED reports whether an entry has a matching key.
-bool ContainsWordKeyAt0Stride2(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
+// src: PDB 1.10.155 name IsInArray; description (ours): reports whether an entry has a matching key.
+bool IsInArray_unsigned_short_ArrayEqualFunctor_unsigned_short(const BSTArrayHeapAllocator* entries, const uint16_t* key) {
     const auto* base = reinterpret_cast<const BSTArrayBase*>(entries + 1);
     uint32_t result = UINT32_MAX;
     for (uint32_t i = 0; i < base->size && result == UINT32_MAX; ++i) {
@@ -745,7 +745,7 @@ struct StreamVtbl {
     void* unk08;
     void* unk10;
     void* unk18;
-    bool (*unk20)(Stream* self, uint32_t count);
+    bool (*DoWrite)(Stream* self, uint32_t count);
     void* unk28;
     void (*unk30)(Stream* self, uint16_t value);
 };
@@ -763,7 +763,7 @@ struct Source {
 bool BSPathingStream_Trait_Write_ushort(Stream* stream, Source* source)
 {
     uint32_t isize = source->iSize;
-    stream->vtbl->unk20(stream, isize);
+    stream->vtbl->DoWrite(stream, isize);
     for (uint32_t i = 0; i < isize; i++)
         stream->vtbl->unk30(stream, source->pBuffer[i]);
     return true;

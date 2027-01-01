@@ -481,7 +481,7 @@ struct OcclusionQuery {
   char queryState[0x10];
   void *depthBuffer;
 };
-extern bool Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(const OcclusionQuery *, const void *, const __m128 &,
+extern bool Umbra_Transformer_frustumTestBoundsFully(const OcclusionQuery *, const void *, const __m128 &,
                           const __m128 &);
 extern bool Umbra_ImpOcclusionBuffer_isPixelAARectVisible_1(const OcclusionQuery *, const Int2 &, const Int2 &,
                           float);
@@ -583,7 +583,7 @@ bool Umbra_ImpOcclusionBuffer_isAABBFullyVisible(const OcclusionQuery &query, co
   __m128 maximum = _mm_add_ps(high4.load(), query.prediction);
   _mm_store_ps(&low4.x, minimum);
   _mm_store_ps(&high4.x, maximum);
-  if (Umbra_Transformer_frustumTestBoundsFully_ActivePlaneSet(&query, 0, low4.load(), high4.load())) {
+  if (Umbra_Transformer_frustumTestBoundsFully(&query, 0, low4.load(), high4.load())) {
     if (!query.depthBuffer)
       return true;
     __m128 point = choose(query.depthMask, maximum, minimum);

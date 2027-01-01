@@ -487,27 +487,6 @@ namespace ns_BSGeometrySegmentData_SaveBinary {
 
 class NiStream;
 
-// The byte sink a NiStream writes through. The game calls its Write virtual at
-// vtable offset 0x30 and accumulates the returned byte count in a 64-bit field
-// at +0x8.
-struct NiBinaryStream {
-    virtual void Unused0();
-    virtual void Unused1();
-    virtual void Unused2();
-    virtual void Unused3();
-    virtual void Unused4();
-    virtual void Unused5();
-    virtual uint64_t DoWrite(const void* pvData, uint32_t uiSize);  // +0x30
-
-    uint64_t m_uiAbsoluteCurrentPos;  // +0x8
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
-
 class NiStream {
 public:
     uint8_t m_unknown000[0x3a0];
@@ -4497,7 +4476,7 @@ struct NiStream
 void NiStreamSaveBinary_unsigned_short(NiStream* kStream, void* context)
 {
     VirtualObject* vo = kStream->m_pkOstr;
-    uint64_t value = vo->unknown030(context, 2);
+    uint64_t value = vo->DoWrite(context, 2);
     vo->total += value;
 }
 }   // namespace ns_NiStreamSaveBinary_unsigned_short_BSGeometrySegmentData
@@ -5136,8 +5115,8 @@ extern "C" void* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32
 }   // namespace ns_BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_16_32_Reserve
 
 // @f4 0x141ba0690  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlignAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

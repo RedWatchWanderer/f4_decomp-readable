@@ -140,7 +140,7 @@ struct GridCellArray {
 struct Renderer_pPlayer_2 {
     struct VTable {
         void* unk[0x88];
-        void (*SetState)(Renderer_pPlayer_2* self, int a, bool b);
+        void (*Set3D)(Renderer_pPlayer_2* self, int a, bool b);
     }* vtbl;
 };
 
@@ -274,7 +274,7 @@ TES::~TES()
         ExteriorCellLoader_Release();
         saved.Restore();
     }
-    pPlayer->vtbl->SetState(pPlayer, 0, true);
+    pPlayer->vtbl->Set3D(pPlayer, 0, true);
     pObjFog = 0;
     pObjLight = 0;
     pSky = 0;

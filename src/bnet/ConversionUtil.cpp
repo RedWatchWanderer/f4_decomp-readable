@@ -21,11 +21,12 @@ uint64_t bnet_ConversionUtil_Base64DecodedSize(uint64_t arg1, uint64_t arg2)
 }
 
 // @f4 0x14267fcb0
+// src: PDB 1.10.155 name bnet::ConversionUtil::DecodeFromBase64.
 extern "C" void *base64_decode_bhvr(void *a1, void *p, void *a2, unsigned int *out);
 extern "C" void bnet_impl_FixedVector_resize_uchar_1000(void *a3, void *r);
 
-// src: reasoned name - resolves a position via the helper, then reports whether the second lookup found a slot.
-bool LookupFoundSlot(void *a1, void *a2, void *a3)
+// description (ours): resolves a position via the helper, then reports whether the second lookup found a slot.
+bool bnet_ConversionUtil_DecodeFromBase64(void *a1, void *a2, void *a3)
 {
     unsigned int local58 = 0;
     void *r = base64_decode_bhvr(a1, 0, a2, &local58);
@@ -77,8 +78,8 @@ void bnet_ConversionUtil_ToInt(void)
 }
 
 // @f4 0x14267fec0
-// src: reasoned tail-call wrapper for _wtoi
-int __cdecl WtoiThunk(const wchar_t* str)
+// src: PDB 1.10.155 name bnet::ConversionUtil::ToInt; description (ours): tail-call wrapper for _wtoi
+int __cdecl bnet_ConversionUtil_ToInt(const wchar_t* str)
 {
     return _wtoi(str);
 }

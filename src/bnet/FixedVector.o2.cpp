@@ -1746,8 +1746,8 @@ struct Obj {
 void* bnet_impl_FixedVector_StaticBuffer_UgcComment(Obj* self, __int64 i) { return self + 0x20 + i * 0x4a0; }
 
 // @f4 0x1426b2420
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride710(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_Price_StdAllocator_Price_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x710;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -1782,8 +1782,8 @@ bnet_impl_FixedVector_back_UgcAuthor_Element* bnet_impl_FixedVector_back_UgcAuth
 }
 
 // @f4 0x1426b2480
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride4A0(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_UgcComment_StdAllocator_UgcComment_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4a0;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -1793,8 +1793,8 @@ uintptr_t LastSlotAddressStride4A0(const uintptr_t* fields) {
 }
 
 // @f4 0x1426b24b0
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStrideBFE0(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_UgcContent_StdAllocator_UgcContent_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0xbfe0;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -1829,8 +1829,8 @@ Entry* bnet_impl_FixedVector_back_UgcNotification(Object* object)
 }   // namespace ns_bnet_impl_FixedVector_back_UgcNotification
 
 // @f4 0x1426b2510
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride330(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_UgcReleaseNote_StdAllocator_UgcReleaseNote_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x330;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -1947,7 +1947,8 @@ int64_t Range::bnet_impl_FixedVector_capacity_ElementNode_25()
 }   // namespace ns_bnet_impl_FixedVector_capacity_ElementNode_25
 
 // @f4 0x1426b2730
-// A block of 160-byte slots: the current pointer sits at 0x10.  src: reasoned name
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::capacity.
+// A block of 160-byte slots: the current pointer sits at 0x10.
 struct SlotBlock
 {
     char* m_pBegin;    // 0x00
@@ -1955,8 +1956,8 @@ struct SlotBlock
     char* m_pCurrent;  // 0x10
 };
 
-// src: reasoned name — the slot count, with the small-buffer size for an empty block.
-size_t SlotBlock_GetCount(const SlotBlock* block)
+// description (ours): — the slot count, with the small-buffer size for an empty block.
+size_t bnet_impl_FixedVector_FixedString_StdAllocator_FixedString_capacity(const SlotBlock* block)
 {
     if (block->m_pBegin != block->m_pEnd)
         return (size_t)((block->m_pCurrent - block->m_pBegin) / 160);
@@ -4429,8 +4430,8 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Entitlements
 
 // @f4 0x1426cfff0
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride730(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_Mapping_StdAllocator_Mapping_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x730;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -4686,8 +4687,8 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_Fulfillment
 
 // @f4 0x1426d2c20
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride4F8(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_AssociatedMedia_StdAllocator_AssociatedMedia_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4f8;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -4697,8 +4698,8 @@ uintptr_t LastSlotAddressStride4F8(const uintptr_t* fields) {
 }
 
 // @f4 0x1426d2c50
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride298(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_Item_StdAllocator_Item_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x298;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -5054,8 +5055,8 @@ void DynArray::MigrateToDynamic(size_t newCap) {
 }   // namespace ns_bnet_impl_FixedVector_CopyStaticToDynamic_MediaImageFile
 
 // @f4 0x1426d7280
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride4F0(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_MediaImage_StdAllocator_MediaImage_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x4f0;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -5065,8 +5066,8 @@ uintptr_t LastSlotAddressStride4F0(const uintptr_t* fields) {
 }
 
 // @f4 0x1426d72b0
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride178(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_MediaImageFile_StdAllocator_MediaImageFile_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x178;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {
@@ -5076,8 +5077,8 @@ uintptr_t LastSlotAddressStride178(const uintptr_t* fields) {
 }
 
 // @f4 0x1426d72e0
-// src: REASONED returns the last slot address using external storage or the buffer embedded in the object.
-uintptr_t LastSlotAddressStride1C0(const uintptr_t* fields) {
+// src: PDB 1.10.155 name bnet::_impl::FixedVector::back; description (ours): returns the last slot address using external storage or the buffer embedded in the object.
+uintptr_t bnet_impl_FixedVector_MediaLink_StdAllocator_MediaLink_back(const uintptr_t* fields) {
     const uintptr_t offset = fields[3] * 0x1c0;
     const uintptr_t base = fields[0];
     if (base != fields[1]) {

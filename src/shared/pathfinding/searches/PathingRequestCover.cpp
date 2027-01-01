@@ -446,7 +446,7 @@ class BSPathingStreamWrite
 
 public:
 	virtual void V0();
-	virtual void V1(float);
+	virtual void DoWrite(float);
 	virtual void V2();
 	virtual void V3();
 	virtual void V4();
@@ -463,15 +463,15 @@ void BSPathingLocation_Write(void*);
 void PathingCoverLocation_Write(PathingCoverLocation* apThis, BSPathingStreamWrite* aStream)
 {
 	BSPathingLocation_Write(&apThis->Location);
-	aStream->V1(apThis->LeftVertex_x);
-	aStream->V1(apThis->LeftVertex_y);
-	aStream->V1(apThis->LeftVertex_z);
-	aStream->V1(apThis->RightVertex_x);
-	aStream->V1(apThis->RightVertex_y);
-	aStream->V1(apThis->RightVertex_z);
-	aStream->V1(apThis->EdgeDirection_x);
-	aStream->V1(apThis->EdgeDirection_y);
-	aStream->V1(apThis->EdgeDirection_z);
+	aStream->DoWrite(apThis->LeftVertex_x);
+	aStream->DoWrite(apThis->LeftVertex_y);
+	aStream->DoWrite(apThis->LeftVertex_z);
+	aStream->DoWrite(apThis->RightVertex_x);
+	aStream->DoWrite(apThis->RightVertex_y);
+	aStream->DoWrite(apThis->RightVertex_z);
+	aStream->DoWrite(apThis->EdgeDirection_x);
+	aStream->DoWrite(apThis->EdgeDirection_y);
+	aStream->DoWrite(apThis->EdgeDirection_z);
 	aStream->V8(apThis->cCoverHeight);
 	aStream->V10(apThis->bStandCover);
 	aStream->V10(apThis->bHigherThanCrouch);
@@ -543,6 +543,11 @@ struct Cls {
     uint8_t cEdge;
 };
 
+struct BSNavmesh {
+    virtual void Unk00();
+    virtual uint32_t QNavmeshID();
+};
+
 extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
 {
     uint32_t result = 0;
@@ -552,7 +557,7 @@ extern "C" uint32_t PathingCoverLocation_GetKey(Cls* self)
         uint8_t edi = self->cEdge;
         uint32_t ebx = word;
         void** vtbl = *reinterpret_cast<void***>(ptr);
-        int32_t eax = reinterpret_cast<uint32_t(*)(void*)>(vtbl[1])(ptr);
+        int32_t eax = reinterpret_cast<BSNavmesh*>(ptr)->QNavmeshID();
         result = ((eax << 16) + ebx * 4) + edi;
     }
     void* rcx = ptr;
@@ -979,14 +984,14 @@ struct BSPathingStreamRead {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_unsigned_char_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamRead*)((__int64)(arStream)))->s8();
+    ((BSPathingStreamRead*)((__int64)(arStream)))->DoRead();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Read
@@ -1009,8 +1014,8 @@ void PathingRequestCover_SetCrouchHeight(void* self, float value)
 }
 
 // @f4 0x140791e10  shared/pathfinding/searches/PathingRequestCover.h:71
-// src: REASONED copies the observed fields in order.
-void CopyDword0To164And4To168And8To16C(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name PathingRequestCover::SetDistanceProjectionVector; description (ours): copies the observed fields in order.
+void PathingRequestCover_SetDistanceProjectionVector(uint32_t* dest, const uint32_t* src) {
     dest[89] = src[0];
     dest[90] = src[1];
     dest[91] = src[2];
@@ -1095,8 +1100,8 @@ void PathingRequestCover::SetSortFarthestFirst(bool abValue) { bSortFarthestFirs
 }   // namespace ns_PathingRequestCover_SetSortFarthestFirst
 
 // @f4 0x140791eb0  shared/pathfinding/searches/PathingRequestCover.h:43
-// src: REASONED copies the observed fields in order.
-void CopyDword0To140And4To144And8To148(uint32_t* dest, const uint32_t* src) {
+// src: PDB 1.10.155 name PathingRequestCover::SetThreat; description (ours): copies the observed fields in order.
+void PathingRequestCover_SetThreat(uint32_t* dest, const uint32_t* src) {
     dest[80] = src[0];
     dest[81] = src[1];
     dest[82] = src[2];
@@ -1113,14 +1118,14 @@ struct BSPathingStreamWrite {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoWrite();
 };
 
 
 void BSPathingStream_Trait_unsigned_char_Write(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((BSPathingStreamWrite*)((__int64)(arStream)))->s8();
+    ((BSPathingStreamWrite*)((__int64)(arStream)))->DoWrite();
     return;
 }
 }   // namespace ns_BSPathingStream_Trait_unsigned_char_Write

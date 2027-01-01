@@ -3679,17 +3679,17 @@ void CombatBlackboardMember_LoadObject_CombatSuppressiveFireBehavior(void* owner
 }
 
 // @f4 0x1409b91b0  game/ai/combat/CombatBlackboard.inl:470
-void CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(void* first, void* second);  // the call
+void CombatBlackboardUtilities_MergeObjects(void* first, void* second);  // the call
 
 // src: reasoned name. Calls 0x1409b91c0 with what both handles hold (the owner is unused).
 void CombatBlackboardMember_MergeObjects_CombatSuppressiveFireBehavior(void* owner, void* const* apObject1, void* const* apObject2)
 {
-    CombatBlackboardUtilities_MergeObjects_CombatTacticalUtilities(*apObject1, *apObject2);
+    CombatBlackboardUtilities_MergeObjects(*apObject1, *apObject2);
 }
 
 // @f4 0x1409b91c0  game/ai/combat/CombatBlackboard.inl:417
-// src: reasoned name (variadic callback stub that always fails)
-bool AlwaysFalseVariadic(...)
+// src: PDB 1.10.155 name CombatBlackboardUtilities::MergeObjects; description (ours): (variadic callback stub that always fails)
+bool CombatBlackboardUtilities_MergeObjects(...)
 {
     return false;
 }

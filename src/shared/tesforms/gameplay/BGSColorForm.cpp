@@ -53,8 +53,8 @@ BGSColorForm* BGSColorForm_ctor(BGSColorForm* apThis)
 }   // namespace ns_BGSColorForm_ctor
 
 // @f4 0x1404a8810  shared/tesforms/gameplay/BGSColorForm.cpp:32
-// src: REASONED initializes the selected object fields to their observed default values.
-void InitializeFields30And40(uint8_t* fields) {
+// src: PDB 1.10.155 name BGSColorForm::InitializeData; description (ours): initializes the selected object fields to their observed default values.
+void BGSColorForm_InitializeData(uint8_t* fields) {
     *reinterpret_cast<uint32_t*>(fields + 48) = 0;
     *reinterpret_cast<uint32_t*>(fields + 64) = 0;
 }
@@ -619,11 +619,12 @@ TESForm* ConcreteFormFactory<BGSColorForm, 137>::Create()
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_Create
 
 // @f4 0x1404a8dd0  shared/formcomponents/TESForm.h:219
+// src: PDB 1.10.155 name ConcreteFormFactory::GetFormID.
 class IFormFactory;
 enum class ENUM_FORM_ID;
 
 // src: BGSColorForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-ENUM_FORM_ID GetBGSColorFormFactoryFormID(const IFormFactory*)
+ENUM_FORM_ID ConcreteFormFactory_BGSColorForm_GetFormID(const IFormFactory*)
 {
     return static_cast<ENUM_FORM_ID>(0x89);
 }
@@ -641,11 +642,12 @@ void* ConcreteFormFactory_BGSColorForm_137_GetFormName(ConcreteFormFactory_BGSCo
 }   // namespace ns_ConcreteFormFactory_BGSColorForm_137_GetFormName
 
 // @f4 0x1404a8df0  shared/formcomponents/TESForm.h:235
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectCategory.
 class IFormFactory;
 enum class OBJECT_CATEGORY_TYPE;
 
 // src: BGSColorForm factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_CATEGORY_TYPE GetBGSColorFormFactoryObjectCategory(const IFormFactory*)
+OBJECT_CATEGORY_TYPE ConcreteObjectFormFactory_BGSColorForm_GetObjectCategory(const IFormFactory*)
 {
     return static_cast<OBJECT_CATEGORY_TYPE>(0x4);
 }

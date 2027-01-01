@@ -19,7 +19,7 @@ public:
     void *&asPointer(int) const;
     hkBool &asBool(int) const;
     hkHalf &asHalf(int) const;
-    unsigned int &asUint32(int) const;
+    unsigned int &asInt32(int) const;
     short &asInt16(int) const;
     hkClassMemberAccessor member(const char *) const;
     hkClassAccessor object() const;

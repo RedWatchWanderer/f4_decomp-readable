@@ -824,7 +824,7 @@ extern TESPackage* Actor_InitiateEscortFollowerPackage(Actor* actor, Actor& arLe
 struct ActorVtable
 {
     void* pad00[0x7c8 / 8];
-    void (*callback)(Actor* actor);
+    void (*InitiateGetUpPackage)(Actor* actor);
 };
 
 struct BGSProcedureEscort
@@ -843,7 +843,7 @@ void BGSProcedureEscort::CreateFollower(Actor& arFollower, Actor& arLeader, IPac
     {
         if (Actor_IsInSittingSleepingState(follower, false))
         {
-            ((ActorVtable*)*(void**)follower)->callback(follower);
+            ((ActorVtable*)*(void**)follower)->InitiateGetUpPackage(follower);
             return;
         }
         Actor_InitiateEscortFollowerPackage(follower, arLeader, destination, escortPack, afMinRadius, afMaxRadius, abRideHorse, false);
@@ -2777,8 +2777,8 @@ void BSPathingRequest::BSPathingRequest_SetUsePreferredPath(bool abUsePreferredP
 }   // namespace ns_BSPathingRequest_SetUsePreferredPath
 
 // @f4 0x1406d1a30  bspathfinding/BSPathingRequest.h:228
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAtD8Mask80(uint32_t* fields, bool abAbort) {
+// src: PDB 1.10.155 name BSPathingRequest::SetWaitIfPlayerWaits; description (ours): sets or clears one field bit according to the requested state.
+void BSPathingRequest_SetWaitIfPlayerWaits(uint32_t* fields, bool abAbort) {
     if (abAbort) {
         fields[54] |= 0x80;
     } else {

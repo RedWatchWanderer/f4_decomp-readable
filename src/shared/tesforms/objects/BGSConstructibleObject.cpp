@@ -1800,7 +1800,7 @@ BSContainer::ForEachResult Lambda::BGSConstructibleObject_lambda_8bb27b98_operat
 
 // @f4 0x1402e8a50  shared/tesforms/objects/BGSConstructibleObject.cpp:611
 namespace ns_BGSConstructibleObject_lambda_b5ffa131_operator_call {
-unsigned GetWorkshopComponentCount(bool flag, unsigned id);
+unsigned Workshop_AdjustComponentCount(bool flag, unsigned id);
 bool ListHasItem(void* owner, void* item, unsigned count, void* extra, uint64_t zero, void* other);
 
 struct ComponentCheckClosure {
@@ -1814,7 +1814,7 @@ struct ComponentCheckClosure {
 };
 
 uint32_t ComponentCheckClosure::BGSConstructibleObject_lambda_b5ffa131_operator_call(void* apForm, unsigned auiCount) {
-    unsigned neededCount = GetWorkshopComponentCount(*aRepairing, auiCount);
+    unsigned neededCount = Workshop_AdjustComponentCount(*aRepairing, auiCount);
     *bhasall = ListHasItem(arList, apForm, neededCount, *apOutItemA, 0, *apRequiredItemA) && *bhasall;
     return BSContainer::Continue;
 }
@@ -2041,6 +2041,7 @@ uint32_t BSCRC32_CRC_BGSConstructibleObject_BSIntToType(Key** aData, int aInitia
 }   // namespace ns_BSCRC32_CRC_BGSConstructibleObject_BSIntToType
 
 // @f4 0x1402e8f70  bscore/BSTScatterTable.h:606
+// src: PDB 1.10.155 name BSTScatterTableKernel::ConditionalRemoveAt.
 // Bucket of a scatter table keyed by an 8-byte value.
 struct ScatterTableEntry64 {
     uint64_t key;
@@ -2057,8 +2058,8 @@ struct ScatterTable64 {
     ScatterTableEntry64* sentinel;
 };
 
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
+// description (ours): BSTScatterTable-style remove: unlinks the entry with the key from its chain.
+bool BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
 {
     bool removed = false;
     if (entries) {
@@ -2266,7 +2267,7 @@ void BGSTypedFormValuePair_ForEachPair_lambda_8bb27b98(void* arFunc, BSTArray_BS
 namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_b5ffa131 {
 class BGSInventoryList;
 struct ItemTupleArray;
-unsigned int GetWorkshopComponentCount(bool,unsigned int);
+unsigned int Workshop_AdjustComponentCount(bool,unsigned int);
 bool ListHasItem(BGSInventoryList&,TESForm*,unsigned int,ItemTupleArray*,unsigned int*,void*);
 template<class A,class B>struct BSTTuple {A first;B second;};
 template<class T>class BSTArrayConstIterator {
@@ -2286,7 +2287,7 @@ template<class F>void ForEachPair(const F&,const BSTArray<BSTTuple<TESForm*,Shar
 struct WorkshopInventoryVisitor {
  const bool& useWorkshopCounts;bool& result;BGSInventoryList& inventory;ItemTupleArray*& tuples;void*& context;
  void operator()(TESForm* form,BGSTypedFormValuePair::SharedVal value)const {
-  unsigned int count=GetWorkshopComponentCount(useWorkshopCounts,value.i);
+  unsigned int count=Workshop_AdjustComponentCount(useWorkshopCounts,value.i);
   result=ListHasItem(inventory,form,count,tuples,0,context)&&result;
  }
 };
@@ -3263,11 +3264,12 @@ void* ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName(Co
 }   // namespace ns_ConcreteObjectFormFactory_BGSConstructibleObject_143_63_1_GetObjectName
 
 // @f4 0x1402ea3c0  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: BGSConstructibleObject factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetBGSConstructibleObjectFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_BGSConstructibleObject_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x3f);
 }
@@ -3498,7 +3500,7 @@ struct StringRegistry
 };
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(StringTable* table, StringTableEntry* entries, uint32_t hash,
+bool BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(StringTable* table, StringTableEntry* entries, uint32_t hash,
                   const char* const* key, bool* removed);
 
 bool BSTHashMapBase_Remove_BGSConstructibleObject(StringRegistry* registry, const char* const* aKey)
@@ -3507,18 +3509,18 @@ bool BSTHashMapBase_Remove_BGSConstructibleObject(StringRegistry* registry, cons
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
     bool removed;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(table, table->entries, hash, aKey, &removed);
+    return BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(table, table->entries, hash, aKey, &removed);
 }
 }   // namespace ns_BSTHashMapBase_Remove_BGSConstructibleObject
 
 // @f4 0x1402ea880  bscore/BSTScatterTable.h:691
 namespace ns_BSTScatterTableKernel_Remove_BGSArtObject {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(void* self, void* a, void* b, void* c, void* scratch);
+uintptr_t BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
 
 uintptr_t BSTScatterTableKernel_Remove_BGSArtObject(void* self, void* apTable, void* auiHashValue, void* aKey)
 {
     uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(self, apTable, auiHashValue, aKey, functor);
+    return BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
 }
 }   // namespace ns_BSTScatterTableKernel_Remove_BGSArtObject
 
@@ -3526,7 +3528,7 @@ uintptr_t BSTScatterTableKernel_Remove_BGSArtObject(void* self, void* apTable, v
 namespace ns_BSTScatterTableBase_RemoveImpl_BGSArtObject {
 // Helpers from the engine, bound by their addresses.
 void BSCRC32_GenerateCRC_uint64(uint64_t* out, uint64_t value, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(void* self, void* buckets, uint32_t hash, const uint64_t* key, void* out);
+bool BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(void* self, void* buckets, uint32_t hash, const uint64_t* key, void* out);
 
 // Layout of the map-like object: the bucket array lives at offset 0x20.
 struct BSTScatterTableBase {
@@ -3542,7 +3544,7 @@ bool BSTScatterTableBase_RemoveImpl_BGSArtObject(BSTScatterTableBase* self, cons
     uint32_t removed;
     uint64_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSArtObject(self, self->pTable, (uint32_t)hash, aKey, &removed);
+    return BSTScatterTableKernel_BGSConstructibleObject_ptr_BGSArtObject_ptr_ConditionalRemoveAt_AlwaysMatchFunctor(self, self->pTable, (uint32_t)hash, aKey, &removed);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSArtObject
 

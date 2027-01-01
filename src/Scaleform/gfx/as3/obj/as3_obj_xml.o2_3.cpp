@@ -9175,12 +9175,12 @@ public:
     virtual void unknown0b0();
     virtual void unknown0b8();
     virtual void unknown0c0();
-    virtual void unknown0c8(StringBuffer& buffer, long indent, uint32_t reserved, uint64_t options);
+    virtual void ToXMLString(StringBuffer& buffer, long indent, uint32_t reserved, uint64_t options);
 };
 
 void Scaleform_GFx_AS3_Instances_fl_XMLComment_ToString(XMLComment* object, StringBuffer& buf, long ident)
 {
-    object->unknown0c8(buf, ident, 0, 0);
+    object->ToXMLString(buf, ident, 0, 0);
 }
 
 }
@@ -9217,7 +9217,7 @@ struct XML {
     virtual void unka8() = 0;
     virtual void unkb0() = 0;
     virtual void unkb8() = 0;
-    virtual void unkc0(void* arg, uint32_t value) = 0;
+    virtual void ToString(void* arg, uint32_t value) = 0;
     virtual void unkc8() = 0;
     virtual uint32_t unkd0() = 0;
 };
@@ -9263,7 +9263,7 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ToString(XMLElement* object, void
         for (uint64_t index = 0; index < count; ++index) {
             XML* child = object->Children_Data_Data[index];
             if (child->unkd0() == 2)
-                child->unkc0(buf, ident);
+                child->ToString(buf, ident);
         }
     } else {
         object->ToXMLString(buf, ident, 0, 0);

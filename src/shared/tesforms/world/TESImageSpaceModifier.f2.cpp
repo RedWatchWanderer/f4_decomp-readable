@@ -31,7 +31,7 @@ struct NiFloatInterpolator {
 };
 struct Projection { float position[3], scale; };
 struct NiAVObject;
-struct CameraMethods { void* base[51]; void (*Update)(NiAVObject*); };
+struct CameraMethods { void* base[51]; void (*UpdateWorldBound)(NiAVObject*); };
 struct NiAVObject { CameraMethods* methods; char state[0x98]; Projection view, m_kWorldBound; };
 struct TESImageSpaceModifier {
     char form[0x20]; bool Data_bAnimatable; float Data_fDuration;
@@ -123,7 +123,7 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     kmodData.doubleVision = fdoubleval * weight;
     Point kcenter = this->Data_RadialBlurCenter;
     if (Data_bUseTargetForRadialBlur && apTarget) {
-        apTarget->methods->Update(apTarget);
+        apTarget->methods->UpdateWorldBound(apTarget);
         ImageSpaceManager_GetRadialBlurCenterFromWorldBound(&apTarget->m_kWorldBound, &kcenter);
     } else if (Data_bUseTargetForRadialBlur) {
         Point middle = {0.5f, 0.5f};
@@ -139,7 +139,7 @@ void TESImageSpaceModifier::Apply(float afAge, float weight, NiAVObject* apTarge
     Point focus = {fdofdistance, fdofrange};
     kcenter = focus;
     if (Data_bUseTargetForDepthOfField && apTarget) {
-        apTarget->methods->Update(apTarget);
+        apTarget->methods->UpdateWorldBound(apTarget);
         Projection& p = apTarget->m_kWorldBound;
         if ((p.position[0] != NiPoint3_ZERO || p.position[1] != NiPoint3_ZERO_y || p.position[2] != NiPoint3_ZERO_z)
             && p.scale != 0.0f && !PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 12)) ImageSpaceManager_GetDepthOfFieldParamsFromWorldBound(&p, &kcenter);

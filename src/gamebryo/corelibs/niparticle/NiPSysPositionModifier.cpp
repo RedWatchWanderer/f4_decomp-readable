@@ -165,7 +165,7 @@ struct MotionSource;
 struct MotionSourceDispatch
 {
     void (*inheritedMethods[45])();
-    void (*refresh)(MotionSource* source);
+    void (*ResolveAddedParticles)(MotionSource* source);
 };
 
 struct MotionSource
@@ -180,7 +180,7 @@ struct MotionSource
 
 bool NiPSysPositionModifier_Update(void*, float time, MotionSource* source, Vector3* positions)
 {
-    source->dispatch->refresh(source);
+    source->dispatch->ResolveAddedParticles(source);
     MotionSample* pkParticles = source->samples;
     for (uint16_t us = 0; us < source->count; ++us)
     {

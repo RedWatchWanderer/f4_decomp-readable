@@ -88,8 +88,9 @@ void RegisterHandlerSlot(int eContent, int eType) {
 }   // namespace ns_NiStepFloatKey_RegisterSupportedFunctions
 
 // @f4 0x141c50ec0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:144
+// src: PDB 1.10.155 name NiStepFloatKey::SaveToStream.
 void NiFloatKey_SaveBinary(void* self, void** e);
-void ProcessElements(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
+void NiStepFloatKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiFloatKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c50f20  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:63
 namespace ns_NiStepFloatKey_Copy {

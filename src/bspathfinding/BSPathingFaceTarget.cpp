@@ -70,7 +70,7 @@ public:
     virtual void Read(void* value);
     virtual void unk10();
     virtual void unk18();
-    virtual void ReadType(uint32_t* value);
+    virtual void DoRead(uint32_t* value);
 };
 
 struct BSPathingFaceTarget
@@ -93,7 +93,7 @@ struct BSPathingFaceTarget
 void BSPathingFaceTarget::Read(BSPathingStreamRead& arStream)
 {
     uint32_t type;
-    arStream.ReadType(&type);
+    arStream.DoRead(&type);
     eType = static_cast<FACE_TARGET_TYPE>(type);
     NiPoint3* pPoint = &Point;
     arStream.Read(&fAngle);

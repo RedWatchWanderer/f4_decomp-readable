@@ -24,7 +24,7 @@ struct ThreadData
 struct AllocatorVtable
 {
     void* unk00;
-    void* (*allocate)(void* allocator, uint32_t size);
+    void* (*blockAlloc)(void* allocator, uint32_t size);
 };
 
 struct State
@@ -40,7 +40,7 @@ void* hkbDampingModifier_createInternalState()
     void* tls = ((void* (*)(uint32_t))imp_TlsGetValue)(tlsIndex);
     ThreadData* threadData = (ThreadData*)tls;
     AllocatorVtable* vtable = *(AllocatorVtable**)threadData->allocator;
-    void* memory = vtable->allocate(threadData->allocator, 0x50);
+    void* memory = vtable->blockAlloc(threadData->allocator, 0x50);
     if (memory != 0) {
         State* state = (State*)memory;
         state->unk08 = 0xffff0001;

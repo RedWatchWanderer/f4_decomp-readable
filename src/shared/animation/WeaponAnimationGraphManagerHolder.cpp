@@ -326,13 +326,20 @@ struct RefCounted {
     volatile long refCount;
 };
 
+struct WeaponAnimationGraphManagerHolder {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual bool GetAnimationGraphManagerImpl(void**);
+};
+
 extern "C" void WeaponAnimationGraphManagerHolder_DetachWeaponManagerImpl(Cls* self, Cls* other)
 {
     void* spparentManager = nullptr;
     void* local38 = nullptr;
     if (reinterpret_cast<IAnimationGraphManagerHolder*>(other)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spparentManager))) {
-        void** vtbl2 = self->vtbl;
-        if (reinterpret_cast<bool(*)(void*, void**)>(vtbl2[4])(self, &local38)) {
+        if (reinterpret_cast<WeaponAnimationGraphManagerHolder*>(self)->GetAnimationGraphManagerImpl(&local38)) {
             BSAnimationGraphManager_RemoveDependentManager(spparentManager, &local38);
         }
     }

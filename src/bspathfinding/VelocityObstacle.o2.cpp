@@ -15,7 +15,7 @@ public:
 	virtual void ReadValue(void* apValue);
 	virtual void Reserved2();
 	virtual void Reserved3();
-	virtual void ReadCount(unsigned int& auiCount);
+	virtual void DoRead(unsigned int& auiCount);
 };
 
 struct NiPoint3ArraySmall120 {
@@ -50,7 +50,7 @@ void VelocityObstacle::Polygon::Read(BSPathingStreamRead& arStream)
 	ReadPoint(arStream, &BoundsMin);
 	ReadPoint(arStream, &BoundsMax);
 	unsigned int uinumVerts = 0;
-	arStream.ReadCount(uinumVerts);
+	arStream.DoRead(uinumVerts);
 	Vertices.SetSize(uinumVerts);
 	for (unsigned int i = 0; i < uinumVerts; ++i) {
 		ReadPoint(arStream, &Vertices.Data()[i]);

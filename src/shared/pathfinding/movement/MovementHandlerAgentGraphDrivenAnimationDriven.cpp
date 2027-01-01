@@ -290,9 +290,17 @@ struct TargetObject
     void** vtable;
 };
 
+struct BSPathingStreamWrite {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void DoWrite(uint32_t);
+};
+
 void MovementHandlerAgentGraphDrivenAnimationDriven_SaveGame(SourceObject* source, TargetObject* arStream)
 {
-    ((void (*)(TargetObject*, uint32_t))arStream->vtable[4])(arStream, source->State);
+    reinterpret_cast<BSPathingStreamWrite*>(arStream)->DoWrite(source->State);
 }
 
 // @f4 0x140282ed0  shared/pathfinding/movement/MovementHandlerAgentGraphDrivenAnimationDriven.cpp:160
@@ -857,14 +865,14 @@ struct IMovementState {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void DoGetMovementRotation();
 };
 
 
 void IMovementState_GetMovementRotation(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s9();
+    ((IMovementState*)((__int64)(self)))->DoGetMovementRotation();
     return;
 }
 }   // namespace ns_IMovementState_GetMovementRotation
@@ -880,14 +888,14 @@ struct IMovementState {
     virtual void s5();
     virtual void s6();
     virtual void s7();
-    virtual void s8();
+    virtual void DoGetRotationSpeed();
 };
 
 
 void IMovementState_GetRotationSpeed(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((IMovementState*)((__int64)(self)))->s8();
+    ((IMovementState*)((__int64)(self)))->DoGetRotationSpeed();
     return;
 }
 }   // namespace ns_IMovementState_GetRotationSpeed

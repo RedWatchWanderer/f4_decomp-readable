@@ -1986,7 +1986,7 @@
 },
 {
 "address":"0x141577b90",
-"symbol":"?SetIndexedSlot@@YAXPEA_KH_K@Z",
+"symbol":"?hkcdDynamicTree_CodecRaw_unsigned_int64_setChild@@YAXPEA_KH_K@Z",
 "size":9
 },
 {
@@ -17036,7 +17036,7 @@
 },
 {
 "address":"0x1416b3140",
-"symbol":"?SetByteBitAt1Mask4@@YAXPEAE_N@Z",
+"symbol":"?hknpStreamContactJacobianUtil_enableSticky@@YAXPEAE_N@Z",
 "size":14
 },
 {
@@ -19457,7 +19457,7 @@
 },
 {
 "address":"0x141994870",
-"symbol":"?finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFree@@YAXXZ",
+"symbol":"?finishLoadedObjecthkFreeListArrayhknpMotionPropertieshknpMotionPropertiesId8hknpMotionPropertiesFreeListArrayOperations@@YAXXZ",
 "size":3
 },
 {
@@ -19467,7 +19467,7 @@
 },
 {
 "address":"0x1419948f0",
-"symbol":"?finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8@@YAXXZ",
+"symbol":"?finishLoadedObjecthkFreeListArrayhknpShapeInstancehkHandleshort32767hknpShapeInstanceIdDiscriminant8hknpShapeInstance@@YAXXZ",
 "size":3
 },
 {
@@ -37867,7 +37867,7 @@
 },
 {
 "address":"0x141a5e760",
-"symbol":"?target@@YAXPEAUhkbClipTrigger@@@Z",
+"symbol":"?cleanupLoadedObjecthknpShapeInstance@@YAXPEAUhkbClipTrigger@@@Z",
 "size":98
 },
 {
@@ -60028,22 +60028,22 @@
 },
 {
 "address":"0x1416e52b0",
-"symbol":"?MaximumSignedInt@@YAHHH@Z",
+"symbol":"?hkMath_max2_int_2@@YAHHH@Z",
 "size":8
 },
 {
 "address":"0x1416e52c0",
-"symbol":"?MinimumSignedInt@@YAHHH@Z",
+"symbol":"?hkMath_min2_int@@YAHHH@Z",
 "size":8
 },
 {
 "address":"0x1416e52d0",
-"symbol":"?MinimumUnsignedInt@@YAIII@Z",
+"symbol":"?hkMath_min2_unsigned_int@@YAIII@Z",
 "size":8
 },
 {
 "address":"0x1416e52e0",
-"symbol":"?MaximumUnsignedInt@@YAIII@Z",
+"symbol":"?hkMath_max2_unsigned_int@@YAIII@Z",
 "size":8
 },
 {
@@ -64606,7 +64606,7 @@
 "functions":[
 {
 "address":"0x1418f9610",
-"symbol":"?checkConsistencyOfCacheStream@hknpSimulation@@SAXPEAVhknpWorld@@HAEAV?$hkBlockStream@UhknpCollisionCache@@@@AEAVhknpCollisionCacheStream@@_NPEAV?$hknpGrid@VRange@hkBlockStreamBase@@@@3@Z",
+"symbol":"?checkConsistencyOfCacheGrids@hknpSimulation@@SAXPEAVhknpWorld@@HAEAV?$hkBlockStream@UhknpCollisionCache@@@@AEAVhknpCollisionCacheStream@@_NPEAV?$hknpGrid@VRange@hkBlockStreamBase@@@@3@Z",
 "size":3
 },
 {
@@ -69993,7 +69993,7 @@
 },
 {
 "address":"0x1414c5340",
-"symbol":"?SetIndexedTransformAndState@@YAXPEAX0PEAUElementHandle@@@Z",
+"symbol":"?hknpWorldEx_freezeBodiesWhichLeftTheBroadPhase@@YAXPEAX0PEAUElementHandle@@@Z",
 "size":65
 },
 {
@@ -71673,7 +71673,7 @@
 },
 {
 "address":"0x1414d4410",
-"symbol":"?SetSignedMaximum@@YAXPEAH@Z",
+"symbol":"?hknpConstraintManager_ConstraintOps_invalidate@@YAXPEAH@Z",
 "size":7
 },
 {
@@ -78757,7 +78757,7 @@
 },
 {
 "address":"0x1417210c0",
-"symbol":"?SetHavokReferenceSlot@@YAXPEAUHavokReferenceSlots@@AEAVhkReferencedObject@@H@Z",
+"symbol":"?hknpCharacterStateManager_registerState@@YAXPEAUHavokReferenceSlots@@AEAVhkReferencedObject@@H@Z",
 "size":149
 },
 {
@@ -82863,7 +82863,7 @@
 },
 {
 "address":"0x141486df0",
-"symbol":"?ClearInlineStringAt10@@YAXPEAXPEA_K@Z",
+"symbol":"?std_allocator_StructuredError_destroy_StructuredError@@YAXPEAXPEA_K@Z",
 "size":51
 },
 {
@@ -82923,7 +82923,7 @@
 },
 {
 "address":"0x1414870f0",
-"symbol":"?ClearInlineStringAt18@@YAXPEAXPEA_K@Z",
+"symbol":"?std_allocator_ErrorInfo_destroy_ErrorInfo@@YAXPEAXPEA_K@Z",
 "size":51
 },
 {

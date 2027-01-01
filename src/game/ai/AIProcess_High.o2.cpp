@@ -1521,7 +1521,7 @@ extern "C" void* pPlayer;
 struct RefObjectVtbl
 {
     void* m_pad000;                    // +0x00
-    void (*m_pDestroy)(void* aSelf);   // +0x08
+    void (*DeleteThis)(void* aSelf);   // +0x08
 };
 
 // A reference-counted object.  src: reasoned name
@@ -1541,14 +1541,14 @@ struct NiPointer_NiAVObject
 struct SelfVtbl
 {
     char pad000[0x460];
-    void* (*m_pfn460)(void* aSelf);  // +0x460
+    void* (*Get3D)(void* aSelf);  // +0x460
 };
 
 // The part of the global player's virtual table this routine reaches.  src: reasoned name
 struct GlobalVtbl
 {
     char pad000[0x590];
-    void* (*m_pfn590)(void* aSelf);  // +0x590
+    void* (*GetCurrent3D)(void* aSelf);  // +0x590
 };
 
 // The reference object.  src: reasoned name
@@ -1573,9 +1573,9 @@ void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
 
     void* owner;
     if (self == pPlayer)
-        owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->m_pfn590(pPlayer);
+        owner = ((GlobalVtbl*)((Self*)pPlayer)->m_pVtbl)->GetCurrent3D(pPlayer);
     else
-        owner = self->m_pVtbl->m_pfn460(self);
+        owner = self->m_pVtbl->Get3D(self);
 
     bool flag = true;
     NiAVObject* result = (NiAVObject*)BSUtilities_GetObjectByName(owner, (void*)((char*)pheadpart + 0x170), flag, flag);
@@ -1590,7 +1590,7 @@ void FindActorEyeObject(Self* self, NiPointer_NiAVObject* arNode)
         {
             long refs = _InterlockedDecrement(&old->m_uiRefCount);
             if (refs == 0)
-                old->m_pVtbl->m_pDestroy(old);
+                old->m_pVtbl->DeleteThis(old);
         }
     }
 }
@@ -1939,7 +1939,7 @@ struct NiRefObject {
 };
 struct vc4 {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char pPlayer[];
@@ -2022,7 +2022,7 @@ void FindActorEyeGeometry(__int64 apActor, __int64 arGeo)
         if (t31 == (int)0) {
             (*(__int64*)((char*)(v1005)));
             v1115 = (__int64)(v1005);
-            ((vc4*)(v1115))->s1();
+            ((vc4*)(v1115))->DeleteThis();
         }
     }
     return;
@@ -4101,8 +4101,8 @@ public:
     virtual void PrecacheData(); virtual void WornArmorChanged(); virtual void ProcessTracking(); virtual void CreateActorMover();
     virtual void DestroyActorMover(); virtual void ShouldRespondToActorCollision(); virtual void CheckClampDamageModifier(); virtual void ValidateNewPath();
     virtual void InitiateSpectator();
-    virtual uint32_t GetViolentCrimeGold(const TESFaction* apFaction) const;      // slot 0x134 (guessed name)
-    virtual uint32_t GetNonViolentCrimeGold(const TESFaction* apFaction) const;   // slot 0x135 (guessed name)
+    virtual uint32_t GetViolentCrimeGoldValue(const TESFaction* apFaction) const;      // slot 0x134 (guessed name)
+    virtual uint32_t GetNonViolentCrimeGoldValue(const TESFaction* apFaction) const;   // slot 0x135 (guessed name)
 
     bool IsFightingOrAlarmed() const;
     bool IsPlayerResistingArrest();
@@ -4222,8 +4222,8 @@ bool CheckShouldArrest(Actor* apOwner, Actor* apTarget)
                 if (pfaction->GetPCAnEnemy() && pPlayer->GetCrimeGoldValue(pfaction) != 0) {
                     bflag = true;
                 } else {
-                    uint32_t iviolent = pPlayer->GetViolentCrimeGold(pfaction);
-                    uint32_t inonviolent = pPlayer->GetNonViolentCrimeGold(pfaction);
+                    uint32_t iviolent = pPlayer->GetViolentCrimeGoldValue(pfaction);
+                    uint32_t inonviolent = pPlayer->GetNonViolentCrimeGoldValue(pfaction);
                     if (iArrestOnSightNonViolent.uValue.i > 0 &&
                         inonviolent > (uint32_t)iArrestOnSightNonViolent.uValue.i) {
                         bflag = true;
@@ -8624,7 +8624,7 @@ namespace ns_NiPointer_ActorKnowledge_operator_assign_AIProcess_High {
 // with 1 in edx to free).
 struct NiRefObject {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -8645,7 +8645,7 @@ NiPointer_ActorKnowledge* NiPointer_ActorKnowledge_operator_assign_AIProcess_Hig
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -9755,10 +9755,11 @@ uint32_t Array::BSTArray_AddUninitialized_SubgraphIdentifier()
 }   // namespace ns_BSTArray_AddUninitialized_SubgraphIdentifier
 
 // @f4 0x140e6bdc0  bscore/BSTArray.inl:731
+// src: PDB 1.10.155 name BSTArray::AddUninitialized.
 extern const void* const BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable[];
 
 // src: REASONED grows the array using the allocator identified by RTTI and returns the new entry index.
-uint32_t AppendInlineEntryOfSize4(uint8_t* fields) {
+uint32_t BSTArray_DEFAULT_OBJECT_BSTSmallArrayHeapAllocator_AddUninitialized(uint8_t* fields) {
     uint32_t capacity = *reinterpret_cast<uint32_t*>(fields) & 0x7fffffff;
     const void* callback[] = {BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_8_vftable, fields};
     return reinterpret_cast<BSTArrayBase*>(fields + 0x10)->AddUninitialized(
@@ -10776,10 +10777,11 @@ uint32_t RandomDialogueStoryEventProcessor_ProcessEvent(uint64_t self, uint64_t 
 }
 
 // @f4 0x140e6d370  shared/ai/ActorValue.h:221
+// src: PDB 1.10.155 name ActorValue::QIDLE_CHATTER_TIME_MAX.
 extern const uint64_t* BSTSingletonImplicit_ActorValue_QInstance();
 
 // src: REASONED reads the requested slot from the shared object.
-uint64_t ReadSharedQwordSlotF0() {
+uint64_t ActorValue_QIDLE_CHATTER_TIME_MAX() {
     return BSTSingletonImplicit_ActorValue_QInstance()[30];
 }
 

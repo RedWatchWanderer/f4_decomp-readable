@@ -1181,6 +1181,7 @@ void mergeSubTree(Node* mainTree, Node* subTree, int destTimerId, int sourceTime
 }   // namespace ns_mergeSubTree
 
 // @f4 0x141aa4570  Havok/common/base/monitor/monitorstreamanalyzer/hkMonitorStreamAnalyzer.cpp:1409
+// src: PDB 1.10.155 name printStatisticsByType.
 class Dummy;
 
 template <typename Ops, typename Allocator = hkContainerHeapAllocator>
@@ -1228,7 +1229,7 @@ extern "C" bool hkCompareInfosBySize(const hkMonitorStreamAnalyzerPrintByTypeInf
 extern "C" void hkBuildSizePerName(const hkMonitorNode* root, hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator>* map);
 extern "C" void printSingleNodeValues(hkOstream* os, float totalTime, const hkMonitorNode* node);
 
-void printByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
+void printStatisticsByType(hkOstream* os, const hkMonitorNode* root, float minPercent) {
     hkArray<hkMonitorStreamAnalyzerPrintByTypeInfo*, hkContainerTempAllocator> arr;
     {
         hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator> map;

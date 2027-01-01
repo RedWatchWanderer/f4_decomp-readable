@@ -370,6 +370,7 @@ void* BSTBTreePolicy_NewNode_BSScript(layout::BSTBTreePolicy_Object* pool)
 }   // namespace ns_BSTBTreePolicy_NewNode_BSScript
 
 // @f4 0x142767b00  bscore/bstlocklessqueue.h:289
+// src: PDB 1.10.155 name BSTLocklessQueue::PtrMultiProdCons::Next.
 // Lock-free ring of 256 pointers: reader reserve and publish cursors, writer publish cursor.  src: reasoned (layout from use; push side 0x140186f80)
 struct LockFreePointerRing {
     void* QueueA[256];
@@ -380,8 +381,8 @@ struct LockFreePointerRing {
     volatile long uiQueueEnd;
 };
 
-// src: reasoned name (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
-void* PopPointer(LockFreePointerRing* ring)
+// description (ours): (reserves the next published slot, takes and clears its item, then advances the read cursor over cleared slots)
+void* BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(LockFreePointerRing* ring)
 {
     unsigned int i = ring->uiQueueStart;
     for (;;) {
@@ -705,15 +706,15 @@ bool WritableTypeTable::QEmpty()
 }   // namespace ns_BSScript_Internal_WritableTypeTable_QEmpty
 
 // @f4 0x1427682c0  bssystem/bstpointerandflags.h:173
-// src: reasoned - tests an indexed bit in a 64-bit flag word.
-bool IsWideFlagSet(const unsigned __int64* flags, unsigned int index)
+// src: PDB 1.10.155 name BSTPointerAndFlags::QFlag; description (ours): tests an indexed bit in a 64-bit flag word.
+bool BSTPointerAndFlags_BSTSmartPointer_Object_QFlag(const unsigned __int64* flags, unsigned int index)
 {
     return (*flags & (1ULL << index)) != 0;
 }
 
 // @f4 0x1427682d0  bsscript/BSScriptObject.h:175
-// src: reasoned - tests whether any flag bits above the lowest three are set.
-bool HasHigherFlagBits(const unsigned int* flags)
+// src: PDB 1.10.155 name BSScript::Object::QHasPropInitsRemaining; description (ours): tests whether any flag bits above the lowest three are set.
+bool BSScript_Object_QHasPropInitsRemaining(const unsigned int* flags)
 {
     return (*flags & ~7u) > 0u;
 }
@@ -738,8 +739,8 @@ bool Counter::BSScript_Internal_EventRelay_QHasRelays() const
 }
 
 // @f4 0x1427682f0  bsscript/BSScriptObject.h:70
-// src: REASONED returns bit one of the referenced 32-bit value.
-uint32_t GetSecondBitFromDword(const uint32_t* value) {
+// src: PDB 1.10.155 name BSScript::Object::QInitialized; description (ours): returns bit one of the referenced 32-bit value.
+uint32_t BSScript_Object_QInitialized(const uint32_t* value) {
     return (*value >> 1) & 1u;
 }
 
@@ -1139,8 +1140,8 @@ uint32_t BSTScatterTableBase::BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray(
 }   // namespace ns_BSTScatterTableBase_QSizeImpl_BSTSmallSharedArray
 
 // @f4 0x1427685c0  bscore/BSTScatterTable.h:1243
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSTScatterTableBase::QSizeImpl; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint32_t BSTScatterTableBase_unsigned_int64_BSTSmartPointer_EventRelay_QSizeImpl(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
 
@@ -3583,6 +3584,7 @@ void BSTArray_RemoveFast_Array(void* self, uint32_t index, uint32_t count)
 }
 
 // @f4 0x14276a320  bscore/BSTArray.inl:1146
+// src: PDB 1.10.155 name BSTArray::RemoveFast.
 struct Ref {
     void* vtbl;
     volatile long uiRefCount;
@@ -3608,11 +3610,10 @@ struct Arr {
     uint32_t cap;
     uint32_t size;
 
-    // src: reasoned name
-    void __fastcall RemoveRange(uint32_t idx, uint32_t count);
+    void __fastcall RemoveFast(uint32_t idx, uint32_t count);
 };
 
-void __fastcall Arr::RemoveRange(uint32_t idx, uint32_t count) {
+void __fastcall Arr::RemoveFast(uint32_t idx, uint32_t count) {
     uint32_t tail = size - idx - count;
     uint32_t moveCnt = count;
     if (tail < count) {
@@ -5127,7 +5128,7 @@ bool BSTCommonMessageQueue<BSScript::Internal::FunctionMessage>::TryPop(BSScript
 
 // @f4 0x14276c6d0  bssystem/BSTMessageQueue.h:279
 namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPop {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(void* ring);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(void* ring);
 extern "C" void BSTSmartPointer_operator_assign_BSScript_Stack_BSTSmartPointerIntrusiveRefCount_BSScriptInternalVirtualMachine(void* self, void* ptr);
 extern "C" void BSScript_Internal_SuspendedStack_dtor(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void* self, void* ptr);
@@ -5142,7 +5143,7 @@ extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128
     void* ring = self->pLLQueue;
     void* pmessage;
     if (ring != nullptr) {
-        pmessage = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(reinterpret_cast<uint8_t*>(ring) + 0x800);
+        pmessage = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(reinterpret_cast<uint8_t*>(ring) + 0x800);
     } else {
         pmessage = nullptr;
     }
@@ -5214,7 +5215,7 @@ bool BSTCommonMessageQueue_BSScript_Internal_FunctionMessage::TryPush(const BSSc
 
 // @f4 0x14276c7f0  bssystem/BSTMessageQueue.h:253
 namespace ns_BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush {
-extern "C" void* BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(void* self);
+extern "C" void* BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(void* self);
 extern "C" void BSTLocklessQueue_PtrMultiProdCons_Add_BSScript(void* self, void* ptr);
 
 struct BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128 {
@@ -5239,7 +5240,7 @@ struct SuspendedStack {
 extern "C" bool BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128_TryPush(BSTCommonStaticMessageQueue_BSScript_Internal_SuspendedStack_128* self, SuspendedStack* aMessage)
 {
     void* rcx = static_cast<uint8_t*>(self->pLLQueue) + 0x1200;
-    void* rax = BSTLocklessQueue_PtrMultiProdCons_Next_BSScript(rcx);
+    void* rax = BSTLocklessQueue_PtrMultiProdCons_SuspendedStack_256_Next(rcx);
     void* rdx = rax;
     bool bresult = (rax != nullptr);
     if (bresult) {
@@ -5546,8 +5547,8 @@ void* BSTThreadScrapSTLAllocator_allocate_lambda_b16391e4(ScrapAllocator*, size_
 }   // namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_b16391e4
 
 // @f4 0x14276d010  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary300(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_FunctionMessage_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

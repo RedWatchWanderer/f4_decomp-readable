@@ -618,7 +618,7 @@ public:
     virtual void UpdateFeedbackGraphSpeedAndDirection();
     virtual void UpdateActor3DPosition();
     virtual void PrecacheData();
-    virtual void UpdateEquippedWeight(const BGSObjectInstance& arInstance);    // 960
+    virtual void WornArmorChanged(const BGSObjectInstance& arInstance);    // 960
 
     void GetInventoryEncumbrance(float& arfCurrent, float& arfMax);
 };
@@ -649,7 +649,7 @@ void PipboyPlayerInfoData::UpdateCarryWeightData()
 {
     {
         BGSObjectInstance kInstance(0, 0);
-        pPlayer->UpdateEquippedWeight(kInstance);
+        pPlayer->WornArmorChanged(kInstance);
     }
     float fcurrenc;
     float fmaxenc;

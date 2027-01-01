@@ -56,6 +56,7 @@ uint32_t NiStepBoolKey_RegisterLoader()
 }   // namespace ns_NiStepBoolKey_RegisterLoader
 
 // @f4 0x141c4ffb0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:28
+// src: PDB 1.10.155 name NiStepBoolKey::RegisterSupportedFunctions.
 extern "C" {
 void NiStepBoolKey_Interpolate(void);
 void NiStepBoolKey_Equal(void);
@@ -71,8 +72,7 @@ extern void* NiAnimationKey_ms_inserts[];
 }
 
 // Registers handler slot callbacks in global dispatch tables.
-// src: reasoned name
-void RegisterHandlerSlot(int a, int b) {
+void NiStepBoolKey_RegisterSupportedFunctions(int a, int b) {
     intptr_t idx = (intptr_t)a * 6 + b;
     NiAnimationKey_ms_interps[idx] = (void*)&NiStepBoolKey_Interpolate;
     NiAnimationKey_ms_curves[idx] = 0;
@@ -84,8 +84,9 @@ void RegisterHandlerSlot(int a, int b) {
 }
 
 // @f4 0x141c50130  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:132
+// src: PDB 1.10.155 name NiStepBoolKey::SaveToStream.
 void NiBoolKey_SaveBinary(void* self, void** e);
-void ProcessElements(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiBoolKey_SaveBinary(stream, pkKeys + i); }
+void NiStepBoolKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys) { for (uint32_t i = 0; i < uiNumKeys; i++) NiBoolKey_SaveBinary(stream, pkKeys + i); }
 
 // @f4 0x141c50190  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:51
 namespace ns_NiStepBoolKey_Copy {

@@ -1103,8 +1103,9 @@ int32_t TESObjectCELL_GetGroupSubBlockKey(TESForm* form)
 }   // namespace ns_TESObjectCELL_GetGroupSubBlockKey
 
 // @f4 0x1403ae840  shared/tesforms/world/TESObjectCELL.cpp:2456
+// src: PDB 1.10.155 name TESObjectCELL::CalcExtGroupBlockKey.
 // src: groups signed cell coordinates in 32-cell intervals and packs the resulting pair.
-uint32_t PackCellBlockCoordinates(int aiX, int aiY)
+uint32_t TESObjectCELL_CalcExtGroupBlockKey(int aiX, int aiY)
 {
     int16_t column = static_cast<int16_t>(aiX >> 5);
     uint16_t row = static_cast<uint16_t>(aiY >> 5);
@@ -1112,8 +1113,9 @@ uint32_t PackCellBlockCoordinates(int aiX, int aiY)
 }
 
 // @f4 0x1403ae860  shared/tesforms/world/TESObjectCELL.cpp:2471
+// src: PDB 1.10.155 name TESObjectCELL::CalcExtGroupSubBlockKey.
 // src: groups signed cell coordinates in 8-cell intervals and packs the resulting pair.
-uint32_t PackCellSubBlockCoordinates(int aiX, int aiY)
+uint32_t TESObjectCELL_CalcExtGroupSubBlockKey(int aiX, int aiY)
 {
     int16_t column = static_cast<int16_t>(aiX >> 3);
     uint16_t row = static_cast<uint16_t>(aiY >> 3);
@@ -1313,8 +1315,8 @@ uint8_t TESObjectCELL_GetPersistentCell(const BGSMovableStatic* object)
 }
 
 // @f4 0x1403af4b0  shared/tesforms/world/TESObjectCELL.cpp:9419
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask400(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectCELL::SetPersistentCell; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectCELL_SetPersistentCell(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x400;
     } else {
@@ -1585,7 +1587,7 @@ public:
     virtual void UnknownVirtual0B6();
     virtual void UnknownVirtual0B7();
     virtual void UnknownVirtual0B8();
-    virtual void UpdateCellState();
+    virtual void TryMoveToMiddleLow();
 };
 
 
@@ -1737,7 +1739,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
             TESObjectREFR* reference = ReferencesA[index];
             if (reference) {
                 _InterlockedIncrement(&reference->handleRefCount);
-                reference->UpdateCellState();
+                reference->TryMoveToMiddleLow();
                 BSHandleRefObject* handle = reference;
                 if ((_InterlockedDecrement(&handle->handleRefCount) & 0x3ff) == 0)
                     handle->DeleteThis();
@@ -3339,9 +3341,10 @@ extern "C" void TESObjectCELL_SetDataFogHeightRange(TESObjectCELL_SetDataFogHeig
 }
 
 // @f4 0x1403b0cc0  shared/tesforms/world/TESObjectCELL.cpp:3504
+// src: PDB 1.10.155 name TESObjectCELL::GetDataFogFarHeightMid.
 extern float BGSLightingTemplate_GetDataFogFarHeightMid(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
-float GetCapturedOverrideScalar(const void *capture) {
+float TESObjectCELL_GetDataFogFarHeightMid(const void *capture) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -3623,6 +3626,7 @@ extern "C" void TESObjectCELL_SetDataFogClamp(TESObjectCELL_SetDataFogClamp_Targ
 }
 
 // @f4 0x1403b0e80  shared/tesforms/world/TESObjectCELL.cpp:3625
+// src: PDB 1.10.155 name TESObjectCELL::GetDataFogHighDensityScale.
 struct ScaleSource {
     uint8_t unknown00[0x58];
     uint8_t flags;
@@ -3641,8 +3645,8 @@ struct ScaledObject {
 
 float BGSLightingTemplate_GetDataFogHighDensityScale(void* scaleOverride);
 
-// src: reasoned name (reads the scale from the object's source, or from its override, else 1.0)
-float GetObjectScale(ScaledObject* object)
+// description (ours): (reads the scale from the object's source, or from its override, else 1.0)
+float TESObjectCELL_GetDataFogHighDensityScale(ScaledObject* object)
 {
     if (object->flags & 1) {
         ScaleSource* source = object->source;
@@ -3814,9 +3818,10 @@ extern "C" void TESObjectCELL_SetDataLightFadeStart(TESObjectCELL_SetDataLightFa
 }
 
 // @f4 0x1403b0fd0  shared/tesforms/world/TESObjectCELL.cpp:3130
+// src: PDB 1.10.155 name TESObjectCELL::GetDataLightFadeEnd.
 extern float BGSLightingTemplate_GetDataLightFadeEnd(const void *owner);
 // src: reasoned lookup of a captured value with an optional owner override.
-float GetCapturedOverrideWeight(const void *capture) {
+float TESObjectCELL_GetDataLightFadeEnd(const void *capture) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -4056,9 +4061,10 @@ void TESObjectCELL::SetDataCoord(int32_t aiX, int32_t aiY)
 }   // namespace ns_TESObjectCELL_SetDataCoord
 
 // @f4 0x1403b1160  shared/tesforms/world/TESObjectCELL.cpp:2846
+// src: PDB 1.10.155 name TESObjectCELL::GetDataDirectionalAmbientColor.
 extern int32_t BGSLightingTemplate_GetDataDirectionalAmbientColor(const void *owner, int32_t index);
 // src: reasoned lookup of a captured value with an optional owner override.
-int32_t GetCapturedOverrideComponent(const void *capture, int32_t index) {
+int32_t TESObjectCELL_GetDataDirectionalAmbientColor(const void *capture, int32_t index) {
   const uint8_t *data = static_cast<const uint8_t *>(capture);
   if (data[0x40] & 1) {
     const void *entry = *reinterpret_cast<void *const *>(data + 0x50);
@@ -4582,7 +4588,7 @@ namespace ns_TESObjectCELL_AttachToPortalGraph {
 struct NiNode;
 struct NodeMethods {
   void *destructor;
-  void (*deleteThis)(NiNode *);
+  void (*DeleteThis)(NiNode *);
   void *sceneMethods[56];
   void (*attachChild)(NiNode *, NiNode *, bool);
 };
@@ -4667,7 +4673,7 @@ void TESObjectCELL::AttachToPortalGraph() {
         BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, node);
         long remaining = _InterlockedDecrement(&node->m_uiRefCount);
         if (!remaining)
-          node->methods->deleteThis(node);
+          node->methods->DeleteThis(node);
       }
     }
   }
@@ -5816,8 +5822,8 @@ bool TESObjectCELL::HasLoadedCombinedObjects()
 }   // namespace ns_TESObjectCELL_HasLoadedCombinedObjects
 
 // @f4 0x1403b3870  shared/tesforms/world/TESObjectCELL.cpp:14277
-// src: reasoned — tests a count in an optional object state block.
-uint32_t HasObjectStateCount(const TESObjectCELL* object) {
+// src: PDB 1.10.155 name TESObjectCELL::HasAttachedCombinedObjects; description (ours): — tests a count in an optional object state block.
+uint32_t TESObjectCELL_HasAttachedCombinedObjects(const TESObjectCELL* object) {
   layout::LOADED_CELL_DATA* state = reinterpret_cast<layout::LOADED_CELL_DATA*>(object->pLoadedData);
   uint32_t result = 0;
   if (state) {
@@ -8062,8 +8068,8 @@ bool TESObjectCELL::GetOffLimits()
 }   // namespace ns_TESObjectCELL_GetOffLimits
 
 // @f4 0x1403b5670  shared/tesforms/world/TESObjectCELL.cpp:2577
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectCELL::SetOffLimits; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectCELL_SetOffLimits(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x20000;
     } else {
@@ -10754,7 +10760,7 @@ struct TESObjectCELL;
 
 struct TextureSourceDispatch {
     void (*inheritedMethods[58])();
-    const char* (*GetTextureStem)(TESObjectCELL*);
+    const char* (*GetFormEditorID)(TESObjectCELL*);
 };
 
 extern void TESObjectCELL_GetLocalMapTexturePath(TESObjectCELL* source);
@@ -10773,7 +10779,7 @@ void TESObjectCELL::TESObjectCELL_GetInteriorLocalMapTextureName(TextureName* aS
     if (textureFlags & 1) {
         TESObjectCELL_GetLocalMapTexturePath(this);
         char pfilename[260];
-        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetTextureStem(this));
+        BSsprintf_char_uint64(pfilename, sizeof(pfilename), "%s.dds", dispatch->GetFormEditorID(this));
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(aString, pfilename);
     }
 }
@@ -10900,7 +10906,7 @@ float RegionCell::TESObjectCELL_GetScaleBasedOnLocation(void* point, int kind, R
 // @f4 0x1403bce30  shared/tesforms/world/TESObjectCELL.cpp:8438
 namespace ns_TESObjectCELL_IsPointInCellExterior {
 // Cell-grid coordinates of a map cell (4096 world units per cell).
-// src: reasoned name (the grid PackCellBlockCoordinates in this unit uses)
+// src: reasoned name (the grid TESObjectCELL_CalcExtGroupBlockKey in this unit uses)
 struct CellGridCoordinates
 {
     int32_t x;
@@ -13033,7 +13039,7 @@ public:
     virtual void VirtualSlot133();
     virtual void VirtualSlot134();
     virtual void VirtualSlot135();
-    virtual void ClearPersistent3D(unsigned int aValue, bool aFlag);
+    virtual void Set3D(unsigned int aValue, bool aFlag);
 
     char pad[0x20 - sizeof(void*)];
 };
@@ -13085,7 +13091,7 @@ void TESObjectCELL::TESObjectCELL_ClearPersistentRef3D()
             continue;
         pRef->IncRefCount();
         if (pRef != TESObjectREFR_pPlayerRefr && TESObjectREFR_GetRefPersists(pRef))
-            pRef->ClearPersistent3D(0, true);
+            pRef->Set3D(0, true);
         pRef->DecRefCount();
     }
     kSpinLock.Unlock();
@@ -15103,6 +15109,142 @@ struct TESObjectCELL
 extern "C" void TESObjectCELL_CellRefLockEnter(void* pOwner);
 extern "C" void* ExtraDataList_GetPrimitive(void* pObject);
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void DetachHavok(uint32_t);
+};
+
 // Processes the entries of type 0x41.  src: reasoned name
 void TESObjectCELL::DetachHavokForActors()
 {
@@ -15133,7 +15275,7 @@ void TESObjectCELL::DetachHavokForActors()
                 continue;
             }
         }
-        (*(void (**)(void*, uint32_t))((char*)*(void***)pEntry + 0x420))(pEntry, 0);
+        reinterpret_cast<TESObjectREFR*>(pEntry)->DetachHavok(0);
         pEntry->m_kRef.DecRef();
     }
     // Release the recursive lock.
@@ -15581,6 +15723,142 @@ struct NiPointer_TESObjectREFR {
     void* m_pObject;
 };
 
+struct TESObjectREFR {
+    virtual void Unk00();
+    virtual void Unk01();
+    virtual void Unk02();
+    virtual void Unk03();
+    virtual void Unk04();
+    virtual void Unk05();
+    virtual void Unk06();
+    virtual void Unk07();
+    virtual void Unk08();
+    virtual void Unk09();
+    virtual void Unk0A();
+    virtual void Unk0B();
+    virtual void Unk0C();
+    virtual void Unk0D();
+    virtual void Unk0E();
+    virtual void Unk0F();
+    virtual void Unk10();
+    virtual void Unk11();
+    virtual void Unk12();
+    virtual void Unk13();
+    virtual void Unk14();
+    virtual void Unk15();
+    virtual void Unk16();
+    virtual void Unk17();
+    virtual void Unk18();
+    virtual void Unk19();
+    virtual void Unk1A();
+    virtual void Unk1B();
+    virtual void Unk1C();
+    virtual void Unk1D();
+    virtual void Unk1E();
+    virtual void Unk1F();
+    virtual void Unk20();
+    virtual void Unk21();
+    virtual void Unk22();
+    virtual void Unk23();
+    virtual void Unk24();
+    virtual void Unk25();
+    virtual void Unk26();
+    virtual void Unk27();
+    virtual void Unk28();
+    virtual void Unk29();
+    virtual void Unk2A();
+    virtual void Unk2B();
+    virtual void Unk2C();
+    virtual void Unk2D();
+    virtual void Unk2E();
+    virtual void Unk2F();
+    virtual void Unk30();
+    virtual void Unk31();
+    virtual void Unk32();
+    virtual void Unk33();
+    virtual void Unk34();
+    virtual void Unk35();
+    virtual void Unk36();
+    virtual void Unk37();
+    virtual void Unk38();
+    virtual void Unk39();
+    virtual void Unk3A();
+    virtual void Unk3B();
+    virtual void Unk3C();
+    virtual void Unk3D();
+    virtual void Unk3E();
+    virtual void Unk3F();
+    virtual void Unk40();
+    virtual void Unk41();
+    virtual void Unk42();
+    virtual void Unk43();
+    virtual void Unk44();
+    virtual void Unk45();
+    virtual void Unk46();
+    virtual void Unk47();
+    virtual void Unk48();
+    virtual void Unk49();
+    virtual void Unk4A();
+    virtual void Unk4B();
+    virtual void Unk4C();
+    virtual void Unk4D();
+    virtual void Unk4E();
+    virtual void Unk4F();
+    virtual void Unk50();
+    virtual void Unk51();
+    virtual void Unk52();
+    virtual void Unk53();
+    virtual void Unk54();
+    virtual void Unk55();
+    virtual void Unk56();
+    virtual void Unk57();
+    virtual void Unk58();
+    virtual void Unk59();
+    virtual void Unk5A();
+    virtual void Unk5B();
+    virtual void Unk5C();
+    virtual void Unk5D();
+    virtual void Unk5E();
+    virtual void Unk5F();
+    virtual void Unk60();
+    virtual void Unk61();
+    virtual void Unk62();
+    virtual void Unk63();
+    virtual void Unk64();
+    virtual void Unk65();
+    virtual void Unk66();
+    virtual void Unk67();
+    virtual void Unk68();
+    virtual void Unk69();
+    virtual void Unk6A();
+    virtual void Unk6B();
+    virtual void Unk6C();
+    virtual void Unk6D();
+    virtual void Unk6E();
+    virtual void Unk6F();
+    virtual void Unk70();
+    virtual void Unk71();
+    virtual void Unk72();
+    virtual void Unk73();
+    virtual void Unk74();
+    virtual void Unk75();
+    virtual void Unk76();
+    virtual void Unk77();
+    virtual void Unk78();
+    virtual void Unk79();
+    virtual void Unk7A();
+    virtual void Unk7B();
+    virtual void Unk7C();
+    virtual void Unk7D();
+    virtual void Unk7E();
+    virtual void Unk7F();
+    virtual void Unk80();
+    virtual void Unk81();
+    virtual void Unk82();
+    virtual void Unk83();
+    virtual void DetachHavok(int);
+};
+
 extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, NiPointer_TESObjectREFR* arspRef)
 {
     if (self->flags40 & 1) {
@@ -15601,7 +15879,7 @@ extern "C" void TESObjectCELL_DetachHavok_NiPointer(const TESObjectCELL* self, N
     }
     void* vtable3 = arspRef->m_pObject;
     void** fn = *reinterpret_cast<void***>(vtable3);
-    reinterpret_cast<void(*)(void*, int)>(fn[0x420 / 8])(vtable3, 0);
+    reinterpret_cast<TESObjectREFR*>(vtable3)->DetachHavok(0);
 }
 }   // namespace ns_TESObjectCELL_DetachHavok_NiPointer
 
@@ -18901,7 +19179,7 @@ struct CollisionObject {
 
 struct NiAVObjectVtable {
     uint8_t pad[0x460];
-    NiObjectNET* (*getControllerTarget)(NiAVObject*);
+    NiObjectNET* (*Get3D)(NiAVObject*);
 };
 
 struct NiAVObject {
@@ -18934,7 +19212,7 @@ int32_t RunAnimVisitor::TESObjectCELL_lambda_acd994bc_operator_call(AttachedRefD
         useController = obj->collisionObject->HasFlagBit13();
     }
     if (useController) {
-        NiObjectNET* target = obj->vtable->getControllerTarget(obj);
+        NiObjectNET* target = obj->vtable->Get3D(obj);
         NiTimeController* controller = static_cast<NiTimeController*>(NiObjectNET_GetController(target, &BSAttachRefController_ms_RTTI));
         if (controller) {
             data->object = controller->targetObject;
@@ -20431,14 +20709,14 @@ struct Record {
 
 extern Dispatcher* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(DispatchSink* sink, Record* record);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(DispatchSink* sink, Record* record);
 
 bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** aHandle) {
     Record* record = *aHandle;
     Dispatcher* dispatcher = BSTSingletonSDMBase_pinstanceS_ModelDB;
     uint32_t kind = record->Ctrl & 0x70000000;
     if (kind == 0x10000000 || kind == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(&dispatcher->sink, record);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(&dispatcher->sink, record);
         record->Ctrl;
     }
     return true;
@@ -20449,7 +20727,7 @@ bool TESObjectCELL_lambda_2d4f3138_operator_call(void* unused, Record** aHandle)
 namespace ns_TESObjectCELL_lambda_2d4f3138_helper_func_cdecl {
 extern void* BSTSingletonSDMBase_pinstanceS_ModelDB;
 
-void BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(void* list, ManagedObject* object);
+void BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(void* list, ManagedObject* object);
 
 // Hands the object to the global manager when it is in state 1 or 2; always returns true.
 bool TESObjectCELL_lambda_2d4f3138_helper_func_cdecl(ManagedObject* const& aHandle)
@@ -20458,7 +20736,7 @@ bool TESObjectCELL_lambda_2d4f3138_helper_func_cdecl(ManagedObject* const& aHand
     ManagedObject* item = aHandle;
     uint32_t state = item->flags & 0x70000000;
     if (state == 0x10000000 || state == 0x20000000) {
-        BSResource_EntryDBBase_ForceLoadEntry_BGSCombinedCellGeometryDB(manager + 0x100, item);
+        BSResource_EntryDBBase_EntryDBTraits_DBTraits_ForceLoadEntry(manager + 0x100, item);
         item->flags;  // the state word is read once more after the hand-over
     }
     return true;

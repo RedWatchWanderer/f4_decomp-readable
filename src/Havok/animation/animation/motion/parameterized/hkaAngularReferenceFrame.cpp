@@ -324,7 +324,7 @@ void hkaAngularReferenceFrame_operator_delete(GameObject* object, uint64_t index
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f9e190  Havok/animation/animation/motion/parameterized/hkaParameterizedReferenceFrame.h:19
@@ -339,7 +339,7 @@ void hkaParameterizedReferenceFrame_operator_delete(GameObject* object, uint64_t
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x141f9e200

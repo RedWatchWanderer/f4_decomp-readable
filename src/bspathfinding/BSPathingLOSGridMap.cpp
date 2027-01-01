@@ -628,19 +628,19 @@ extern "C" void BSPathingLocation_Write(void* self, void* ptr);
 
 struct Vtbl {
     uint8_t unk00[0x8];
-    void (*fn08)(void* self, float value);
+    void (*DoWrite)(void* self, float value);
 };
 
 extern "C" void BSPathingLOSGridMap_Write(BSPathingLOSGridMap* self, void* aStream)
 {
     BSPathingStream_Trait_Write_BSPathingLOSGrid(aStream, reinterpret_cast<uint8_t*>(self) + 8);
     Vtbl* vtbl = *reinterpret_cast<Vtbl**>(aStream);
-    vtbl->fn08(aStream, self->fPercentSeen);
+    vtbl->DoWrite(aStream, self->fPercentSeen);
     BSPathingLocation_Write(reinterpret_cast<uint8_t*>(self) + 0x40, aStream);
     vtbl = *reinterpret_cast<Vtbl**>(aStream);
-    vtbl->fn08(aStream, self->fRadius);
+    vtbl->DoWrite(aStream, self->fRadius);
     vtbl = *reinterpret_cast<Vtbl**>(aStream);
-    vtbl->fn08(aStream, self->fSightRadius);
+    vtbl->DoWrite(aStream, self->fSightRadius);
 }
 }   // namespace ns_BSPathingLOSGridMap_Write
 
@@ -851,7 +851,7 @@ namespace ns_BSPathingLOSGrid_Write {
 // src: reasoned. The pathing save stream; vtable slot 4 writes a count and slot 11 writes an id.
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
     virtual void Unk03();
@@ -988,7 +988,7 @@ class BSNavmeshInfo;
 
 class BSPathingStreamRead {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual bool ReadFloat(float& value);
     virtual bool ReadDouble(double& value);
     virtual bool ReadInt64(__int64& value);
@@ -998,7 +998,7 @@ public:
     virtual bool ReadShort(short& value);
     virtual bool ReadByte(unsigned char& value);
     virtual bool ReadChar(char& value);
-    virtual bool ReadBool(bool& value);
+    virtual bool DoRead(bool& value);
     virtual bool DoReadNumericID(unsigned int& value, bool& resolved);
     virtual bool ReadNumericID(unsigned int& value);
 };
@@ -1032,7 +1032,7 @@ private:
 // src: PC_PDB_2019 0x14251cee0
 void BSPathingLOSGridCell::Read(BSPathingStreamRead& aStream)
 {
-    aStream.ReadBool(bAllSeen);
+    aStream.DoRead(bAllSeen);
     {
         unsigned int count;
         aStream.ReadUInt(count);
@@ -1067,7 +1067,7 @@ struct BSPathingStreamWrite
     virtual void unk38();
     virtual void unk40();
     virtual void unk48(uint8_t value);
-    virtual void unk50(uint8_t value);
+    virtual void DoWrite(uint8_t value);
     virtual void DoWriteNumericID(uint32_t value);
 };
 
@@ -1086,7 +1086,7 @@ struct BSPathingLOSGridCell
 
 void BSPathingLOSGridCell_Write(const BSPathingLOSGridCell* source, BSPathingStreamWrite& aStream)
 {
-    aStream.unk50(source->bAllSeen);
+    aStream.DoWrite(source->bAllSeen);
 
     uint32_t count = source->SeenTriangleList_iSize;
     aStream.unk20(count);
@@ -1465,7 +1465,7 @@ extern "C" void BSTArray_char_BSTArrayHeapAllocator_SetSize(void* self, uint32_t
 
 struct VTable {
     void* pad00[4];
-    void (*func20)(void* self, uint32_t* out);
+    void (*DoRead)(void* self, uint32_t* out);
     void* pad28[4];
     void (*func48)(void* self, void* item);
 };
@@ -1481,7 +1481,7 @@ struct BSTArray_char {
 extern "C" bool BSPathingStreamRead_Read_BSTArray_char_BSTArrayHeapAllocator(BSPathingStreamRead* self, BSTArray_char* arRetVal)
 {
     uint32_t count;
-    self->vtable->func20(self, &count);
+    self->vtable->DoRead(self, &count);
     BSTArray_char_BSTArrayHeapAllocator_SetSize(arRetVal, count);
     for (uint32_t i = 0; i < count; ++i) {
         self->vtable->func48(self, (uint8_t*)arRetVal->pBuffer + i);
@@ -1697,7 +1697,7 @@ public:
 // The output side of the pathing serializer.
 class BSPathingStreamWrite {
 public:
-    virtual ~BSPathingStreamWrite();
+    virtual void Unk00();
     virtual bool DoWriteBytes(const void* apData, uint32_t auiSize);
     virtual bool DoWriteString(const char* apString);
     virtual bool DoWriteNumericID(uint32_t auiID);
@@ -2466,8 +2466,8 @@ struct Obj {
 int BSTHashMapBase_QSize_BSPathingLOSGrid(Obj* self) { return self->uiSize - self->uiFree; }
 
 // @f4 0x14251eb90  bscore/BSTScatterTable.h:1243
-// src: REASONED combines the two unsigned fields with the observed arithmetic operation.
-uint32_t SubtractDwordFieldsAt4And8(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSTScatterTableBase::QSizeImpl; description (ours): combines the two unsigned fields with the observed arithmetic operation.
+uint32_t BSTScatterTableBase_unsigned_int_BSPathingLOSGrid_ptr_QSizeImpl(const uint32_t* fields) {
     return fields[1] - fields[2];
 }
 
@@ -2522,14 +2522,14 @@ struct vc0 {
     virtual void s6();
     virtual void s7();
     virtual void s8();
-    virtual void s9();
+    virtual void DoRead();
 };
 
 
 void BSPathingStream_Trait_char_Read(__int64 arStream)
 {
     (*(__int64*)((char*)((__int64)(arStream))));
-    ((vc0*)((__int64)(arStream)))->s9();
+    ((vc0*)((__int64)(arStream)))->DoRead();
     return;
 }
 
@@ -2839,7 +2839,7 @@ public:
     virtual void v01();
     virtual void v02();
     virtual void v03();
-    virtual void WriteCount(uint32_t count);
+    virtual void DoWrite(uint32_t count);
     virtual void v05();
     virtual void v06();
     virtual void v07();
@@ -2856,7 +2856,7 @@ struct BSTArray_char {
 // Writes the byte array to the stream.
 bool BSPathingStream_Trait_BSTArray_char_BSTArrayHeapAllocator_Write(BSPathingStreamWrite* arStream, const BSTArray_char& arVal) {
     uint32_t isize = arVal.iSize;
-    arStream->WriteCount(isize);
+    arStream->DoWrite(isize);
     for (uint32_t i = 0; i < isize; ++i) {
         arStream->WriteByte(arVal.pBuffer[i]);
     }

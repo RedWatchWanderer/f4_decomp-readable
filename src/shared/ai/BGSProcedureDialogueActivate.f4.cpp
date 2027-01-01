@@ -782,7 +782,7 @@ public:
 class BSPathingStreamRead
 {
 public:
-    virtual ~BSPathingStreamRead();
+    virtual void Unk00();
     virtual void UnknownVirtual01();
     virtual void UnknownVirtual02();
     virtual void UnknownVirtual03();

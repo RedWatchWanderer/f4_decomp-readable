@@ -349,7 +349,7 @@ struct NiStream {
 struct PartitionObject {
     struct Methods {
         void* unknown[30];
-        void (*saveBinary)(PartitionObject*, NiStream&);
+        void (*SaveBinary)(PartitionObject*, NiStream&);
     };
     const Methods* methods;
 };
@@ -438,7 +438,7 @@ void NiSkinPartition::Partition::SaveBinary(NiStream& kStream, uint32_t) const
     bool hasAdditionalData = spSegmentData != 0;
     kStream.m_pkOstr->Write(hasAdditionalData);
     if (spSegmentData)
-        spSegmentData->methods->saveBinary(spSegmentData, kStream);
+        spSegmentData->methods->SaveBinary(spSegmentData, kStream);
 }
 }   // namespace ns_NiSkinPartition_Partition_SaveBinary
 

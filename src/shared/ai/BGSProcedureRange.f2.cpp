@@ -487,7 +487,7 @@ struct ActorMethods {
   void *prior[0xac];
   void (*getLinearVelocity)(const Actor *, NiPoint3 &);
   void *beforeEye[0xdd - 0xad];
-  float (*getCurrentEyeLevel)(const Actor *);
+  float (*GetCurrentEyeLevel)(const Actor *);
 };
 static inline const ActorMethods *methods(const Actor *actor) {
   return *reinterpret_cast<const ActorMethods *const *>(actor);
@@ -554,11 +554,11 @@ float BGSProcedureRangeExecState::EvalWaypointForActor(
         NiPoint3 pickStart;
         pickStart.x = leaderPos.x;
         pickStart.y = leaderPos.y;
-        pickStart.z = leaderPos.z + methods(pleader)->getCurrentEyeLevel(pleader);
+        pickStart.z = leaderPos.z + methods(pleader)->GetCurrentEyeLevel(pleader);
         NiPoint3 pickEnd;
         pickEnd.x = targetPos.x;
         pickEnd.y = targetPos.y;
-        pickEnd.z = targetPos.z + methods(apActor)->getCurrentEyeLevel(apActor);
+        pickEnd.z = targetPos.z + methods(apActor)->GetCurrentEyeLevel(apActor);
         CFilter filter;
         bleaderHasLOS =
             TestLOS(pickStart, pickEnd, *Actor_GetCollisionFilter(pleader, &filter));

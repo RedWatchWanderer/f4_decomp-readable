@@ -180,13 +180,13 @@ struct Owner {
     ArrayHolder* rRadioStations;
 };
 
-uint32_t ReadValue28(const ObjectWithValue28* obj);
+uint32_t PipboyArray_GetSize(const ObjectWithValue28* obj);
 uint32_t PipboyValue_GetId(void* item);
 
 void* PipboyRadioData_GetRadioStation(Owner* self, uint32_t key)
 {
     void* result = 0;
-    for (uint32_t i = 0; i < ReadValue28((const ObjectWithValue28*)self->rRadioStations); ++i)
+    for (uint32_t i = 0; i < PipboyArray_GetSize((const ObjectWithValue28*)self->rRadioStations); ++i)
     {
         void* item = self->rRadioStations->Elements_pBuffer[i];
         uint32_t v = PipboyValue_GetId(item);
@@ -773,8 +773,8 @@ void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy()
 }   // namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy
 
 // @f4 0x140c4c730  bscore/BSTScatterTable.h:77
-// src: reasoned name: pointer identity operation.
-void *PointerIdentity(void *value) { return value; }
+// src: PDB 1.10.155 name BSTScatterTableEntry::QKey; description (ours): pointer identity operation.
+void *BSTScatterTableEntry_float_QKey(void *value) { return value; }
 
 // @f4 0x140c4c740  bscore/bstset.h:32
 // Returns the object itself so callers can use the instance as the result.

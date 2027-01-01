@@ -314,6 +314,7 @@ bool NiTextKeyExtraData_KeepForExporterOnly(const NiTextKeyExtraData*)
 }
 
 // @f4 0x141c46fe0  gamebryo/corelibs/nianimation/NiTextKeyExtraData.inl:36
+// src: PDB 1.10.155 name NiTextKeyExtraData::SetKeys.
 struct Record
 {
     unsigned __int64 field00, field08, m_kName;
@@ -323,7 +324,7 @@ struct Record
 };
 
 // src: reasoned - assigns the record's 32-bit value and pointer.
-void SetRecordValueAndPointer(Record* record, void* pKeys, unsigned int uiNumKeys)
+void NiTextKeyExtraData_SetKeys(Record* record, void* pKeys, unsigned int uiNumKeys)
 {
     record->m_uiNumKeys = uiNumKeys;
     record->m_pKeys = pKeys;

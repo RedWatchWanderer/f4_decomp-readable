@@ -124,7 +124,7 @@ class TESPackage : public TESForm
 public:
     virtual void unresolved_vfunc_74();
     virtual void unresolved_vfunc_75();
-    virtual bool unresolved_vfunc_76(Actor* apActor, bool abA);
+    virtual bool IsActorAtRefTarget(Actor* apActor, bool abA);
 };
 
 class ProcessLists
@@ -309,7 +309,7 @@ void AIProcess::ProcessBuyObject_High(Actor* apActor)
             if (fDistSq < fThresh || !(fDistSq > fThresh))
                 bAtLocation = true;
         } else {
-            bAtLocation = pPack->unresolved_vfunc_76(apActor, false);
+            bAtLocation = pPack->IsActorAtRefTarget(apActor, false);
         }
 
         if (bAtLocation || Actor_DidPathingFail(apActor)) {

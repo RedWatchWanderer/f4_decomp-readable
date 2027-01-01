@@ -1193,14 +1193,14 @@ void Scaleform_GFx_AS3Support_DoInitActionLoader() {
 // @f4 0x1422eecf0  Scaleform/gfx/GFx_AS3Support.cpp:71
 struct vc0 {
     virtual void s0();
-    virtual void s1();
+    virtual void Execute();
 };
 
 
 void Scaleform_GFx_AS3_DoAbc_ExecuteWithPriority(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->s1();
+    ((vc0*)((__int64)(self)))->Execute();
     return;
 }
 

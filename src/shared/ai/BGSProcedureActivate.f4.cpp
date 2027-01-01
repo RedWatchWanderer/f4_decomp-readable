@@ -413,7 +413,7 @@ public:
     virtual void AllocateLocation();
     virtual void GetAsPackageLocation();
     virtual void IsRefAtLocation();
-    virtual ObjectRefHandle GetTargetRef(const TargetContext& arContext) const;
+    virtual ObjectRefHandle GetRefOrContainer(const TargetContext& arContext) const;
     virtual TESBoundObject* GetObjectA(const TargetContext& arContext) const;
     virtual int GetAcquireType() const;
     virtual void IsValidTarget();
@@ -434,7 +434,7 @@ public:
 static __forceinline ObjectRefHandle GetTarget(const IAITarget* apTarget, const TargetContext& arContext)
 {
     if (apTarget)
-        return apTarget->GetTargetRef(arContext);
+        return apTarget->GetRefOrContainer(arContext);
     return ObjectRefHandle();
 }
 
@@ -475,7 +475,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
     if (iNumToActivate > 0) {
         if (pProcess) {
             TargetContext targContext(ractor, arContext.rParams.pPackage);
-            ObjectRefHandle htarget = pActivateItem ? ObjectRefHandle(pActivateItem->GetTargetRef(targContext)) : ObjectRefHandle();
+            ObjectRefHandle htarget = pActivateItem ? ObjectRefHandle(pActivateItem->GetRefOrContainer(targContext)) : ObjectRefHandle();
             NiPointer<TESObjectREFR> sptarget;
             BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(htarget, sptarget);
             if (sptarget) {
@@ -620,7 +620,7 @@ public:
   virtual void IsAirborne();
   virtual void GetHeight();
   virtual void SetRadius();
-  virtual const BSFixedString &GetFactoryName() const;
+  virtual const BSFixedString &QType() const;
 };
 
 template <class T> struct IBSTCreator {
@@ -664,7 +664,7 @@ public:
   virtual void GetAsPackageLocation();
   virtual void IsRefAtLocation();
   virtual BSPointerHandle<TESObjectREFR>
-  GetTargetRef(const BGSProcessParams &arContext) const;
+  GetRefOrContainer(const BGSProcessParams &arContext) const;
   virtual void GetObjectA();
   virtual void GetAcquireType();
   virtual void IsValidTarget();
@@ -706,12 +706,12 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
   MemoryContext memContext(0x70);
   BGSProcessParams context(arContext.rParams->p0, arContext.rParams->p1);
   BSPointerHandle<TESObjectREFR> htarget =
-      pActivateItem->GetTargetRef(context);
+      pActivateItem->GetRefOrContainer(context);
   NiPointer<TESObjectREFR> sptarget;
   RefrHandles::GetSmartPointer(htarget, sptarget);
   while (!sptarget && pActivateItem->GetHasFurtherTargets()) {
     pActivateItem->AdvanceToNextTarget();
-    htarget = pActivateItem->GetTargetRef(context);
+    htarget = pActivateItem->GetRefOrContainer(context);
     RefrHandles::GetSmartPointer(htarget, sptarget);
   }
   if (sptarget) {
@@ -722,7 +722,7 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(
     if (pOld) {
       const IBSTCreator<IAIWorldLocation> *pFactory =
           BSTSingletonImplicit_QInstance_IAIWorldLocation().GetFactory(
-              pOld->GetFactoryName());
+              pOld->QType());
       if (pFactory)
         pFactory->Destroy(const_cast<IAIWorldLocation *>(pOld));
     }

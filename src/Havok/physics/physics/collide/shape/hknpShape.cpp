@@ -852,7 +852,7 @@ void hknpShapeMassProperties_operator_delete(GameObject* object, uint64_t index)
         index = stored;
     ThreadData* data = (ThreadData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     Handler* handler = data->handler;
-    handler->unknown010(object, (unsigned int)index);
+    handler->blockFree(object, (unsigned int)index);
 }
 
 // @f4 0x1414d98e0
@@ -992,7 +992,7 @@ struct hknpShapeKeyIterator_256;
 
 struct hknpShapeVtbl {
     void* pad00[20];
-    int (__stdcall *GetShapeKeys)(const hknpShape* shape, unsigned int* keys, unsigned int capacity, unsigned int firstKey, const void* config);
+    int (__stdcall *getShapeKeys)(const hknpShape* shape, unsigned int* keys, unsigned int capacity, unsigned int firstKey, const void* config);
 };
 
 struct hknpShape {
@@ -1015,7 +1015,7 @@ void hknpShapeKeyIterator_256::next()
     if (m_numKeys == 256 && m_index >= 256) {
         unsigned int firstKey = m_keys[255];
         m_keys[0] = 0xffffffffu;
-        int numKeys = m_shape->vtbl->GetShapeKeys(m_shape, m_keys, 256, firstKey, &m_config);
+        int numKeys = m_shape->vtbl->getShapeKeys(m_shape, m_keys, 256, firstKey, &m_config);
         m_index = 0;
         m_numKeys = numKeys;
     }

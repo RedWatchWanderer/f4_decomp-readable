@@ -224,9 +224,9 @@ struct TESRegionDataGrass_Blend_Vtable {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    TESRegionDataGrass_Blend_Vfunc20 func20;
+    TESRegionDataGrass_Blend_Vfunc20 Copy;
     uint64_t unk28;
-    TESRegionDataGrass_Blend_Vfunc30 func30;
+    TESRegionDataGrass_Blend_Vfunc30 BlendInto;
 };
 
 struct TESRegionDataGrass_Blend_Object {
@@ -235,9 +235,9 @@ struct TESRegionDataGrass_Blend_Object {
 
 extern "C" TESRegionDataGrass_Blend_Object* TESRegionDataMap_Blend(TESRegionDataGrass_Blend_Object* self, void* apRegionData)
 {
-    TESRegionDataGrass_Blend_Object* pdata = self->vtable->func20(self);
+    TESRegionDataGrass_Blend_Object* pdata = self->vtable->Copy(self);
     TESRegionDataGrass_Blend_Vtable* vt = pdata->vtable;
-    vt->func30(pdata, apRegionData, 2);
+    vt->BlendInto(pdata, apRegionData, 2);
     return pdata;
 }
 

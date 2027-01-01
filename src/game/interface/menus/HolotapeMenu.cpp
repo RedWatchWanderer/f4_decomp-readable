@@ -2196,7 +2196,7 @@ struct Allocator;
 struct AllocatorDispatch
 {
     void (*otherOperations[10])();
-    Object* (*allocate)(Allocator* allocator, size_t bytes, uint32_t alignment);
+    Object* (*Alloc)(Allocator* allocator, size_t bytes, uint32_t alignment);
 };
 
 struct Allocator
@@ -2228,7 +2228,7 @@ Object* TMenuFactory_PipboyHolotapeMenu_g_pPipboyHolotapeMenuNameA_CreateMenu(co
     scope.Enter(0x42);
 
     Allocator* allocator = Scaleform_Memory_pGlobalHeap;
-    Object* object = allocator->dispatch->allocate(allocator, 0x110, 0);
+    Object* object = allocator->dispatch->Alloc(allocator, 0x110, 0);
     if (object)
     {
         Object* initialized = PipboyHolotapeMenu_ctor(object, arMessage);

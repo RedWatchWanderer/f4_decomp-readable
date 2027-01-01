@@ -1246,7 +1246,7 @@ public:
     char pad1B[0x20 - 0x1B];
 };
 
-void SetDwordBitAt10Mask8(uint32_t* object, bool value) throw();
+void TESForm_SetInitialized(uint32_t* object, bool value) throw();
 
 struct TEXTURE_HAVOK_DATA
 {
@@ -1349,11 +1349,12 @@ void* ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName(ConcreteObj
 }   // namespace ns_ConcreteObjectFormFactory_TESLandTexture_23_24_4_GetObjectName
 
 // @f4 0x1403abe20  shared/formcomponents/TESForm.h:234
+// src: PDB 1.10.155 name ConcreteObjectFormFactory::GetObjectType.
 class IFormFactory;
 enum class OBJECT_TYPE;
 
 // src: TESLandTexture factory RTTI and the CommonLibF4 IFormFactory virtual interface.
-OBJECT_TYPE GetTESLandTextureFactoryObjectType(const IFormFactory*)
+OBJECT_TYPE ConcreteObjectFormFactory_TESLandTexture_GetObjectType(const IFormFactory*)
 {
     return static_cast<OBJECT_TYPE>(0x18);
 }

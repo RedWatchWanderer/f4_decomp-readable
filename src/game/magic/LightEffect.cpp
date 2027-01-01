@@ -479,7 +479,7 @@ class Actor;
 
 struct ActorVTable {
     char padding[0x460];
-    NiAVObject* (*GetAttachNode)(Actor* actor);
+    NiAVObject* (*Get3D)(Actor* actor);
 };
 
 class Actor {
@@ -560,7 +560,7 @@ void LightEffect::AttachLight() {
     if (light->lightType != 0x22) {
         return;
     }
-    NiAVObject* const parent = ptargetActor->vtable->GetAttachNode(ptargetActor);
+    NiAVObject* const parent = ptargetActor->vtable->Get3D(ptargetActor);
     NiAVObject* const pattachNode = FindAttachNode(this, parent);
     if (!pattachNode) {
         return;
@@ -856,7 +856,7 @@ struct MagicItem {
 
 struct MagicItemVtbl {
     void* slots[0x6b];
-    int (*GetLightType)(MagicItem* self);
+    int (*GetDelivery)(MagicItem* self);
 };
 
 struct CheckTargetArgs {
@@ -885,7 +885,7 @@ void PlayerCharacter_SetLightTarget(PlayerCharacter* self, LocalActor* actor) th
 
 bool CheckLightTarget(CheckTargetArgs& arArgs) {
     LocalActor* ptarget = arArgs.pTarget ? MagicTarget_GetTargetAsActor(arArgs.pTarget) : 0;
-    if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetLightType(arArgs.pSpell)) {
+    if (ptarget && (*(MagicItemVtbl**)arArgs.pSpell)->GetDelivery(arArgs.pSpell)) {
         BSPointerHandle handle = pPlayer->hLightTarget;
         LocalNiPointer<LocalActor> spcurrentLightTarget;
         {

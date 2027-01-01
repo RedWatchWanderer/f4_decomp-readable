@@ -118,7 +118,7 @@ class IFormFactory {
 public:
   struct Methods {
     void *prefix[7];
-    void *(*GetModTemplate)(IFormFactory *);
+    void *(*GetPropertyBridge)(IFormFactory *);
   } *vtable;
 };
 
@@ -220,7 +220,7 @@ void ConditionModifiedCallback(Actor *apActor, const ActorValueInfo &arInfo,
     else if (afOriginalValue > 0 && afOriginalValue + afDelta <= 0) {
       IFormFactory *factory =
           IFormFactory_GetFormFactory(apActor->data.pObjectReference->cFormType);
-      if (factory && factory->vtable->GetModTemplate(factory)) {
+      if (factory && factory->vtable->GetPropertyBridge(factory)) {
         unsigned uimodsRemaining = 0x7fffffff;
         bremovedMods = BGSObjectInstanceExtra_RemoveModsOnLimb(pinstanceExtra, *apActor, arInfo, uimodsRemaining, 0);
       }

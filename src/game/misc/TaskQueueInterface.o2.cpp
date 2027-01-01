@@ -42,6 +42,11 @@ extern "C" __declspec(dllimport) uint32_t GetCurrentThreadId();
 
 typedef bool (*ReceiveFn)(void* receiver, void* message);
 
+struct BSPackedTaskQueue {
+    virtual void Unk00();
+    virtual bool Push(void*);
+};
+
 // Hands a message to the receiver on the owning thread, or processes it here
 // when the queue is off or the caller already is the owning thread.
 // src: reasoned name
@@ -58,7 +63,7 @@ void SendMessage(void* holder, layout::BSPointerHandle_TESObjectREFR* ahRef)
             BSSpinLock_Lock(&ActiveQueueLock, 0);
 
             void* receiver = ((MessageTarget*)holder)->receiver;
-            bool handled = ((ReceiveFn)(*(void***)receiver)[1])(receiver, &task);
+            bool handled = reinterpret_cast<BSPackedTaskQueue*>(receiver)->Push(&task);
 
             uint32_t count = ActiveQueueLock.lockCount;
             uint32_t remaining = count - 1;

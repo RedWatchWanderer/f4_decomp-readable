@@ -2209,7 +2209,7 @@ public:
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 
-bool IsDwordAt1ECPositive(const unsigned int* apValue);
+bool UI_UseFreezeFrameMenuBackground(const unsigned int* apValue);
 
 
 namespace InterfaceStrings { const BSFixedString& QPipboyMenu(); }
@@ -2300,7 +2300,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
         {
             DrawWorld::Begin();
             bool bFreezeFrame;
-            if (!(bPauseMenuDrawOptimization_uValue_str && IsDwordAt1ECPositive((const unsigned int*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) && !bFreezeFrameForced)
+            if (!(bPauseMenuDrawOptimization_uValue_str && UI_UseFreezeFrameMenuBackground((const unsigned int*)BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) && !bFreezeFrameForced)
             {
                 bFreezeFrame = false;
                 if (taaSavedS)
@@ -3559,7 +3559,7 @@ struct RefArray {
     RefIterator end() const { return RefIterator(empty() ? 0 : pBuffer + iSize); }
 };
 
-static inline bool AlwaysTrue() {
+static inline bool Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount() {
     return true;
 }
 
@@ -3569,7 +3569,7 @@ extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Remove(RefArr
 
 void BSTArray_ConditionalRemove_lambda_5101354c(RefArray* arr, void*, bool removeFast) {
     RefIterator it = arr->begin();
-    while (AlwaysTrue() && it != arr->end()) {
+    while (Scaleform_Render_TGA_TGAFileImageSource_GetMipmapCount() && it != arr->end()) {
         if (*it && (((void* (*)(ObjectRef*))(*it)->vtable[0x460 / 8])(*it) != 0 || (*it)->flag == 1) && (*it)->cell) {
             if ((*it)->cell->state == 8) {
                 ++Main_iSceneIsComplex;

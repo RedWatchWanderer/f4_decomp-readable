@@ -32,7 +32,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_47 {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 
 void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
@@ -55,7 +55,7 @@ void NiParticleMeshesData_LinkObject(uint64_t self, uint64_t kStream)
                 return;
             } else {
                 const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<DispatchInterface_47*>(value291)->Invoke();
+                reinterpret_cast<DispatchInterface_47*>(value291)->DeleteThis();
                 return;
             }
         }

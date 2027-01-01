@@ -169,7 +169,7 @@ namespace Scaleform
             virtual void UnknownVirtualF0();
             virtual void UnknownVirtualF8();
             virtual void UnknownVirtual100();
-            virtual void UnknownVirtual108(float afAlpha);
+            virtual void SetBackgroundAlpha(float afAlpha);
         };
 
         class Resource
@@ -299,7 +299,7 @@ bool BSScaleformManager::LoadMovie(IMenu& arMenu, Scaleform::Ptr<Scaleform::GFx:
                     {
                         falpha = afBackgroundAlpha;
                     }
-                    spMovie->UnknownVirtual108(falpha);
+                    spMovie->SetBackgroundAlpha(falpha);
 
                     arMenu.DoAdvanceMovie(0.0f);
                     if (apMenuObjPath && *apMenuObjPath)

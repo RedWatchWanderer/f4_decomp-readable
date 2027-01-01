@@ -479,14 +479,14 @@ bool Item::CheckLevel(unsigned char aucTestLevel) const
 }   // namespace ns_BGSMod_Template_Item_CheckLevel
 
 // @f4 0x140050bd0  shared/formcomponents/BGSMod_Template.cpp:141
-// Looks up an element by index; null for a missing table or the sentinel index. // src: reasoned name
+// Looks up an element by index; null for a missing table or the sentinel index. // src: PDB 1.10.155 name BGSMod::Template::Item::GetParentItem.
 
 struct EntryTable {
     void* unused;
     void** entries;
 };
 
-void* LookupElement(layout::Template_Item* self)
+void* BGSMod_Template_Item_GetParentItem(layout::Template_Item* self)
 {
     void* result = 0;
     EntryTable* table = reinterpret_cast<EntryTable*>(self->pParentTemplate);
@@ -1639,12 +1639,13 @@ void BGSMod::Template::Item::ForNameKeyword(lambda_00bed3d4bc4d503c5df92f8c14dfc
 #pragma pop_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 
 // @f4 0x1400522d0  bscore/bstarrayalg.inl:487
+// src: PDB 1.10.155 name RandomElement.
 struct ScrapArrayStorage { void* pScrapHeap; void* pBuffer; uint32_t uiAllocSize; };
 struct ScrapValueArray { ScrapArrayStorage allocator; BSTArrayBase elements; };
 extern uint32_t BSRandom_UnsignedInt_uint(uint32_t count);
 
-// src: reasoned name; returns a randomly selected value slot from the array.
-uint32_t* ChooseScrapValueSlot(ScrapValueArray* array)
+// description (ours): returns a randomly selected value slot from the array.
+uint32_t* RandomElement_unsigned_int_BSScrapArrayAllocator(ScrapValueArray* array)
 {
     uint32_t index = BSRandom_UnsignedInt_uint(array->elements.size);
     return static_cast<uint32_t*>(array->allocator.pBuffer) + index;

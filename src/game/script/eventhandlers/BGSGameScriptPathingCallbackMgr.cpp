@@ -1349,7 +1349,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_LatentPathingCallback(BS
 
 // @f4 0x141341940  bscore/BSTScatterTable.h:171
 // An entry in the scanned table: four qwords, the last one holding a handle.
-// src: reasoned from the 0x20-byte stride and the qword test at offset 0x18.
+// src: PDB 1.10.155 name BSTScatterTableKernel::GetOccupied; description (ours): from the 0x20-byte stride and the qword test at offset 0x18.
 struct ScanEntry {
     uint64_t unk00;
     uint64_t unk08;
@@ -1359,7 +1359,7 @@ struct ScanEntry {
 
 // Returns the first entry in [begin, end) with a nonzero handle, or end.
 // src: reasoned from the table walk and the handle-field test.
-ScanEntry* FindFirstMarkedEntry(ScanEntry* apStart, ScanEntry* apEnd) {
+ScanEntry* BSTScatterTableKernel_unsigned_int_LatentPathingCallback_GetOccupied(ScanEntry* apStart, ScanEntry* apEnd) {
     uint64_t h;
     do {
         if (apStart >= apEnd) {

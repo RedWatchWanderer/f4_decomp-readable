@@ -2617,7 +2617,7 @@ struct CombatPathingRequest;
 struct RequestVtable {
     void (*destroy)(CombatPathingRequest* self, uint32_t flags);        // +0x00
     void* unknown08;                                                    // +0x08
-    void (*init)(CombatPathingRequest* self, CombatPathingRequest* other);  // +0x10
+    void (*CopyTo)(CombatPathingRequest* self, CombatPathingRequest* other);  // +0x10
 };
 
 struct CombatPathingRequest {
@@ -2679,7 +2679,7 @@ CombatPathingRequest* CombatPathRequest_CloneRequest_CombatPathingGoalPolicyInve
     }
 
     CombatPathingRequest* current = self->spRequest;
-    current->vtable->init(current, pnewRequest);
+    current->vtable->CopyTo(current, pnewRequest);
 
     current = self->spRequest;
     if (pnewRequest != current)

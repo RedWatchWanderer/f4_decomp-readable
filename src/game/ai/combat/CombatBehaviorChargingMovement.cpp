@@ -9394,6 +9394,16 @@ void CombatPathingSearchPolicyCharge_ctor(SearchData* searchData, const void* se
 void* CombatPathUtilities_CreateCombatPath_CombatPathingGoalPolicyCharge(void* actor, CombatPathRequestGeneric* request, void* destination, __int64 params);
 void BSTScatterTableBase_dtor_BSTTuple_uchar(NodeMap* nodeMap);
 
+struct CombatChargingSearchData {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
+struct CombatTargetLocationSearch {
+    virtual void Unk00();
+    virtual void DeleteThis();
+};
+
 // src: PDB 1.10.155 -- CombatPathUtilities::CreateGenericPath<CombatPathingGoalPolicyCharge,CombatPathingSearchPolicyCharge,CombatPathDestinationActor>
 void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* apActor, const CombatPathingGoalPolicyCharge* arGoalPolicy,
                     const void* arSearchPolicy, void* arDestination, __int64 aParameters)
@@ -9424,13 +9434,13 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyCharge(void* 
     RefCounted* p;
     p = request.SearchData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.SearchData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatTargetLocationSearch*>(p)->DeleteThis();
     p = request.GoalData.spSearchData;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
-        ((void(*)(RefCounted*))p->vtable[1])(p);
+        reinterpret_cast<CombatChargingSearchData*>(p)->DeleteThis();
     p = request.GoalData.spTargetLocationSearch;
     if (p && _InterlockedDecrement(&p->refCount) == 0)
         ((void(*)(RefCounted*))p->vtable[1])(p);
@@ -11080,6 +11090,7 @@ Object* CombatBehaviorTree_ExecuteFunction_CombatBehaviorContextChargingMovement
 }   // namespace ns_CombatBehaviorTree_ExecuteFunction_float
 
 // @f4 0x140858d60  game/ai/combat/CombatBehaviorTree.inl:169
+// src: PDB 1.10.155 name CombatBehaviorTree::ExecuteFunction.
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
@@ -11101,13 +11112,12 @@ struct Src {
     uint64_t a;
     uint64_t b;
 
-    // src: reasoned name
-    void* CreateClone();
+    void* ExecuteFunction();
 };
 
 
 // Allocates a 0x38-byte object, runs base ctor, sets vtable, and copies pair fields.
-void* Src::CreateClone()
+void* Src::ExecuteFunction()
 {
     if (MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -13654,6 +13664,7 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_Comb
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSTSmallArray_CombatBehaviorChargingMovement
 
 // @f4 0x14085b4c0  bscore/BSTScatterTable.h:1058
+// src: PDB 1.10.155 name BSTScatterTableBase::SetAtImpl.
 extern "C" {
 void BSCRC32_GenerateCRC_2(unsigned int* outSlot, unsigned int, unsigned int);
 unsigned char BSTScatterTableKernel_SetAt_CombatBehaviorChargingMovement(void* self, void* list, unsigned int index, void* item, void* arg5, void* arg6);
@@ -13666,8 +13677,7 @@ struct EntryOwner
     void* pTable;
 };
 
-// src: reasoned name
-unsigned char ResolveEntryAndInvoke(EntryOwner* self, void** item, void* arg3, void* arg4)
+unsigned char BSTScatterTableBase_unsigned_int_IBSTCreator_ptr_CombatObjectBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner* self, void** item, void* arg3, void* arg4)
 {
     unsigned int slot;
     unsigned int index;

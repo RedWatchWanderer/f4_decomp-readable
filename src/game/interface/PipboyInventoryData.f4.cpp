@@ -1877,7 +1877,7 @@ public:
     Stack* spStackData;
 };
 
-bool HasIndexedStackActivity(const void* item, uint32_t index);
+bool BGSInventoryItem_IsEquipped(const void* item, uint32_t index);
 
 // A position in the item array.
 class Unknown_Iterator {
@@ -2001,7 +2001,7 @@ private:
 struct Unknown_Func {
     void operator()(const BGSInventoryItem& item) const
     {
-        if (item.pObject->cFormType == *itemTypeID && HasIndexedStackActivity(&item, 0)) {
+        if (item.pObject->cFormType == *itemTypeID && BGSInventoryItem_IsEquipped(&item, 0)) {
             PipboyInventoryData::StackEntry* entry = __this->GetMergeableStackEntry(&item, item.GetStackAt(item.GetEquippedStackID()));
             if (entry) {
                 comparisonItems->Add(entry);
@@ -4325,7 +4325,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
 // @f4 0x140c169b0  shared/tesforms/world/TESObjectREFR.h:1031
 namespace ns_TESObjectREFR_ForEachInventoryItem_lambda_b561313f {
 
-struct Manager;
+struct TESContainer;
 struct Inner {
     char pad_00[0x20];
 };
@@ -4347,9 +4347,9 @@ struct TESObjectREFR {
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock);
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock);
 void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b561313f(Inner* target, void* value);
-Manager* TESObjectREFR_HasContainer();
+TESContainer* TESObjectREFR_HasContainer();
 void* BGSInventoryItem_GetScratchItem();
-void TESContainer_ForEachContainerObject_lambda_02fc1470(Manager* manager, Pair* pair);
+void TESContainer_ForEachContainerObject_lambda_02fc1470(TESContainer* manager, Pair* pair);
 
 // Scoped hold of a lock for the duration of a block.
 struct LockHold {
@@ -4370,7 +4370,7 @@ void TESObjectREFR::ForEachInventoryItem(void* arFunctor, bool abSkipIfOriginalC
         LockHold hold(&owner->RWLock);
         BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_b561313f(&owner->DataA, arFunctor);
     } else if (!abSkipIfOriginalContainer) {
-        Manager* manager = TESObjectREFR_HasContainer();
+        TESContainer* manager = TESObjectREFR_HasContainer();
         if (manager) {
             Pair pair;
             pair.ritem = BGSInventoryItem_GetScratchItem();
@@ -4453,7 +4453,7 @@ extern uint64_t PipboyInventoryData_ItemCardRoFKeySC;
 PipboyPrimitiveUInt32* PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(PipboyObject* obj, const uint64_t& key);
 PipboyArray* PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObject* obj, const uint64_t& key);
 PipboyPrimitiveValue_BSFixedStringCS* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* obj, const uint64_t& key);
-PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(PipboyObject* obj, const uint64_t& key);
+PipboyPrimitiveValue_float* PipboyObject_GetPrimitiveMember_float(PipboyObject* obj, const uint64_t& key);
 PipboyObject* GetItemCardDamageEntry(PipboyObject* obj, uint32_t index);
 
 struct ItemEntrySorter {
@@ -4519,11 +4519,11 @@ int ItemEntrySorter::ItemEntrySorter_operator_call(PipboyObject* apP0, PipboyObj
                 for (uint32_t i = 0; i < InventoryUserUIUtils::GetNumDamagePositions(); ++i) {
                     PipboyObject* pdamageEntry0 = GetItemCardDamageEntry(apP0, i + 1);
                     if (pdamageEntry0) {
-                        totalItemDamage0 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pdamageEntry0, PipboyInventoryData_ValueKeySC)->Value;
+                        totalItemDamage0 += PipboyObject_GetPrimitiveMember_float(pdamageEntry0, PipboyInventoryData_ValueKeySC)->Value;
                     }
                     PipboyObject* pdamageEntry1 = GetItemCardDamageEntry(apP1, i + 1);
                     if (pdamageEntry1) {
-                        totalItemDamage1 += PipboyObject_GetPrimitiveMember_float_PipboyRadioMenu(pdamageEntry1, PipboyInventoryData_ValueKeySC)->Value;
+                        totalItemDamage1 += PipboyObject_GetPrimitiveMember_float(pdamageEntry1, PipboyInventoryData_ValueKeySC)->Value;
                     }
                 }
                 if (!(totalItemDamage0 >= totalItemDamage1)) {

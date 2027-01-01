@@ -4631,7 +4631,7 @@ public:
     virtual void ReservedSlot30() = 0;
     virtual void ReservedSlot31() = 0;
     virtual void ReservedSlot32() = 0;
-    virtual uint64_t Invoke(uint32_t) = 0;
+    virtual uint64_t QHasCurrents(uint32_t) = 0;
 };
 
 uint64_t TESObjectREFR_IsCurrentRecipient(layout::TESObjectREFR* self)
@@ -4644,7 +4644,7 @@ uint64_t TESObjectREFR_IsCurrentRecipient(layout::TESObjectREFR* self)
             const uint8_t value341 = value221->cFormType;
             if (!(((static_cast<uint32_t>(value341) + 0xffffffdcu) & 0xfffffffdu) != 0)) {
                 const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value221);
-                return reinterpret_cast<TESForm*>(value221)->Invoke((static_cast<uint32_t>(value341) + 0xffffffdcu));
+                return reinterpret_cast<TESForm*>(value221)->QHasCurrents((static_cast<uint32_t>(value341) + 0xffffffdcu));
             } else {
                 return callResult121;
             }
@@ -4927,7 +4927,7 @@ extern "C" void ExtraDataList_SetDecalGroup(void* self, uint32_t value);
 
 struct Vtbl_1403f4210 {
     uint8_t unk00[0x618];
-    void* (__fastcall* fn618)(void* self);
+    void* (__fastcall* GetDecalGroup)(void* self);
 };
 
 class ExtraDataList;
@@ -4939,7 +4939,7 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_RemoveDecal(TESObjectREFR* self)
 {
-    void* pdecalgroup = self->vtable->fn618(self);
+    void* pdecalgroup = self->vtable->GetDecalGroup(self);
     if (pdecalgroup != nullptr) {
         BGSDecalGroup_RemoveAllDecals(pdecalgroup);
         ExtraDataList_SetDecalGroup(self->spExtraList, 0);
@@ -5345,8 +5345,8 @@ uint32_t TESObjectREFR::TESObjectREFR_GetBypassHavokSettleOnLoad() const
 }   // namespace ns_TESObjectREFR_GetBypassHavokSettleOnLoad
 
 // @f4 0x1403f4c40  shared/tesforms/world/TESObjectREFR.cpp:5013
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask20000000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectREFR::SetBypassHavokSettleOnLoad; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectREFR_SetBypassHavokSettleOnLoad(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x20000000;
     } else {
@@ -5426,8 +5426,8 @@ unsigned char TESObjectREFR::GetVisibleDistant()
 }   // namespace ns_TESObjectREFR_GetVisibleDistant
 
 // @f4 0x1403f4cc0  shared/tesforms/world/TESObjectREFR.cpp:5049
-// src: REASONED sets or clears one field bit according to the requested state.
-void SetDwordBitAt10Mask8000(uint32_t* fields, bool abVal) {
+// src: PDB 1.10.155 name TESObjectREFR::SetVisibleDistant; description (ours): sets or clears one field bit according to the requested state.
+void TESObjectREFR_SetVisibleDistant(uint32_t* fields, bool abVal) {
     if (abVal) {
         fields[4] |= 0x8000;
     } else {
@@ -5957,7 +5957,7 @@ struct Object8
 struct Object9
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     unsigned int m8; // +0x8
 };
 
@@ -6080,7 +6080,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 result7 = _InterlockedExchangeAdd((long*)&sub2->m8, -1);
                 if (((result7 - 1) & 0x3ff) == 0)
                 {
-                    result8 = sub2->vf1();
+                    result8 = sub2->DeleteThis();
                 }
                 value19 = value16;
             }
@@ -7856,7 +7856,7 @@ struct SceneMethods {
     void* objectMethods[2];
     const NiRTTI* (*GetRTTI)(NiAVObject*);
     void* castObject;
-    NiNode* (*AsNode)(NiAVObject*);
+    NiNode* (*IsNode)(NiAVObject*);
     void* sceneMethods[40];
     void (*SetAppCulled)(NiAVObject*,bool);
 };
@@ -7901,7 +7901,7 @@ bool TESObjectREFR::AddMasterParticleAddonNodes(NiNode* apNode,bool abUsePosAdju
             for (unsigned n=0;n<apNode->m_kChildren_m_usSize;++n) {
                 NiAVObject* pobj=apNode->m_kChildren_m_pBase[n];
                 if (pobj) {
-                    NiNode* branch=pobj->methods->AsNode(pobj);
+                    NiNode* branch=pobj->methods->IsNode(pobj);
                     if (branch) baddonAdded|=AddMasterParticleAddonNodes(branch,abUsePosAdjust);
                 }
             }
@@ -8683,14 +8683,14 @@ extern "C" void ExtraDataList_ApplyKeywordOverrides_bool(void* self, void* arg, 
 
 struct VTable {
     uint64_t unk_field_1[197];
-    bool (*func628)(void* self);
+    bool (*HasKeywordHelper)(void* self);
 };
 
 extern "C" void TESObjectREFR_HasKeyword(TESObjectREFR* self, void* apKeyword)
 {
     VTable* vtable = *reinterpret_cast<VTable**>(reinterpret_cast<uint8_t*>(self) - 0x50);
     TESObjectREFR* base = reinterpret_cast<TESObjectREFR*>(reinterpret_cast<uint8_t*>(self) - 0x50);
-    bool bretval = vtable->func628(base);
+    bool bretval = vtable->HasKeywordHelper(base);
     if (apKeyword != nullptr) {
         ExtraDataList_ApplyKeywordOverrides_bool(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0xB0), apKeyword, static_cast<uint8_t>(bretval));
     }
@@ -9287,7 +9287,7 @@ extern "C" void ExtraDataList_SetRagDollData(void* self, void* arg);
 
 struct VTable {
     uint64_t unk_field_1[140];
-    void* (*func460)(void* self);
+    void* (*Get3D)(void* self);
 };
 
 class ExtraDataList;
@@ -9299,7 +9299,7 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_SaveRagDollData(TESObjectREFR* self)
 {
-    void* result = self->vtable->func460(self);
+    void* result = self->vtable->Get3D(self);
     if (result != nullptr) {
         ExtraDataList_SetRagDollData(self->spExtraList, self);
     }
@@ -11112,7 +11112,7 @@ struct TESObjectLIGH;
 struct NiRefObject
 {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
+    virtual void DeleteThis() = 0;
     long m_uiRefCount;
 };
 
@@ -11363,14 +11363,14 @@ void TESObjectREFR_UpdateRefLight(TESObjectREFR* object, float afDelta)
     if (first) {
         long decremented = _InterlockedDecrement(&first->m_uiRefCount);
         if (decremented == 0)
-            first->unk08();
+            first->DeleteThis();
     }
 
     NiRefObject* second = lightData.data.spLight;
     if (second) {
         long decremented = _InterlockedDecrement(&second->m_uiRefCount);
         if (decremented == 0)
-            second->unk08();
+            second->DeleteThis();
     }
 }
 }   // namespace ns_TESObjectREFR_UpdateRefLight
@@ -11383,7 +11383,7 @@ struct TESObjectLIGH;
 struct TESObjectREFR;
 
 typedef NiAVObject* (__fastcall* GetNodeFn)(TESObjectREFR*);
-struct RefrVTable { uint8_t pad00[0x460]; GetNodeFn getNode; };
+struct RefrVTable { uint8_t pad00[0x460]; GetNodeFn Get3D; };
 struct TESForm
 {
     RefrVTable* vtbl;
@@ -11435,10 +11435,10 @@ void TESObjectREFR::AddLight()
         bsearchForLights = dynBit != 0;
     }
 
-    NiAVObject* root = self->vtbl->getNode(self);
+    NiAVObject* root = self->vtbl->Get3D(self);
     if (root != nullptr)
     {
-        NiAVObject* flagsNode = self->vtbl->getNode(self);
+        NiAVObject* flagsNode = self->vtbl->Get3D(self);
         BSXFlags* flags = BSXFlags_Find(flagsNode);
         uint32_t fv = 0;
         if (flags != nullptr) { fv = flags->m_iValue; fv &= 0x800; }
@@ -11448,7 +11448,7 @@ void TESObjectREFR::AddLight()
             if (pssn != nullptr)
             {
                 void* visitor1 = &pssn;
-                NiAVObject* traverseNode = self->vtbl->getNode(self);
+                NiAVObject* traverseNode = self->vtbl->Get3D(self);
                 BSVisit_TraverseScenegraphAVObjects_lambda_4ae5afbd(traverseNode, &visitor1);
             }
         }
@@ -11468,7 +11468,7 @@ void TESObjectREFR::AddLight()
         if (refs->m_item != nullptr)
             return;
     }
-    NiAVObject* lightNode = self->vtbl->getNode(self);
+    NiAVObject* lightNode = self->vtbl->Get3D(self);
     NiPointer_BSLight* lightPtr = nullptr;
     float brightness = 0.0f;
     TESObjectLIGH_GenDynamic((TESObjectLIGH*)extraList, self, lightNode, false, false, false, lightPtr, brightness, false);
@@ -13861,7 +13861,7 @@ struct InventoryItem
     void* pObject;
     void* spStackData;
 
-    bool BGSInventoryItem_IsEquipped_uint(bool arg);
+    bool BGSInventoryItem_IsEquipped(bool arg);
 };
 
 struct InventoryVisitor
@@ -13955,7 +13955,7 @@ void TESObjectREFR::TESObjectREFR_CopyInventoryList_BGSInventoryList(InventoryVi
         scope.lock->LockForRead();
         for (InventoryItem& item : list->DataA)
         {
-            if (copyIt.bWornItems || !item.BGSInventoryItem_IsEquipped_uint(false))
+            if (copyIt.bWornItems || !item.BGSInventoryItem_IsEquipped(false))
                 copyIt.rTargetCopy->BGSInventoryList_AddItem_BGSInventoryItem(&item);
         }
         if (scope.lock)
@@ -14376,10 +14376,11 @@ void TESObjectREFR::InitFromContainerExtra() throw() {
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x1403fded0  shared/tesforms/world/TESObjectREFR.cpp:17238
+// src: PDB 1.10.155 name TESObjectREFR::SetItemOwnership.
 extern void BGSInventoryList_SetItemOwnership(void*, void* key, uint32_t index, void* payload);
 
 // src: REASONED forwards the consumed call arguments only when the child reference is present.
-void DispatchToOptionalChild_1403fded0(const TESObjectREFR* fields, void* key, uint32_t index, void* payload) {
+void TESObjectREFR_SetItemOwnership(const TESObjectREFR* fields, void* key, uint32_t index, void* payload) {
     if (void* child = fields->pInventoryList) {
         BGSInventoryList_SetItemOwnership(child, key, index, payload);
     }
@@ -14480,7 +14481,7 @@ struct TESObjectREFR {
 
 struct Vtbl_1403fdfc0 {
     uint8_t unk00[0x170];
-    bool (*fn170)(void*);
+    bool (*IsBoundObject)(void*);
 };
 
 struct Cls_1403fdfc0_b {
@@ -14495,7 +14496,7 @@ extern "C" int TESObjectREFR_GetInventoryItemStack(const TESObjectREFR* self, la
     void* rcx = arObject->pObject;
     if (rcx != nullptr) {
         Vtbl_1403fdfc0* vtbl = *reinterpret_cast<Vtbl_1403fdfc0**>(rcx);
-        if (vtbl->fn170(rcx)) {
+        if (vtbl->IsBoundObject(rcx)) {
             void* p = self->pInventoryList;
             if (p != nullptr) {
                 int idx = BGSInventoryList_FindItemIndex(p, arObject->pObject);
@@ -16116,6 +16117,7 @@ extern "C" void* TESObjectREFR_HasContainer(const TESObjectREFR* self)
 }   // namespace ns_TESObjectREFR_HasContainer
 
 // @f4 0x140401210  shared/tesforms/world/TESObjectREFR.cpp:19990
+// src: PDB 1.10.155 name TESObjectREFR::AddAliasContainerToInventory.
 struct EntryRecord {
     uint32_t i_count;
     void* pObj;
@@ -16137,8 +16139,8 @@ struct AddAliasContainerListFunctor {
 void AddAliasContainerListFunctor_AddAliasContainerObject(AddAliasContainerListFunctor* context, void* key, uint32_t type, void* value, void* userData, uint32_t flags,
                    void* extra);
 
-// src: reasoned name (visits every record of a list with the same context)
-void EntryRecordList_VisitAll(void* owner, EntryRecordList* apCont, void* apQuest, uint32_t auiAliasID) {
+// description (ours): (visits every record of a list with the same context)
+void TESObjectREFR_AddAliasContainerToInventory(void* owner, EntryRecordList* apCont, void* apQuest, uint32_t auiAliasID) {
     if (apCont) {
         AddAliasContainerListFunctor context = {owner, apQuest, auiAliasID};
         for (uint32_t i = 0; i < apCont->uiNumContainerObjects; ++i) {
@@ -17536,7 +17538,7 @@ struct Object4
     virtual void vf4();
     virtual void vf5();
     virtual void vf6();
-    virtual void* vf7(int);
+    virtual void* GetEquipSlot(int);
 };
 
 struct NiAVObject
@@ -17574,7 +17576,7 @@ void TESObjectREFR::DetachEmbeddedWeapon(TESObjectWEAP* apWeapon, NiAVObject* ap
         if (ppartdata != 0 && apWeapon != 0 && apWeapon->pEmbeddedWeaponMod != 0 && apRef3D != 0)
         {
             Object4* sub = (Object4*)&apWeapon->mf0;
-            void* result2 = sub->vf7(0);
+            void* result2 = sub->GetEquipSlot(0);
             void* ppart = BGSBodyPartData_GetBodyPart_BGSEquipSlot(ppartdata, result2);
             if (ppart != 0)
             {
@@ -19251,7 +19253,7 @@ public:
     virtual void Unk088();
     virtual void Unk089();
     virtual void Unk08a();
-    virtual TESObjectREFR* GetPlayer(bool full);
+    virtual TESObjectREFR* Get3D(bool full);
 };
 
 extern ProcessListsVT* pPlayer;
@@ -19294,7 +19296,7 @@ OwnerData* TESObjectREFR_FindReferenceFor3D(SceneNode* apAVObjectIn) {
     OwnerData* pretref = 0;
     TESObjectREFR* player = 0;
     if (pPlayer) {
-        player = pPlayer->GetPlayer(true);
+        player = pPlayer->Get3D(true);
     }
     for (; apAVObjectIn && !pretref; apAVObjectIn = apAVObjectIn->m_pkParent) {
         if (reinterpret_cast<TESObjectREFR*>(apAVObjectIn) == player) {
@@ -21527,7 +21529,7 @@ struct LOADED_REF_DATA
 struct ObjectVTable
 {
     void* pad[161];
-    BipedHolder* (*slot161)(TESForm* self, bool value);
+    BipedHolder* (*GetBiped)(TESForm* self, bool value);
     BipedHolder* (*slot162)(TESForm* self);
 };
 
@@ -21579,7 +21581,7 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex a
     if (self == TESObjectREFR_pPlayerRefr)
     {
         PlayerCharacter_RemovePlayerLights(pPlayer);
-        BipedHolder* holder = ((ObjectVTable*)*(void**)self)->slot161(self, true);
+        BipedHolder* holder = ((ObjectVTable*)*(void**)self)->GetBiped(self, true);
         BipedAnim* raw = holder->ptr;
         if (raw)
         {
@@ -21587,7 +21589,7 @@ void TESObjectREFR::AttachWeapon(const WeaponInstance& arWeapon, BGSEquipIndex a
             _InterlockedIncrement((long*)&raw->uiRefCount);
             BipedAnim_AttachBipedWeapon(raw, arWeapon, aEquipIndex);
         }
-        BipedHolder* secondHolder = ((ObjectVTable*)*(void**)self)->slot161(self, false);
+        BipedHolder* secondHolder = ((ObjectVTable*)*(void**)self)->GetBiped(self, false);
         BipedAnim* second = secondHolder->ptr;
         if (second != current)
         {
@@ -23087,10 +23089,11 @@ void TESObjectREFR::TESObjectREFR_GetBaseFullName()
 }   // namespace ns_TESObjectREFR_GetBaseFullName
 
 // @f4 0x14040bc80  shared/tesforms/world/TESObjectREFR.cpp:11669
+// src: PDB 1.10.155 name TESObjectREFR::GetOriginalObjectReference.
 extern void *ExtraDataList_GetLevCreaOriginalBase(void *extraData);
 // src: reasoned — resolves extra data first and falls back to the base
 // reference field.
-void *ResolveExtraOrBaseReferenceData(const layout::TESObjectREFR* reference) {
+void *TESObjectREFR_GetOriginalObjectReference(const layout::TESObjectREFR* reference) {
   const layout::TESObjectREFR* data = reference;
   void *poriginalObject = ExtraDataList_GetLevCreaOriginalBase(data->spExtraList.pPtr);
   if (!poriginalObject)
@@ -23583,10 +23586,10 @@ bool TESObjectREFR::TESObjectREFR_GetRefRespawns()
 namespace ns_TESObjectREFR_MarkAsDeleted {
 struct Vtbl {
     uint8_t unk00[0x140];
-    void (__fastcall *fn140)(void* self, bool flag);
-    void (__fastcall *fn148)(void* self, bool flag);
+    void (__fastcall *SetDelete)(void* self, bool flag);
+    void (__fastcall *SetAltered)(void* self, bool flag);
     uint8_t unk150[0x440 - 0x150];
-    void (__fastcall *fn440)(void* self, int a, bool b);
+    void (__fastcall *Set3D)(void* self, int a, bool b);
 };
 
 struct TESObjectREFR {
@@ -23595,9 +23598,9 @@ struct TESObjectREFR {
 
 extern "C" void TESObjectREFR_MarkAsDeleted(TESObjectREFR* self)
 {
-    self->vtable->fn140(self, true);
-    self->vtable->fn148(self, true);
-    self->vtable->fn440(self, 0, true);
+    self->vtable->SetDelete(self, true);
+    self->vtable->SetAltered(self, true);
+    self->vtable->Set3D(self, 0, true);
 }
 }   // namespace ns_TESObjectREFR_MarkAsDeleted
 
@@ -24104,7 +24107,7 @@ struct TESObjectREFR;
 struct ReferenceDispatch
 {
     void* earlierMethods[190];
-    TESObjectCELL* (*GetFallbackState)(TESObjectREFR* reference);
+    TESObjectCELL* (*GetSaveParentCell)(TESObjectREFR* reference);
 };
 
 struct TESObjectREFR
@@ -24125,7 +24128,7 @@ uint8_t TESObjectREFR::TESObjectREFR_GetInterior()
     }
     else
     {
-        TESObjectCELL* fallback = dispatch->GetFallbackState(this);
+        TESObjectCELL* fallback = dispatch->GetSaveParentCell(this);
         if (fallback && !(fallback->flags & 1))
             bretval = fallback->pWorldSpace ? 0 : bretval;
     }
@@ -25994,13 +25997,14 @@ extern "C" void* TESObjectREFR_CullOrShowReferencesFunctor_operator_call(Cls* se
 }   // namespace ns_TESObjectREFR_CullOrShowReferencesFunctor_operator_call
 
 // @f4 0x1404115c0  shared/tesforms/world/TESObjectREFR.cpp:8771
+// src: PDB 1.10.155 name TESObjectREFR::SetWantsDelete.
 class TESObjectREFR;
 void TESForm_SetInGameFormFlags(TESObjectREFR* reference, uint16_t flags, bool enabled);
 bool TESForm_IsCreated(TESObjectREFR* reference);
 void BGSLocation_ClearCreatedRef(TESObjectREFR* reference);
 
 // src: TESObjectREFR::SetWantsDelete in CommonLibF4 and reference-handle cleanup callers.
-void SetReferenceWantsDelete(TESObjectREFR* reference, bool abVal)
+void TESObjectREFR_SetWantsDelete(TESObjectREFR* reference, bool abVal)
 {
     TESForm_SetInGameFormFlags(reference, 1, abVal);
     if (abVal && TESForm_IsCreated(reference))

@@ -307,7 +307,7 @@ enum GunState { Sighted = 6, FireSighted = 8 };
 struct Actor;
 struct AimFlagTable {
   void (*baseMethods[267])();
-  bool (*isSet)(Actor *, unsigned char);
+  bool (*HasPerkEntries)(Actor *, unsigned char);
 };
 struct Actor {
   AimFlagTable *methods;
@@ -409,7 +409,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
   }
   float fentryPointMult = 1.0f;
   void *process = rActor->pCurrentProcess;
-  if (process && rActor->methods->isSet(rActor, 0x86)) {
+  if (process && rActor->methods->HasPerkEntries(rActor, 0x86)) {
     ConeAdjustment args = {this, &fentryPointMult};
     AIProcess_ForEachEquippedWeapon_lambda_28bbe9e8(process, args);
   }

@@ -57,11 +57,11 @@ void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const
 }   // namespace ns_Scaleform_Render_ConvertVertexData_XY16i_XY32f
 
 // @f4 0x14233e650  Scaleform/render/Render_Vertex.cpp:55
-// src: reasoned name (Scaleform vertex conversion helper shape: element descriptors, source/destination buffers with
+// src: PDB 1.10.155 name Scaleform::Render::ConvertVertexData_XY16i_XYZ16i; description (ours): (Scaleform vertex conversion helper shape: element descriptors, source/destination buffers with
 // stride and offset, vertex count). Copies a two-component 16-bit attribute into a three-component one, third
 // component zero.
 
-void ConvertVertexU16x2ToU16x3(const void* srcFormat, const void* dstFormat, const uint8_t* src, unsigned srcStride,
+void Scaleform_Render_ConvertVertexData_XY16i_XYZ16i(const void* srcFormat, const void* dstFormat, const uint8_t* src, unsigned srcStride,
                                unsigned srcOffset, uint8_t* dst, unsigned dstStride, unsigned dstOffset, unsigned count, const void*)
 {
     const uint8_t* end = src + srcStride * count;
@@ -115,8 +115,8 @@ extern "C" void Scaleform_RefCountImplCore_dtor(Obj*);
 void Scaleform_Render_SystemVertexFormat_dtor(Obj* self) { self->m_value = &Scaleform_Render_SystemVertexFormat_vftable; Scaleform_RefCountImplCore_dtor(self); }
 
 // @f4 0x14233e790  Scaleform/kernel/sf_simd_sse.h:185
-// src: reasoned - adds corresponding packed 16-bit integer lanes.
-__m128i AddPackedWords(const __m128i* left, const __m128i* right)
+// src: PDB 1.10.155 name Scaleform::SIMD::SSE::InstructionSet::Add16; description (ours): adds corresponding packed 16-bit integer lanes.
+__m128i Scaleform_SIMD_SSE_InstructionSet_Add16(const __m128i* left, const __m128i* right)
 {
     return _mm_add_epi16(*left, *right);
 }

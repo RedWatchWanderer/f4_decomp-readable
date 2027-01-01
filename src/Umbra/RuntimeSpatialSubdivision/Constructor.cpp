@@ -112,6 +112,7 @@ void Umbra_RuntimeSpatialSubdivision_Constructor_constructLeft(Outer* outer, Res
 }   // namespace ns_Umbra_RuntimeSpatialSubdivision_Constructor_constructLeft
 
 // @f4 0x1428e8880
+// src: PDB 1.10.155 name Umbra::RuntimeSpatialSubdivision::Constructor::constructRight.
 namespace Umbra {
 
 class Allocator;
@@ -181,7 +182,7 @@ public:
             return m_sd->m_splits[m_sd->m_nodes[m_index].header >> 2];
         }
 
-        void getRightChild(NodeIterator& out) const;
+        void constructRight(NodeIterator& out) const;
     };
 
     Alloc* m_allocator;
@@ -192,7 +193,7 @@ public:
 
 // src: reasoned
 template <class Alloc>
-void RuntimeSpatialSubdivision<Alloc>::NodeIterator::getRightChild(NodeIterator& out) const
+void RuntimeSpatialSubdivision<Alloc>::NodeIterator::constructRight(NodeIterator& out) const
 {
     int32_t idx = m_index;
     if (isInlineSplit())
@@ -201,7 +202,7 @@ void RuntimeSpatialSubdivision<Alloc>::NodeIterator::getRightChild(NodeIterator&
         out = NodeIterator(m_sd, this, idx + 1 + (getKDSplit().header >> 2));
 }
 
-template void RuntimeSpatialSubdivision<Allocator>::NodeIterator::getRightChild(NodeIterator&) const;
+template void RuntimeSpatialSubdivision<Allocator>::NodeIterator::constructRight(NodeIterator&) const;
 
 } // namespace Umbra
 

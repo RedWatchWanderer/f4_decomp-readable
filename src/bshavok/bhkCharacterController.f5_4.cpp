@@ -609,7 +609,7 @@ class bhkICharOrientationController
     virtual void SetSizeImpl();
     virtual void UpdateSupportQueryLocationsImpl();
     virtual void AddToClosestSupportImpl();
-    virtual int GetStepSurface(bhkCharacterController *apController, const hkVector4f &arContactPos,
+    virtual int AdjustCastBasedOnSupportImpl(bhkCharacterController *apController, const hkVector4f &arContactPos,
                                hkVector4f &arPosition); // 20
     virtual void AdjustMovingBumpedObjectImpl();
     virtual void ApplyRotationForBumpedCharacterImpl();
@@ -910,7 +910,7 @@ bool bhkCharacterController::IsStep(hknpCharacterProxy::Contact const &arResult)
                 const hkSimdFloat32 contactHeight = contactPos.getComponent(2);
                 hkVector4f rayFrom;
                 GetPositionImpl(rayFrom, true);
-                const int iclosestIdxC = pOrientationCtrl->GetStepSurface(this, contactPos, rayFrom);
+                const int iclosestIdxC = pOrientationCtrl->AdjustCastBasedOnSupportImpl(this, contactPos, rayFrom);
 
                 hkVector4f contactNorm;
                 contactNorm.setSub(rayFrom, contactPos);

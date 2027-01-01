@@ -682,6 +682,7 @@ void QueuedResourceTask::GenerateKey() {
 }
 
 // @f4 0x141ae3320  bscore/BSTArray.inl:481
+// src: PDB 1.10.155 name BSTArray::GetAt.
 // name: inline/heap storage flag 0x80000000
 
 struct BSSimpleArray {
@@ -690,8 +691,8 @@ struct BSSimpleArray {
     void* data;
 };
 
-// src: reasoned name (returns a pointer to element `index`, inline or heap storage)
-void* SmallArray_GetElementPtr(BSSimpleArray* array, uint32_t index)
+// description (ours): (returns a pointer to element `index`, inline or heap storage)
+void* BSTArray_unsigned_int_BSTSmallArrayHeapAllocator_GetAt(BSSimpleArray* array, uint32_t index)
 {
     char* base;
     if (array->flags & 0x80000000) {
@@ -2745,8 +2746,8 @@ void BSISoundOutputModel_GetUseSoSDelay(__int64 self)
 }
 
 // @f4 0x141ae4bc0  bsaudio/BSSoundMessage.h:73
-// src: REASONED copies the observed fields in order.
-uint32_t* CopyDword0To0And4To4And8To8(const uint32_t* src, uint32_t* dest) {
+// src: PDB 1.10.155 name BSSoundMessage::GetVector3; description (ours): copies the observed fields in order.
+uint32_t* BSSoundMessage_GetVector3(const uint32_t* src, uint32_t* dest) {
     dest[0] = src[0];
     dest[1] = src[1];
     dest[2] = src[2];
@@ -3045,8 +3046,8 @@ unsigned BSGameSound::IsInaudible() { return (uiStateFlags >> 13) & 1; }
 }   // namespace ns_BSGameSound_IsInaudible
 
 // @f4 0x141ae54f0  bsaudio/BSAudioManager.h:375
-// src: reasoned - checks whether the unsigned value is one or two.
-bool IsOneOrTwo(const void*, unsigned int aMsg)
+// src: PDB 1.10.155 name BSAudioManager::IsInitializationMessage; description (ours): checks whether the unsigned value is one or two.
+bool BSAudioManager_IsInitializationMessage(const void*, unsigned int aMsg)
 {
     return aMsg - 1u <= 1u;
 }
@@ -3069,8 +3070,8 @@ uint32_t BSGameSound::BSGameSound_IsOneShot() const
 }   // namespace ns_BSGameSound_IsOneShot
 
 // @f4 0x141ae5510  bsaudio/BSGameSound.h:156
-// src: REASONED returns the field with the observed unsigned shift or mask applied.
-uint32_t MaskDwordAt98By1(const uint32_t* fields) {
+// src: PDB 1.10.155 name BSGameSound::IsOpening; description (ours): returns the field with the observed unsigned shift or mask applied.
+uint32_t BSGameSound_IsOpening(const uint32_t* fields) {
     return static_cast<uint32_t>(fields[38]) & 0x1;
 }
 
@@ -7499,7 +7500,7 @@ struct InterlockedWord4At8 {
 class DispatchInterface_6e {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke() = 0;
+    virtual uint64_t DeleteThis() = 0;
 };
 uint64_t NiObjectGarbage_Add(uint64_t);
 class DispatchInterface_44 {
@@ -7542,7 +7543,7 @@ uint64_t BSSoundMessage_SetSPData(BSSoundMessage* self, layout::NiPointer_NiAVOb
                 return reinterpret_cast<uint64_t>(value751);
             } else {
                 const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value711);
-                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->Invoke();
+                const uint64_t callResult1101 = reinterpret_cast<DispatchInterface_6e*>(value711)->DeleteThis();
                 return callResult1101;
             }
         }
@@ -7893,8 +7894,8 @@ namespace BSAudioUtil { struct MasterVolumeChangedEvent; }
 template void BSTEventSource<BSAudioUtil::MasterVolumeChangedEvent>::UnregisterSink(BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>*);
 
 // @f4 0x141aeb6f0  bscore/BSTObjectArena.h:555
-// src: REASONED constructs the iterator state, following a next chunk at the end of the current one.
-uint64_t* BuildChunkIteratorAtBoundary80(const uintptr_t* fields, uint64_t* result) {
+// src: PDB 1.10.155 name BSTObjectArena::begin; description (ours): constructs the iterator state, following a next chunk at the end of the current one.
+uint64_t* BSTObjectArena_unsigned_int_BSTObjectArenaScrapAlloc_begin(const uintptr_t* fields, uint64_t* result) {
     const uintptr_t end = fields[6];
     uintptr_t current = fields[5];
     uint64_t empty[2];

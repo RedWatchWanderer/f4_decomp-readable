@@ -26,7 +26,7 @@ struct Holder {
 // Reports entry 78 as "Topic".  src: STRING "Topic"
 void GameScript_BindTESTopicTypeToScript(Holder* holder)
 {
-    holder->pPtr->Report(78, "Topic");
+    holder->pPtr->RegisterObjectType(78, "Topic");
 }
 
 // @f4 0x14144eae0  bsscript/bsscriptnativefunctionimpl.inl:56

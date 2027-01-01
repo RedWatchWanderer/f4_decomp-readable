@@ -3725,7 +3725,7 @@ struct CombatInventoryResourceManager {
 
 struct Vtbl {
     uint8_t unk00[0x68];
-    bool (*unk68)(void* self, void* a, void* b);
+    bool (*GetResource)(void* self, void* a, void* b);
 };
 
 struct CombatInventoryItem {
@@ -3751,7 +3751,7 @@ extern "C" bool CombatInventoryResourceManager_CheckResource(CombatInventoryReso
     resource.pActorValue = nullptr;
     resource.fValue = 0.0f;
     void* rdx = *reinterpret_cast<void**>(rax);
-    if (vtbl->unk68(apItem, rdx, &resource)) {
+    if (vtbl->GetResource(apItem, rdx, &resource)) {
         CombatInventoryResourceManager_ActorValueEntry* entry = reinterpret_cast<CombatInventoryResourceManager_ActorValueEntry*>(CombatInventoryResourceManager_GetActorValueEntry(self, apItem, resource.pActorValue));
         float xmm2 = resource.fValue;
         float xmm1 = entry->fCurrentValue;
@@ -8497,7 +8497,7 @@ void CombatSortedInventoryItemArray::CombatSortedInventoryItemArray_dtor()
 // with 1 in edx to free).
 struct RefCounted42a {
     virtual void reset();
-    virtual void deleteSelf(unsigned long flags);
+    virtual void DeleteThis(unsigned long flags);
     long m_uiRefCount;                       // 0x08
 };
 
@@ -8518,7 +8518,7 @@ RefCell42a* NiPointer_CombatInventoryItem_operator_assign(RefCell42a* self, RefC
         self->m_pObject = apObject;
         if (ptmp != NULL) {
             if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->deleteSelf(reinterpret_cast<unsigned long>(apObject));
+                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
             }
         }
     }
@@ -10329,8 +10329,8 @@ float CombatEquipment::QEquipmentScore()
 }   // namespace ns_CombatEquipment_QEquipmentScore
 
 // @f4 0x14104c400  game/ai/combat/CombatInventory.h:115
-// src: REASONED tests whether any selected bits of the field are set.
-bool WordAt1E8HasMaskBits(const layout::CombatInventory* fields, uint16_t mask) {
+// src: PDB 1.10.155 name CombatInventory::QFlag; description (ours): tests whether any selected bits of the field are set.
+bool CombatInventory_QFlag(const layout::CombatInventory* fields, uint16_t mask) {
     return (static_cast<uint16_t>(fields->Flags.Flags) & mask) != 0;
 }
 

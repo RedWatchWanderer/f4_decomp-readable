@@ -757,7 +757,7 @@ struct TOPIC_INFO_DATA {
     void SetResetHours(float hours) { usTimeUntilReset = static_cast<uint16_t>(hours * 65535.0f); }
 };
 
-void SetDwordBitAt10Mask8(uint32_t* form, bool initialized);
+void TESForm_SetInitialized(uint32_t* form, bool initialized);
 int FormatTextBuffer(char* text, size_t capacity, const char* format, ...);
 
 namespace BSCRC32 {
@@ -967,7 +967,7 @@ void TESTopicInfo::InitItemImpl() {
             pResetGlobal = resetGlobal;
         }
     }
-    SetDwordBitAt10Mask8(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
+    TESForm_SetInitialized(reinterpret_cast<uint32_t*>(static_cast<TESForm*>(this)), true);
 }
 }   // namespace ns_TESTopicInfo_InitItemImpl
 

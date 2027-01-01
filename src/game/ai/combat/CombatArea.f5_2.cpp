@@ -97,8 +97,8 @@ public:
     static float GetAttackerTargetExtents(const TESObjectREFR *apAttacker, const TESObjectREFR *apTarget);
     static float CalculateDistanceSquared(const TESObjectREFR *apRef1, const TESObjectREFR *apRef2);
 };
-// Interpolate shares the five-float entry point with MapRangeClamped.
-float MapRangeClamped(float value, float inputMin, float inputMax, float outputMin, float outputMax);
+// Interpolate shares the five-float entry point with CombatAIFormulas_Interpolate.
+float CombatAIFormulas_Interpolate(float value, float inputMin, float inputMax, float outputMin, float outputMax);
 // These direct calls take the actor or reference first. The shared classes omit the members.
 extern float Actor_CalculateViewDelta(const Actor *self, const NiPoint3 &arPoint); // CalculateViewDelta
 extern TESForm *TESObjectREFR_GetSpace(const TESObjectREFR *self);               // GetSpace
@@ -174,7 +174,7 @@ void CombatAreaStandard::Update() {
         } else {
             float fviewDelta = Actor_CalculateViewDelta(sptarget.pObject, spattacker.pObject->data.Location);
             if (fviewDelta < DEG_30_CombatArea) {
-                float fdistance = MapRangeClamped(fviewDelta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
+                float fdistance = CombatAIFormulas_Interpolate(fviewDelta, 0.0f, DEG_30_CombatArea, fCombatAreaStandardCheckViewConeDistanceMax_uValue_str, fCombatAreaStandardCheckViewConeDistanceMin_uValue_str);
                 if (CombatUtilities::CheckRange(sptarget.pObject, spattacker.pObject) < fdistance)
                     bRecalculate = true;
             }

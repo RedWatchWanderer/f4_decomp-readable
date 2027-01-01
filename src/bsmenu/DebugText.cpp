@@ -392,7 +392,7 @@ namespace ns_DebugText_PrintLineC {
 // src: RTTI (DebugText)
 struct DebugTextVtbl {
     void* m_pad00[7];
-    void (*slot7)(void* self, int iX, int iY, const char* pFormat,
+    void (*VAPrintLine)(void* self, int iX, int iY, const char* pFormat,
                   va_list pArguments, int64_t iExtra);   // +0x38
 };
 
@@ -413,7 +413,7 @@ void DebugText_PrintLineC(DebugText* self, int64_t aColor, int aeLocation, int a
     va_list kArguments;
     va_start(kArguments, apFormatString);
 
-    self->m_pVTable->slot7(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
+    self->m_pVTable->VAPrintLine(self, aeLocation, aeJustify, apFormatString, kArguments, aColor);
 
     va_end(kArguments);
 }
@@ -590,7 +590,7 @@ namespace ns_DebugText_ClearFloatingText_NiNode {
 
 struct NodeVTable {
     void* reserved[2];
-    ListNode* (*GetList)(void* self);
+    ListNode* (*GetRTTI)(void* self);
 };
 
 struct PrintData {
@@ -603,7 +603,7 @@ struct PrintData {
 
 struct TargetVTable {
     void* reserved[61];
-    void (*RemoveChild)(void* self, void* child);
+    void (*DetachChild)(void* self, void* child);
 };
 
 class NiExtraDataContainer;
@@ -673,7 +673,7 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
         if (!data)
             continue;
 
-        ListNode* node = data->vtable->GetList(data);
+        ListNode* node = data->vtable->GetRTTI(data);
         if (!node)
             continue;
 
@@ -683,12 +683,12 @@ void DebugText::ClearFloatingText(NiNode* apTarget, int aiHeight)
             continue;
 
         if (aiHeight < 0) {
-            apTarget->vtable->RemoveChild(apTarget, data->child);
+            apTarget->vtable->DetachChild(apTarget, data->child);
             continue;
         }
         if (aiHeight != data->height)
             continue;
-        apTarget->vtable->RemoveChild(apTarget, data->child);
+        apTarget->vtable->DetachChild(apTarget, data->child);
         return;
     }
 }
@@ -894,6 +894,7 @@ uint64_t Scaleform_Render_Color_ctor(uint64_t value)
 }
 
 // @f4 0x14211c4a0
+// src: PDB 1.10.155 name Scaleform::GFx::DrawTextManager::TextParams::TextParams.
 struct PropertyRecordStorage
 {
     unsigned int identifier;
@@ -910,8 +911,8 @@ struct PropertyRecordStorage
 
 extern void Scaleform_String_ctor_SF_String(unsigned __int64* destination, const unsigned __int64* source);
 
-// src: reasoned name; copies property fields, its retained reference and three byte flags.
-PropertyRecordStorage* CopyPropertyRecordStorage(
+// description (ours): copies property fields, its retained reference and three byte flags.
+PropertyRecordStorage* Scaleform_GFx_DrawTextManager_TextParams_ctor(
     PropertyRecordStorage* destination, const PropertyRecordStorage* source)
 {
     destination->identifier = source->identifier;
@@ -1294,8 +1295,8 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
 }   // namespace ns_NiTPointerListBase_RemoveTail_DFALL
 
 // @f4 0x14211ccc0  bsmenu/DebugText.h:104
-// src: reasoned - assigns an indexed 32-bit slot after seventeen leading slots.
-void SetIndexedDword(unsigned int* values, int aeLoc, unsigned int aiLine)
+// src: PDB 1.10.155 name DebugText::SetCurrentLine; description (ours): assigns an indexed 32-bit slot after seventeen leading slots.
+void DebugText_SetCurrentLine(unsigned int* values, int aeLoc, unsigned int aiLine)
 {
     values[static_cast<__int64>(aeLoc) + 17] = aiLine;
 }
@@ -1343,8 +1344,8 @@ void Color::SetRGBFloat(float r, float g, float b)
 }   // namespace ns_Scaleform_Render_Color_SetRGBFloat
 
 // @f4 0x14211cd40  Scaleform/src/render/render_types2d.h:422
-// src: REASONED copies the observed fields in order.
-void CopyDword0To0And4To4(uint32_t* dest, const uint32_t* pt) {
+// src: PDB 1.10.155 name Scaleform::Render::Rect::SetTopLeft; description (ours): copies the observed fields in order.
+void Scaleform_Render_Rect_float_SetTopLeft(uint32_t* dest, const uint32_t* pt) {
     dest[0] = pt[0];
     dest[1] = pt[1];
 }

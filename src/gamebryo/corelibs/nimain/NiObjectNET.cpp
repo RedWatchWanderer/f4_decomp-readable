@@ -21,6 +21,7 @@
 #include "types/NiTimeController.h"
 #include "NiExtraData.h"
 #include "layout/NiPointer_NiTimeController.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141b974b0  gamebryo/corelibs/nimain/NiObjectNET.cpp:347
 namespace ns_NiObjectNET_LoadBinary {
@@ -197,26 +198,6 @@ struct NiTimeController;
 void NiObject_SaveBinary(NiObjectNET* object, NiStream* stream);
 void NiStream_SaveFixedString(NiStream* stream, void* name);
 void NiExtraDataContainer_SaveBinary(NiExtraDataList* list, NiStream* stream);
-
-// Binary output with a running byte position.
-struct NiBinaryStream
-{
-    virtual void Slot0();
-    virtual void Slot1();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const void* data, uint32_t size);  // slot 6
-
-    uint64_t m_uiAbsoluteCurrentPos;  // 0x08
-    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
-    {
-        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 // Animation controller attached to an object; controllers form a chain.
 struct NiTimeController
@@ -463,6 +444,7 @@ void NiObjectNET::SetName()
 }   // namespace ns_NiObjectNET_SetName_2
 
 // @f4 0x141b97830  gamebryo/corelibs/nimain/NiObjectNET.cpp:150
+// src: PDB 1.10.155 name NiObjectNET::AddExtraData.
 struct NamedEntry;
 
 extern int BSFixedString_QLength(const char* const* name);
@@ -470,8 +452,8 @@ extern const char** NiExtraData_GetName(NamedEntry* entry);
 extern void NiExtraData_SetName(NamedEntry* entry, const char* const* name);
 extern bool NiObjectNET_InsertExtraData(void* registry, NamedEntry* entry);
 
-// src: reasoned name (names an unnamed entry, or checks its name agrees, before adding it)
-bool AddNamedEntry(void* registry, const char* const* name, NamedEntry* entry)
+// description (ours): (names an unnamed entry, or checks its name agrees, before adding it)
+bool NiObjectNET_AddExtraData(void* registry, const char* const* name, NamedEntry* entry)
 {
     if (!BSFixedString_QLength(name))
         return false;
