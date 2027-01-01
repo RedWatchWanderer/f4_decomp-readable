@@ -13743,11 +13743,6 @@ Binding& Binding::CombatPathingGoalPolicyFindCover_operator_assign(const Binding
 
 // @f4 0x141019c20
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -13817,10 +13812,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13828,11 +13820,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 
 // @f4 0x141019c70
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -13902,10 +13889,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13913,11 +13897,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatShared
 
 // @f4 0x141019cc0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -13985,10 +13964,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatCovere
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13996,11 +13972,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatCovere
 
 // @f4 0x141019d10
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -14068,10 +14039,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatPath, 
 {
     object->AutoRegisterCombatObject<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14079,11 +14047,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatPathT<CombatPath, 
 
 // @f4 0x141019d60
 namespace ns_AutoRegisterCombatObject_CombatCoverLocation_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverLocation;
 
 class CombatObjectBase;
@@ -14141,10 +14104,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverLocation>* ob
 {
     object->AutoRegisterCombatObject<CombatCoverLocation>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14152,11 +14112,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverLocation>* ob
 
 // @f4 0x141019db0
 namespace ns_AutoRegisterCombatObject_CombatCoverSearch_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 class CombatObjectBase;
@@ -14214,10 +14169,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearch>* obje
 {
     object->AutoRegisterCombatObject<CombatCoverSearch>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14225,11 +14177,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearch>* obje
 
 // @f4 0x141019e00
 namespace ns_AutoRegisterCombatObject_CombatCoverSearchDebugData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchDebugData;
 
 class CombatObjectBase;
@@ -14287,10 +14234,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchDebugDa
 {
     object->AutoRegisterCombatObject<CombatCoverSearchDebugData>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14298,11 +14242,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchDebugDa
 
 // @f4 0x141019e50
 namespace ns_AutoRegisterCombatObject_CombatCoverSearchResult_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchResult;
 
 class CombatObjectBase;
@@ -14360,10 +14299,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchResult>
 {
     object->AutoRegisterCombatObject<CombatCoverSearchResult>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14371,11 +14307,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatCoverSearchResult>
 
 // @f4 0x141019ea0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatEnterCoverPathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatEnterCoverPathController;
 
 class CombatObjectBase;
@@ -14433,10 +14364,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatEnterCoverPathCont
 {
     object->AutoRegisterCombatObject<CombatEnterCoverPathController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14444,11 +14372,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatEnterCoverPathCont
 
 // @f4 0x141019ef0
 namespace ns_AutoRegisterCombatObject_CombatMantlePathController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMantlePathController;
 
 class CombatObjectBase;
@@ -14506,10 +14429,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMantlePathControll
 {
     object->AutoRegisterCombatObject<CombatMantlePathController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14521,9 +14441,6 @@ extern "C" {
     extern void* IPathBuilderFactoryBase_vftable[];
     extern void* IBSTCreator_BSPathingRequest_vftable[];
     extern void* IBSTCreator_CombatObjectBase_vftable[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
 }
 
 struct Creators {
@@ -14546,10 +14463,7 @@ void* Creators::ScalarDtor(uint32_t flags) {
     v1 = IPathBuilderFactoryBase_vftable;
     v0 = IBSTCreator_BSPathingRequest_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -14572,11 +14486,6 @@ struct CombatCreatorGroup
     CombatCreator creators[4];
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 CombatCreatorGroup* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover(CombatCreatorGroup* group, uint32_t flags)
 {
     group->creators[3].CombatCreator::~IBSTCreator();
@@ -14585,9 +14494,7 @@ CombatCreatorGroup* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_
     group->creators[0].CombatCreator::~IBSTCreator();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, group, false);
+        MemoryManager::Instance().Deallocate(group, false);
     }
     return group;
 }
@@ -14595,11 +14502,6 @@ CombatCreatorGroup* AutoRegisterCombatPathingRequestGenericPath_scalar_deleting_
 
 // @f4 0x14101a020
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -14660,10 +14562,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14671,11 +14570,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 
 // @f4 0x14101a070
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -14736,10 +14630,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 {
     object->AutoRegisterCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14747,11 +14638,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatSharedPathT
 
 // @f4 0x14101a0c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -14810,10 +14696,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatCoveredPath
 {
     object->AutoRegisterCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14821,11 +14704,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatCoveredPath
 
 // @f4 0x14101a110
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -14884,10 +14762,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatPath, Comba
 {
     object->AutoRegisterCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14895,11 +14770,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathT<CombatPath, Comba
 
 // @f4 0x14101a160
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSPathingRequest;
 
 class CombatPathingGoalPolicyFindCover;
@@ -14952,10 +14822,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathingRequestGeneric<C
 {
     object->AutoRegisterCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14963,11 +14830,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatPathingRequestGeneric<C
 
 // @f4 0x14101a1b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatCoverLocation {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverLocation;
 
 class CombatObjectBase;
@@ -15016,10 +14878,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverLocation, BSTCreat
 {
     object->AutoRegisterCreator<CombatCoverLocation, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15027,11 +14886,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverLocation, BSTCreat
 
 // @f4 0x14101a200
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatCoverSearch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 class CombatObjectBase;
@@ -15080,10 +14934,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearch, BSTCreateF
 {
     object->AutoRegisterCreator<CombatCoverSearch, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15091,11 +14942,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearch, BSTCreateF
 
 // @f4 0x14101a250
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatCoverSearchDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchDebugData;
 
 class CombatObjectBase;
@@ -15144,10 +14990,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchDebugData, B
 {
     object->AutoRegisterCreator<CombatCoverSearchDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15155,11 +14998,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchDebugData, B
 
 // @f4 0x14101a2a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatCoverSearchResult {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchResult;
 
 class CombatObjectBase;
@@ -15208,10 +15046,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchResult, BSTC
 {
     object->AutoRegisterCreator<CombatCoverSearchResult, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15219,11 +15054,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatCoverSearchResult, BSTC
 
 // @f4 0x14101a2f0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatEnterCoverPathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatEnterCoverPathController;
 
 class CombatObjectBase;
@@ -15272,10 +15102,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatEnterCoverPathControlle
 {
     object->AutoRegisterCreator<CombatEnterCoverPathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15283,11 +15110,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatEnterCoverPathControlle
 
 // @f4 0x14101a340
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMantlePathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMantlePathController;
 
 class CombatObjectBase;
@@ -15336,10 +15158,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMantlePathController, B
 {
     object->AutoRegisterCreator<CombatMantlePathController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15347,11 +15166,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMantlePathController, B
 
 // @f4 0x14101a390
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -15403,10 +15217,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15414,11 +15225,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 
 // @f4 0x14101a3e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -15470,10 +15276,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15481,11 +15284,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 
 // @f4 0x14101a430
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -15535,10 +15333,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15546,11 +15341,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 
 // @f4 0x14101a480
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -15600,10 +15390,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15611,11 +15398,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathT
 
 // @f4 0x14101a4d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSTDerivedCreator_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSPathingRequest;
 
 class CombatPathingGoalPolicyFindCover;
@@ -15659,10 +15441,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathi
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest>, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15670,11 +15449,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatPathi
 
 // @f4 0x14101a520
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatCoverLocation {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverLocation;
 
 class CombatObjectBase;
@@ -15714,10 +15488,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverLocation, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15725,11 +15496,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 
 // @f4 0x14101a570
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatCoverSearch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 class CombatObjectBase;
@@ -15769,10 +15535,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15780,11 +15543,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 
 // @f4 0x14101a5c0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatCoverSearchDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchDebugData;
 
 class CombatObjectBase;
@@ -15824,10 +15582,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15835,11 +15590,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 
 // @f4 0x14101a610
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatCoverSearchResult {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchResult;
 
 class CombatObjectBase;
@@ -15879,10 +15629,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15890,11 +15637,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatCover
 
 // @f4 0x14101a660
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatEnterCoverPathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatEnterCoverPathController;
 
 class CombatObjectBase;
@@ -15934,10 +15676,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatEnter
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -15945,11 +15684,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatEnter
 
 // @f4 0x14101a6b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMantlePathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMantlePathController;
 
 class CombatObjectBase;
@@ -15989,10 +15723,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMantl
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16000,11 +15731,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMantl
 
 // @f4 0x14101a700
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPathingGoalPolicyFindCover;
 
 class CombatPathingSearchPolicyStandard;
@@ -16026,10 +15752,7 @@ void* ScalarDeletingDestructor(AutoRegisterPathBuilderFactory<CombatPathingReque
 {
     object->AutoRegisterPathBuilderFactory<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathingRequestBuilder>::~AutoRegisterPathBuilderFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16037,11 +15760,6 @@ void* ScalarDeletingDestructor(AutoRegisterPathBuilderFactory<CombatPathingReque
 
 // @f4 0x14101a750
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSPathingRequest;
 
 class CombatPathingGoalPolicyFindCover;
@@ -16103,10 +15821,7 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<CombatPath
 {
     object->AutoRegisterSmartPtrDerivedPathingType<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest, 64>::~AutoRegisterSmartPtrDerivedPathingType();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16114,11 +15829,6 @@ void* ScalarDeletingDestructor(AutoRegisterSmartPtrDerivedPathingType<CombatPath
 
 // @f4 0x14101a7a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatObjectBase;
@@ -16159,10 +15869,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16170,11 +15877,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 
 // @f4 0x14101a7f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -16215,10 +15917,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatSharedPathT<C
 {
     object->BSTDerivedCreator<CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16233,10 +15932,6 @@ struct IBSTCreatorBase {
 };
 
 extern "C" unsigned char IBSTCreator_CombatObjectBase_vftable[];
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* heapLock, int32_t* heapState);
-extern "C" void MemoryManager_Deallocate(void* heapLock, void* block, int32_t mode);
 
 // Scalar deleting destructor: restore the vtable, then free through the
 // engine heap when the deleting flag is set.  src: RTTI
@@ -16244,9 +15939,7 @@ IBSTCreatorBase* IBSTCreator_CombatObjectBase_dtor(IBSTCreatorBase* creator, uns
 {
     creator->vtable = IBSTCreator_CombatObjectBase_vftable;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -16254,11 +15947,6 @@ IBSTCreatorBase* IBSTCreator_CombatObjectBase_dtor(IBSTCreatorBase* creator, uns
 
 // @f4 0x14101a890
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatPath;
@@ -16297,10 +15985,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatPath, CombatP
 {
     object->BSTDerivedCreator<CombatPathT<CombatPath, CombatPathRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16308,11 +15993,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathT<CombatPath, CombatP
 
 // @f4 0x14101a8e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSPathingRequest;
 
 class CombatPathingGoalPolicyFindCover;
@@ -16345,10 +16025,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathingRequestGeneric<Com
 {
     object->BSTDerivedCreator<CombatPathingRequestGeneric<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>, BSPathingRequest>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16356,11 +16033,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatPathingRequestGeneric<Com
 
 // @f4 0x14101a930
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatCoverLocation {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverLocation;
 
 class CombatObjectBase;
@@ -16389,10 +16061,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverLocation, CombatObje
 {
     object->BSTDerivedCreator<CombatCoverLocation, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16400,11 +16069,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverLocation, CombatObje
 
 // @f4 0x14101a980
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatCoverSearch {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 class CombatObjectBase;
@@ -16433,10 +16097,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearch, CombatObject
 {
     object->BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16444,11 +16105,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearch, CombatObject
 
 // @f4 0x14101a9d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatCoverSearchDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchDebugData;
 
 class CombatObjectBase;
@@ -16477,10 +16133,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchDebugData, Com
 {
     object->BSTDerivedCreator<CombatCoverSearchDebugData, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16488,11 +16141,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchDebugData, Com
 
 // @f4 0x14101aa20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatCoverSearchResult {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchResult;
 
 class CombatObjectBase;
@@ -16521,10 +16169,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchResult, Combat
 {
     object->BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16532,11 +16177,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatCoverSearchResult, Combat
 
 // @f4 0x14101aa70
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatEnterCoverPathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatEnterCoverPathController;
 
 class CombatObjectBase;
@@ -16565,10 +16205,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatEnterCoverPathController,
 {
     object->BSTDerivedCreator<CombatEnterCoverPathController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16576,11 +16213,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatEnterCoverPathController,
 
 // @f4 0x14101aac0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMantlePathController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMantlePathController;
 
 class CombatObjectBase;
@@ -16609,10 +16241,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMantlePathController, Com
 {
     object->BSTDerivedCreator<CombatMantlePathController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16620,11 +16249,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMantlePathController, Com
 
 // @f4 0x14101ab10
 namespace ns_CombatBlackboardKey_NiPointer_CombatCoverLocation_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverLocation;
 
 template <class T> class CombatBlackboardKey;
@@ -16639,10 +16263,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<NiPointer<CombatCoverLocation
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16650,11 +16271,6 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<NiPointer<CombatCoverLocation
 
 // @f4 0x14101ab70
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_NiPointer {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBlackboardMemberBase;
 
 class CombatCoverLocation;
@@ -16671,10 +16287,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16682,9 +16295,6 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 
 // @f4 0x14101abd0
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -16710,9 +16320,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -16720,9 +16328,6 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 
 // @f4 0x14101ac50
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -16748,9 +16353,7 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -16758,9 +16361,6 @@ CombatNavmeshSearchT* CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoa
 
 // @f4 0x14101acd0
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -16786,9 +16386,7 @@ CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_scalar_deleting_dtor_Combat
 	CombatNavmeshSearch_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -16796,11 +16394,6 @@ CombatNavmeshSearchTunnel* CombatNavmeshSearchTunnel_scalar_deleting_dtor_Combat
 
 // @f4 0x14101ad50
 namespace ns_CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct CombatPathBuilderT
 {
 	char pad00[0x80];
@@ -16815,9 +16408,7 @@ CombatPathBuilderT* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPol
 	CombatPathBuilder_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -16825,11 +16416,6 @@ CombatPathBuilderT* CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPol
 
 // @f4 0x14101adc0
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatCoverUtilities {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatPathDestinationNone;
@@ -16852,10 +16438,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 {
     CombatPathT_dtor_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16863,11 +16446,6 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatCoveredPath>,
 
 // @f4 0x14101ae20
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPath;
 
 class CombatPathDestinationNone;
@@ -16890,10 +16468,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatPath>, Combat
 {
     CombatPathT_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16901,11 +16476,6 @@ void* ScalarDeletingDestructor(CombatPathT<CombatSharedPathT<CombatPath>, Combat
 
 // @f4 0x14101ae80
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoveredPath;
 
 class CombatPathDestinationNone;
@@ -16926,10 +16496,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatCoveredPath, CombatPathRequestG
 {
     CombatPathT_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16937,11 +16504,6 @@ void* ScalarDeletingDestructor(CombatPathT<CombatCoveredPath, CombatPathRequestG
 
 // @f4 0x14101aee0
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyFindCover {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPath;
 
 class CombatPathDestinationNone;
@@ -16962,10 +16524,7 @@ void* ScalarDeletingDestructor(CombatPathT<CombatPath, CombatPathRequestGeneric<
 {
     CombatPathT_dtor_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16973,9 +16532,6 @@ void* ScalarDeletingDestructor(CombatPathT<CombatPath, CombatPathRequestGeneric<
 
 // @f4 0x14101af40
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyFindCover {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -17001,9 +16557,7 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_scalar_deleting_dtor_Co
 	CombatPathingRequest_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -17011,13 +16565,6 @@ CombatPathingRequestGeneric* CombatPathingRequestGeneric_scalar_deleting_dtor_Co
 
 // @f4 0x14101afc0
 namespace ns_NiPointer_CombatCoverLocation_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct CombatCoverLocation {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -17038,9 +16585,7 @@ NiPointer_CombatCoverLocation* NiPointer_CombatCoverLocation_scalar_deleting_dto
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -17049,11 +16594,6 @@ NiPointer_CombatCoverLocation* NiPointer_CombatCoverLocation_scalar_deleting_dto
 
 // @f4 0x14101b0c0
 namespace ns_CombatCoverSearch_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 void CombatCoverSearch_dtor(CombatCoverSearch* object);  // CombatCoverSearch's destructor
@@ -17064,10 +16604,7 @@ void* ScalarDeletingDestructor(CombatCoverSearch* object, unsigned int flags)
 {
     CombatCoverSearch_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -17075,11 +16612,6 @@ void* ScalarDeletingDestructor(CombatCoverSearch* object, unsigned int flags)
 
 // @f4 0x14101b120
 namespace ns_CombatCoverSearchDebugData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchDebugData;
 
 void CombatCoverSearchDebugData_dtor(CombatCoverSearchDebugData* object);  // CombatCoverSearchDebugData's destructor
@@ -17090,10 +16622,7 @@ void* ScalarDeletingDestructor(CombatCoverSearchDebugData* object, unsigned int 
 {
     CombatCoverSearchDebugData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -17101,11 +16630,6 @@ void* ScalarDeletingDestructor(CombatCoverSearchDebugData* object, unsigned int 
 
 // @f4 0x14101b180
 namespace ns_CombatCoverSearchResult_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearchResult;
 
 void CombatCoverSearchResult_dtor(CombatCoverSearchResult* object);  // CombatCoverSearchResult's destructor
@@ -17116,10 +16640,7 @@ void* ScalarDeletingDestructor(CombatCoverSearchResult* object, unsigned int fla
 {
     CombatCoverSearchResult_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -17127,11 +16648,6 @@ void* ScalarDeletingDestructor(CombatCoverSearchResult* object, unsigned int fla
 
 // @f4 0x14101b1e0
 namespace ns_CombatEnterCoverPathController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatEnterCoverPathController;
 
 void CombatEnterCoverPathController_dtor(CombatEnterCoverPathController* object);  // CombatEnterCoverPathController's destructor
@@ -17142,10 +16658,7 @@ void* ScalarDeletingDestructor(CombatEnterCoverPathController* object, unsigned 
 {
     CombatEnterCoverPathController_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -17153,11 +16666,6 @@ void* ScalarDeletingDestructor(CombatEnterCoverPathController* object, unsigned 
 
 // @f4 0x14101b240
 namespace ns_CombatMantlePathController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMantlePathController;
 
 void CombatMantlePathController_dtor(CombatMantlePathController* object);  // CombatMantlePathController's destructor
@@ -17168,10 +16676,7 @@ void* ScalarDeletingDestructor(CombatMantlePathController* object, unsigned int 
 {
     CombatMantlePathController_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18009,26 +17514,6 @@ void SmallArray::BSTArray_CoverSegment_BSTSmallArrayHeapAllocator_384_Clear(bool
 // @f4 0x14101cb00  game/ai/combat/CombatPath.h:295
 namespace ns_CombatPathRequest_CloneRequest_CombatPathingGoalPolicyFindCover {
 // src: PC_PDB_2019 0x141b0efd0
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned alignment, bool aligned);
-    static MemoryManager& Instance();
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
-// src: PC_PDB_2019 (cbuffer and uiinitFence)
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
 
 // src: RTTI (type), PC_PDB_2019 (virtual members)
 class BSPathingRequest {
@@ -18285,13 +17770,6 @@ void ReqCopy::CopyTo(BSPathingRequest* apRequest) const {
 
 // @f4 0x14101cd80  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatPath_CombatCoverUtilities {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-
 class CombatPath
 {
 };
@@ -18334,9 +17812,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     virtual void Dummy();
 
@@ -18416,12 +17892,7 @@ void* BSTDerivedCreator_Create_CombatPathT_CombatCoveredPath_CombatPathRequestGe
 
 // @f4 0x14101cec0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPath_CombatPathingGoalPolicyFindCover_CombatPathDestinationNone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern long NiRefObject_ms_uiObjects;      // NiRefObject live object count
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 class NiRefObject
 {
@@ -18484,9 +17955,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void Dummy();
@@ -18543,30 +18012,16 @@ inline CoverPathingRequest* InitializeCoverRequest(CoverPathingRequest* request)
     return request;
 }
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 CoverPathingRequest* BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     CoverPathingRequest* request = static_cast<CoverPathingRequest*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CoverPathingRequest), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(CoverPathingRequest), 0, false));
     return request ? InitializeCoverRequest(request) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathingRequestGeneric_CombatPathingGoalPolicyFindCover
 
 // @f4 0x14101d000  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Create {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 
 struct ZeroWord {
@@ -18606,10 +18061,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     virtual void DeleteThis();
@@ -18633,25 +18085,16 @@ CombatCoverLocation* BSTDerivedCreator_CombatCoverLocation_CombatObjectBase_Crea
 // @f4 0x14101d080  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCoverSearch_CombatObjectBase_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatCoverSearch;
 
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatCoverSearch_ctor(void* memory);  // CombatCoverSearch's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatCoverSearch on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x178, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x178, 0, false);
     if (memory) {
         return CombatCoverSearch_ctor(memory);
     }
@@ -18661,27 +18104,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatCoverSearch, CombatObjectBase>*
 
 // @f4 0x14101d170  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -18751,7 +18174,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatCoverSearchResult, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x20, 0, false);  // sizeof(CombatCoverSearchResult)
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(CombatCoverSearchResult)
     return memory ? new (memory) CombatCoverSearchResult : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatCoverSearchResult_CombatObjectBase_Create
@@ -18762,12 +18185,7 @@ struct CombatPath;
 struct CoverLocation;
 struct CoverReservation;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 class NiRefObject
 {
@@ -18814,10 +18232,7 @@ private:
 
 CombatEnterCoverPathController* BSTDerivedCreator_CombatEnterCoverPathController_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatEnterCoverPathController), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(CombatEnterCoverPathController), 0, false);
     return memory ? new (memory) CombatEnterCoverPathController() : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatEnterCoverPathController_CombatObjectBase_Create
@@ -18873,13 +18288,8 @@ namespace ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyFindC
 // CombatPathBuilderT, virtual slot 6: makes the navmesh search for this
 // builder. Mode 0 makes the plain search; modes 1-3 make the tunnel search.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 // vtable of CombatNavmeshSearchTunnel<CombatPathingGoalPolicyFindCover, CombatPathingSearchPolicyStandard>
 extern char CombatNavmeshSearchTunnel_vftable_CombatPathingGoalPolicyFindCover;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 
 struct CombatPathingRequest
 {
@@ -18907,9 +18317,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     {
     case 0:
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1f8, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x1f8, 0, false);
             if (memory)
                 return CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyStandard(memory, self, &self->spRequest);
             return 0;
@@ -18918,9 +18326,7 @@ CombatNavmeshSearch* CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPol
     case 2:
     case 3:
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x200, 0, false);
+            CombatNavmeshSearch* search = (CombatNavmeshSearch*)MemoryManager::Instance().Allocate(0x200, 0, false);
             if (search)
             {
                 CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyFindCover_CombatPathingSearchPolicyTunnel(search, self, &self->spRequest);
@@ -18979,11 +18385,6 @@ void CombatBlackboardMember_CreateObject_CombatCoverUtilities_2(void *, void **a
 
 // @f4 0x14101db80  game/ai/combat/CombatPath.h:478
 namespace ns_CombatPathRequestGeneric_CreateRequest_CombatPathingGoalPolicyFindCover {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* flag);
-extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, size_t sz, uint32_t align, bool b);
-
 struct CombatPathingRequest {
     virtual ~CombatPathingRequest();
     int32_t uiRefCount;
@@ -19017,10 +18418,7 @@ struct CombatPathRequestGeneric {
 };
 
 CombatPathingRequest* __fastcall CombatPathRequestGeneric::InitPtr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x190, 0, false);
     CombatPathingRequest* res = mem ? CombatPathingRequestGeneric_ctor_CombatCoverUtilities(mem, pad8, SearchData_pSearch) : 0;
     spRequest = res;
     return spRequest.pPtr;

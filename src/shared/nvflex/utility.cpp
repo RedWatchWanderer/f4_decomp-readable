@@ -665,10 +665,6 @@ void BSTArray<NiPoint3, BSTArrayHeapAllocator>::ConstructItems<const NiPoint3&>(
 
 // @f4 0x14027d6d0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef SCATTER_TABLE_COUNTS_DECLARED
 #define SCATTER_TABLE_COUNTS_DECLARED
@@ -689,10 +685,7 @@ void BSTScatterTableBase_KillTable_NiPoint3_uint(unsigned char* table, void (*de
         }
         if (releaseStorage) {
             unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             counts.capacity = 0;
             entries = nullptr;
         }
@@ -920,11 +913,6 @@ template BSTArray<ns_BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_dtor::Triang
 namespace ns_BSTScatterTableBase_dtor_NiPoint3_uint {
 // BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint destroys one element's embedded subobject.
 void BSTScatterTableKernel_NoOpFunctor_NiPoint3_uint(void* element, void* subobject);
-void MemoryManager_UpdateInitState(void* manager, BSSpinLock* lock);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern BSSpinLock MemoryManager_Instance_uiinitFence;
 
 struct Element
 {
@@ -964,9 +952,7 @@ void BSTScatterTableBase_dtor_NiPoint3_uint(BSTScatterTableBase* owner)
         }
 
         Element* base = owner->pTable;
-        if (MemoryManager_Instance_uiinitFence.owningThread != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, base, false);
+        MemoryManager::Instance().Deallocate(base, false);
 
         owner->uiSize = 0;
         owner->uiFree = 0;
@@ -1186,21 +1172,13 @@ void Cls::hkGeometry_operator_delete(uint64_t nbytes)
 
 // @f4 0x14027e8c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPoint3_BSTScatterTableDefaultKVStorage {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiPoint3_BSTScatterTableDefaultKVStorage(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1412,18 +1390,10 @@ uint32_t AppendPinnedEntryOfSize10(uint8_t* fields) {
 
 // @f4 0x14027edc0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool alignmentRequired);
-
 // src: memory manager allocation with a 24-byte element stride.
 void* Allocate24ByteEntries(void*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(auiCount) * 24, 0, false);
+    return MemoryManager::Instance().Allocate(static_cast<size_t>(auiCount) * 24, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPoint3_BSTScatterTableDefaultKVStorage
 
@@ -1468,20 +1438,9 @@ void BSTArray_NVFlex_Triangle_BSTArrayHeapAllocator_ConstructDefaultItems(BSTArr
 
 // @f4 0x14027eee0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPoint3_uint
 
@@ -1607,12 +1566,6 @@ namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC(unsigned int* hash, const void* data, unsigned int size, unsigned int seed);
 
 struct BSTScatterTableEntry_NiPoint3_unsigned_int
@@ -1641,9 +1594,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
     BSTScatterTableEntry_NiPoint3_unsigned_int* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
+    BSTScatterTableEntry_NiPoint3_unsigned_int* entries = (BSTScatterTableEntry_NiPoint3_unsigned_int*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry_NiPoint3_unsigned_int), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1672,9 +1623,7 @@ void BSTScatterTableBase_Rehash_NiPoint3_uint(Table_BSTScatterTableBase_Rehash_N
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiPoint3_uint

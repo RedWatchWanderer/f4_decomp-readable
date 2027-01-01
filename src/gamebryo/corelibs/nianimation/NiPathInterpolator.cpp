@@ -41,13 +41,12 @@
 #include "types/NiPathInterpolator.h"
 #include "layout/NiPointer_NiFloatData.h"
 #include "layout/NiPointer_NiPosData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c21070  gamebryo/corelibs/nianimation/NiPathInterpolator.cpp:761
 namespace ns_NiPathInterpolator_CreateClone {
 __declspec(thread) uint8_t tlsPad_141c21070[0x9c0];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern uint32_t NiInterpolator_INVALID_QUATERNION;
 extern uint32_t NiInterpolator_INVALID_QUATERNION_m_fX;
 extern uint32_t NiInterpolator_INVALID_QUATERNION_m_fY;
@@ -59,8 +58,6 @@ extern __declspec(thread) int32_t etMemContextS;
 
 extern uint8_t NiPathInterpolator_vftable[];
 
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 void NiKeyBasedInterpolator_ctor(void* object);
 void NiPathInterpolator_CopyMembers(void* self, void* clone, void* process);
 
@@ -121,10 +118,7 @@ NiPathInterpolator* NiPathInterpolator_CreateClone(NiPathInterpolator* self, voi
     AllocationContextScope_141c21070 scope;
     scope.Enter(0x74);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, false);
+    NiPathInterpolator* clone = (NiPathInterpolator*)MemoryManager::Instance().Allocate(0x78, 0, false);
     if (clone != 0)
     {
         NiKeyBasedInterpolator_ctor(clone);
@@ -1776,7 +1770,6 @@ RefCell42a* NiPointer_NiPosData_operator_assign_NiPathInterpolator(RefCell42a* s
 // @f4 0x141c23790
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPathInterpolator_dtor(void*, int);
 
@@ -1785,11 +1778,7 @@ void* NiPathInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPathInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1797,7 +1786,6 @@ void* NiPathInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c237f0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPosData_dtor(void*, int);
 
@@ -1806,11 +1794,7 @@ void* NiPosData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPosData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

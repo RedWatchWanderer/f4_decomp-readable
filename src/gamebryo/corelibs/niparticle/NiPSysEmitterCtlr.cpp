@@ -506,11 +506,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 {
 	if (!auiArg1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
 	if (!r1)
 	{
 	return 0;
@@ -519,11 +515,7 @@ unsigned int NiPSysEmitterCtlr_CreatePoseInterpolator(void*, unsigned short auiA
 	}
 	if (auiArg1 == 1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x30, 0, false);
 	if (r4)
 	{
 	return NiBoolInterpolator_ctor_bool(r4, 0);
@@ -550,11 +542,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 {
 	if (!auiArg1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
 	if (!r1)
 	{
 	return 0;
@@ -563,11 +551,7 @@ unsigned int NiPSysEmitterCtlr_CreateBlendInterpolator(void*, unsigned short aui
 	}
 	if (auiArg1 == 1)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)MemoryManager::Instance().Allocate(0x50, 0, false);
 	if (r4)
 	{
 	return NiBlendBoolInterpolator_ctor_bool(r4, auiArg2, afArg4, auiArg5);
@@ -1011,10 +995,6 @@ public:
 
 // Placeholder callees (Q9 debt): bound by address, signatures inferred from the call sites.
 extern void NiPSysModifierCtlr_dtor(NiPSysEmitterCtlr* holder);
-extern void MemoryManager_UpdateInitState(unsigned char* lock, int* state);
-extern void MemoryManager_Deallocate(unsigned char* lock, void* holder, void* arg);
-extern unsigned char MemoryManager_Instance_cbuffer;   // registry lock
-extern int MemoryManager_Instance_uiinitFence;             // registry lock state
 
 NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(unsigned int a2)
 {
@@ -1026,10 +1006,7 @@ NiPSysEmitterCtlr* NiPSysEmitterCtlr::NiPSysEmitterCtlr_scalar_deleting_dtor(uns
     }
     NiPSysModifierCtlr_dtor(this);
     if ((a2 & 1u) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, nullptr);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

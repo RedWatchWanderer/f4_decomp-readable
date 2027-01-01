@@ -52,12 +52,9 @@ struct Texture
 	unsigned __int64 pLODLevelsBuffer;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char BSGraphics_gRenderer[];
 extern void* BSTextureArray_Texture_vftable[];
 void BSGraphics_Renderer_DecRef_StructuredBuffer(void*, unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTexture_dtor(Texture*);
 
 void BSTextureArray_Texture_dtor(Texture* apThis)
@@ -66,11 +63,7 @@ void BSTextureArray_Texture_dtor(Texture* apThis)
 	apThis->pVtable = BSTextureArray_Texture_vftable;
 	BSGraphics_Renderer_DecRef_StructuredBuffer(BSGraphics_gRenderer, u502);
 	unsigned __int64 u482 = apThis->pfLODLevel;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u482, false);
+	MemoryManager::Instance().Deallocate((void*)u482, false);
 	NiTexture_dtor(apThis);
 }
 }   // namespace ns_BSTextureArray_Texture_dtor
@@ -338,14 +331,10 @@ struct Info
     int uiUserKey;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTexture_vftable[];
 extern unsigned char BSTextureArray_Texture_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSGraphics_gRenderer[];
 void BSsprintf_char_uint64(char* a, uint64_t b, const char* c, ...);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_ctor(void*);
 void* BSFixedString_ctor_char(void*, void*);
 void BSFixedString_dtor(void*);
@@ -369,11 +358,7 @@ Texture* BSTextureArray_Texture_ctor(Texture* apArg1, Info* arInfo)
     NiTexture_AddTextureToList(apArg1);
     apArg1->bDirty = 1;
     apArg1->m0 = BSTextureArray_Texture_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x800, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0x800, 0, false);
     apArg1->pfLODLevel = memory;
     memset(memory, 0, 0x800);
     void* structuredBuffer = BSGraphics_Renderer_CreateStructuredBuffer(BSGraphics_gRenderer, 0 + 4, 0x200, 0, 0, apArg1->pfLODLevel, 0, 0);
@@ -767,26 +752,14 @@ int BSTextureArray_StaticTextureIndexed_StartLoadSlices(StaticTextureIndexed* se
 
 // @f4 0x141ce6b00  bsmain/BSTextureArray.cpp:1593
 namespace ns_BSTextureArray_StaticTextureIndexed_CopyFrom {
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern uint8_t BSGraphics_gRenderer;
 
 inline void* MemoryManagerAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void MemoryManagerFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // BSResource::FileID  // src: PDB 1.10.155
@@ -1849,8 +1822,6 @@ void BSTArray_NiPointer_BSTextureArray_MasterTexture::BSTArray_dtor_BSTextureArr
 
 // @f4 0x141ce8640  bsmain/BSTextureArray.cpp:573
 namespace ns_BSTextureArray_MasterTexture_dtor {
-extern "C" void MemoryManager_Deallocate(void* manager, void* block, bool annotate) throw();
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned* fence) throw();
 extern "C" void BSReadWriteLock_LockForWrite(void* lock) throw();
 extern "C" void BSReadWriteLock_UnlockWrite(void* lock) throw();
 extern "C" void BSTArrayBase_dtor(BSTArrayBase* base) throw();
@@ -1861,8 +1832,6 @@ extern "C" void BSTextureArray_Texture_dtor(void* texture) throw();
 extern "C" void BSTextureArray_MasterTextureDB_RemoveAt(void* database, const void* info, void* texture) throw();
 
 extern const unsigned char BSTextureArray_MasterTexture_vftable[];
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureArray;
 
 struct MasterTexture
@@ -1948,11 +1917,7 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTexture* self)
         BSTextureArray_MasterTextureDB_RemoveAt(BSTSingletonSDMBase_pinstanceS_BSTextureArray, &self->creationInfo, self);
 
         void* physical = self->PhysicalEntryA;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, physical, false);
+        MemoryManager::Instance().Deallocate(physical, false);
     }
 
     MasterTexture::ArrayStorage* available = &self->virtualAvailable;
@@ -1989,18 +1954,8 @@ extern "C" void BSTextureArray_MasterTexture_dtor(MasterTexture* self)
 
 // @f4 0x141ce8b20
 namespace ns_NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2017,20 +1972,11 @@ void* NiPointer_BSTextureArray_MasterTexture_scalar_deleting_dtor(void** self, u
 
 // @f4 0x141ce8b90
 namespace ns_BSTextureArray_MasterTextureDB_Entry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTextureArray_MasterTextureDB_Entry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2038,20 +1984,11 @@ void* BSTextureArray_MasterTextureDB_Entry_scalar_deleting_dtor(void* apArg1, un
 
 // @f4 0x141ce8be0
 namespace ns_BSTextureArray_MasterTexture_IDToVirtualEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTextureArray_MasterTexture_IDToVirtualEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2059,10 +1996,6 @@ void* BSTextureArray_MasterTexture_IDToVirtualEntry_scalar_deleting_dtor(void* a
 
 // @f4 0x141ce8c30
 namespace ns_BSTextureArray_MasterTexture_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTextureArray_MasterTexture_dtor(void*, int);
 
 void* BSTextureArray_MasterTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2070,21 +2003,13 @@ void* BSTextureArray_MasterTexture_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTextureArray_MasterTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSTextureArray_MasterTexture_scalar_deleting_dtor
 
 // @f4 0x141ce8c90
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTextureArray_MasterTextureDB_dtor(void*, int);
 
 void* BSTextureArray_MasterTextureDB_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2092,24 +2017,13 @@ void* BSTextureArray_MasterTextureDB_scalar_deleting_dtor(void* apArg1, int apAr
     BSTextureArray_MasterTextureDB_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141ce8cf0
 namespace ns_BSTextureArray_StaticTexture_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // BSTextureArray::Texture's destructor, called on the derived object.
 void NiTexture_dtor(void* texture);
 
@@ -2128,9 +2042,7 @@ namespace BSTextureArray
 	{
 		this->StaticTexture::~StaticTexture();
 		if (flags & 1) {
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+			MemoryManager::Instance().Deallocate(this, false);
 		}
 		return this;
 	}
@@ -2139,23 +2051,13 @@ namespace BSTextureArray
 
 // @f4 0x141ce8d50
 namespace ns_BSTextureArray_StaticTextureIndexed_scalar_deleting_dtor {
-struct MemoryManager;
 struct StaticTextureIndexed;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSTextureArray_StaticTextureIndexed_dtor(StaticTextureIndexed* texture);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct StaticTextureIndexed
@@ -2179,10 +2081,6 @@ StaticTextureIndexed* StaticTextureIndexed::BSTextureArray_StaticTextureIndexed_
 
 // @f4 0x141ce8db0
 namespace ns_BSTextureArray_Texture_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTextureArray_Texture_dtor(void*, int);
 
 void* BSTextureArray_Texture_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2190,11 +2088,7 @@ void* BSTextureArray_Texture_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTextureArray_Texture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5841,9 +5735,6 @@ namespace ns_BSTextureArray_MasterTexture_Initialize {
 // Carves the master texture's physical entries out of the engine heap and threads them onto the
 // circular free list.
 
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 class MemoryManager
 {
 protected:
@@ -5855,9 +5746,7 @@ public:
 	// Carves a block for one engine array out of the shared heap.
 	static void* AllocateBlock(unsigned __int64 size)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+		return ::MemoryManager::Instance().Allocate(size, 0, false);
 	}
 };
 

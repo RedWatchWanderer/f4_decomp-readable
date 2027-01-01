@@ -82,20 +82,13 @@ LocalMapSnapshotCommand* LocalMapSnapshotCommand_ctor(LocalMapSnapshotCommand* a
 namespace ns_LocalMapSnapshotCommand_DoExecute {
 
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void nsPipboy_LocalMap_CreateCompanionMapRenderer();
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
 void LocalMapSnapshotCommand_DoExecute(LocalMapSnapshotCommand* apThis)
 {
 	nsPipboy_LocalMap_CreateCompanionMapRenderer();
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -211,22 +204,14 @@ bool LocalMapSnapshotCommand_lambda_8363fd31_helper_func_cdecl(ManagedObject* co
 
 // @f4 0x1409f93a0
 namespace ns_LocalMapSnapshotCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LocalMapSnapshotCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -12,6 +12,7 @@
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6b550  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.cpp:364
 namespace ns_NiPSysBoundUpdateModifier_CreateClone {
@@ -36,14 +37,9 @@ struct NiPSysBoundUpdateModifier
 
 extern void* NiPSysBoundUpdateModifier_vftable;  // NiPSysBoundUpdateModifier vtable
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
 void NiPSysBoundUpdateModifier_SetUpdateSkip(NiPSysBoundUpdateModifier* self, uint16_t updateSkip);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 {
@@ -55,9 +51,7 @@ struct ContextSave_NiPSysBoundUpdateModifier_CreateClone
 NiObject* NiPSysBoundUpdateModifier_CreateClone(NiPSysBoundUpdateModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysBoundUpdateModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysBoundUpdateModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysBoundUpdateModifier), 0, false);
 	NiPSysBoundUpdateModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -302,12 +296,7 @@ NiPSysBoundUpdateModifier::NiPSysBoundUpdateModifier(const char* pcName, uint16_
 namespace ns_NiPSysBoundUpdateModifier_dtor {
 // The vftable stamped onto this object.  src: RTTI (??_7NiPSysBoundUpdateModifier@@6B@)
 extern "C" char NiPSysBoundUpdateModifier_vftable;
-// The shared scrap heap and its one-time initialisation state.  src: reasoned name
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
-extern "C" void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* heap, void* member, uint32_t zero);
 extern "C" void NiPSysModifier_dtor(void* self);
 
 // NiPSysBoundUpdateModifier.  src: RTTI
@@ -323,9 +312,7 @@ void DestroyNiPSysBoundUpdateModifier(NiPSysBoundUpdateModifier* self)
 {
     void* member = self->m_pkSkipBounds;
     self->vtable = &NiPSysBoundUpdateModifier_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, member, 0);
+    MemoryManager::Instance().Deallocate(member, false);
     NiPSysModifier_dtor(self);
 }
 }   // namespace ns_NiPSysBoundUpdateModifier_dtor
@@ -397,22 +384,13 @@ void CreateNS_NiPSysBoundUpdateModifier_Create(void)
 
 // @f4 0x141c6c5d0
 namespace ns_NiPSysBoundUpdateModifier_scalar_deleting_dtor {
-// The engine heap: the one-time setup state and the manager block.  src: modding community
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The base modifier's destructor.  src: shared symbol map (NiPSysModifier vtable)
 void NiPSysModifier_dtor(void* modifier);
 
 // Returns a block to the engine heap, setting it up the first time.  src: modding community
 inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 
@@ -539,11 +517,6 @@ void NiParticleSystem_SetDynamicBounds(Obj* self, unsigned char bDynamicBounds) 
 // @f4 0x141c6c740  gamebryo/corelibs/niparticle/NiPSysBoundUpdateModifier.inl:21
 namespace ns_NiPSysBoundUpdateModifier_SetUpdateSkip {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager*, unsigned*);
-void* MemoryManager_Allocate(HeapManager*, size_t, unsigned, bool);
-void MemoryManager_Deallocate(HeapManager*, void*, bool);
 
 struct NiPoint3 {
     float x, y, z;
@@ -566,14 +539,10 @@ struct NiBound {
         radius = 0.0f;
     }
     static void* operator new[](size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete[](void* data) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 };
 struct NiPSysBoundUpdateModifier {

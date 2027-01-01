@@ -1477,7 +1477,6 @@ typedef BSScript::ErrorLogger Logger;
 bool BSScript_Internal_ReadableStringTable_ReadString(StringTable *, Store *, BSFixedString *);
 bool BSScript_Internal_ReadableStringTable_SkipString(StringTable *, Store *);
 
-struct ScrapHeap;
 struct StringArrayStorage
 {
     ScrapHeap *heap;
@@ -1508,10 +1507,6 @@ struct ScriptMemoryScope
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
 void ScrapHeap_Deallocate(ScrapHeap *, void *);
 
 struct BSScript_ByteCode_Argument
@@ -1557,9 +1552,7 @@ struct InstructionStream
 
     explicit InstructionStream(unsigned n)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         uiNumInstructions = n;
         uiNumArguments = 0;
         state[0] = 0;
@@ -2584,12 +2577,6 @@ DebugInfo::~DebugInfo() {
 
 // @f4 0x1427920b0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_FunctionDebugInfo {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSTArrayBase_dtor_ : public BSTArrayBase
 {
     ~BSTArrayBase_dtor_() throw();
@@ -2612,9 +2599,7 @@ struct FunctionDebugInfo
 {
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     int eFunctionType;

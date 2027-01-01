@@ -7,10 +7,6 @@
 #include "shared/NiColorA.h"
 
 // @f4 0x141cdf900  bsmain/BSTestObjects.cpp:896
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void DirectX_XMScalarSinCos(float *pSin, float *pCos, float Value);
 extern const __m128 DirectX_g_XMIdentityR0; // g_XMIdentityR0
 extern const __m128 DirectX_g_XMNegateY; // g_XMNegateY
@@ -135,9 +131,7 @@ public:
   unsigned char objectState[0x30 - 0xc];
   NiTransform m_kLocal;
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
 };
 class NiNode : public NiAVObject {

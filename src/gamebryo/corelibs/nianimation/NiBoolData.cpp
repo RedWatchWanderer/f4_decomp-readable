@@ -7,6 +7,7 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
@@ -447,7 +448,6 @@ OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef
 // @f4 0x141c33bc0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
@@ -456,21 +456,13 @@ void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -478,7 +470,6 @@ void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 // @f4 0x141c33c50
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiBoolData_dtor(void*, int);
 
@@ -487,11 +478,7 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBoolData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -362,20 +362,6 @@ namespace ns_BGSListForm_RemoveAllScriptAddedForms {
 // src: New Vegas twin BGSListForm::RemoveAllScriptAddedForms (fnv_decomp fallout_shared/bgslistform.cpp), CC0
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// MemoryManager's singleton storage and its init fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -397,7 +383,7 @@ public:
 		size -= auiCount;
 	}
 
-	static void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 

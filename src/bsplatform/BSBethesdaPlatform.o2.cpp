@@ -340,10 +340,6 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
 
 // @f4 0x142572740  bsplatform/BSBethesdaPlatform.cpp:258
 namespace ns_BSPlatform_BSBethesdaPlatform_Shutdown {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-
 struct BSBethesdaPlatform {
     uint8_t unk00[0xa0];
     void* pAccountManager;
@@ -386,37 +382,25 @@ void BSBethesdaPlatform::Shutdown()
     void* coreServices = this->pCoreServicesManager;
     if (coreServices) {
         BSPlatform_BSCoreServicesManager_dtor(coreServices);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(coreServices, false);
+        MemoryManager::Instance().Deallocate(coreServices, false);
     }
     void* contentManager = this->pCreationClubManager;
     this->pCoreServicesManager = 0;
     if (contentManager) {
         BSPlatform_BSCreationClubManager_dtor(contentManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(contentManager, false);
+        MemoryManager::Instance().Deallocate(contentManager, false);
     }
     void* modsManager = this->pModsManager;
     this->pCreationClubManager = 0;
     if (modsManager) {
         BSPlatform_BSModsManager_dtor(modsManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(modsManager, false);
+        MemoryManager::Instance().Deallocate(modsManager, false);
     }
     void* accountManager = this->pAccountManager;
     this->pModsManager = 0;
     if (accountManager) {
         BSPlatform_BSBNetAccountManager_dtor(accountManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(accountManager, false);
+        MemoryManager::Instance().Deallocate(accountManager, false);
     }
     this->pAccountManager = 0;
 }

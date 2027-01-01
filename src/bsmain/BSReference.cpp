@@ -101,12 +101,6 @@ bool BSReference_IsEqual(BSReference* self, uint64_t apObject)
 
 // @f4 0x141cfb7e0  bsmain/BSReference.cpp:51
 namespace ns_BSReference_CreateObject {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class RefBase_NiObject_ctor
 {
 public:
@@ -123,9 +117,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -142,17 +134,6 @@ BSReference* BSReference::BSReference_CreateObject()
 
 // @f4 0x141cfb850  bsmain/BSReference.cpp:32
 namespace ns_BSReference_SetName {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSReference {
     void BSReference_SetName(const char* text);
 
@@ -163,11 +144,11 @@ struct BSReference {
 // Replaces the block's name with a heap copy of text.
 void BSReference::BSReference_SetName(const char* apName) {
     char* old = pName;
-    GetMemoryManager().Deallocate(old, false);
+    MemoryManager::Instance().Deallocate(old, false);
     pName = 0;
     if (apName) {
         size_t uinameLen = strlen(apName);
-        pName = static_cast<char*>(GetMemoryManager().Allocate(uinameLen + 1, 0, false));
+        pName = static_cast<char*>(MemoryManager::Instance().Allocate(uinameLen + 1, 0, false));
         if (pName) {
             strcpy_s(pName, uinameLen + 1, apName);
         }
@@ -315,10 +296,6 @@ bool BSNodeReferences_IsEqual(const BSNodeReferences*)
 
 // @f4 0x141cfbaa0  bsmain/BSReference.cpp:151
 namespace ns_BSNodeReferences_CreateObject {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class NiObjectBase_NiObject_ctor {
 public:
     NiObjectBase_NiObject_ctor() throw();
@@ -357,9 +334,7 @@ public:
 
 BSNodeReferences* BSNodeReferences_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSNodeReferences), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSNodeReferences), 0, false);
     if (memory)
         return new (memory) BSNodeReferences;
     return 0;

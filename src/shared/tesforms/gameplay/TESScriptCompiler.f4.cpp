@@ -14,11 +14,6 @@
 
 // @f4 0x1404eaed0  shared/tesforms/gameplay/TESScriptCompiler.cpp:3682
 namespace ns_ScriptCompiler_MessageBoxCompile_bool {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 struct BSStringT_char_1 {
     char *pString;
     unsigned short sLen, sMaxLen;
@@ -27,9 +22,7 @@ struct BSStringT_char_1 {
     ~BSStringT_char_1() {
         char *p = pString;
         if (p) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };

@@ -9,6 +9,7 @@
 #include "enums/BSCRC32.h"
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x142884610  bsshader/shaders/BSEffectShaderMaterial.cpp:60
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -276,19 +277,11 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
 
 // @f4 0x1428848c0  bsshader/shaders/BSEffectShaderMaterial.cpp:79
 namespace ns_BSEffectShaderMaterial_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSEffectShaderMaterial_ctor(void*);
 
 void BSEffectShaderMaterial_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 184, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(184, 0, false);
     if (result != 0) {
         BSEffectShaderMaterial_ctor(result);
     }
@@ -638,10 +631,6 @@ uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* aData, uint32_t aInitial
 
 // @f4 0x142885350
 namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSEffectShaderMaterial_dtor(void*, int);
 
 void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -649,11 +638,7 @@ void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSEffectShaderMaterial_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -9,6 +9,7 @@
 #include "shared/BSSystemFile.h"
 #include "types/NiFile.h"
 #include "layout/NiFile.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
@@ -385,11 +386,7 @@ struct NiFile
     unsigned char m_bGood; // +0x4c
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFile_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, NiFile*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiFile_Flush(NiFile*, int);
 void* NiBinaryStream_dtor(NiFile*);
@@ -407,11 +404,7 @@ NiFile* NiFile_scalar_deleting_dtor(NiFile* apArg1, int apArg2)
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

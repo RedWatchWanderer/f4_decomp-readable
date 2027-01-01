@@ -15,6 +15,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "shared/NiBinaryStream.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bb57d0  gamebryo/corelibs/nimain/NiLight.cpp:65
 namespace ns_NiLight_CopyMembers {
@@ -326,11 +327,7 @@ struct NiLight
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiLight_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiAVObject_dtor(NiLight*, int);
 
 void* NiLight_scalar_deleting_dtor(NiLight* apArg1, int apArg2)
@@ -339,11 +336,7 @@ void* NiLight_scalar_deleting_dtor(NiLight* apArg1, int apArg2)
     NiAVObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

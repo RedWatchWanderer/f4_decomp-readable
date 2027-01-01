@@ -383,11 +383,8 @@ struct AnimationObjects
 	unsigned __int64 pInputEnableLayer;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 unsigned int BSInputEnableLayer_DecRef(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_dtor_AnimationObject(void*);
 
 void AnimationObjects_dtor(AnimationObjects* apThis)
@@ -398,11 +395,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
 	if (!decRef)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
+	MemoryManager::Instance().Deallocate((void*)u202, false);
 	}
 	}
 	BSTArray_dtor_AnimationObject(&apThis->AnimObject);
@@ -661,15 +654,9 @@ namespace ns_AnimationObjects_LoadGame {
 // Loads a list of (reference, animated object, flag) records from a save stream into the owner;
 // the old list block is released first, and the version decides if a leading value is read.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-
 static inline void FreeHeap(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 class TESForm {
@@ -1853,10 +1840,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t flags) {
@@ -1872,11 +1856,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t
 
 // @f4 0x140f8f5e0
 namespace ns_AnimationObject_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class AnimationObject;
 
 void AnimationObject_dtor(AnimationObject* object);  // AnimationObject's destructor
@@ -1887,10 +1866,7 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
 {
     AnimationObject_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -2030,12 +2030,7 @@ struct BSTScatterTableBase {
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSCompoundFrustum_Free(void* value);
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries, int zero);
 
 void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* self, void*, bool abFreeMemory)
 {
@@ -2054,10 +2049,7 @@ void BSTScatterTableBase_KillTable_DoClearVisibilityMap(BSTScatterTableBase* sel
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entries = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, 0);
+            MemoryManager::Instance().Deallocate(entries, false);
             self->uiSize = 0;
             self->pTable = NULL;
         }
@@ -2145,11 +2137,6 @@ uint32_t DoClearVisibilityMap_operator_call(void*, void*, void* apItem)
 }   // namespace ns_DoClearVisibilityMap_operator_call
 
 // @f4 0x141cbe1b0
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* object, uint32_t flags)
 {
@@ -2157,27 +2144,15 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCompoundFrustum(OwnedObject* o
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x141cbe200
 namespace ns_NiPointer_BSMultiBoundRoom_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiBoundRoom* self, uint32_t flags) {
@@ -2194,10 +2169,6 @@ void* NiPointer_BSMultiBoundRoom_scalar_deleting_dtor(layout::NiPointer_BSMultiB
 
 // @f4 0x141cbe270
 namespace ns_BSPortalGraph_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalGraph_dtor(void*, int);
 
 void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2205,11 +2176,7 @@ void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2217,10 +2184,6 @@ void* BSPortalGraph_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141cbe2d0
 namespace ns_BSPortalGraphEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalGraphEntry_dtor(void*, int);
 
 void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2228,11 +2191,7 @@ void* BSPortalGraphEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalGraphEntry_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

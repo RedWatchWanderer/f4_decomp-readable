@@ -81,11 +81,6 @@ bool ScopeMenu_lambda_4b841932_operator_call(void* context, Entry** aHandle)
 
 // @f4 0x140bb7160  game/interface/menus/ScopeMenu.cpp:257
 namespace ns_ScopeMenu_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 char* Interface3D_Renderer_GetByName(char*);
 void Interface3D_Renderer_Disable(char*);
 void Interface3D_Renderer_Release(char*);
@@ -124,10 +119,7 @@ void ScopeMenu_dtor(char* self)
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(oldInputLayer, false);
+            MemoryManager::Instance().Deallocate(oldInputLayer, false);
         }
     }
     char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
@@ -1003,10 +995,6 @@ namespace ns_ScopeMenuUtil_FadeCallback_scalar_deleting_dtor {
 // Releases the owned object, installs the IFadeDoneCallback vtable, and optionally re-registers the callback.
 
 extern "C" void Scaleform_RefCountImpl_Release(void*);
-extern "C" void MemoryManager_UpdateInitState(char*, int32_t*);
-extern "C" void MemoryManager_Deallocate(char*, void*, int);
-extern "C" char  MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" char  IFadeDoneCallback_vftable[];   // ??_7IFadeDoneCallback@@6B@
 
 struct FadeCallback {
@@ -1023,9 +1011,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

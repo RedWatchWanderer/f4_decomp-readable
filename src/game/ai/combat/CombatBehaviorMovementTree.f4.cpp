@@ -488,10 +488,6 @@ namespace ns_CombatBehaviorTreeMovement_Initialize {
 // Movement combat behavior tree, virtual function slot 0: builds the movement behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -556,9 +552,7 @@ public:
     virtual void Unk00();
 
     void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSFixedString name;
@@ -824,11 +818,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeValueNodeT@IV?$CombatBehaviorExpression@V?$CombatBehaviorBinaryExpression@V?$
@@ -918,9 +907,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_OpNotEquals(const char* apName, const ActorFlagOrFlyStateExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	ActorFlagOrFlyStateValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(ActorFlagOrFlyStateValueNode), 0, false))
+	ActorFlagOrFlyStateValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(ActorFlagOrFlyStateValueNode), 0, false))
 		ActorFlagOrFlyStateValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
@@ -953,11 +940,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_CombatInventory;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -966,9 +950,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatInventory(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
     NodeBase* node;
     if (memory)
     {
@@ -1004,11 +986,6 @@ public:
 
 	const char* m_data;
 };
-
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
 
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
@@ -1094,9 +1071,7 @@ TreeNodeResult CombatBehaviorTree_AddNode(const char* a_name, CombatBehaviorTree
 // and the result for the value node is returned.
 TreeNodeResult CombatBehaviorTree_AddValueNodeT_CombatState_OpOr(const char* apName, const StateFlagOrActorFlagExpression* arValue, CombatBehaviorTreeNode* apNode)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	StateFlagOrActorFlagValueNode* node = new (MemoryManager_Instance_cbuffer.Allocate(sizeof(StateFlagOrActorFlagValueNode), 0, false)) StateFlagOrActorFlagValueNode(apNode, *arValue);
+	StateFlagOrActorFlagValueNode* node = new (MemoryManager::Instance().Allocate(sizeof(StateFlagOrActorFlagValueNode), 0, false)) StateFlagOrActorFlagValueNode(apNode, *arValue);
 
 	apNode->Name.BSFixedString_operator_assign_2(BSFixedString(apName));
 	char pname[260];
@@ -1128,11 +1103,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_uint_CombatBehaviorExpression_CombatBehaviorFunc1;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -1141,9 +1113,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorFunc1_Actor_CombatBehaviorAttacker(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
     NodeBase* node;
     if (memory)
     {
@@ -1188,11 +1158,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_uint_CombatBehaviorExpression_CombatBehaviorUnaryExpression;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -1201,9 +1168,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_uint_CombatBehaviorUnaryExpression(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
     NodeBase* node;
     if (memory)
     {
@@ -1248,11 +1213,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorUnaryExpression_OpNot;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -1261,9 +1223,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorUnaryExpression_OpNot(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(MemoryManager::Instance().Allocate(0x40, 0, false));
     NodeBase* node;
     if (memory)
     {

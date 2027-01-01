@@ -60,12 +60,6 @@ bool TESConditionItem_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x14072bb60  shared/ai/TESConditionItem.cpp:143
 namespace ns_FUNCTION_DATA_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
-
 struct BSFixedString
 {
     ~BSFixedString() throw();
@@ -100,9 +94,7 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
                 BSFixedString* pstring = (BSFixedString*)*param;
                 if (pstring) {
                     pstring->~BSFixedString();
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pstring, 0);
+                    MemoryManager::Instance().Deallocate(pstring, false);
                 }
                 *param = nullptr;
             }

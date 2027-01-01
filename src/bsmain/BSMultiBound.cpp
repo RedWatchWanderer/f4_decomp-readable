@@ -11,6 +11,7 @@
 #include "types/NiStream.h"
 #include "types/BSMultiBoundShape.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
 
 // @f4 0x141caa600  bsmain/BSMultiBound.cpp:70
 namespace ns_BSMultiBound_CopyMembers {
@@ -438,14 +439,8 @@ bool NiPointer_BSMultiBoundShape::NiPointer_BSMultiBoundShape_operator_eq(const 
 }   // namespace ns_NiPointer_BSMultiBoundShape_operator_eq
 
 // @f4 0x141caa9a0
-struct MemoryManager;
 struct Object;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSMultiBound_dtor(Object* object);
 
 Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
@@ -453,9 +448,7 @@ Object* BSMultiBound_scalar_deleting_dtor(Object* object, uint32_t flags)
     BSMultiBound_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

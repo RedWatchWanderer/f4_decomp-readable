@@ -8,6 +8,7 @@
 #include "shared/FixedString.h"
 #include "Setting.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140659840  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -685,13 +686,7 @@ RefCell42a* NiPointer_NiDirectionalLight_operator_assign(RefCell42a* self, NiDir
 
 // @f4 0x14065bef0
 namespace ns_Sun_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Sun_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -699,9 +694,7 @@ void* Sun_scalar_deleting_dtor(void* object, uint32_t flags)
     Sun_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -114,8 +114,8 @@
 
 // @f4 0x140e6e8c0  game/ai/AIProcess_MiddleHigh.cpp:677
 namespace ns_EquippedItem_LoadGame {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Allocator MemoryManager_Instance_cbuffer;
-inline void* Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
+struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
+inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
 TESForm* TESForm_GetFormByNumericID(unsigned);
 class BGSLoadFormBuffer{public:void BGSLoadGameBuffer_LoadFormID(unsigned*);void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);};class EquippedItem;
 struct Instance{void* pObject;void* spInstanceData;void BGSObjectInstance_LoadGame_BGSLoadFormBuffer(BGSLoadFormBuffer*);};struct Index{unsigned uiIndex;void BGSEquipIndex_LoadGame(BGSLoadFormBuffer*);};
@@ -735,19 +735,12 @@ static_assert(sizeof(BSTTuple<unsigned int, AnimationStanceFireLocationData<NiPo
 namespace ns_EquippedWeaponData_PreloadWeapon {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_HIGH = 0, IO_TASK_PRIORITY_MID = 3 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
-
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void QueueMe();
 
@@ -1636,33 +1629,6 @@ void AIProcess::ClearTarget_MiddleHigh()
 // @f4 0x140e708a0  game/ai/AIProcess_MiddleHigh.cpp:1653
 namespace ns_AIProcess_ResolveEquipmentQueue {
 // Runs the queued equip and unequip requests of an actor whose files have finished loading.
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 
 // An object form together with its instance data.  src: PC_PDB_2019 (class name)
 class BGSObjectInstance {
@@ -2891,19 +2857,12 @@ void AIProcess::ClearKnockState(Actor& arActor, bool aQueryMobilityForKnockState
 namespace ns_AIProcess_QueueBodyPartData {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_MID = 3 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
-
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   void QueueMe();
 
@@ -5916,23 +5875,6 @@ void AIProcess::RefreshClothExtraDataCache(const Actor& actor) {
 
 // @f4 0x140e797c0  game/ai/AIProcess_MiddleHigh.cpp:6305
 namespace ns_AIProcess_AddPerkEntry {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 class BGSPerkEntry {
 public:
     enum PERK_ENTRY_TYPE { kQuest, kAbility, kEntryPoint };
@@ -5971,7 +5913,7 @@ public:
     AIPerkData();
     static void* operator new(size_t size) throw()
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     enum { kEntryPointCount = 158 };
     BSTArray<BGSPerkEntry*> PerkEntryArrays[kEntryPointCount];

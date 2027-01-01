@@ -6,6 +6,7 @@
 #include "NiRefObject.h"
 #include "types/NiFloatKey.h"
 #include "types/NiPosKey.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c30190  gamebryo/corelibs/nianimation/NiOldAnimationConverter.cpp:32
 // Same code as 0x140043a30 (matched). Original: NiOldAnimationConverter::Convert

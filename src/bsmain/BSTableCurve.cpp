@@ -7,6 +7,7 @@
 #include "NiRefObject.h"
 #include "types/BSTableCurve.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d094b0  bsmain/BSTableCurve.cpp:113
 namespace ns_BSTableCurve_ctor {
@@ -86,20 +87,12 @@ struct BSTableCurve
     void LoadBinary(NiStream& stream);
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void*, int*);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 struct ArrayItem
 {
     uint32_t value;
     static void* operator new[](size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -162,11 +155,7 @@ void* BSTableCurve_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTableCurve_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

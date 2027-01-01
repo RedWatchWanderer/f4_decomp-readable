@@ -48,6 +48,7 @@
 #include "layout/hknpCollisionFlags.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x141db5330  Havok/common/base/math/functions/sse/hkssemathfuncs.inl:74
 // One Newton-Raphson step refining an approximate reciprocal of four floats.
@@ -1547,20 +1548,9 @@ void hkaNpRagdollPenetrationDetector_BonePenetration_operator_delete(void* p)
 
 // @f4 0x141db7d60  bshavok/bhkRagdollPenetrationUtil.h:56
 namespace ns_bhkRagdollPenetrationUtil_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkRagdollPenetrationUtil_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkRagdollPenetrationUtil_operator_delete
 
@@ -1702,10 +1692,6 @@ unsigned __int64 hkaNpRagdollPenetrationDetector_BonePenetration_scalar_deleting
 
 // @f4 0x141db7fe0
 namespace ns_bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(void*, int);
 
 void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1713,11 +1699,7 @@ void* bhkRagdollPenetrationUtil_ConstrainedSystem_scalar_deleting_dtor(void* apA
     bhkRagdollPenetrationUtil_ConstrainedSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1736,12 +1718,8 @@ struct bhkRagdollPenetrationUtil
     int ActiveSystems_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char hkaNpRagdollRaycastInterface_vftable[];
 extern unsigned char bhkRagdollPenetrationUtil_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1761,11 +1739,7 @@ void* bhkRagdollPenetrationUtil_scalar_deleting_dtor(bhkRagdollPenetrationUtil* 
     apArg1->m0 = hkaNpRagdollRaycastInterface_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -72,14 +72,9 @@ struct NiPSysMeshEmitter
 	__m128 emissionAxis;                    // +0xF0
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysMeshEmitter* NiPSysMeshEmitter_ctor(void* memory);
 void NiPSysEmitter_CopyMembers(void* self, void* clone, void* cloning);
 void NiTArray_SetSize_BSTriShape(NiTObjectArray_NiPointer_BSTriShape* array, uint16_t growBy);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysMeshEmitter_CreateClone
 {
@@ -91,9 +86,7 @@ struct ContextSave_NiPSysMeshEmitter_CreateClone
 NiObject* NiPSysMeshEmitter_CreateClone(NiPSysMeshEmitter* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysMeshEmitter_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshEmitter), 0x10, true);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysMeshEmitter), 0x10, true);
 	NiPSysMeshEmitter* pkObject;
 	if (memory)
 		pkObject = NiPSysMeshEmitter_ctor(memory);
@@ -1044,36 +1037,16 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_dtor() {
 // @f4 0x141c5b380  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:38
 class MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiPSysMeshEmitter_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 
 // @f4 0x141c5b3d0  gamebryo/corelibs/niparticle/NiPSysMeshEmitter.h:38
 namespace ns_NiPSysMeshEmitter_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void NiPSysMeshEmitter_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_NiPSysMeshEmitter_operator_delete
 
@@ -1098,9 +1071,6 @@ OwnedRef** NiPointer_NiGeometry_operator_assign(OwnedRef** destination, OwnedRef
 namespace ns_NiPointer_BSTriShape_vector_deleting_dtor {
 // src: PC_PDB_2019 0x141c5b4a0
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct BSTriShape
 {
     void** vtbl;
@@ -1123,9 +1093,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -1161,9 +1129,6 @@ void* DestroyBSTriShapePointers(NiPointer<BSTriShape>* self, unsigned int flags)
 namespace ns_NiPointer_NiGeometry_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct NiTexture
 {
     void** vtbl;
@@ -1185,9 +1150,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -1221,9 +1184,6 @@ void* NiPointer_NiGeometry_vector_deleting_dtor(NiPointer* self, unsigned int fl
 
 // @f4 0x141c5b680
 namespace ns_NiTArray_scalar_deleting_dtor_BSTriShape {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSTriShape;
 
 struct NiTArray {
@@ -1232,8 +1192,6 @@ struct NiTArray {
 };
 
 void NiTNewInterface_NiPointer_BSTriShape_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_BSTriShape(NiTArray* self, uint32_t flags)
@@ -1243,12 +1201,7 @@ void* NiTArray_scalar_deleting_dtor_BSTriShape(NiTArray* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -1262,10 +1215,6 @@ extern "C" uint8_t NiTArray_vftable_NiGeometry[];
 
 // Releases the array's elements and its backing block.  Original: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::scalar deleting destructor. src: reasoned name
 extern "C" void NiTNewInterface_NiPointer_NiGeometry_Deallocate(void* elements);
-
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // The array object being destroyed: the vtable and the element block pointer.  src: reasoned name
 struct NiTArray {
@@ -1282,9 +1231,7 @@ void* NiGeometryArray_Delete(NiTArray* self, uint32_t flags)
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -1293,9 +1240,6 @@ void* NiGeometryArray_Delete(NiTArray* self, uint32_t flags)
 
 // @f4 0x141c5b760
 namespace ns_NiTObjectArray_NiPointer_BSTriShape_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSTriShape;
 
 struct NiTObjectArray_NiPointer_BSTriShape {
@@ -1304,8 +1248,6 @@ struct NiTObjectArray_NiPointer_BSTriShape {
 };
 
 void NiTNewInterface_NiPointer_BSTriShape_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_BSTriShape_scalar_deleting_dtor(NiTObjectArray_NiPointer_BSTriShape* self, uint32_t flags)
@@ -1315,12 +1257,7 @@ void* NiTObjectArray_NiPointer_BSTriShape_scalar_deleting_dtor(NiTObjectArray_Ni
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -1329,9 +1266,6 @@ void* NiTObjectArray_NiPointer_BSTriShape_scalar_deleting_dtor(NiTObjectArray_Ni
 
 // @f4 0x141c5b7d0
 namespace ns_NiTObjectArray_NiPointer_NiGeometry_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiGeometry;
 
 struct NiTObjectArray_NiPointer_NiGeometry {
@@ -1340,8 +1274,6 @@ struct NiTObjectArray_NiPointer_NiGeometry {
 };
 
 void NiTNewInterface_NiPointer_NiGeometry_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiGeometry_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiGeometry* self, uint32_t flags)
@@ -1351,12 +1283,7 @@ void* NiTObjectArray_NiPointer_NiGeometry_scalar_deleting_dtor(NiTObjectArray_Ni
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -1365,22 +1292,14 @@ void* NiTObjectArray_NiPointer_NiGeometry_scalar_deleting_dtor(NiTObjectArray_Ni
 
 // @f4 0x141c5b840
 namespace ns_NiPSysMeshEmitter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;      // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
 void NiPSysMeshEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 // Scalar deleting destructor: destroys the object and frees it through the game heap when asked.
 void* NiPSysMeshEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
 {
     NiPSysMeshEmitter_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }
@@ -1562,11 +1481,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
 {
@@ -1582,9 +1496,7 @@ void NiTNewInterface_NiPointer_BSTriShape_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_BSTriShape_Deallocate
@@ -1602,11 +1514,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
 {
@@ -1622,9 +1529,7 @@ void NiTNewInterface_NiPointer_NiGeometry_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiGeometry_Deallocate

@@ -1018,10 +1018,6 @@ int CombatGroup::GetMaxTargetDetectionLevel() const
 // @f4 0x141029a80  game/ai/combat/CombatGroup.cpp:2448
 namespace ns_CombatGroup_CreateFlankingAvoidNodeArray {
 extern float fMovementTargetAvoidCost_uValue_str;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 
@@ -1077,10 +1073,7 @@ BSPathingAvoidNodeArray *CombatGroup::CreateFlankingAvoidNodeArray(
     fRadius = sqrtf(fboundingSphereRadiusSquared);
   BSPathingAvoidNodeArray *result = apExistingAvoidNodeArray;
   if (!result) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(
-        reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), 32, 0, false);
+    void *storage = MemoryManager::Instance().Allocate(32, 0, false);
     result = new (storage) BSPathingAvoidNodeArray;
   }
   result->push_back(BSPathingAvoidNode(center, fRadius, fMovementTargetAvoidCost_uValue_str * 4.0f));

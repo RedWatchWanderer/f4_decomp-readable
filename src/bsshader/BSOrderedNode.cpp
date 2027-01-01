@@ -14,6 +14,7 @@
 #include <xmmintrin.h>
 #include "NiObjectNET.h"
 #include "types/NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428be6d0  bsshader/BSOrderedNode.cpp:133
 namespace ns_BSOrderedNode_CopyMembers {
@@ -354,20 +355,13 @@ void CreateNS_BSOrderedNode_Create(void)
 // @f4 0x1428bedf0
 extern const void* const BSOrderedNode_vftable[];
 void BSNiNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSOrderedNode; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSOrderedNode(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSOrderedNode_vftable;
     BSNiNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

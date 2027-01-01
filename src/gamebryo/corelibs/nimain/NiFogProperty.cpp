@@ -19,15 +19,9 @@
 
 // @f4 0x141bd1ca0  gamebryo/corelibs/nimain/NiFogProperty.cpp:29
 namespace ns_NiFogProperty_CreateClone {
-struct MemoryManager;
 struct NiCloningProcess;
 struct NiFogProperty;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 NiFogProperty* NiFogProperty_ctor(void* storage);
 void NiProperty_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
 void NiObject_CopyMembers(NiFogProperty* source, NiFogProperty* copy, NiCloningProcess* process);
@@ -55,11 +49,7 @@ struct NiFogProperty
 
 inline void* AllocateFogProperty()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFogProperty), 0, false);
+    return MemoryManager::Instance().Allocate(sizeof(NiFogProperty), 0, false);
 }
 
 NiFogProperty* NiFogProperty::NiFogProperty_CreateClone(NiCloningProcess* kCloning)
@@ -137,11 +127,6 @@ void NiFogProperty::CopyMembers(Arg1* pkDest)
 
 // @f4 0x141bd1de0  gamebryo/corelibs/nimain/NiFogProperty.cpp:68
 namespace ns_NiFogProperty_LoadBinary {
-// An object that owns the stream used while loading a fog property.
-struct NiStream {
-    unsigned char inherited[0x398];
-    NiBinaryStream* m_pkIstr;
-};
 
 // NiFogProperty layout: the fields the loader touches.
 struct NiFogProperty {
@@ -195,25 +180,13 @@ void NiFogProperty_SaveBinary(uint64_t self, NiStream* kStream)
 }
 
 // @f4 0x141bd2030  gamebryo/corelibs/nimain/NiFogProperty.cpp:155
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
-
 
 NiRefObject* NiFogProperty_ctor(void* memory);
 extern NiPointer<NiRefObject> NiFogProperty_ms_spDefault;
 
 // Creates the singleton and stores it.
 void NiFogProperty_SDMInit() {
-    void* memory = GetMemoryManager()->Allocate(0x48, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x48, 0, false);
     NiRefObject* object = memory ? NiFogProperty_ctor(memory) : 0;
     NiFogProperty_ms_spDefault = object;
 }
@@ -251,22 +224,6 @@ void CreateNS_NiFogProperty_Create(void)
 
 // @f4 0x141bd20f0  gamebryo/corelibs/nisystem/nibinaryloadsave.h:36
 namespace ns_NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned __int64 auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 void NiBinaryStreamLoad_NiTFlags_unsigned_short_NiFogProperty(NiBinaryStream* is, void* apValue, unsigned int auiNumEls)
 {
@@ -452,10 +409,6 @@ RefCell42a* NiPointer_NiFogProperty_operator_assign(RefCell42a* self, NiFogPrope
 }
 
 // @f4 0x141bd22b0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class NiFogProperty;
 
@@ -467,10 +420,7 @@ void* ScalarDeletingDestructor(NiFogProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

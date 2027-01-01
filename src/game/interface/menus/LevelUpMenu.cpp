@@ -947,10 +947,6 @@ void BGSPerk_BuildDescriptionString(BGSPerk*, BSStringT_char_1*);
 void UIUtils_CreateManagedString(Scaleform::GFx::Movie*, Value*, const char*);
 
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(Heap*,uint32_t*);
-void MemoryManager_Deallocate(Heap*,void*,bool);
 template<class T> inline void SetProperty(Value& object, const char* name, T input) {
     Value value(input);
     object.Set(name, value);
@@ -958,8 +954,7 @@ template<class T> inline void SetProperty(Value& object, const char* name, T inp
 }
 inline void FreeText(char* data) {
     if (data) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 
@@ -1910,19 +1905,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_26(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_26
@@ -1952,19 +1940,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_31(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_31
@@ -1994,19 +1975,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_43(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_43
@@ -2036,19 +2010,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_14(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_14
@@ -2139,18 +2106,10 @@ template BSTArray<BGSPerk const*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140b3b560
 namespace ns_nsLevelUpMenu_LevelUpPromptRequest_dtor {
-// MemoryManager::Instance cbuffer and init fence  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 struct BSInputEnableLayer;
 
 // BSInputEnableLayer::DecRef  // src: PDB 1.10.155
 extern int BSInputEnableLayer_DecRef(BSInputEnableLayer* layer);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool release);
 // IPromptMenuRequest::~IPromptMenuRequest  // src: PDB 1.10.155
 extern void IPromptMenuRequest_dtor(void* self);
 
@@ -2170,10 +2129,7 @@ void nsLevelUpMenu_LevelUpPromptRequest_dtor(LevelUpPromptRequest* self)
 {
     BSInputEnableLayer* layer = self->spInputLayer.pPtr;
     if (layer != nullptr && BSInputEnableLayer_DecRef(layer) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, layer, false);
+        MemoryManager::Instance().Deallocate(layer, false);
     }
     IPromptMenuRequest_dtor(self);
 }
@@ -2211,11 +2167,6 @@ void releaseArrayBuffer(PerkAccumulatorFunc* self)
 
 // @f4 0x140b3b660
 namespace ns_BSTEventSink_PerkAdded_Event_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace PerkAdded {
     struct Event;
 }
@@ -2235,10 +2186,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PerkAdded::Event>* object, unsigned 
 {
     object->BSTEventSink<PerkAdded::Event>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2277,11 +2225,7 @@ struct LevelUpPromptRequest
     void* spInputLayer; // +0x28
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IPromptMenuRequest_dtor(LevelUpPromptRequest*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 int BSInputEnableLayer_DecRef(void*, int);
 
 LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor(LevelUpPromptRequest* apArg1, int apArg2)
@@ -2293,22 +2237,14 @@ LevelUpPromptRequest* nsLevelUpMenu_LevelUpPromptRequest_scalar_deleting_dtor(Le
         int result = BSInputEnableLayer_DecRef(apArg1->spInputLayer, apArg2);
         if (result == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
     IPromptMenuRequest_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

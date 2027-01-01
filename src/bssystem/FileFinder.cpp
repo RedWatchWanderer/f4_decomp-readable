@@ -512,9 +512,7 @@ void BSSimpleList_char_dtor_FileFinder(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_char_dtor_FileFinder(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            MemoryManager::Instance().Deallocate(node, false);
         }
         list->next = next;
     }
@@ -547,10 +545,6 @@ void CharPtrArray::BSTArray_char_BSTArrayHeapAllocator_dtor_FileFinder()
 
 // @f4 0x141b4fe90
 namespace ns_BSSimpleList_char_scalar_deleting_dtor_FileFinder {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSimpleList_char_dtor_FileFinder(void*, int);
 
 void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(void* apArg1, int apArg2)
@@ -558,11 +552,7 @@ void* BSSimpleList_char_scalar_deleting_dtor_FileFinder(void* apArg1, int apArg2
     BSSimpleList_char_dtor_FileFinder(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -613,10 +603,6 @@ template void BSTArray<char const*, BSTArrayHeapAllocator>::RemoveFast(unsigned 
 // @f4 0x141b500f0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_char_RemoveHead_FileFinder {
 extern "C" void BSSimpleList_char_dtor_FileFinder(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* next;
@@ -640,10 +626,7 @@ extern "C" void BSSimpleList_char_RemoveHead_FileFinder(BSSimpleList_char_ptr* s
             return;
         }
         BSSimpleList_char_dtor_FileFinder(pkNext);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        MemoryManager::Instance().Deallocate(pkNext, false);
         return;
     }
     self->m_item = nullptr;
@@ -652,11 +635,6 @@ extern "C" void BSSimpleList_char_RemoveHead_FileFinder(BSSimpleList_char_ptr* s
 
 // @f4 0x141b50170  bssystem/FileFinder.h:183
 namespace ns_FileFinder_RemovePath {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct FileFinder
 {
     void** PathA_pBuffer;                // 0x00
@@ -671,9 +649,7 @@ struct FileFinder
 void FileFinder::FileFinder_RemovePath(uint32_t aiIndex)
 {
     void* memory = PathA_pBuffer[aiIndex];
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
     uint32_t size = base.size;
     uint32_t count = 1;
     uint32_t remaining = size - aiIndex - 1;

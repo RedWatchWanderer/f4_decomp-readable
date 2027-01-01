@@ -6,6 +6,7 @@
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
 #include "enums/BSGraphics.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428bee80  bsshader/shaders/BSParticleShader.cpp:48
 uint64_t BSShader_ctor(uint64_t, uint64_t);
@@ -472,11 +473,6 @@ void BSParticleShader::GeometrySetupConstantWorldViewProj(unsigned int technique
 
 // @f4 0x1428bff30
 namespace ns_BSParticleShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSParticleShader (src: RTTI)
 struct BSParticleShader {
     const void* const* vtable;
@@ -501,9 +497,7 @@ BSParticleShader* BSParticleShader_ScalarDeletingDestructor(BSParticleShader* ob
     BSShader_DeleteShaders(object);
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

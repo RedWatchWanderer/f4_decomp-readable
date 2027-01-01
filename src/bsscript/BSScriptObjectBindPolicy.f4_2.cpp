@@ -11,18 +11,10 @@
 #include "shared/BSTArrayConstIterator.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/ScrapHeap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1426e3d10  bsscript/BSScriptObjectBindPolicy.cpp:855
 namespace ns_BSScript_ObjectBindPolicy_GetBoundInfoSize {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
- static MemoryManager& GetInstance(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
- void Deallocate(void*,bool);
-protected:static void UpdateInitState(char*,unsigned*);
-};
 namespace BSScript {
 // src: PC_PDB_2019 bsscript/bsscriptboundscript.h:31
 class BoundScript : public BSIntrusiveRefCounted {
@@ -33,7 +25,7 @@ public:
  unsigned uiPropertyCount:29;
  void ClearProperties();
  ~BoundScript(){ClearProperties();}
- static void operator delete(void* object){MemoryManager::GetInstance().Deallocate(object,false);}
+ static void operator delete(void* object){MemoryManager::Instance().Deallocate(object,false);}
 };
 }
 struct BSTSmartPointerIntrusiveRefCount {};

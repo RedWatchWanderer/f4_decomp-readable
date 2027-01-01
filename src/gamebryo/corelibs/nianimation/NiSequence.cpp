@@ -15,6 +15,7 @@
 #include "types/NiTransformController.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
@@ -265,19 +266,12 @@ void NiSequence_IsEqual(void)
 }
 
 // @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_ctor(void*, int, int, int);
 
 void NiSequence_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(88, 0, false);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -558,19 +552,11 @@ unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* apcName, N
 
 // @f4 0x141c45570  gamebryo/corelibs/nianimation/NiSequence.cpp:151
 namespace ns_CreateNS_NiSequence_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_ctor(void*, int, int, int);
 
 void CreateNS_NiSequence_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(88, 0, false);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -711,9 +697,6 @@ OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef**
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
 struct NiTexture
 {
     void** vtbl;
@@ -735,9 +718,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -771,9 +752,6 @@ void* NiPointer_NiTransformController_vector_deleting_dtor(NiPointer* self, unsi
 
 // @f4 0x141c45930
 namespace ns_NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
 struct NiTArray_char_ptr_NiTMallocInterface_char {
@@ -782,8 +760,6 @@ struct NiTArray_char_ptr_NiTMallocInterface_char {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_ptr_NiTMallocInterface_char* self, uint32_t flags)
@@ -793,12 +769,7 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -807,9 +778,6 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
 // @f4 0x141c459a0
 namespace ns_NiTArray_scalar_deleting_dtor_NiTransformController {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
 struct NiTArray {
@@ -818,8 +786,6 @@ struct NiTArray {
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32_t flags)
@@ -829,12 +795,7 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -843,9 +804,6 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
 // @f4 0x141c45a10
 namespace ns_NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
 struct NiTObjectArray_NiPointer_NiTransformController {
@@ -854,8 +812,6 @@ struct NiTObjectArray_NiPointer_NiTransformController {
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiTransformController* self, uint32_t flags)
@@ -865,12 +821,7 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -879,9 +830,6 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
 // @f4 0x141c45a80
 namespace ns_NiTPrimitiveArray_char_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
 struct NiTPrimitiveArray_char_ptr {
@@ -890,8 +838,6 @@ struct NiTPrimitiveArray_char_ptr {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* self, uint32_t flags)
@@ -901,12 +847,7 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
 
     return self;
@@ -915,10 +856,6 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
 // @f4 0x141c45af0
 namespace ns_NiSequence_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_dtor(void*, int);
 
 void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -926,11 +863,7 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -949,11 +882,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** items)
 {
@@ -969,9 +897,7 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** it
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate

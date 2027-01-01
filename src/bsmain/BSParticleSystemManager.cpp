@@ -1793,12 +1793,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSParticleSystemManager_QueuedMPS_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -1806,9 +1801,7 @@ void ClearArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator(ElementL
     for (Element* element : *arArray) {
         if (element) {
             BSParticleSystemManager_QueuedMPS_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -1824,18 +1817,6 @@ namespace ns_BSTArray_ForEach_BSParticleSystemManager {
 // BSTArray_ForEach_BSParticleSystemManager: destroys every item an array points to with BSParticleSystemManager_QueuedMPS_dtor and returns its memory to the heap;
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class Item;
 
@@ -1858,7 +1839,7 @@ uint32_t BSTArray_ForEach_BSParticleSystemManager(ItemArray* items)
         if (item)
         {
             BSParticleSystemManager_QueuedMPS_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -2026,10 +2007,6 @@ void BSParticleSystemManager_QueuedMPSPtrArray::BSTArray_BSParticleSystemManager
 }   // namespace ns_BSTArray_BSParticleSystemManager_QueuedMPS_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141cd7150  bscore/bstarrayalg.h:114
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleSystemManager_QueuedMPS_dtor(void*, void*);
 
 int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* apArg1, void* apArg2)
@@ -2037,11 +2014,7 @@ int BSContainer_ArrayElementDeleter_operator_call_BSParticleSystemManager(void* 
     if (apArg2 != 0)
     {
         BSParticleSystemManager_QueuedMPS_dtor(apArg2, apArg2);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg2, 0);
+        MemoryManager::Instance().Deallocate(apArg2, false);
     }
     return BSContainer::Continue;
 }
@@ -2147,11 +2120,7 @@ struct Object2
     int m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSParticleSystemManager_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSParticleSystemManager*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(Object2*);
 void* BSTArrayHeapAllocator_dtor(Object2*);
@@ -2173,11 +2142,7 @@ BSParticleSystemManager* BSParticleSystemManager_scalar_deleting_dtor(BSParticle
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -2185,10 +2150,6 @@ BSParticleSystemManager* BSParticleSystemManager_scalar_deleting_dtor(BSParticle
 
 // @f4 0x141cd7310
 namespace ns_BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleSystemManager_QueuedMPS_dtor(void*, int);
 
 void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2196,11 +2157,7 @@ void* BSParticleSystemManager_QueuedMPS_scalar_deleting_dtor(void* apArg1, int a
     BSParticleSystemManager_QueuedMPS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

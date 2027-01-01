@@ -12,11 +12,6 @@
 #pragma push_macro("V16")
 #pragma push_macro("V4")
 namespace ns_TESObjectCELL_GetDestructibleObjectList {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager instance
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-
 extern __declspec(thread) unsigned int etMemContextS;   // thread memory context
 
 class MemoryContext {
@@ -27,9 +22,7 @@ public:
 };
 
 static inline void *MemAlloc(unsigned __int64 aSize) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+  return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 

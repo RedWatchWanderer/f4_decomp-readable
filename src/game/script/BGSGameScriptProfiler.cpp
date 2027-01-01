@@ -153,32 +153,21 @@ struct GameScript_Profiler {
     void* pGlobalProfilingLog;
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* pState);
-extern "C" void* __fastcall MemoryManager_Allocate(void* mgr, uint32_t size, uint32_t a3, uint32_t a4);
 extern "C" void* __fastcall BSLog_ctor(void* mem, const char* name, const char* path, uint32_t a4, uint32_t a5, uint32_t a6);
 extern "C" void __fastcall BSLog_dtor(void* log);
-extern "C" void __fastcall MemoryManager_Deallocate(void* mgr, void* p, uint32_t a3);
 
 void __fastcall LocalTarget(GameScript_Profiler* self, uint8_t abProfile) {
     LockGuard guard(&self->kDataLock);
     if (abProfile) {
         if (!self->pGlobalProfilingLog) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, 0);
+            void* mem = MemoryManager::Instance().Allocate(0x58, 0, false);
             self->pGlobalProfilingLog = mem ? BSLog_ctor(mem, "Global", "Logs/Script/Profiling", 0, 4, 0x800) : 0;
         }
     } else {
         void* log = self->pGlobalProfilingLog;
         if (log) {
             BSLog_dtor(log);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, log, 0);
+            MemoryManager::Instance().Deallocate(log, false);
         }
         self->pGlobalProfilingLog = 0;
     }
@@ -241,16 +230,12 @@ namespace ns_GameScript_Profiler_UnregisterStackForProfile {
 
 extern "C" {
     void BSStringT_char_36_FixedLengthMemoryManagementPol_SPrintF(void* buffer, const char* format, uint64_t value, uint32_t id);
-    void MemoryManager_Deallocate(void* manager, void* block, bool release);
-    void MemoryManager_UpdateInitState(void* manager, unsigned int* fence);
     void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t id, uint32_t seed);
     long long BSTimer_GetHighPrecisionTime(const void* timer);
     void BSLog_dtor(void* log);
     bool BSLog_WriteEntry(void* log, const char* category, bool flush);
 
     extern uint64_t BSTimer_uiFrequency;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 }
 
 struct BSTScatterTableEntry_unsigned_int_BSLog_ptr
@@ -333,9 +318,7 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
             BSLog_WriteEntry(plog, sbuffer.pString ? sbuffer.pString : "", false);
             BSLog_dtor(plog);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, plog, false);
+            MemoryManager::Instance().Deallocate(plog, false);
         }
 
         uint32_t crc2;
@@ -385,10 +368,6 @@ void Profiler::UnregisterStackForProfile(unsigned int auiStackID)
 namespace ns_GameScript_Profiler_UnregisterObjectForProfile {
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void BSCRC32_GenerateCRC_uint64(uint32_t& crc, const void* key, uint32_t seed);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 struct TrackedObject {
     void BSLog_dtor();
@@ -467,9 +446,7 @@ void Profiler::GameScript_Profiler_UnregisterObjectForProfile(const void* ahCObj
     if (table.Find(ahCObj, plog)) {
         if (plog) {
             plog->BSLog_dtor();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(plog, false);
+            MemoryManager::Instance().Deallocate(plog, false);
         }
         uint32_t crc;
         BSCRC32_GenerateCRC_uint64(crc, ahCObj, 0);
@@ -515,12 +492,6 @@ void Profiler::GameScript_Profiler_UnregisterObjectForProfile(const void* ahCObj
 
 // @f4 0x141343a10  game/script/BGSGameScriptProfiler.cpp:363
 namespace ns_GameScript_Profiler_VMPaused {
-struct MemoryManager {
-  void MemoryManager_UpdateInitState(int *);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void BSSpinLock_Lock(BSSpinLock *, const char *);
 
 struct ProfileLock {
@@ -625,9 +596,7 @@ void Profiler::VMPaused(bool aPaused) {
   }
   guard.release();
   if (slogLine) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(slogLine);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(slogLine);
   }
 }
 }   // namespace ns_GameScript_Profiler_VMPaused
@@ -1243,10 +1212,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BSLog_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -1262,9 +1227,7 @@ void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScat
                     void* data = entry->Value;
                     if (data) {
                         BSLog_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                     entry->pNext = 0;
                 }
@@ -1273,9 +1236,7 @@ void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScat
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1289,10 +1250,6 @@ void BSTScatterTableBase_KillTable_uint_BSLog_BSContainer_HashMapDeleter(BSTScat
 
 // @f4 0x141345c60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSLog_BSContainer_HashMapDeleter {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 class BSFixedString
 {
 public:
@@ -1306,10 +1263,7 @@ void BSLog_dtor(EntryData* a_data);
 
 inline void HeapFree(void* a_ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(a_ptr, false);
+    MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 
 // A named slot; the slot is in use while pNext is set.
@@ -1380,10 +1334,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BSLog_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_uint64_BSLog_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -1399,9 +1349,7 @@ void BSTScatterTableBase_KillTable_uint64_BSLog_BSContainer(BSTScatterTableBase*
                     void* data = entry->Value;
                     if (data) {
                         BSLog_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        MemoryManager::Instance().Deallocate(data, false);
                     }
                     entry->pNext = 0;
                 }
@@ -1410,9 +1358,7 @@ void BSTScatterTableBase_KillTable_uint64_BSLog_BSContainer(BSTScatterTableBase*
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1709,10 +1655,6 @@ void GameScript_RawProfileCallQuery_dtor(char* self)
 
 // @f4 0x141346f40  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLog_dtor(void*, void*, void*);
 
 int BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call(void* apArg1, void* apArg2, void* apItem)
@@ -1720,11 +1662,7 @@ int BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call(void* apArg1, vo
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -1732,10 +1670,6 @@ int BSContainer_HashMapDeleter_unsigned_int_BSLog_operator_call(void* apArg1, vo
 
 // @f4 0x141346f90  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLog_dtor(void*, void*, void*);
 
 int BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call(void* apArg1, void* apArg2, void* apItem)
@@ -1743,11 +1677,7 @@ int BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call(void* apArg1, v
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -1755,10 +1685,6 @@ int BSContainer_HashMapDeleter_BSFixedString_BSLog_operator_call(void* apArg1, v
 
 // @f4 0x141346fe0  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLog_dtor(void*, void*, void*);
 
 int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, void* apArg2, void* apItem)
@@ -1766,11 +1692,7 @@ int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, 
     if (apItem != 0)
     {
         BSLog_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        MemoryManager::Instance().Deallocate(apItem, false);
     }
     return BSContainer::Continue;
 }
@@ -1778,18 +1700,8 @@ int BSContainer_HashMapDeleter_unsigned_int64_BSLog_operator_call(void* apArg1, 
 
 // @f4 0x141347060
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -1802,10 +1714,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVSt
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSLog_BSTScatterTableDefaultKVStorage
 
 // @f4 0x1413470b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog(void* apArg1, int apArg2)
@@ -1814,11 +1722,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSLog(void* apArg1
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1830,21 +1734,12 @@ struct BSTScatterTableEntry_unsigned___int64_BSLog_ptr {
     void* pNext;
 };
 
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 // Scalar deleting destructor: clears the data pointer and releases the object on request.
 BSTScatterTableEntry_unsigned___int64_BSLog_ptr* BSTScatterTableEntry_scalar_deleting_dtor_uint64_BSLog(BSTScatterTableEntry_unsigned___int64_BSLog_ptr* object, uint32_t flags)
 {
     object->pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1852,10 +1747,6 @@ BSTScatterTableEntry_unsigned___int64_BSLog_ptr* BSTScatterTableEntry_scalar_del
 
 // @f4 0x141347160
 namespace ns_BSTTuple_BSFixedString_unsigned_int64_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTTuple_BSFixedString_unsigned_int64_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1863,11 +1754,7 @@ void* BSTTuple_BSFixedString_unsigned_int64_scalar_deleting_dtor(void* apArg1, i
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1875,22 +1762,14 @@ void* BSTTuple_BSFixedString_unsigned_int64_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x1413471c0
 namespace ns_GameScript_Profiler_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void GameScript_Profiler_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* GameScript_Profiler_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     GameScript_Profiler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -103,13 +103,6 @@ BSSysInfoSystemUtility* BSSysInfoSystemUtility_ctor(BSSysInfoSystemUtility* apTh
 
 // @f4 0x14292d070
 namespace ns_BSSysInfoSystemUtility_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSSysInfoSystemUtility, vtable slot 0 is its scalar deleting destructor)
 class BSSysInfoSystemUtility
 {
@@ -123,9 +116,7 @@ void* BSSysInfoSystemUtility::BSSysInfoSystemUtility_scalar_deleting_dtor(unsign
 {
 	this->BSSysInfoSystemUtility::~BSSysInfoSystemUtility();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

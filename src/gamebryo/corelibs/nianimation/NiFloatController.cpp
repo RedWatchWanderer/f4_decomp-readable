@@ -411,13 +411,9 @@ struct NiFloatController {
     void ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int eType);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char NiAnimationKey_ms_keysizes[];
 extern char NiFloatData_vftable[];
 
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void NiObject_ctor(void*) throw();
 void NiFloatData_ReplaceAnim(void*, NiFloatKey*, uint32_t, int);
 
@@ -426,11 +422,7 @@ void NiFloatController::ReplaceAnim(uint32_t uiNumKeys, NiFloatKey* pkKeys, int 
     NiFloatData* newData = 0;
     if (m_spFloatData == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        NiFloatData* allocated = (NiFloatData*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        NiFloatData* allocated = (NiFloatData*)MemoryManager::Instance().Allocate(0x28, 0, false);
         if (allocated)
         {
             NiObject_ctor(allocated);

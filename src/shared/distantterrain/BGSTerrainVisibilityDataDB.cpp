@@ -30,11 +30,7 @@ namespace BSResource { struct ID; }
 
 // @f4 0x1407cbca0  shared/distantterrain/BGSTerrainVisibilityDataDB.cpp:92
 namespace ns_BGSTerrainVisibilityDataDB_DBTraits_Destroy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSTerrainVisibilityData_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* arpData)
 {
@@ -42,11 +38,7 @@ void BGSTerrainVisibilityDataDB_DBTraits_Destroy(void* arpData)
     if (obj != nullptr)
     {
         BGSTerrainVisibilityData_dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)arpData = nullptr;
     }
     else
@@ -266,14 +258,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_BGSTerrainVisibilityData;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_BGSTerrainVisibilityData(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_BGSTerrainVisibilityData(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -405,10 +393,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -444,10 +429,6 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
 // @f4 0x1407cc400  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_c93c53fb {
 extern "C" __declspec(dllimport) void __stdcall Sleep(uint32_t dwMilliseconds);
-
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 
 template <class T>
 class BSTAtomicValue {
@@ -2054,13 +2035,8 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB(
 }   // namespace ns_BSResource_EntryDBTraits_CArgs_operator_assign_BGSTerrainVisibilityDataDB
 
 // @f4 0x1407cdc10
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSResource_EntryDB_scalar_deleting_dtor_BGSTerrainVisibilityDataDB(void* object, uint32_t flags)
@@ -2068,19 +2044,13 @@ void* BSResource_EntryDB_scalar_deleting_dtor_BGSTerrainVisibilityDataDB(void* o
     BSResource_EntryDB_BGSTerrainVisibilityDataDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1407cdc70
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDataDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDataDB(void* apArg1, int apArg2)
@@ -2088,11 +2058,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BGSTerrainVisibilityDa
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2709,18 +2675,12 @@ struct BSResource_Entry {
     uint32_t UserFlags;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_BGSTerrainVisibilityData(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

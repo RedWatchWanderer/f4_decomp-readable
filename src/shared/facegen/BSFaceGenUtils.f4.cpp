@@ -176,12 +176,7 @@ bool LoadFaceGenGeometry(NiPointer<BSTriShape>& aspReturnMesh, const char* apNIF
 // @f4 0x140688a50  shared/facegen/BSFaceGenUtils.cpp:411
 namespace ns_BSFaceGenUtils_BlendFaceCoord {
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern const char str_g_f4_code_gamesln_facegen_matrixVT_hpp[];
 void fr2Assert(const char*, int);
 
@@ -208,9 +203,7 @@ struct std_vector_float : std::_Container_base0
         {
             _Orphan_all();
             float* storage = _Myfirst;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             _Myfirst = 0;
             _Mylast = 0;
             _Myend = 0;
@@ -544,8 +537,6 @@ void LoadRawTextureBuffer(char* apBuffer, char* apFilename, unsigned int auiWidt
 // @f4 0x140689710  shared/facegen/BSFaceGenUtils.cpp:701
 namespace ns_BSFaceGenUtils_RemoveSkinInstances {
 class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryManager {
 public:
@@ -556,14 +547,6 @@ public:
 
         void* buffer;
     };
-
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
 
     void* Allocate(size_t size, unsigned int alignment, bool aligned);
 
@@ -598,7 +581,7 @@ class TriShape {
 public:
     static void* operator new(size_t size)
     {
-        return MemoryManager::Instance().Allocate(size, 0, false);
+        return ::MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     uint64_t vertexDesc;
@@ -746,10 +729,6 @@ void RemoveSkinInstances(BSFaceGenNiNode* faceNode)
 namespace ns_BSFaceGenUtils_GenerateFaceCustomizationForNPC {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long milliseconds);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct JobProgress;
 bool BSTextureArray_StaticTexture_PollLoadSlices(JobProgress* progress);
 
@@ -854,9 +833,7 @@ struct JobPointer
             if (_InterlockedDecrement(&object->uiRefCount) == 0)
             {
                 BSFaceGenUtils_FaceGenData_dtor(object);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(object, false);
+                MemoryManager::Instance().Deallocate(object, false);
             }
         }
     }
@@ -867,9 +844,7 @@ bool BSFaceGenUtils_GenerateFaceCustomizationForNPC(void* arNPC, void* arData, F
     JobPointer job(apFaceGenData);
     if (!apFaceGenData)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        FaceGenData* created = static_cast<FaceGenData*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(FaceGenData), 0, false));
+        FaceGenData* created = static_cast<FaceGenData*>(MemoryManager::Instance().Allocate(sizeof(FaceGenData), 0, false));
         if (created)
         {
             created->uiRefCount = 0;
@@ -2469,25 +2444,6 @@ void PrepareHeadPart(BSFaceGenNiNode *apFaceNode, BGSHeadPart *apHeadPart, const
 namespace ns_BSFaceGenUtils_PrepareHeadGeometry {
 // src: PC_PDB_2019 0x14068bc70
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class NiRTTI;
 
 class NiRefObject {
@@ -2569,7 +2525,7 @@ struct BSFaceGenMorphData {
 class BSFaceGenModelMeshData {
 public:
     BSFaceGenModelMeshData();
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     void* pVTable;
     uint64_t uiRefCount;
@@ -2581,7 +2537,7 @@ public:
 class BSFaceGenModel {
 public:
     BSFaceGenModel();
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     uint64_t unk00;
     uint64_t unk08;
@@ -2592,7 +2548,7 @@ public:
 class BSFaceGenModelExtraData {
 public:
     BSFaceGenModelExtraData(BSFaceGenModel* apModel);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     operator NiExtraData*() { return (NiExtraData*)this; }
 
     char pad00[0x420];
@@ -2601,7 +2557,7 @@ public:
 class BSFaceGenBaseMorphExtraData {
 public:
     BSFaceGenBaseMorphExtraData(BSGeometry* apGeometry, const FffTriFileDataS& arData);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     operator NiExtraData*() { return (NiExtraData*)this; }
 
     char pad00[0x28];
@@ -3385,24 +3341,6 @@ public:
 class BSFaceGenModel : public NiRefObject {};
 class BSFaceGenPendingHeadData;
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void Deallocate(void*, bool);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 namespace BSFaceGenUtils {
 class FaceGenData : public BSIntrusiveRefCounted {
 public:
@@ -3416,7 +3354,7 @@ struct BSTSmartPointerIntrusiveRefCount {
     {
         if (ptr && _InterlockedDecrement(reinterpret_cast<long*>(&ptr->uiRefCount)) == 0) {
             ptr->~T();
-            MemoryManager::GetSingleton()->Deallocate(ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
         }
     }
 };
@@ -3707,32 +3645,11 @@ void AddBoneTint(TESObjectREFR* reference, int regionID)
 
 // @f4 0x14068e000  shared/facegen/BSFaceGenUtils.cpp:2690
 namespace ns_BSFaceGenUtils_HighlightHair_BSTriShape {
-// MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-
-
 class NiExtraData : public NiRefObject {
 public:
     BSFixedString m_kName;
 
-    void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void operator delete(void* p);
 };
 
@@ -4399,21 +4316,9 @@ struct _Container_base0 {
 };
 }
 
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);  // MemoryManager::UpdateInitState
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 inline void FreeMemory(void* apMem)
 {
-    GetMemoryManager().Deallocate(apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context

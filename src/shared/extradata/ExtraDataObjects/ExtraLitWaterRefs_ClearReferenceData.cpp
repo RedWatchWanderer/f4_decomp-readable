@@ -1,22 +1,13 @@
 #include "f4_common.h"
+#include "MemoryManager.h"
 typedef uint64_t vfunc_t(...);
 
 class ExtraLitWaterRefs;
-class MemoryManager;
 class ExtraLitWaterRefs {
 public:
     void ClearReferenceData();
 };
-class MemoryManager {
-    friend class ::ExtraLitWaterRefs;
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 void BSSimpleList_TESObjectREFR_RemoveAll(uint8_t *, vfunc_t *, uint8_t *);
 
@@ -41,10 +32,7 @@ void ExtraLitWaterRefs::ClearReferenceData()
         this_00 = *(uint8_t **)(self + 0x20);
         if (this_00 != (uint8_t *)0x0) {
             BSSimpleList_TESObjectREFR_RemoveAll(this_00,(vfunc_t *)0x0, (uint8_t *)0x0);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            MemoryManager::Instance().Deallocate((void *)(this_00), false);
         }
         *(int64_t *)(self + 0x20) = v2;
     }

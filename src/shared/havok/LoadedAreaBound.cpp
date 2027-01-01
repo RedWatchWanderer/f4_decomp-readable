@@ -46,6 +46,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
 #include "BSTSet.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406364b0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_LoadedAreaBound_lambda_3917b636_operator_call {
@@ -1547,20 +1548,10 @@ void* hknpScaledConvexShape_operator_new(hk_size_t nbytes)
 }   // namespace ns_hknpScaledConvexShape_operator_new
 
 // @f4 0x14063a110  shared/havok/LoadedAreaBound.h:55
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void LoadedAreaBound_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x14063a150  Havok/common/base/types/hkrefptr.inl:109
@@ -1595,12 +1586,6 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hknpBodyId_BSTSetKeyValue
 // MemoryManager globals // src: PDB 1.10.155
 struct MemoryManagerBuffer; // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager::Instance::`2'::cbuffer // src: PDB 1.10.155
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager::Instance::`2'::uiinitFence // src: PDB 1.10.155
-
-void MemoryManager_UpdateInitState(unsigned char* pInitialized, unsigned int* puiinitFence); // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* pBuffer, void* pObject, bool bUnknown); // MemoryManager::Deallocate // src: PDB 1.10.155
-
 struct BSTScatterTableEntry // src: PDB 1.10.155
 {
     void* pPrev;       // offset 0
@@ -1612,11 +1597,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_hknpBodyId_BSTSe
     thisptr->pNext = nullptr;
     if (a2 & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, thisptr, false);
+        MemoryManager::Instance().Deallocate(thisptr, false);
     }
     return thisptr;
 }
@@ -1624,22 +1605,14 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_hknpBodyId_BSTSe
 
 // @f4 0x14063a2d0
 namespace ns_LoadedAreaBound_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LoadedAreaBound_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LoadedAreaBound_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     LoadedAreaBound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

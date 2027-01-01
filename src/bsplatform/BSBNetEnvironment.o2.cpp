@@ -198,10 +198,6 @@ void BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t abEdit
 }
 
 // @f4 0x1425b2480  bsplatform/BSBNetEnvironment.cpp:466
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
 template<class T, int N>
 class DynamicMemoryManagementPol {
@@ -209,16 +205,12 @@ protected:
     size_t Allocate(size_t count, T*& buffer) {
         if (count > static_cast<size_t>(N))
             count = static_cast<size_t>(N);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        buffer = static_cast<T*>(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(T), 0, false));
+        buffer = static_cast<T*>(MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
         return buffer ? count : 0;
     }
     void Deallocate(T*& buffer) {
         T* allocation = buffer;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
         buffer = 0;
     }
 };

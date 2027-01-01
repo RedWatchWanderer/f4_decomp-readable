@@ -193,26 +193,7 @@ void NiDefaultAVObjectPalette_RegisterStreamables(void)
 
 // @f4 0x141bc0520  gamebryo/corelibs/nimain/NiDefaultAVObjectPalette.cpp:81
 namespace ns_NiDefaultAVObjectPalette_CreateObject {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char BSTScatterTableKernel_deadbeef_BSFixedString_NiAVObject[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    __declspec(nothrow) void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static __declspec(nothrow) void UpdateInitState(char* buffer, unsigned int* fence);
-};
 
 enum MEM_CONTEXT : int
 {
@@ -533,10 +514,6 @@ template BSTDefaultScatterTable<BSFixedString, char const*>::TableBase::~BSTScat
 
 // @f4 0x141bc1820
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_char {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_char(void* apArg1, int apArg2)
@@ -545,11 +522,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_char(void* apArg1,
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -559,20 +532,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_char(void* apArg1,
 namespace ns_NiAVObjectPalette_scalar_deleting_dtor {
 extern volatile long NiRefObject_ms_uiObjects;
 extern const void* const NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiAVObjectPalette; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiAVObjectPalette(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -590,13 +556,9 @@ struct NiDefaultAVObjectPalette
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char NiDefaultAVObjectPalette_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTScatterTableBase_dtor_BSFixedString_NiAVObject(void*, int);
 
 void* NiDefaultAVObjectPalette_scalar_deleting_dtor(NiDefaultAVObjectPalette* apArg1, int apArg2)
@@ -607,11 +569,7 @@ void* NiDefaultAVObjectPalette_scalar_deleting_dtor(NiDefaultAVObjectPalette* ap
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

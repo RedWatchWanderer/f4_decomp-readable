@@ -21,17 +21,6 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (the game's global array operator)
 void* operator new[](size_t size);
 
@@ -194,7 +183,7 @@ bool TESRegionDataObjects::LoadRegionDataObjects(TESFile* apFile)
         } else {
             parent = 0;
         }
-        void* memory = GetMemoryManager().Allocate(sizeof(TESRegionObject), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(TESRegionObject), 0, false);
         TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_REGION_OBJECT_FILE_DATA(parent, &data[i]) : 0;
         objects[i] = object;
         if (object && object->GetObjectA()) {
@@ -210,7 +199,7 @@ bool TESRegionDataObjects::LoadRegionDataObjects(TESFile* apFile)
             objects[i] = 0;
         }
     }
-    GetMemoryManager().Deallocate(data, false);
-    GetMemoryManager().Deallocate(objects, false);
+    MemoryManager::Instance().Deallocate(data, false);
+    MemoryManager::Instance().Deallocate(objects, false);
     return true;
 }

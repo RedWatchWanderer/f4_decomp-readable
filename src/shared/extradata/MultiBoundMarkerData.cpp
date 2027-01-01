@@ -8,6 +8,7 @@
 #include "CHUNK_ID.h"
 #include "NiPoint3.h"
 #include "types/MultiBoundMarkerData.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400ded90  shared/extradata/MultiBoundMarkerData.cpp:45
 extern float MultiBoundMarkerData_DefHalfExtents;
@@ -159,17 +160,10 @@ bool MultiBoundMarkerData_lambda_9a1aba18_helper_func_cdecl(void** aHandle)
 }   // namespace ns_MultiBoundMarkerData_lambda_9a1aba18_helper_func_cdecl
 
 // @f4 0x1400dfc20  bsmain/BSMultiBoundAABB.h:49
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 
 void* BSMultiBoundAABB_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 
 // @f4 0x1400dfc70  gamebryo/corelibs/nimain/nismartpointer.h:155

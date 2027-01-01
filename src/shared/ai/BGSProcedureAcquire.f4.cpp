@@ -714,10 +714,6 @@ void BGSProcedureAcquire::SubProcessActivate(BGSProcessContext& arContext) const
 
 // @f4 0x1406c36c0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureAcquire_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -746,9 +742,7 @@ class BGSProcedureBase
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 

@@ -39,6 +39,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 template <class T0, class T1, unsigned int T2> class BSTObjectArena;
 
@@ -3566,26 +3567,6 @@ void IRaceSubGraphDataFunctor_operator_call(__int64 a0)
 
 // @f4 0x140035510
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSAnimationSubGraphDataSingleton {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, uint>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_unsigned_int {
     uint32_t Key;
@@ -3601,7 +3582,7 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3609,20 +3590,13 @@ BSTScatterTableEntry_unsigned_int_unsigned_int* BSTScatterTableEntry_unsigned_in
 
 // @f4 0x140035560
 namespace ns_RaceSubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void RaceSubGraphData_dtor(void* object);
 
 void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     RaceSubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3630,20 +3604,13 @@ void* RaceSubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x1400355c0
 namespace ns_SubGraphData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void SubGraphData_dtor(void* object);
 
 void* SubGraphData_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     SubGraphData_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

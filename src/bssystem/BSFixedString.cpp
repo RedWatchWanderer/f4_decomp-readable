@@ -14,6 +14,7 @@
 #include "layout/BSFixedString.h"
 #include "layout/BSFixedStringCS.h"
 #include "layout/BSFixedStringWCS.h"
+#include "MemoryManager.h"
 
 // @f4 0x141b41a60  bssystem/BSFixedString.cpp:888
 // Does nothing (an empty override or callback).
@@ -2008,11 +2009,6 @@ struct Entry
     unsigned __int64 uiLengthOrPtr;  // 0x10
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager initFence
-
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern "C" unsigned int BSStringPool_Entry_GetLength(Entry* entry);    // BSStringPool::Entry::GetLength  // src: PDB 1.10.155
 
 // BSStringPool::Entry::Free  // src: PDB 1.10.155
@@ -2026,9 +2022,7 @@ void BSStringPool_Entry_Free(Entry* apEntry)
             BSStringPool_Entry_GetLength((Entry*)apEntry->uiLengthOrPtr);
         (void)apEntry->uiFlags;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+    MemoryManager::Instance().Deallocate(apEntry, false);
 }
 }   // namespace ns_BSStringPool_Entry_Free
 
@@ -2978,10 +2972,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSStringPool_IterationCallback_scalar_deleting_dtor(void** self, uint32_t flags) {

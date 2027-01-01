@@ -1884,11 +1884,7 @@ template void InstantiateVtable<TerminalHolotapeMenu>();
 // @f4 0x140b84560
 namespace ns_HolotapeDataManager_scalar_deleting_dtor {
 extern "C" void BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* HolotapeDataManager_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_HolotapeDataManager;
 
 struct HolotapeDataManager {
@@ -1903,10 +1899,7 @@ extern "C" HolotapeDataManager* HolotapeDataManager_scalar_deleting_dtor(Holotap
     BSTArray_HolotapeSaveData_BSTArrayHeapAllocator_dtor(&self->HolotapesDataA_pBuffer);
     BSTSingletonSDMBase_pinstanceS_HolotapeDataManager = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1937,19 +1930,12 @@ void *HolotapeMenu::HolotapeMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b84610
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* HolotapeSaveData_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

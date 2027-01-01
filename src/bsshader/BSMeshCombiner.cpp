@@ -42,6 +42,7 @@
 #include "layout/BSTBTreePolicy_void.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 // @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -1624,11 +1625,6 @@ namespace BSGraphics { class TriShape; }
 template BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x142840780
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* object, uint32_t flags)
 {
@@ -1636,9 +1632,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1647,18 +1641,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
 struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* self, uint32_t flags) {
@@ -1672,10 +1656,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BS
 
 // @f4 0x142840820
 namespace ns_BSPackedCombinedGeomDataExtra_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPackedCombinedGeomDataExtra_dtor(void*, int);
 
 void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1683,11 +1663,7 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedCombinedGeomDataExtra_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1695,20 +1671,11 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142840880
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1716,20 +1683,11 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned c
 
 // @f4 0x1428408d0
 namespace ns_MeshOffsetsEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* MeshOffsetsEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

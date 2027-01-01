@@ -60,6 +60,12 @@
 #include "layout/BSTSmartPointer_VatsEffectTarget.h"
 #include "layout/NiPointer_NiNode.h"
 #include "BSTSet.h"
+#include "Actor.h"
+#include "shared/BSPrecisionTimer.h"
+#include "types/BSTempEffect.h"
+#include "types/Hazard.h"
+#include "types/LOADED_REF_DATA.h"
+#include "types/TaskQueueInterface.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -119,11 +125,6 @@ struct SafeSleep {
       Sleep(1);
     }
   }
-};
-
-class BSPrecisionTimer {
-public:
-  static __int64 GetTimer();
 };
 
 struct BSPackedTask {
@@ -224,11 +225,6 @@ struct SafeSleep {
   }
 };
 
-class BSPrecisionTimer {
-public:
-  static __int64 GetTimer();
-};
-
 extern float BSPrecisionTimer_fFrequencyMS;
 extern unsigned int TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
@@ -303,7 +299,7 @@ void TaskQueueInterface::ForceFlushQueues() {
 // @f4 0x140d58300  game/misc/TaskQueueInterface.cpp:342
 namespace ns_TaskQueueInterface_QueueSkyEmittanceUpdate {
 
-class NiNode : public NiAVObject {};
+class NiNode;
 
 // One queued task: its type and the packed arguments.
 struct BSPackedTask {
@@ -668,7 +664,6 @@ void TaskQueueInterface::TaskQueueInterface_QueueNodeAttach(Object* apChildNode,
 
 // @f4 0x140d58ae0  game/misc/TaskQueueInterface.cpp:398
 namespace ns_TaskQueueInterface_QueueNodeDetach {
-class NiAVObject;
 extern "C" {
 extern unsigned char TaskQueueInterface_bActive;
 extern unsigned TaskQueueInterface_ThreadID;
@@ -682,14 +677,6 @@ extern __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId(void);
 
 
 // TaskQueueInterface  // src: PDB 1.10.155
-class BSPackedTaskQueue;
-struct TaskQueueInterface
-{
-    BSPackedTaskQueue* pQueue;
-    BSPackedTaskQueue* pSecondaryQueue;
-    BSPackedTaskQueue* pActiveQueue;
-    void QueueNodeDetach(NiAVObject* apObject);
-};
 
 // BSPackedTask: 0x80 bytes; first TaskData holds an int type code, second holds a pointer.  // src: PDB 1.10.155
 struct BSPackedTask
@@ -702,9 +689,14 @@ struct BSPackedTask
     TaskData pTaskDataA[16];
 };
 
+}   // namespace ns_TaskQueueInterface_QueueNodeDetach
+
 // TaskQueueInterface::QueueNodeDetach  // src: PDB 1.10.155
 void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
 {
+    using namespace ns_TaskQueueInterface_QueueNodeDetach;
+    using ns_TaskQueueInterface_QueueNodeDetach::BSPackedTask;
+    using ns_TaskQueueInterface_QueueNodeDetach::GetCurrentThreadId;
     if (apObject != nullptr)
     {
         BSPackedTask task;
@@ -745,7 +737,7 @@ void TaskQueueInterface::QueueNodeDetach(NiAVObject* apObject)
         TaskQueueInterface_TaskUnpackFunc(&task);
     }
 }
-}   // namespace ns_TaskQueueInterface_QueueNodeDetach
+
 
 // @f4 0x140d58bb0  game/misc/TaskQueueInterface.cpp:414
 namespace ns_TaskQueueInterface_QueueNodeRemoveAllChildren {
@@ -1037,7 +1029,6 @@ void TaskQueueInterface::QueueMHEInstantiateHitEffects(ActiveEffect* __restrict 
 
 // @f4 0x140d591d0  game/misc/TaskQueueInterface.cpp:517
 namespace ns_TaskQueueInterface_QueueActiveEffectStart {
-class ActiveEffect;
 struct Message;
 
 struct Event
@@ -1048,14 +1039,6 @@ struct Event
     uint8_t unk10[0x70];
 };
 
-class BSPackedTaskQueue;
-struct TaskQueueInterface
-{
-    uint64_t pQueue;
-    uint64_t pSecondaryQueue;
-    BSPackedTaskQueue* pActiveQueue;
-    void QueueActiveEffectStart(ActiveEffect* payload);
-};
 
 extern uint8_t TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
@@ -1065,8 +1048,11 @@ void memset_2(void* dest, int value, size_t size);
 void BSSpinLock_Lock(BSSpinLock* lock, const char* id);
 void TaskQueueInterface_TaskUnpackFunc(Message*);
 
+}   // namespace ns_TaskQueueInterface_QueueActiveEffectStart
+
 void TaskQueueInterface::QueueActiveEffectStart(ActiveEffect* apActiveEffect)
 {
+    using namespace ns_TaskQueueInterface_QueueActiveEffectStart;
     if (apActiveEffect == 0)
         return;
 
@@ -1091,7 +1077,7 @@ void TaskQueueInterface::QueueActiveEffectStart(ActiveEffect* apActiveEffect)
 
     TaskQueueInterface_TaskUnpackFunc((Message*)&task);
 }
-}   // namespace ns_TaskQueueInterface_QueueActiveEffectStart
+
 
 // @f4 0x140d592a0  game/misc/TaskQueueInterface.cpp:530
 namespace ns_TaskQueueInterface_QueueUpdateDestructibleObject {
@@ -1343,12 +1329,6 @@ extern uint32_t BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char TaskQueueInterface_bActive;
 extern uint32_t TaskQueueInterface_ThreadID;
 extern BSSpinLock ActiveQueueLock;
-
-struct Actor {
-    unsigned char beforeHandle[0x28];
-    uint32_t m_uiRefCount;
-};
-
 
 struct BSPointerHandle_Actor {
     uint32_t iBits;
@@ -2129,20 +2109,7 @@ void TaskQueueInterface::QueueHavokMove(TESObjectREFR* apRef) {
 // @f4 0x140d5a7b0  game/misc/TaskQueueInterface.cpp:900
 namespace ns_TaskQueueInterface_QueueHavokDetach {
 class TESObjectREFR;
-class TESObjectCELL;
-class TESBoundObject;
-class TESWaterForm;
-class TESFileArray;
 
-
-struct LOADED_REF_DATA {
-    const void* HandleList;
-    NiAVObject* m_spData3D;
-    TESWaterForm* pCurrentWaterType;
-    float fRelevantWaterHeight;
-    float fCachedRadius;
-    uint16_t iFlags;
-};
 
 enum LOADED_DATA_FLAGS {
     LOADED_DATA_HAVOK_INITED = 1
@@ -2740,14 +2707,7 @@ void TaskQueueInterface::QueueReparentWeapon(ActorStub* apActor, const TESObject
 
 // @f4 0x140d5b220  game/misc/TaskQueueInterface.cpp:997
 namespace ns_TaskQueueInterface_QueueAttachTorch {
-class TESObjectLIGH;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// A four-byte value passed and stored by value.
-struct BGSEquipIndex
-{
-	uint32_t uiIndex;
-};
 
 // A queued script event, 0x80 bytes: the kind at +0, the source's handle at +8, the target at +0x10 and a value at
 // +0x18; the rest is zero here.
@@ -2848,14 +2808,7 @@ void TaskQueueInterface::TaskQueueInterface_QueueAttachTorch(EventSource* a_sour
 
 // @f4 0x140d5b320  game/misc/TaskQueueInterface.cpp:1014
 namespace ns_TaskQueueInterface_QueueAttachAmmo {
-class TESAmmo;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-// A four-byte value passed and stored by value.
-struct BGSEquipIndex
-{
-	uint32_t uiIndex;
-};
 
 // A queued script event, 0x80 bytes: the kind at +0, the source's handle at +8, the target at +0x10 and a value at
 // +0x18; the rest is zero here.
@@ -3604,20 +3557,12 @@ public:
     uint32_t iBits;
 };
 
-class Hazard;
 
 template <class T, class M>
 class BSPointerHandleManagerInterface
 {
 public:
     static BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > CreateHandle(T* apObject);
-};
-
-class Hazard
-{
-public:
-    char pad00[0x28];
-    uint32_t m_uiRefCount;             // 0x28
 };
 
 struct BSPackedTask
@@ -3827,13 +3772,6 @@ void TaskQueueInterface::QueueMenuTextureDegrade(uint32_t auiMaxPriority, uint32
 // @f4 0x140d5d4b0  game/misc/TaskQueueInterface.cpp:1742
 namespace ns_TaskQueueInterface_QueueAddTempEffect {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-class BSTempEffect
-{
-public:
-    void* vtbl;                         // 0x00
-    volatile long m_uiRefCount;             // 0x08
-};
 
 struct BSPackedTask
 {
@@ -4197,16 +4135,12 @@ struct Message {
     uint8_t unk10[0x70];
 };
 
-class BSPackedTaskQueue;
-struct TaskQueueInterface {
-    uint64_t pQueue;
-    uint64_t pSecondaryQueue;
-    BSPackedTaskQueue* pActiveQueue;
-    void QueueSendRaceSwitchComplete(Actor* payload);
-};
+
+}   // namespace ns_TaskQueueInterface_QueueSendRaceSwitchComplete
 
 void TaskQueueInterface::QueueSendRaceSwitchComplete(Actor* apActor)
 {
+    using namespace ns_TaskQueueInterface_QueueSendRaceSwitchComplete;
     Message task;
     memset(&task, 0, 0x80);
     task.type = 0x51;
@@ -4227,7 +4161,7 @@ void TaskQueueInterface::QueueSendRaceSwitchComplete(Actor* apActor)
     }
     TaskQueueInterface_TaskUnpackFunc((LocalMessage*)&task);
 }
-}   // namespace ns_TaskQueueInterface_QueueSendRaceSwitchComplete
+
 
 // @f4 0x140d5dc20  game/misc/TaskQueueInterface.cpp:1845
 namespace ns_TaskQueueInterface_QueueUpdateActorInWater {
@@ -6269,56 +6203,6 @@ uint32_t TaskQueueInterface_lambda_20997ad3_helper_func_cdecl(uint64_t pobj)
 
 // @f4 0x140d63a30  game/misc/TaskQueueInterface.cpp:3342
 namespace ns_TaskQueueInterface_lambda_49578dbc_operator_call {
-class NiAVObject
-{
-public:
-    virtual void V0();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void V3();
-    virtual void V4();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void* IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void UpdateControllers();
-    virtual void PerformOp();
-    virtual void AttachProperty();
-    virtual void SetMaterialNeedsUpdate();
-    virtual void SetDefaultMaterialNeedsUpdateFlag();
-    virtual void SetAppCulled(bool flag);
-};
 
 int TaskQueueInterface_lambda_49578dbc_operator_call(void* unused, NiAVObject* apObj)
 {
@@ -7107,14 +6991,6 @@ struct NiNodeSetTable {
 	BSTScatterTableEntry* pTable;
 };
 
-extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);        // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* block, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
-}
-
 // BSTScatterTableBase<...NiNode...>::KillTable: visits every used slot through the functor, releases the
 // node each slot holds and, when asked, returns the storage to the memory manager.
 // src: PC_PDB_2019 0x140d64660
@@ -7137,9 +7013,7 @@ void BSTScatterTableBase_KillTable_NiNodeSetHashPolicy(NiNodeSetTable* aTable, v
 		}
 		if (abFreeMemory) {
 			BSTScatterTableEntry* entries = aTable->pTable;
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entries, false);
+			MemoryManager::Instance().Deallocate(entries, false);
 			aTable->uiSize = 0;
 			aTable->pTable = nullptr;
 		}
@@ -7630,10 +7504,6 @@ struct HashTable
 };
 
 extern char BSTScatterTableKernel_deadbeef_NiNodeSetHashPolicy;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 // Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
 HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32_t auiSize)
@@ -7656,9 +7526,7 @@ HashTable* BSTScatterTableBase_ctor_NiNodeSetHashPolicy(HashTable* table, uint32
     table->pTerminator = reinterpret_cast<BSTScatterTableEntry*>(&BSTScatterTableKernel_deadbeef_NiNodeSetHashPolicy);
     BSTScatterTableEntry* entries;
     if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size_t(capacity) << 4, 0, false));
+        entries = static_cast<BSTScatterTableEntry*>(MemoryManager::Instance().Allocate(size_t(capacity) << 4, 0, false));
     } else {
         entries = 0;
     }
@@ -7721,11 +7589,7 @@ struct Object
     void* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTScatterTableKernel_NoOpFunctor_NiNodeSetHashPolicy(void*, void*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
 {
@@ -7752,11 +7616,7 @@ void BSTScatterTableBase_dtor_NiNodeSetHashPolicy(Object* apArg1)
             pTable = (Object2*)((uint8_t*)pTable + 0x10);
         }
         Object2* block = (Object2*)apArg1->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
         *(void**)((uint8_t*)apArg1 + 4) = zero;
         apArg1->pTable = zero;
         apArg1->uiLastFree = 0;
@@ -7868,9 +7728,6 @@ uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_68e8c227_operator_call(cha
 
 // @f4 0x140d65040
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode_BSTSetKeyValuePolicy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -7896,9 +7753,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -7906,22 +7761,14 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_NiNode
 
 // @f4 0x140d650b0
 namespace ns_HitData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HitData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HitData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HitData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7929,10 +7776,6 @@ void* HitData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d65110
 namespace ns_BSJobs_JobList_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSJobs_JobList_dtor(void*, int);
 
 void* BSJobs_JobList_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7940,11 +7783,7 @@ void* BSJobs_JobList_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSJobs_JobList_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7952,20 +7791,11 @@ void* BSJobs_JobList_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140d65170
 namespace ns_TaskQueueInterface_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -8245,9 +8075,6 @@ bool BSPackedTaskQueue::Process()
 
 // @f4 0x140d65680  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy {
-extern unsigned int MemoryManager_Instance_uiinitFence;      // pool state word
-extern unsigned char MemoryManager_Instance_cbuffer[];   // pool lock storage
-
 // Private stand-ins (Q5 debt): hash chain cells; the entry word carries the
 // key tagged in its upper bits.
 struct BSTScatterTableEntry {
@@ -8265,9 +8092,6 @@ struct Hash16D {
     BSTScatterTableEntry* pTable;           // 0x20
 };
 
-void  MemoryManager_UpdateInitState(void* lock, void* state);
-void* MemoryManager_Allocate(void* lock, unsigned long long size, void* a3, void* a4);
-void  MemoryManager_Deallocate(void* lock, void* data, unsigned int flags);
 void  BSTScatterTableKernel_SetAt_BSTScatterTableTraits_NiPointer_NiNode_TaskQueueInterface_2(Hash16D* self, BSTScatterTableEntry* table, unsigned long long key,
                     BSTScatterTableEntry* cell);
 
@@ -8285,13 +8109,8 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
         newCount = 8;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    BSTScatterTableEntry* newTable = (BSTScatterTableEntry*)MemoryManager_Allocate(
-        &MemoryManager_Instance_cbuffer, static_cast<unsigned long long>(newCount) << 4, NULL,
-        NULL);
+    BSTScatterTableEntry* newTable = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate(static_cast<unsigned long long>(newCount) << 4, NULL,
+        false);
 
     self->uiSize = newCount;
     self->uiFree = newCount;
@@ -8318,10 +8137,7 @@ void BSTScatterTableBase_Rehash_NiNodeSetHashPolicy(Hash16D* self)
                 ++pentry;
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, 0);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_NiNodeSetHashPolicy

@@ -213,13 +213,9 @@ void BSPCMouseDevice_dtor(void** apThis)
 namespace ns_BSPCKeyboardDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
     void BSTScatterTableBase_dtor_BSInputDevice(void* p);
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct BSPCKeyboardDevice {
@@ -235,10 +231,7 @@ BSPCKeyboardDevice* BSPCKeyboardDevice_scalar_deleting_dtor(BSPCKeyboardDevice* 
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -246,8 +239,6 @@ BSPCKeyboardDevice* BSPCKeyboardDevice_scalar_deleting_dtor(BSPCKeyboardDevice* 
 
 // @f4 0x141b2f930
 namespace ns_BSPCMouseDevice_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct InputBindingTable
 {
     uint32_t flags;
@@ -271,14 +262,10 @@ struct BSInputDevice
 };
 
 extern const void* BSInputDevice_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSInputDevice_ClearButtonMap(BSInputDevice* device);
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(InputBindingTable* table);
 void BSTScatterTableBase_dtor_BSInputDevice(InputBindingTable* table);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSInputDevice* BSPCMouseDevice_scalar_deleting_dtor(BSInputDevice* device, uint32_t flags)
 {
@@ -288,9 +275,7 @@ BSInputDevice* BSPCMouseDevice_scalar_deleting_dtor(BSInputDevice* device, uint3
     BSTScatterTableBase_dtor_BSInputDevice(&device->bindings);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, device, false);
+        MemoryManager::Instance().Deallocate(device, false);
     }
     return device;
 }

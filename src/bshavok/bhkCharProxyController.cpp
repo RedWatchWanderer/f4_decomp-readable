@@ -32,6 +32,7 @@
 #include "layout/hknpCharacterProxyCinfo.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -3110,20 +3111,9 @@ void BSTSmallArray_bhkCharProxyController_ptr_20::BSTSmallArray_bhkCharProxyCont
 
 // @f4 0x141dc6ee0  bshavok/bhkCharProxyController.h:69
 namespace ns_bhkCharProxyController_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkCharProxyController_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkCharProxyController_operator_delete
 
@@ -3192,18 +3182,11 @@ Counted** NiPointer_bhkCharProxyController_operator_assign(Counted** holder, Cou
 // @f4 0x141dc7200
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_160 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_160(void** self, uint32_t flags) {
@@ -3217,10 +3200,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_1
 
 // @f4 0x141dc7250
 namespace ns_bhkCharProxyController_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharProxyController_dtor(void*, int);
 
 void* bhkCharProxyController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3228,11 +3207,7 @@ void* bhkCharProxyController_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharProxyController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -3249,12 +3224,8 @@ struct bhkCharProxyControllerCinfo
     void* ma0; // +0xa0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char hkBaseObject_vftable[];
 extern unsigned char bhkCharProxyControllerCinfo_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* bhkCharacterControllerCinfo_dtor(bhkCharProxyControllerCinfo*, int);
 
 void* bhkCharProxyControllerCinfo_scalar_deleting_dtor(bhkCharProxyControllerCinfo* apArg1, int apArg2)
@@ -3264,21 +3235,13 @@ void* bhkCharProxyControllerCinfo_scalar_deleting_dtor(bhkCharProxyControllerCin
     bhkCharacterControllerCinfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
 }   // namespace ns_bhkCharProxyControllerCinfo_scalar_deleting_dtor
 
 // @f4 0x141dc7320
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterProxy_dtor(void*, int);
 
 void* bhkCharacterProxy_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3286,11 +3249,7 @@ void* bhkCharacterProxy_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterProxy_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

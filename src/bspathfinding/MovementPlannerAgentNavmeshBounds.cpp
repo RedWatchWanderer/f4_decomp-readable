@@ -141,13 +141,9 @@ struct NavmeshBoundsBuildObstacleOperation
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_MovementAgent[];
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPlannerAgent[];
 extern unsigned char MovementPlannerAgentNavmeshBounds_vftable_IMovementPathManagerAgent[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_dtor(void*);
 void* BSPathingSolution_dtor(void*);
 void MovementAgent_dtor(MovementPlannerAgentNavmeshBounds*);
@@ -171,11 +167,7 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         if (_InterlockedDecrement((long*)&this->spPath_pPtr->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(value);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
@@ -188,11 +180,7 @@ MovementPlannerAgentNavmeshBounds::~MovementPlannerAgentNavmeshBounds()
         {
             BSPathingLocation_dtor(value7->Location);
             BSTArray_dtor_VelocityObstacle(&value7->m8);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value7, 0);
+            MemoryManager::Instance().Deallocate(value7, false);
         }
         value12 = value7;
     }
@@ -437,16 +425,11 @@ void MovementPlannerAgentNavmeshBounds_AddRestrictionsForRepath(MovementPlannerA
 
 // @f4 0x142549710  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:519
 namespace ns_MovementPlannerAgentNavmeshBounds_ClearPath {
-struct MemoryManager;
 struct BSPathingSolution
 {
     long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSPathingSolution_dtor(BSPathingSolution* bounds);
 
 // This interface is embedded in the navmesh-bounds planner.
@@ -477,9 +460,7 @@ void MovementPlannerAgentNavmeshBounds::MovementPlannerAgentNavmeshBounds_ClearP
         if (_InterlockedDecrement(&previousBounds->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(previousBounds);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previousBounds, false);
+            return MemoryManager::Instance().Deallocate(previousBounds, false);
         }
     }
 }
@@ -1651,12 +1632,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementPlannerAgentNavmeshBounds, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1664,10 +1639,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1675,13 +1647,6 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 
 // @f4 0x14254aa20
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1697,9 +1662,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1707,13 +1670,6 @@ void* IBSTCreator<MovementAgent>::AutoRegisterFactory_scalar_deleting_dtor_Movem
 
 // @f4 0x14254aa70
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentNavmeshBounds {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<MovementAgent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -1729,9 +1685,7 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1748,12 +1702,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1761,10 +1709,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -1772,10 +1717,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 
 // @f4 0x14254ab10
 namespace ns_MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPlannerAgentNavmeshBounds_dtor(void*, int);
 
 void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1783,11 +1724,7 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int a
     MovementPlannerAgentNavmeshBounds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1873,9 +1810,7 @@ void* MovementPlannerAgentNavmeshBounds_ctor(void* self);
 
 void* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_MovementAgent_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x318, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x318, 0, false);
     if (mem)
         return MovementPlannerAgentNavmeshBounds_ctor(mem);
     return nullptr;

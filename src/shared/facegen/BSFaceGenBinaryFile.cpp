@@ -566,11 +566,6 @@ Object* std_vector_char_std_allocator_char_ctor_uint64(Object* apThis, unsigned 
 
 // @f4 0x14066a990  VC/vector:899
 namespace ns_std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFile {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 namespace std {
 struct _Container_base0 {
     __declspec(dllimport) void _Orphan_all();
@@ -591,9 +586,7 @@ void std_vector_char::std_vector_char_std_allocator_char_dtor_BSFaceGenBinaryFil
     {
         _Orphan_all();
         void* block = _Myfirst;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
         _Myfirst = 0;
         _Mylast = 0;
         _Myend = 0;
@@ -645,12 +638,8 @@ struct FutBinaryFileC {
 };
 
 void FutBinaryFileC_close(FutBinaryFileC* object);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void MemoryManager_Deallocate(void* pool, void* block, int alignment);
 
 extern void* FutBinaryFileC_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Destructor: runs the base destructor body, then releases and empties both string members.
 void FutBinaryFileC_dtor(FutBinaryFileC* object)
@@ -659,20 +648,14 @@ void FutBinaryFileC_dtor(FutBinaryFileC* object)
     FutBinaryFileC_close(object);
     if (object->fileId._Myres >= 0x10) {
         char* heap = object->fileId.pointer;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     object->fileId._Myres = 0xf;
     object->fileId._Mysize = 0;
     object->fileId.buffer[0] = 0;
     if (object->m_fname._Myres >= 0x10) {
         char* heap = object->m_fname.pointer;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, heap, 0);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     object->m_fname._Myres = 0xf;
     object->m_fname._Mysize = 0;
@@ -698,10 +681,6 @@ uint64_t std_basic_string_operator_assign_BSFaceGenBinaryFile(uint64_t self, uin
 namespace ns_BSResourceFaceGenBinaryFile_scalar_deleting_dtor {
 extern "C" {
 void FutBinaryFileC_dtor(void* self);
-void MemoryManager_Deallocate(void* pool, void* obj, void* zero);
-void MemoryManager_UpdateInitState(void* pool, void* global);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 }
 
 struct BSResourceNiBinaryStream {
@@ -733,22 +712,14 @@ BSResourceFaceGenBinaryFile::BSResourceFaceGenBinaryFile(int flags) {
     pStream = nullptr;
     FutBinaryFileC_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, nullptr);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_BSResourceFaceGenBinaryFile_scalar_deleting_dtor
 
 // @f4 0x14066ac80
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void FutBinaryFileC_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -756,9 +727,7 @@ void* FutBinaryFileC_scalar_deleting_dtor(void* object, uint32_t flags)
     FutBinaryFileC_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -807,12 +776,6 @@ struct std_vector_char
     void* _Myend;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t count, unsigned int itemSize, bool aligned);
-
 namespace std {
     __declspec(dllimport, noreturn) void _Xlength_error(const char* message);
     __declspec(dllimport, noreturn) void _Xbad_alloc();
@@ -830,10 +793,7 @@ bool std_vector_char_std_allocator_char_Buy(std_vector_char* vector, size_t _Cap
     if (_Capacity > (size_t)-1)
         std::_Xlength_error("vector<T> too long");
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Capacity, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(_Capacity, 0, false);
     if (memory != 0)
     {
         vector->_Myfirst = memory;
@@ -898,12 +858,7 @@ void char_Vector::_Reserve(size_t count)
 
 // @f4 0x14066b020  VC/vector:1535
 namespace ns_std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
 extern "C" void* imp_Orphan_all_Container_base0_std_QEAAXXZ;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct std_vector_char {
     void* _Myfirst;
@@ -918,10 +873,7 @@ extern "C" void std_vector_char_std_allocator_char_Tidy_BSFaceGenBinaryFile(std_
     }
     ((void(*)(void*))imp_Orphan_all_Container_base0_std_QEAAXXZ)(self);
     void* ptr = self->_Myfirst;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
     self->_Myfirst = nullptr;
     self->_Mylast = nullptr;
     self->_Myend = nullptr;

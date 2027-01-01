@@ -339,12 +339,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_dtor()
 
 // @f4 0x1412b8b00
 namespace ns_BSTEventSink_BlurEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct BlurEvent;
 
 // src: RTTI (BSTEventSink<BlurEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -362,9 +356,7 @@ void* BSTEventSink<BlurEvent>::BSTEventSink_BlurEvent_scalar_deleting_dtor(unsig
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -372,11 +364,6 @@ void* BSTEventSink<BlurEvent>::BSTEventSink_BlurEvent_scalar_deleting_dtor(unsig
 
 // @f4 0x1412b8b50
 namespace ns_BSTEventSink_DefaultObjectsReadyEvent_Event_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace DefaultObjectsReadyEvent {
     struct Event;
 }
@@ -396,10 +383,7 @@ void* ScalarDeletingDestructor(BSTEventSink<DefaultObjectsReadyEvent::Event>* ob
 {
     object->BSTEventSink<DefaultObjectsReadyEvent::Event>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -409,12 +393,6 @@ void* ScalarDeletingDestructor(BSTEventSink<DefaultObjectsReadyEvent::Event>* ob
 namespace ns_BSTGlobalEvent_EventSource_BlurEvent_scalar_deleting_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BlurEvent;
@@ -438,11 +416,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_scalar_
     BSTSingletonSDMBase_pinstanceS_BlurEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -450,23 +424,15 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_BlurEvent_scalar_
 
 // @f4 0x1412b8c10
 class UIBlurManager;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void UIBlurManager_dtor(UIBlurManager* manager);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 UIBlurManager* UIBlurManager_scalar_deleting_dtor(UIBlurManager* manager, uint32_t deleteFlags)
 {
     UIBlurManager_dtor(manager);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, manager, false);
+        MemoryManager::Instance().Deallocate(manager, false);
     }
     return manager;
 }

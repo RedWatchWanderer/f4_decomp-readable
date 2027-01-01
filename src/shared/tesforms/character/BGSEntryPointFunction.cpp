@@ -1110,10 +1110,6 @@ public:
     static const ActorValueInfo* RemapActorValueIndex(int index);
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class BGSEntryPointFunctionData {
 public:
     BGSEntryPointFunctionData() : pParent(nullptr), ID(0) {}
@@ -2143,11 +2139,6 @@ void BGSEntryPointFunctionDataActivateChoice_dtor(BGSEntryPointFunctionDataActiv
 
 // @f4 0x140563310
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_dtor {
-// The engine memory manager with its one-time-init state.  src: reasoned name
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* manager, int32_t* state);
-
 // The vtable restored when the object is torn down.  src: reasoned name
 extern "C" char BGSEntryPointFunctionData_vftable[];
 
@@ -2166,9 +2157,7 @@ void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(BGSEntryPointFunctionDat
     void* owned = self->cVariable_pString;
     if (owned != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(owned, false);
+        MemoryManager::Instance().Deallocate(owned, false);
         self->cVariable_pString = NULL;
     }
 
@@ -2218,13 +2207,7 @@ uint32_t ApplyOnAddAnimationGraphVisitor_operator_call(ApplyOnAddAnimationGraphV
 
 // @f4 0x140563430
 namespace ns_BGSEntryPointFunctionData_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2233,12 +2216,7 @@ void* BGSEntryPointFunctionData_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2247,13 +2225,7 @@ void* BGSEntryPointFunctionData_scalar_deleting_dtor(PolymorphicObject* object, 
 
 // @f4 0x140563480
 namespace ns_BGSEntryPointFunctionDataAVAndValue_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionDataAVAndValue_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2262,12 +2234,7 @@ void* BGSEntryPointFunctionDataAVAndValue_scalar_deleting_dtor(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2276,11 +2243,6 @@ void* BGSEntryPointFunctionDataAVAndValue_scalar_deleting_dtor(PolymorphicObject
 
 // @f4 0x1405634d0
 namespace ns_BGSEntryPointFunctionDataActivateChoice_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct BGSEntryPointFunctionDataActivateChoice
 {
 	void** pVtable;
@@ -2298,9 +2260,7 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2308,13 +2268,7 @@ BGSEntryPointFunctionDataActivateChoice* BGSEntryPointFunctionDataActivateChoice
 
 // @f4 0x140563540
 namespace ns_BGSEntryPointFunctionDataBooleanGraphVariable_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSEntryPointFunctionDataBooleanGraphVariable_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSEntryPointFunctionDataBooleanGraphVariable_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2322,9 +2276,7 @@ void* BGSEntryPointFunctionDataBooleanGraphVariable_scalar_deleting_dtor(void* o
     BGSEntryPointFunctionDataBooleanGraphVariable_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2332,13 +2284,7 @@ void* BGSEntryPointFunctionDataBooleanGraphVariable_scalar_deleting_dtor(void* o
 
 // @f4 0x1405635a0
 namespace ns_BGSEntryPointFunctionDataLeveledList_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionDataLeveledList_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2347,12 +2293,7 @@ void* BGSEntryPointFunctionDataLeveledList_scalar_deleting_dtor(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2361,13 +2302,7 @@ void* BGSEntryPointFunctionDataLeveledList_scalar_deleting_dtor(PolymorphicObjec
 
 // @f4 0x1405635f0
 namespace ns_BGSEntryPointFunctionDataOneValue_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionDataOneValue_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2376,12 +2311,7 @@ void* BGSEntryPointFunctionDataOneValue_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2390,13 +2320,7 @@ void* BGSEntryPointFunctionDataOneValue_scalar_deleting_dtor(PolymorphicObject* 
 
 // @f4 0x140563640
 namespace ns_BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2405,12 +2329,7 @@ void* BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2419,10 +2338,6 @@ void* BGSEntryPointFunctionDataSpellItem_scalar_deleting_dtor(PolymorphicObject*
 
 // @f4 0x140563690
 namespace ns_BGSEntryPointFunctionDataText_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct BGSLocalizedString
 {
 	char StringData[0x8];
@@ -2443,9 +2358,7 @@ BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_scalar_deleting_dto
 	apThis->pVtable = BGSEntryPointFunctionData_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -2453,13 +2366,7 @@ BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_scalar_deleting_dto
 
 // @f4 0x140563700
 namespace ns_BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSEntryPointFunctionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2468,12 +2375,7 @@ void* BGSEntryPointFunctionDataTwoValue_scalar_deleting_dtor(PolymorphicObject* 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

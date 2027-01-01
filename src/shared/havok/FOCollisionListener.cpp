@@ -988,14 +988,10 @@ struct FOCollisionListener
     unsigned char m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char FOCollisionListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
 void* FOCollisionListener_ClearDamageImpacts(FOCollisionListener*, int);
 void* BSTArray_dtor_FOCollisionListener(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int apArg2)
 {
@@ -1005,11 +1001,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1024,11 +1016,6 @@ struct bhkNPCollisionObject
     long m_uiRefCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* address, bool aligned);
 void ActorCause_DecRefCount(void* data);
 
 struct ObjectDamageImpactData
@@ -1053,11 +1040,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

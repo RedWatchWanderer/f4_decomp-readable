@@ -448,10 +448,6 @@ void BSInstanceGroup::RemoveAll()
 // @f4 0x1428a1dc0  bsshader/BSInstanceGroup.cpp:278
 namespace ns_BSInstanceGroup_GetRenderPasses {
 class BSShaderAccumulator;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -472,9 +468,7 @@ struct BSInstanceGroupPass {
     memset(kInstanceDataArray, 0, sizeof(kInstanceDataArray));
   }
   static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct BSGeometry {
@@ -806,10 +800,6 @@ BSInstanceGroup::~BSInstanceGroup()
 }   // namespace ns_BSInstanceGroup_dtor
 
 // @f4 0x1428a23a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSInstanceGroup_dtor(void*, int);
 
 void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -817,11 +807,7 @@ void* BSInstanceGroup_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSInstanceGroup_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

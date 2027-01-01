@@ -409,11 +409,7 @@ void EXTERIOR_DATA_dtor(EXTERIOR_DATA* self)
 
 // @f4 0x1403acbd0  shared/tesforms/world/TESObjectCELL.cpp:1043
 namespace ns_TESObjectCELL_ctor {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern char BSTScatterTableKernel_deadbeef_BGSWaterCollisionManager[];
-void MemoryManager_UpdateInitState(void* mgr, unsigned int* fence) throw();
-void* MemoryManager_Allocate(void* mgr, unsigned long long size, unsigned int align, bool aligned) throw();
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 
@@ -447,9 +443,7 @@ public:
     ExtraDataList() throw();
     static void* operator new(size_t aiSize) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, aiSize, 0, false);
+        return MemoryManager::Instance().Allocate(aiSize, 0, false);
     }
     static void operator delete(void*) {}
     volatile long uiRefCount;
@@ -559,23 +553,12 @@ TESObjectCELL::TESObjectCELL() throw()
 
 // @f4 0x1403ad000  shared/tesforms/world/TESObjectCELL.cpp:1178
 namespace ns_TESObjectCELL_ClearData {
-struct MemoryManager;
-
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern bool bAllowPluginPreCalcDataWipe_uValue_str;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 
 inline void DeallocateMemory(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 struct AllocationContextScope
@@ -1647,8 +1630,6 @@ public:
 };
 
 extern BSSpinLock SetLowestLock;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // src: reasoned name for the per-thread allocation context
 struct ThreadAllocationState {
@@ -1661,7 +1642,6 @@ CellLoadExtra* ExtraProcessMiddleLow_ctor(void* storage);
 void BaseExtraList_AddExtra(BSExtraData** head, BSExtraData* entry) throw();
 void BaseExtraList_RemoveExtra_BSExtraData(BSExtraData** head, BSExtraData* entry, bool destroy) throw();
 BSExtraData* BaseExtraList_GetExtraData(BSExtraData** head, uint8_t type) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void BSReadWriteLock_LockForRead(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* lock) throw();
 void BSReadWriteLock_UnlockRead(BSReadWriteLock* lock) throw();
@@ -1719,9 +1699,7 @@ void TESObjectCELL::SetLowestProcessToMiddleLow(bool abFlag)
     if (!pExtra) {
         if (!abFlag)
             goto restoreContext;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Instance_cbuffer.Allocate(sizeof(CellLoadExtra), 0, false);
+        void* storage = MemoryManager::Instance().Allocate(sizeof(CellLoadExtra), 0, false);
         pExtra = storage ? ExtraProcessMiddleLow_ctor(storage) : nullptr;
 
         {
@@ -4378,12 +4356,8 @@ struct TESObjectCELL
     void SetNavMeshArray(NavMeshArray* apArg2);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTArray_dtor_BSTSmartPointer_NavMesh(void*);
 void NavMeshArray_ClearAllMeshes(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void TESObjectCELL::SetNavMeshArray(NavMeshArray* apNavMeshArray)
 {
@@ -4392,11 +4366,7 @@ void TESObjectCELL::SetNavMeshArray(NavMeshArray* apNavMeshArray)
         void* value = pNavMeshes;
         NavMeshArray_ClearAllMeshes(pNavMeshes);
         BSTArray_dtor_BSTSmartPointer_NavMesh(value);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         pNavMeshes = apNavMeshArray;
         return;
     }
@@ -4871,18 +4841,6 @@ struct BGSSaveLoadGame {
     unsigned char saveLoadData[0x360];
     unsigned iGlobalFlags;
 };
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-struct MemoryManager {
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
     unsigned previous;
@@ -4902,7 +4860,7 @@ extern BSMultiBound* BSMultiBound_ctor(void*);
 extern BSMultiBoundAABB* BSMultiBoundAABB_ctor(void*);
 extern NiNode* NiNode_ctor(void*, unsigned short);
 inline NiNode* NiNode::Create(unsigned short childCount) {
-    void* storage = MemoryManager::GetSingleton()->Allocate(sizeof(NiNode), 16, true);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(NiNode), 16, true);
     return storage ? NiNode_ctor(storage, childCount) : 0;
 }
 extern FixedString* BSFixedString_ctor_char(FixedString*, const char*);
@@ -4922,14 +4880,14 @@ NiNode* TESObjectCELL::Load3D() {
     if (!root) {
         cCellState = Loading;
         bCellDetached = false;
-        void* memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
         BSMultiBoundNode* cellRoot = memory ? BSMultiBoundNode_ctor(memory) : 0;
         root = cellRoot;
         root->local.m_Translate = NiPoint3_ZERO;
         root->local.m_Rotate = NiMatrix3_IDENTITY;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
         BSMultiBound* pcmBound = memory ? BSMultiBound_ctor(memory) : 0;
-        memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+        memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
         BSMultiBoundAABB* pcmbaabb = memory ? BSMultiBoundAABB_ctor(memory) : 0;
         NiPoint3 cellLoc;
         if (!(sCellFlags & 1) && exterior) {
@@ -4991,12 +4949,12 @@ NiNode* TESObjectCELL::Load3D() {
         landNode->children.NiTArray_SetSize_NiAVObject_NiTNewInterface(4);
 
         for (size_t i = 0; i < 4; ++i) {
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundNode), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundNode), 16, true);
             BSMultiBoundNode* plandnode = memory ? BSMultiBoundNode_ctor(memory) : 0;
             plandnode->cullMode = 1;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBound), 0, false);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBound), 0, false);
             BSMultiBound* pmultibound = memory ? BSMultiBound_ctor(memory) : 0;
-            memory = MemoryManager::GetSingleton()->Allocate(sizeof(BSMultiBoundAABB), 16, true);
+            memory = MemoryManager::Instance().Allocate(sizeof(BSMultiBoundAABB), 16, true);
             pmultibound->spShape = memory ? BSMultiBoundAABB_ctor(memory) : 0;
             plandnode->bound = pmultibound;
             landNode->AttachChild(plandnode, true);
@@ -6775,20 +6733,6 @@ struct AllocationContextScope {
     uint32_t saved;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState) throw();
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct CellData;
 struct ExtraList;
 
@@ -6825,7 +6769,7 @@ CellData* TESObjectCELL::TESObjectCELL_GetRegionList(bool abCreateIfNotFound) th
     }
     CellData* plist = ExtraDataList_GetRegionList(spExtraList);
     if (!plist && abCreateIfNotFound) {
-        void* memory = GetMemoryManager()->Allocate(0x20, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);
         plist = memory ? TESRegionList_ctor(memory, 0) : 0;
         ExtraDataList_SetRegionList(spExtraList, plist);
     }
@@ -12546,25 +12490,19 @@ struct ReportFile {
   }
 };
 struct ReportHeap;
-extern ReportHeap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
 extern TESObjectCELL *pLastFailedCell;
 extern unsigned NiFile_ms_iSeekSet;
 extern float RAD_TO_DEG_TESObjectCELL;
 extern void BSSystemDir_MakeDir(const char *);
 extern void BSSystemFile_DeleteFileA(const char *);
-extern void MemoryManager_UpdateInitState(ReportHeap *, unsigned *);
-extern void *MemoryManager_Allocate(ReportHeap *, size_t, unsigned, bool);
 extern ReportFile *BSFile_ctor_char(void *, const char *, unsigned, unsigned,
                                  bool);
 extern void NiMatrix3_ToEulerAnglesXYZ(const float (*)[3], float &, float &, float &);
 extern int FormatTextBuffer(char *, size_t, const char *, ...);
 
 static inline ReportFile *openReport(const char *path, unsigned mode) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  void *memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
+  void *memory = MemoryManager::Instance().Allocate(0x1b0, 0, false);
   return memory ? BSFile_ctor_char(memory, path, mode, 0x2800, false) : 0;
 }
 
@@ -15618,12 +15556,6 @@ struct NiRefObject {
 struct WorldHolder;
 extern WorldHolder* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
 
-struct MemoryManager;
-void MemoryManager_Deallocate(MemoryManager* apManager, void* apMem, bool abAligned);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct StaticsHolder {
     NiRefObject* m_pObject;
     ~StaticsHolder()
@@ -15634,9 +15566,7 @@ struct StaticsHolder {
     }
     void operator delete(void* apMem)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((MemoryManager*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((MemoryManager*)&MemoryManager_Instance_cbuffer, apMem, false);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 };
 
@@ -20817,25 +20747,17 @@ uint32_t TESObjectCELL_lambda_27a055d1_operator_call(void*, void* apRef)
 
 // @f4 0x1403cd060  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectCELL_lambda_d3d174a3_operator_call {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectCELL_lambda_d3d174a3_operator_call()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -20845,25 +20767,17 @@ BSXFlags* TESObjectCELL_lambda_d3d174a3_operator_call()
 
 // @f4 0x1403cd0c0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectCELL_lambda_d3d174a3_helper_func_cdecl {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectCELL_lambda_d3d174a3_helper_func_cdecl()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }

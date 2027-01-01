@@ -10,6 +10,7 @@
 #include "enums/BS_TASK_STATE.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BSQueuedResourceCollectionBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ca8810  bsmain/BSQueuedResourceCollection.cpp:22
 namespace ns_BSQueuedResourceCollectionBase_ctor {
@@ -620,19 +621,12 @@ bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
 
 // @f4 0x141ca8d30
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* ptr);
 void QueuedFile_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSQueuedResourceCollectionBase_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

@@ -2757,11 +2757,6 @@ void CompactingStore_NoopMoveCallback_operator_call()
 
 // @f4 0x141b19980
 namespace ns_CompactingStore_HandleType_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct HandleType {
     void* pStoreBlock;
 };
@@ -2770,10 +2765,7 @@ extern "C" HandleType* CompactingStore_HandleType_scalar_deleting_dtor(HandleTyp
 {
     self->pStoreBlock = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2782,18 +2774,11 @@ extern "C" HandleType* CompactingStore_HandleType_scalar_deleting_dtor(HandleTyp
 // @f4 0x141b199d0
 namespace ns_CompactingStore_MoveCallback_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t CompactingStore_MoveCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CompactingStore_MoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2808,18 +2793,11 @@ void* CompactingStore_MoveCallback_scalar_deleting_dtor(void** self, uint32_t fl
 // @f4 0x141b19a20
 namespace ns_CompactingStore_NoopMoveCallback_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t CompactingStore_MoveCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CompactingStore_NoopMoveCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2835,23 +2813,6 @@ void* CompactingStore_NoopMoveCallback_scalar_deleting_dtor(void** self, uint32_
 namespace ns_CompactingStore_Store_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, unsigned long freeType);
 extern "C" __declspec(dllimport) int __stdcall TlsFree(unsigned long index);
-
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
 
 class StoreBase;
 void IMemoryStoreBase_dtor(StoreBase* store) throw();
@@ -2880,7 +2841,7 @@ public:
             TlsFree(tlsIndex);
         }
 
-        void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
+        void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         void* range;
         uint64_t unk18;

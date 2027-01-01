@@ -7,6 +7,7 @@
 #include "NiObjectNET.h"
 #include "types/NiBSplineFloatInterpolator.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c371c0  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:130
 namespace ns_NiBSplineCompFloatInterpolator_CopyMembers {
@@ -183,20 +184,6 @@ void NiBSplineFloatInterpolator_dtor(void)
 }
 
 // @f4 0x141c375e0
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct Object;
 
@@ -207,7 +194,7 @@ Object* NiBSplineCompFloatInterpolator_scalar_deleting_dtor(Object* object, uint
 {
     NiBSplineInterpolator_dtor(object);
     if (flags & 1)
-        MemoryManager_Deallocate(GetMemoryManager(), object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     return object;
 }
 

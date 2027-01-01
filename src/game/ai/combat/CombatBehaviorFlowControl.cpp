@@ -724,11 +724,6 @@ void CombatBehaviorLoop::Update()
 
 // @f4 0x1410c4150  game/ai/combat/CombatBehaviorFlowControl.cpp:421
 namespace ns_CombatBehaviorParallel_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* block, int mode);
 void CombatBehaviorThread_dtor(void* item);
 void BSTArrayBase_dtor(void* allocator);
 void BSTArrayHeapAllocator_dtor(void* array);
@@ -750,9 +745,7 @@ void CombatBehaviorParallel_dtor(CombatBehaviorParallel* array)
         if (item)
         {
             CombatBehaviorThread_dtor(item);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, item, 0);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
 
@@ -821,11 +814,6 @@ void CombatBehaviorParallel_Enter(uint8_t *self)
 
 // @f4 0x1410c4330  game/ai/combat/CombatBehaviorFlowControl.cpp:447
 namespace ns_CombatBehaviorParallel_Update {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
@@ -834,9 +822,7 @@ public:
   void Ascend();
   void Abort();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
@@ -913,11 +899,6 @@ void CombatBehaviorParallel::Update() {
 
 // @f4 0x1410c4520  game/ai/combat/CombatBehaviorFlowControl.cpp:490
 namespace ns_CombatBehaviorParallel_Abort {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 class CombatBehaviorTreeNode;
 class CombatBehaviorThread {
 public:
@@ -925,9 +906,7 @@ public:
   void Ascend();
   void Abort();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
   char pad000[0x138];
   CombatBehaviorTreeNode* pCurrentNode;
@@ -1247,12 +1226,7 @@ CombatBehaviorDynamicConditionalNode* CombatBehaviorDynamicConditionalNode_ctor(
 
 // @f4 0x1410c4a30  game/ai/combat/CombatBehaviorFlowControl.cpp:607
 namespace ns_CombatBehaviorDynamicConditionalNode_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
 void CombatBehaviorThread_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalNode* apArg1)
 {
@@ -1260,11 +1234,7 @@ void CombatBehaviorDynamicConditionalNode_dtor(CombatBehaviorDynamicConditionalN
     if (arg1 != 0)
     {
         CombatBehaviorThread_dtor(arg1);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, arg1, 0);
+        MemoryManager::Instance().Deallocate(arg1, false);
     }
 }
 }   // namespace ns_CombatBehaviorDynamicConditionalNode_dtor
@@ -1478,11 +1448,8 @@ struct Type
 	unsigned __int64 u158;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) Type* CombatBehaviorController_pCurrentThread;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void AITimer_LoadGame(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CombatBehaviorThread_ctor(unsigned __int64, unsigned __int64, Type*);
 void CombatBehaviorThread_Descend_CombatBehaviorTreeNode(unsigned __int64, unsigned __int64);
 void CombatBehaviorThread_Load(unsigned __int64, unsigned __int64);
@@ -1491,11 +1458,7 @@ void CombatBehaviorDynamicConditionalNode::LoadGame(unsigned __int64 apLoadGameB
 {
 	AITimer_LoadGame(&UpdateTimer);
 	Type* pcurrentThread = CombatBehaviorController_pCurrentThread;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x198, 0, false);
 	unsigned __int64 v1 = r2;
 	if (r2)
 	{

@@ -1293,20 +1293,13 @@ void CreateNS_NiCamera_Create(void)
 // @f4 0x141bae190
 extern const void* const NiCamera_vftable[];
 void NiAVObject_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiCamera; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteNiCamera(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiCamera_vftable;
     NiAVObject_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

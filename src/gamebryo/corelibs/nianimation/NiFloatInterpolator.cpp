@@ -208,14 +208,8 @@ void NiFloatInterpolator::NiFloatInterpolator_SaveBinary(NiStream& kStream)
 
 // @f4 0x141c1de10  gamebryo/corelibs/nianimation/NiFloatInterpolator.cpp:242
 namespace ns_NiFloatInterpolator_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -707,11 +701,6 @@ RefCell42a* NiPointer_NiFloatData_operator_assign_NiFloatInterpolator(RefCell42a
 
 // @f4 0x141c1e3b0
 namespace ns_NiFloatInterpolator_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiKeyBasedInterpolator;
 
 void NiKeyBasedInterpolator_dtor(NiKeyBasedInterpolator* object);  // NiKeyBasedInterpolator's destructor
@@ -744,10 +733,7 @@ void* ScalarDeletingDestructor(NiFloatInterpolator* object, unsigned int flags)
     }
     NiKeyBasedInterpolator_dtor(reinterpret_cast<NiKeyBasedInterpolator*>(object));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

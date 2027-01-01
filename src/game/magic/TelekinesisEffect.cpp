@@ -482,11 +482,6 @@ BSContainer::ForEachResult TelekinesisEffect::RemoveSpringFunctor::operator()(co
 
 // @f4 0x140c89a20
 namespace ns_TelekinesisEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TelekinesisEffect;
 
 void ActiveEffect_dtor(TelekinesisEffect* object);  // TelekinesisEffect's destructor
@@ -497,10 +492,7 @@ void* ScalarDeletingDestructor(TelekinesisEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

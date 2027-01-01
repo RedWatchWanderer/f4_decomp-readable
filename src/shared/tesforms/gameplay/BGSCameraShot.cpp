@@ -632,10 +632,6 @@ struct CameraNodeRef {
     }
   }
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 int FormatTextBuffer(char *, size_t, const char *, ...);
 struct ShotState {
   char settings[0x44];
@@ -689,10 +685,8 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
                        apTarget->m_kName.QString()
                            ? apTarget->m_kName.QString()
                            : "NO NAME");
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       NiAVObject *node = static_cast<NiAVObject *>(
-          MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
+          MemoryManager::Instance().Allocate(0x140, 16, true));
       BGSCameraShot_rContext->follow = node ? node->NiNode_ctor(0) : 0;
       BGSCameraShot_rContext->follow.node->NiObjectNET_SetName(apTarget->m_kName);
       NiAVObject *follow = BGSCameraShot_rContext->follow.node;
@@ -707,12 +701,6 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
 
 // @f4 0x1404a3c50  shared/tesforms/gameplay/BGSCameraShot.cpp:573
 namespace ns_BGSCameraShot_SetCameraLocationRef {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
-
 class BSFixedString {
 public:
   BSFixedString(const char *apString) throw();
@@ -801,9 +789,7 @@ class NiNode : public NiAVObject {
 public:
   NiNode(unsigned int uiChildArraySize = 0) throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   char nodeData[0x140 - 0xc0];
 };
@@ -1480,10 +1466,6 @@ ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory()
 // @f4 0x1404a6020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1505,10 +1487,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1518,10 +1497,6 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 // @f4 0x1404a6090
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1543,10 +1518,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1556,24 +1528,15 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 // @f4 0x1404a6100
 namespace ns_BGSCameraShot_scalar_deleting_dtor {
 class BGSCameraShot;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSCameraShot_dtor(BGSCameraShot* shot);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned int flags)
 {
     BGSCameraShot_dtor(shot);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shot, false);
+        MemoryManager::Instance().Deallocate(shot, false);
     }
     return shot;
 }
@@ -1581,14 +1544,9 @@ BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned 
 
 // @f4 0x1404a6160  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_Create {
-class MemoryManager;
 class BGSCameraShot;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSCameraShot* BGSCameraShot_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1605,12 +1563,9 @@ public:
 BGSCameraShot* ConcreteFormFactory<BGSCameraShot, static_cast<ENUM_FORM_ID>(99)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSCameraShot_ctor(storage);
     }

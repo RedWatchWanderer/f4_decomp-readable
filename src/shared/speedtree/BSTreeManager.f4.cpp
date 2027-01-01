@@ -22,6 +22,7 @@
 #include "types/NiVisibleArray.h"
 #include "types/BSCullingProcess.h"
 #include "types/BSMultiBoundShape.h"
+#include "MemoryManager.h"
 
 // @f4 0x140694f80  shared/speedtree/BSTreeManager.cpp:114
 namespace ns_BSTreeManager_dtor {
@@ -144,30 +145,6 @@ void BSTreeManager::AddTree(BSLeafAnimNode* apTreeNode)
 
 // @f4 0x1406957c0  shared/speedtree/BSTreeManager.cpp:552
 namespace ns_BSTreeManager_RemoveTree {
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (class name)
 
 // src: PC_PDB_2019 (class name)
@@ -186,7 +163,7 @@ extern NiRTTI BSTreeNode_ms_RTTI;
 class BaseTreeData
 {
 public:
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // src: PC_PDB_2019 0x140347bf0
     ~BaseTreeData();

@@ -34,6 +34,7 @@
 #include "Actor.h"
 #include "shared/Shape.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1408c4480  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatMathUtilities_lambda_3917b636_operator_call {
@@ -1615,51 +1616,27 @@ void Load(BGSLoadGameBuffer* apLoadGameBuffer, ShapeCollection& arShapeCollectio
 
 // @f4 0x1408ca350  game/ai/combat/CombatMathUtilities.cpp:2206
 namespace ns_CombatMathUtilities_Shutdown {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t uiShapeTypeCounter;
 namespace CombatMathUtilities { class ShapeData; }
 extern CombatMathUtilities::ShapeData* CombatMathUtilities_pShapeDataArray;
 extern void* CombatMathUtilities_pCheckIntersectionFunctionArray;
 extern void* CombatMathUtilities_pCalculateDistanceFunctionArray;
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 
 void CombatMathUtilities_Shutdown()
 {
     for (uint32_t i = 0; i < uiShapeTypeCounter; ++i)
     {
         void* value = ((void**)CombatMathUtilities_pCheckIntersectionFunctionArray)[i];
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         void* value2 = ((void**)CombatMathUtilities_pCalculateDistanceFunctionArray)[i];
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+        MemoryManager::Instance().Deallocate(value2, false);
     }
     void* oldCheckIntersectionFunctionArray = CombatMathUtilities_pCheckIntersectionFunctionArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCheckIntersectionFunctionArray, 0);
+    MemoryManager::Instance().Deallocate(oldCheckIntersectionFunctionArray, false);
     void* oldCalculateDistanceFunctionArray = CombatMathUtilities_pCalculateDistanceFunctionArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldCalculateDistanceFunctionArray, 0);
+    MemoryManager::Instance().Deallocate(oldCalculateDistanceFunctionArray, false);
     void* oldShapeDataArray = CombatMathUtilities_pShapeDataArray;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldShapeDataArray, 0);
+    MemoryManager::Instance().Deallocate(oldShapeDataArray, false);
 }
 }   // namespace ns_CombatMathUtilities_Shutdown
 

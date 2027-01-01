@@ -172,25 +172,6 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
 
 // @f4 0x14251b9a0  bspathfinding/BSPathingLOSGridMap.cpp:585
 namespace ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap {
-class MemoryManager {
-public:
-    void* Allocate(uint64_t aSize, uint32_t aAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
@@ -244,7 +225,7 @@ public:
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid(BSNavmeshInfo* apInfo);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
+    __forceinline void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount>& aspLOSMap);
 
     char pad[0x28];
@@ -592,10 +573,6 @@ private:
     T* pPtr;
 };
 
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 0x14251c1c0 and shared array bases
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
@@ -668,10 +645,7 @@ void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
     uint32_t i = 0;
     if (igridCellCount) {
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager& manager = MemoryManager_Instance_cbuffer;
-            void* memory = manager.Allocate(sizeof(BSPathingLOSGridCell), 0, false);
+            void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingLOSGridCell), 0, false);
             LOSGridCells.Add(new (memory) BSPathingLOSGridCell(
                 aspNavMesh->QNavmeshInfo(), i));
         } while (++i < igridCellCount);

@@ -4,25 +4,13 @@
 #include <new>
 #include "shared/TESChildCell.h"
 #include "shared/TESDataHandler.h"
+#include "MemoryManager.h"
 
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-  void Deallocate(void *, bool);
-  void UpdateInitState(unsigned *);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer;
-}
 inline void *operator new[](size_t size) {
-  return GetMemoryManager().Allocate(size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 inline void operator delete[](void *p) {
-  GetMemoryManager().Deallocate(p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 
 extern const void *BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[]; // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> vtable
@@ -108,7 +96,7 @@ public:
   void BSCompressedNavmeshBounds_dtor();
   ~BSCompressedNavmeshBounds() { BSCompressedNavmeshBounds_dtor(); }
   static void operator delete(void *p) {
-    GetMemoryManager().Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 

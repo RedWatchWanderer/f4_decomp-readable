@@ -27,12 +27,7 @@
 
 // @f4 0x140050470  shared/formcomponents/BGSMod_Template.cpp:468
 namespace ns_BGSMod_Template_Item_Data_ClearName {
-struct MemoryManager;
 struct InstanceResourceOwner;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 template <class T>
 T& ResourceField(InstanceResourceOwner* object, size_t offset)
 {
@@ -44,9 +39,7 @@ void ReleasePrimaryInstanceResource(InstanceResourceOwner* object)
 {
     void* resource = ResourceField<void*>(object, 0x18);
     ResourceField<uint8_t>(object, 0x28) = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+    MemoryManager::Instance().Deallocate(resource, false);
     ResourceField<void*>(object, 0x18) = 0;
 }
 }   // namespace ns_BGSMod_Template_Item_Data_ClearName
@@ -219,19 +212,11 @@ struct Data
 	unsigned char cKeywords;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void Item::SetName(Data* arData)
 {
 	unsigned __int64 u282 = pNameKeywordA;
 	cKeywords = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u282, false);
+	MemoryManager::Instance().Deallocate((void*)u282, false);
 	pNameKeywordA = 0;
 	unsigned char u283 = arData->cKeywords;
 	if (u283)
@@ -247,12 +232,7 @@ void Item::SetName(Data* arData)
 
 // @f4 0x1400509e0  shared/formcomponents/BGSMod_Template.cpp:438
 namespace ns_BGSMod_Template_Item_ClearName {
-struct MemoryManager;
 struct InstanceResourceOwner;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 template <class T>
 T& ResourceField(InstanceResourceOwner* object, size_t offset)
 {
@@ -264,9 +244,7 @@ void ReleaseSecondaryInstanceResource(InstanceResourceOwner* object)
 {
     void* resource = ResourceField<void*>(object, 0x28);
     ResourceField<uint8_t>(object, 0x34) = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+    MemoryManager::Instance().Deallocate(resource, false);
     ResourceField<void*>(object, 0x28) = 0;
 }
 }   // namespace ns_BGSMod_Template_Item_ClearName
@@ -784,10 +762,6 @@ extern "C"
     void BGSMod_Container_LoadMods(void* pContainer, BSStreamer::ScrapStreamer* pStream);
     void BSStreamer_ScrapAllocator_Allocate(BSStreamer::ScrapStreamer* pStream);
     void BSStreamer_ScrapAllocator_Free(BSStreamer::ScrapStreamer* pStream);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void MemoryManager_Deallocate(char* cbuffer, void* pBlock, bool abUnk);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 }
 
 void BGSMod::Template::Item::Load(TESFile* apFile)
@@ -828,9 +802,7 @@ void BGSMod::Template::Item::Load(TESFile* apFile)
 
     BGSKeyword** pOldKeywords = pNameKeywordA;
     cKeywords = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pOldKeywords, false);
+    MemoryManager::Instance().Deallocate(pOldKeywords, false);
     pNameKeywordA = 0;
 
     if (data.cKeywords)
@@ -1055,10 +1027,6 @@ void BGSMod::Template::Items::InitComponent(TESForm* apOwner)
 
 // @f4 0x140051600  shared/formcomponents/BGSMod_Template.cpp:75
 namespace ns_BGSMod_Template_Items_Add {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class BSFixedString;
 void BGSLocalizedString_ctor(BSFixedString*) throw();
 
@@ -1109,9 +1077,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) throw() {}
     virtual void v1();
@@ -1853,10 +1819,6 @@ template BSTArray<BGSMod::Template::Item*, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x140052570  shared/formcomponents/BGSMod_Template.h:151
 namespace ns_BGSMod_Template_Item_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 extern const void* BGSMod_Template_Item_vftable[];   // BGSMod::Template::Item vtable
 extern const void* BaseFormComponent_vftable[];   // BaseFormComponent vtable
 
@@ -1888,9 +1850,7 @@ void Item::BGSMod_Template_Item_dtor()
     vtable = BGSMod_Template_Item_vftable;
     void* memory = pNameKeywordA;
     cKeywords = false;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
     pNameKeywordA = 0;
     BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(&entries);
     BSFixedStringCS_dtor(&strFullName);
@@ -1926,20 +1886,13 @@ void DestroyFullNameStorage(TESFullName* object)
 
 // @f4 0x140052690
 namespace ns_BGSMod_Template_Item_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSMod_Template_Item_dtor(void* object);
 
 void* BGSMod_Template_Item_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BGSMod_Template_Item_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1953,9 +1906,6 @@ namespace ns_BGSMod_Template_Items_scalar_deleting_dtor {
 extern const unsigned char BGSMod_Template_Items_vftable[];
 // BaseFormComponent vftable  // src: RTTI
 extern const unsigned char BaseFormComponent_vftable[];
-// MemoryManager::Instance cbuffer and init fence  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // BGSMod::Template::Items::ClearDataComponent  // src: PDB 1.10.155
 extern void BGSMod_Template_Items_ClearDataComponent(void* self);
@@ -1965,10 +1915,6 @@ extern void BSTArrayHeapAllocator_Deallocate(void* self);
 extern void BSTArrayBase_dtor(void* self);
 // BSTArrayHeapAllocator::~BSTArrayHeapAllocator  // src: PDB 1.10.155
 extern void BSTArrayHeapAllocator_dtor(void* self);
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(unsigned char* buffer, void* block, bool release);
 
 // Heap block and element count of BGSMod::Template::Items::ItemA.  // src: PDB 1.10.155
 struct BSTArray_BGSMod_Template_Item_ptr {
@@ -1996,10 +1942,7 @@ Items* BGSMod_Template_Items_scalar_deleting_dtor(Items* self, int flags)
     BSTArrayHeapAllocator_dtor(&self->ItemA);
     self->vftable = BaseFormComponent_vftable;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2009,10 +1952,6 @@ Items* BGSMod_Template_Items_scalar_deleting_dtor(Items* self, int flags)
 extern "C" {
     void BSFixedStringCS_dtor(void* p);
     extern void* BaseFormComponent_vftable;
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct Obj { void* vtbl; };
@@ -2022,9 +1961,7 @@ Obj* TESFullName_scalar_deleting_dtor(Obj* self, uint32_t b)
     BSFixedStringCS_dtor((char*)self + 8);
     self->vtbl = &BaseFormComponent_vftable;
     if (b & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

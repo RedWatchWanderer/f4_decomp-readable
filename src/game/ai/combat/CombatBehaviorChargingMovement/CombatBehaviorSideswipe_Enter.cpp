@@ -19,6 +19,7 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/BSFastNavmeshTriLocation.h"
+#include "MemoryManager.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -224,31 +225,6 @@ public:
     std::aligned_storage<0xa0, 8>::type ActorData;           // +0x030
     NiPoint3 Location;                                       // +0x0d0
 };
-
-// src: PC_PDB_2019 MemoryManager  (bsmain/memorymanager.h)
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    __forceinline static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apuiInitState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-__forceinline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Instance_cbuffer;
-}
-
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -883,13 +859,13 @@ void CombatBehaviorSideswipe::Enter()
     const float fchargeDistance = CombatAIFormulas_CalcChargeDistance(spattacker.pObject, sptarget.pObject) + foptimalRange;
 
     void* const pSearchStorage =
-        MemoryManager::GetSingleton().Allocate(sizeof(CombatTargetLocationSearch), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(CombatTargetLocationSearch), 0, false);
     spTargetLocationSearch = pSearchStorage != 0
         ? new (pSearchStorage) CombatTargetLocationSearch(spattacker.pObject, sptarget.pObject, foptimalRange)
         : 0;
 
     void* const pResultStorage =
-        MemoryManager::GetSingleton().Allocate(sizeof(CombatTargetLocationSearchResult), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(CombatTargetLocationSearchResult), 0, false);
     spTargetLocationSearchResult = pResultStorage != 0
         ? new (pResultStorage) CombatTargetLocationSearchResult(spTargetLocationSearch.m_pObject)
         : 0;
@@ -904,7 +880,7 @@ void CombatBehaviorSideswipe::Enter()
     }
 
     void* const pSearchDataStorage =
-        MemoryManager::GetSingleton().Allocate(sizeof(CombatChargingSearchData), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(CombatChargingSearchData), 0, false);
     spSearchData = pSearchDataStorage != 0
         ? new (pSearchDataStorage) CombatChargingSearchData(
               fchargeDistance, foptimalRange, uiConsecutiveSideswipePathFailures > uiCombatChargingRepathThresholdGoDirect_uValue_str,
@@ -931,7 +907,7 @@ void CombatBehaviorSideswipe::Enter()
     spPath->Start();
 
     void* const pAimStorage =
-        MemoryManager::GetSingleton().Allocate(sizeof(CombatDisableAimController), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(CombatDisableAimController), 0, false);
     spAimController = pAimStorage != 0
         ? new (pAimStorage) CombatDisableAimController(
               CombatBehaviorAccessors::GetActorContext(), 6, CommandOptions())

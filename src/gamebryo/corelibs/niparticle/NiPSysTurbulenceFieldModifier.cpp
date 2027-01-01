@@ -29,13 +29,9 @@ namespace ns_NiPSysTurbulenceFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysFieldModifier_ctor(void* self) throw();
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysTurbulenceFieldModifier_vftable;  // NiPSysTurbulenceFieldModifier vtable
 
 
@@ -59,9 +55,7 @@ struct NiPSysTurbulenceFieldModifier
 NiObject* NiPSysTurbulenceFieldModifier_CreateClone(NiPSysTurbulenceFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysTurbulenceFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysTurbulenceFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysTurbulenceFieldModifier), 0, false);
 	NiPSysTurbulenceFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -179,10 +173,6 @@ void NiPSysTurbulenceFieldModifier::SaveBinary(NiStream& kStream)
 namespace ns_NiPSysTurbulenceFieldModifier_CreateObject {
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 extern const void* NiPSysTurbulenceFieldModifier_vftable[];
 
 // Particle-system turbulence field modifier (RTTI NiPSysTurbulenceFieldModifier).
@@ -211,9 +201,7 @@ NiPSysTurbulenceFieldModifier* NiPSysTurbulenceFieldModifier_CreateObject()
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x3e;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x60, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x60, 0, false);
     NiPSysTurbulenceFieldModifier* object = static_cast<NiPSysTurbulenceFieldModifier*>(memory);
     if (object)
     {
@@ -641,10 +629,6 @@ void CreateNS_NiPSysTurbulenceFieldModifier_Create(void)
 }
 
 // @f4 0x141c7ba50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -652,11 +636,7 @@ void* NiPSysTurbulenceFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

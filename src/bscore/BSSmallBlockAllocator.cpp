@@ -1397,11 +1397,6 @@ void BSSmallBlockAllocator_Pool_dtor(Pool* apArg1)
 
 // @f4 0x141b1ce80
 namespace ns_BSSmallBlockAllocator_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSSmallBlockAllocator;
 
 void BSSmallBlockAllocator_dtor(BSSmallBlockAllocator* object);  // BSSmallBlockAllocator's destructor
@@ -1412,10 +1407,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocator* object, unsigned int flags
 {
     BSSmallBlockAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1423,11 +1415,6 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocator* object, unsigned int flags
 
 // @f4 0x141b1cee0
 namespace ns_BSSmallBlockAllocatorUtil_UserPoolBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVUserPoolBase@BSSmallBlockAllocatorUtil@@)
 namespace BSSmallBlockAllocatorUtil {
     class UserPoolBase {
@@ -1442,10 +1429,7 @@ void* ScalarDeletingDestructor(BSSmallBlockAllocatorUtil::UserPoolBase* object, 
 {
     object->BSSmallBlockAllocatorUtil::UserPoolBase::~UserPoolBase();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

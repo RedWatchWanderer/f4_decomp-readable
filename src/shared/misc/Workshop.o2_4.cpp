@@ -3334,16 +3334,9 @@ public:
     static void* GlobalAllocate(size_t auiSize);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3588,14 +3581,6 @@ enum CHUNK_ID
     CHUNK_ID_XWPN = 0x4e505758
 };
 
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-    void* MemoryManager_Allocate(char* apBuffer, unsigned long long auiSize, unsigned int auiAlignment, bool abUnknown);
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
 template <class T, class Allocator>
 class BSTArray
 {
@@ -3707,10 +3692,8 @@ void Workshop::ExtraData::Load(TESFile* apFile)
         break;
     case CHUNK_ID_XWPG:
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             PowerUtils::PowerGrid* pGrid = static_cast<PowerUtils::PowerGrid*>(
-                MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(PowerUtils::PowerGrid), 0, false));
+                MemoryManager::Instance().Allocate(sizeof(PowerUtils::PowerGrid), 0, false));
             if (pGrid)
                 pGrid = PowerUtils_PowerGrid_ctor(pGrid);
             pCurrentPowerGrid = pGrid;
@@ -4688,10 +4671,6 @@ void ClearHighlightedItem()
 
 // @f4 0x1401fc6f0  shared/misc/Workshop.cpp:607
 namespace ns_SetHightlightedItem {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-
 struct VatsEffectTarget
 {
     volatile long uiRefCount;
@@ -4703,12 +4682,9 @@ struct BSTSmartPointer_VatsEffectTarget
 };
 
 void VatsEffectControl_Enable(bool a, bool b);
-void MemoryManager_UpdateInitState(void* pool, int* state);
-void* MemoryManager_Allocate(void* pool, size_t size, uint32_t flags, bool aligned);
 VatsEffectTarget* VatsEffectTarget_ctor(VatsEffectTarget* target, NiAVObject* object);
 void VatsEffectControl_AddTarget(const BSTSmartPointer_VatsEffectTarget& target);
 void VatsEffectTarget_dtor(VatsEffectTarget* target);
-void MemoryManager_Deallocate(void* pool, void* block, bool aligned);
 
 namespace {
 
@@ -4717,11 +4693,8 @@ void SetHightlightedItem(NiAVObject* apObject)
 {
     VatsEffectControl_Enable(false, true);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     VatsEffectTarget* sptarget = static_cast<VatsEffectTarget*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xA8u, 0, false));
+        MemoryManager::Instance().Allocate(0xA8u, 0, false));
 
     if (sptarget)
         sptarget = VatsEffectTarget_ctor(sptarget, apObject);
@@ -4739,10 +4712,7 @@ void SetHightlightedItem(NiAVObject* apObject)
         if (_InterlockedDecrement(&sptarget->uiRefCount) == 0) {
             VatsEffectTarget_dtor(sptarget);
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, sptarget, false);
+            MemoryManager::Instance().Deallocate(sptarget, false);
         }
     }
 }
@@ -4890,12 +4860,6 @@ struct WorkshopReference;
 struct ConnectionPoint;
 struct bhkWorld;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 void BSFixedString_dtor(FixedString* string);
 
 struct Parent
@@ -4919,9 +4883,7 @@ struct SnappedReferencePointStatus
         {
             BSFixedString_dtor(&previous->Name);
             BSFixedString_dtor(&previous->ParentName);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
 };
@@ -5831,9 +5793,6 @@ uint64_t Workshop_lambda_0befc65d_operator_call(uint64_t self)
 
 // @f4 0x1402013c0  shared/misc/Workshop.cpp:3688
 namespace ns_PowerUtils_EnableSparks {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList*) throw();
 class ExtraDataList {
@@ -5842,9 +5801,7 @@ public:
     void release() {
         if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -6925,25 +6882,7 @@ struct GridAdjacencyMapNode {
 };
 }
 
-extern char MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 uiinitFence
 extern const GridConnectionCallbackVTable std_Func_impl_vftable_lambda_0fbe6c20;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence);
-};
 
 struct GridAdjacencyVisitor {
     void* arOutArray;
@@ -6955,7 +6894,7 @@ struct GridAdjacencyVisitor {
 BSContainer::ForEachResult GridAdjacencyVisitor::Workshop_lambda_a3113fde_operator_call(PowerUtils::GridAdjacencyMapNode& arNode) const
 {
     GridConnectionCapture capture(arNode, arOutArray);
-    void* memory = MemoryManager::GetSingleton().Allocate(32, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(32, 0, false);
     if (!memory)
         std::_Xbad_alloc();
 
@@ -7012,12 +6951,8 @@ bool FormVisitor::Workshop_lambda_a291ff69_operator_call(const layout::PowerUtil
 
 // @f4 0x140203280  shared/misc/Workshop.cpp:3662
 namespace ns_Workshop_lambda_191f9eff_operator_call {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char std_Func_impl_vftable_lambda_929d9fe2[];
 
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void BSTScatterTableBase_ForEachImpl_lambda_0befc65d(void*, void*);
 
 namespace std {
@@ -7081,10 +7016,7 @@ ForEachResult CheckConsistencyLambda::Workshop_lambda_191f9eff_operator_call(Gri
     capture.state = (uint8_t*)this + 8;
     capture.arNode = &arNode;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    FuncImpl* impl = (FuncImpl*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
     if ((&impl)[0] == nullptr)
         std::_Xbad_alloc();
 
@@ -9910,8 +9842,6 @@ extern float Workshop_PlacementItemTranslLS_y;
 extern float Workshop_PlacementItemTranslLS_z;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_z;
-extern char MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 bool PlayerCamera_QCameraEquals(void* manager, bool enable);
 void PlayerCamera_Force1stPerson(void* manager);
@@ -9921,8 +9851,6 @@ void BSInputEnableManager_AllocateNewLayer(void* manager, void** layer, const ch
 void BSInputEnableManager_EnableUserEvent(void* manager, uint32_t layerIndex, uint32_t flags, bool enable, int32_t context);
 void Workshop_BuildWorkShopMenuNodeTree();
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(const BSPointerHandle_TESObjectREFR& handle, NiPointer<TESObjectREFR>& reference);
-void MemoryManager_UpdateInitState(void* memoryManager, int32_t* initState);
-void* MemoryManager_Allocate(void* memoryManager, size_t size, uint32_t alignment, bool aligned);
 BSExtraData* Workshop_ExtraData_ctor(void* memory);
 void ExtraDataList_ForEachLinkedRefChild_lambda_7de2ebf9(ExtraDataList* list, SetFlagFunctor& functor, void* data);
 
@@ -9989,9 +9917,7 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
         hasWorkshopExtra = BaseExtraList_HasExtra(&list->ExtraData, kExtraType_Workshop);
     }
     if (!hasWorkshopExtra) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
         BSExtraData* extra = memory ? Workshop_ExtraData_ctor(memory) : 0;
         ExtraDataList* list = spworkshop->extraList;
         BSAutoWriteLock locker(&list->ExtraRWLock);
@@ -10871,23 +10797,15 @@ struct BSPointerHandle_TESObjectREFR
     int iBits; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t Workshop_hSharedWorkshopContainer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESForm_SetTemporary(Object*);
 void Workshop_RefillSharedWorkshopContainer(int);
 Object* TESObjectREFR_ctor(void*);
 BSPointerHandle_TESObjectREFR* TESObjectREFR_GetHandle(Object*, void*);
-void* MemoryManager_Allocate(void*, int32_t, int, bool);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void TESObjectREFR::Workshop_CreateSharedWorkshopContainer()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x110, 0x10, 1);
+    void* memory = MemoryManager::Instance().Allocate(0x110, 0x10, true);
     Object* pcontainer;
     if (memory)
     {
@@ -14511,18 +14429,11 @@ void ReadReference(layout::BSFile* arFile, uint64_t arFormID, uint64_t arBaseObj
 
 // @f4 0x14021ba50  shared/misc/Workshop.cpp:17602
 namespace ns_Workshop_lambda_189f0dc7_operator_call {
-struct MemoryManager;
 struct GridNode;
 struct ForEachFunctionImpl;
 struct ForEachFunctionTable;
 extern const ForEachFunctionTable std_Func_impl_vftable_lambda_c29ad068;
 extern void (*imp_Xbad_alloc_std_YAXXZ)(void);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct ForEachFunctionTable
 {
@@ -14570,11 +14481,7 @@ struct GridNode
 
 inline void* AllocateImpl(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 // src: PC_PDB_2019 0x14021ba50

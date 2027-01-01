@@ -3683,27 +3683,6 @@ namespace ns_ExamineMenu_lambda_f844683a_operator_call {
 // tagged with the default object keyword at 0xb18), gives the player that loose mod unless the item already
 // carries the same mod at the same rank.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class TESBoundObject;
 class TESObjectMISC;
 
@@ -3747,8 +3726,8 @@ public:
     ExtraDataList();
     ~ExtraDataList();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void SetModRank(unsigned int auiRank);
 
@@ -9503,26 +9482,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x140b2bdd0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_97e1174e {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -13270,11 +13230,6 @@ int ExamineMenu_ComponentBuilderFunctor_operator_call(Handler* self, TESForm* ap
 
 // @f4 0x140b2ff00
 namespace ns_BSTEventSink_scalar_deleting_dtor_ShowingFeaturedItemVaultBoyEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingFeaturedItemVaultBoyEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -13294,10 +13249,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13305,11 +13257,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingFeatured
 
 // @f4 0x140b2ff50
 namespace ns_BSTValueEventSource_scalar_deleting_dtor_ShowingFeaturedItemVaultBoyEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShowingFeaturedItemVaultBoyEvent;
 
 template <class T> class BSTValueEventSource;
@@ -13322,10 +13269,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingFeaturedItemVaultBoyEv
 {
     BSTValueEventSource_ShowingFeaturedItemVaultBoyEvent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13338,16 +13282,10 @@ struct OwnedObject;
 // The event sink's virtual table.
 extern const void* const Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct ArrVisitor
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVisitor* sink, uint32_t flags)
 {
@@ -13355,9 +13293,7 @@ void* Scaleform_GFx_Value_ObjectInterface_ArrVisitor_scalar_deleting_dtor(ArrVis
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)sink, 0);
+        MemoryManager::Instance().Deallocate((OwnedObject*)sink, false);
     }
     return sink;
 }
@@ -13373,10 +13309,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -13389,11 +13322,6 @@ void* CheckItemSelectListFunc_scalar_deleting_dtor(void** self, uint32_t flags) 
 
 // @f4 0x140b30050
 namespace ns_ComponentCountVerifyFunc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ComponentCountVerifyFunc;
 
 void ComponentCountVerifyFunc_dtor(ComponentCountVerifyFunc* object);  // ComponentCountVerifyFunc's destructor
@@ -13404,10 +13332,7 @@ void* ScalarDeletingDestructor(ComponentCountVerifyFunc* object, unsigned int fl
 {
     ComponentCountVerifyFunc_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13436,11 +13361,6 @@ void *ObjectStub::ExamineMenu_scalar_deleting_dtor(unsigned int flag)
 
 // @f4 0x140b300f0
 namespace ns_ExitCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13462,10 +13382,7 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 {
     object->ExitCallback::~ExitCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13473,22 +13390,14 @@ void* ScalarDeletingDestructor(ExitCallback* object, unsigned int flags)
 
 // @f4 0x140b30140
 namespace ns_ExamineMenu_FXExamineMenu_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ExamineMenu_FXExamineMenu_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ExamineMenu_FXExamineMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -13496,9 +13405,9 @@ void* ExamineMenu_FXExamineMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b301a0
 namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct BSGFxShaderFXTarget{void* field0;void* pObjectInterface;void* field10;void* mValue;void* DataAux;void* pFunctionsA_pBuffer;void* field30;void* field38;void* pParentDisplayObject;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* field80;void* field88;void* ShaderFXObjectsA_pBuffer;void* field98;void* fielda0;void* fielda8;void BSGFxShaderFXTarget_dtor();};struct FXExamineSubMenu:BSGFxShaderFXTarget{BSGFxShaderFXTarget Bracket_mc;FXExamineSubMenu* ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned);};
-FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+FXExamineSubMenu* FXExamineSubMenu::ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor(unsigned flags){Bracket_mc.BSGFxShaderFXTarget_dtor();BSGFxShaderFXTarget::BSGFxShaderFXTarget_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_ExamineMenu_FXExamineMenu_FXExamineSubMenu_scalar_deleting_dtor
 
 // @f4 0x140b30210
@@ -13535,25 +13444,7 @@ public:
 }
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const void* const Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* object, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 struct FindFormFunc
 {
@@ -13570,7 +13461,7 @@ void* FindFormFunc::Destroy(unsigned int flags)
     visitorVtable = Scaleform_GFx_Value_ObjectInterface_ArrVisitor_vftable;
 
     if ((flags & 1) != 0)
-        MemoryManager::GetInstance()->Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
 
     return this;
 }
@@ -13578,11 +13469,6 @@ void* FindFormFunc::Destroy(unsigned int flags)
 
 // @f4 0x140b302a0
 namespace ns_InspectModeRepeatHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -13601,10 +13487,7 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 {
     object->InspectModeRepeatHandler::~InspectModeRepeatHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13612,11 +13495,6 @@ void* ScalarDeletingDestructor(InspectModeRepeatHandler* object, unsigned int fl
 
 // @f4 0x140b302f0
 namespace ns_ModConfirmCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13638,10 +13516,7 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 {
     object->ModConfirmCallback::~ModConfirmCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13649,11 +13524,6 @@ void* ScalarDeletingDestructor(ModConfirmCallback* object, unsigned int flags)
 
 // @f4 0x140b30340
 namespace ns_RemoveUsedCountFunc_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class RemoveUsedCountFunc;
 
 void RemoveUsedCountFunc_dtor(RemoveUsedCountFunc* object);  // RemoveUsedCountFunc's destructor
@@ -13664,10 +13534,7 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 {
     RemoveUsedCountFunc_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -13675,11 +13542,6 @@ void* ScalarDeletingDestructor(RemoveUsedCountFunc* object, unsigned int flags)
 
 // @f4 0x140b303a0
 namespace ns_ScrapItemCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -13701,10 +13563,7 @@ void* ScalarDeletingDestructor(ScrapItemCallback* object, unsigned int flags)
 {
     object->ScrapItemCallback::~ScrapItemCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -34,6 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -2245,10 +2246,6 @@ int PackageLocation_lambda_5be484ed_operator_call(TypeMatcher* matcher, Form** a
 // @f4 0x140728e10
 namespace ns_PackageLocation_scalar_deleting_dtor {
 extern "C" void* IAIWorldLocationHandle_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 struct IAIWorldLocationHandle {
     void* vtable;
@@ -2266,10 +2263,7 @@ extern "C" IAIWorldLocationHandle* PackageLocation_scalar_deleting_dtor(IAIWorld
     self->unk18 = 0;
     self->vtable = &IAIWorldLocationHandle_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

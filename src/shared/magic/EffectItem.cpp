@@ -832,14 +832,10 @@ struct MessageFormatContext
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 const char* BGSLocalizedString_QString(LocalizedString** description);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(GameString* result, const char* text, size_t length);
 void ReplaceTagsWithText_EffectItemReplaceTagsFunc(GameString* result, MessageFormatContext* context);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct AllocationContextScope
 {
@@ -868,11 +864,7 @@ void EffectItem_GetDescription(Message* message, GameString* arBuffer, const For
     ReplaceTagsWithText_EffectItemReplaceTagsFunc(arBuffer, &func);
     if (void* scratch = func.scratch)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, scratch, false);
+        MemoryManager::Instance().Deallocate(scratch, false);
     }
     scope.Leave();
 }
@@ -1130,25 +1122,6 @@ namespace ns_ReplaceTagsWithText_EffectItemReplaceTagsFunc {
 //      EffectItemReplaceTagsFunc and its operator(), the parameter names)
 
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
-
-
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
 {
@@ -1302,20 +1275,12 @@ struct BSStringT_char_1
     void* pString;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* resource, void* context);
-
 void BSStringT_char_1_DynamicMemoryManagementPol_dtor(BSStringT_char_1* object)
 {
     void* resource = object->pString;
     if (resource != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, resource, NULL);
+        MemoryManager::Instance().Deallocate(resource, false);
         object->pString = NULL;
     }
 }
@@ -1323,14 +1288,6 @@ void BSStringT_char_1_DynamicMemoryManagementPol_dtor(BSStringT_char_1* object)
 
 // @f4 0x14006dee0
 namespace ns_EffectItemReplaceTagsFunc_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Pointer to a block on the game heap.
 struct EffectItemReplaceTagsFunc
 {
@@ -1345,9 +1302,7 @@ void EffectItemReplaceTagsFunc::EffectItemReplaceTagsFunc_dtor()
     void* memory = cBuffer_pString;
     if (memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         cBuffer_pString = 0;
     }
 }

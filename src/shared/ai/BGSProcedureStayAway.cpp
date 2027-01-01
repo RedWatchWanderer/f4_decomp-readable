@@ -37,6 +37,7 @@
 #include "types/TESPackage.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -1608,11 +1609,6 @@ void Array::BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_dtor()
 // @f4 0x140029410
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureStayAway {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1626,10 +1622,7 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSt
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1639,11 +1632,6 @@ IBSTCreator<IProcedure>* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureSt
 // @f4 0x140029460
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureStayAway {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1657,10 +1645,7 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSt
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1670,11 +1655,6 @@ IBSTCreator<IProcedure>* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureSt
 // @f4 0x1400294b0
 #pragma push_macro("IPackageDataTypeCheck_DESTRUCTOR_DECLARED")
 namespace ns_BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IPackageDataTypeCheck_DESTRUCTOR_DECLARED
 #define IPackageDataTypeCheck_DESTRUCTOR_DECLARED
 class IPackageDataTypeCheck {
@@ -1687,10 +1667,7 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget(IP
 {
     object->IPackageDataTypeCheck::~IPackageDataTypeCheck();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1699,20 +1676,13 @@ IPackageDataTypeCheck* BGSPackageDataTypeCheck_scalar_deleting_dtor_IAITarget(IP
 
 // @f4 0x140029500
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSProcedureBase_dtor(void* object);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes(void* object, unsigned int flags)
 {
     BGSProcedureBase_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1721,11 +1691,6 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureStayAwayParamTypes(void* 
 // @f4 0x140029560
 #pragma push_macro("IProcedureTreeExecState_DESTRUCTOR_DECLARED")
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayExecState {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IProcedureTreeExecState_DESTRUCTOR_DECLARED
 #define IProcedureTreeExecState_DESTRUCTOR_DECLARED
 class IProcedureTreeExecState {
@@ -1738,10 +1703,7 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayE
 {
     object->IProcedureTreeExecState::~IProcedureTreeExecState();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1751,11 +1713,6 @@ IProcedureTreeExecState* BGSTypedItem_scalar_deleting_dtor_BGSProcedureStayAwayE
 // @f4 0x1400295b0
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1769,10 +1726,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scala
 {
     object->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1781,13 +1735,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureStayAway_IProcedure_scala
 
 // @f4 0x140029600
 namespace ns_BGSProcedureStayAway_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1804,9 +1751,7 @@ void* BGSProcedureStayAway::BGSProcedureStayAway_scalar_deleting_dtor(unsigned i
 {
 	this->BGSProcedureStayAway::~BGSProcedureStayAway();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1819,20 +1764,13 @@ public:
     void* BGSProcedureStayAwayExecState_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSProcedureStayAwayExecState_dtor(void* object);
 
 void* BGSProcedureStayAwayExecState::BGSProcedureStayAwayExecState_scalar_deleting_dtor(unsigned int flags)
 {
     BGSProcedureStayAwayExecState_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

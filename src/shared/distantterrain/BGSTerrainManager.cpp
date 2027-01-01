@@ -1245,10 +1245,6 @@ void BGSTerrainManager::SetClipVolume(BGSPrimitive *apVolume, const NiPoint3 &aC
 // @f4 0x1407c3940  shared/distantterrain/BGSTerrainManager.cpp:965
 namespace ns_BGSTerrainManager_InitChildNodeBuffer {
 // src: PC_PDB_2019 0x1407c3940
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 
 struct BGSTerrainManager {
     uint8_t pad[0x20];
@@ -1277,8 +1273,7 @@ uint8_t* BGSTerrainManager::InitChildNodeBuffer()
     }
     uiTotalChildNodes = uitotal;
     uint32_t bytes = uitotal * 5 * 16;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    uint8_t* pbuffer = (uint8_t*)MemoryManager::Instance().Allocate(bytes, 0, false);
     pChildNodeBufferStart = pbuffer;
     pChildNodeBufferCurr = pbuffer + 0x50;
     pChildNodeBufferEnd = pbuffer + bytes;
@@ -2027,35 +2022,22 @@ void BGSTerrainUpdateManager_dtor(BGSTerrainUpdateManager* self)
 }   // namespace ns_BGSTerrainUpdateManager_dtor
 
 // @f4 0x1407c4710
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSTerrainNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSTerrainNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSTerrainNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1407c4770
 namespace ns_BGSTerrainUpdateManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BGSTerrainUpdateManager {
@@ -2074,9 +2056,7 @@ void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* obje
     BSTArrayBase_dtor(&object->PendingUpdates_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2084,10 +2064,6 @@ void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* obje
 
 // @f4 0x1407c47f0
 namespace ns_BSDistantObjectInstanceRenderer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSDistantObjectInstanceRenderer_dtor(void*, int);
 
 void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2095,11 +2071,7 @@ void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apA
     BSDistantObjectInstanceRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2127,12 +2099,8 @@ namespace ns_BSDistantObjectInstanceRenderer_KillSDM {
 // src: reasoned name — global guard object in the shutdown path.
 extern "C" {
     extern void* BSDistantObjectInstanceRenderer_pInstance;
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 
     void BSDistantObjectInstanceRenderer_dtor(void* p);
-    void MemoryManager_UpdateInitState(void* a, const int* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 void BSDistantObjectInstanceRenderer_KillSDM(void)
@@ -2140,9 +2108,7 @@ void BSDistantObjectInstanceRenderer_KillSDM(void)
     void* p = BSDistantObjectInstanceRenderer_pInstance;
     if (!p) return;
     BSDistantObjectInstanceRenderer_dtor(p);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_KillSDM
 

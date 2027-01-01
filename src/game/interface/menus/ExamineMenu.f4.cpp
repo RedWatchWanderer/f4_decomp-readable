@@ -120,23 +120,6 @@ public:
     char pad20[0x340 - 0x20];
 };
 
-extern char MemoryManager_Instance_cbuffer[];             // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;       // uiinitFence
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator
 {
     BSTArrayHeapAllocator_ctor_();
@@ -159,7 +142,7 @@ class ExtraDataList
 {
 public:
     ExtraDataList();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*);
     volatile long iRefCount;
     char pad04[0x24];
@@ -2178,8 +2161,6 @@ struct Object {
 
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern __declspec(thread) uint32_t etMemContextS;
 
 void* InterfaceStrings_QPipboyMenu();
@@ -2188,7 +2169,6 @@ void* InventoryInterface_Handle_ctor_BGSInventoryInterface(Local* local, void* p
 void InventoryInterface_Handle_operator_assign(uint32_t* dest, void* src);
 void InventoryInterface_Handle_dtor(void* item);
 void PipboyManager_LowerPipboy(void* global, int value);
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 Object* WorkbenchMenuBase_InitParams_ctor(void* memory);
 void* InterfaceStrings_QExamineMenu();
 void BSUIMessageData_SendUIPtrMessage(void* context, int flags, Object* object);
@@ -2214,9 +2194,7 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         InventoryInterface_Handle_dtor(item);
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_INSPECT);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x28, 0, false);
         Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
         pparams->formId = ahOwner->iBits;
         InventoryInterface_Handle_operator_assign(&pparams->handle, ahItem);
@@ -3824,11 +3802,6 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
 
 // @f4 0x140b1bda0  game/interface/menus/ExamineMenu.cpp:3583
 namespace ns_ExamineMenu_CreatePropertyModList {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool) throw();
-
 class TESBoundObject;
 
 class TBO_InstanceData {
@@ -3845,9 +3818,7 @@ public:
   ~BSStringT() {
     char *buffer = pString;
     if (buffer) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+      MemoryManager::Instance().Deallocate(buffer, false);
       pString = 0;
     }
   }
@@ -5072,30 +5043,6 @@ void ExamineMenu::HighlightWeaponPart()
 
 // @f4 0x140b1cc90  game/interface/menus/ExamineMenu.cpp:2020
 namespace ns_ExamineMenu_RecursiveWeaponTree {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -5152,8 +5099,8 @@ public:
     VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     long refCount;
     uint8_t pad04[0xa4];
@@ -5234,12 +5181,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 
 class NiNode;
 
@@ -5347,17 +5288,11 @@ public:
 
     static void* operator new(size_t auiSize)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     static void operator delete(void* apBlock)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(apBlock, false);
+        MemoryManager::Instance().Deallocate(apBlock, false);
     }
 
     uint32_t uiRefCount;
@@ -5452,29 +5387,6 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
 
 // @f4 0x140b1d660  game/interface/menus/ExamineMenu.cpp:3767
 namespace ns_ExamineMenu_CreateModdedInventoryItem {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -5636,7 +5548,7 @@ void ExamineMenu::CreateModdedInventoryItem()
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
     if (pitem) {
-        void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraDataList), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ExtraDataList), 0, false);
         ExtraDataList* plist = memory ? new (memory) ExtraDataList : 0;
         if (pitem->GetExtraDataAt(entry.GetFirstStack())) {
             plist->CopyList(pitem->GetExtraDataAt(entry.GetFirstStack()));
@@ -9252,15 +9164,9 @@ public:
     void Get(BSStringT_char_1* out, TESForm* owner);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 inline void HeapFree(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 inline BSStringT_char_1::~BSStringT_char_1()
@@ -9649,10 +9555,6 @@ struct ModValue
 };
 
 struct OwnedObject;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void MemoryManager_Deallocate(uint64_t* manager, OwnedObject* block, int aligned);
 
 // src: symbol map
 class BSStringT_char_1
@@ -9664,9 +9566,7 @@ public:
         char* block = pString;
         if (block)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(block), 0);
+            MemoryManager::Instance().Deallocate(reinterpret_cast<OwnedObject*>(block), false);
             pString = 0;
         }
     }
@@ -14503,21 +14403,6 @@ public:
 };
 } }
 
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t, unsigned int, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 class BSExtraData {
 public:
     virtual ~BSExtraData();
@@ -14533,7 +14418,7 @@ public:
     virtual ~BGSObjectInstanceExtra();
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     unsigned RemoveMod(const BGSMod::Attachment::Mod*, unsigned char);
     void AddMod(const BGSMod::Attachment::Mod&, unsigned char, unsigned char, bool);

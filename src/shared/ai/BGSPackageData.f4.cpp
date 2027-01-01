@@ -13,6 +13,7 @@
 #include "shared/BGSNamedPackageData.h"
 #include "types/AIWorldLocationContext.h"
 #include "enums/PACK_LOC_TYPE.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406a9970  shared/ai/BGSPackageData.cpp:65
 namespace ns_BGSPackageDataRefOLD_AllocateLocation {
@@ -375,14 +376,10 @@ struct LocalBGSPackageDataPointerTemplate {
 };
 
 extern "C" {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IAIWorldLocationHandle[];
 extern void* BGSNamedPackageData_IPackageDataAIWorldLocationHandle_vftable_IPackageData[];
 extern void* BGSPackageDataPointerTemplate_vftable[];
 extern void* BGSPackageDataPointerTemplate_vftable_2[];
-void MemoryManager_UpdateInitState(char* name, uint32_t* state);
-void* MemoryManager_Allocate(char* manager, uint64_t size, uint32_t alignment, bool aligned);
 }
 
 LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageDataAIWorldLocationHandle(LocalBGSPackageDataPointerTemplate* self)
@@ -394,9 +391,7 @@ LocalBGSPackageDataPointerTemplate* BGSPackageDataPointerTemplate_ctor_IPackageD
     self->vtableAIWorldLocationHandle = BGSPackageDataPointerTemplate_vftable;
     self->vtablePackageData = BGSPackageDataPointerTemplate_vftable_2;
     self->Pointer = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
     self->Pointer = mem ? PackageLocation_ctor(mem) : 0;
     return self;
 }

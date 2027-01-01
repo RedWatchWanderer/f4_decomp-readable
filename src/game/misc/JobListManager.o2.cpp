@@ -16,6 +16,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSResource_RHandleType_Entry_StorageType.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140cbe130  game/misc/JobListManager.cpp:1297
 extern "C" void* pPlayer;
@@ -295,8 +296,6 @@ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* lpEventAttr
 typedef void (*JOBFUNC)(void*);
 
 extern const char JobListManager_JOBFUNC_JobListEnd[];    // "JobListEnd"  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager instance buffer  // src: PDB 1.10.155
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence  // src: PDB 1.10.155
 
 // Table markers: SigSync, Signal, Sync.  // src: PDB 1.10.155
 extern "C" void JobListManager_JOBFUNC_SigSync(void*);
@@ -326,9 +325,6 @@ enum SyncType
     SYNC_SYNCHRONIZE = 2
 };
 
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence); // MemoryManager::UpdateInitState
-extern "C" void* MemoryManager_Allocate(void* buffer, unsigned long long size, unsigned int alignment,
-                               bool aligned);                            // MemoryManager::Allocate
 extern "C" void BSFixedString_ctor_char(BSFixedString* name, const char* text);    // BSFixedString::BSFixedString
 extern "C" void BSFixedString_dtor(BSFixedString* name);                      // BSFixedString::~BSFixedString
 extern "C" void BSJobs_JobList_ctor(JobList* list, const BSFixedString* name,
@@ -374,10 +370,7 @@ void* JobListManager_lambda_edb63c29_operator_call(void* apJobA, const JobEntry*
     BSFixedString name;
     BSFixedString_ctor_char(&name, aPriority);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* const memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(0x18, 0, false);
     JobList* list = (JobList*)memory;
     if (memory != nullptr)
     {

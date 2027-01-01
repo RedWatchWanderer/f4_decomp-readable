@@ -3154,25 +3154,17 @@ int TESObjectDOOR_lambda_4c9845c0_operator_call(void* apArg1)
 
 // @f4 0x1403408d0  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectDOOR_lambda_8cce1953_operator_call {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectDOOR_lambda_8cce1953_operator_call()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -3182,25 +3174,17 @@ BSXFlags* TESObjectDOOR_lambda_8cce1953_operator_call()
 
 // @f4 0x140340930  gamebryo/corelibs/nimain/NiObjectNET.h:127
 namespace ns_TESObjectDOOR_lambda_8cce1953_helper_func_cdecl {
-class MemoryManager;
 class BSXFlags;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSXFlags* BSXFlags_ctor(void* storage);
 
 // src: RTTI identifies the constructed type.
 BSXFlags* TESObjectDOOR_lambda_8cce1953_helper_func_cdecl()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -4519,10 +4503,6 @@ TESObjectDOOR::~TESObjectDOOR()
 // @f4 0x140342610
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4544,10 +4524,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteFormFactory_TESObjectDOOR_32_sca
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4557,10 +4534,6 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteFormFactory_TESObjectDOOR_32_sca
 // @f4 0x140342680
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectDOOR_32_4_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4582,10 +4555,7 @@ ConcreteFormFactory<TESObjectDOOR, 32>* ConcreteObjectFormFactory_TESObjectDOOR_
 {
     object->ConcreteFormFactory<TESObjectDOOR, 32>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4597,10 +4567,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_AutoLoadDoorRollove
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_AutoLoadDoorRolloverEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfAutoLoadDoorRolloverEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfAutoLoadDoorRolloverEvent(void* object, uint32_t flags) {
@@ -4608,10 +4574,7 @@ void* DeleteEventSourceOfAutoLoadDoorRolloverEvent(void* object, uint32_t flags)
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_AutoLoadDoorRolloverEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4622,10 +4585,6 @@ namespace ns_BSTGlobalEvent_EventSource_ClearQuickContainerEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ClearQuickContainerEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfClearQuickContainerEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfClearQuickContainerEvent(void* object, uint32_t flags) {
@@ -4633,10 +4592,7 @@ void* DeleteEventSourceOfClearQuickContainerEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ClearQuickContainerEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4644,13 +4600,7 @@ void* DeleteEventSourceOfClearQuickContainerEvent(void* object, uint32_t flags) 
 
 // @f4 0x1403427d0
 namespace ns_AutoDoorFadeCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IFadeDoneCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4659,12 +4609,7 @@ void* AutoDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4673,10 +4618,6 @@ void* AutoDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
 // @f4 0x140342820
 namespace ns_AutoLoadDoorRolloverData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* AutoLoadDoorRolloverData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4684,11 +4625,7 @@ void* AutoLoadDoorRolloverData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4696,13 +4633,7 @@ void* AutoLoadDoorRolloverData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140342880
 namespace ns_IFadeDoneCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IFadeDoneCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IFadeDoneCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4711,12 +4642,7 @@ void* IFadeDoneCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4725,13 +4651,7 @@ void* IFadeDoneCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
 // @f4 0x1403428d0
 namespace ns_NormalDoorFadeCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IFadeDoneCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* NormalDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4740,12 +4660,7 @@ void* NormalDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4754,13 +4669,7 @@ void* NormalDoorFadeCallback_scalar_deleting_dtor(PolymorphicObject* object, uin
 
 // @f4 0x140342920
 namespace ns_TESObjectDOOR_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectDOOR_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4768,9 +4677,7 @@ void* TESObjectDOOR_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectDOOR_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4831,14 +4738,9 @@ void BSTOptional_AutoLoadDoorRolloverData_ClearValue(BSTOptional_AutoLoadDoorRol
 
 // @f4 0x140342c60  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectDOOR_32_Create {
-class MemoryManager;
 class TESObjectDOOR;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectDOOR* TESObjectDOOR_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -4855,12 +4757,9 @@ public:
 TESObjectDOOR* ConcreteFormFactory<TESObjectDOOR, static_cast<ENUM_FORM_ID>(32)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x150;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectDOOR_ctor(storage);
     }

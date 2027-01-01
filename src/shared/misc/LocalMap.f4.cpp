@@ -30,17 +30,10 @@
 
 // @f4 0x1401dc830  shared/misc/LocalMap.cpp:219
 namespace ns_LocalMapCamera_ctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 class NiMemObject {
 public:
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 
@@ -78,9 +71,7 @@ class NiCamera : public NiRefObject {
 public:
   NiCamera();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   char cameraData[0x1a0 - 0x10];
 };
@@ -88,9 +79,7 @@ class NiNode : public NiRefObject {
 public:
   NiNode(unsigned);
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
 
   char nodeData[0x140 - sizeof(NiRefObject)];
@@ -337,14 +326,6 @@ public:
 };
 extern ShadowSceneNode* BSShaderManager_St;
 extern NiColor BackgroundColor;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-class MemoryManager {
-protected:static void UpdateInitState(char*,unsigned int*);
-public:
- static MemoryManager* GetInstance() { if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer); }
- void* Allocate(uint64_t,unsigned int,bool);
-};
 class LocalMapRenderer {
 public:
  BSCullingProcess Culler;
@@ -363,7 +344,7 @@ static_assert(sizeof(LocalMapRenderer)==688,"renderer layout");
 LocalMapRenderer::LocalMapRenderer(bool abIsCompanionMap):Culler(0)
 {
  spFogOfWarOverlay.pObject=0;
- void* memory=MemoryManager::GetInstance()->Allocate(1424,0,false);
+ void* memory=MemoryManager::Instance().Allocate(1424,0,false);
  spAccumulator=memory ? new(memory) BSShaderAccumulator(BRCM_NORMAL) : 0;
  spAccumulator->ZPrePass()=true;
  spAccumulator->ActiveShadowScene()=BSShaderManager_St;

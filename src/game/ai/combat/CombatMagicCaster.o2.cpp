@@ -53,6 +53,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 // @f4 0x141059010  game/ai/combat/CombatMagicCaster.cpp:2063
 namespace ns_CombatMagicCasterReanimate_NotifyStopCast {
@@ -1481,15 +1482,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1498,9 +1495,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterArmor(int aeType, voi
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterArmor;
@@ -1509,9 +1504,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterArmor(int aeType, voi
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterArmor;
@@ -1520,9 +1513,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterArmor(int aeType, voi
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterArmor;
@@ -1531,9 +1522,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterArmor(int aeType, voi
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterArmor;
@@ -1552,15 +1541,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1569,9 +1554,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterBoundItem(int aeType,
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterBoundItem;
@@ -1580,9 +1563,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterBoundItem(int aeType,
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterBoundItem;
@@ -1591,9 +1572,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterBoundItem(int aeType,
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterBoundItem;
@@ -1602,9 +1581,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterBoundItem(int aeType,
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterBoundItem;
@@ -1623,15 +1600,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1640,9 +1613,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterChameleon(int aeType,
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterChameleon;
@@ -1651,9 +1622,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterChameleon(int aeType,
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterChameleon;
@@ -1662,9 +1631,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterChameleon(int aeType,
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterChameleon;
@@ -1673,9 +1640,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterChameleon(int aeType,
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterChameleon;
@@ -1694,15 +1659,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1711,9 +1672,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterCloak(int aeType, voi
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterCloak;
@@ -1722,9 +1681,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterCloak(int aeType, voi
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterCloak;
@@ -1733,9 +1690,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterCloak(int aeType, voi
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterCloak;
@@ -1744,9 +1699,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterCloak(int aeType, voi
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterCloak;
@@ -1765,15 +1718,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1782,9 +1731,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterDisarm(int aeType, vo
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterDisarm;
@@ -1793,9 +1740,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterDisarm(int aeType, vo
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterDisarm;
@@ -1804,9 +1749,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterDisarm(int aeType, vo
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterDisarm;
@@ -1815,9 +1758,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterDisarm(int aeType, vo
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterDisarm;
@@ -1836,15 +1777,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1853,9 +1790,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterInvisibility(int aeTy
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterInvisibility;
@@ -1864,9 +1799,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterInvisibility(int aeTy
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterInvisibility;
@@ -1875,9 +1808,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterInvisibility(int aeTy
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterInvisibility;
@@ -1886,9 +1817,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterInvisibility(int aeTy
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterInvisibility;
@@ -1907,15 +1836,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1924,9 +1849,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterLight(int aeType, voi
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterLight;
@@ -1935,9 +1858,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterLight(int aeType, voi
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterLight;
@@ -1946,9 +1867,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterLight(int aeType, voi
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterLight;
@@ -1957,9 +1876,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterLight(int aeType, voi
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterLight;
@@ -1979,15 +1896,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -1996,9 +1909,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterOffensive(int aeType,
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterOffensive;
@@ -2007,9 +1918,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterOffensive(int aeType,
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterOffensive;
@@ -2018,9 +1927,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterOffensive(int aeType,
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterOffensive;
@@ -2029,9 +1936,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterOffensive(int aeType,
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterOffensive;
@@ -2051,15 +1956,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2068,9 +1969,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterParalyze(int aeType, 
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterParalyze;
@@ -2079,9 +1978,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterParalyze(int aeType, 
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterParalyze;
@@ -2090,9 +1987,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterParalyze(int aeType, 
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterParalyze;
@@ -2101,9 +1996,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterParalyze(int aeType, 
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterParalyze;
@@ -2123,15 +2016,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2140,9 +2029,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterReanimate(int aeType,
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterReanimate;
@@ -2151,9 +2038,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterReanimate(int aeType,
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterReanimate;
@@ -2162,9 +2047,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterReanimate(int aeType,
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterReanimate;
@@ -2173,9 +2056,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterReanimate(int aeType,
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterReanimate;
@@ -2196,15 +2077,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2213,9 +2090,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterRestore(int aeType, v
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterRestore;
@@ -2224,9 +2099,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterRestore(int aeType, v
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterRestore;
@@ -2235,9 +2108,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterRestore(int aeType, v
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterRestore;
@@ -2246,9 +2117,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterRestore(int aeType, v
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterRestore;
@@ -2269,15 +2138,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2286,9 +2151,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterScript(int aeType, vo
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterScript;
@@ -2297,9 +2160,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterScript(int aeType, vo
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterScript;
@@ -2308,9 +2169,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterScript(int aeType, vo
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterScript;
@@ -2319,9 +2178,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterScript(int aeType, vo
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterScript;
@@ -2342,15 +2199,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2359,9 +2212,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterStagger(int aeType, v
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterStagger;
@@ -2370,9 +2221,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterStagger(int aeType, v
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterStagger;
@@ -2381,9 +2230,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterStagger(int aeType, v
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterStagger;
@@ -2392,9 +2239,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterStagger(int aeType, v
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterStagger;
@@ -2414,15 +2259,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2431,9 +2272,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterSummon(int aeType, vo
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterSummon;
@@ -2442,9 +2281,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterSummon(int aeType, vo
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterSummon;
@@ -2453,9 +2290,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterSummon(int aeType, vo
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterSummon;
@@ -2464,9 +2299,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterSummon(int aeType, vo
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterSummon;
@@ -2485,15 +2318,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2502,9 +2331,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterTargetEffect(int aeTy
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterTargetEffect;
@@ -2513,9 +2340,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterTargetEffect(int aeTy
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterTargetEffect;
@@ -2524,9 +2349,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterTargetEffect(int aeTy
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterTargetEffect;
@@ -2535,9 +2358,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterTargetEffect(int aeTy
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterTargetEffect;
@@ -2556,15 +2377,11 @@ struct CombatInventoryItemMagic {
     void* vtable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
 extern char CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
 
-void* MemoryManager_Allocate(void* heap, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
 void CombatInventoryItemMagic_ctor_TESForm(void* object, void* argument, float value);
 
 // Creates an object of the kind selected by a small integer code.
@@ -2573,9 +2390,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterWard(int aeType, void
     CombatInventoryItemMagic* result = 0;
     switch (aeType) {
     case 4: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemMagic_CombatMagicCasterWard;
@@ -2584,9 +2399,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterWard(int aeType, void
         break;
     }
     case 6: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemStaff_CombatMagicCasterWard;
@@ -2595,9 +2408,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterWard(int aeType, void
         break;
     }
     case 7: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemPotion_CombatMagicCasterWard;
@@ -2606,9 +2417,7 @@ CombatInventoryItemMagic* CreateMagicItem_CombatMagicCasterWard(int aeType, void
         break;
     }
     case 8: {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x58, 0, false);
+        CombatInventoryItemMagic* object = (CombatInventoryItemMagic*)MemoryManager::Instance().Allocate(0x58, 0, false);
         if (object) {
             CombatInventoryItemMagic_ctor_TESForm(object, apItem, afScore);
             object->vtable = &CombatInventoryItemMagicT_vftable_CombatInventoryItemScroll_CombatMagicCasterWard;
@@ -19986,9 +19795,6 @@ CombatInventoryItem* CombatInventoryItem::CombatInventoryItemMagicT_ctor_CombatI
 
 // @f4 0x141067960
 namespace ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_CombatMagicCaster {
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Stand-in for CombatInventoryItem (src: RTTI); its copy constructor is CombatInventoryItem_ctor.
 class CombatInventoryItem_ctor_

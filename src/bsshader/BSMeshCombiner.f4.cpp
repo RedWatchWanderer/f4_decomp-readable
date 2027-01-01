@@ -70,10 +70,7 @@ private:
 };
 extern unsigned __int64 appTimer, BSTimer_uiFrequency, ulTotalTime;
 extern unsigned MemoryManager_Instance_uiinitFence, uiCallsRunningTotal, uiInputsRunningTotal, uiOutputsRunningTotal;
-extern char MemoryManager_Instance_cbuffer[];
 extern __int64 BSTimer_GetHighPrecisionTime(const void *);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern bool BSMeshCombinerUtility_QComputeShaderEnabledS();
 extern void NiAVObject_Update(NiNode *, NiUpdateData &);
 extern void BSCoreMessage_DebugString(const char *, ...);
@@ -86,9 +83,7 @@ static inline unsigned Milliseconds() {
 NiNode *BSMeshCombiner::DoCombine(const char *apDebugRefname) {
     unsigned __int64 ulstart = Milliseconds();
     unsigned uiinputs = 0, outputCount = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NiNode *presult = new (MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 16, true)) NiNode(0);
+    NiNode *presult = new (MemoryManager::Instance().Allocate(0x140, 16, true)) NiNode(0);
     if (entries.size) {
         for (const DescEntry &entry : entries) {
             BSTriShape *shape = BSMeshCombinerUtility_QComputeShaderEnabledS() ? CombineSameFormatGPU(entry) : CombineSameFormat(entry);

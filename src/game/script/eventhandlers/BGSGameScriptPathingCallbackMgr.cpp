@@ -523,26 +523,7 @@ int32_t BSTArray_BSTEventSink_BSPathEvent__ptr::Find_BSTEventSink_BSPathEvent(vo
 
 // @f4 0x141340940  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_LatentPathingCallback {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -762,11 +743,6 @@ bool IsInArray(BSTEventSinkBSPathEventPtrArray& arArray, BSTEventSinkBSPathEvent
 
 // @f4 0x141340b40  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_LatentPathingCallback {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class IVirtualMachine
 {
 public:
@@ -814,9 +790,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_LatentPathingCallback(vo
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* storage = pTable;
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(storage, false);
+			MemoryManager::Instance().Deallocate(storage, false);
 			uiSize = 0;
 			pTable = 0;
 		}
@@ -1082,12 +1056,6 @@ BSContainer::ForEachResult LocalSavePathingCallbackFunctor::GameScript_SavePathi
 
 // @f4 0x141341440
 namespace ns_BSTEventSink_BSPathEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct BSPathEvent;
 
 // src: RTTI (BSTEventSink<BSPathEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1105,9 +1073,7 @@ void* BSTEventSink<BSPathEvent>::BSTEventSink_BSPathEvent_scalar_deleting_dtor(u
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1132,11 +1098,6 @@ struct IVirtualMachine
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback(BSTScatterTableEntry* apArg1, int apArg2)
 {
     apArg1->pNext = 0;
@@ -1150,11 +1111,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_LatentPathingCallback(BSTScatter
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1179,15 +1136,11 @@ struct Object2
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSPathEvent_vftable[];
 extern unsigned char GameScript_PathingCallbackMgr_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr;
 void* BSTScatterTableBase_dtor_LatentPathingCallback(void*);
 void* BSTEventSource_BSPathEvent_UnregisterSink(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apArg1, int apArg2)
 {
@@ -1201,11 +1154,7 @@ void* GameScript_PathingCallbackMgr_scalar_deleting_dtor(PathingCallbackMgr* apA
     BSTSingletonSDMBase_pinstanceS_PathingCallbackMgr = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1218,40 +1167,19 @@ template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator
 template unsigned int BSTArray<BSTEventSink<BSPathEvent>*, BSTArrayHeapAllocator>::AddUninitialized();
 
 // @f4 0x141341650  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_LatentPathingCallback(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 32;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 
 // @f4 0x141341740  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_LatentPathingCallback
 
@@ -1559,12 +1487,6 @@ namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
 
 struct BSTScatterTableEntry
@@ -1595,9 +1517,7 @@ void BSTScatterTableBase_Rehash_LatentPathingCallback(Table_BSTScatterTableBase_
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1626,9 +1546,7 @@ void BSTScatterTableBase_Rehash_LatentPathingCallback(Table_BSTScatterTableBase_
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_LatentPathingCallback

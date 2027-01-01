@@ -177,9 +177,7 @@ bool ArchiveManager::OpenMasterArchives()
             pfilename = list;
             strtok_s(list, ",", &list);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pstringAlloc, false);
+        MemoryManager::Instance().Deallocate(pstringAlloc, false);
         GetTickCount64();
     }
     return bResult;
@@ -1607,27 +1605,6 @@ bool ArchiveManager::InvalidateFile(const char* apFileName)
 
 // @f4 0x141b5f200  bssystem/Archive.cpp:3565
 namespace ns_CompressedArchiveFile_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // zlib's stream, as its public header declares it (zlib 1.2.7).  src: zlib.h
 // zlib's inflateInit_ and inflateEnd, called by placeholder (the shared symbol map does not bind them).
 // src: modding community (Buffout 4 PDB names)
@@ -1648,12 +1625,12 @@ extern unsigned __int64 ArchiveManager_uiArchiveFileBufferSizeS;
 // A block from the game's heap.  src: reasoned
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 // A zlib stream with its inflate state in the same block.  src: reasoned
 struct ArchiveInflateStream {
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     z_stream_s kStream;
     uint8_t kState[0x1be8];
 };

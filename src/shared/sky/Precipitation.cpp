@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -543,10 +544,6 @@ struct BSShaderAccumulator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiCamera_ctor(void*);
 void* BSCullingProcess_ctor(void*, int);
 Object4* BSShaderAccumulator_ctor(void*, int);
@@ -555,11 +552,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
     apThis->spCamera_m_pObject = 0;
     apThis->spAccumulator_m_pObject = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, 0);
+    void* result2 = MemoryManager::Instance().Allocate(0x1a0, 0, false);
     void* value4;
     if (result2 != 0)
     {
@@ -570,11 +563,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         value4 = 0;
     }
     apThis->pCullingProcess = value4;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0x10, 1);
+    void* result5 = MemoryManager::Instance().Allocate(0x1a0, 0x10, true);
     Object2* value8;
     if (result5 != 0)
     {
@@ -603,11 +592,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result9 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x590, 0, 0);
+    void* result9 = MemoryManager::Instance().Allocate(0x590, 0, false);
     Object4* value15 = 0;
     if (result9 != 0)
     {
@@ -1634,13 +1619,8 @@ uint64_t NiPointer_NiCamera_operator_mul(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiCamera_operator_mul
 
 // @f4 0x14064afe0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSCuller_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1648,22 +1628,14 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     BSCuller_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x14064b040
 namespace ns_Precipitation_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Precipitation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1671,9 +1643,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
     Precipitation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1681,13 +1651,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14064b0a0
 namespace ns_CullingJob_SubGroup_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void CullingJob_SubGroup_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1695,9 +1659,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
     CullingJob_SubGroup_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -557,12 +557,6 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
 
 // @f4 0x1424f58f0
 namespace ns_IMovementPlayIdleResult_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMovementPlayIdleResult, vtable slot 0 is its scalar deleting destructor)
 class IMovementPlayIdleResult
 {
@@ -576,9 +570,7 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 {
 	this->IMovementPlayIdleResult::~IMovementPlayIdleResult();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -586,13 +578,6 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 
 // @f4 0x1424f5940
 namespace ns_ISelectIdleFilter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -606,9 +591,7 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -616,13 +599,6 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x1424f5990
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToMovementSelectionData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -636,9 +612,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -646,13 +620,6 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 
 // @f4 0x1424f59e0
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -666,9 +633,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

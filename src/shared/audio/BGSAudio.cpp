@@ -1604,17 +1604,6 @@ uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, BS
 
 // @f4 0x140830530  shared/audio/BGSAudio.cpp:170
 namespace ns_BGSAudio_lambda_e6371a22_operator_call {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1635,7 +1624,7 @@ uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearc
         }
         BSTArrayBase_dtor(&apNode->base);
         BSTArrayHeapAllocator_dtor(&apNode->allocator);
-        GetMemoryManager().Deallocate(apNode, false);
+        MemoryManager::Instance().Deallocate(apNode, false);
     }
     return BSContainer::Continue;
 }
@@ -2954,13 +2943,7 @@ void LooseAudioRegistrar_dtor(LooseAudioRegistrar* apThis)
 
 // @f4 0x140831940
 namespace ns_BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_BSResource_NameFoundEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2969,12 +2952,7 @@ void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2991,11 +2969,6 @@ struct PooledArray {
 
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 
 // Original: (anonymous namespace)::KeywordStringSearchNode::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
@@ -3007,9 +2980,7 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
     BSTArrayBase_dtor(&array->count);
     BSTArrayHeapAllocator_dtor(&array->allocator);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, array, 0);
+        MemoryManager::Instance().Deallocate(array, false);
     }
     return array;
 }
@@ -3024,13 +2995,9 @@ struct LooseAudioRegistrar
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_NameFoundEvent_vftable[];
 extern unsigned char LooseAudioRegistrar_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_UnregisterNameFoundEventSink(LooseAudioRegistrar*, int);
 
 void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int apArg2)
@@ -3041,11 +3008,7 @@ void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int 
     apArg1->m0 = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3889,11 +3852,7 @@ struct ScatterTable {
 };
 
 extern ScatterTable SoundLookupMap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 int atexit_atonexit(void (*function)());
 void atexit_SoundLookupMap();
 
@@ -3911,11 +3870,8 @@ void init_SoundLookupMap()
     SoundLookupMap.free = capacity;
     SoundLookupMap.good = capacity;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     ScatterTableEntry* entries =
-        static_cast<ScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ScatterTableEntry) * capacity, 0, false));
+        static_cast<ScatterTableEntry*>(MemoryManager::Instance().Allocate(sizeof(ScatterTableEntry) * capacity, 0, false));
     SoundLookupMap.entries = entries;
 
     if (entries) {

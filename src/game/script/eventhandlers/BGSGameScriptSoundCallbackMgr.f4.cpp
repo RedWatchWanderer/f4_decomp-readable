@@ -381,9 +381,6 @@ struct Entry {
 extern "C" {
     void __fastcall BSTScatterTableKernel_NoOpFunctor_SoundMgrInternal(Entry* e, WaitingOnSoundScripts** p); // NoOpFunctor
     void __fastcall BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(void* arr); // ~BSTArray<SuspendedScript>
-    void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* tlsIdx);
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
 }
 
 struct SoundCallbackMgr {
@@ -414,10 +411,7 @@ void SoundCallbackMgr::DropAllRunningData() {
                 e->pNext = 0;
                 if (obj && _InterlockedDecrement(&obj->refCount) == 0) {
                     BSTArray_GameScript_SuspendedScript_BSTArrayHeapAllocator_dtor(obj->arr);
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Instance_cbuffer.Deallocate(obj, false);
+                    MemoryManager::Instance().Deallocate(obj, false);
                 }
             }
             ++e;

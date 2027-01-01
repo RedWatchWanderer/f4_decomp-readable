@@ -11,10 +11,6 @@ class Actor;
 enum PROCESS_TYPE {};
 
 extern void *operator_new(unsigned __int64 aSize) throw();
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class TESForm {
 public:
@@ -218,9 +214,7 @@ public:
   ~AIProcess() throw();
   static void *operator new(size_t size) throw() { return operator_new(size); }
   static void operator delete(void *apMem) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
   }
 };
 

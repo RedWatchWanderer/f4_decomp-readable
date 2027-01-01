@@ -13,6 +13,7 @@
 #include "shared/BSShader.h"
 #include "types/BSDFPrePassShader.h"
 #include "enums/BSGraphics.h"
+#include "MemoryManager.h"
 
 // @f4 0x142861d60  bsshader/shaders/BSDFPrePassShader.cpp:2418
 
@@ -911,11 +912,6 @@ bool BSDFPrePassShader_lambda_f86af920_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142867ec0
 namespace ns_BSDFPrePassShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSDFPrePassShader (src: RTTI)
 struct BSDFPrePassShader {
     const void* const* vtable;
@@ -938,9 +934,7 @@ BSDFPrePassShader* BSDFPrePassShader_ScalarDeletingDestructor(BSDFPrePassShader*
     BSDFPrePassShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

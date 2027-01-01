@@ -14,6 +14,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_BSGeometry.h"
 #include "layout/TESEffectShader.h"
+#include "MemoryManager.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -1433,10 +1434,6 @@ template void InstantiateVtable<TESEffectShader>();
 // @f4 0x140312ee0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESEffectShader_88_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1458,10 +1455,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1471,10 +1465,6 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 // @f4 0x140312f50
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1496,10 +1486,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1508,13 +1495,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 
 // @f4 0x140312fc0
 namespace ns_TESEffectShader_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESEffectShader_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1522,9 +1503,7 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
     TESEffectShader_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1532,14 +1511,9 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140313020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESEffectShader_88_Create {
-class MemoryManager;
 class TESEffectShader;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESEffectShader* TESEffectShader_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1555,12 +1529,9 @@ public:
 TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(88)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESEffectShader_ctor(storage);
     }

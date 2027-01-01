@@ -305,11 +305,6 @@ CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge& arCoverEdg
 
 // @f4 0x141004320  game/ai/combat/CombatCoverMap.cpp:247
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment {
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 extern float fCombatCoverReservationRadius_uValue_str;
 static const float fReservationEpsilon = 0.0001f;
 
@@ -344,9 +339,7 @@ public:
     CombatCoverLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment,
                         const CombatCoverSearchData& arSearchData, float afCoverOffset) throw();
     static void* operator new(size_t aSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw();
     char data[0xc0];
@@ -1434,21 +1427,6 @@ void CombatCoverReservation::CombatCoverReservation_dtor()
 
 // @f4 0x141006d10  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatCoverReservation {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1475,7 +1453,7 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Record {
-    void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
@@ -1501,12 +1479,6 @@ uint32_t BSContainer_HashMapDeleter_operator_call_CombatCoverReservation(void* o
 
 // @f4 0x141006da0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, void* c);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
-
 // Stand-in for the object this function initializes; the only field touched is the
 // 64-bit handle at offset 0x10, which is cleared on entry.
 struct TrackedObject {
@@ -1520,9 +1492,7 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 {
     self->pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1530,13 +1500,8 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 
 // @f4 0x141006df0
 namespace ns_CombatCoverReservation_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 struct ItemArray : BSTArrayHeapAllocator {
     BSTArrayBase items;
@@ -1573,10 +1538,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

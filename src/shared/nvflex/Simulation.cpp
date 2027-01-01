@@ -21,6 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
+#include "MemoryManager.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1969,13 +1970,7 @@ Instance* NVFlex_Simulation_Instance_operator_assign(Instance* arg1, Instance* a
 
 // @f4 0x14026f8e0
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* object, uint32_t flags)
@@ -1984,12 +1979,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2000,11 +1990,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NVFlex_Simulation_Instance_scalar_deleting_dtor {
 struct Instance { char pad00[0x30]; layout::NiPointer_NiAVObject node; };   // the members used here
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
@@ -2023,10 +2008,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

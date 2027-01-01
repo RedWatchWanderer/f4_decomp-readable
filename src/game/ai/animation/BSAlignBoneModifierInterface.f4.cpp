@@ -13,19 +13,13 @@ public:
     void* data;
 };
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint8_t BSConnectPoint_Parents_TagS;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 struct UnkEntry
 {
     void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     long uiRefCount;

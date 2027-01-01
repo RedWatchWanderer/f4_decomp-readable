@@ -5984,11 +5984,6 @@ namespace ns_Actor_UpdateCastPowers {
 // The engine's thread-local allocation guard.  src: reasoned name
 extern "C" __declspec(thread) uint32_t etMemContextS;
 
-// The engine memory manager with its one-time-init state.  src: reasoned name
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // The saved allocation guard value.  src: reasoned name
 struct ThreadFlagGuard { uint32_t m_saved; };
 
@@ -6031,9 +6026,7 @@ void Actor::UpdateCastPowers(float afElapsedTime)
             else
                 pCastPowerItems = pcurr;
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(pelapsed, false);
+            MemoryManager::Instance().Deallocate(pelapsed, false);
         }
         else
         {
@@ -10801,26 +10794,7 @@ void TESSpellList::ForEachSpellItem(void* arVisitor)
 
 // @f4 0x140e18e30  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -12388,11 +12362,6 @@ uint8_t UpdateMagicCasterVisitor_operator_call(uint64_t arg1, uint64_t apCaster)
 
 // @f4 0x140e19fe0
 namespace ns_CastAliasSpellVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIAliasFunctor@TESObjectREFRDef@@)
 namespace TESObjectREFRDef {
     class IAliasFunctor {
@@ -12415,10 +12384,7 @@ void* CastAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->CastAliasSpellVisitor::~CastAliasSpellVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12426,11 +12392,6 @@ void* CastAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a030
 namespace ns_DispelAliasSpellVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIAliasFunctor@TESObjectREFRDef@@)
 namespace TESObjectREFRDef {
     class IAliasFunctor {
@@ -12453,10 +12414,7 @@ void* DispelAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelAliasSpellVisitor::~DispelAliasSpellVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12464,11 +12422,6 @@ void* DispelAliasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a080
 namespace ns_DispelFirstOnlyFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVDispelFirstOnlyFunctor@?A0x90e80477@@; in an anonymous namespace in the original)
 class DispelFirstOnlyFunctor : public MagicItemTraversalFunctor {
 public:
@@ -12483,10 +12436,7 @@ void* DispelFirstOnlyFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->DispelFirstOnlyFunctor::~DispelFirstOnlyFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12494,11 +12444,6 @@ void* DispelFirstOnlyFunctor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a0d0
 namespace ns_Actor_ForEachSpellVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVForEachSpellVisitor@Actor@@)
 class Actor {
 public:
@@ -12516,10 +12461,7 @@ void* Actor::ForEachSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->Actor::ForEachSpellVisitor::~ForEachSpellVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12527,11 +12469,6 @@ void* Actor::ForEachSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a120
 namespace ns_HasSpellVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVForEachSpellVisitor@Actor@@)
 class Actor {
 public:
@@ -12555,10 +12492,7 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HasSpellVisitor::~HasSpellVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -12566,13 +12500,6 @@ void* HasSpellVisitor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140e1a170
 namespace ns_StopStartEquipabilityFunctor_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (MagicItemTraversalFunctor, vtable slot 0 is its scalar deleting destructor)
 class MagicItemTraversalFunctor
 {
@@ -12586,9 +12513,7 @@ void* MagicItemTraversalFunctor::StopStartEquipabilityFunctor_scalar_deleting_dt
 {
 	this->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

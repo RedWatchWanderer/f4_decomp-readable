@@ -11,6 +11,7 @@
 #include "BSFixedString.h"
 #include "shared/BSAudio.h"
 #include "types/BSGameSound.h"
+#include "MemoryManager.h"
 
 // @f4 0x141af0f20  bsaudio/BSNullImplAudio.cpp:44
 namespace ns_BSNullImplAudio_Init {
@@ -21,24 +22,11 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-    friend class BSNullImplAudioListener;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class BSNullImplAudioListener {
 public:
     BSNullImplAudioListener() throw();
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     char pad[0x48];
 };

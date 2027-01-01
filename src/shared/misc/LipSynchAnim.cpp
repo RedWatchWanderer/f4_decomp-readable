@@ -65,12 +65,6 @@ void UpdateClampedSampleRow(uint32_t auiPhoneme, const float* apData, int aeSex)
 
 // @f4 0x1401d5480  shared/misc/LipSynchAnim.cpp:736
 namespace ns_LipSynchAnim_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];      // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;         // MemoryManager initFence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);          // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool release);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-
 // LipSynchAnim  // src: PDB 1.10.155
 struct LipSynchAnim
 {
@@ -97,29 +91,19 @@ struct LipSynchAnim
 void LipSynchAnim_dtor(LipSynchAnim *self)
 {
     float *data = self->ppPhonemes ? *self->ppPhonemes : nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
+    MemoryManager::Instance().Deallocate(data, false);
 
     float *phonemes = self->pPhonemes;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, phonemes, false);
+    MemoryManager::Instance().Deallocate(phonemes, false);
 
     float **pp = self->ppPhonemes;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pp, false);
+    MemoryManager::Instance().Deallocate(pp, false);
 
     float **ppMods = self->ppModifiers;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ppMods, false);
+    MemoryManager::Instance().Deallocate(ppMods, false);
 
     void *pBuffer = self->VoiceData.pBuffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBuffer, false);
+    MemoryManager::Instance().Deallocate(pBuffer, false);
 }
 }   // namespace ns_LipSynchAnim_dtor
 
@@ -233,20 +217,14 @@ struct LipSynchAnim {
   static void operator delete(void *storage);
 };
 struct FrameHeap;
-extern FrameHeap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern float fDialogueLookingExaggeration_uValue_str, fDialogueHeadPitchExaggeration_uValue_str, fDialogueHeadRollExaggeration_uValue_str, fDialogueHeadYawExaggeration_uValue_str;
 extern void *operator_new(size_t);
 extern LipSynchAnim *LipSynchAnim_ctor(void *, unsigned, unsigned, unsigned, bool);
 extern void LipSynchAnim_dtor(LipSynchAnim *);
-extern void MemoryManager_UpdateInitState(FrameHeap *, unsigned *);
-extern void MemoryManager_Deallocate(FrameHeap *, void *, unsigned);
 
 inline LipSynchAnim::~LipSynchAnim() { LipSynchAnim_dtor(this); }
 inline void LipSynchAnim::operator delete(void *storage) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, 0);
+  MemoryManager::Instance().Deallocate(storage, false);
 }
 // src: FNV LipSynchAnim frame reader and dialogue exaggeration settings.
 LipSynchAnim *LipSynchAnim_Scatter(const unsigned char *pBuffer, unsigned nBufferSize,
@@ -488,11 +466,7 @@ void LipSynchAnimDB_DBTraits_Create(unsigned __int64 arspStream, void*, void*, A
 
 // @f4 0x1401d6a50  shared/misc/LipSynchAnim.cpp:1901
 namespace ns_LipSynchAnimDB_DBTraits_Destroy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LipSynchAnim_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void LipSynchAnimDB_DBTraits_Destroy(void* arpLipSynchAnim)
 {
@@ -500,11 +474,7 @@ void LipSynchAnimDB_DBTraits_Destroy(void* arpLipSynchAnim)
     if (obj != nullptr)
     {
         LipSynchAnim_dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         *(void**)arpLipSynchAnim = nullptr;
     }
     else
@@ -976,14 +946,10 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 }
 
 extern uint32_t BSResource_REntryCache_deadbeef_LipSynchAnim;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern BSResource::Entry* BSResource_REntryCache_Create_LipSynchAnim(void* self, const BSResource::ID& arID);
 extern void BSResource_REntryCache_RemoveTombstones_LipSynchAnim(void* self);
 extern BSResource::Entry** BSResource_REntryCache_Search_LipSynchAnim(void* self, const BSResource::ID& arID, void* sentinel);
-extern void* MemoryManager_Allocate(void* memMgr, uint64_t size, uint32_t align, bool aligned);
-extern void MemoryManager_UpdateInitState(void* memMgr, uint32_t* fence);
 extern void BSResource_EntryBase_ctor_BSResourceEntryDB(void* entry, const BSResource::ID& arID);
 extern void* BSResource_DAP_Allocate(uint32_t size);
 extern void BSResource_DAP_Deallocate(void* ptr);
@@ -1115,10 +1081,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            Entry* e = (Entry*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Entry), 0, false);
+            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1154,9 +1117,6 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
 // @f4 0x1401d7a80  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_a586cead {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1204,9 +1164,7 @@ template <class Storage, class Args> struct Entry : EntryBase {
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -2717,13 +2675,7 @@ void* BSResource_EntryDBTraits_CArgs_operator_assign_LipSynchAnimDB(void* apArg1
 
 // @f4 0x1401d9360
 namespace ns_BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2731,9 +2683,7 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
     BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2741,10 +2691,6 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
 
 // @f4 0x1401d93c0
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* apArg1, int apArg2)
@@ -2752,11 +2698,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* a
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2764,13 +2706,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* a
 
 // @f4 0x1401d9420
 namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2779,12 +2715,7 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2792,13 +2723,7 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 }   // namespace ns_BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor
 
 // @f4 0x1401d9470
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSExternalAudioIO_ExternalIOInterface_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2807,12 +2732,7 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2820,13 +2740,7 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
 // @f4 0x1401d94c0
 namespace ns_LipSynchAnim_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void LipSynchAnim_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* LipSynchAnim_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2834,9 +2748,7 @@ void* LipSynchAnim_scalar_deleting_dtor(void* object, uint32_t flags)
     LipSynchAnim_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3479,18 +3391,12 @@ struct BSResource_Entry {
     uint32_t UserFlags;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

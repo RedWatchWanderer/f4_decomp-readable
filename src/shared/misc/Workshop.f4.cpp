@@ -376,10 +376,6 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
 
 // @f4 0x1401ee3e0  shared/misc/Workshop.cpp:15350
 namespace ns_Workshop_GetLoadedCounts {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -1994,32 +1990,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// The engine heap.  src: PC_PDB_2019 MemoryManager
-class MemoryManager;
-
-// The heap and its init fence.  src: PC_PDB_2019 (cbuffer, uiinitFence)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    // Returns the heap, setting it up on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitFence);
-};
-
 namespace Workshop {
     // src: PC_PDB_2019 Workshop::ContextData
     struct ContextData {
@@ -2049,7 +2019,7 @@ namespace Workshop {
         // src: PC_PDB_2019 0x1402366d0
         RequestStoreCallback(TESObjectREFR& arRef, const ContextData& arContext);
 
-        static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+        static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
         static void operator delete(void* apMem);
 
         uint64_t unk8;
@@ -3857,12 +3827,7 @@ namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const void* const std_Func_impl_vftable_lambda_99b9e662;
-
-void MemoryManager_UpdateInitState(char* apHeap, unsigned int* apInitFlag);
-void* MemoryManager_Allocate(char* apHeap, size_t aSize, unsigned int aAlign, bool aAligned);
 
 struct GridScatterTable;
 struct GridSetShimFunctor;
@@ -3899,9 +3864,7 @@ struct FuncBase
 
     FuncBase(const void* ap0, const void* ap1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* pMem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FuncImpl), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(FuncImpl), 0, false);
         if (!pMem)
             std::_Xbad_alloc();
         pImpl = ::new (pMem) FuncImpl(ap0, ap1);
@@ -7214,25 +7177,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apBase);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, const BSTArrayBase::IAllocatorFunctor& arAllocator, unsigned int auiCount,
                    unsigned int auiItemSize);
 
-// The memory manager's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class TESFileArray;
 class TESForm
 {
@@ -7283,7 +7227,7 @@ typedef BSTTuple<TESBoundObject*, unsigned int> ScrapItem;
 class HeapScrapArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
+    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     __forceinline explicit HeapScrapArray(unsigned int auiReserve)
@@ -7496,9 +7440,9 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
             strcpy_s(message, 260, Workshop_sWorkshopScrapPrompt_uValue_str);
     }
 
-    void* pCallbackMemory = MemoryManager::GetSingleton().Allocate(0x50, 0, false);
+    void* pCallbackMemory = MemoryManager::Instance().Allocate(0x50, 0, false);
     ExamineConfirmMenu::SetConfirmCallback(pCallbackMemory ? Workshop_RequestScrapCallback_ctor(pCallbackMemory, arRef, arContext, pItems) : 0);
-    void* pDataMemory = MemoryManager::GetSingleton().Allocate(0x40, 0, false);
+    void* pDataMemory = MemoryManager::Instance().Allocate(0x40, 0, false);
     ExamineConfirmMenu::InitDataScrap* pdata =
         pDataMemory ? ExamineConfirmMenu::ExamineConfirmMenu_InitDataScrap_ctor(pDataMemory, message, "$SCRAP", pname, *pItems) : 0;
     BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), UIMT_SHOW, pdata);
@@ -8220,26 +8164,7 @@ template void BSTArray<PowerUtils::PowerGrid*>::ConditionalRemove<lambda_7a77919
 
 // @f4 0x140221ad0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_WorkshopMenuNode {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -8292,7 +8217,7 @@ public:
     // Workshop::WorkshopMenuNode::Clear  // src: modding community (Buffout 4 PDB)
     void Clear();
 
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     uint8_t pad00[0x10];
     ChildArray children;  // src: reasoned (+0x10)
@@ -11280,25 +11205,6 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 
 // @f4 0x14023a900  shared/misc/Workshop.cpp:2236
 namespace ns_PowerUtils_PowerGrid_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -11351,7 +11257,7 @@ public:
 
     void operator delete(void* apMemory)
     {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 
     unsigned __int64 uiPad00;
@@ -11450,22 +11356,9 @@ PowerUtils::PowerGrid::~PowerGrid()
 
 // @f4 0x14023af30
 namespace ns_Workshop_hknpCountIntersectingRefsCollector_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// The engine's heap.  src: modding community (MemoryManager::GetSingleton)
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // A shared pair of names.
 struct Parent {
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     volatile long uiRefCount;
     BSFixedString ParentName;

@@ -1,13 +1,9 @@
 // Functions of bsshader/BSBatchRenderer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
+#include "MemoryManager.h"
 
 // @f4 0x14287e860  bsshader/BSBatchRenderer.cpp:249
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 extern void BSTArrayBase_dtor(BSTArrayBase*) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*) throw();
 extern void BSTSmallIndexScatterTableUtil_DeleteTable(void*) throw();
@@ -19,9 +15,7 @@ struct RenderHeapScope {
     ~RenderHeapScope() { etMemContextS = previous; }
 };
 inline void FreeRenderMemory(void *memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 struct BSRenderPass;
 struct PassGroup {

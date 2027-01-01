@@ -20,6 +20,10 @@
 #include "types/Sky.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TES.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESWorldSpace.h"
 
 // @f4 0x140d55d60  game/misc/SceneGraph.cpp:44
 namespace ns_SceneGraph_ctor {
@@ -58,35 +62,6 @@ float SceneGraph::GetNearDistance()
 
 // @f4 0x140d55e60  game/misc/SceneGraph.cpp:103
 namespace ns_SceneGraph_GetFarDistance {
-class TESObjectCELL
-{
-public:
-    float GetDataClipDist();
-};
-
-class BGSTerrainManager
-{
-public:
-    char cPad[0x10];
-    BGSTerrainNode* pRootNode;
-};
-
-class TESWorldSpace
-{
-public:
-    BGSTerrainManager* GetTerrainManager(bool abCreate);
-};
-
-
-class TES
-{
-public:
-    TESWorldSpace* GetWorldSpace() const;
-    char cPad[0x58];
-    TESObjectCELL* pInteriorCell;
-    char cPad60[0x38];
-    Sky* pSky;
-};
 
 extern TES* tes;
 // BSSceneGraph's fNoLODFarDistance INI settings (value members): Max, Min, Pct.
@@ -252,11 +227,7 @@ struct SceneGraph
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SceneGraph_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSSceneGraph_dtor(SceneGraph*, int);
 
 void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
@@ -265,11 +236,7 @@ void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
     BSSceneGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

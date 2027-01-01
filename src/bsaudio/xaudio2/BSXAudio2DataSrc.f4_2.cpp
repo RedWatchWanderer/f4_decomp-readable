@@ -125,10 +125,6 @@ BSXAudio2DataSrc::BSXAudio2DataSrc() : RiffData(&XA2Format), pDPDSArray(0), eAsy
 
 // @f4 0x141af5bd0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:98
 namespace ns_BSXAudio2DataSrc_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
@@ -140,9 +136,7 @@ struct MemoryContext {
 };
 
 static __forceinline void MemFree(void* apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 namespace BSResource {

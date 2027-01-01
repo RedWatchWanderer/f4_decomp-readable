@@ -43,6 +43,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x1420419c0  bsmenu/UI.cpp:88
 namespace ns_UI_ctor {
@@ -3514,26 +3515,7 @@ void TraverseEntries(Table* table) {
 
 // @f4 0x1420466e0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_CloseAllMenusFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -3791,10 +3773,6 @@ struct Object2
     void* m20;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSFixedString_dtor(void*);
 void Scaleform_RefCountImpl_Release(void*);
 
@@ -3821,11 +3799,7 @@ void BSTScatterTableBase_KillTable_UIMenuEntry(BSTScatterTableBase* apArg1, void
         if (abFreeMemory != 0)
         {
             Object2* block = (Object2*)apArg1->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+            MemoryManager::Instance().Deallocate(block, false);
             apArg1->uiSize = 0;
             apArg1->pTable = zero;
         }
@@ -5173,10 +5147,6 @@ struct BSTScatterTableEntry_BSFixedString_UIMenuEntry
     void* pNext; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* Scaleform_RefCountImpl_Release(void*, int);
 
@@ -5190,11 +5160,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5203,10 +5169,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_UIMenuEntry(BSTScatterTableEntry
 // @f4 0x1420480c0
 namespace ns_Scaleform_Ptr_IMenu_scalar_deleting_dtor {
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Scaleform_Ptr_IMenu {
     void* pObject;
@@ -5219,10 +5181,7 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
         Scaleform_RefCountImpl_Release(p);
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5230,12 +5189,6 @@ extern "C" Scaleform_Ptr_IMenu* Scaleform_Ptr_IMenu_scalar_deleting_dtor(Scalefo
 
 // @f4 0x142048120
 namespace ns_std_unique_ptr_scalar_deleting_dtor_UIMessage {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
@@ -5249,10 +5202,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -5260,10 +5210,6 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_UIMessage(std_unique_ptr_sc
 
 // @f4 0x142048190
 namespace ns_UI_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void UI_dtor(void*, int);
 
 void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5271,11 +5217,7 @@ void* UI_scalar_deleting_dtor(void* apArg1, int apArg2)
     UI_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -115,15 +115,10 @@ TESFaction::TESFaction()
 }   // namespace ns_TESFaction_ctor
 
 // @f4 0x1405a5790  shared/tesforms/character/TESFaction.cpp:606
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 inline void* AllocateFromHeap(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct EntryName {

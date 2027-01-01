@@ -1,20 +1,14 @@
 // Functions of bsscript/BSScriptInternalVDescTable in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "MemoryManager.h"
 
 // @f4 0x142793fb0  bsscript/BSScriptInternalVDescTable.cpp:46
 // Sets up a table: remembers two counts and allocates the combined number of entries,
 // each entry starting with an empty cached string.
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct CachedString {

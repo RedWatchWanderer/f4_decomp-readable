@@ -15,6 +15,7 @@
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
 
 // @f4 0x1400f41d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -631,10 +632,6 @@ int SetCullMarkersMultiBoundFunctor_operator_call(Functor* self, RefHolder* h)
 // @f4 0x1401087a0
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_TESModelDB {
 extern "C" void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles_vftable[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -652,13 +649,6 @@ struct BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles>::scalar deleting destructor. src: reasoned name
@@ -673,7 +663,7 @@ void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(u
         delete block;
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -681,20 +671,14 @@ void* BSAutoQueuedResourceCollection_TESModelDB_TESQueuedHandles::DeletingDtor(u
 
 // @f4 0x140108830
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
-struct MemoryManager;
 struct ReferenceList;
 struct ReferencedObject;
 struct ReferenceLink;
 
 typedef void (*ReferenceLinkCleanup)(ReferenceLink* link, void* context);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll(ReferenceList* list, ReferenceLinkCleanup cleanup, void* context);
 void NiPointer_ImageSpaceModifierInstance_dtor(ReferenceList* list);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ReferenceList
 {
@@ -711,11 +695,7 @@ ReferenceList* ReferenceList::BSSimpleList_NiPointer_ImageSpaceModifierInstance_
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -723,13 +703,8 @@ ReferenceList* ReferenceList::BSSimpleList_NiPointer_ImageSpaceModifierInstance_
 
 // @f4 0x1401088a0
 namespace ns_BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BGSDefaultObject_ptr {
@@ -748,9 +723,7 @@ void* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTAr
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -758,13 +731,7 @@ void* BSTArray_BGSDefaultObject_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTAr
 
 // @f4 0x140108920
 namespace ns_BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_PositionPlayerEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -773,12 +740,7 @@ void* BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -787,13 +749,7 @@ void* BSTEventSink_PositionPlayerEvent_scalar_deleting_dtor(PolymorphicObject* o
 
 // @f4 0x140108970
 namespace ns_BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_BSResource_Archive2_StreamOpenedEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -802,12 +758,7 @@ void* BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor(Po
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -816,20 +767,13 @@ void* BSTEventSink_BSResource_Archive2_StreamOpenedEvent_scalar_deleting_dtor(Po
 
 // @f4 0x1401089c0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BGSDistantObjectBlock {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSResource_EntryBase_dtor(void* object);
 
 void* BSResource_Entry_scalar_deleting_dtor_BGSDistantObjectBlock(void* object, unsigned int flags)
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -837,20 +781,13 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSDistantObjectBlock(void* object, 
 
 // @f4 0x140108a20
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BGSDistantTreeBlock {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSResource_EntryBase_dtor(void* object);
 
 void* BSResource_Entry_scalar_deleting_dtor_BGSDistantTreeBlock(void* object, unsigned int flags)
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -858,20 +795,13 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSDistantTreeBlock(void* object, un
 
 // @f4 0x140108a80
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BGSTerrainChunk {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSResource_EntryBase_dtor(void* object);
 
 void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainChunk(void* object, unsigned int flags)
 {
     BSResource_EntryBase_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -879,11 +809,6 @@ void* BSResource_Entry_scalar_deleting_dtor_BGSTerrainChunk(void* object, unsign
 
 // @f4 0x140108ae0
 namespace ns_NiPointer_TESObjectREFR_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct TESObjectREFR {
@@ -909,10 +834,7 @@ extern "C" NiPointer_TESObjectREFR* NiPointer_TESObjectREFR_scalar_deleting_dtor
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -923,11 +845,7 @@ namespace ns_SettingT_INIPrefSettingCollection_scalar_deleting_dtor {
 extern "C" void* SettingT_INIPrefSettingCollection_vftable;
 extern "C" void SettingT_INIPrefSettingCollection_InitCollection(void* self);
 extern "C" void Setting_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* SettingT_INIPrefSettingCollection_pCollection;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct SettingT_INIPrefSettingCollection {
     void* vtable;
@@ -941,10 +859,7 @@ extern "C" SettingT_INIPrefSettingCollection* SettingT_INIPrefSettingCollection_
     reinterpret_cast<INIPrefSettingCollection*>(mgr)->Remove(reinterpret_cast<Setting*>(self));
     Setting_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -953,21 +868,12 @@ extern "C" SettingT_INIPrefSettingCollection* SettingT_INIPrefSettingCollection_
 // @f4 0x140108be0
 namespace ns_AddCellGrassTask_scalar_deleting_dtor {
 struct AddCellGrassTask;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void QueuedFile_dtor(AddCellGrassTask* task);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeTaskMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 AddCellGrassTask* AddCellGrassTask_scalar_deleting_dtor(AddCellGrassTask* task, uint32_t deleteFlags)
@@ -982,20 +888,13 @@ AddCellGrassTask* AddCellGrassTask_scalar_deleting_dtor(AddCellGrassTask* task, 
 
 // @f4 0x140108c40
 namespace ns_BGSAutoWater_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BGSAutoWater_dtor(void* object);
 
 void* BGSAutoWater_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BGSAutoWater_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1003,10 +902,6 @@ void* BGSAutoWater_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x140108ca0
 namespace ns_BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSMaterialDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSMaterialDB(void* apArg1, int apArg2)
@@ -1014,11 +909,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_BSMaterialDB(void* apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1031,60 +922,39 @@ public:
     void* INIPrefSettingCollection_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void SettingCollectionList_Setting_dtor(void* object);
 
 void* INIPrefSettingCollection::INIPrefSettingCollection_scalar_deleting_dtor(unsigned int flags)
 {
     SettingCollectionList_Setting_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_INIPrefSettingCollection_scalar_deleting_dtor
 
 // @f4 0x140108d60
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void ModelLoader_dtor(void* object);
 
 void* ModelLoader_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     ModelLoader_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140108dc0
 namespace ns_TES_ParticleObjectCache_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void TES_ParticleObjectCache_dtor(void* object);
 
 void* TES_ParticleObjectCache_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TES_ParticleObjectCache_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1097,20 +967,13 @@ public:
     void* TES_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void TES_dtor(void* object);
 
 void* TES::TES_scalar_deleting_dtor(unsigned int flags)
 {
     TES_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1118,20 +981,13 @@ void* TES::TES_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x140108e80
 namespace ns_TESDataHandler_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void TESDataHandler_dtor(void* object);
 
 void* TESDataHandler_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESDataHandler_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1139,20 +995,13 @@ void* TESDataHandler_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x140108ee0
 namespace ns_TESIdleManager_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void TESIdleManager_dtor(void* object);
 
 void* TESIdleManager_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESIdleManager_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1160,20 +1009,13 @@ void* TESIdleManager_scalar_deleting_dtor(void* object, unsigned int flags)
 
 // @f4 0x140108f40
 namespace ns_TESWaterSystem_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void TESWaterSystem_dtor(void* object);
 
 void* TESWaterSystem_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     TESWaterSystem_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

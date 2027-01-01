@@ -635,12 +635,6 @@ struct BSTList
     BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pList;
 };
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTList_Clear_BGSImpactManager(BSTList* owner)
 {
     if (owner->pList != NULL)
@@ -649,9 +643,7 @@ void BSTList_Clear_BGSImpactManager(BSTList* owner)
         while (pcurrent != owner->pList)
         {
             BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = pcurrent->pNext;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            MemoryManager::Instance().Deallocate(pcurrent, false);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -855,10 +847,7 @@ void FileFinder::Close()
     void* value = FileFinder_pFinder;
     if (value != 0) {
         FileFinder_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
 }
 
@@ -1272,19 +1261,10 @@ void BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy(SubtitleManager* apPt
 
 // @f4 0x140d4cb00  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BGSImpactManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTList_DestroyList_BGSImpactManager(layout::BSTList_CollisionSoundHistoryItem* apArg1)
 {
     void* lValue = apArg1->pList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BGSImpactManager
@@ -1418,19 +1398,12 @@ void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Destruct
 
 // @f4 0x140d4cce0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSInputEnableLayer {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class BSInputEnableLayer {
 public:
     unsigned DecRef();
 
     static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 
@@ -1904,10 +1877,6 @@ void BSSearchPath_InitCallback()
 
 // @f4 0x140d4d290  bsmain/Setting.h:1137
 namespace ns_SettingT_RegSettingCollection_InitCollection {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void* SettingT_RegSettingCollection_pCollection;
 extern "C" uint8_t RegSettingCollection_vftable[];
 
@@ -1925,11 +1894,8 @@ extern "C" void SettingT_RegSettingCollection_InitCollection()
     if (SettingT_RegSettingCollection_pCollection != nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     RegSettingCollection* obj = static_cast<RegSettingCollection*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x128, false, false));
+        MemoryManager::Instance().Allocate(0x128, false, false));
     if (obj != nullptr) {
         obj->pHandle = nullptr;
         obj->unk08 = 0;
@@ -8254,12 +8220,8 @@ template void* BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 // @f4 0x140d53350  game/misc/Main.cpp:1314
 namespace ns_InitGameDataThread_Start {
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern void* InitGameDataThread_pInstance;
 extern const void* const InitGameDataThread_vftable[];
-extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
 extern void BSThread_ctor(void* thread) throw();
 extern bool BSThread_Initialize(void* thread, uint32_t stackSize, const char* name) throw();
 
@@ -8282,9 +8244,7 @@ void InitGameDataThread_Start()
     SavedContext context;
     context.saved = etMemContextS;
     etMemContextS = 0x56;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    LocalInitGameDataThread* thread = (LocalInitGameDataThread*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(LocalInitGameDataThread), 0, false);
+    LocalInitGameDataThread* thread = (LocalInitGameDataThread*)MemoryManager::Instance().Allocate(sizeof(LocalInitGameDataThread), 0, false);
     if (thread) {
         BSThread_ctor(thread);
         thread->vtable = InitGameDataThread_vftable;
@@ -8301,11 +8261,6 @@ void InitGameDataThread_Start()
 // @f4 0x140d53420  game/misc/Main.cpp:1120
 namespace ns_VMInitThread_Start {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // VMInitThread (anonymous namespace) vtable.  src: RTTI
 extern const void* VMInitThread_vftable[];
@@ -8333,9 +8288,7 @@ extern InitThread* VMInitThread_pInstance;
 // Creates the VM initialisation thread and starts it.
 void VMInitThread_Start()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(InitThread), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(InitThread), 0, false);
     InitThread* thread;
     if (memory)
     {

@@ -841,11 +841,7 @@ namespace ns_CleanupQueue_dtor_MuzzleFlashQueuePolicy {
 // CleanupQueue<MuzzleFlashQueuePolicy, PointerCleanupPolicy, DoNothingProcessPolicy,
 // DoNothingPostCleanupPolicy>::~CleanupQueue() -- Game/Misc/DeferredDeleter.cpp
 
-extern char MemoryManager_Instance_cbuffer[];                      // MemoryManager singleton buffer (cbuffer)
-extern uint32_t MemoryManager_Instance_uiinitFence;                    // MemoryManager singleton init fence
 extern void* BSTSingletonSDMBase_pinstanceS_MuzzleFlashQueuePolicy;                       // BSTSingletonSDM<CleanupQueue<MuzzleFlash...>>::pinstanceS
-
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);   // MemoryManager::UpdateInitState
 
 class IDDQueueCollection
 {
@@ -862,9 +858,7 @@ public:
 
     void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -2654,24 +2648,6 @@ template class QueueWithOverflow<const MuzzleFlash*, 32>;
 
 // @f4 0x140d316a0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_MovieResource_4_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -2768,24 +2744,6 @@ bool TargetQueue::Pop(MovieResource& arItem)
 
 // @f4 0x140d317d0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_Pop_BSPointerHandle_TESObjectREFR {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -2882,24 +2840,6 @@ bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 
 
 // @f4 0x140d318e0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_Pop_BSPointerHandle_2048 {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -2996,24 +2936,6 @@ bool TargetQueue::Pop(BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 
 
 // @f4 0x140d319f0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_Pop_BSAnimationGraphManager {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3155,24 +3077,6 @@ bool TargetQueue::Pop(BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIn
 
 // @f4 0x140d31b90  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_Pop_BipedAnim {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3239,7 +3143,7 @@ class BipedAnim {
 public:
     volatile long iRefCount;
     ~BipedAnim();
-    static __forceinline void operator delete(void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
+    static __forceinline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class P = BSTSmartPointerIntrusiveRefCount>
@@ -3297,24 +3201,6 @@ bool TargetQueue::Pop(BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCoun
 
 // @f4 0x140d31d40  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_BSCloneReserver_64_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3465,24 +3351,6 @@ bool TargetQueue::Pop(NiPointer<BSCloneReserver>& arItem)
 
 // @f4 0x140d31ed0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3574,24 +3442,6 @@ bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 
 // @f4 0x140d32060  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_2048_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3683,24 +3533,6 @@ bool TargetQueue::Pop(NiPointer<BSTempEffect>& arItem)
 
 // @f4 0x140d321f0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_NiAVObject_64_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -3851,24 +3683,6 @@ bool TargetQueue::Pop(NiPointer<NiAVObject>& arItem)
 
 // @f4 0x140d32380  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_QueuedFile_64_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>

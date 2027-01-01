@@ -1397,13 +1397,7 @@ void BSTScatterTableBase_dtor_BSPathingDoor(layout::BSTScatterTableBase_unsigned
 
 // @f4 0x140779350
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingDoor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingDoor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* object, uint32_t flags)
@@ -1412,12 +1406,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1426,13 +1415,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
 // @f4 0x1407793a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingDoor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingDoor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* object, uint32_t flags)
@@ -1441,12 +1424,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1457,11 +1435,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingDoor(PolymorphicObject* ob
 namespace ns_BSTDerivedCreator_PathingDoor_BSPathingDoor_scalar_deleting_dtor {
 // Forward declarations for MemoryManager globals and functions
 extern void *IBSTCreator_BSPathingDoor_vftable;
-extern void *MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(void *param1, unsigned int *param2);
-extern void MemoryManager_Deallocate(void *param1, void *param2, int param3);
 
 struct BSTDerivedCreator_PathingDoor {
     void *vtable;
@@ -1471,10 +1444,7 @@ struct BSTDerivedCreator_PathingDoor {
 BSTDerivedCreator_PathingDoor *BSTDerivedCreator_PathingDoor_BSPathingDoor_scalar_deleting_dtor(BSTDerivedCreator_PathingDoor *thisPtr, char shouldDelete) {
     thisPtr->vtable = &IBSTCreator_BSPathingDoor_vftable;
     if (shouldDelete & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, thisPtr, 0);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -1482,21 +1452,13 @@ BSTDerivedCreator_PathingDoor *BSTDerivedCreator_PathingDoor_BSPathingDoor_scala
 
 // @f4 0x140779440
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingDoor(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1513,34 +1475,19 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<BSPathingDoor> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BSPathingDoor>* IBSTCreator_BSPathingDoor_ScalarDeletingDestructor(IBSTCreator<BSPathingDoor>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BSPathingDoor>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
 }   // namespace ns_IBSTCreator_BSPathingDoor_scalar_deleting_dtor
 
 // @f4 0x1407794e0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingDoor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1549,12 +1496,7 @@ void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1562,11 +1504,6 @@ void* BSPathingDoor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
 // @f4 0x140779530
 namespace ns_PathingDoor_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 struct BSPathingLocation
 {
 	~BSPathingLocation() throw();
@@ -1588,9 +1525,7 @@ public:
 
 	static void operator delete(void* memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+		MemoryManager::Instance().Deallocate(memory, false);
 	}
 
 	void* PathingDoor_scalar_deleting_dtor(uint32_t flags);

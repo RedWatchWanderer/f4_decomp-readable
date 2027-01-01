@@ -2064,13 +2064,9 @@ void PlayerCharacterQuestEvent_Notify(uint32_t aChangeType, uint64_t aQuestObjec
 
 // @f4 0x140e99470  game/ai/PlayerCharacter.cpp:1183
 namespace ns_PlayerCharacter_CreateJunkContainer {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool a);
 extern "C" void* TESObjectREFR_ctor(void* self);
 extern "C" void TESForm_SetTemporary(void* self);
 extern "C" void TESObjectREFR_MakeInventoryChanges(void* self);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* pDefLootBag;
 
 struct PlayerCharacter {
@@ -2080,10 +2076,7 @@ struct PlayerCharacter {
 
 extern "C" void PlayerCharacter_CreateJunkContainer(PlayerCharacter* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x110, 0x10, true);
+    void* mem = MemoryManager::Instance().Allocate(0x110, 0x10, true);
     void* obj;
     if (mem != nullptr) {
         obj = TESObjectREFR_ctor(mem);
@@ -2289,11 +2282,6 @@ struct NiAVObjectVtbl
 
 extern "C" int TESObjectREFR_GetShieldObject(PlayerCharacter* self);
 extern "C" void BipedAnim_dtor(BipedAnim* self);
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
-extern "C" void MemoryManager_Deallocate(void* buffer, void* ptr, bool freeMem);
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 static __forceinline bool AddRef(BipedAnim* biped)
 {
@@ -2324,9 +2312,7 @@ static __forceinline BipedAnim* GetBipedPtr(PlayerCharacter* self, bool firstPer
 static __forceinline void ReleaseBiped(BipedAnim* biped)
 {
     BipedAnim_dtor(biped);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, biped, false);
+    MemoryManager::Instance().Deallocate(biped, false);
 }
 
 void PlayerCharacter::HideShield() // src: PC_PDB_2019 0x140e99940
@@ -4173,25 +4159,7 @@ public:
 
 extern PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 allocation declarations.
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence) throw();
-
-public:
-    void Deallocate(void* block, bool aligned) throw();
-
-    static MemoryManager& GetSingleton() throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: PC_PDB_2019 visibility declarations.
 namespace BSPrecomputedVisibility {
@@ -4207,7 +4175,7 @@ public:
         if (_InterlockedDecrement(&refCount) == 0)
         {
             this->~CellVisibilityData();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -5140,17 +5108,9 @@ namespace ns_PlayerCharacter_Set3D {
 // src: PC_PDB_2019 0x140e9ff30
 // PlayerCharacter::Set3D
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* manager, int32_t* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool alignedPool);
-
 inline void DeallocateFromHeap(void* apMemory)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMemory, false);
+	MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 class NiNode;
@@ -7729,9 +7689,7 @@ struct Object3
     void* m428;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int hPlayer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_ProcessLists;
 void TESObjectREFR_InitAnimation(PlayerCharacter*);
 int Actor_GetCurrentProcessType(PlayerCharacter*);
@@ -7740,9 +7698,6 @@ void* AIProcess_ctor(void*);
 void* AIProcess_dtor(void*);
 void* AIProcess_MoveToHigh(void*, PlayerCharacter*);
 void* ProcessLists_RemoveReference(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
 {
@@ -7751,18 +7706,10 @@ void PlayerCharacter_Resurrect(PlayerCharacter* apArg1)
     {
         void* value = apArg1->pCurrentProcess;
         AIProcess_dtor(apArg1->pCurrentProcess);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
         value5 = value;
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xe8, 0, 0);
+    void* memory = MemoryManager::Instance().Allocate(0xe8, 0, false);
     void* value9 = memory;
     if (memory != 0)
     {
@@ -22540,10 +22487,6 @@ bool PlayerCharacter::IsPowerAttackCoolingDown() const
 
 // @f4 0x140eb8e80  game/ai/PlayerCharacter.cpp:15355
 namespace ns_PlayerCharacter_AddWornItem {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: modding community (BSIntrusiveRefCounted: the reference count first)
 struct ExtraDataList {
     volatile long uiRefCount;  // 00
@@ -22565,10 +22508,7 @@ struct BSTSmartPointer_ExtraDataList {
         ExtraDataList* released = pPtr;
         if (released && _InterlockedDecrement(&released->uiRefCount) == 0) {
             ExtraDataList_dtor(released);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(released, false);
+            MemoryManager::Instance().Deallocate(released, false);
         }
     }
 };

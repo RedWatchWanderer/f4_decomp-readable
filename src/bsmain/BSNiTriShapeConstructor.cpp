@@ -28,11 +28,6 @@ struct BSNiTriShapeConstructor {
     void *unk20;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void *lock, void *state);
-
 BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *self, RefCounted *apParent)
 {
     self->spParentNode = apParent;
@@ -44,13 +39,9 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
     self->pIndicesArray = 0;
     self->unk20 = 0;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->pVertexArray = MemoryManager_Instance_cbuffer.Allocate(0xbfff4, 0, false);
+    self->pVertexArray = MemoryManager::Instance().Allocate(0xbfff4, 0, false);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *block = MemoryManager_Instance_cbuffer.Allocate(0xffff0, 0, false);
+    void *block = MemoryManager::Instance().Allocate(0xffff0, 0, false);
     if (block != 0)
     {
         int count = 0xfffe;
@@ -69,9 +60,7 @@ BSNiTriShapeConstructor *BSNiTriShapeConstructor_ctor(BSNiTriShapeConstructor *s
     }
     self->pColorArray = block;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->pIndicesArray = MemoryManager_Instance_cbuffer.Allocate(0x5fffa, 0, false);
+    self->pIndicesArray = MemoryManager::Instance().Allocate(0x5fffa, 0, false);
 
     return self;
 }
@@ -344,12 +333,8 @@ struct Obj3
     virtual void AttachChild(void*, bool);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 class IRendererResourceManager;
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_GetThreadScrapHeap(void*);
 void ScrapHeap_Deallocate(void*, void*);
 void* ScrapHeap_Allocate(void*, unsigned __int64, unsigned __int64);
 void* memcpy_2(void*, const void*, unsigned __int64);
@@ -359,11 +344,7 @@ void BSNiTriShapeConstructor::Flush()
 {
     if (uiVertexCount > 0 && uiIndicesCount > 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* pscrapheap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* pscrapheap = MemoryManager::Instance().GetThreadScrapHeap();
         void* positions = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiVertexCount * 12, 8);
         void* colors = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiVertexCount * 16, 8);
         void* indices = ScrapHeap_Allocate(pscrapheap, (unsigned __int64)uiIndicesCount * 2, 8);

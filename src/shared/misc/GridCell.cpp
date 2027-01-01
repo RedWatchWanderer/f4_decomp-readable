@@ -27,7 +27,6 @@
 
 // @f4 0x1401d2c30  shared/misc/GridCell.cpp:73
 namespace ns_GridCellArray_dtor {
-struct MemoryManager;
 struct GridCell;
 struct GridCellArray;
 
@@ -64,14 +63,10 @@ struct GridCellArray
 
 extern const void* GridCellArray_vftable[];
 extern GridSettings* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void GridArray_dtor(GridCellArray* grid);
 void GridArray_KillAll(GridCellArray* grid);
 void TESObjectCELL_KillStatics();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSTArrayHeapAllocator_Deallocate(GridEntries* entries);
 void BSTArrayBase_dtor(BSTArrayBase* size);
 void BSTArrayHeapAllocator_dtor(GridEntries* entries);
@@ -95,9 +90,7 @@ void GridCellArray_dtor(GridCellArray* grid)
         TESObjectCELL_KillStatics();
 
     GridCell** cells = grid->pGridCellA;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cells, false);
+    MemoryManager::Instance().Deallocate(cells, false);
 
     DestroyEntries(grid->QueuedDetachA);
     DestroyEntries(grid->QueuedAttachA);
@@ -1468,13 +1461,8 @@ struct QueuedDetach {
 template BSTArray<ns_BSTArray_GridCellArray_QueuedDetach_BSTArrayHeapAllocator_dtor::QueuedDetach, BSTArrayHeapAllocator>::~BSTArray();
 
 // @f4 0x1401d47a0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void GridCellArray_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1482,9 +1470,7 @@ void* GridCellArray_scalar_deleting_dtor(void* object, uint32_t flags)
     GridCellArray_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

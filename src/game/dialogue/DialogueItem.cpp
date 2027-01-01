@@ -109,14 +109,10 @@ struct ResponseListWrapper
     void* pHead;
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern "C" uint8_t BSTArrayBase_IAllocatorFunctor_vftable;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArrayBase_ctor(void*);
 void BSTArrayHeapAllocator_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 int BSTArrayBase_AddUninitialized(void*, void*, int, int);
 void* ResponseListWrapper_ClearResponseList(void*);
 void* TESTopicInfo_CloneResponseList(void*, void*);
@@ -149,11 +145,7 @@ void* DialogueItem_ctor_TESQuest(DialogueItem* apThis, TESQuest* apQuest, TESTop
         {
             do
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x40, 0, 0);
+                void* memory = MemoryManager::Instance().Allocate(0 + 0x40, 0, false);
                 void* tESTopic;
                 if (memory != 0)
                 {
@@ -679,18 +671,9 @@ void DialogueItem::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x140ca0f70  game/dialogue/DialogueItem.cpp:283
 namespace ns_DialogueItem_LoadGame {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)
-
 // src: reasoned name (the singleton accessor, inlined)
 struct MemoryManagerAccess : MemoryManager
 {
-    static __forceinline MemoryManager& Get()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
 };
 
 // src: PC_PDB_2019
@@ -752,7 +735,7 @@ void DialogueItem::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     lResponses.SetSize(uiCount);
     for (uint32_t i = 0; i < uiCount; ++i) {
         DialogueResponse*& rpResponse = lResponses[i];
-        void* pMemory = MemoryManagerAccess::Get().Allocate(sizeof(DialogueResponse), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(DialogueResponse), 0, false);
         DialogueResponse* pResponse = pMemory ? static_cast<DialogueResponse*>(pMemory)->DialogueResponse_ctor() : 0;
         rpResponse = pResponse;
         pResponse->LoadGame(apLoadGameBuffer);
@@ -937,17 +920,6 @@ public:
     void* data;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct QueuedEntry {
     void BSFixedStringCS_dtor();
 
@@ -975,7 +947,7 @@ void QueuedEntryArray::ClearArray_DialogueResponse_BSTArrayHeapAllocator(bool ab
         if (entry) {
             entry->name.~BSFixedString();
             entry->BSFixedStringCS_dtor();
-            GetMemoryManager()->Deallocate(entry, false);
+            MemoryManager::Instance().Deallocate(entry, false);
         }
     }
     if (data) {
@@ -1043,11 +1015,6 @@ void DialogueResponse_dtor(void* param) {
 
 // @f4 0x140ca17b0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_DialogueResponse_operator_call {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSFixedString_dtor(char*);
 void BSFixedStringCS_dtor(char*);
 
@@ -1057,10 +1024,7 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
     if (apThing != 0) {
         BSFixedString_dtor((apThing + 0x18));
         BSFixedStringCS_dtor(apThing);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(apThing, false);
+        MemoryManager::Instance().Deallocate(apThing, false);
     }
     return BSContainer::Continue;
 }
@@ -1068,19 +1032,12 @@ uint32_t BSContainer_ArrayElementDeleter_DialogueResponse_operator_call(char* se
 
 // @f4 0x140ca1820
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void BSFixedStringCS_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* DialogueResponse_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

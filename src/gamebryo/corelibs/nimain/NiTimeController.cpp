@@ -21,6 +21,7 @@
 #include "types/NiTimeController.h"
 #include "layout/NiPointer_NiTimeController.h"
 #include "layout/NiTimeController.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ba6410  gamebryo/corelibs/nimain/NiTimeController.cpp:425
 namespace ns_NiTimeController_CopyMembers {
@@ -1039,10 +1040,6 @@ namespace ns_NiTimeController_scalar_deleting_dtor {
 extern "C" void* NiTimeController_vftable;
 extern "C" void* NiRefObject_vftable;
 extern "C" volatile long NiRefObject_ms_uiObjects;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 typedef void (*FUN_VTABLE_DTOR_141ba7080)(void*);
 
@@ -1077,10 +1074,7 @@ extern "C" void* NiTimeController_scalar_deleting_dtor(NiTimeController_141ba708
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

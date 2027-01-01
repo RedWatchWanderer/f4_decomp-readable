@@ -1866,13 +1866,7 @@ BSContainer::ForEachResult AccumulateSceneFunctor::operator()(TESObjectCELL& arC
 
 // @f4 0x1401e00b0
 namespace ns_BSInputEventUser_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1881,12 +1875,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1895,13 +1884,7 @@ void* BSInputEventUser_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
 // @f4 0x1401e0100
 namespace ns_LocalMapCamera_DefaultState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1910,12 +1893,7 @@ void* LocalMapCamera_DefaultState_scalar_deleting_dtor(PolymorphicObject* object
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -1951,12 +1929,8 @@ struct DefaultState
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char LocalMapCamera_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESCamera_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
 {
@@ -1981,11 +1955,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
     TESCamera_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1993,13 +1963,7 @@ void* LocalMapCamera_scalar_deleting_dtor(LocalMapCamera* apArg1, int apArg2)
 
 // @f4 0x1401e01f0
 namespace ns_TESCameraState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSInputEventUser_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2008,12 +1972,7 @@ void* TESCameraState_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fl
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2710,22 +2669,15 @@ void NiMatrix3::MultiplyTranspose(const NiPoint3& arSrc, NiPoint3& arDest) const
 // @f4 0x1401e09a0  bsshader/BSDistantObjectInstanceRenderer.h:48
 namespace ns_BSDistantObjectInstanceRenderer_QInstance {
 class EffectManager;
-struct MemoryManager;
 
 extern EffectManager* BSDistantObjectInstanceRenderer_pInstance;
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 EffectManager* BSDistantObjectInstanceRenderer_ctor(void* memory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateEffectManager()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+    return MemoryManager::Instance().Allocate(0x80, 0, false);
 }
 
 struct AllocationContextScope

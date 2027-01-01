@@ -416,10 +416,6 @@ void BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_dtor(void* apArg1)
 
 // @f4 0x1407e6a40
 namespace ns_BGSStoryEventMember_dtor {
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
-
 // The block holder.  src: reasoned name
 struct BGSStoryEventMember
 {
@@ -434,25 +430,17 @@ void BGSStoryEventMember_dtor(BGSStoryEventMember* self)
     if (!block)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     self->Name_pString = NULL;
 }
 }   // namespace ns_BGSStoryEventMember_dtor
 
 // @f4 0x1407e6aa0
 namespace ns_BGSStoryEventMember_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Returns the block to the engine heap.  Original: BGSStoryEventMember::scalar deleting destructor. src: reasoned name
 static inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // An object owning one heap block at 0x08.  src: reasoned name
@@ -582,19 +570,9 @@ void BGSAssualtActorEvent_CreateMembers()
 
 // @f4 0x1407e70e0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSStoryEventMember_BSTArrayHeapAllocator_DestructItems {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
-
 inline void ReleaseAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 struct BGSStoryEventMember
@@ -890,10 +868,6 @@ struct EntryArray {
 };
 
 extern EntryArray BGSAssualtActorEvent_MemberArray;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -907,9 +881,7 @@ void atexit_BGSAssualtActorEvent_MemberArray() {
             do {
                 void* resource = entry->resource;
                 if (resource) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, 0);
+                    MemoryManager::Instance().Deallocate(resource, false);
                     entry->resource = 0;
                 }
                 ++entry;
@@ -937,10 +909,6 @@ struct EntryArray {
 };
 
 extern EntryArray BGSKillActorEvent_MemberArray;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -954,9 +922,7 @@ void atexit_BGSKillActorEvent_MemberArray() {
             do {
                 void* resource = entry->resource;
                 if (resource) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, 0);
+                    MemoryManager::Instance().Deallocate(resource, false);
                     entry->resource = 0;
                 }
                 ++entry;
@@ -984,10 +950,6 @@ struct EntryArray {
 };
 
 extern EntryArray BGSTriggerMineExplosionEvent_MemberArray;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1001,9 +963,7 @@ void atexit_BGSTriggerMineExplosionEvent_MemberArray() {
             do {
                 void* resource = entry->resource;
                 if (resource) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, 0);
+                    MemoryManager::Instance().Deallocate(resource, false);
                     entry->resource = 0;
                 }
                 ++entry;

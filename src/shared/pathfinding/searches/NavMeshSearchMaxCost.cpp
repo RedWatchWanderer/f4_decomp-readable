@@ -8,6 +8,7 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "shared/BSTObjectArenaHeapAlloc.h"
+#include "MemoryManager.h"
 
 // @f4 0x14078c1b0  shared/pathfinding/searches/NavMeshSearchMaxCost.cpp:104
 namespace ns_NavMeshSearchMaxCost_ctor {
@@ -126,22 +127,14 @@ void BSFastNavmeshEdgeHandleArray::BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeap
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_dtor
 
 // @f4 0x14078cae0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSNavmeshSearchFilters_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSNavmeshSearchMaxCostFilters_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSNavmeshSearchFilters_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -152,15 +145,10 @@ struct NavMeshSearchMaxCost
 {
     const void* vtable;
 };
-struct MemoryManager;
 
 extern const void* const NavMeshSearchMaxCost_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSNavmeshSearch_dtor(NavMeshSearchMaxCost* search);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMaxCost* search, uint32_t deleteFlags)
 {
@@ -168,9 +156,7 @@ NavMeshSearchMaxCost* NavMeshSearchMaxCost_scalar_deleting_dtor(NavMeshSearchMax
     BSNavmeshSearch_dtor(search);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, search, false);
+        MemoryManager::Instance().Deallocate(search, false);
     }
     return search;
 }

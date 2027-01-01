@@ -11,6 +11,7 @@
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x142876370  bsshader/shaders/BSDFCompositeShader.cpp:125
 namespace ns_BSDFCompositeShader_dtor {
@@ -1490,13 +1491,9 @@ struct BSTriShape
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSDFCompositeShader_vftable_NiRefObject[];
 extern unsigned char BSDFCompositeShader_vftable_BSReloadShaderI[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern BSDFCompositeShader* BSDFCompositeShader_pInstance;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSShader_dtor(void*);
 
 void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int apArg2)
@@ -1515,11 +1512,7 @@ void* BSDFCompositeShader_scalar_deleting_dtor(BSDFCompositeShader* apArg1, int 
     BSShader_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

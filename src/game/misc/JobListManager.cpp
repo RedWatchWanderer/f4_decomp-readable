@@ -1854,10 +1854,6 @@ struct ManagerJL { char pad00[0x8]; BSEventFlag JobsDone; };   // the members us
 struct std_unique_ptr_JobListManager_ManagerJL { ManagerJL* _Myptr; };   // the members used here
 
 void BSJobs_JobList_dtor(char*);
-void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, void*, uint32_t);
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -1867,10 +1863,7 @@ void std_unique_ptr_dtor_JobListManager(std_unique_ptr_JobListManager_ManagerJL*
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(reinterpret_cast<char*>(value1->JobsDone.hEvent));
         BSJobs_JobList_dtor(reinterpret_cast<char*>(value1));
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value1, 0);
+        MemoryManager::Instance().Deallocate(value1, false);
     }
 }
 }   // namespace ns_std_unique_ptr_dtor_JobListManager
@@ -2078,10 +2071,6 @@ void JobListManager_lambda_aee5316a_operator_call()
 // @f4 0x140cbfa50  VC/Memory:1149
 namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call {
 void BSJobs_JobList_dtor(char*);
-void MemoryManager_UpdateInitState(char*, uint32_t*);
-void MemoryManager_Deallocate(char*, char*, uint32_t);
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* imp_CloseHandle;
 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
@@ -2090,20 +2079,13 @@ void std_default_delete_JobListManager_ManagerJL_operator_call(char* self, char*
     if (_Ptr != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((_Ptr + 0x8)));
         BSJobs_JobList_dtor(_Ptr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, 0);
+        MemoryManager::Instance().Deallocate(_Ptr, false);
     }
 }
 }   // namespace ns_std_default_delete_JobListManager_ManagerJL_operator_call
 
 // @f4 0x140cbfac0
 namespace ns_BSResource_Entry_scalar_deleting_dtor_BSShaderData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryBase_dtor(void*, int);
 
 void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg2)
@@ -2111,11 +2093,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
     BSResource_EntryBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2125,11 +2103,7 @@ void* BSResource_Entry_scalar_deleting_dtor_BSShaderData(void* apArg1, int apArg
 namespace ns_JobListManager_ManagerJL_scalar_deleting_dtor {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 extern "C" void BSJobs_JobList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* imp_CloseHandle;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct ManagerJL {
     void* pJob;
@@ -2141,10 +2115,7 @@ extern "C" ManagerJL* JobListManager_ManagerJL_scalar_deleting_dtor(ManagerJL* s
     CloseHandle(self->JobsDone);
     BSJobs_JobList_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2162,13 +2133,9 @@ struct ServingThread
     void* WorkDone; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char JobListManager_ServingThread_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_JobListManager;
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, int apArg2)
@@ -2180,11 +2147,7 @@ void* JobListManager_ServingThread_scalar_deleting_dtor(ServingThread* apArg1, i
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2229,11 +2192,7 @@ struct OwnedObject;
 struct LocalOwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 void BSResource_EntryBase_dtor(LocalOwnedObject*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
@@ -2243,10 +2202,7 @@ void BSResource_REntryCache_Destroy_BSShaderData(void* unused, void* apEntry)
 
     BSResource_EntryBase_dtor((LocalOwnedObject*)apEntry);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)apEntry, false);
+    MemoryManager::Instance().Deallocate((OwnedObject*)apEntry, false);
 }
 }   // namespace ns_BSResource_REntryCache_Destroy_BSShaderData
 
@@ -2420,13 +2376,9 @@ bool BSResource_EntryQueue_Pop_BSShaderData(BSResource_EntryQueue* queue, BSReso
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BSMaterialDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BSShaderData;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BSMaterialDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BSMaterialDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_BSShaderData(void* queue, void* entry);
 }
 
@@ -2508,10 +2460,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BSMaterialDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BSShaderData(&ReleaseQueue_Buckets[(auiStep - 1) & 0x1f], apEntry);
@@ -2676,11 +2625,6 @@ void JobListManager_ManagerJL_WaitOnEvent(char* self, uint32_t arg1)
 
 // @f4 0x140cc0890  VC/Memory:1442
 namespace ns_std_unique_ptr_Delete_JobListManager {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer_address;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence_address;            // its construction state, 2 once constructed
-
 void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
@@ -2691,21 +2635,13 @@ void std_unique_ptr_Delete_JobListManager(char* self)
     if (value1 != 0) {
         reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
         BSJobs_JobList_dtor(value1);
-        if (MemoryManager_Instance_uiinitFence_address != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-        }
-        MemoryManager_Instance_cbuffer_address.Deallocate(value1, false);
+        MemoryManager::Instance().Deallocate(value1, false);
     }
 }
 }   // namespace ns_std_unique_ptr_Delete_JobListManager
 
 // @f4 0x140cc0970  VC/Memory:1432
 namespace ns_std_unique_ptr_reset_JobListManager {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer_address;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence_address;            // its construction state, 2 once constructed
-
 void BSJobs_JobList_dtor(char*);
 extern void* imp_CloseHandle;
 
@@ -2717,10 +2653,7 @@ void std_unique_ptr_reset_JobListManager(char* self, char* _Ptr)
         if (value1 != 0) {
             reinterpret_cast<void (*)(char*)>(imp_CloseHandle)(*reinterpret_cast<char**>((value1 + 0x8)));
             BSJobs_JobList_dtor(value1);
-            if (MemoryManager_Instance_uiinitFence_address != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-            }
-            MemoryManager_Instance_cbuffer_address.Deallocate(value1, false);
+            MemoryManager::Instance().Deallocate(value1, false);
         }
         *reinterpret_cast<char**>(self) = _Ptr;
     }
@@ -3729,12 +3662,6 @@ void atexit_JobListManager_pJobListA()
 namespace ns_atexit_JobListManager_pPlayerClothJobList {
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // Stand-in for the singleton's class; its destructor is BSJobs_JobList_dtor.
 class Worker_BSJobs_JobList_dtor
 {
@@ -3743,9 +3670,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* pad00;
@@ -3768,9 +3693,6 @@ void atexit_JobListManager_pPlayerClothJobList()
 
 // @f4 0x142bd7950
 namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
 // The session singleton; its second member is the OS handle.  Original: dynamic atexit destructor for 'JobListManager::pPostPhysicsUpdateJobList'. src: reasoned name
 struct Session {
     uint8_t m_pad00[8];
@@ -3781,8 +3703,6 @@ extern "C" Session* JobListManager_pPostPhysicsUpdateJobList;
 
 // Releases the session's sub-objects.  src: reasoned name
 extern "C" void BSJobs_JobList_dtor(void* object);
-// Runs the memory manager's one-time initialisation.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
 
 extern "C" __declspec(dllimport) int32_t __stdcall CloseHandle(void* handle);
 
@@ -3794,10 +3714,7 @@ void DestroySession()
         CloseHandle(session->m_handle);
         BSJobs_JobList_dtor(session);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Instance_cbuffer.Deallocate(session, false);
+        MemoryManager::Instance().Deallocate(session, false);
     }
 }
 }   // namespace ns_atexit_JobListManager_pPostPhysicsUpdateJobList

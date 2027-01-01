@@ -21,20 +21,13 @@ public:
 	virtual void LoadBinary(unsigned __int64);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char NiPoint3_ZERO[];
 extern char NiPoint3_UNIT_Y[];
-void MemoryManager_UpdateInitState(void*, void*);
 NiBoundingVolume* NiHalfSpaceBV_ctor_NiPoint3(unsigned __int64, void*, void*);
 
 NiBoundingVolume* NiHalfSpaceBV_CreateFromStream(unsigned __int64 kStream)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x28, 0, false);
 	NiBoundingVolume* result;
 	if (r1)
 	{
@@ -477,12 +470,6 @@ NiHalfSpaceBV::NiHalfSpaceBV(const NiPoint3& kPoint, const NiPoint3& kNormal)
 
 // @f4 0x141bf0680
 namespace ns_NiHalfSpaceBV_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
 class NiBoundingVolume
 {
@@ -496,9 +483,7 @@ void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -506,20 +491,13 @@ void* NiBoundingVolume::NiHalfSpaceBV_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x141bf06d0  gamebryo/corelibs/nicollision/NiHalfSpaceBV.inl:65
 extern unsigned char NiPoint3_UNIT_Y[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern unsigned char NiPoint3_ZERO[];
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiHalfSpaceBV_ctor_NiPoint3(void*, void*, void*);
 
 void NiHalfSpaceBV_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 40, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(40, 0, false);
     if (result != 0) {
         NiHalfSpaceBV_ctor_NiPoint3(result, NiPoint3_ZERO, NiPoint3_UNIT_Y);
     }

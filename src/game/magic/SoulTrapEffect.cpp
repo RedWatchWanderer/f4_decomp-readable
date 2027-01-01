@@ -644,11 +644,6 @@ ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaste
 
 // @f4 0x140c84010
 namespace ns_SoulTrapEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SoulTrapEffect;
 
 void ActiveEffect_dtor(SoulTrapEffect* object);  // SoulTrapEffect's destructor
@@ -659,10 +654,7 @@ void* ScalarDeletingDestructor(SoulTrapEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

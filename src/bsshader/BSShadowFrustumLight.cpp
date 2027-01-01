@@ -7,6 +7,7 @@
 #include "shared/NiFrustum.h"
 #include "types/BSFadeNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428d9510  bsshader/BSShadowFrustumLight.cpp:62
 namespace ns_BSShadowFrustumLight_dtor {
@@ -599,14 +600,6 @@ void Owner::BSFadeNode_ForEachGeomArrayItem_lambda_3c24d8d7(Handler*** target)
 
 // @f4 0x1428da6a0
 namespace ns_BSShadowFrustumLight_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct BSShadowFrustumLight
 {
     void BSShadowFrustumLight_dtor();
@@ -618,9 +611,7 @@ BSShadowFrustumLight* BSShadowFrustumLight::BSShadowFrustumLight_scalar_deleting
     BSShadowFrustumLight_dtor();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, true);
+        MemoryManager::Instance().Deallocate(this, true);
     }
     return this;
 }

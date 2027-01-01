@@ -1671,20 +1671,11 @@ bool CollectHighActorsAvoidanceData::operator()(ActorHandle& ahActor)
 
 // @f4 0x140f26d20
 namespace ns_BSTTuple_scalar_deleting_dtor_IMovementAvoidanceManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTTuple_scalar_deleting_dtor_IMovementAvoidanceManager(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1692,20 +1683,11 @@ void* BSTTuple_scalar_deleting_dtor_IMovementAvoidanceManager(void* apArg1, unsi
 
 // @f4 0x140f26d70
 namespace ns_IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1713,11 +1695,6 @@ void* IMovementAvoidanceManager_AvoidanceData_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x140f26dc0
 namespace ns_IMovementAvoidanceManager_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 extern char IMovementAvoidanceManager_vftable[];
 extern char* BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS;
 
@@ -1727,10 +1704,7 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementAvoidanceManager_vftable;
     BSTSingletonExplicit_IMovementAvoidanceManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
+        MemoryManager::Instance().Deallocate(arg0, false);
     }
     return arg0;
 }
@@ -1738,11 +1712,6 @@ char* IMovementAvoidanceManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 
 // @f4 0x140f26e20
 namespace ns_MovementAvoidanceManager_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAvoidanceManager;
 
 void MovementAvoidanceManager_dtor(MovementAvoidanceManager* object);  // MovementAvoidanceManager's destructor
@@ -1753,10 +1722,7 @@ void* ScalarDeletingDestructor(MovementAvoidanceManager* object, unsigned int fl
 {
     MovementAvoidanceManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

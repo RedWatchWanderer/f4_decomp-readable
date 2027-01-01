@@ -91,11 +91,6 @@ ConcreteFormFactory<BGSAction, 6>::~ConcreteFormFactory()
 
 // @f4 0x14055ae60
 namespace ns_ConcreteObjectFormFactory_BGSAction_6_76_0_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSAction (form type 0x6).
 struct BGSActionFormFactory {
     const void* vtable;
@@ -112,9 +107,7 @@ BGSActionFormFactory* ConcreteObjectFormFactory_BGSAction_ScalarDeletingDestruct
     IFormFactory_UnregisterFormFactory(0x6);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -122,10 +115,6 @@ BGSActionFormFactory* ConcreteObjectFormFactory_BGSAction_ScalarDeletingDestruct
 
 // @f4 0x14055aed0
 namespace ns_BGSAction_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct BGSAction
 {
 	void** pVtable;
@@ -141,9 +130,7 @@ BGSAction* BGSAction_scalar_deleting_dtor(BGSAction* apThis, unsigned int auiFla
 	BGSKeyword_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -151,11 +138,6 @@ BGSAction* BGSAction_scalar_deleting_dtor(BGSAction* apThis, unsigned int auiFla
 
 // @f4 0x14055af40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSAction_6_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 class BGSKeyword;
 extern void BGSKeyword_ctor(BGSKeyword*) throw();
@@ -206,9 +188,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x14055af40
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Form), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
     return new (storage) Form;
 }
 

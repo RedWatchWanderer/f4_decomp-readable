@@ -1319,12 +1319,6 @@ void MountInteraction::MountInteraction_dtor()
 
 // @f4 0x140e95380
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MountInteraction {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class RefrInteraction;
 
 // src: RTTI (IBSTCreator<RefrInteraction>, vtable slot 0 is its scalar deleting destructor)
@@ -1342,9 +1336,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterCreator_scalar_deleting_dtor_Mou
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1352,12 +1344,6 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterCreator_scalar_deleting_dtor_Mou
 
 // @f4 0x140e953d0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MountInteraction {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class RefrInteraction;
 
 // src: RTTI (IBSTCreator<RefrInteraction>, vtable slot 0 is its scalar deleting destructor)
@@ -1375,9 +1361,7 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterFactory_scalar_deleting_dtor_Mou
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1386,19 +1370,12 @@ void* IBSTCreator<RefrInteraction>::AutoRegisterFactory_scalar_deleting_dtor_Mou
 // @f4 0x140e95420
 namespace ns_BSTAnimationGraphDataChannel_scalar_deleting_dtor_int_ActorCopyGraphVariableChannel {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSAnimationGraphChannel_vftable[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_int(void** self, uint32_t flags) {
@@ -1413,19 +1390,12 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_int(void** self, uint32_
 
 // @f4 0x140e95490
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSAnimationGraphChannel_vftable[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVariableChannel(void** self, uint32_t flags) {
@@ -1439,11 +1409,6 @@ void* BSTAnimationGraphDataChannel_scalar_deleting_dtor_float_ActorCopyGraphVari
 
 // @f4 0x140e95500
 namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MountInteraction;
 
 class RefrInteraction;
@@ -1472,10 +1437,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MountInteraction, RefrInteracti
 {
     object->BSTDerivedCreator<MountInteraction, RefrInteraction>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1486,12 +1448,6 @@ namespace ns_MountInteraction_scalar_deleting_dtor {
 // MountInteraction_scalar_deleting_dtor: MountInteraction, virtual function slot 0 (deleting destructor): tears down
 // the member at +0x20 and the base interaction, then returns the object to the small-block
 // pool when bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct MountInteractionData
 {
@@ -1512,10 +1468,7 @@ MountInteraction* MountInteraction::MountInteraction_scalar_deleting_dtor(unsign
     data.BSTArray_dtor_Interactions();
     RefrInteraction_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1574,14 +1527,9 @@ void BSTArray_Clear_Interactions(RefCountedArray* array, bool freeMemory)
 
 // @f4 0x140e956b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_Create {
-class MemoryManager;
 class MountInteraction;
 class RefrInteraction;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern MountInteraction* MountInteraction_ctor_Interactions(void* storage);
 
 template <class Derived, class Base>
@@ -1598,12 +1546,9 @@ public:
 MountInteraction* BSTDerivedCreator<MountInteraction, RefrInteraction>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x38;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return MountInteraction_ctor_Interactions(storage);
     }
@@ -1613,11 +1558,6 @@ MountInteraction* BSTDerivedCreator<MountInteraction, RefrInteraction>::Create()
 
 // @f4 0x140e95700  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_MountInteraction_RefrInteraction_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MountInteraction;
 
 

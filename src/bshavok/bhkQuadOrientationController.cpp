@@ -15,6 +15,7 @@
 #include "Setting.h"
 #include "types/bhkICharOrientationController.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x141e168c0  bshavok/bhkQuadOrientationController.cpp:633
 namespace ns_bhkQuadOrientationController_SetSizeImpl {
@@ -444,40 +445,23 @@ void hknpBSQuadOrientationCollector_dtor(void* self)
 }
 
 // @f4 0x141e17e30  bshavok/bhkQuadOrientationController.h:26
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void bhkQuadOrientationController_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x141e17e70
 namespace ns_bhkQuadOrientationController_scalar_deleting_dtor {
 extern const void* const bhkQuadOrientationController_vftable[];
 void bhkICharOrientationController_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI bhkQuadOrientationController; REASONED; destroys the object and conditionally releases its storage.
 void* DeletebhkQuadOrientationController(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = bhkQuadOrientationController_vftable;
     bhkICharOrientationController_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

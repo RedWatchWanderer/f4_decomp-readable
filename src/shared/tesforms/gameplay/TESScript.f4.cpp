@@ -8,6 +8,7 @@
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "types/SCRIPT_HEADER.h"
+#include "MemoryManager.h"
 
 // @f4 0x1404e29b0  shared/tesforms/gameplay/TESScript.cpp:1812
 namespace ns_Script_CompileAndRun {
@@ -90,34 +91,13 @@ bool Script::CompilePartialScript(ScriptCompiler* apCompiler, COMPILER_NAME aeCo
 
 // @f4 0x1404e4420  shared/tesforms/gameplay/TESScript.cpp:799
 namespace ns_Script_AddPendingDisabledReference {
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 void BSSimpleList_TESObjectREFR_RemoveAll(BSSimpleList<TESObjectREFR*>* apList, void (*apDeleter)(TESObjectREFR*, void*), void* apData);
 
 template <class T>
 __forceinline void DeleteListNode(BSSimpleList<T>* apNode)
 {
     BSSimpleList_TESObjectREFR_RemoveAll(apNode, 0, 0);
-    MemoryManager::GetSingleton().Deallocate(apNode, false);
+    MemoryManager::Instance().Deallocate(apNode, false);
 }
 
 template <class T>
@@ -156,7 +136,7 @@ template <class T>
 __forceinline void ListAddHead(BSSimpleList<T>& arList, const T& arItem)
 {
     if (arList.m_item) {
-        BSSimpleList<T>* pnode = (BSSimpleList<T>*)MemoryManager::GetSingleton().Allocate(sizeof(BSSimpleList<T>), 0, false);
+        BSSimpleList<T>* pnode = (BSSimpleList<T>*)MemoryManager::Instance().Allocate(sizeof(BSSimpleList<T>), 0, false);
         if (pnode) {
             pnode->m_item = arList.m_item;
             pnode->m_pkNext = 0;

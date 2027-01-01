@@ -7,6 +7,7 @@
 #include "types/ISteamApps.h"
 #include "types/BSSystemUtility.h"
 #include "enums/EResult.h"
+#include "MemoryManager.h"
 
 // @f4 0x1414816b0  bssteam/BSSteamSystemUtility.cpp:54
 namespace ns_BSSteamSystemUtility_ctor {
@@ -604,22 +605,14 @@ OverlayCallback* CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_ctor(Ov
 }   // namespace ns_CCallback_BSSteamSystemUtility_GameOverlayActivated_t_0_ctor
 
 // @f4 0x141481e20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSteamSystemUtility_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSteamSystemUtility_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSSteamSystemUtility_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

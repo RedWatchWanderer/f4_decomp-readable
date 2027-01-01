@@ -15,20 +15,14 @@ namespace ns_BSPathEventManager_dtor {
 class BSPathEventManager;
 class BSPathingRequest;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern BSPathEventManager* BSTSingletonSDMBase_pinstanceS_BSPathEventManager;
 
-void MemoryManager_UpdateInitState(char* apManager, uint32_t* apInitState);
-void MemoryManager_Deallocate(char* apManager, void* apMemory, bool abAligned);
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 
 inline void FreeMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 // The list of callback ids waiting on one pathing request.

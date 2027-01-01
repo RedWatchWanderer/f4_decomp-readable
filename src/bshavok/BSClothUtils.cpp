@@ -116,21 +116,14 @@ struct NiAVObject
 	Member10_Object m_kName;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CachedNameExtraDataNameSC[];
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 NiStringExtraData_ctor(unsigned __int64, void*);
 void NiExtraData_SetName(unsigned __int64, void*);
 void NiObjectNET_AddExtraData(NiAVObject*, unsigned __int64);
 
 void BSClothUtils_CacheCurrentAVObjectName(NiAVObject& arObj)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
 	unsigned __int64 v0;
 	if (r1)
 	{
@@ -1794,11 +1787,8 @@ struct TriShapeDataAccess
     uint8_t* pIndices;       // +0x30
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t BSGraphics_gRenderer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* mem);
 MemoryManager* MemoryManager_Instance();
@@ -1834,31 +1824,23 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
 
     uint32_t uivertcount = apTriShape->VertexCount;
     uint64_t ullvertexDesc = BSGeometry_GetVertexDesc(apTriShape);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    float* positions = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
+    float* positions = (float*)ScrapHeap_Allocate(::MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     float* normals;
     if (ullvertexDesc & 0x200800000000000)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        normals = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
+        normals = (float*)ScrapHeap_Allocate(::MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     }
     else
         normals = 0;
     float* tangents;
     if (ullvertexDesc & 0x401000000000000)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        tangents = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
+        tangents = (float*)ScrapHeap_Allocate(::MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8);
     }
     else
         tangents = 0;
     float* bitangents = (normals && tangents) ? (float*)ScrapHeap_Allocate(MemoryManager_Instance()->GetThreadScrapHeap(), (uint64_t)uivertcount * 12, 8) : 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    float* uvs = (float*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)uivertcount * 8, 8);
+    float* uvs = (float*)ScrapHeap_Allocate(::MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)uivertcount * 8, 8);
     TriShapeDataAccess* pdata = BSGraphics_Renderer_GetTriShapeDataAccess_TriShape(&BSGraphics_gRenderer, apTriShape->pRendererData, true);
     uint8_t* pvertices = pdata->pData;
     uint8_t* indices;
@@ -1932,21 +1914,11 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
             apTriShape->DeleteThis();
     }
     BSGraphics_Renderer_ReleaseTriShapeDataAccess(&BSGraphics_gRenderer, pdata);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), positions);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), normals);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), tangents);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), bitangents);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), uvs);
+    ScrapHeap_Deallocate(::MemoryManager::Instance().GetThreadScrapHeap(), positions);
+    ScrapHeap_Deallocate(::MemoryManager::Instance().GetThreadScrapHeap(), normals);
+    ScrapHeap_Deallocate(::MemoryManager::Instance().GetThreadScrapHeap(), tangents);
+    ScrapHeap_Deallocate(::MemoryManager::Instance().GetThreadScrapHeap(), bitangents);
+    ScrapHeap_Deallocate(::MemoryManager::Instance().GetThreadScrapHeap(), uvs);
     return shape;
     }
     return 0;
@@ -4870,17 +4842,9 @@ struct hclVectorBuffer
 	unsigned int m_flags;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSClothUtils_BSTriShapeBuffer_setupTempBuffer(void*, hclVectorBuffer* arBuffer, unsigned int auiNumElem, Arg3* arpTempBuffer)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate((unsigned __int64)(auiNumElem) << 4, 0x10, true);
 	arpTempBuffer->u0 = r1;
 	arBuffer->m_flags = 1;
 	arBuffer->m_stride = 0x10;

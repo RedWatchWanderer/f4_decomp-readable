@@ -50,6 +50,7 @@
 #include "layout/BSTArray_CollectQualifyingSubgraphsHelperData.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -4025,23 +4026,13 @@ void Cls::hknpSphereShape_operator_delete(uint64_t nbytes)
 
 // @f4 0x1401a0ef0
 namespace ns_BGSBehaviorRootData_scalar_deleting_dtor {
-struct MemoryManager;
 struct BGSBehaviorRootData;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 void BSFixedString_dtor(void* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t alignment);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct BGSBehaviorRootData
@@ -4067,10 +4058,6 @@ BGSBehaviorRootData* BGSBehaviorRootData::BGSBehaviorRootData_scalar_deleting_dt
 
 // @f4 0x1401a0f60
 namespace ns_CollectQualifyingIdlesHelperData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* CollectQualifyingIdlesHelperData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4079,11 +4066,7 @@ void* CollectQualifyingIdlesHelperData_scalar_deleting_dtor(void* apArg1, int ap
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4101,10 +4084,6 @@ struct CollectQualifyingSubgraphsHelperData
     int ActorKeywordA_iSize; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, CollectQualifyingSubgraphsHelperData*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSScrapArrayAllocator_Deallocate(CollectQualifyingSubgraphsHelperData*, int);
 
@@ -4118,24 +4097,15 @@ CollectQualifyingSubgraphsHelperData* CollectQualifyingSubgraphsHelperData_scala
     BSTArrayBase_dtor(&apArg1->ActorKeywordA_iSize);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_CollectQualifyingSubgraphsHelperData_scalar_deleting_dtor
 
 // @f4 0x1401a1040
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void IAnimationEventDataForEachFunctor_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4143,22 +4113,14 @@ void* InteractionCombatDataCollectFunctor_scalar_deleting_dtor(void* object, uin
     IAnimationEventDataForEachFunctor_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x1401a10a0
 namespace ns_InteractionUtils_InteractionData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void InteractionUtils_InteractionData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4166,9 +4128,7 @@ void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32
     InteractionUtils_InteractionData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4178,26 +4138,6 @@ void* InteractionUtils_InteractionData_scalar_deleting_dtor(void* object, uint32
 namespace ns_InteractionUtils_MarkerData_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x1401a1100
 // Shared/misc/BGSInteractionUtils.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
@@ -4243,20 +4183,14 @@ void* InteractionUtils_MarkerData_scalar_deleting_dtor(InteractionUtils::MarkerD
 {
     p->InteractionUtils::MarkerData::~MarkerData();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_InteractionUtils_MarkerData_scalar_deleting_dtor
 
 // @f4 0x1401a1180
 namespace ns_AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationSystemUtils_UtilsClipData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4264,9 +4198,7 @@ void* AnimationSystemUtils_UtilsClipData_scalar_deleting_dtor(void* object, uint
     AnimationSystemUtils_UtilsClipData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

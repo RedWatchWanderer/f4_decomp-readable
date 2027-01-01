@@ -3470,16 +3470,8 @@ void TESObjectLAND::RunGeometryEnumBlock(int iblock, const NiBound& affectbound,
 // @f4 0x1403a7850  shared/tesforms/world/TESLand.cpp:5949
 namespace ns_TESObjectLAND_LoadedLandData_KillSDM {
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager {
-  void MemoryManager_UpdateInitState(unsigned *state);
-  void MemoryManager_Deallocate(void *memory, bool aligned);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 static inline void freeMemory(void *memory) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(memory, false);
+  MemoryManager::Instance().Deallocate(memory, false);
 }
 struct MemoryContext {
   unsigned previous;
@@ -3540,10 +3532,6 @@ void TESObjectLAND_LoadedLandData_KillSDM() {
 
 // @f4 0x1403a7be0  shared/tesforms/world/TESLand.cpp:6030
 namespace ns_TESObjectLAND_LoadedLandData_Release {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 extern __declspec(thread) unsigned etMemContextS;
 struct AutoMemContext {
   unsigned previous;
@@ -3552,11 +3540,6 @@ struct AutoMemContext {
   }
   ~AutoMemContext() throw() { etMemContextS = previous; }
 };
-static inline MemoryManager *GetMemoryManager() throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 struct NiPoint2 {
   float x, y;
@@ -3597,7 +3580,7 @@ public:
 
     static void Release(LoadedLandData *apLoadedLandData) throw();
     static void operator delete(void *p) throw() {
-      MemoryManager_Deallocate(GetMemoryManager(), p, false);
+      MemoryManager::Instance().Deallocate(p, false);
     }
 
   private:
@@ -4595,10 +4578,6 @@ void Cls::hknpBSMaterialProperties_operator_delete(uint64_t nbytes)
 // @f4 0x1403aa0d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -4620,10 +4599,7 @@ ConcreteFormFactory<TESObjectLAND, 75>* ConcreteFormFactory_TESObjectLAND_75_sca
 {
     object->ConcreteFormFactory<TESObjectLAND, 75>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4652,13 +4628,7 @@ LocalHkRefPtr& LocalHkRefPtr::Clear()
 
 // @f4 0x1403aa1b0
 namespace ns_TESObjectLAND_LoadedLandData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectLAND_LoadedLandData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectLAND_LoadedLandData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4666,9 +4636,7 @@ void* TESObjectLAND_LoadedLandData_scalar_deleting_dtor(void* object, uint32_t f
     TESObjectLAND_LoadedLandData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4676,13 +4644,7 @@ void* TESObjectLAND_LoadedLandData_scalar_deleting_dtor(void* object, uint32_t f
 
 // @f4 0x1403aa210
 namespace ns_TESChildCell_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESChildCell_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -4691,12 +4653,7 @@ void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -4705,13 +4662,7 @@ void* TESChildCell_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flag
 
 // @f4 0x1403aa260
 namespace ns_TESObjectLAND_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectLAND_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectLAND_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4719,9 +4670,7 @@ void* TESObjectLAND_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectLAND_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4781,13 +4730,7 @@ template void BSTArray<hkRefPtr<hknpShape const>, BSTArrayHeapAllocator>::Clear(
 // @f4 0x1403aa5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create {
 struct TESObjectLAND;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 TESObjectLAND* TESObjectLAND_ctor(void* storage);
 
 struct LandFormFactory
@@ -4797,10 +4740,7 @@ struct LandFormFactory
 
 TESObjectLAND* LandFormFactory::ConcreteFormFactory_TESObjectLAND_75_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(0x48, 0, false);
     return storage ? TESObjectLAND_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_TESObjectLAND_75_Create

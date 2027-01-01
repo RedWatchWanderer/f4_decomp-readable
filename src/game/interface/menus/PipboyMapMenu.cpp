@@ -273,17 +273,13 @@ struct PipboyMapMenu
 };
 
 extern "C" void nsPipboy_LocalMap_DestroyRenderer(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
 extern "C" void* Scaleform_GFx_Value_ObjectInterface_ObjectRelease(void* value, void** ppSlot, void* extra);
 extern "C" void BSScaleformExternalTexture_ReleaseTexture(void* obj);
 extern "C" void BSScaleformExternalTexture_dtor(void* obj);
-extern "C" void MemoryManager_Deallocate(void* heap, void* p, bool aFlag);
 
 extern "C" unsigned char PipboyMapMenu_vftable[];  // ??_7PipboyMapMenu@@6B@
 extern "C" unsigned char BSTEventSink_PipboyValueChangedEvent_vftable[];  // ??_7?$BSTEventSink@UPipboyValueChangedEvent@@@@6B@
 extern "C" void* nsPipboy_LocalMap_LocalMapTexture;            // the menu currently owned by the map
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
 
 // Tears the menu down: detaches its sink, releases the owned menu instance,
 // frees the overflow list when the flag says so and finally restores the
@@ -302,9 +298,7 @@ void PipboyMapMenu_Destroy(PipboyMapMenu* self)
         if (pDetached)
         {
             BSScaleformExternalTexture_dtor(pDetached);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pDetached, false);
+            MemoryManager::Instance().Deallocate(pDetached, false);
         }
         nsPipboy_LocalMap_LocalMapTexture = 0;
     }
@@ -1350,16 +1344,12 @@ void nsPipboy_LocalMap_CreateCompanionMapRenderer()
 
 // @f4 0x140b88eb0  game/interface/menus/PipboyMapMenu.cpp:276
 namespace ns_nsPipboy_LocalMap_DestroyRenderer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern uint32_t nsPipboy_LocalMap_RendererLock;
 extern long nsPipboy_LocalMap_RendererLock_uiLockCount;
 class LocalMapRenderer;
 extern LocalMapRenderer* nsPipboy_LocalMap_pMapRenderer;
 void BSSpinLock_Lock(void*, int);
 void LocalMapRenderer_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void nsPipboy_LocalMap_DestroyRenderer()
 {
@@ -1368,11 +1358,7 @@ void nsPipboy_LocalMap_DestroyRenderer()
     if (obj != nullptr)
     {
         LocalMapRenderer_dtor(obj);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
     }
     long count = nsPipboy_LocalMap_RendererLock_uiLockCount;
     nsPipboy_LocalMap_pMapRenderer = nullptr;
@@ -1412,15 +1398,12 @@ extern "C" uint32_t S23_PipboyMapMenu;
 extern "C" FixedString localMapTextureID;
 extern "C" CallbackTarget atexit_nsPipboy_LocalMap_RenderLocalMap_localMapTextureID;
 extern "C" BSScaleformExternalTexture* nsPipboy_LocalMap_LocalMapTexture;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 
 extern "C" void BSSpinLock_Lock(void* lock, uint32_t mode);
 extern "C" NiTexture* LocalMapRenderer_Render(void* source, bool flag);
 extern "C" void BSFixedString_ctor_char(FixedString* self, const char* text);
 extern "C" void atexit_atonexit(CallbackTarget* target);
 extern "C" void BSFixedString_operator_assign(FixedString* dest, FixedString* src);
-extern "C" void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 extern "C" BSScaleformExternalTexture* BSScaleformExternalTexture_ctor(void* storage);
 extern "C" void BSScaleformExternalTexture_SetTexture(BSScaleformExternalTexture* manager, NiTexture* object);
 
@@ -1441,9 +1424,7 @@ void nsPipboy_LocalMap_RenderLocalMap()
 
             BSScaleformExternalTexture* manager = nsPipboy_LocalMap_LocalMapTexture;
             if (manager == 0) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* storage = MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+                void* storage = MemoryManager::Instance().Allocate(0x18, 0, false);
                 if (storage != 0)
                     manager = BSScaleformExternalTexture_ctor(storage);
                 else
@@ -1586,26 +1567,6 @@ private:
 };
 
 // src: PC_PDB_2019 0x141b0f450
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
-
 
 template <class Char, int MaxLength, class MemoryPolicy>
 class BSStringT {
@@ -1667,7 +1628,7 @@ unsigned QuestMarkerCallback::PipboyMapMenu_lambda_de7ec03b_operator_call(unsign
     char* const labelBuffer = markerLabel.GetData();
     PipboyMapMenu::UpdateMarker(*sfQuestMarker, apQuestMarker, labelBuffer ? labelBuffer : "", type);
     if (labelBuffer) {
-        MemoryManager::GetSingleton()->Deallocate(labelBuffer, false);
+        MemoryManager::Instance().Deallocate(labelBuffer, false);
     }
 
     arMarkerArray->PushBack(*sfQuestMarker);
@@ -2820,26 +2781,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFu
 
 // @f4 0x140b8aa40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e1e330ed {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -3480,10 +3422,6 @@ TargetObject* PipboyPrimitiveValue_BGSLocalizedString_operator_cast_BGSLocalized
 
 // @f4 0x140b8b920
 namespace ns_BSScaleformExternalTexture_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScaleformExternalTexture_dtor(void*, int);
 
 void* BSScaleformExternalTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3491,11 +3429,7 @@ void* BSScaleformExternalTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSScaleformExternalTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3503,22 +3437,14 @@ void* BSScaleformExternalTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b8b980
 namespace ns_LocalMapRenderer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LocalMapRenderer_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LocalMapRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     LocalMapRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3526,11 +3452,6 @@ void* LocalMapRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b8b9e0
 namespace ns_PipboyMapMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyMapMenu;
 
 void PipboyMapMenu_dtor(PipboyMapMenu* object);  // PipboyMapMenu's destructor
@@ -3541,10 +3462,7 @@ void* ScalarDeletingDestructor(PipboyMapMenu* object, unsigned int flags)
 {
     PipboyMapMenu_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

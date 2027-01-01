@@ -78,10 +78,6 @@ namespace ns_PipboyStatusData_Populate {
 // src: RTTI (PipboyStatusData, virtual function slot 1). Registers the status
 // data's event sinks, then refreshes the status object's boolean members.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
 
 // member names
@@ -637,9 +633,7 @@ void PipboyStatusData::Populate(bool abNewGame)
 
     if (!rStatusObject->members.Find(PipboyStatusData_MinigameFormIdArrayKeySC)) {
         PipboyObject* parent = rStatusObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
         PipboyArray* array;
         if (memory)
             array = PipboyArray_ctor(memory, parent);
@@ -2973,20 +2967,13 @@ struct Result1
 	float f18;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* PipboyPrimitiveValue_float_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyValue_ctor(Result1*, unsigned __int64);
 void PipboyArray_AddElement(unsigned __int64, Result1*);
 
 Result1* PipboyArray_CreateElement_float(unsigned __int64 auiArg0, float aValue)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x20, 0, false));
 	Result1* result;
 	if (r1)
 	{
@@ -3461,11 +3448,6 @@ template void InstantiateVtable<PipboyStatusData>();
 
 // @f4 0x140c469f0
 namespace ns_PipboyStatusData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyStatusData;
 
 void PipboyStatusData_dtor(PipboyStatusData* object);  // PipboyStatusData's destructor
@@ -3476,10 +3458,7 @@ void* ScalarDeletingDestructor(PipboyStatusData* object, unsigned int flags)
 {
     PipboyStatusData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

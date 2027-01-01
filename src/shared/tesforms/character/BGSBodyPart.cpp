@@ -32,6 +32,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "NiPoint3.h"
 #include "shared/BGSPreloadable.h"
+#include "MemoryManager.h"
 
 // @f4 0x14055b7d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1648,17 +1649,6 @@ uint64_t BGSBodyPartDefs_HitReactionData_dtor(uint64_t self)
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront {
 // src: PC_PDB_2019 0x14055e540
 
-class ScrapHeap;
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 
@@ -1681,9 +1671,7 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(BSTList_ModelRe
     bool result = false;
     if (list->pList || BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(list))
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        BSTListNode_ModelReferenceEffect_ptr* pNode = (BSTListNode_ModelReferenceEffect_ptr*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), sizeof(BSTListNode_ModelReferenceEffect_ptr), 8);
+        BSTListNode_ModelReferenceEffect_ptr* pNode = (BSTListNode_ModelReferenceEffect_ptr*)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(BSTListNode_ModelReferenceEffect_ptr), 8);
         if (pNode)
         {
             new (&pNode->Data) ModelReferenceEffect*(aValue);
@@ -1700,23 +1688,11 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_AddFront(BSTList_ModelRe
 
 // @f4 0x14055e5f0  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTListScrapAllocator_ModelReferenceEffect_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, 24, 8);
 }
 }   // namespace ns_BSTListScrapAllocator_ModelReferenceEffect_Allocate
@@ -1734,12 +1710,6 @@ struct BSTList_ModelReferenceEffect_ptr_BSTListScrapAllocator {
     BSTListNode_ModelReferenceEffect_ptr* pList;          // 0x00
 };
 
-// The memory manager and its thread mode word.  src: reasoned name
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* mode);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* manager);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* block);
 
 // Frees every node of the list and re-links the sentinel to itself.
@@ -1751,10 +1721,7 @@ void BSTList_ModelReferenceEffect_BSTListScrapAllocator_Clear(BSTList_ModelRefer
         while (pcurrent != self->pList) {
             BSTListNode_ModelReferenceEffect_ptr* pnext = pcurrent->pNext;
 
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-            ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), pcurrent);
+            ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pcurrent);
             pcurrent = pnext;
         }
 
@@ -1891,20 +1858,6 @@ void OLD_PART_DATA_CopyTo(const OLD_PART_DATA* record, DecalState* arData)
 // @f4 0x14055e800  bscore/bstlist.inl:1057
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList {
 // The scrap heap the small blocks come from.  src: reasoned name
-class ScrapHeap;
-
-// The engine heap, whose per-thread scrap heap serves these small blocks.
-// src: symbol (?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ)
-struct MemoryManager {
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-// The engine heap tag and its once-only initialisation state.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-
-// Brings the memory manager up.  src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* pManager, uint32_t* pState);
 
 // Allocates a block from the scrap heap.  src: reasoned name
 extern "C" void* ScrapHeap_Allocate(ScrapHeap* pHeap, uint64_t uiBytes, uint32_t uiAlign);
@@ -1919,10 +1872,7 @@ struct ListNode {
 // src: reasoned name
 bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(ListNode** ppHead)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* pHeap = ((MemoryManager*)MemoryManager_Instance_cbuffer)->GetThreadScrapHeap();
+    ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
     *ppHead = (ListNode*)ScrapHeap_Allocate(pHeap, 0x18, 8);
 
     if (*ppHead != NULL)
@@ -1937,13 +1887,6 @@ bool BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateList(ListNode** pp
 
 // @f4 0x14055e870  bscore/bstlist.inl:1095
 namespace ns_BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode {
-struct ScrapHeap;
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* initFence);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(void* cbuffer);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 struct ModelReferenceEffect;
@@ -1965,9 +1908,7 @@ struct BSTList
 // BSTList<ModelReferenceEffect *,BSTListScrapAllocator>::CreateNode // src: PDB 1.10.155
 BSTListNode* BSTList_ModelReferenceEffect_BSTListScrapAllocator_CreateNode(BSTList* self, ModelReferenceEffect** aP0)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTListNode* node = (BSTListNode*)ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer),
+    BSTListNode* node = (BSTListNode*)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
         sizeof(BSTListNode), __alignof(BSTListNode));
     if (node)
     {
@@ -1994,10 +1935,7 @@ extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTListScrapAllocator_ModelReferenceEffect_Deallocate(ScrapAllocator*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apNode);
 }
 
@@ -2013,8 +1951,6 @@ extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 
 // Returns a block to a scrap heap.  src: reasoned name
 extern "C" void ScrapHeap_Deallocate(void* heap, void* block);
-
-class ScrapHeap;
 
 // The engine heap, whose per-thread scrap heap serves these small blocks.
 // src: symbol (?GetThreadScrapHeap@MemoryManager@@QEAAPEAVScrapHeap@@XZ)

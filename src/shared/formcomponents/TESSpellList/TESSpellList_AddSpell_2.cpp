@@ -1,4 +1,5 @@
 #include <stddef.h>
+#include "MemoryManager.h"
 class SpellItem;
 class TESLevSpell;
 class TESShout;
@@ -6,13 +7,6 @@ struct SpellMemory {
     void MemoryManager_Deallocate(void* block, bool aligned);
     void MemoryManager_UpdateInitState(unsigned* state);
 };
-extern SpellMemory MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-static SpellMemory& spellMemory() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 void* AllocateDefaultAlignedBytes(size_t auiBytes);
 void* operator new[](size_t auiBytes);
 struct SpellData {
@@ -67,7 +61,7 @@ bool TESSpellList::AddSpell(TESLevSpell* apSpellIn) {
             ppnewlevspells[i] = pSpellData->pLevSpellsA[i];
         ppnewlevspells[pSpellData->uiNumLevSpells] = apSpellIn;
         TESLevSpell** old = pSpellData->pLevSpellsA;
-        spellMemory().MemoryManager_Deallocate(old, false);
+        MemoryManager::Instance().Deallocate(old, false);
         pSpellData->pLevSpellsA = ppnewlevspells;
         ++pSpellData->uiNumLevSpells;
         return true;

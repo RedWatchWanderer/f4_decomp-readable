@@ -245,14 +245,9 @@ namespace ns_NiCollisionTraversals_CreateWorldVertices {
 struct Node;
 
 extern "C" {
-    void   MemoryManager_UpdateInitState(void* a, void* b);
-    void*  MemoryManager_Allocate(void* a, unsigned int b, unsigned int c, unsigned int d);
     void*  NiCollisionData_ctor_NiAVObject(void* a, void* b);
     void   NiCollisionData_CreateWorldVertices(void* a);
 }
-
-extern int           MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 
 struct Node {
     virtual void vf0() = 0;
@@ -287,9 +282,7 @@ void NiCollisionTraversals_CreateWorldVertices(Node* pkObj)
     } else {
         void* v = p->IsGeometry();
         if (v) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* p2 = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x78, 0, 0);
+            void* p2 = MemoryManager::Instance().Allocate(0x78, 0, false);
             NiCollisionData_CreateWorldVertices(p2 ? NiCollisionData_ctor_NiAVObject(p2, p) : nullptr);
         }
     }
@@ -3461,18 +3454,9 @@ uint32_t CandidateSearch::NiCollisionTraversals_InstalledIntersectionTests_FindA
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_FindApplicableTest_operator_call
 
 // @f4 0x141bdf140
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, uint32_t flags) {
@@ -3488,12 +3472,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_NiCollisionTraversals(void** self, ui
 
 // @f4 0x141bdf1b0
 namespace ns_NiCollisionTraversals_IFindIntersections_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIFindIntersections@NiCollisionTraversals@@)
 namespace NiCollisionTraversals {
     class IFindIntersections : public BSIntrusiveRefCounted {
@@ -3508,10 +3486,7 @@ void* ScalarDeletingDestructor(NiCollisionTraversals::IFindIntersections* object
 {
     object->NiCollisionTraversals::IFindIntersections::~IFindIntersections();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

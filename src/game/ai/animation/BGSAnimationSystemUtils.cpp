@@ -3182,19 +3182,6 @@ public:
     const char* pData;  // 00
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Smart pointer that releases its object when the last reference goes away.
 struct BSTSmartPointer
 {
@@ -3252,7 +3239,7 @@ void BSTScatterTableBase_KillTable_BSResponse(BSTScatterTableBase* table, HashEn
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* storage = table->pTable;
-            GetMemoryManager().Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
             table->uiSize = 0;
             table->pTable = 0;
         }
@@ -4397,13 +4384,9 @@ uint64_t BSStaticStringT_260_operator_add_assign_BGSAnimationSystemUtils(uint64_
 // @f4 0x140f98120
 namespace ns_BSTObjectDictionary_scalar_deleting_dtor_BSResponse {
 extern "C" void BSTScatterTableBase_KillTable_BSResponse(void* self, void* param, uint8_t flag);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* param);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* PreloadResponsesInitializationPolicy_vftable;
 extern "C" void* ResponseDefinitionMissPolicy_vftable;
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_BSResponse;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSTScatterTableKernel_NoOpFunctor_BSResponse;
 
 struct BSTObjectDictionary_scalar_deleting_dtor_BSResponse_Struct
@@ -4422,10 +4405,7 @@ extern "C" BSTObjectDictionary_scalar_deleting_dtor_BSResponse_Struct* BSTObject
     self->vtable0 = &ResponseDefinitionMissPolicy_vftable;
     BSTSingletonSDMBase_pinstanceS_BSResponse = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -4443,15 +4423,11 @@ struct Object
     unsigned char m20; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char HandlerCreationMissPolicy_vftable[];
 extern unsigned char NoInitializationPolicy_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_IHandlerFunctor;
 void* BSTScatterTableBase_KillTable_IHandlerFunctor_Actor(void*, void (*)(), unsigned char);
 void BSTScatterTableKernel_NoOpFunctor_IHandlerFunctor_Actor();
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTObjectDictionary_scalar_deleting_dtor_IHandlerFunctor(Object* apArg1, int apArg2)
 {
@@ -4461,11 +4437,7 @@ void* BSTObjectDictionary_scalar_deleting_dtor_IHandlerFunctor(Object* apArg1, i
     BSTSingletonSDMBase_pinstanceS_IHandlerFunctor = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4486,10 +4458,6 @@ struct BSTScatterTableEntry {
     void* pNext;         // 0x10
 };
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* heapLock, int32_t* heapState);
-extern "C" void MemoryManager_Deallocate(void* heapLock, void* block, int32_t mode);
 extern "C" void BSFixedString_dtor(void* object);
 
 // Scalar deleting destructor: drop the reference, destroy the base and free the
@@ -4504,9 +4472,7 @@ BSTScatterTableEntry* RefHolder_dtor(BSTScatterTableEntry* holder, int32_t flags
     }
     BSFixedString_dtor(holder);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }
@@ -4514,11 +4480,6 @@ BSTScatterTableEntry* RefHolder_dtor(BSTScatterTableEntry* holder, int32_t flags
 
 // @f4 0x140f982c0
 namespace ns_HandlerCreationMissPolicy_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4544,10 +4505,7 @@ void* ScalarDeletingDestructor(HandlerCreationMissPolicy<BSTSmartPointer<IHandle
 {
     object->HandlerCreationMissPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~HandlerCreationMissPolicy();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4555,11 +4513,6 @@ void* ScalarDeletingDestructor(HandlerCreationMissPolicy<BSTSmartPointer<IHandle
 
 // @f4 0x140f98310
 namespace ns_NoInitializationPolicy_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4585,10 +4538,7 @@ void* ScalarDeletingDestructor(NoInitializationPolicy<BSTSmartPointer<IHandlerFu
 {
     object->NoInitializationPolicy<BSTSmartPointer<IHandlerFunctor<Actor, BSFixedString>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~NoInitializationPolicy();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4596,11 +4546,6 @@ void* ScalarDeletingDestructor(NoInitializationPolicy<BSTSmartPointer<IHandlerFu
 
 // @f4 0x140f98360
 namespace ns_PreloadResponsesInitializationPolicy_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4628,10 +4573,7 @@ void* ScalarDeletingDestructor(PreloadResponsesInitializationPolicy<BSTSmartPoin
 {
     object->PreloadResponsesInitializationPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~PreloadResponsesInitializationPolicy();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4639,11 +4581,6 @@ void* ScalarDeletingDestructor(PreloadResponsesInitializationPolicy<BSTSmartPoin
 
 // @f4 0x140f983b0
 namespace ns_ResponseDefinitionMissPolicy_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 class BSFixedString;
@@ -4671,10 +4608,7 @@ void* ScalarDeletingDestructor(ResponseDefinitionMissPolicy<BSTSmartPointer<BSRe
 {
     object->ResponseDefinitionMissPolicy<BSTSmartPointer<BSResponse<BSFixedString, Actor, BSFixedString, DoNothingUnhandledPolicy>, BSTSmartPointerIntrusiveRefCount>, BSFixedString>::~ResponseDefinitionMissPolicy();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4682,19 +4616,13 @@ void* ScalarDeletingDestructor(ResponseDefinitionMissPolicy<BSTSmartPointer<BSRe
 
 // @f4 0x140f98400
 namespace ns_AnimationGraph_scalar_deleting_dtor {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 extern void AnimationGraph_dtor(void* object);
-extern void MemoryManager_UpdateInitState(void*, unsigned int*);
-extern void MemoryManager_Deallocate(void*, void*, bool);
 // Original: AnimationGraph::scalar deleting destructor. src: reasoned name; destructor clears a singleton and optionally frees its allocation.
 void* DeleteSingletonOwner(void* object, unsigned int flags)
 {
     AnimationGraph_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -4702,8 +4630,6 @@ void* DeleteSingletonOwner(void* object, unsigned int flags)
 
 // @f4 0x140f98460
 namespace ns_BSRagdollDriverInterface_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct BSRagdollDriverInterface
 {
     const void* vtable;
@@ -4711,12 +4637,8 @@ struct BSRagdollDriverInterface
 
 extern const void* BSRagdollDriverInterface_vftable[];
 extern BSRagdollDriverInterface* BSTSingletonSDMBase_pinstanceS_BSRagdollDriverInterface;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSIRagdollDriverSingleton_dtor(BSRagdollDriverInterface* driver);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSRagdollDriverInterface* BSRagdollDriverInterface_scalar_deleting_dtor(BSRagdollDriverInterface* driver, uint32_t deleteFlags)
 {
@@ -4726,9 +4648,7 @@ BSRagdollDriverInterface* BSRagdollDriverInterface_scalar_deleting_dtor(BSRagdol
 
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, driver, false);
+        MemoryManager::Instance().Deallocate(driver, false);
     }
     return driver;
 }

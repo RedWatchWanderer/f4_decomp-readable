@@ -1002,12 +1002,6 @@ namespace ns_BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
 struct BSTScatterTableEntry
@@ -1037,9 +1031,7 @@ void BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript(Table_BSTScatter
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -1068,9 +1060,7 @@ void BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript(Table_BSTScatter
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BSTSmallSharedArray_BoundScript
@@ -1481,10 +1471,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint64_BSTSmallSharedAr
 // @f4 0x1426ebbc0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BoundScript {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void __fastcall MemoryManager_UpdateInitState(char*, uint32_t*);
-void __fastcall MemoryManager_Deallocate(void*, void*, bool);
 void __fastcall BSScript_BoundScript_ClearProperties(void*);
 void __fastcall BSFixedString_dtor(void*);
 bool __fastcall BSScrapArrayAllocator_Allocate(void*, uint32_t, uint32_t);
@@ -1501,10 +1487,7 @@ struct BSTSmartPointer_BSScript_BoundScript {
             if (_InterlockedDecrement(&p->refCount) == 0) {
                 BSScript_BoundScript_ClearProperties(p);
                 BSFixedString_dtor(reinterpret_cast<char*>(p) + 0x8);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+                MemoryManager::Instance().Deallocate(p, false);
             }
         }
     }

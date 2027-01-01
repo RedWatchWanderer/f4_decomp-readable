@@ -1362,13 +1362,9 @@ struct Node {
     void* unk10;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern Node* checkedcells;
 extern void* checkedcells_m_pkTail;
 extern uint32_t checkedcells_at_10;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 {
@@ -1378,9 +1374,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
         Node* node = next;
         next = next->next;
         node->unk10 = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
     }
     checkedcells_at_10 = 0;
     checkedcells = 0;

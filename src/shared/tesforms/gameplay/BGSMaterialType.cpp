@@ -911,26 +911,6 @@ ConcreteFormFactory<BGSMaterialType, 102>::~ConcreteFormFactory()
 
 // @f4 0x1404b3e50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMaterialType_BSTScatterTableDefaultKVStorage {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSMaterialType*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr {
     uint32_t Key;
@@ -946,7 +926,7 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableEntry_unsi
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -954,11 +934,6 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableEntry_unsi
 
 // @f4 0x1404b3ea0
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSMaterialType (form type 0x66).
 struct BGSMaterialTypeFormFactory {
     const void* vtable;
@@ -975,9 +950,7 @@ BGSMaterialTypeFormFactory* BGSMaterialTypeFormFactory_DeletingDestructor(BGSMat
     IFormFactory_UnregisterFormFactory(0x66);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -988,10 +961,6 @@ namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_scalar_deleting_
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMaterialType_102_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSMaterialType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t flags) {
@@ -999,23 +968,15 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(102);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_scalar_deleting_dtor
 
 // @f4 0x1404b3f80
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSMaterialType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1023,9 +984,7 @@ void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMaterialType_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1036,14 +995,9 @@ template BSTScatterTableEntry<unsigned int, BGSMaterialType*, BSTScatterTableDef
 
 // @f4 0x1404b4050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_Create {
-class MemoryManager;
 class BGSMaterialType;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSMaterialType* BGSMaterialType_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1060,12 +1014,9 @@ public:
 BGSMaterialType* ConcreteFormFactory<BGSMaterialType, static_cast<ENUM_FORM_ID>(102)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x80;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSMaterialType_ctor(storage);
     }

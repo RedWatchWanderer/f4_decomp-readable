@@ -10,6 +10,7 @@
 #include "types/TESConditionItem.h"
 #include "types/BGSPackageFlagOverrides.h"
 #include "types/BGSTopicSubtypeUnion.h"
+#include "MemoryManager.h"
 
 // @f4 0x1406b8720  shared/ai/BGSProcedureTree.h:526
 namespace ns_BGSProcedureTreeRandomExecState_ctor {
@@ -159,27 +160,7 @@ BGSProcedureTreeSimultaneousExecState::~BGSProcedureTreeSimultaneousExecState()
 
 // @f4 0x1406bd610  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -228,34 +209,14 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureDialogueExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x20, 0, false);  // sizeof(BGSProcedureDialogueExecState)
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(BGSProcedureDialogueExecState)
     return memory ? new (memory) BGSProcedureDialogueExecState : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureDialogueExecState
 
 // @f4 0x1406bdfe0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -291,7 +252,7 @@ public:
 template <>
 IProcedureTreeExecState* BSTDerivedCreator<BGSProcedureTreeSimultaneousExecState, IProcedureTreeExecState>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x20, 0, false);  // sizeof(BGSProcedureTreeSimultaneousExecState)
+    void* memory = MemoryManager::Instance().Allocate(0x20, 0, false);  // sizeof(BGSProcedureTreeSimultaneousExecState)
     return memory ? new (memory) BGSProcedureTreeSimultaneousExecState : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_BGSProcedureTreeSimultaneousExecState

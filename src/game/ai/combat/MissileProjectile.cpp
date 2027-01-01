@@ -1609,10 +1609,6 @@ template void InstantiateVtable<MissileProjectile>();
 }   // namespace ns_MissileProjectile_vector_deleting_dtor_7
 
 // @f4 0x140fc6be0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MissileProjectile;
 
@@ -1624,10 +1620,7 @@ void* ScalarDeletingDestructor(MissileProjectile* object, unsigned int flags)
 {
     MissileProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

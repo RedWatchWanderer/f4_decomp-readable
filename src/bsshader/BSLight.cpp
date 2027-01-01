@@ -794,28 +794,14 @@ void* FadeNodeListT_NiPointer_BSFadeNode::FadeNodeListT_NiPointer_BSFadeNode_dto
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_dtor
 
 // @f4 0x14285ed10  bsshader/BSLight.h:205
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSLight_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x14285edd0
 namespace ns_BSLight_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLight_dtor(void*, int);
 
 void* BSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -823,11 +809,7 @@ void* BSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1985,11 +1967,7 @@ struct NiRefObject {
 };
 
 extern "C" {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSLight_spFadeNodeListFenceObject;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
 __int64 BSFadeNode_ctor(__int64);
 __int64 BSFixedString_ctor_char(__int64, __int64);
 void NiObjectNET_SetName_2(__int64, __int64);
@@ -1998,10 +1976,7 @@ void BSFixedString_dtor(__int64);
 
 void BSLight_InitSDM(__int64 dummy)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    __int64 result = (__int64)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
+    __int64 result = (__int64)MemoryManager::Instance().Allocate(0x1c0, 0x10, true);
     if (result != 0) {
         result = BSFadeNode_ctor(result);
     }

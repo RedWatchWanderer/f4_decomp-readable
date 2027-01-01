@@ -264,10 +264,6 @@ extern "C" void ImageSpaceManager_ShutdownEffects(void* self);
 extern "C" void ImageSpaceManager_ShutdownGeometry(void* self);
 extern "C" void ImageSpaceShaderParam_ClearConstantGroup(void* self);
 extern "C" void ImageSpaceEffectHUDGlass_KillSDM();
-extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" uint8_t BSImagespaceShader_DefaultParam;
 
 class ImageSpaceBaseData;
@@ -289,10 +285,7 @@ extern "C" void ImageSpaceManager_Shutdown(ImageSpaceManager* self)
     ImageSpaceEffectHUDGlass_KillSDM();
     self->bIsReady = 0;
     void* ptr = self->pConsoleBaseData;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 }   // namespace ns_ImageSpaceManager_Shutdown
 
@@ -959,10 +952,7 @@ void ImageSpaceManager::SetOverrideLUTData(const ImageSpaceLUTData* apLUTData)
         ImageSpaceLUTData* old = pOverrideLUTData;
         if (old) {
             ImageSpaceLUTData_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
         pOverrideLUTData = 0;
     }
@@ -1001,10 +991,6 @@ struct AllocationContext {
     void Leave() { etMemContextS = previous; }
     int32_t previous;
 };
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void *, int32_t *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
 struct ImageSpaceEffect {
     void **dispatch;
 };
@@ -1047,9 +1033,7 @@ struct ImageSpaceManager {
 void ImageSpaceEffectScalableAmbientObscuranceCS_Init();
 void ImageSpaceManager_AddEffect(ImageSpaceManager *, unsigned, ImageSpaceEffect *);
 template <class T> inline T *Create(T *(*construct)(void *)) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false);
+    void *memory = MemoryManager::Instance().Allocate(sizeof(T), 0, false);
     return memory ? construct(memory) : 0;
 }
 struct ImageSpaceEffectRefraction : ScreenEffect<0xd8> {};
@@ -2371,9 +2355,6 @@ bool ImageSpaceManager_lambda_c3d2559e_helper_func_cdecl(void* aHandle)
 // @f4 0x1427e1920  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_04bfb649 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -2422,9 +2403,7 @@ public:
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -14289,19 +14268,12 @@ void BSImagespaceShaderFXAA::BSImagespaceShaderFXAA_dtor()
 // @f4 0x1427fddc0
 namespace ns_NiTArray_scalar_deleting_dtor_ImageSpaceEffect_NiTMallocInterface {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTArray_scalar_deleting_dtor_ImageSpaceEffect_NiTMallocInterface(void** self, uint32_t flags) {
@@ -14317,19 +14289,12 @@ void* NiTArray_scalar_deleting_dtor_ImageSpaceEffect_NiTMallocInterface(void** s
 // @f4 0x1427fde30
 namespace ns_NiTPrimitiveArray_ImageSpaceEffect_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiTArray_ImageSpaceEffect_NiTMallocInterface_ImageSpaceEffect_vftable[];
 void NiFree_NiMemoryDefines(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* NiTPrimitiveArray_ImageSpaceEffect_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -14344,10 +14309,6 @@ void* NiTPrimitiveArray_ImageSpaceEffect_scalar_deleting_dtor(void** self, uint3
 
 // @f4 0x1427fdea0
 namespace ns_BSImagespaceShaderAlphaBlend_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderAlphaBlend_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14355,11 +14316,7 @@ void* BSImagespaceShaderAlphaBlend_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14367,10 +14324,6 @@ void* BSImagespaceShaderAlphaBlend_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x1427fdf00
 namespace ns_BSImagespaceShaderAmbientOcclusion_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14378,11 +14331,7 @@ void* BSImagespaceShaderAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14390,11 +14339,6 @@ void* BSImagespaceShaderAmbientOcclusion_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427fdf60
 namespace ns_BSImagespaceShaderAmbientOcclusionBlur_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void BSImagespaceShader_dtor(void* object);
 
 // Original: BSImagespaceShaderAmbientOcclusionBlur::scalar deleting destructor. src: reasoned name (scalar deleting destructor: destroys the object and frees it to the heap when bit 0 is set)
@@ -14402,9 +14346,7 @@ void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSImagespaceShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -14412,10 +14354,6 @@ void* ScalarDeletingDestructor(void* object, unsigned int flags)
 
 // @f4 0x1427fdfc0
 namespace ns_BSImagespaceShaderBlur11_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur11_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14423,11 +14361,7 @@ void* BSImagespaceShaderBlur11_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14435,10 +14369,6 @@ void* BSImagespaceShaderBlur11_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe020
 namespace ns_BSImagespaceShaderBlur13_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur13_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14446,11 +14376,7 @@ void* BSImagespaceShaderBlur13_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14458,10 +14384,6 @@ void* BSImagespaceShaderBlur13_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe080
 namespace ns_BSImagespaceShaderBlur15_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur15_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14469,11 +14391,7 @@ void* BSImagespaceShaderBlur15_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14481,10 +14399,6 @@ void* BSImagespaceShaderBlur15_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe0e0
 namespace ns_BSImagespaceShaderBlur3_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur3_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14492,11 +14406,7 @@ void* BSImagespaceShaderBlur3_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14504,10 +14414,6 @@ void* BSImagespaceShaderBlur3_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe140
 namespace ns_BSImagespaceShaderBlur5_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur5_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14515,11 +14421,7 @@ void* BSImagespaceShaderBlur5_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14527,10 +14429,6 @@ void* BSImagespaceShaderBlur5_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe1a0
 namespace ns_BSImagespaceShaderBlur7_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur7_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14538,11 +14436,7 @@ void* BSImagespaceShaderBlur7_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14550,10 +14444,6 @@ void* BSImagespaceShaderBlur7_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe200
 namespace ns_BSImagespaceShaderBlur9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlur9_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14561,11 +14451,7 @@ void* BSImagespaceShaderBlur9_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14573,10 +14459,6 @@ void* BSImagespaceShaderBlur9_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427fe260
 namespace ns_BSImagespaceShaderBlurX11_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX11_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14584,11 +14466,7 @@ void* BSImagespaceShaderBlurX11_480CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14596,10 +14474,6 @@ void* BSImagespaceShaderBlurX11_480CS_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427fe2c0
 namespace ns_BSImagespaceShaderBlurX13_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX13_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14607,11 +14481,7 @@ void* BSImagespaceShaderBlurX13_480CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14619,10 +14489,6 @@ void* BSImagespaceShaderBlurX13_480CS_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427fe320
 namespace ns_BSImagespaceShaderBlurX15_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14630,11 +14496,7 @@ void* BSImagespaceShaderBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14642,10 +14504,6 @@ void* BSImagespaceShaderBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427fe380
 namespace ns_BSImagespaceShaderBlurX3_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX3_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14653,11 +14511,7 @@ void* BSImagespaceShaderBlurX3_480CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14665,10 +14519,6 @@ void* BSImagespaceShaderBlurX3_480CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe3e0
 namespace ns_BSImagespaceShaderBlurX5_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX5_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14676,11 +14526,7 @@ void* BSImagespaceShaderBlurX5_480CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14689,22 +14535,14 @@ void* BSImagespaceShaderBlurX5_480CS_scalar_deleting_dtor(void* apArg1, int apAr
 // @f4 0x1427fe440
 namespace ns_BSImagespaceShaderBlurX7_480CS_scalar_deleting_dtor {
 class BSImagespaceShaderBlurX7_480CS;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSImagespaceComputeShader_dtor(BSImagespaceShaderBlurX7_480CS* shader);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSImagespaceShaderBlurX7_480CS* BSImagespaceShaderBlurX7_480CS_scalar_deleting_dtor(BSImagespaceShaderBlurX7_480CS* shader, uint32_t flags)
 {
     BSImagespaceComputeShader_dtor(shader);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shader, false);
+        MemoryManager::Instance().Deallocate(shader, false);
     }
     return shader;
 }
@@ -14712,10 +14550,6 @@ BSImagespaceShaderBlurX7_480CS* BSImagespaceShaderBlurX7_480CS_scalar_deleting_d
 
 // @f4 0x1427fe4a0
 namespace ns_BSImagespaceShaderBlurX9_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurX9_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14723,11 +14557,7 @@ void* BSImagespaceShaderBlurX9_480CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14735,10 +14565,6 @@ void* BSImagespaceShaderBlurX9_480CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe500
 namespace ns_BSImagespaceShaderBlurY11_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY11_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14746,11 +14572,7 @@ void* BSImagespaceShaderBlurY11_270CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14758,10 +14580,6 @@ void* BSImagespaceShaderBlurY11_270CS_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427fe560
 namespace ns_BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14769,11 +14587,7 @@ void* BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14782,7 +14596,6 @@ void* BSImagespaceShaderBlurY13_270CS_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x1427fe5c0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
@@ -14791,21 +14604,13 @@ void* BSImagespaceShaderBlurY15_270CS_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1427fe620
 namespace ns_BSImagespaceShaderBlurY3_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY3_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14813,11 +14618,7 @@ void* BSImagespaceShaderBlurY3_270CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14825,10 +14626,6 @@ void* BSImagespaceShaderBlurY3_270CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe680
 namespace ns_BSImagespaceShaderBlurY5_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY5_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14836,11 +14633,7 @@ void* BSImagespaceShaderBlurY5_270CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14848,10 +14641,6 @@ void* BSImagespaceShaderBlurY5_270CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe6e0
 namespace ns_BSImagespaceShaderBlurY7_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY7_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14859,11 +14648,7 @@ void* BSImagespaceShaderBlurY7_270CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14871,10 +14656,6 @@ void* BSImagespaceShaderBlurY7_270CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe740
 namespace ns_BSImagespaceShaderBlurY9_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBlurY9_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14882,11 +14663,7 @@ void* BSImagespaceShaderBlurY9_270CS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14894,10 +14671,6 @@ void* BSImagespaceShaderBlurY9_270CS_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427fe7a0
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass1_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBokehDepthOfFieldPass1_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14905,11 +14678,7 @@ void* BSImagespaceShaderBokehDepthOfFieldPass1_scalar_deleting_dtor(void* apArg1
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14917,10 +14686,6 @@ void* BSImagespaceShaderBokehDepthOfFieldPass1_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427fe800
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass2_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBokehDepthOfFieldPass2_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14928,11 +14693,7 @@ void* BSImagespaceShaderBokehDepthOfFieldPass2_scalar_deleting_dtor(void* apArg1
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14940,10 +14701,6 @@ void* BSImagespaceShaderBokehDepthOfFieldPass2_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427fe860
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass3_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBokehDepthOfFieldPass3_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14951,11 +14708,7 @@ void* BSImagespaceShaderBokehDepthOfFieldPass3_scalar_deleting_dtor(void* apArg1
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14963,13 +14716,8 @@ void* BSImagespaceShaderBokehDepthOfFieldPass3_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427fe8c0
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4_scalar_deleting_dtor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 extern "C" {
 void BSImagespaceShader_dtor(void* self);
-void MemoryManager_UpdateInitState(void* a, uint32_t* state);
-void MemoryManager_Deallocate(void* a, void* ptr, bool aligned);
 }
 
 // Scalar deleting destructor of BSImagespaceShaderBokehDepthOfFieldPass4.
@@ -14978,9 +14726,7 @@ void* BSImagespaceShaderBokehDepthOfFieldPass4_ScalarDeletingDestructor(void* se
 {
     BSImagespaceShader_dtor(self);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -14988,10 +14734,6 @@ void* BSImagespaceShaderBokehDepthOfFieldPass4_ScalarDeletingDestructor(void* se
 
 // @f4 0x1427fe920
 namespace ns_BSImagespaceShaderBokehDepthOfFieldPass4Fogged_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBokehDepthOfFieldPass4Fogged_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -14999,11 +14741,7 @@ void* BSImagespaceShaderBokehDepthOfFieldPass4Fogged_scalar_deleting_dtor(void* 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15011,10 +14749,6 @@ void* BSImagespaceShaderBokehDepthOfFieldPass4Fogged_scalar_deleting_dtor(void* 
 
 // @f4 0x1427fe980
 namespace ns_BSImagespaceShaderBrightPassBlur11_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur11_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15022,11 +14756,7 @@ void* BSImagespaceShaderBrightPassBlur11_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15034,10 +14764,6 @@ void* BSImagespaceShaderBrightPassBlur11_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427fe9e0
 namespace ns_BSImagespaceShaderBrightPassBlur13_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur13_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15045,11 +14771,7 @@ void* BSImagespaceShaderBrightPassBlur13_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15057,10 +14779,6 @@ void* BSImagespaceShaderBrightPassBlur13_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427fea40
 namespace ns_BSImagespaceShaderBrightPassBlur15_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur15_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15068,11 +14786,7 @@ void* BSImagespaceShaderBrightPassBlur15_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15080,10 +14794,6 @@ void* BSImagespaceShaderBrightPassBlur15_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427feaa0
 namespace ns_BSImagespaceShaderBrightPassBlur3_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur3_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15091,11 +14801,7 @@ void* BSImagespaceShaderBrightPassBlur3_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15103,10 +14809,6 @@ void* BSImagespaceShaderBrightPassBlur3_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427feb00
 namespace ns_BSImagespaceShaderBrightPassBlur5_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur5_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15114,11 +14816,7 @@ void* BSImagespaceShaderBrightPassBlur5_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15126,20 +14824,10 @@ void* BSImagespaceShaderBrightPassBlur5_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427feb60
 namespace ns_BSImagespaceShaderBrightPassBlur7_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BSImagespaceShaderBrightPassBlur7
@@ -15162,10 +14850,6 @@ BSImagespaceShaderBrightPassBlur7* BSImagespaceShaderBrightPassBlur7::BSImagespa
 
 // @f4 0x1427febc0
 namespace ns_BSImagespaceShaderBrightPassBlur9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlur9_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15173,11 +14857,7 @@ void* BSImagespaceShaderBrightPassBlur9_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15185,10 +14865,6 @@ void* BSImagespaceShaderBrightPassBlur9_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427fec20
 namespace ns_BSImagespaceShaderBrightPassBlurY11_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY11_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15196,11 +14872,7 @@ void* BSImagespaceShaderBrightPassBlurY11_270CS_scalar_deleting_dtor(void* apArg
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15208,10 +14880,6 @@ void* BSImagespaceShaderBrightPassBlurY11_270CS_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1427fec80
 namespace ns_BSImagespaceShaderBrightPassBlurY13_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY13_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15219,11 +14887,7 @@ void* BSImagespaceShaderBrightPassBlurY13_270CS_scalar_deleting_dtor(void* apArg
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15231,10 +14895,6 @@ void* BSImagespaceShaderBrightPassBlurY13_270CS_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1427fece0
 namespace ns_BSImagespaceShaderBrightPassBlurY15_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY15_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15242,11 +14902,7 @@ void* BSImagespaceShaderBrightPassBlurY15_270CS_scalar_deleting_dtor(void* apArg
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15254,10 +14910,6 @@ void* BSImagespaceShaderBrightPassBlurY15_270CS_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1427fed40
 namespace ns_BSImagespaceShaderBrightPassBlurY3_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY3_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15265,11 +14917,7 @@ void* BSImagespaceShaderBrightPassBlurY3_270CS_scalar_deleting_dtor(void* apArg1
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15277,10 +14925,6 @@ void* BSImagespaceShaderBrightPassBlurY3_270CS_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427feda0
 namespace ns_BSImagespaceShaderBrightPassBlurY5_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY5_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15288,11 +14932,7 @@ void* BSImagespaceShaderBrightPassBlurY5_270CS_scalar_deleting_dtor(void* apArg1
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15300,10 +14940,6 @@ void* BSImagespaceShaderBrightPassBlurY5_270CS_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427fee00
 namespace ns_BSImagespaceShaderBrightPassBlurY7_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY7_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15311,11 +14947,7 @@ void* BSImagespaceShaderBrightPassBlurY7_270CS_scalar_deleting_dtor(void* apArg1
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15323,10 +14955,6 @@ void* BSImagespaceShaderBrightPassBlurY7_270CS_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427fee60
 namespace ns_BSImagespaceShaderBrightPassBlurY9_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassBlurY9_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15334,11 +14962,7 @@ void* BSImagespaceShaderBrightPassBlurY9_270CS_scalar_deleting_dtor(void* apArg1
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15346,10 +14970,6 @@ void* BSImagespaceShaderBrightPassBlurY9_270CS_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427feec0
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_1024CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassHDRBlurY15_1024CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15357,11 +14977,7 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_1024CS_scalar_deleting_dtor(void* a
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15369,10 +14985,6 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_1024CS_scalar_deleting_dtor(void* a
 
 // @f4 0x1427fef20
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_180CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassHDRBlurY15_180CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15380,11 +14992,7 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_180CS_scalar_deleting_dtor(void* ap
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15392,10 +15000,6 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_180CS_scalar_deleting_dtor(void* ap
 
 // @f4 0x1427fef80
 namespace ns_BSImagespaceShaderBrightPassHDRBlurY15_270CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderBrightPassHDRBlurY15_270CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15403,11 +15007,7 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_270CS_scalar_deleting_dtor(void* ap
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15415,10 +15015,6 @@ void* BSImagespaceShaderBrightPassHDRBlurY15_270CS_scalar_deleting_dtor(void* ap
 
 // @f4 0x1427fefe0
 namespace ns_BSImagespaceShaderCopy_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopy_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15426,11 +15022,7 @@ void* BSImagespaceShaderCopy_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15438,10 +15030,6 @@ void* BSImagespaceShaderCopy_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427ff040
 namespace ns_BSImagespaceShaderCopyScaleBias_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopyScaleBias_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15449,11 +15037,7 @@ void* BSImagespaceShaderCopyScaleBias_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15461,10 +15045,6 @@ void* BSImagespaceShaderCopyScaleBias_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427ff0a0
 namespace ns_BSImagespaceShaderCopyShadowMapToArray_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopyShadowMapToArray_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15472,11 +15052,7 @@ void* BSImagespaceShaderCopyShadowMapToArray_scalar_deleting_dtor(void* apArg1, 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15484,10 +15060,6 @@ void* BSImagespaceShaderCopyShadowMapToArray_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x1427ff100
 namespace ns_BSImagespaceShaderCopyStencil_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopyStencil_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15495,11 +15067,7 @@ void* BSImagespaceShaderCopyStencil_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15507,10 +15075,6 @@ void* BSImagespaceShaderCopyStencil_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1427ff160
 namespace ns_BSImagespaceShaderCopyVisAlpha_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopyVisAlpha_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15518,11 +15082,7 @@ void* BSImagespaceShaderCopyVisAlpha_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15530,10 +15090,6 @@ void* BSImagespaceShaderCopyVisAlpha_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427ff1c0
 namespace ns_BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15541,11 +15097,7 @@ void* BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15554,7 +15106,6 @@ void* BSImagespaceShaderCopyWaterMask_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x1427ff220
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
@@ -15563,21 +15114,13 @@ void* BSImagespaceShaderDepthOfField_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1427ff280
 namespace ns_BSImagespaceShaderDepthOfFieldFogged_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDepthOfFieldFogged_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15585,11 +15128,7 @@ void* BSImagespaceShaderDepthOfFieldFogged_scalar_deleting_dtor(void* apArg1, in
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15597,10 +15136,6 @@ void* BSImagespaceShaderDepthOfFieldFogged_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1427ff2e0
 namespace ns_BSImagespaceShaderDepthOfFieldSplitScreen_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15608,11 +15143,7 @@ void* BSImagespaceShaderDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15620,10 +15151,6 @@ void* BSImagespaceShaderDepthOfFieldSplitScreen_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1427ff340
 namespace ns_BSImagespaceShaderDistantBlur_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDistantBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15631,11 +15158,7 @@ void* BSImagespaceShaderDistantBlur_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15643,10 +15166,6 @@ void* BSImagespaceShaderDistantBlur_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1427ff3a0
 namespace ns_BSImagespaceShaderDistantBlurFogged_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDistantBlurFogged_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15654,11 +15173,7 @@ void* BSImagespaceShaderDistantBlurFogged_scalar_deleting_dtor(void* apArg1, int
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15666,10 +15181,6 @@ void* BSImagespaceShaderDistantBlurFogged_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x1427ff400
 namespace ns_BSImagespaceShaderDoubleVision_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDoubleVision_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15677,11 +15188,7 @@ void* BSImagespaceShaderDoubleVision_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15689,10 +15196,6 @@ void* BSImagespaceShaderDoubleVision_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427ff460
 namespace ns_BSImagespaceShaderDownsampleDepth_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderDownsampleDepth_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15700,11 +15203,7 @@ void* BSImagespaceShaderDownsampleDepth_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15712,10 +15211,6 @@ void* BSImagespaceShaderDownsampleDepth_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427ff4c0
 namespace ns_BSImagespaceShaderFXAA_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct ImageSpaceShaderParam
 {
 	char data[0x8];
@@ -15735,9 +15230,7 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA_scalar_deleting_dtor(BSImagespace
 	BSImagespaceShader_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -15745,10 +15238,6 @@ BSImagespaceShaderFXAA* BSImagespaceShaderFXAA_scalar_deleting_dtor(BSImagespace
 
 // @f4 0x1427ff530
 namespace ns_BSImagespaceShaderFullScreenColor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderFullScreenColor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15756,11 +15245,7 @@ void* BSImagespaceShaderFullScreenColor_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15768,10 +15253,6 @@ void* BSImagespaceShaderFullScreenColor_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427ff590
 namespace ns_BSImagespaceShaderGammaCorrect_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderGammaCorrect_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15779,11 +15260,7 @@ void* BSImagespaceShaderGammaCorrect_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15791,10 +15268,6 @@ void* BSImagespaceShaderGammaCorrect_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1427ff5f0
 namespace ns_BSImagespaceShaderGammaCorrectLUT_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderGammaCorrectLUT_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15802,11 +15275,7 @@ void* BSImagespaceShaderGammaCorrectLUT_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15814,20 +15283,10 @@ void* BSImagespaceShaderGammaCorrectLUT_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427ff650
 namespace ns_BSImagespaceShaderGammaCorrectResize_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BSImagespaceShaderGammaCorrectResize;
@@ -15853,10 +15312,6 @@ BSImagespaceShaderGammaCorrectResize* BSImagespaceShaderGammaCorrectResize::BSIm
 
 // @f4 0x1427ff6b0
 namespace ns_BSImagespaceShaderGammaLinearize_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderGammaLinearize_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15864,11 +15319,7 @@ void* BSImagespaceShaderGammaLinearize_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15876,10 +15327,6 @@ void* BSImagespaceShaderGammaLinearize_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1427ff710
 namespace ns_BSImagespaceShaderGreyScale_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderGreyScale_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15887,11 +15334,7 @@ void* BSImagespaceShaderGreyScale_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15899,10 +15342,6 @@ void* BSImagespaceShaderGreyScale_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427ff770
 namespace ns_BSImagespaceShaderHDRBlurX15_1024CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRBlurX15_1024CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15910,11 +15349,7 @@ void* BSImagespaceShaderHDRBlurX15_1024CS_scalar_deleting_dtor(void* apArg1, int
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15922,10 +15357,6 @@ void* BSImagespaceShaderHDRBlurX15_1024CS_scalar_deleting_dtor(void* apArg1, int
 
 // @f4 0x1427ff7d0
 namespace ns_BSImagespaceShaderHDRBlurX15_320CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRBlurX15_320CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15933,11 +15364,7 @@ void* BSImagespaceShaderHDRBlurX15_320CS_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15945,10 +15372,6 @@ void* BSImagespaceShaderHDRBlurX15_320CS_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427ff830
 namespace ns_BSImagespaceShaderHDRBlurX15_480CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15956,11 +15379,7 @@ void* BSImagespaceShaderHDRBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15968,10 +15387,6 @@ void* BSImagespaceShaderHDRBlurX15_480CS_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427ff890
 namespace ns_BSImagespaceShaderHDRDownSample16_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample16_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -15979,11 +15394,7 @@ void* BSImagespaceShaderHDRDownSample16_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -15991,10 +15402,6 @@ void* BSImagespaceShaderHDRDownSample16_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1427ff8f0
 namespace ns_BSImagespaceShaderHDRDownSample16LightAdapt_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample16LightAdapt_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16002,11 +15409,7 @@ void* BSImagespaceShaderHDRDownSample16LightAdapt_scalar_deleting_dtor(void* apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16014,10 +15417,6 @@ void* BSImagespaceShaderHDRDownSample16LightAdapt_scalar_deleting_dtor(void* apA
 
 // @f4 0x1427ff950
 namespace ns_BSImagespaceShaderHDRDownSample16Lum_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample16Lum_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16025,11 +15424,7 @@ void* BSImagespaceShaderHDRDownSample16Lum_scalar_deleting_dtor(void* apArg1, in
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16037,10 +15432,6 @@ void* BSImagespaceShaderHDRDownSample16Lum_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1427ff9b0
 namespace ns_BSImagespaceShaderHDRDownSample16LumCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample16LumCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16048,11 +15439,7 @@ void* BSImagespaceShaderHDRDownSample16LumCS_scalar_deleting_dtor(void* apArg1, 
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16060,10 +15447,6 @@ void* BSImagespaceShaderHDRDownSample16LumCS_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x1427ffa10
 namespace ns_BSImagespaceShaderHDRDownSample16LumClamp_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample16LumClamp_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16071,11 +15454,7 @@ void* BSImagespaceShaderHDRDownSample16LumClamp_scalar_deleting_dtor(void* apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16083,10 +15462,6 @@ void* BSImagespaceShaderHDRDownSample16LumClamp_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1427ffa70
 namespace ns_BSImagespaceShaderHDRDownSample2LightAdaptCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample2LightAdaptCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16094,11 +15469,7 @@ void* BSImagespaceShaderHDRDownSample2LightAdaptCS_scalar_deleting_dtor(void* ap
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16106,10 +15477,6 @@ void* BSImagespaceShaderHDRDownSample2LightAdaptCS_scalar_deleting_dtor(void* ap
 
 // @f4 0x1427ffad0
 namespace ns_BSImagespaceShaderHDRDownSample4_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample4_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16117,11 +15484,7 @@ void* BSImagespaceShaderHDRDownSample4_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16129,10 +15492,6 @@ void* BSImagespaceShaderHDRDownSample4_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1427ffb30
 namespace ns_BSImagespaceShaderHDRDownSample4CS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample4CS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16140,11 +15499,7 @@ void* BSImagespaceShaderHDRDownSample4CS_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16152,10 +15507,6 @@ void* BSImagespaceShaderHDRDownSample4CS_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1427ffb90
 namespace ns_BSImagespaceShaderHDRDownSample4LightAdapt_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample4LightAdapt_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16163,11 +15514,7 @@ void* BSImagespaceShaderHDRDownSample4LightAdapt_scalar_deleting_dtor(void* apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16175,10 +15522,6 @@ void* BSImagespaceShaderHDRDownSample4LightAdapt_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1427ffbf0
 namespace ns_BSImagespaceShaderHDRDownSample4LumCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample4LumCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16186,11 +15529,7 @@ void* BSImagespaceShaderHDRDownSample4LumCS_scalar_deleting_dtor(void* apArg1, i
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16198,10 +15537,6 @@ void* BSImagespaceShaderHDRDownSample4LumCS_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x1427ffc50
 namespace ns_BSImagespaceShaderHDRDownSample4LumClamp_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample4LumClamp_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16209,11 +15544,7 @@ void* BSImagespaceShaderHDRDownSample4LumClamp_scalar_deleting_dtor(void* apArg1
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16221,13 +15552,6 @@ void* BSImagespaceShaderHDRDownSample4LumClamp_scalar_deleting_dtor(void* apArg1
 
 // @f4 0x1427ffcb0
 namespace ns_BSImagespaceShaderHDRDownSample4RGB2Lum_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSImagespaceShaderHDRDownSample4RGB2Lum
 {
     BSImagespaceShaderHDRDownSample4RGB2Lum* BSImagespaceShaderHDRDownSample4RGB2Lum_scalar_deleting_dtor(uint32_t deleteFlags);
@@ -16241,10 +15565,7 @@ BSImagespaceShaderHDRDownSample4RGB2Lum::BSImagespaceShaderHDRDownSample4RGB2Lum
     BSImagespaceShader_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -16252,10 +15573,6 @@ BSImagespaceShaderHDRDownSample4RGB2Lum::BSImagespaceShaderHDRDownSample4RGB2Lum
 
 // @f4 0x1427ffd10
 namespace ns_BSImagespaceShaderHDRDownSample64RGB2LumCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRDownSample64RGB2LumCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16263,11 +15580,7 @@ void* BSImagespaceShaderHDRDownSample64RGB2LumCS_scalar_deleting_dtor(void* apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16275,10 +15588,6 @@ void* BSImagespaceShaderHDRDownSample64RGB2LumCS_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1427ffd70
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematic_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRTonemapBlendCinematic_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16286,11 +15595,7 @@ void* BSImagespaceShaderHDRTonemapBlendCinematic_scalar_deleting_dtor(void* apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16298,10 +15603,6 @@ void* BSImagespaceShaderHDRTonemapBlendCinematic_scalar_deleting_dtor(void* apAr
 
 // @f4 0x1427ffdd0
 namespace ns_BSImagespaceShaderHDRTonemapBlendCinematicFade_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHDRTonemapBlendCinematicFade_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16309,11 +15610,7 @@ void* BSImagespaceShaderHDRTonemapBlendCinematicFade_scalar_deleting_dtor(void* 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16321,10 +15618,6 @@ void* BSImagespaceShaderHDRTonemapBlendCinematicFade_scalar_deleting_dtor(void* 
 
 // @f4 0x1427ffe30
 namespace ns_BSImagespaceShaderHUDGlass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16332,11 +15625,7 @@ void* BSImagespaceShaderHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16344,10 +15633,6 @@ void* BSImagespaceShaderHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1427ffe90
 namespace ns_BSImagespaceShaderHUDGlassBlurX_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlassBlurX_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16355,11 +15640,7 @@ void* BSImagespaceShaderHUDGlassBlurX_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16367,10 +15648,6 @@ void* BSImagespaceShaderHUDGlassBlurX_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x1427ffef0
 namespace ns_BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16378,11 +15655,7 @@ void* BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16391,7 +15664,6 @@ void* BSImagespaceShaderHUDGlassBlurY_scalar_deleting_dtor(void* apArg1, int apA
 // @f4 0x1427fff50
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
@@ -16400,21 +15672,13 @@ void* BSImagespaceShaderHUDGlassClear_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1427fffb0
 namespace ns_BSImagespaceShaderHUDGlassCopy_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlassCopy_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16422,11 +15686,7 @@ void* BSImagespaceShaderHUDGlassCopy_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16434,10 +15694,6 @@ void* BSImagespaceShaderHUDGlassCopy_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x142800010
 namespace ns_BSImagespaceShaderHUDGlassDropShadow_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlassDropShadow_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16445,11 +15701,7 @@ void* BSImagespaceShaderHUDGlassDropShadow_scalar_deleting_dtor(void* apArg1, in
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16457,10 +15709,6 @@ void* BSImagespaceShaderHUDGlassDropShadow_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x142800070
 namespace ns_BSImagespaceShaderHUDGlassMarkers_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderHUDGlassMarkers_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16468,11 +15716,7 @@ void* BSImagespaceShaderHUDGlassMarkers_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16480,12 +15724,7 @@ void* BSImagespaceShaderHUDGlassMarkers_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x1428000d0
 namespace ns_BSImagespaceShaderLocalMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[1];
-
 void BSImagespaceShader_dtor(void* self, int flags);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* shader, unsigned int flags);
 
 // Constructs a local-map imagespace shader and registers it with the global
 // shader list when the low flag bit is set.
@@ -16494,9 +15733,7 @@ void* BSImagespaceShaderLocalMap_Create(void* self, int flags)
 {
     BSImagespaceShader_dtor(self, flags);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -16504,10 +15741,6 @@ void* BSImagespaceShaderLocalMap_Create(void* self, int flags)
 
 // @f4 0x142800130
 namespace ns_BSImagespaceShaderLocalMapCompanion_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderLocalMapCompanion_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16515,11 +15748,7 @@ void* BSImagespaceShaderLocalMapCompanion_scalar_deleting_dtor(void* apArg1, int
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16528,14 +15757,7 @@ void* BSImagespaceShaderLocalMapCompanion_scalar_deleting_dtor(void* apArg1, int
 // @f4 0x142800190
 namespace ns_BSImagespaceShaderMap_scalar_deleting_dtor {
 
-// The memory manager's guard word; its owning-thread state lives at MemoryManager_Instance_uiinitFence
-// and MemoryManager_Instance_cbuffer is the manager object itself.
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
 void BSImagespaceShader_dtor(BSImagespaceShader* shader);
-void MemoryManager_UpdateInitState(void* owner, int32_t* lockState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // A registered imagespace shader map; slot 0 is its deleting destructor.
 class BSImagespaceShaderMap : public BSImagespaceShader {
@@ -16547,10 +15769,7 @@ void* BSImagespaceShaderMap::BSImagespaceShaderMap_scalar_deleting_dtor(uint32_t
 {
     BSImagespaceShader_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -16558,13 +15777,8 @@ void* BSImagespaceShaderMap::BSImagespaceShaderMap_scalar_deleting_dtor(uint32_t
 
 // @f4 0x1428001f0
 namespace ns_BSImagespaceShaderModMenuEffect_scalar_deleting_dtor {
-struct MemoryManager;
 struct HeapObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSImagespaceShader_dtor(HeapObject* object);
 
 HeapObject* BSImagespaceShaderModMenuEffect_scalar_deleting_dtor(HeapObject* object, uint32_t destroyFlags)
@@ -16572,11 +15786,7 @@ HeapObject* BSImagespaceShaderModMenuEffect_scalar_deleting_dtor(HeapObject* obj
     BSImagespaceShader_dtor(object);
     if (destroyFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -16584,10 +15794,6 @@ HeapObject* BSImagespaceShaderModMenuEffect_scalar_deleting_dtor(HeapObject* obj
 
 // @f4 0x142800250
 namespace ns_BSImagespaceShaderModMenuGlowComposite_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderModMenuGlowComposite_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16595,11 +15801,7 @@ void* BSImagespaceShaderModMenuGlowComposite_scalar_deleting_dtor(void* apArg1, 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16607,10 +15809,6 @@ void* BSImagespaceShaderModMenuGlowComposite_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x1428002b0
 namespace ns_BSImagespaceShaderMotionBlur_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderMotionBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16618,11 +15816,7 @@ void* BSImagespaceShaderMotionBlur_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16630,10 +15824,6 @@ void* BSImagespaceShaderMotionBlur_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800310
 namespace ns_BSImagespaceShaderNoiseNormalmap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNoiseNormalmap_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16641,11 +15831,7 @@ void* BSImagespaceShaderNoiseNormalmap_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16653,10 +15839,6 @@ void* BSImagespaceShaderNoiseNormalmap_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142800370
 namespace ns_BSImagespaceShaderNoiseScrollAndBlend_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNoiseScrollAndBlend_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16664,11 +15846,7 @@ void* BSImagespaceShaderNoiseScrollAndBlend_scalar_deleting_dtor(void* apArg1, i
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16676,20 +15854,10 @@ void* BSImagespaceShaderNoiseScrollAndBlend_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x1428003d0
 namespace ns_BSImagespaceShaderNonHDRBlur11_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class BSImagespaceShaderNonHDRBlur11
@@ -16712,10 +15880,6 @@ BSImagespaceShaderNonHDRBlur11* BSImagespaceShaderNonHDRBlur11::BSImagespaceShad
 
 // @f4 0x142800430
 namespace ns_BSImagespaceShaderNonHDRBlur13_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur13_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16723,11 +15887,7 @@ void* BSImagespaceShaderNonHDRBlur13_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16735,10 +15895,6 @@ void* BSImagespaceShaderNonHDRBlur13_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x142800490
 namespace ns_BSImagespaceShaderNonHDRBlur15_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur15_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16746,11 +15902,7 @@ void* BSImagespaceShaderNonHDRBlur15_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16758,10 +15910,6 @@ void* BSImagespaceShaderNonHDRBlur15_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1428004f0
 namespace ns_BSImagespaceShaderNonHDRBlur3_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur3_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16769,11 +15917,7 @@ void* BSImagespaceShaderNonHDRBlur3_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16781,10 +15925,6 @@ void* BSImagespaceShaderNonHDRBlur3_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142800550
 namespace ns_BSImagespaceShaderNonHDRBlur5_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur5_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16792,11 +15932,7 @@ void* BSImagespaceShaderNonHDRBlur5_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16804,10 +15940,6 @@ void* BSImagespaceShaderNonHDRBlur5_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1428005b0
 namespace ns_BSImagespaceShaderNonHDRBlur7_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur7_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16815,11 +15947,7 @@ void* BSImagespaceShaderNonHDRBlur7_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16827,10 +15955,6 @@ void* BSImagespaceShaderNonHDRBlur7_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142800610
 namespace ns_BSImagespaceShaderNonHDRBlur9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderNonHDRBlur9_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16838,11 +15962,7 @@ void* BSImagespaceShaderNonHDRBlur9_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16850,10 +15970,6 @@ void* BSImagespaceShaderNonHDRBlur9_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142800670
 namespace ns_BSImagespaceShaderPipboyScreen_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderPipboyScreen_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16861,11 +15977,7 @@ void* BSImagespaceShaderPipboyScreen_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16873,10 +15985,6 @@ void* BSImagespaceShaderPipboyScreen_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1428006d0
 namespace ns_BSImagespaceShaderRadialBlur_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRadialBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16884,11 +15992,7 @@ void* BSImagespaceShaderRadialBlur_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16896,10 +16000,6 @@ void* BSImagespaceShaderRadialBlur_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800730
 namespace ns_BSImagespaceShaderRadialBlurHigh_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRadialBlurHigh_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16907,11 +16007,7 @@ void* BSImagespaceShaderRadialBlurHigh_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16919,10 +16015,6 @@ void* BSImagespaceShaderRadialBlurHigh_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142800790
 namespace ns_BSImagespaceShaderRadialBlurMedium_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRadialBlurMedium_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16930,11 +16022,7 @@ void* BSImagespaceShaderRadialBlurMedium_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16942,10 +16030,6 @@ void* BSImagespaceShaderRadialBlurMedium_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1428007f0
 namespace ns_BSImagespaceShaderRainSplash_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRainSplash_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16953,11 +16037,7 @@ void* BSImagespaceShaderRainSplash_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16965,10 +16045,6 @@ void* BSImagespaceShaderRainSplash_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800850
 namespace ns_BSImagespaceShaderRainSplashDraw_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRainSplashDraw_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16976,11 +16052,7 @@ void* BSImagespaceShaderRainSplashDraw_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -16988,10 +16060,6 @@ void* BSImagespaceShaderRainSplashDraw_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1428008b0
 namespace ns_BSImagespaceShaderRainSplashUpdate_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRainSplashUpdate_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -16999,11 +16067,7 @@ void* BSImagespaceShaderRainSplashUpdate_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17011,10 +16075,6 @@ void* BSImagespaceShaderRainSplashUpdate_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x142800910
 namespace ns_BSImagespaceShaderRefraction_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderRefraction_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17022,11 +16082,7 @@ void* BSImagespaceShaderRefraction_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17034,10 +16090,6 @@ void* BSImagespaceShaderRefraction_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800970
 namespace ns_BSImagespaceShaderSAOBlurH_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17045,11 +16097,7 @@ void* BSImagespaceShaderSAOBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17057,10 +16105,6 @@ void* BSImagespaceShaderSAOBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1428009d0
 namespace ns_BSImagespaceShaderSAOBlurHCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOBlurHCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17068,11 +16112,7 @@ void* BSImagespaceShaderSAOBlurHCS_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17080,10 +16120,6 @@ void* BSImagespaceShaderSAOBlurHCS_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800a30
 namespace ns_BSImagespaceShaderSAOBlurV_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17091,11 +16127,7 @@ void* BSImagespaceShaderSAOBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17103,10 +16135,6 @@ void* BSImagespaceShaderSAOBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142800a90
 namespace ns_BSImagespaceShaderSAOBlurVCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOBlurVCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17114,11 +16142,7 @@ void* BSImagespaceShaderSAOBlurVCS_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17126,10 +16150,6 @@ void* BSImagespaceShaderSAOBlurVCS_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800af0
 namespace ns_BSImagespaceShaderSAOCameraAndMipsZCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOCameraAndMipsZCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17137,11 +16157,7 @@ void* BSImagespaceShaderSAOCameraAndMipsZCS_scalar_deleting_dtor(void* apArg1, i
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17149,10 +16165,6 @@ void* BSImagespaceShaderSAOCameraAndMipsZCS_scalar_deleting_dtor(void* apArg1, i
 
 // @f4 0x142800b50
 namespace ns_BSImagespaceShaderSAOCameraZ_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOCameraZ_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17160,11 +16172,7 @@ void* BSImagespaceShaderSAOCameraZ_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17172,10 +16180,6 @@ void* BSImagespaceShaderSAOCameraZ_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800bb0
 namespace ns_BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17183,11 +16187,7 @@ void* BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17196,7 +16196,6 @@ void* BSImagespaceShaderSAOCameraZCS_scalar_deleting_dtor(void* apArg1, int apAr
 // @f4 0x142800c10
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
@@ -17205,21 +16204,13 @@ void* BSImagespaceShaderSAOMinify_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x142800c70
 namespace ns_BSImagespaceShaderSAOMinifyCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOMinifyCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17227,11 +16218,7 @@ void* BSImagespaceShaderSAOMinifyCS_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17239,10 +16226,6 @@ void* BSImagespaceShaderSAOMinifyCS_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142800cd0
 namespace ns_BSImagespaceShaderSAOMipsZCS_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceComputeShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAOMipsZCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17250,11 +16233,7 @@ void* BSImagespaceShaderSAOMipsZCS_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceComputeShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17262,10 +16241,6 @@ void* BSImagespaceShaderSAOMipsZCS_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142800d30
 namespace ns_BSImagespaceShaderSAORawAO_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAORawAO_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17273,11 +16248,7 @@ void* BSImagespaceShaderSAORawAO_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17285,14 +16256,8 @@ void* BSImagespaceShaderSAORawAO_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142800d90
 namespace ns_BSImagespaceShaderSAORawAOCS_scalar_deleting_dtor {
-struct MemoryManager;
 struct BSImagespaceShaderSAORawAOCS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 void BSImagespaceComputeShader_dtor(BSImagespaceShaderSAORawAOCS* shader);
 
 struct BSImagespaceShaderSAORawAOCS
@@ -17305,11 +16270,7 @@ BSImagespaceShaderSAORawAOCS* BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSA
     BSImagespaceComputeShader_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -17317,10 +16278,6 @@ BSImagespaceShaderSAORawAOCS* BSImagespaceShaderSAORawAOCS::BSImagespaceShaderSA
 
 // @f4 0x142800df0
 namespace ns_BSImagespaceShaderSAORawAOEditor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSAORawAOEditor_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17328,11 +16285,7 @@ void* BSImagespaceShaderSAORawAOEditor_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17340,10 +16293,6 @@ void* BSImagespaceShaderSAORawAOEditor_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142800e50
 namespace ns_BSImagespaceShaderSSLRBlurH_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSSLRBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17351,11 +16300,7 @@ void* BSImagespaceShaderSSLRBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17363,10 +16308,6 @@ void* BSImagespaceShaderSSLRBlurH_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142800eb0
 namespace ns_BSImagespaceShaderSSLRBlurV_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSSLRBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17374,11 +16315,7 @@ void* BSImagespaceShaderSSLRBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17386,10 +16323,6 @@ void* BSImagespaceShaderSSLRBlurV_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142800f10
 namespace ns_BSImagespaceShaderSSLRPrepass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSSLRPrepass_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17397,11 +16330,7 @@ void* BSImagespaceShaderSSLRPrepass_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17409,10 +16338,6 @@ void* BSImagespaceShaderSSLRPrepass_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142800f70
 namespace ns_BSImagespaceShaderSSLRRaytracing_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSSLRRaytracing_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17420,11 +16345,7 @@ void* BSImagespaceShaderSSLRRaytracing_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17432,10 +16353,6 @@ void* BSImagespaceShaderSSLRRaytracing_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x142800fd0
 namespace ns_BSImagespaceShaderSunbeams_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17443,11 +16360,7 @@ void* BSImagespaceShaderSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17455,10 +16368,6 @@ void* BSImagespaceShaderSunbeams_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x142801030
 namespace ns_BSImagespaceShaderTemporalAA_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderTemporalAA_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17466,11 +16375,7 @@ void* BSImagespaceShaderTemporalAA_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17478,10 +16383,6 @@ void* BSImagespaceShaderTemporalAA_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142801090
 namespace ns_BSImagespaceShaderTemporalAAPipboy_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderTemporalAAPipboy_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17489,11 +16390,7 @@ void* BSImagespaceShaderTemporalAAPipboy_scalar_deleting_dtor(void* apArg1, int 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17501,14 +16398,8 @@ void* BSImagespaceShaderTemporalAAPipboy_scalar_deleting_dtor(void* apArg1, int 
 
 // @f4 0x1428010f0
 namespace ns_BSImagespaceShaderTemporalAAPowerArmorPipboy_scalar_deleting_dtor {
-struct MemoryManager;
 class BSImagespaceShaderTemporalAAPowerArmorPipboy;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 void BSImagespaceShader_dtor(BSImagespaceShaderTemporalAAPowerArmorPipboy* shader);
 
 BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerArmorPipboy_scalar_deleting_dtor(
@@ -17517,9 +16408,7 @@ BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerA
     BSImagespaceShader_dtor(shader);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shader, false);
+        MemoryManager::Instance().Deallocate(shader, false);
     }
     return shader;
 }
@@ -17527,10 +16416,6 @@ BSImagespaceShaderTemporalAAPowerArmorPipboy* BSImagespaceShaderTemporalAAPowerA
 
 // @f4 0x142801150
 namespace ns_BSImagespaceShaderTextureMask_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderTextureMask_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17538,11 +16423,7 @@ void* BSImagespaceShaderTextureMask_scalar_deleting_dtor(void* apArg1, int apArg
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17550,10 +16431,6 @@ void* BSImagespaceShaderTextureMask_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1428011b0
 namespace ns_BSImagespaceShaderUpsampleDynamicResolution_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderUpsampleDynamicResolution_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17561,11 +16438,7 @@ void* BSImagespaceShaderUpsampleDynamicResolution_scalar_deleting_dtor(void* apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17573,24 +16446,12 @@ void* BSImagespaceShaderUpsampleDynamicResolution_scalar_deleting_dtor(void* apA
 
 // @f4 0x142801210
 namespace ns_BSImagespaceShaderVLSApplication_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment);
-
 struct BSImagespaceShaderVLSApplication;
 void BSImagespaceShader_dtor(BSImagespaceShaderVLSApplication* application);
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Scalar deleting destructor: destroys the application and frees it when bit 0 of the flags is set.
@@ -17607,10 +16468,6 @@ BSImagespaceShaderVLSApplication* BSImagespaceShaderVLSApplication_scalar_deleti
 
 // @f4 0x142801270
 namespace ns_BSImagespaceShaderVLSComposite_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSComposite_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17618,11 +16475,7 @@ void* BSImagespaceShaderVLSComposite_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17630,10 +16483,6 @@ void* BSImagespaceShaderVLSComposite_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1428012d0
 namespace ns_BSImagespaceShaderVLSScatterAccum_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSScatterAccum_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17641,11 +16490,7 @@ void* BSImagespaceShaderVLSScatterAccum_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17653,10 +16498,6 @@ void* BSImagespaceShaderVLSScatterAccum_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142801330
 namespace ns_BSImagespaceShaderVLSSliceCoord_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSliceCoord_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17664,11 +16505,7 @@ void* BSImagespaceShaderVLSSliceCoord_scalar_deleting_dtor(void* apArg1, int apA
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17676,10 +16513,6 @@ void* BSImagespaceShaderVLSSliceCoord_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x142801390
 namespace ns_BSImagespaceShaderVLSSliceInterp_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSliceInterp_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17687,11 +16520,7 @@ void* BSImagespaceShaderVLSSliceInterp_scalar_deleting_dtor(void* apArg1, int ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17699,10 +16528,6 @@ void* BSImagespaceShaderVLSSliceInterp_scalar_deleting_dtor(void* apArg1, int ap
 
 // @f4 0x1428013f0
 namespace ns_BSImagespaceShaderVLSSliceScatterInterp_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSliceScatterInterp_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17710,11 +16535,7 @@ void* BSImagespaceShaderVLSSliceScatterInterp_scalar_deleting_dtor(void* apArg1,
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17722,10 +16543,6 @@ void* BSImagespaceShaderVLSSliceScatterInterp_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x142801450
 namespace ns_BSImagespaceShaderVLSSliceScatterRay_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSliceScatterRay_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17733,11 +16550,7 @@ void* BSImagespaceShaderVLSSliceScatterRay_scalar_deleting_dtor(void* apArg1, in
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17745,10 +16558,6 @@ void* BSImagespaceShaderVLSSliceScatterRay_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x1428014b0
 namespace ns_BSImagespaceShaderVLSSliceStencil_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSliceStencil_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17756,11 +16565,7 @@ void* BSImagespaceShaderVLSSliceStencil_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17768,10 +16573,6 @@ void* BSImagespaceShaderVLSSliceStencil_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142801510
 namespace ns_BSImagespaceShaderVLSSpotLight_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVLSSpotLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17779,11 +16580,7 @@ void* BSImagespaceShaderVLSSpotLight_scalar_deleting_dtor(void* apArg1, int apAr
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17791,10 +16588,6 @@ void* BSImagespaceShaderVLSSpotLight_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x142801570
 namespace ns_BSImagespaceShaderVatsTarget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17802,11 +16595,7 @@ void* BSImagespaceShaderVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17814,10 +16603,6 @@ void* BSImagespaceShaderVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x1428015d0
 namespace ns_BSImagespaceShaderVatsTargetDebug_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderVatsTargetDebug_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17825,11 +16610,7 @@ void* BSImagespaceShaderVatsTargetDebug_scalar_deleting_dtor(void* apArg1, int a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17837,10 +16618,6 @@ void* BSImagespaceShaderVatsTargetDebug_scalar_deleting_dtor(void* apArg1, int a
 
 // @f4 0x142801630
 namespace ns_BSImagespaceShaderWaterBlendHeightmaps_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterBlendHeightmaps_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17848,11 +16625,7 @@ void* BSImagespaceShaderWaterBlendHeightmaps_scalar_deleting_dtor(void* apArg1, 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17860,10 +16633,6 @@ void* BSImagespaceShaderWaterBlendHeightmaps_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x142801690
 namespace ns_BSImagespaceShaderWaterDisplacementClearSimulation_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterDisplacementClearSimulation_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17871,11 +16640,7 @@ void* BSImagespaceShaderWaterDisplacementClearSimulation_scalar_deleting_dtor(vo
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17884,25 +16649,15 @@ void* BSImagespaceShaderWaterDisplacementClearSimulation_scalar_deleting_dtor(vo
 // @f4 0x1428016f0
 namespace ns_BSImagespaceShaderWaterDisplacementNormals_scalar_deleting_dtor {
 struct ImagespaceShader;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSImagespaceShader_dtor(ImagespaceShader* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
 
 ImagespaceShader* BSImagespaceShaderWaterDisplacementNormals_scalar_deleting_dtor(ImagespaceShader* object, uint32_t deleteFlags)
 {
     BSImagespaceShader_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -17910,10 +16665,6 @@ ImagespaceShader* BSImagespaceShaderWaterDisplacementNormals_scalar_deleting_dto
 
 // @f4 0x142801750
 namespace ns_BSImagespaceShaderWaterDisplacementRainRipple_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterDisplacementRainRipple_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17921,11 +16672,7 @@ void* BSImagespaceShaderWaterDisplacementRainRipple_scalar_deleting_dtor(void* a
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17933,10 +16680,6 @@ void* BSImagespaceShaderWaterDisplacementRainRipple_scalar_deleting_dtor(void* a
 
 // @f4 0x1428017b0
 namespace ns_BSImagespaceShaderWaterDisplacementTexOffset_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterDisplacementTexOffset_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17944,11 +16687,7 @@ void* BSImagespaceShaderWaterDisplacementTexOffset_scalar_deleting_dtor(void* ap
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17956,10 +16695,6 @@ void* BSImagespaceShaderWaterDisplacementTexOffset_scalar_deleting_dtor(void* ap
 
 // @f4 0x142801810
 namespace ns_BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -17967,11 +16702,7 @@ void* BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor(void*
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -17980,7 +16711,6 @@ void* BSImagespaceShaderWaterDisplacementWadingRipple_scalar_deleting_dtor(void*
 // @f4 0x142801870
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
@@ -17989,37 +16719,23 @@ void* BSImagespaceShaderWaterRainHeightmap_scalar_deleting_dtor(void* apArg1, in
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1428018d0
 namespace ns_BSImagespaceShaderWaterSmoothHeightmap_scalar_deleting_dtor {
-struct MemoryManager;
 struct ImagespaceShader;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSImagespaceShader_dtor(ImagespaceShader* shader);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 ImagespaceShader* BSImagespaceShaderWaterSmoothHeightmap_scalar_deleting_dtor(ImagespaceShader* shader, uint32_t destructionFlags)
 {
     BSImagespaceShader_dtor(shader);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shader, false);
+        MemoryManager::Instance().Deallocate(shader, false);
     }
     return shader;
 }
@@ -18027,10 +16743,6 @@ ImagespaceShader* BSImagespaceShaderWaterSmoothHeightmap_scalar_deleting_dtor(Im
 
 // @f4 0x142801930
 namespace ns_BSImagespaceShaderWaterWadingHeightmap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShaderWaterWadingHeightmap_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -18038,11 +16750,7 @@ void* BSImagespaceShaderWaterWadingHeightmap_scalar_deleting_dtor(void* apArg1, 
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -18050,22 +16758,14 @@ void* BSImagespaceShaderWaterWadingHeightmap_scalar_deleting_dtor(void* apArg1, 
 
 // @f4 0x142801990
 namespace ns_ImageSpaceLUTData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void ImageSpaceLUTData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ImageSpaceLUTData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     ImageSpaceLUTData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

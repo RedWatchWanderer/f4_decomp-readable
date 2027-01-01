@@ -531,17 +531,6 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
 
 // @f4 0x1406a3ef0  shared/ai/BGSAttackData.cpp:290
 namespace ns_BGSAttackDataMap_Load {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (CHUNK_ID values)
 enum CHUNK_ID {
     CHUNK_ATKD = 0x444b5441,
@@ -650,7 +639,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 {
     switch (apFile->GetTESChunk()) {
     case CHUNK_ATKD: {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSAttackData), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BGSAttackData), 0, false);
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
         plastAttackData = pData;
@@ -1170,10 +1159,6 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* apArg1, int apArg2)
@@ -1190,11 +1175,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1212,12 +1193,8 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
@@ -1227,11 +1204,7 @@ void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1249,15 +1222,11 @@ struct BGSAttackDataMap
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BGSAttackDataMap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSAttackDataMap_Clear(BGSAttackDataMap*, int);
 void* BSTScatterTableBase_dtor_BGSAttackData(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2)
 {
@@ -1268,11 +1237,7 @@ void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

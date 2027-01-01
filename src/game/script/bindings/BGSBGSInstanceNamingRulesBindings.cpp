@@ -9,6 +9,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
+#include "MemoryManager.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -249,12 +250,6 @@ void BSScript_Internal_CachedErrorMessageImpl_char_ptr::BSScript_Internal_Cached
 
 // @f4 0x1412c7c10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct BSScript_Internal_CachedErrorMessageImpl_char_ptr {
     const void* const* vtable;
@@ -273,10 +268,7 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -285,23 +277,15 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
 // @f4 0x1412c7c80
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules {
 struct Resource;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules(Resource* resource, uint32_t destructionFlags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(resource);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        MemoryManager::Instance().Deallocate(resource, false);
     }
     return resource;
 }

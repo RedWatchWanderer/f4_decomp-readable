@@ -584,12 +584,7 @@ struct NiPSysColliderManager {
     NiPSysColliderManager* ScalarDeletingDestructor(unsigned int flags);
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void NiPSysModifier_dtor(NiPSysColliderManager* self);
-void MemoryManager_UpdateInitState(void* heap, int* lock);
-void MemoryManager_Deallocate(void* heap, void* mem, bool aligned);
 
 // Releases the held collider, runs the base destructor and frees the object when asked to.
 // src: RTTI (NiPSysColliderManager) and its vtable slot 0: the flag-and-free shape of the deleting destructor.
@@ -602,9 +597,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

@@ -271,17 +271,6 @@ namespace ns_BSContainer_HashMapDeleter_operator_call_RangeLeaderInfo {
 // BSTArrayHeapAllocator::Deallocate and MemoryManager::Deallocate are bound by name; the array's base destructors are
 // called by placeholder as include/ BSTArray.h says. The other types are private stand-ins until include/ has them.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
-extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);   // MemoryManager::UpdateInitState (src: PDB 1.10.155)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);                 // BSTArrayBase's destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);   // BSTArrayHeapAllocator's destructor
 
@@ -350,7 +339,7 @@ BSContainer::ForEachResult BSContainer::HashMapDeleter<BSPointerHandle<Actor>, R
     if (item)
     {
         item->~RangeLeaderInfo();
-        GetMemoryManager().Deallocate(item, false);
+        MemoryManager::Instance().Deallocate(item, false);
     }
     return Continue;
 }

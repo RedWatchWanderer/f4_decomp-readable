@@ -667,24 +667,6 @@ void GameScript::Profiler::UnregisterStackRootForProfile(const BSFixedString& aS
 namespace ns_GameScript_Profiler_RegisterScriptForProfile {
 extern int FormatTextBuffer(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apInstance, unsigned int* apState);
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t aSize, unsigned int aAlign, bool abAligned);
-};
-
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, uint64_t aData, unsigned int aInitial);
 }
@@ -694,7 +676,7 @@ public:
     uint64_t m_fields[11];
 
     static void* operator new(size_t aSize) {
-        return MemoryManager::GetSingleton()->Allocate(aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     BSLog(const char* apName, const char* apDir, bool abAppend, unsigned int auiFlags, unsigned int auiBufferSize);

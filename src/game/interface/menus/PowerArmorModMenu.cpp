@@ -1585,16 +1585,9 @@ void PowerArmorModMenu::onModSelected()
 
 // @f4 0x140ba3c30  game/interface/menus/PowerArmorModMenu.cpp:360
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
-
 __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
 }
 
 class ExamineMenu;
@@ -1744,25 +1737,6 @@ void PowerArmorModMenu::ShowBuildFailureMessage()
 
 // @f4 0x140ba3e20  game/interface/menus/PowerArmorModMenu.cpp:445
 namespace ns_PowerArmorModMenu_ShowCurrent3D {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-public:
-    void Deallocate(void* apMem, bool abAligned) throw();
-
-    static MemoryManager& GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-};
-
-
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
 public:
@@ -1770,7 +1744,7 @@ public:
     ~BSStringT() throw() {
         CharT* str = pString;
         if (str) {
-            MemoryManager::GetSingleton().Deallocate(str, false);
+            MemoryManager::Instance().Deallocate(str, false);
         }
     }
     CharT* pString;
@@ -4504,18 +4478,11 @@ template BSTDefaultScrapScatterTable<BGSKeyword*, unsigned int>::TableBase::~BST
 // @f4 0x140ba7c70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PowerArmorModMenu {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void ExtraDataList_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_PowerArmorModMenu(void** self, long* apRhs) {
@@ -4565,18 +4532,8 @@ template class TMenuFactory<PowerArmorModMenu, &g_pPowerArmorModMenuNameA>;
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -4613,11 +4570,6 @@ void *PowerArmorModMenu::PowerArmorModMenu_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140ba7de0
 namespace ns_RepairFailureCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -4639,10 +4591,7 @@ void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags
 {
     object->RepairFailureCallback::~RepairFailureCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

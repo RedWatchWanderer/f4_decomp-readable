@@ -2328,12 +2328,8 @@ void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFac
 
 // @f4 0x140c827b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSResource {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
 void BSResource_EntryQueue_Push_NiTexture(void*, void*);
 
@@ -2365,11 +2361,7 @@ void* BSTTuple_scalar_deleting_dtor_BSResource(BSTTuple* apArg1, uint32_t apArg2
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2384,13 +2376,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -2399,11 +2387,7 @@ void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2411,11 +2395,6 @@ void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Ob
 
 // @f4 0x140c828d0
 namespace ns_ShaderReferenceEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShaderReferenceEffect;
 
 void ShaderReferenceEffect_dtor(ShaderReferenceEffect* object);  // ShaderReferenceEffect's destructor
@@ -2426,10 +2405,7 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
 {
     ShaderReferenceEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2540,14 +2516,9 @@ extern "C" void BSTArray_Clear_NiTexture(TextureArray* self, bool abFreeMemory)
 
 // @f4 0x140c82a90  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create {
-class MemoryManager;
 class ShaderReferenceEffect;
 enum class TEMP_EFFECT_TYPE : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern ShaderReferenceEffect* ShaderReferenceEffect_ctor(void* storage);
 
 template <class Effect, TEMP_EFFECT_TYPE Type>
@@ -2564,12 +2535,9 @@ public:
 ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x120;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
     if (storage) {
         return ShaderReferenceEffect_ctor(storage);
     }

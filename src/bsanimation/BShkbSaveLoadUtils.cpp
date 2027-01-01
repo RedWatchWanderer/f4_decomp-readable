@@ -2909,11 +2909,6 @@ void* hkbStateMachine_ActiveTransitionInfo_scalar_deleting_dtor(void* p, uint32_
 
 // @f4 0x1417337a0
 namespace ns_SaveDataRestoreFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -2934,10 +2929,7 @@ void* ScalarDeletingDestructor(SaveDataRestoreFunctor* object, unsigned int flag
 {
     object->SaveDataRestoreFunctor::~SaveDataRestoreFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

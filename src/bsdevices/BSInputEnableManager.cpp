@@ -19,6 +19,7 @@
 #include "enums/UserEvents.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -37,11 +38,6 @@ extern bool BSTArrayBase_InitialReserve(BSTArrayBase *,
                           unsigned, unsigned);
 extern __declspec(thread) unsigned etMemContextS;
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(Heap *, unsigned *);
-extern void *MemoryManager_Allocate(Heap *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(Heap *, void *, bool);
 extern void BSInputEnableManager_LayerFreed(BSInputEnableManager *, unsigned);
 struct BSInputEnableLayer {
   unsigned id;
@@ -52,9 +48,7 @@ struct BSInputEnableLayer {
     if (remaining == 1)
       BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, id);
     else if (!remaining) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+      MemoryManager::Instance().Deallocate(this, false);
     }
   }
 };
@@ -154,10 +148,8 @@ BSInputEnableManager::BSInputEnableManager(bool abEnableDebugNames)
       kDebugNames(abEnableDebugNames), IsCurrentlyInSaveLoad(false) {
   MemoryContext context(86);
   for (unsigned uicurLayer = 0; uicurLayer < 100; ++uicurLayer) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     void *memory =
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSInputEnableLayer), 0, false);
+        MemoryManager::Instance().Allocate(sizeof(BSInputEnableLayer), 0, false);
     BSInputEnableLayer *layer = new (memory) BSInputEnableLayer(uicurLayer);
     static_cast<LayerHandle *>(kLayerWrappers.storage.data)[uicurLayer].set(layer);
   }
@@ -2499,18 +2491,11 @@ FixedStringData& BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_operator_
 
 // @f4 0x141b23f20
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSInputEnableManager_DebugNameFunctor_lambda_51898d9d_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_51898d9d(void** self, uint32_t flags) {
@@ -3185,10 +3170,6 @@ QueueEntry* BSTObjectArena_Reserve_BSInputEnableManager(BSTObjectArena* pool)
 // @f4 0x141b254f0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_BSInputEnableLayer {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void __fastcall MemoryManager_UpdateInitState(char*, uint32_t*);
-void __fastcall MemoryManager_Deallocate(void*, void*, bool);
 extern void* BSTSingletonSDMBase_pinstanceS_BSInputEnableManager;
 void __fastcall BSInputEnableManager_LayerFreed(void*, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
@@ -3211,10 +3192,7 @@ struct BSTSmartPointer_BSInputEnableLayer {
             if (rc == 1) {
                 BSInputEnableManager_LayerFreed(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, p->uiLayerID);
             } else if (rc == 0) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+                MemoryManager::Instance().Deallocate(p, false);
             }
         }
     }

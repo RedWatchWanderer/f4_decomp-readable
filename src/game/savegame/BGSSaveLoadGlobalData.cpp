@@ -39,6 +39,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
+#include "types/BGSSaveLoadGlobalData.h"
+#include "types/TES.h"
 
 // @f4 0x140ce4470  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGlobalData_lambda_3917b636_operator_call {
@@ -1113,7 +1115,6 @@ bool BGSSaveLoadGlobalData_RevertGlobalData_uint(unsigned auiGlobalDataType, Rev
 
 // @f4 0x140ce5d50  game/savegame/BGSSaveLoadGlobalData.cpp:564
 namespace ns_BGSSaveLoadGlobalData_SaveLocationData {
-class TESWorldSpace;
 
 class BGSSaveGameBuffer;
 extern void BGSSaveGameBuffer_ExpandBuffer(BGSSaveGameBuffer *self, unsigned int auiMinSize);
@@ -1155,13 +1156,6 @@ public:
         pDest->z = z;
         iBufferPosition = end;
     }
-};
-
-class TES {
-public:
-    char tesState[0x48];
-    int iCurrentGridX;
-    int iCurrentGridY;
 };
 
 class PlayerCharacter : public TESObjectREFR {
@@ -1470,7 +1464,6 @@ private:
     uint32_t uiPreviousContext;
 };
 
-class TESGlobal;
 
 // src: PC_PDB_2019 (BGSConstructFormsInAllFilesMap::AddForm)
 class BGSConstructFormsInAllFilesMap
@@ -1498,16 +1491,14 @@ public:
 extern BGSSaveLoadGame* pSaveLoadGame;   // the save/load manager
 extern TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;    // the data handler
 
-class BGSSaveLoadGlobalData
-{
-protected:
-    static void RevertGlobals();
-};
+}   // namespace ns_BGSSaveLoadGlobalData_RevertGlobals
 
 // Re-registers every global with the forms-in-all-files map.
 // src: PC_PDB_2019 0x140ce6800
 void BGSSaveLoadGlobalData::RevertGlobals()
 {
+    using namespace ns_BGSSaveLoadGlobalData_RevertGlobals;
+    using ns_BGSSaveLoadGlobalData_RevertGlobals::BSTArray;
     ScopedMemoryContext kContext(0x58);
     BGSConstructFormsInAllFilesMap* pMap = &pSaveLoadGame->kConstructFormsInAllFilesMap;
     if (pMap)
@@ -1521,7 +1512,7 @@ void BGSSaveLoadGlobalData::RevertGlobals()
         }
     }
 }
-}   // namespace ns_BGSSaveLoadGlobalData_RevertGlobals
+
 
 // @f4 0x140ce68d0  game/savegame/BGSSaveLoadGlobalData.cpp:928
 namespace ns_BGSSaveLoadGlobalData_SaveEffects {
@@ -1945,26 +1936,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x140ce7300  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_RevertGlobalsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2372,14 +2344,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESGlobal_bool(void** self, uint32_t flags) {

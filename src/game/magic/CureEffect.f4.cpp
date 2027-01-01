@@ -10,8 +10,6 @@
 // @f4 0x140c59080  game/magic/CureEffect.cpp:76
 namespace ns_CureEffect_InstantiateCureDisease {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -20,8 +18,6 @@ struct ScopedMemoryContext
 
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 class MagicItem;
 
@@ -52,9 +48,7 @@ public:
 ActiveEffect* CureEffect::InstantiateCureDisease(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ScopedMemoryContext scope(0x5c);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0xa0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xa0, 0, false);
     return memory ? new (memory) CureEffect(apCaster, apSpell, apEffect) : 0;
 }
 }   // namespace ns_CureEffect_InstantiateCureDisease
@@ -73,30 +67,6 @@ struct ScopedMemoryContext {
 
     uint32_t previous;
 };
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 class MagicItem;
 
@@ -167,30 +137,6 @@ struct ScopedMemoryContext {
 
     uint32_t previous;
 };
-
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 class MagicItem;
 

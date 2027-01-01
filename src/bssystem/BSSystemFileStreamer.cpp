@@ -999,11 +999,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_uint(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -1020,9 +1016,7 @@ void BSTScatterTableBase_KillTable_BSFixedString_uint(BSTScatterTableBase* conta
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            MemoryManager::Instance().Deallocate(memory, false);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -2387,13 +2381,8 @@ struct HashTable
     BSTScatterTableEntry_BSFixedString_unsigned_int* buckets;  // 20
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_uint(BSTScatterTableEntry_BSFixedString_unsigned_int* entry, void** value);
 void BSFixedString_dtor(BSTScatterTableEntry_BSFixedString_unsigned_int* entry);
-void MemoryManager_UpdateInitState(void* global, void* flag);
-void MemoryManager_Deallocate(void* global, void* block, int mode);
 
 // Releases every node of the table and frees its bucket array.
 void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
@@ -2414,9 +2403,7 @@ void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
             ++entry;
         }
         entry = table->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, 0);
+        MemoryManager::Instance().Deallocate(entry, false);
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
@@ -2433,17 +2420,9 @@ void BSTScatterTableBase_dtor_BSFixedString_uint(HashTable* table)
 
 // @f4 0x141b4a770
 namespace ns_BSSystemFileStreamer_Entry_vector_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void ReleaseMemory(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 struct ArrayCookie
@@ -2467,10 +2446,6 @@ void* BSSystemFileStreamer_Entry_vector_deleting_dtor(void* elements, uint32_t f
 }   // namespace ns_BSSystemFileStreamer_Entry_vector_deleting_dtor
 
 // @f4 0x141b4a800
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer(void* apArg1, int apArg2)
@@ -2479,24 +2454,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSSystemFileStreamer(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x141b4a860
 namespace ns_BSSystemFileStreamer_Streamer_ControlThread_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSThread_dtor(void* object);
 
@@ -2517,9 +2481,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				if (MemoryManager_Instance_uiinitFence != 2)
-					MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-				MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+				MemoryManager::Instance().Deallocate(this, false);
 			}
 			return this;
 		}
@@ -2529,20 +2491,10 @@ namespace BSSystemFileStreamer
 
 // @f4 0x141b4a8c0
 namespace ns_BSSystemFileStreamer_Streamer_PhysicalReadThread_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 namespace BSSystemFileStreamer
@@ -2590,11 +2542,6 @@ PhysicalReadThread* PhysicalReadThread::BSSystemFileStreamer_Streamer_PhysicalRe
 
 // @f4 0x141b4a920
 namespace ns_BSSystemFileStreamer_Streamer_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSSystemFileStreamer {
     class Streamer;
 }
@@ -2607,10 +2554,7 @@ void* ScalarDeletingDestructor(BSSystemFileStreamer::Streamer* object, unsigned 
 {
     BSSystemFileStreamer_Streamer_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2618,13 +2562,6 @@ void* ScalarDeletingDestructor(BSSystemFileStreamer::Streamer* object, unsigned 
 
 // @f4 0x141b4a980
 namespace ns_BSSystemFileStreamer_Streamer_StreamerThread_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSThread_dtor(void* object);
 
@@ -2645,9 +2582,7 @@ namespace BSSystemFileStreamer
 		{
 			this->StreamerThread::~StreamerThread();
 			if (flags & 1) {
-				if (MemoryManager_Instance_uiinitFence != 2)
-					MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-				MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+				MemoryManager::Instance().Deallocate(this, false);
 			}
 			return this;
 		}

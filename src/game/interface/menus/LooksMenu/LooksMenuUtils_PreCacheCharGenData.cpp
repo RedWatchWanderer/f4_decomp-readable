@@ -1,8 +1,8 @@
 #include "f4_common.h"
 #include "TESObjectREFR.h"
+#include "MemoryManager.h"
 
 class BGSChargenUtils;
-class MemoryManager;
 namespace LooksMenuUtils { void PreCacheCharGenData(); }
 class BGSChargenUtils {
 public:
@@ -11,16 +11,7 @@ public:
     void Initialize(::TESObjectREFR *, ::BGSChargenUtils::EditMode);
     void PreLoadAllPresetTextures();
 };
-class MemoryManager {
-    friend void ::LooksMenuUtils::PreCacheCharGenData();
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * LooksMenuUtils_pTarget1;
 extern TESObjectREFR* LooksMenuUtils_pVendor;
 extern uint8_t * LooksMenuUtils_pChargenUtils;
@@ -59,10 +50,7 @@ void LooksMenuUtils::PreCacheCharGenData()
 LAB:
         v4 = pPlayer;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-    }
-    self = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x548, 0, false)));
+    self = ((uint8_t *)(MemoryManager::Instance().Allocate(0x548, 0, false)));
     if (self != (uint8_t *)0x0) {
         if (v4[0x1a] == (uint8_t)0x41) {
             v3 = v4;

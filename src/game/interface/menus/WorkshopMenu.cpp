@@ -1353,21 +1353,14 @@ struct PropertyHolder {
     float aAlpha;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t NiAlphaProperty_vftable;
 
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* allocator, uint32_t size, uint32_t flags, uint32_t extra);
 void NiObjectNET_ctor(void* object);
 int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(Object*, void*);
 
 void nsWorkshopMenu_Fade3D(NiAVObject* apObj, float aAlpha)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    AlphaProperty* created = (AlphaProperty*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    AlphaProperty* created = (AlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
     if (created) {
         NiObjectNET_ctor(created);
         created->vtable = &NiAlphaProperty_vftable;
@@ -3484,18 +3477,12 @@ int WorkshopMenu_lambda_9ec0138a_operator_call(Context* ctx, void* pkeyword)
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_16 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_16(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3508,18 +3495,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_16(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_17 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_17(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3532,18 +3513,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_17(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_18 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_18(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3556,18 +3531,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_18(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_19 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_19(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3580,18 +3549,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_19(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_20 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_20(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3604,18 +3567,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_20(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_21 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_21(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3628,18 +3585,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_21(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_22 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_22(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3652,18 +3603,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_22(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_23 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_23(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3676,18 +3621,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_23(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_24 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_24(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3700,18 +3639,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_24(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_33 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_33(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3724,18 +3657,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_33(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_34 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_34(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3748,18 +3675,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_34(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_35 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_35(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3772,18 +3693,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_35(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_36 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_36(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3794,12 +3709,6 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_36(void* first, Obje
 
 // @f4 0x140bfb6d0  bsmenu/components/BSGFxObject.h:97
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_38 {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSGFxObject;
 
 // Stand-in for the created object; its constructor is BSGFxShaderFXTarget_ctor_Value_char.
@@ -3810,9 +3719,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -3843,18 +3750,12 @@ Handle BSGFxObject::BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_38(void* 
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_50 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_50(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3867,18 +3768,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_50(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_53 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_53(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3891,18 +3786,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_53(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_14 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_14(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3915,18 +3804,12 @@ Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_14(void* first, Obje
 namespace ns_BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_15 {
 struct Object;
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_15(void* first, Object** result, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -5971,11 +5854,6 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(NiAVObject* apAVObject,
 
 // @f4 0x140bfe160  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_WorkshopMenu {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class FXWorkshopMenu
 {
 public:
@@ -6007,9 +5885,7 @@ struct std_unique_ptr_WorkshopMenu_FXWorkshopMenu
 
 void BSGFxObject_make_unique_ptr_WorkshopMenu(std_unique_ptr_WorkshopMenu_FXWorkshopMenu* dst, void* arParam1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x1e8, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x1e8, 0, false);
     std_unique_ptr_WorkshopMenu_FXWorkshopMenu made(memory ? new (memory) FXWorkshopMenu(arParam1) : 0);
     *dst = made;
 }
@@ -7159,11 +7035,6 @@ Ptr* __fastcall Ptr::MoveAssign(Ptr* rhs) {
 
 // @f4 0x140bff450
 namespace ns_BSTEventSink_Workshop_BuildableAreaEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace Workshop {
     struct BuildableAreaEvent;
 }
@@ -7183,10 +7054,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::BuildableAreaEvent>* objec
 {
     object->BSTEventSink<Workshop::BuildableAreaEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7194,11 +7062,6 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::BuildableAreaEvent>* objec
 
 // @f4 0x140bff4a0
 namespace ns_BSTEventSink_Workshop_PlacementStatusEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace Workshop {
     struct PlacementStatusEvent;
 }
@@ -7218,10 +7081,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::PlacementStatusEvent>* obj
 {
     object->BSTEventSink<Workshop::PlacementStatusEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7229,11 +7089,6 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::PlacementStatusEvent>* obj
 
 // @f4 0x140bff4f0
 namespace ns_BSTEventSink_UserEventEnabledEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class UserEventEnabledEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -7251,10 +7106,7 @@ void* ScalarDeletingDestructor(BSTEventSink<UserEventEnabledEvent>* object, unsi
 {
     object->BSTEventSink<UserEventEnabledEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7262,40 +7114,23 @@ void* ScalarDeletingDestructor(BSTEventSink<UserEventEnabledEvent>* object, unsi
 
 // @f4 0x140bff540
 namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BaseLoadedInventoryModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BaseLoadedInventoryModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor
 
 // @f4 0x140bff5a0
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTTuple_scalar_deleting_dtor_nsInventory3DManager(void** self, uint32_t flags) {
@@ -7311,22 +7146,14 @@ void* BSTTuple_scalar_deleting_dtor_nsInventory3DManager(void** self, uint32_t f
 
 // @f4 0x140bff610
 namespace ns_WorkshopMenu_FXWorkshopMenu_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void WorkshopMenu_FXWorkshopMenu_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* WorkshopMenu_FXWorkshopMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     WorkshopMenu_FXWorkshopMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7334,11 +7161,6 @@ void* WorkshopMenu_FXWorkshopMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140bff670
 namespace ns_nsInventory3DManager_NewInventoryMenuItemLoadTask_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace nsInventory3DManager {
     class NewInventoryMenuItemLoadTask;
 }
@@ -7351,10 +7173,7 @@ void* ScalarDeletingDestructor(nsInventory3DManager::NewInventoryMenuItemLoadTas
 {
     nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7409,11 +7228,7 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* SimpleAnimationGraphManagerHolder_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, int apArg2)
 {
@@ -7437,11 +7252,7 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
     SimpleAnimationGraphManagerHolder_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7449,11 +7260,6 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
 
 // @f4 0x140bff7a0
 namespace ns_nsInventory3DManager_WorkshopMenuItemLoadTask_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace nsInventory3DManager {
     class WorkshopMenuItemLoadTask;
 }
@@ -7466,10 +7272,7 @@ void* ScalarDeletingDestructor(nsInventory3DManager::WorkshopMenuItemLoadTask* o
 {
     nsInventory3DManager_WorkshopMenuItemLoadTask_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7477,11 +7280,6 @@ void* ScalarDeletingDestructor(nsInventory3DManager::WorkshopMenuItemLoadTask* o
 
 // @f4 0x140bff800
 namespace ns_nsWorkshopMenu_WorkshopMenuPromptRequest_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace nsWorkshopMenu {
     class WorkshopMenuPromptRequest;
 }
@@ -7494,10 +7292,7 @@ void* ScalarDeletingDestructor(nsWorkshopMenu::WorkshopMenuPromptRequest* object
 {
     IPromptMenuRequest_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -8778,11 +8573,8 @@ void atexit_UserEvents_QCloseMenu_CloseMenuStr() { BSFixedString_dtor(&UserEvent
 namespace ns_atexit_nsWorkshopMenu_spInputLayer {
 struct SharedData;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern SharedData* nsWorkshopMenu_spInputLayer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 int BSInputEnableLayer_DecRef(SharedData* data);
 
 // Static cleanup: drop the global's reference and free its block when it was the last one.
@@ -8791,9 +8583,7 @@ void atexit_nsWorkshopMenu_spInputLayer()
     SharedData* data = nsWorkshopMenu_spInputLayer;
     if (data && BSInputEnableLayer_DecRef(data) == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_atexit_nsWorkshopMenu_spInputLayer

@@ -48,6 +48,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTSet.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -1807,26 +1808,7 @@ void TraverseEntries(BSTSetBase* table, Ctx* arFunctor) {
 
 // @f4 0x1407d9b40  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_88d50a50 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2496,20 +2478,9 @@ void hkSignal2_MemberSlot_operator_delete_bhkWaterfall(void* p)
 
 // @f4 0x1407da320  shared/water/BGSWaterCollisionManager.h:208
 namespace ns_BGSWaterCollisionManager_AutoWater_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BGSWaterCollisionManager_AutoWater_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BGSWaterCollisionManager_AutoWater_operator_delete
 
@@ -2615,22 +2586,14 @@ void* DeleteMemberSlotOfbhkWaterfall(void* object, uint32_t flags) {
 
 // @f4 0x1407da520
 namespace ns_BGSWaterCollisionManager_AutoWater_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSWaterCollisionManager_AutoWater_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSWaterCollisionManager_AutoWater_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSWaterCollisionManager_AutoWater_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -2644,22 +2607,14 @@ struct BGSWaterUpdateI { // src: PDB 1.10.155
     // BSIntrusiveRefCounted base (vtable pointer at offset 0)
 };
 
-extern void *MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 void BGSWaterCollisionManager_BGSWaterUpdateI_dtor(BGSWaterUpdateI *this_ptr);
-void MemoryManager_UpdateInitState(void *a1, unsigned int *a2);
-void MemoryManager_Deallocate(void *a1, void *a2, int a3);
 
 BGSWaterUpdateI *BGSWaterCollisionManager_BGSWaterUpdateI_scalar_deleting_dtor(
     BGSWaterUpdateI *this_ptr, int flags)
 {
     BGSWaterCollisionManager_BGSWaterUpdateI_dtor(this_ptr);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this_ptr, 0);
+        MemoryManager::Instance().Deallocate(this_ptr, false);
     }
     return this_ptr;
 }
@@ -2684,13 +2639,8 @@ struct RefInWater
     InnerArray array;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 void BSTSmallArrayHeapAllocatorCore_Deallocate(RefInWater*);
 void BSTArrayBase_dtor(InnerArray*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater* object, uint32_t flags)
 {
@@ -2702,9 +2652,7 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
     BSTArrayBase_dtor(&object->array);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+        MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
     }
 
     return object;
@@ -2713,20 +2661,10 @@ RefInWater* BGSWaterCollisionManager_RefInWater_scalar_deleting_dtor(RefInWater*
 
 // @f4 0x1407da660
 namespace ns_BGSWaterCollisionManager_bhkPlaceableWater_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class bhkPlaceableWater;
@@ -2752,13 +2690,7 @@ bhkPlaceableWater* bhkPlaceableWater::BGSWaterCollisionManager_bhkPlaceableWater
 
 // @f4 0x1407da6c0
 namespace ns_BGSWaterCollisionManager_bhkWaterfall_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSWaterCollisionManager_bhkWaterfall_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSWaterCollisionManager_bhkWaterfall_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2766,9 +2698,7 @@ void* BGSWaterCollisionManager_bhkWaterfall_scalar_deleting_dtor(void* object, u
     BGSWaterCollisionManager_bhkWaterfall_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

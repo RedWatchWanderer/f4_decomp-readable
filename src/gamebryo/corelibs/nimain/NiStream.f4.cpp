@@ -643,14 +643,11 @@ namespace ns_NiStream_SDMInit {
 // src: PC_PDB_2019 0x141bba480
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern void* NiStream_ms_pkLoaders;
     extern void* NiStream_ms_pkPostProcessFunctions;
     extern unsigned char NiStream_bUseDefaultPath;
 }
 
-void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
 void* NiMalloc(size_t size);
 
 
@@ -662,9 +659,7 @@ typedef void (__cdecl *LoadFn)(NiStream&, NiObject*);
 class NiMemObject {
 public:
     static void* operator new(size_t uiSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(uiSize, 0, false);
+        return MemoryManager::Instance().Allocate(uiSize, 0, false);
     }
 };
 
@@ -1785,38 +1780,13 @@ void NiStream::UpdateObjectGroups()
 namespace ns_NiTNewInterface_BSFixedString_Allocate {
 // Allocates an array of empty fixed strings on the engine heap.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // Returns the heap, setting it up on first use.  src: reasoned name
-    static MemoryManager& Get();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Get()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // A pooled, reference-counted string.  src: PC_PDB_2019
 class BSFixedString {
 public:
     BSFixedString();
     ~BSFixedString();
 
-    static void* operator new[](size_t size) { return MemoryManager::Get().Allocate(size, 0, false); }
+    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete[](void* block);
 
     const char* pData;
@@ -1864,27 +1834,6 @@ namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize {
 // src: PC_PDB_2019 0x141bbf6d0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp (template instantiated here)
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedString
 {
 public:
@@ -1894,7 +1843,7 @@ public:
     BSFixedString& operator=(BSFixedString&& kString);
     bool operator!=(const BSFixedString& kString) const { return pString != kString.pString; }
 
-    static void operator delete[](void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
+    static void operator delete[](void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     const char* pString;
 };

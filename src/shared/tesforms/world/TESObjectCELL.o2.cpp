@@ -496,26 +496,7 @@ void WaterUpdateTable::BSTScatterTableBase_ForEachImpl_BGSWaterCollisionManager(
 
 // @f4 0x1403cfa30  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_27a055d1 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -613,26 +594,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_27a055d1<Visibi
 
 // @f4 0x1403cfad0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_2f03e60b {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -846,26 +808,7 @@ void BSTScatterTableBase::ForEach(Visitor* aFunctor) {
 
 // @f4 0x1403cfcb0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_bb39035f {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -963,26 +906,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_bb39035f<Visibi
 
 // @f4 0x1403cfd50  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e6907606 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1974,18 +1898,6 @@ template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPoi
 
 // @f4 0x1403d1440  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSWaterCollisionManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class BGSWaterUpdateI {
 public:
     virtual ~BGSWaterUpdateI();
@@ -2031,7 +1943,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_BGSWaterCollisionManager
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
-            GetMemoryManager()->Deallocate(block, false);
+            MemoryManager::Instance().Deallocate(block, false);
             uiSize = 0;
             pTable = 0;
         }
@@ -3471,8 +3383,6 @@ Object* BSTBTree_ctor_CollectedObjectData(Object* object)
 
 // @f4 0x1403d2a00  bscore/bstbtree.h:227
 namespace ns_BSTBTreePolicy_ctor_TESObjectCELL {
-struct ScrapHeap;
-
 struct PoolBlock
 {
     PoolBlock*& Next()
@@ -3874,7 +3784,6 @@ ConcreteFormFactory<TESObjectCELL, 63>::ConcreteFormFactory(const char* name)
 
 // @f4 0x1403d3970  shared/tesforms/world/TESObjectCELL.cpp:299
 namespace ns_CollectedObjectData_ctor {
-class ScrapHeap;
 struct BSTObjectArenaScrapAllocBase
 {
     BSTObjectArenaScrapAllocBase() throw();
@@ -3935,7 +3844,6 @@ TransUpdateFunctor* CELLJobs_TransUpdateFunctor_ctor(TransUpdateFunctor* self, A
 // @f4 0x1403d3fa0
 namespace ns_BSScrapArray_Actor_dtor {
 struct Actor;  // Actor
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -3959,7 +3867,6 @@ void ActorPtrArrayScrap::BSScrapArray_Actor_dtor()
 // @f4 0x1403d3fe0
 namespace ns_BSScrapArray_TESObjectCELL_RunAnimations_8_AttachedRefData_dtor {
 struct TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData;  // `TESObjectCELL::RunAnimations(RunAnimationsParams&)'::`8'::AttachedRefData
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -4927,12 +4834,7 @@ struct BSTScatterTableBase
     BSTScatterTableEntry* pTable;
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_BGSWaterCollisionManager(BSTScatterTableEntry* entry, BSTScatterTableEntry* context);
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 void BSTScatterTableBase_dtor_BGSWaterCollisionManager(BSTScatterTableBase* table)
 {
@@ -4953,9 +4855,7 @@ void BSTScatterTableBase_dtor_BGSWaterCollisionManager(BSTScatterTableBase* tabl
             } while (remaining != 0);
         }
         entry = table->pTable;
-        if ((*&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), entry, false);
+        MemoryManager::Instance().Deallocate(entry, false);
         table->uiSize = 0;
         table->uiFree = 0;
         table->pTable = 0;
@@ -5414,17 +5314,9 @@ void* hkSignal2_MemberSlot_operator_new_FOCollisionListener()
 
 // @f4 0x1403d5cb0  bshavok/bhkWorld.h:334
 namespace ns_bhkWorld_operator_new {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* bhkWorld_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_bhkWorld_operator_new
 
@@ -5546,11 +5438,7 @@ struct BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData {
     BSPrecomputedVisibility_CellVisibilityData* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSPrecomputedVisibility_CellVisibilityData_dtor(BSPrecomputedVisibility_CellVisibilityData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData* BSTSmartPointer_operator_assign_TESObjectCELL(BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData* handle, BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData* aRhs)
@@ -5563,9 +5451,7 @@ BSTSmartPointer_BSPrecomputedVisibility_CellVisibilityData* BSTSmartPointer_oper
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSPrecomputedVisibility_CellVisibilityData_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -6045,13 +5931,7 @@ uint64_t TestRef::operator()(Ref*& aspRef) const
 
 // @f4 0x1403d6f80
 namespace ns_BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6060,12 +5940,7 @@ void* BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6074,26 +5949,6 @@ void* BSTEventSink_TESCellReadyToApplyDecalsEvent_scalar_deleting_dtor(Polymorph
 
 // @f4 0x1403d6fd0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSMultiBoundNode_BSPointerHandle {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSMultiBoundNode*, BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>>: one slot of the hash table.
 struct BSTScatterTableEntry {
     void* Key;
@@ -6109,7 +5964,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6117,26 +5972,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x1403d7020
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiNode_TESObjectREFR {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<NiNode*, TESObjectREFR*>: one slot of the hash table.
 struct BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr {
     void* Key;
@@ -6152,7 +5987,7 @@ BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* BSTScatterTableEntry_NiNode_p
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6160,26 +5995,6 @@ BSTScatterTableEntry_NiNode_ptr_TESObjectREFR_ptr* BSTScatterTableEntry_NiNode_p
 
 // @f4 0x1403d7070
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkPhysicsSystem_BSTScatterTableDefaultKVStorage {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<bhkPhysicsSystem*, bhkPhysicsSystem*>: one slot of the hash table.
 struct BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr {
     void* Key;
@@ -6195,7 +6010,7 @@ BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* BSTScatterTableE
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6203,26 +6018,6 @@ BSTScatterTableEntry_bhkPhysicsSystem_ptr_bhkPhysicsSystem_ptr* BSTScatterTableE
 
 // @f4 0x1403d70c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_NiNode {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, NiNode*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -6238,7 +6033,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6246,26 +6041,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x1403d7110
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPointerHandle_TESForm {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, TESForm*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -6281,7 +6056,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6289,18 +6064,8 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x1403d7160
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode(void** self, uint32_t flags) {
@@ -6319,10 +6084,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiPointer_BSMultiBoundNode(void*
 // @f4 0x1403d71d0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSWaterCollisionManager {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // Holder of one counted reference and a second pointer that is cleared on destruction.
 struct BSTScatterTableEntry {
@@ -6340,9 +6101,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     if (current && _InterlockedDecrement(&current->refCount) == 0)
         delete current;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -6351,11 +6110,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 // @f4 0x1403d7250
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_BSTTuple_scalar_deleting_dtor_bhkNPCollisionObjectBase {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -6373,10 +6127,7 @@ NiRefObject** BSTTuple_scalar_deleting_dtor_bhkNPCollisionObjectBase(NiRefObject
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6386,10 +6137,6 @@ NiRefObject** BSTTuple_scalar_deleting_dtor_bhkNPCollisionObjectBase(NiRefObject
 // @f4 0x1403d72c0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectCELL_63_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -6411,10 +6158,7 @@ ConcreteFormFactory<TESObjectCELL, 63>* ConcreteFormFactory_TESObjectCELL_63_sca
 {
     object->ConcreteFormFactory<TESObjectCELL, 63>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6444,11 +6188,6 @@ void* DeleteMemberSlotOfFOCollisionListener(void* object, uint32_t flags) {
 
 // @f4 0x1403d7370
 namespace ns_NiPointer_Actor_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Actor {
@@ -6474,10 +6213,7 @@ extern "C" NiPointer_Actor* NiPointer_Actor_scalar_deleting_dtor(NiPointer_Actor
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6486,11 +6222,6 @@ extern "C" NiPointer_Actor* NiPointer_Actor_scalar_deleting_dtor(NiPointer_Actor
 // @f4 0x1403d73f0
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSLeafAnimNode_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -6508,10 +6239,7 @@ NiRefObject** NiPointer_BSLeafAnimNode_scalar_deleting_dtor(NiRefObject** object
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6521,11 +6249,6 @@ NiRefObject** NiPointer_BSLeafAnimNode_scalar_deleting_dtor(NiRefObject** object
 // @f4 0x1403d7460
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_CELLJobs_AnimatedRefJobData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -6543,10 +6266,7 @@ NiRefObject** CELLJobs_AnimatedRefJobData_scalar_deleting_dtor(NiRefObject** obj
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6555,13 +6275,7 @@ NiRefObject** CELLJobs_AnimatedRefJobData_scalar_deleting_dtor(NiRefObject** obj
 
 // @f4 0x1403d74d0
 namespace ns_BGSTerrainVisibilityData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSTerrainVisibilityData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSTerrainVisibilityData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6569,9 +6283,7 @@ void* BGSTerrainVisibilityData_scalar_deleting_dtor(void* object, uint32_t flags
     BGSTerrainVisibilityData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6579,20 +6291,10 @@ void* BGSTerrainVisibilityData_scalar_deleting_dtor(void* object, uint32_t flags
 
 // @f4 0x1403d7530
 namespace ns_CollectedObjectData_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Object made of three parts: a base block, a member at 0x40 and a member at 0x80.
@@ -6621,20 +6323,11 @@ CollectedObjectData* CollectedObjectData_scalar_deleting_dtor(CollectedObjectDat
 
 // @f4 0x1403d75a0
 namespace ns_CollectedObjectEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* CollectedObjectEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6647,11 +6340,7 @@ namespace ns_DecalApplier_scalar_deleting_dtor {
 extern "C" {
     extern char DecalApplier_vftable[];
     extern char BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct DecalApplier_scalar_deleting_dtor {
@@ -6666,22 +6355,14 @@ DecalApplier_scalar_deleting_dtor::DecalApplier_scalar_deleting_dtor(int flag)
     TESObjectREFR_Events_UnregisterForCellReadyToApplyDecals(this);
     vptr = BSTEventSink_TESCellReadyToApplyDecalsEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_DecalApplier_scalar_deleting_dtor
 
 // @f4 0x1403d7660
 namespace ns_EXTERIOR_DATA_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void EXTERIOR_DATA_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* EXTERIOR_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6689,9 +6370,7 @@ void* EXTERIOR_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
     EXTERIOR_DATA_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6715,11 +6394,7 @@ struct bhkWorldM
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, int apArg2)
 {
@@ -6734,11 +6409,7 @@ void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, 
     BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6746,13 +6417,7 @@ void* ExteriorCellSingleton_scalar_deleting_dtor(ExteriorCellSingleton* apArg1, 
 
 // @f4 0x1403d7730
 namespace ns_TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESObjectCELL_IDecalRefFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -6761,12 +6426,7 @@ void* TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor(PolymorphicObject* obj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -6775,13 +6435,7 @@ void* TESObjectCELL_IDecalRefFunctor_scalar_deleting_dtor(PolymorphicObject* obj
 
 // @f4 0x1403d7780
 namespace ns_LOADED_CELL_DATA_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void LOADED_CELL_DATA_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* LOADED_CELL_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6789,9 +6443,7 @@ void* LOADED_CELL_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
     LOADED_CELL_DATA_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6799,12 +6451,8 @@ void* LOADED_CELL_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1403d77e0
 namespace ns_NavMeshArray_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTArray_dtor_BSTSmartPointer_NavMesh(void*);
 void NavMeshArray_ClearAllMeshes(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshArray_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
@@ -6812,11 +6460,7 @@ void* NavMeshArray_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTArray_dtor_BSTSmartPointer_NavMesh(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6867,13 +6511,7 @@ HavokSlot* hkSignal2_Slot_scalar_deleting_dtor_hknpEventHandlerInput(HavokSlot* 
 
 // @f4 0x1403d7880
 namespace ns_TESObjectCELL_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectCELL_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectCELL_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -6881,9 +6519,7 @@ void* TESObjectCELL_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectCELL_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7025,7 +6661,6 @@ struct TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData {
     uint64_t value0;
     uint64_t value1;
 };
-class ScrapHeap;
 
 // BSTArray<`TESObjectCELL::RunAnimations(RunAnimationsParams&)'::`8'::AttachedRefData, BSScrapArrayAllocator>
 struct TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -7141,12 +6776,6 @@ bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_AddBack(BSTList* self
 
 // @f4 0x1403d7eb0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr {
     explicit BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr(void* const& value)
@@ -7181,11 +6810,7 @@ void BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr::BSSimpleList_TESObjectC
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr), 0, false);
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr(item) : NULL;
         return;
     }
@@ -7195,9 +6820,6 @@ void BSSimpleList_TESObjectCELL_RENDER_FAILURE_DATA_ptr::BSSimpleList_TESObjectC
 
 // @f4 0x1403d7f80  gamebryo/corelibs/nimain/nitpointerlistbase.inl:220
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct NiTListItem_TESObjectCELL_ptr
 {
     NiTListItem_TESObjectCELL_ptr* m_pkNext;
@@ -7213,15 +6835,9 @@ struct NiTPointerListBase
     uint32_t unk14;
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 void NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_AddTail(NiTPointerListBase* list, void** element)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NiTListItem_TESObjectCELL_ptr* pkNode = (NiTListItem_TESObjectCELL_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    NiTListItem_TESObjectCELL_ptr* pkNode = (NiTListItem_TESObjectCELL_ptr*)MemoryManager::Instance().Allocate(0x18, 0, false);
 
     pkNode->m_element = *element;
     pkNode->m_pkNext = 0;
@@ -7256,7 +6872,6 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CELLJobs::AnimatedRe
 // @f4 0x1403d8090  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_TESObjectCELL {
 struct TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefData;  // `TESObjectCELL::RunAnimations(RunAnimationsParams&)'::`8'::AttachedRefData
-class ScrapHeap;
 
 // BSTArray<`TESObjectCELL::RunAnimations(RunAnimationsParams&)'::`8'::AttachedRefData, BSScrapArrayAllocator>
 struct TESObjectCELL_RunAnimationsRunAnimationsParams_8_AttachedRefDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -7301,20 +6916,12 @@ extern "C" void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_CollectedObjectData(BST
 
 // @f4 0x1403d81e0  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_NiPointer_TESObjectREFR_Allocate {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initializationState);
-class ScrapHeap;
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
 
 // src: thread scrap heap allocation with a fixed size and alignment.
 void* Allocate24ByteScrapBlock()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, 24, 8);
 }
 }   // namespace ns_BSTListScrapAllocator_NiPointer_TESObjectREFR_Allocate
@@ -7355,20 +6962,9 @@ template BSTScatterTableEntry<BSTSmartPointer<BGSWaterCollisionManager::BGSWater
 
 // @f4 0x1403d8300  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTListItem_TESObjectCELL_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTListItem_TESObjectCELL_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return MemoryManager::Instance().Allocate(24, 0, false);
 }
 }   // namespace ns_DFALL_NiTListItem_TESObjectCELL_Allocate
 
@@ -7820,14 +7416,9 @@ void BSTBTreePolicy_ClearImpl_CollectedObjectData(void* self, bool abFreeMemory)
 
 // @f4 0x1403d9c50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectCELL_63_Create {
-class MemoryManager;
 class TESObjectCELL;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectCELL* TESObjectCELL_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -7844,12 +7435,9 @@ public:
 TESObjectCELL* ConcreteFormFactory<TESObjectCELL, static_cast<ENUM_FORM_ID>(63)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xf0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESObjectCELL_ctor(storage);
     }
@@ -7859,12 +7447,7 @@ TESObjectCELL* ConcreteFormFactory<TESObjectCELL, static_cast<ENUM_FORM_ID>(63)>
 
 // @f4 0x1403d9ca0  bscore/bstlist.inl:1057
 namespace ns_BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* name);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t align);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator {
     void* pList;
@@ -7872,10 +7455,7 @@ struct BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator {
 
 extern "C" bool BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateList(BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     void* node = ScrapHeap_Allocate(heap, 0x18, 8);
     self->pList = node;
     if (node != nullptr) {
@@ -7925,26 +7505,12 @@ struct BSTListNode_NiPointer_TESObjectREFR
     NiPointer_TESObjectREFR Data;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, size_t alignment);
-
-inline ScrapHeap* GetThreadScrapHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
-}
 
 BSTListNode_NiPointer_TESObjectREFR* BSTList_NiPointer_TESObjectREFR_BSTListScrapAllocator_CreateNode(ScrapListAllocator*, const NiPointer_TESObjectREFR& aP0)
 {
     BSTListNode_NiPointer_TESObjectREFR* node = static_cast<BSTListNode_NiPointer_TESObjectREFR*>(
-        ScrapHeap_Allocate(GetThreadScrapHeap(), sizeof(BSTListNode_NiPointer_TESObjectREFR), __alignof(BSTListNode_NiPointer_TESObjectREFR)));
+        ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(BSTListNode_NiPointer_TESObjectREFR), __alignof(BSTListNode_NiPointer_TESObjectREFR)));
     if (node)
     {
         new (&node->Data) NiPointer_TESObjectREFR(aP0);
@@ -7960,7 +7526,6 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSMultiBoundNode
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiNode*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, NiNode*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1403d9e00  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -7976,30 +7541,14 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSTSmartPointer<
 
 // @f4 0x1403d9ee0  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTListItem_TESObjectCELL_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DFALL_NiTListItem_TESObjectCELL_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 }   // namespace ns_DFALL_NiTListItem_TESObjectCELL_Deallocate
 
 // @f4 0x1403d9f20  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_TESObjectCELL {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 struct NiTListItem_TESObjectCELL_ptr {
     void* m_pkNext;
     void* m_pkPrev;
@@ -8014,9 +7563,7 @@ struct NodeAllocator {
 void NodeAllocator::Free(NiTListItem_TESObjectCELL_ptr* pkItem)
 {
     pkItem->m_element = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pkItem, 0);
+    MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_TESObjectCELL
 
@@ -8792,20 +8339,9 @@ void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t apDestNode,uint32_t a
 
 // @f4 0x1403db8c0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return MemoryManager::Instance().Allocate(24, 0, false);
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESObjectCELL_TESObjectCELL_NewItem
 
@@ -9105,11 +8641,6 @@ template bool BSTSet<BSTSmartPointer<BGSWaterCollisionManager::BGSWaterUpdateI, 
 
 // @f4 0x1403dc7b0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_TESObjectCELL {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTPointerListBase {
     void* m_pkHead;
     void* m_pkTail;
@@ -9130,10 +8661,7 @@ extern "C" void NiTPointerListBase_RemoveAll_TESObjectCELL(NiTPointerListBase* s
             NiTListItem_TESObjectCELL_ptr* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             pkDel->m_element = 0;
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkDel, false);
+            MemoryManager::Instance().Deallocate(pkDel, false);
         } while (pkCurr != nullptr);
     }
     self->m_kAllocator = 0;
@@ -9383,7 +8911,6 @@ template void BSTArray<ns_BSTArray_RemoveFast_LOADED_CELL_DATA_AnimatedRefObject
 
 // @f4 0x1403dcbd0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_RunAnimationsParams {
-class ScrapHeap;
 namespace {
 struct AttachedRefData {
     unsigned char storage[16];

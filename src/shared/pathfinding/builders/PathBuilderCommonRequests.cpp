@@ -12,6 +12,7 @@
 #include "shared/RefCounted.h"
 #include "types/PathingRequestStopMoving.h"
 #include "types/PathingRequestRotate.h"
+#include "MemoryManager.h"
 
 // @f4 0x140799960  shared/pathfinding/builders/PathBuilderCommonRequests.cpp:34
 namespace ns_BuildZeroLengthPath {
@@ -249,13 +250,7 @@ AutoRegisterPathBuilderFactory<PathingRequestStopMoving, PathBuilderStopMovingPa
 
 // @f4 0x140799da0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(PolymorphicObject* object, uint32_t flags)
@@ -264,12 +259,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(Polymor
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -278,13 +268,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequest(Polymor
 
 // @f4 0x140799df0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(PolymorphicObject* object, uint32_t flags)
@@ -293,12 +277,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(P
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -307,13 +286,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestRotate(P
 
 // @f4 0x140799e40
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMoving(PolymorphicObject* object, uint32_t flags)
@@ -322,12 +295,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMovi
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -336,20 +304,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestStopMovi
 
 // @f4 0x140799eb0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequest {
-extern unsigned MemoryManager_Instance_uiinitFence;  // src: PC_PDB_2019, uiinitFence
-
 // src: PC_PDB_2019
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool alignmentRequired) throw();
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* initFence) throw();
-
-    friend class BSPathingSolution;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // src: PC_PDB_2019, cbuffer
 
 // src: RTTI
 class BSPathingRequest {
@@ -380,10 +335,7 @@ public:
     long DecRefCount() { return _InterlockedDecrement(&refCount); }
 
     static void operator delete(void* memory) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
 private:

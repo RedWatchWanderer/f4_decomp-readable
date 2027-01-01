@@ -796,39 +796,17 @@ void UnitTestBSResource()
 
 // @f4 0x141b7db90  bsresource/BSResource.cpp:1674
 namespace ns_BSResource_DAP_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSResource_DAP_Allocate(uint32_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 }   // namespace ns_BSResource_DAP_Allocate
 
 // @f4 0x141b7dbe0  bsresource/BSResource.cpp:1676
 namespace ns_BSResource_DAP_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSResource_DAP_Deallocate(void* apPtr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+    MemoryManager::Instance().Deallocate(apPtr, false);
 }
 }   // namespace ns_BSResource_DAP_Deallocate
 
@@ -3295,13 +3273,9 @@ void BSResource_ExtensionToDB_dtor(void* self)
 
 // @f4 0x141b80ab0  bsresource/BSResource.cpp:260
 namespace ns_BSResource_GlobalLocations_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSResource_GlobalLocations_vftable;
 extern "C" void* BSResource_Location_vftable;
 extern "C" void* lambda_b53adc36_operator_call_data;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" uint64_t BSTSingletonSDMBase_pinstanceS_GlobalLocations;
 
 struct GlobalLocations {
@@ -3320,28 +3294,19 @@ extern "C" void BSResource_GlobalLocations_dtor(GlobalLocations* self)
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
+        MemoryManager::Instance().Deallocate(cur, false);
     }
     node = self->pPendingMount;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
+        MemoryManager::Instance().Deallocate(cur, false);
     }
     node = self->pFree;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, cur, false);
+        MemoryManager::Instance().Deallocate(cur, false);
     }
     BSTSingletonSDMBase_pinstanceS_GlobalLocations = 0;
     self->vtable = &BSResource_Location_vftable;
@@ -3545,21 +3510,13 @@ namespace BSResource
 
 // @f4 0x141b80f40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_IEntryDB {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_IEntryDB(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3567,10 +3524,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IEntryDB(OwnedObject* object, ui
 
 // @f4 0x141b80f90
 namespace ns_BSResource_DevNull_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_DevNull_dtor(void*, int);
 
 void* BSResource_DevNull_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3578,11 +3531,7 @@ void* BSResource_DevNull_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_DevNull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3599,12 +3548,8 @@ struct EventSources
     unsigned char NameFoundEventSource[0x58]; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSResource_EventSources_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_EventSources;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTEventSource_BSResource_NameFoundEvent_dtor(void*, int);
 
 void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apArg2)
@@ -3614,11 +3559,7 @@ void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apA
     BSTSingletonSDMBase_pinstanceS_EventSources = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3631,10 +3572,6 @@ namespace ns_BSResource_ExtensionToDB_scalar_deleting_dtor {
 
 extern "C" {
     void BSTScatterTableBase_dtor_IEntryDB(void* table);
-    void MemoryManager_Deallocate(char* mgr, void* pData, bool align);
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     extern void* BSTSingletonSDMBase_pinstanceS_ExtensionToDB;   // BSResource::pinstanceS
 }
 
@@ -3649,9 +3586,7 @@ void* BSResource_scalar_deleting_destructor(ExtensionToDB* this_, unsigned int f
     BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this_, false);
+        MemoryManager::Instance().Deallocate(this_, false);
     }
     return this_;
 }
@@ -3659,10 +3594,6 @@ void* BSResource_scalar_deleting_destructor(ExtensionToDB* this_, unsigned int f
 
 // @f4 0x141b810d0
 namespace ns_BSResource_GlobalLocations_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_GlobalLocations_dtor(void*, int);
 
 void* BSResource_GlobalLocations_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3670,11 +3601,7 @@ void* BSResource_GlobalLocations_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalLocations_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3682,10 +3609,6 @@ void* BSResource_GlobalLocations_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b81130
 namespace ns_BSResource_GlobalPaths_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_GlobalPaths_dtor(void*, int);
 
 void* BSResource_GlobalPaths_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3693,11 +3616,7 @@ void* BSResource_GlobalPaths_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalPaths_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3705,11 +3624,6 @@ void* BSResource_GlobalPaths_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b81190
 namespace ns_BSResource_LocationTraverser_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVLocationTraverser@BSResource@@)
 namespace BSResource {
     class LocationTraverser {
@@ -3724,10 +3638,7 @@ void* ScalarDeletingDestructor(BSResource::LocationTraverser* object, unsigned i
 {
     object->BSResource::LocationTraverser::~LocationTraverser();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3743,11 +3654,7 @@ struct LocationVftable
     void (*DoUnmount)(void);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern const LocationVftable BSResource_Location_vftable;
-
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
 
 namespace BSResource
 {
@@ -3776,12 +3683,7 @@ namespace BSResource
 
             if ((flags & 1) != 0)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-
-                MemoryManager_Instance_cbuffer.Deallocate(this, false);
+                MemoryManager::Instance().Deallocate(this, false);
             }
 
             return this;
@@ -3792,25 +3694,6 @@ namespace BSResource
 
 // @f4 0x141b81250
 namespace ns_BSResource_DevNull_NullStream_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned);
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSResource
 {
     // src: RTTI
@@ -3831,7 +3714,7 @@ void* BSResource::StreamBase::BSResource_DevNull_NullStream_scalar_deleting_dtor
     this->StreamBase::StreamBase();
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3847,10 +3730,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3863,7 +3743,7 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360
@@ -3876,12 +3756,8 @@ struct Traverser
     void* SD2Writer; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSResource_LocationTraverser_vftable[];
 extern unsigned char BSResource_RegisterPrefix_Traverser_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*, int);
 
 void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1, int apArg2)
@@ -3891,11 +3767,7 @@ void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1
     apArg1->m0 = BSResource_LocationTraverser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3936,11 +3808,6 @@ template void BSTArray<BSTEventSink<BSResource::NameFoundEvent>*, BSTArrayHeapAl
 
 // @f4 0x141b81540  bsresource/BSResource.cpp:217
 namespace ns_BSResource_GlobalLocations_ClearList {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Entry {
     Entry* pNext;
 };
@@ -3952,10 +3819,7 @@ extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** apList)
         do {
             Entry* pdel = pentry;
             pentry = pentry->pNext;
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pdel, false);
+            MemoryManager::Instance().Deallocate(pdel, false);
         } while (pentry != nullptr);
     }
 }
@@ -4030,20 +3894,13 @@ struct NullStream
     void DoClone(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSResource_StreamBase_vftable[];
 extern void* BSResource_DevNull_NullStream_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, BSResource_Stream*);
 
 void NullStream::DoClone(unsigned __int64 arspResult)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(MemoryManager::Instance().Allocate(0x10, 0, false));
 	if (r1)
 	{
 	r1->pVtable = BSResource_StreamBase_vftable;

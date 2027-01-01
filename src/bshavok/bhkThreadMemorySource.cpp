@@ -13,6 +13,7 @@
 #include "shared/CriticalSection.h"
 #include "types/HeapStats.h"
 #include "types/HeapBlock.h"
+#include "MemoryManager.h"
 
 // @f4 0x141e21cd0  bshavok/bhkThreadMemorySource.cpp:338
 namespace ns_bhkThreadMemorySource_dtor {
@@ -75,10 +76,6 @@ void bhkThreadMemorySource_blockAlloc(bhkThreadMemorySource* object, uint32_t ai
 // @f4 0x141e21db0  bshavok/bhkThreadMemorySource.cpp:1511
 namespace ns_bhkThreadMemorySource_blockFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -93,20 +90,13 @@ extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, voi
         bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(ainBytes));
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_bhkThreadMemorySource_blockFree
 
 // @f4 0x141e21f70  bshavok/bhkThreadMemorySource.cpp:1552
 namespace ns_bhkThreadMemorySource_bufFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -121,10 +111,7 @@ extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void*
         bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(aiNumBytes));
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_bhkThreadMemorySource_bufFree
 
@@ -132,10 +119,6 @@ extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void*
 namespace ns_bhkThreadMemorySource_bufRealloc {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t size);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -155,10 +138,7 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, v
     if (pold >= self->pAllocBase && pold < self->pAddressSpaceEnd) {
         bhkThreadMemorySource_BaseFree(self, pold, static_cast<int64_t>(oldNumBytes));
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pold, true);
+        MemoryManager::Instance().Deallocate(pold, true);
     }
     return presult;
 }

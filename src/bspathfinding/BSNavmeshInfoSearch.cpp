@@ -19,6 +19,7 @@
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
 
 // @f4 0x1424fba90  bspathfinding/BSNavmeshInfoSearch.cpp:52
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -1725,11 +1726,6 @@ void BSTSmallArray::BSTSmallArray_dtor_BSNavmeshInfo()
 
 // @f4 0x1424fdb50
 namespace ns_AStarNode_scalar_deleting_dtor_BSNavmeshInfo {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct BSPathingDoor {
     void** vtable;
     volatile long uiRefCount;
@@ -1750,20 +1746,13 @@ extern "C" AStarNode* AStarNode_scalar_deleting_dtor_BSNavmeshInfo(AStarNode* se
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
 }   // namespace ns_AStarNode_scalar_deleting_dtor_BSNavmeshInfo
 
 // @f4 0x1424fdbc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void AStarSearch_dtor(void*, int);
 
 void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
@@ -1771,24 +1760,13 @@ void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
     AStarSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1424fdc20
 namespace ns_BSNavmeshInfoSearch_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
@@ -1805,9 +1783,7 @@ void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_dtor(unsigned int
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1815,13 +1791,6 @@ void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_dtor(unsigned int
 
 // @f4 0x1424fdc80
 namespace ns_BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
@@ -1838,9 +1807,7 @@ void* BSNavmeshInfoSearch::BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor(u
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

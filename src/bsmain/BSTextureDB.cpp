@@ -1930,9 +1930,6 @@ int32_t Forwarder_141c987b0::BSTextureDB_lambda_f4e3275e_operator_call(void* aKe
 // @f4 0x141c987d0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_e1726938 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1981,9 +1978,7 @@ public:
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -3285,11 +3280,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2 {
 // src: PC_PDB_2019 0x141c99ec0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSTextureDB::DBTraits>,2>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSTextureDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -3346,9 +3336,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -3362,10 +3350,6 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSTextureDB_2(
 
 // @f4 0x141c99f50
 namespace ns_BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryDB_BSTextureDB_DBTraits_dtor(void*, int);
 
 void* BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3373,11 +3357,7 @@ void* BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor(void* apArg1,
     BSResource_EntryDB_BSTextureDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -3385,13 +3365,6 @@ void* BSResource_EntryDB_BSTextureDB_DBTraits_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x141c99fb0
 namespace ns_ITextureDB_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ITextureDB, vtable slot 0 is its scalar deleting destructor)
 class ITextureDB
 {
@@ -3405,9 +3378,7 @@ void* ITextureDB::ITextureDB_scalar_deleting_dtor(unsigned int flags)
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3415,13 +3386,6 @@ void* ITextureDB::ITextureDB_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x141c9a000
 namespace ns_BSTextureDB_NiTextureDBForwarded_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ITextureDB, vtable slot 0 is its scalar deleting destructor)
 class ITextureDB
 {
@@ -3435,9 +3399,7 @@ void* ITextureDB::BSTextureDB_NiTextureDBForwarded_scalar_deleting_dtor(unsigned
 {
 	this->ITextureDB::~ITextureDB();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -3449,17 +3411,11 @@ namespace ns_BSTextureDB_QueuedHandles_scalar_deleting_dtor {
 extern "C" const unsigned char BSTextureDB_QueuedHandles_vftable_QueuedFile[];
 extern "C" const unsigned char BSTextureDB_QueuedHandles_vftable_BSResource[];
 
-// MemoryManager globals (from .data)
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 // Callees
 extern "C" void BSTArray_Clear_BSTextureDB_48(void* a1, bool a2);
 extern "C" void BSTArrayBase_dtor(void* a1);
 extern "C" void BSResource_IEntryDB_PostFlushNotify_dtor(void* a1);
 extern "C" void QueuedFile_dtor(void* a1);
-extern "C" void MemoryManager_UpdateInitState(void* a1, void* a2);
-extern "C" void MemoryManager_Deallocate(void* a1, void* a2, bool a3);
 
 // BSTextureDB::QueuedHandles layout (from PDB 1.10.155)
 // vtable at +0x00, second vtable at +0x60, queue at +0x88, BSTArrayBase at +0xC0
@@ -3487,11 +3443,7 @@ QueuedHandles* BSTextureDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* pQu
     QueuedFile_dtor(pQueuedHandles);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pQueuedHandles, false);
+        MemoryManager::Instance().Deallocate(pQueuedHandles, false);
     }
     return pQueuedHandles;
 }
@@ -4084,18 +4036,11 @@ struct Result1
 	unsigned int u28;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryBase_ctor_uint(Result1*, unsigned __int64, unsigned int);
 
 Result1* BSResource_REntryCache_Create_NiTexture_BSTextureDB_uint(void*, unsigned __int64 arID, unsigned int aInitialCtrl)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(MemoryManager::Instance().Allocate(0x30, 0, false));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);

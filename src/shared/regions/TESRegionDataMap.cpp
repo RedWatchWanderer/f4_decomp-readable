@@ -186,9 +186,6 @@ unsigned int TESRegionDataMap_GetID(const TESRegionDataMap*)
 // @f4 0x14028e7d0  shared/regions/TESRegionDataMap.cpp:90
 namespace ns_TESRegionDataMap_Copy {
 class TESRegionDataMap;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
 
 // The map's vtable.  src: RTTI (??_7TESRegionDataMap@@6B@)
 extern "C" uint8_t TESRegionDataMap_vftable[];
@@ -199,10 +196,7 @@ extern "C" void BSFixedStringCS_ctor_2(void* object, void* source);
 // Copies a region data record into a fresh map object.  src: reasoned name
 void* TESRegionDataMap_Copy(void* source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x18, 0, false);
     if (memory != NULL) {
         TESRegionData_ctor_2(memory, source);
         *(void**)memory = TESRegionDataMap_vftable;
@@ -253,20 +247,13 @@ bool TESRegionDataMap_Validate(const TESRegionDataMap*)
 
 // @f4 0x14028ea10
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t TESRegionDataMap_vftable[];
 void BSFixedStringCS_dtor(void* ptr);
 void TESRegionData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* TESRegionDataMap_scalar_deleting_dtor(void** self, uint32_t flags) {

@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "types/BSLines.h"
+#include "MemoryManager.h"
 
 // @f4 0x1429765f0  gamebryo/corelibs/nimain/BSLines.cpp:52
 namespace ns_BSLines_CopyMembers {
@@ -226,11 +227,7 @@ struct IRendererResourceManager
 };
 
 extern IRendererResourceManager* IRendererResourceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSLines_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSLines*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometry_dtor(BSLines*);
 void* BSGeometry_SetRendererData(BSLines*, int);
 
@@ -246,11 +243,7 @@ BSLines* BSLines_scalar_deleting_dtor(BSLines* apArg1, int apArg2)
     BSGeometry_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

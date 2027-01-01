@@ -1717,18 +1717,10 @@ void BSTGlobalEvent_EventSource_BGSAppPausedEvent_dtor(BSTGlobalEvent_EventSourc
 // @f4 0x1412a9c00
 namespace ns_CameraZoomHandler_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct SharedHandler;
@@ -1825,13 +1817,6 @@ PipboyOpeningUser_PipboyHandler_dtor::~PipboyOpeningUser_PipboyHandler_dtor() th
 
 // @f4 0x1412a9e10
 namespace ns_BSTEventSink_BlockPipboyOpeningEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<BlockPipboyOpeningEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -1847,9 +1832,7 @@ void* BSTEventSink<BlockPipboyOpeningEvent>::BSTEventSink_BlockPipboyOpeningEven
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1861,10 +1844,6 @@ extern const void* const BSTValueEventSink_BlockPipboyOpeningEvent_vftable[];
 extern unsigned char* BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;
 void BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(void* source, void* sink);
 extern const void* const BSTEventSink_BlockPipboyOpeningEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTValueEventSinkOfBlockPipboyOpeningEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTValueEventSinkOfBlockPipboyOpeningEvent(void* object, uint32_t flags) {
@@ -1878,10 +1857,7 @@ void* DeleteBSTValueEventSinkOfBlockPipboyOpeningEvent(void* object, uint32_t fl
     }
     *static_cast<const void* const**>(object) = BSTEventSink_BlockPipboyOpeningEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1892,10 +1868,6 @@ namespace ns_BSTGlobalEvent_EventSource_BGSAppPausedEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BGSAppPausedEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfBGSAppPausedEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfBGSAppPausedEvent(void* object, uint32_t flags) {
@@ -1903,10 +1875,7 @@ void* DeleteEventSourceOfBGSAppPausedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSAppPausedEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1914,22 +1883,14 @@ void* DeleteEventSourceOfBGSAppPausedEvent(void* object, uint32_t flags) {
 
 // @f4 0x1412a9f60
 namespace ns_CameraZoomHandler_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CameraZoomHandler_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CameraZoomHandler_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1937,12 +1898,6 @@ void* CameraZoomHandler_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1412a9fc0
 namespace ns_ClickHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -1956,9 +1911,7 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1966,12 +1919,6 @@ void* BSInputEventUser::ClickHandler_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x1412aa010
 namespace ns_DisconnectHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -1985,9 +1932,7 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1995,12 +1940,6 @@ void* BSInputEventUser::DisconnectHandler_scalar_deleting_dtor(unsigned int flag
 
 // @f4 0x1412aa060
 namespace ns_GFxConvertHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -2014,9 +1953,7 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2024,12 +1961,6 @@ void* BSInputEventUser::GFxConvertHandler_scalar_deleting_dtor(unsigned int flag
 
 // @f4 0x1412aa0b0
 namespace ns_MenuOpenHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -2043,9 +1974,7 @@ void* BSInputEventUser::MenuOpenHandler_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2072,14 +2001,10 @@ struct Object2
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSInputEventUser_vftable[];
 extern unsigned char BSTEventSink_BlockPipboyOpeningEvent_vftable[];
 extern unsigned char BSTValueEventSink_BlockPipboyOpeningEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTEventSource_BlockPipboyOpeningEvent_UnregisterSink(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
 {
@@ -2096,11 +2021,7 @@ void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
     apArg1->m0 = BSInputEventUser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2108,12 +2029,6 @@ void* PipboyHandler_scalar_deleting_dtor(PipboyHandler* apArg1, int apArg2)
 
 // @f4 0x1412aa1a0
 namespace ns_QuickSaveLoadHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -2127,9 +2042,7 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2137,12 +2050,6 @@ void* BSInputEventUser::QuickSaveLoadHandler_scalar_deleting_dtor(unsigned int f
 
 // @f4 0x1412aa1f0
 namespace ns_ScreenshotHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -2156,9 +2063,7 @@ void* BSInputEventUser::ScreenshotHandler_scalar_deleting_dtor(unsigned int flag
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

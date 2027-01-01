@@ -11,6 +11,7 @@
 #include "types/IUIMessageData.h"
 #include "types/TESFullName.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1412b5300  game/interface/menus/TutorialMenu.cpp:65
 #pragma push_macro("SF_INLINE")
@@ -227,29 +228,6 @@ public:
     virtual void MapCodeObjectFunctions();
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -259,7 +237,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
+            MemoryManager::Instance().Deallocate(string, false);
             pString = 0;
         }
     }

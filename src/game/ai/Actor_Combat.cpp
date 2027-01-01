@@ -108,6 +108,7 @@
 #include "layout/NiPointer_EquippedItemData.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace Bleedout { struct Event; }
@@ -762,17 +763,13 @@ extern int iMaxArrowsInQuiver_uValue_str;
 extern BSFixedString FixedStrings_strArrow0;
 extern BSFixedString FixedStrings_strArrow;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager {
 protected:
   static void UpdateInitState(char *, unsigned *) throw();
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+    ::MemoryManager::Instance().Deallocate(apMem, false);
   }
 };
 
@@ -902,17 +899,13 @@ extern int iMaxArrowsInQuiver_uValue_str;
 extern BSFixedString FixedStrings_strArrow0;
 extern BSFixedString FixedStrings_strArrow;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager {
 protected:
   static void UpdateInitState(char *, unsigned *) throw();
   void Deallocate(void *, bool) throw();
 public:
   static __forceinline void Free(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+    ::MemoryManager::Instance().Deallocate(apMem, false);
   }
 };
 
@@ -1041,8 +1034,6 @@ extern int iMaxArrowsInQuiver_uValue_str;
 extern StringHandle FixedStrings_strArrow;
 extern StringHandle FixedStrings_strArrowQuiver;
 extern StringHandle FixedStrings_strArrow0;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 int FormatBSString(BSStringT_char_1* string, const char* format, ...);
 ModelEntry* Actor_GetCurrentAmmo(ModelOwner* owner, int index);
@@ -1051,8 +1042,6 @@ NiNode* BSUtilities_GetObjectByName(void* resources, StringHandle* name, bool fi
 const char* BSFixedString_QString(StringHandle* name);
 StringHandle* BSFixedString_ctor_char(StringHandle* out, const char* text);
 void BSFixedString_dtor(StringHandle* handle);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Shows the base part of an entry's model and the numbered parts below the entry's count, hiding the rest.
 void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* aspBiped, int aEquipIndex, NiNode* apQuiverBone)
@@ -1078,9 +1067,7 @@ void Actor_AdjustArrowsInQuiver(ModelOwner* owner, BSTSmartPointer_BipedAnim* as
         if (part)
             part->SetHidden(n >= icount);
         if (buffer) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, 0);
+            MemoryManager::Instance().Deallocate(buffer, false);
             arrowName.pString = 0;
         }
     }

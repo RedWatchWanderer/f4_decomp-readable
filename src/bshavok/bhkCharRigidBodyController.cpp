@@ -28,6 +28,7 @@
 #include "types/NiRTTI.h"
 #include "types/bhkCharacterRigidBody.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3850,20 +3851,9 @@ void hkSignal2_MemberSlot_operator_delete_bhkCharRigidBodyController(void* p)
 
 // @f4 0x141dcd310  bshavok/bhkCharRigidBodyController.h:69
 namespace ns_bhkCharRigidBodyController_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void bhkCharRigidBodyController_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_bhkCharRigidBodyController_operator_delete
 
@@ -3913,10 +3903,6 @@ void* DeleteMemberSlotOfbhkCharRigidBodyController(void* object, uint32_t flags)
 }   // namespace ns_hkSignal2_MemberSlot_scalar_deleting_dtor_bhkCharRigidBodyController
 
 // @f4 0x141dcd410
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharRigidBodyController_dtor(void*, int);
 
 void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3924,11 +3910,7 @@ void* bhkCharRigidBodyController_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharRigidBodyController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -3945,10 +3927,6 @@ struct bhkCharRigidBodyControllerCinfo {
 extern "C" void* bhkCharRigidBodyControllerCinfo_vftable;  // ??_7bhkCharRigidBodyControllerCinfo@@6B@
 extern "C" void* hkBaseObject_vftable;  // ??_7hkBaseObject@@6B@
 extern "C" void bhkCharacterControllerCinfo_dtor(bhkCharRigidBodyControllerCinfo* self);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* once, void* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool zero);
 
 // Scalar deleting destructor of the controller setup.  src: RTTI
 void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyControllerCinfo* self, unsigned int flags)
@@ -3957,9 +3935,7 @@ void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyContr
     self->vtblA0 = &hkBaseObject_vftable;
     bhkCharacterControllerCinfo_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }
@@ -3967,10 +3943,6 @@ void* bhkCharRigidBodyControllerCinfo_scalar_deleting_dtor(bhkCharRigidBodyContr
 
 // @f4 0x141dcd4e0
 namespace ns_bhkCharacterRigidBody_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkCharacterRigidBody_dtor(void*, int);
 
 void* bhkCharacterRigidBody_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3978,11 +3950,7 @@ void* bhkCharacterRigidBody_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkCharacterRigidBody_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

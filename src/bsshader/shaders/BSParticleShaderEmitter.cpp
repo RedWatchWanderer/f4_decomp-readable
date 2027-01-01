@@ -32,15 +32,12 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSParticleShaderEmitter_vftable;
 extern "C" void* NiRefObject_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct BSParticleShaderEmitter {
@@ -53,10 +50,7 @@ extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter* self)
 {
     void* rdi = self->pTextureAnims;
     self->vtable = &BSParticleShaderEmitter_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+    MemoryManager::Instance().Deallocate(rdi, false);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -1053,10 +1047,6 @@ void BonePair::BSParticleShaderGeometryEmitter_BonePair_dtor()
 }   // namespace ns_BSParticleShaderGeometryEmitter_BonePair_dtor
 
 // @f4 0x14284b9a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleShaderGeometryEmitter_BonePair_dtor(void*, int);
 
 void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1064,11 +1054,7 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
     BSParticleShaderGeometryEmitter_BonePair_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1288,11 +1274,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
 {
@@ -1308,9 +1289,7 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        MemoryManager::Instance().Deallocate(header, false);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate

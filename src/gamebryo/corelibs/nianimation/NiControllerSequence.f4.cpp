@@ -29,12 +29,6 @@
 
 // @f4 0x141c11d00  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2044
 namespace ns_NiControllerSequence_CreateClone {
-// MemoryManager::UpdateInitState (protected static).
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 // The thread's memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -54,10 +48,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* memory);
 
@@ -78,24 +69,11 @@ NiObject* NiControllerSequence::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c12d00  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:63
 namespace ns_NiControllerSequence_ctor_BSFixedString {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-  void Deallocate(void *, bool);
-  void UpdateInitState(unsigned *);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 struct NiMemObject {
-  static MemoryManager &manager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-  }
   static void *operator new[](size_t bytes) {
-    return manager().Allocate(bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
-  static void operator delete[](void *p) { manager().Deallocate(p, false); }
+  static void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class NiObject;
 void NiObject_ctor(NiObject *);
@@ -228,24 +206,11 @@ unsigned int NiControllerSequence::AddInterpolator(NiInterpolator* pkInterpolato
 
 // @f4 0x141c13f50  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1967
 namespace ns_NiControllerSequence_SetArraySize {
-class MemoryManager {
-public:
-  void *Allocate(size_t, unsigned, bool);
-  void Deallocate(void *, bool);
-  void UpdateInitState(unsigned *);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 struct NiMemObject {
-  static MemoryManager &manager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-  }
   static void *operator new[](size_t bytes) {
-    return manager().Allocate(bytes, 0, false);
+    return MemoryManager::Instance().Allocate(bytes, 0, false);
   }
-  static void operator delete[](void *p) { manager().Deallocate(p, false); }
+  static void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class BSFixedString {
 public:
@@ -595,16 +560,10 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* pkPoseSequ
 
 // @f4 0x141c16ab0  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:2744
 namespace ns_NiControllerSequence_CopySequenceMembers {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 class NiMemObject {
 public:
   static void operator delete[](void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class NiObject {
@@ -899,10 +858,6 @@ namespace ns_NiControllerSequence_SortByBlendInterpolator {
 // src: PC_PDB_2019 0x141c17040 (function name, local names)
 // src: PDB 1.10.155 (class, member, method and parameter names, layouts, virtual slots)
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 // src: PDB 1.10.155 (the game's global array new over the memory manager, and its parameter)
 inline void* operator new[](unsigned __int64 aSize)
 {
@@ -1104,22 +1059,13 @@ void NiControllerSequence::SortByBlendInterpolator()
 
 // @f4 0x141c17f40  gamebryo/corelibs/nianimation/NiControllerSequence.cpp:1993
 namespace ns_NiControllerSequence_ReallocateArrays {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 class NiMemObject {
 public:
   static void *operator new[](size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete[](void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class NiRefObject {

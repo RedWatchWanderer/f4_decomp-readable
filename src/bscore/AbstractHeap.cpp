@@ -838,12 +838,8 @@ struct AbstractHeap
     unsigned char CriticalSectionO[0x28]; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char AbstractHeap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* IMemoryHeap_dtor(void*);
 
 void* AbstractHeap_scalar_deleting_dtor(AbstractHeap* apArg1, int apArg2)
@@ -853,11 +849,7 @@ void* AbstractHeap_scalar_deleting_dtor(AbstractHeap* apArg1, int apArg2)
     IMemoryHeap_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -71,24 +71,13 @@ public:
     static __declspec(noalias) bool GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer);
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(char* manager, unsigned int* state); // MemoryManager::UpdateInitState
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class BSPathingSolution {
 public:
     ~BSPathingSolution();
 
     static void operator delete(void* memory)
     {
-        GetMemoryManager().Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void IncRefCount() { _InterlockedIncrement(&refCount); }
@@ -418,12 +407,8 @@ void CombatPathingRequest::AddSearchArea(const CombatPathingSearchArea* apSearch
 
 // @f4 0x1411ee140  game/ai/combat/CombatPathingRequest.cpp:308
 namespace ns_CombatPathingRequest_AddPreferredSearchArea {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 namespace CombatMathUtilities { class GenericShape; }
 class CombatPathingSearchArea;
-class MemoryManager;
 
 // src: PC_PDB_2019 (class CombatPathingRequest, 360 bytes)
 class CombatPathingRequest {
@@ -431,16 +416,6 @@ public:
     void AddPreferredSearchArea(CombatMathUtilities::GenericShape const& arShape, unsigned short ausSearchAreaID, bool abAddUnique);
     unsigned char pad0[0x158];
     CombatPathingSearchArea* spSearchArea; // +0x158
-};
-
-// src: PC_PDB_2019 (symbol map): MemoryManager::Allocate, MemoryManager::UpdateInitState
-class MemoryManager {
-public:
-    void* Allocate(uint64_t size, unsigned int alignment, bool clear);
-    friend void CombatPathingRequest::AddPreferredSearchArea(CombatMathUtilities::GenericShape const&, unsigned short, bool);
-    friend class CombatPathingSearchArea;
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
 };
 
 // src: PC_PDB_2019 (class GenericShape, 160 bytes)
@@ -490,9 +465,7 @@ public:
 class CombatPathingSearchArea {
 public:
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     CombatPathingSearchArea();
     virtual void Unk00();
@@ -654,9 +627,6 @@ CombatPathingDebugData::CombatPathingDebugData(const BSFixedString& arName) : sp
 
 // @f4 0x1411f0730  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingGoalPolicyMultiGoal {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -672,7 +642,7 @@ class __declspec(novtable) CombatPathBuilderOpen {
 public:
     CombatPathBuilderOpen(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderOpen_ctor(this, actor, data); }
     virtual ~CombatPathBuilderOpen();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x110];
 };
@@ -691,9 +661,6 @@ CombatPathBuilderT<CombatPathBuilderOpen, CombatPathingGoalPolicyMultiGoal, Comb
 
 // @f4 0x1411f0820  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestMultiGoal {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -709,7 +676,7 @@ class __declspec(novtable) CombatPathBuilderStandard {
 public:
     CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
     virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x1c8];
 };
@@ -728,9 +695,6 @@ CombatPathBuilderT<CombatPathBuilderStandard, CombatPathingGoalPolicyStandard, C
 
 // @f4 0x1411f0920  game/ai/combat/CombatPathBuilder.inl:53
 namespace ns_CombatPathBuilderUtilities_CreateBuilder_CombatPathingRequestStandard {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 struct NiRefObject { virtual ~NiRefObject(); volatile long rc; };
 // src: RTTI
 class Actor : public NiRefObject {};
@@ -746,7 +710,7 @@ class __declspec(novtable) CombatPathBuilderStandard {
 public:
     CombatPathBuilderStandard(const NiPointer<NiRefObject>& actor, void* data) { CombatPathBuilderStandard_ctor(this, actor, data); }
     virtual ~CombatPathBuilderStandard();
-    static void* operator new(unsigned __int64 s) { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.Allocate(s, 0, false); }
+    static void* operator new(unsigned __int64 s) { return MemoryManager::Instance().Allocate(s, 0, false); }
     static void operator delete(void* p);
     char pad[0x1c8];
 };
@@ -882,17 +846,11 @@ CombatPathingRequestMultiGoal::CombatPathingRequestMultiGoal() : uiChosenGoal(0x
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestMultiGoal {
 // Memory manager and path request type identifiers.
 
-extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestMultiGoal_GetClassType_uiclassType;      // CombatPathingRequestMultiGoal class type
 extern unsigned int CombatPathingRequestMultiGoal_GetClassType_local_static_guard;      // class type init guard
 
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* puiInitFence);
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* pBuffer, void* pMemory, bool bAligned);
 
 // Types
 
@@ -922,9 +880,7 @@ public:
 
     static void operator delete(void* pMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMemory, false);
+        MemoryManager::Instance().Deallocate(pMemory, false);
     }
 
     unsigned int IncRef() const { return _InterlockedIncrement(&uiRefCount); }
@@ -1064,17 +1020,11 @@ bool AutoRegisterPathBuilderFactory<CombatPathingRequestMultiGoal, CombatPathing
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestStandard {
 // Memory manager and path request type identifiers.
 
-extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestStandard_GetClassType_uiclassType;      // CombatPathingRequestStandard class type
 extern unsigned int CombatPathingRequestStandard_GetClassType_local_static_guard;      // class type init guard
 
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* puiInitFence);
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* pBuffer, void* pMemory, bool bAligned);
 
 // Types
 
@@ -1104,9 +1054,7 @@ public:
 
     static void operator delete(void* pMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMemory, false);
+        MemoryManager::Instance().Deallocate(pMemory, false);
     }
 
     unsigned int IncRef() const { return _InterlockedIncrement(&uiRefCount); }
@@ -1278,21 +1226,10 @@ void RecordStorage::BSTArray_ConstructDefaultItems_CombatPathingLocationWeighted
 
 // @f4 0x1411f47f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create {
-extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
 extern long NiRefObject_ms_uiObjects;
 extern BSFixedString BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    void* Allocate(uint64_t, unsigned int, bool);
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
 inline const BSFixedString& EmptyName() {
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -1336,18 +1273,13 @@ template<class Derived, class Base> struct BSTDerivedCreator : IBSTCreator<Base>
 };
 // src: PC_PDB_2019 0x1411f47f0
 template<> CombatObjectBase* BSTDerivedCreator<CombatPathingDebugData, CombatObjectBase>::Create() const {
-    void* storage = MemoryManager::GetInstance()->Allocate(sizeof(CombatPathingDebugData), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(CombatPathingDebugData), 0, false);
     return storage ? new(storage) CombatPathingDebugData(EmptyName()) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingDebugData_CombatObjectBase_Create
 
 // @f4 0x1411f4a70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingSearchArea_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -1407,10 +1339,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1411f4a70
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
     return new (storage) Derived;
 }
 

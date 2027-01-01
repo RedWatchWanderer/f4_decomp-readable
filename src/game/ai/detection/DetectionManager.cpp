@@ -997,13 +997,6 @@ OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** 
 
 // @f4 0x140f613b0
 namespace ns_NiPointer_DetectionState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct DetectionState {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -1024,9 +1017,7 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -1035,10 +1026,6 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
 
 // @f4 0x140f61420
 namespace ns_DetectionManager_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member20
 {
 	char data[0x18];
@@ -1065,9 +1052,7 @@ DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }

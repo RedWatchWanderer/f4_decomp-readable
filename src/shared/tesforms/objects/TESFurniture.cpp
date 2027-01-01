@@ -51,6 +51,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
 
 // @f4 0x140314140  bsmain/BSModelDB.h:365
 namespace ns_TESFurniture_lambda_3763db3e_ctor {
@@ -3282,26 +3283,6 @@ template void InstantiateVtable<TESFurniture>();
 
 // @f4 0x1403191f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESFurniture {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<TESFurniture*, TESContainer*>: one slot of the hash table.
 struct BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr {
     void* Key;
@@ -3317,7 +3298,7 @@ BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* BSTScatterTableEntry_TES
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3326,10 +3307,6 @@ BSTScatterTableEntry_TESFurniture_ptr_TESContainer_ptr* BSTScatterTableEntry_TES
 // @f4 0x140319240
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteBoundObjectFormFactory_TESFurniture_42_22_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -3351,10 +3328,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteBoundObjectFormFactory_TESFurnitu
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3370,13 +3344,9 @@ struct FurnitureFormFactory
 
 struct FormMemoryManager;
 extern const void* const ConcreteFormFactory_TESFurniture_42_vftable[];
-extern FormMemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(FurnitureFormFactory* factory);
-extern void MemoryManager_UpdateInitState(FormMemoryManager* manager, unsigned int* state);
-extern void MemoryManager_Deallocate(FormMemoryManager* manager, void* object, bool aligned);
 
 FurnitureFormFactory* ConcreteFormFactory_TESFurniture_42_scalar_deleting_dtor(FurnitureFormFactory* factory, unsigned int flags)
 {
@@ -3385,9 +3355,7 @@ FurnitureFormFactory* ConcreteFormFactory_TESFurniture_42_scalar_deleting_dtor(F
     IFormFactory_dtor(factory);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -3396,10 +3364,6 @@ FurnitureFormFactory* ConcreteFormFactory_TESFurniture_42_scalar_deleting_dtor(F
 // @f4 0x140319320
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESFurniture_42_22_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -3421,10 +3385,7 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteObjectFormFactory_TESFurniture_42
 {
     object->ConcreteFormFactory<TESFurniture, 42>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3433,25 +3394,14 @@ ConcreteFormFactory<TESFurniture, 42>* ConcreteObjectFormFactory_TESFurniture_42
 
 // @f4 0x140319390
 namespace ns_BSFurnitureMarker_scalar_deleting_dtor {
-struct MemoryManager;
 struct ManagedObject;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 ManagedObject* BSFurnitureMarker_scalar_deleting_dtor(ManagedObject* object, uint32_t deletionFlags)
 {
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3459,13 +3409,7 @@ ManagedObject* BSFurnitureMarker_scalar_deleting_dtor(ManagedObject* object, uin
 
 // @f4 0x1403193e0
 namespace ns_ServeJailTimeCallback_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IMessageBoxCallback_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3474,12 +3418,7 @@ void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -3488,13 +3427,7 @@ void* ServeJailTimeCallback_scalar_deleting_dtor(PolymorphicObject* object, uint
 
 // @f4 0x140319430
 namespace ns_TESFurniture_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESFurniture_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESFurniture_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3502,9 +3435,7 @@ void* TESFurniture_scalar_deleting_dtor(void* object, uint32_t flags)
     TESFurniture_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3735,14 +3666,9 @@ template void BSTDefaultScatterTable<TESFurniture*, TESContainer*>::TableKernel:
 
 // @f4 0x140319950  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESFurniture_42_Create {
-class MemoryManager;
 class TESFurniture;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESFurniture* TESFurniture_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -3759,12 +3685,9 @@ public:
 TESFurniture* ConcreteFormFactory<TESFurniture, static_cast<ENUM_FORM_ID>(42)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1a0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return TESFurniture_ctor(storage);
     }

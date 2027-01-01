@@ -15,6 +15,7 @@
 #include "types/NiAccumulator.h"
 #include "types/BSShadowLight.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428c9200  bsshader/BSShadowLight.cpp:60
 namespace ns_BSShadowLight_ctor {
@@ -746,10 +747,6 @@ void ShadowMapData::BSShadowLight_ShadowMapData_dtor()
 }   // namespace ns_BSShadowLight_ShadowMapData_dtor
 
 // @f4 0x1428c9d00
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShadowLight_dtor(void*, int);
 
 void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -757,11 +754,7 @@ void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShadowLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -794,11 +787,6 @@ struct NiCamera
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, int apArg2)
 {
     if (apArg1->spAccumulator != 0)
@@ -820,11 +808,7 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

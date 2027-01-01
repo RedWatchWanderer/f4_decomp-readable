@@ -22,6 +22,7 @@
 #include "types/HUDSubtitleDisplayEvent.h"
 #include "types/HUDComponentBase.h"
 #include "Scaleform_GFx_Value.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ad5170  game/interface/hud/HUDSubtitleText.cpp:53
 namespace ns_HUDSubtitleText_ctor {
@@ -870,26 +871,6 @@ namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140ad7510
 // Game/Interface/HUD/HUDSubtitleText.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedStringCS
 {
 public:
@@ -1001,7 +982,7 @@ void* BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor(BSTValueEve
 {
     p->BSTValueEventSink<HUDSubtitleDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDSubtitleDisplayEvent_scalar_deleting_dtor

@@ -994,12 +994,6 @@ bool TESObjectREFR_PopulateGraphNodesToTarget(char* thisSubobject, NodeArray* ar
 
 // @f4 0x1404310f0  shared/tesforms/world/TESObjectREFR_Animation.cpp:760
 namespace ns_TESObjectREFR_ConstructAnimationGraph {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 struct BShkbAnimationGraph
 {
     virtual ~BShkbAnimationGraph() throw();
@@ -1010,9 +1004,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, void* source, int ar
 
 bool TESObjectREFR_ConstructAnimationGraph(char* self, BShkbAnimationGraph** aspAnimGraph)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x3d0, 0x10, true);
     BShkbAnimationGraph* obj = memory ? BShkbAnimationGraph_ctor(memory, self - 0x48, 0) : 0;
     BShkbAnimationGraph* old = *aspAnimGraph;
     if (obj != old)
@@ -2726,13 +2718,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
 
 // @f4 0x1404332d0
 namespace ns_AnimationStreamLoadGame_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationStreamLoadGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2740,9 +2726,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamLoadGame_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2750,13 +2734,7 @@ void* AnimationStreamLoadGame_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140433330
 namespace ns_AnimationStreamSaveGame_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void AnimationStreamSaveGame_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2764,9 +2742,7 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
     AnimationStreamSaveGame_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2775,13 +2751,8 @@ void* AnimationStreamSaveGame_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x140433390
 namespace ns_BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor {
 struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* visitor, uint32_t deletionFlags)
 {
@@ -2789,11 +2760,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
     return visitor;
 }
@@ -2801,13 +2768,7 @@ BShkbVisitor* BSAnimGraphVisit_BShkbVisitor_scalar_deleting_dtor(BShkbVisitor* v
 
 // @f4 0x1404333f0
 namespace ns_IAnimationStreamRead_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IAnimationStreamRead_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2816,12 +2777,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2829,13 +2785,7 @@ void* IAnimationStreamRead_scalar_deleting_dtor(PolymorphicObject* object, uint3
 }   // namespace ns_IAnimationStreamRead_scalar_deleting_dtor
 
 // @f4 0x140433440
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IAnimationStreamWrite_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2844,12 +2794,7 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2858,13 +2803,8 @@ void* IAnimationStreamWrite_scalar_deleting_dtor(PolymorphicObject* object, uint
 // @f4 0x140433490
 namespace ns_InactiveGraphCheckVisitor_scalar_deleting_dtor {
 struct BShkbVisitor;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSAnimGraphVisit_BShkbVisitor_dtor(BShkbVisitor* visitor);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visitor, uint32_t deletionFlags)
 {
@@ -2872,11 +2812,7 @@ BShkbVisitor* InactiveGraphCheckVisitor_scalar_deleting_dtor(BShkbVisitor* visit
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, visitor, false);
+        MemoryManager::Instance().Deallocate(visitor, false);
     }
     return visitor;
 }

@@ -1299,27 +1299,6 @@ namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x141af91d0
 // BSAudio/XAudio2/BSXAudio2DataSrc.cpp: BSAudioDataSrc<BSXAudio2DataSrc>::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSResource
 {
 class AsyncStream
@@ -1402,7 +1381,7 @@ void* BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor(XAudio2DataSrc* pSour
 {
     pSource->XAudio2DataSrc::~XAudio2DataSrc();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pSource, false);
+        MemoryManager::Instance().Deallocate(pSource, false);
     return pSource;
 }
 }   // namespace ns_BSAudioDataSrc_BSXAudio2DataSrc_scalar_deleting_dtor

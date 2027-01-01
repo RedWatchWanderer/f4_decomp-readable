@@ -270,25 +270,6 @@ DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper():DataLock() {
 
 // @f4 0x140039320  shared/animation/DynamicIdleDataSingleton.cpp:80
 namespace ns_DynamicIdleDataSingletonHelper_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 struct ArrayStorage;
 void DestroyArrayStorage(ArrayStorage* apStorage);
 
@@ -424,7 +405,7 @@ public:
 
         void operator delete(void* apMemory)
         {
-            MemoryManager::GetSingleton().Deallocate(apMemory, false);
+            MemoryManager::Instance().Deallocate(apMemory, false);
         }
 
         char pad00[0x18];

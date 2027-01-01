@@ -16,6 +16,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
+#include "MemoryManager.h"
 
 // @f4 0x1425ad2d0
 void* std_forward_bnet_ServerInfo_Protocol(void* value)
@@ -902,12 +903,6 @@ BSEventLogInfo* BSPlatform_BSEventLogInfo_ctor(BSEventLogInfo* apThis, unsigned 
 
 // @f4 0x1425b18b0
 namespace ns_BSPlatform_BSEventLogInfo_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* manager, unsigned* state);
-void MemoryManager_Deallocate(unsigned char* manager, void* block, bool aligned);
-
 namespace BSPlatform
 {
 
@@ -924,9 +919,7 @@ struct BSEventLogInfo
         {
             char* block = data;
             if (block) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+                MemoryManager::Instance().Deallocate(block, false);
                 data = nullptr;
             }
         }

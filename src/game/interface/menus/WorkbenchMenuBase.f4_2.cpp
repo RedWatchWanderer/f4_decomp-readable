@@ -22,6 +22,7 @@
 #include "types/ControlMap.h"
 #include "enums/UserEvents.h"
 #include "NiPointer.h"
+#include "MemoryManager.h"
 
 // @f4 0x140bea0e0  game/interface/menus/WorkbenchMenuBase.cpp:112
 namespace ns_WorkbenchMenuBase_ctor {
@@ -154,28 +155,6 @@ public:
 };
 
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The handle of a game object, without its type.  src: PC_PDB_2019 (class name)
 template <unsigned int IndexBits, unsigned int AgeBits>
 class BSUntypedPointerHandle {
@@ -209,7 +188,7 @@ class ExtraDataList {
 public:
     // src: PC_PDB_2019 (bound name)
     ExtraDataList();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     uint8_t pad00[0x28];
 };
 

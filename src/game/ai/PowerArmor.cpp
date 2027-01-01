@@ -14657,16 +14657,10 @@ namespace ns_BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor {
 // The event sink's virtual table.
 extern const void* const BSTEventSink_TESTriggerEnterEvent_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct TriggerEnterEventSink
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, TriggerEnterEventSink* object, int mode);
 
 void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSink* sink, uint32_t flags)
 {
@@ -14674,9 +14668,7 @@ void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSi
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -14684,12 +14676,6 @@ void* BSTEventSink_TESTriggerEnterEvent_scalar_deleting_dtor(TriggerEnterEventSi
 
 // @f4 0x1409dc870
 namespace ns_BSTEventSink_TESTriggerLeaveEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct TESTriggerLeaveEvent;
 
 // src: RTTI (BSTEventSink<TESTriggerLeaveEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -14707,9 +14693,7 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -14718,19 +14702,9 @@ void* BSTEventSink<TESTriggerLeaveEvent>::BSTEventSink_TESTriggerLeaveEvent_scal
 // @f4 0x1409dc8c0
 namespace ns_BSTEventSink_TESHitEvent_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, int32_t alignment);
-
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // Receiver interface for an event type.
@@ -14764,13 +14738,9 @@ struct EventHandler
     void* m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_TESHitEvent_vftable[];
 extern unsigned char BSTEventSink_TESTriggerEnterEvent_vftable[];
 extern unsigned char BSTEventSink_TESTriggerLeaveEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PowerArmor_EventHandler_scalar_deleting_dtor(EventHandler* apArg1, unsigned char apArg2)
 {
@@ -14779,11 +14749,7 @@ void* PowerArmor_EventHandler_scalar_deleting_dtor(EventHandler* apArg1, unsigne
     apArg1->m0 = BSTEventSink_TESHitEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -14795,11 +14761,7 @@ void* PowerArmor_EventHandler_scalar_deleting_dtor(EventHandler* apArg1, unsigne
 extern "C" {
     extern char LoadWatcher_vftable[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct LoadWatcher_scalar_deleting_dtor {
@@ -14814,9 +14776,7 @@ LoadWatcher_scalar_deleting_dtor::LoadWatcher_scalar_deleting_dtor(int flag)
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 

@@ -755,27 +755,6 @@ uint32_t BSTArray_Add_unique_ptr_FlashExplosiveIndicators_SingleExplosiveIndicat
 
 // @f4 0x140b35f10  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_FlashExplosiveIndicators {
-extern "C" char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;    // initFence
-
-// The engine memory manager.  src: reasoned
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apuiFence);
-
-public:
-    static MemoryManager* Get()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned long long auiSize, unsigned int auiAlign, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-};
-
 // The display object a child is parented to.  src: PC_PDB_2019
 class BSGFxDisplayObject
 {
@@ -817,7 +796,7 @@ BSGFxDisplayObject_AddChild_FlashExplosiveIndicators(BSGFxDisplayObject* pThis, 
               BSGFxDisplayObject::DisplayObjectInit const& arInit)
 {
     FlashExplosiveIndicators::SingleExplosiveIndicator* pChild;
-    void* pMemory = MemoryManager::Get()->Allocate(sizeof(FlashExplosiveIndicators::SingleExplosiveIndicator), 0, false);
+    void* pMemory = MemoryManager::Instance().Allocate(sizeof(FlashExplosiveIndicators::SingleExplosiveIndicator), 0, false);
     if (pMemory != NULL)
         pChild = new (pMemory) FlashExplosiveIndicators::SingleExplosiveIndicator(*pThis, arInit);
     else
@@ -1328,11 +1307,6 @@ extern "C" void FlashExplosiveIndicators_SingleExplosiveIndicator_dtor(void* sel
 
 // @f4 0x140b36a10
 namespace ns_BSTEventSink_ConditionBoyEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ConditionBoyEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -1350,10 +1324,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ConditionBoyEvent>* object, unsigned
 {
     object->BSTEventSink<ConditionBoyEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1363,20 +1334,13 @@ void* ScalarDeletingDestructor(BSTEventSink<ConditionBoyEvent>* object, unsigned
 namespace ns_BSTFunction_FlashHitIndicator_scalar_deleting_dtor {
 extern const void* const BSTFunction_FlashHitIndicator_vftable[];
 void BSGFxFunctionBase_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTFunctionOfFlashHitIndicator; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTFunctionOfFlashHitIndicator(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTFunction_FlashHitIndicator_vftable;
     BSGFxFunctionBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1401,13 +1365,9 @@ struct Object2
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_EventSource_ConditionBoyEvent;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_ConditionBoyEvent_vftable[];
 extern unsigned char BSTValueEventSink_ConditionBoyEvent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTEventSource_ConditionBoyEvent_UnregisterSink(void*, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(BSTValueEventSink_ConditionBoyEvent* apArg1, int apArg2)
 {
@@ -1423,11 +1383,7 @@ void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(BSTValueEventSink
     apArg1->m0 = BSTEventSink_ConditionBoyEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1435,12 +1391,6 @@ void* BSTValueEventSink_ConditionBoyEvent_scalar_deleting_dtor(BSTValueEventSink
 
 // @f4 0x140b36b50
 namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
@@ -1454,10 +1404,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicato
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1465,12 +1412,6 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicato
 
 // @f4 0x140b36bc0
 namespace ns_std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* threadId);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct std_unique_ptr_scalar_deleting_dtor_FlashDirectionalHitIndicators_Object {
     void** vtable;
 };
@@ -1484,10 +1425,7 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators(st
         fn(obj, 1);
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -1495,10 +1433,6 @@ extern "C" void* std_unique_ptr_scalar_deleting_dtor_FlashExplosiveIndicators(st
 
 // @f4 0x140b36c30
 namespace ns_FlashDirectionalHitIndicators_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberf8
 {
 	char data[0x8];
@@ -1518,9 +1452,7 @@ FlashDirectionalHitIndicators* FlashDirectionalHitIndicators_scalar_deleting_dto
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1528,10 +1460,6 @@ FlashDirectionalHitIndicators* FlashDirectionalHitIndicators_scalar_deleting_dto
 
 // @f4 0x140b36ca0
 namespace ns_FlashExplosiveIndicators_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Memberf8
 {
 	char data[0x8];
@@ -1551,9 +1479,7 @@ FlashExplosiveIndicators* FlashExplosiveIndicators_scalar_deleting_dtor(FlashExp
 	HUDComponentBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1561,11 +1487,6 @@ FlashExplosiveIndicators* FlashExplosiveIndicators_scalar_deleting_dtor(FlashExp
 
 // @f4 0x140b36d10
 namespace ns_FlashHitIndicator_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class FlashHitIndicator;
 
 void HUDComponentBase_dtor(FlashHitIndicator* object);  // FlashHitIndicator's destructor
@@ -1576,10 +1497,7 @@ void* ScalarDeletingDestructor(FlashHitIndicator* object, unsigned int flags)
 {
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1587,11 +1505,6 @@ void* ScalarDeletingDestructor(FlashHitIndicator* object, unsigned int flags)
 
 // @f4 0x140b36d70
 namespace ns_FlashLocationText_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class UIElement_HUDComponentBase_dtor
 {
 public:
@@ -1605,9 +1518,7 @@ class FlashLocationText : public UIElement_HUDComponentBase_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     void* FlashLocationText_scalar_deleting_dtor(uint32_t flags);
@@ -1626,11 +1537,6 @@ void* FlashLocationText::FlashLocationText_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x140b36de0
 namespace ns_FlashStealth_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class FlashStealth;
 
 void HUDComponentBase_dtor(FlashStealth* object);  // FlashStealth's destructor
@@ -1641,10 +1547,7 @@ void* ScalarDeletingDestructor(FlashStealth* object, unsigned int flags)
 {
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1652,11 +1555,6 @@ void* ScalarDeletingDestructor(FlashStealth* object, unsigned int flags)
 
 // @f4 0x140b36e40
 namespace ns_FlashVaultBoyCondition_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class FlashVaultBoyCondition;
 
 void FlashVaultBoyCondition_dtor(FlashVaultBoyCondition* object);  // FlashVaultBoyCondition's destructor
@@ -1667,10 +1565,7 @@ void* ScalarDeletingDestructor(FlashVaultBoyCondition* object, unsigned int flag
 {
     FlashVaultBoyCondition_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1678,11 +1573,6 @@ void* ScalarDeletingDestructor(FlashVaultBoyCondition* object, unsigned int flag
 
 // @f4 0x140b36ea0
 namespace ns_FlashDirectionalHitIndicators_SingleDirectionalHitIndicator_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct SingleDirectionalHitIndicator
 {
 	char pad00[0xb0];
@@ -1697,9 +1587,7 @@ SingleDirectionalHitIndicator* FlashDirectionalHitIndicators_SingleDirectionalHi
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -1709,10 +1597,6 @@ SingleDirectionalHitIndicator* FlashDirectionalHitIndicators_SingleDirectionalHi
 namespace ns_FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleting_dtor {
 extern "C" void BSGFxDisplayObject_dtor(void* self);
 extern "C" void BSGFxShaderFXTarget_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void* FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleting_dtor(uint8_t* self, uint32_t flags)
 {
@@ -1722,10 +1606,7 @@ extern "C" void* FlashExplosiveIndicators_SingleExplosiveIndicator_scalar_deleti
     BSGFxDisplayObject_dtor(self + 0xB0);
     BSGFxShaderFXTarget_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

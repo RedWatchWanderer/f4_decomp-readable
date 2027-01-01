@@ -266,10 +266,6 @@ BGSCharacterMorph_Slider* TESRace_CreateMorphSlider(TESRace*, unsigned);
 BGSCharacterMorph_Group* TESRace_GetMorphGroup(TESRace*, unsigned, FixedString*, bool);
 void BSCRC32_GenerateCRC_2(unsigned*, unsigned, unsigned);
 void BSTScatterTableBase_Rehash_Slider(MorphMap*);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern float NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z;
 
 inline TESForm* ResolveForm(TESRace* race, uint32_t id) {
@@ -444,13 +440,11 @@ void TESRace_InitItemImpl(TESRace* race) {
     MorphMap* map;
     if ((bool)((race->Data_iFlags >> 1) & 1) && (map = &race->morphs, map->Size() == 0)) {
         if (!race->pFaceRelatedData[0]) {
-            if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
+            void* storage = MemoryManager::Instance().Allocate(sizeof(FaceRelatedData),0,false);
             race->pFaceRelatedData[0] = storage ? new (storage) FaceRelatedData() : 0;
         }
         if (!race->pFaceRelatedData[1]) {
-            if (MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-            void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,sizeof(FaceRelatedData),0,false);
+            void* storage = MemoryManager::Instance().Allocate(sizeof(FaceRelatedData),0,false);
             race->pFaceRelatedData[1] = storage ? new (storage) FaceRelatedData() : 0;
         }
         const char* pSliderMorphsA[18][2] = {
@@ -641,31 +635,6 @@ void TESRace_InitItemImpl(TESRace* race) {
 
 // @f4 0x140604040  shared/tesforms/character/TESRace.cpp:4194
 namespace ns_TESRace_AddTintGroup {
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Constructors of the shared array types (not declared in BSTArray.h yet).
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
@@ -954,15 +923,9 @@ BGSCharacterTint::Template::Group* TESRace::AddTintGroup(SEX aeSex, const char* 
 
 // @f4 0x140607030  shared/tesforms/character/TESRace.cpp:2877
 namespace ns_TESRace_FaceRelatedData_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 struct HeapObject {
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 

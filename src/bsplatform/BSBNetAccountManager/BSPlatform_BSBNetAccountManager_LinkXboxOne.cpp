@@ -1,18 +1,11 @@
 #include "f4_common.h"
 #define _VARIADIC_MAX 10
 #include <functional>
-
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, unsigned* initState);
-void* MemoryManager_Allocate(void* pool, size_t size, unsigned int alignment, bool clear);
+#include "MemoryManager.h"
 
 inline void* operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void operator delete(void* ptr)

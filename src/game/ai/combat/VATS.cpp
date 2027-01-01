@@ -2294,10 +2294,6 @@ struct NiNode
 
 
 extern NiNode* BSShaderManager_St;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPointLight_ctor(void*);
 Object2* ShadowSceneNode_AddLight_NiLight(void*, void*, unsigned char);
 
@@ -2305,11 +2301,7 @@ void VATS::CreateVATSLight()
 {
     if (spVATSLight == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0x10, 1);
+        void* result2 = MemoryManager::Instance().Allocate(0x190, 0x10, true);
         void* pnewlight;
         if (result2 != 0)
         {
@@ -4242,13 +4234,9 @@ template <class T> class NiPointer;
 
 extern __declspec(thread) int32_t etMemContextS;
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern unsigned char hkContainerHeapAllocator_s_alloc;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-extern void MemoryManager_UpdateInitState(void* manager, int32_t* state);
-extern void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 extern void* TESObjectREFR_operator_new(size_t size);
 extern Projectile* ArrowProjectile_ctor_ProjectileLaunchData(void* storage, const ProjectileLaunchData* setup);
 extern Projectile* BeamProjectile_ctor(void* storage, const ProjectileLaunchData* setup);
@@ -4273,9 +4261,7 @@ struct AllocationContext {
 };
 
 static inline void* Allocate(size_t size, uint32_t alignment, bool aligned) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, aligned);
+    return MemoryManager::Instance().Allocate(size, alignment, aligned);
 }
 
 struct ReferenceHandle {
@@ -4994,12 +4980,8 @@ struct VATSCommand {
   VATSCommand *linkedCommand;
 };
 struct CommandHeap;
-extern CommandHeap MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void HitData_ClearVATSCommand(HitData *);
 extern void HitData_dtor(HitData *);
-extern void MemoryManager_UpdateInitState(CommandHeap *, int *);
-extern void MemoryManager_Deallocate(CommandHeap *, void *, bool);
 
 struct CommandList;
 struct CommandIterator {
@@ -5047,9 +5029,7 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *a
             NiAVObject *owner = command->owner;
             if (owner && _InterlockedDecrement(&owner->m_uiRefCount) == 0)
               owner->DeleteThis();
-            if (MemoryManager_Instance_uiinitFence != 2)
-              MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, command, false);
+            MemoryManager::Instance().Deallocate(command, false);
           }
         }
         list->MoveItems(list->data, index, list->size - move, move,
@@ -5076,9 +5056,7 @@ void BSTArray_ConditionalRemove_VATSCommand(CommandList *list, CommandVisitor *a
                 NiAVObject *owner = command->owner;
                 if (owner && _InterlockedDecrement(&owner->m_uiRefCount) == 0)
                   owner->DeleteThis();
-                if (MemoryManager_Instance_uiinitFence != 2)
-                  MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, command, false);
+                MemoryManager::Instance().Deallocate(command, false);
               }
             }
           }
@@ -6305,11 +6283,6 @@ int32_t MatchCounter_Sample(MatchCounter* self, layout::BSTSmartPointer_VATSComm
 
 // @f4 0x140feb6c0
 namespace ns_BSTEventSink_TESDeathEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct TESDeathEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -6327,10 +6300,7 @@ void* ScalarDeletingDestructor(BSTEventSink<TESDeathEvent>* object, unsigned int
 {
     object->BSTEventSink<TESDeathEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6338,11 +6308,6 @@ void* ScalarDeletingDestructor(BSTEventSink<TESDeathEvent>* object, unsigned int
 
 // @f4 0x140feb710
 namespace ns_BSTEventSink_ProjectileBeginUpdateEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ProjectileBeginUpdateEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -6360,10 +6325,7 @@ void* ScalarDeletingDestructor(BSTEventSink<ProjectileBeginUpdateEvent>* object,
 {
     object->BSTEventSink<ProjectileBeginUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6371,11 +6333,6 @@ void* ScalarDeletingDestructor(BSTEventSink<ProjectileBeginUpdateEvent>* object,
 
 // @f4 0x140feb760
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_VATSCommand {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSTSmartPointer_VATSCommand {
     void* pPtr;  // 00
 };
@@ -6386,10 +6343,7 @@ BSTSmartPointer_VATSCommand* BSTSmartPointer_scalar_deleting_dtor_VATSCommand(BS
 {
     BSTSmartPointerIntrusiveRefCount_VATSCommand_Release(object->pPtr);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6397,12 +6351,6 @@ BSTSmartPointer_VATSCommand* BSTSmartPointer_scalar_deleting_dtor_VATSCommand(BS
 
 // @f4 0x140feb7c0
 namespace ns_IValidateGoalFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIValidateGoalFunctor@@)
 class IValidateGoalFunctor : public BSIntrusiveRefCounted {
 public:
@@ -6415,10 +6363,7 @@ void* ScalarDeletingDestructor(IValidateGoalFunctor* object, unsigned int flags)
 {
     object->IValidateGoalFunctor::~IValidateGoalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6426,11 +6371,6 @@ void* ScalarDeletingDestructor(IValidateGoalFunctor* object, unsigned int flags)
 
 // @f4 0x140feb810
 namespace ns_VATS_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class VATS;
 
 void VATS_dtor(VATS* object);  // VATS's destructor
@@ -6441,10 +6381,7 @@ void* ScalarDeletingDestructor(VATS* object, unsigned int flags)
 {
     VATS_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6452,12 +6389,6 @@ void* ScalarDeletingDestructor(VATS* object, unsigned int flags)
 
 // @f4 0x140feb870
 namespace ns_VATSUtils_ValidateStrangerLineOfSightGoalToOriginFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIValidateGoalFunctor@@)
 class IValidateGoalFunctor : public BSIntrusiveRefCounted {
 public:
@@ -6478,10 +6409,7 @@ void* ScalarDeletingDestructor(VATSUtils::ValidateStrangerLineOfSightGoalToOrigi
 {
     object->VATSUtils::ValidateStrangerLineOfSightGoalToOriginFunctor::~ValidateStrangerLineOfSightGoalToOriginFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -6801,13 +6729,8 @@ public:
     VATSCommand* hitData_spVATSCommand;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 extern "C" void HitData_ClearVATSCommand(HitData* hitData);
 extern "C" void HitData_dtor(HitData* hitData);
-extern "C" void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-extern "C" void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 
 // src: PC_PDB_2019 0x140febcb0
 void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator>::DestructItems(unsigned int aiStartIndex, unsigned int aiCount)
@@ -6838,9 +6761,7 @@ void BSTArray<BSTSmartPointer<VATSCommand, BSTSmartPointerIntrusiveRefCount>, BS
                             handle->DeleteThis();
                     }
 
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+                    MemoryManager::Instance().Deallocate(object, false);
                 }
             }
 

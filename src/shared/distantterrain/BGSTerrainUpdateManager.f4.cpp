@@ -3,6 +3,7 @@
 #include "BSTArray.h"
 #include "types/BGSTerrainNode.h"
 #include "enums/BSResource.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407c8ee0  shared/distantterrain/BGSTerrainUpdateManager.cpp:566
 namespace ns_BGSQueuedObjectDowngrade_ctor {
@@ -151,24 +152,6 @@ namespace BGSBtoDB {
     BSResource::ErrorCode Request(BtoHandle& arHandle, BGSTerrainNode* apNode, int aiLOD, short asX, short asY);
 }
 
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESWorldSpace;
 class BGSTerrainManager {
 public:
@@ -248,7 +231,7 @@ public:
 class BGSQueuedObjectDowngrade : public BGSQueuedTerrainUpdate {
 public:
     void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+        return MemoryManager::Instance().Allocate(auiSize, 0, false);
     }
     void operator delete(void* apMem);
 

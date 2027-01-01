@@ -45,6 +45,7 @@
 #include "types/NiTimeController.h"
 #include "types/NiUpdateData.h"
 #include "layout/NiPointer_NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141ba3730  gamebryo/corelibs/nimain/NiAVObject.cpp:442
 // src: PC_PDB_2019 0x141ba3730 (declaration types; members are read and written at byte offsets)
@@ -1959,10 +1960,6 @@ extern "C" bool NiAVObject_HasTransformController(Node_141ba4990* self)
 }
 
 // @f4 0x141ba4a10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiAVObject_dtor(void*, int);
 
 void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1970,11 +1967,7 @@ void* NiAVObject_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiAVObject_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -617,22 +617,14 @@ SimpleAnimationGraphManagerLoadingTask** NiPointer_SimpleAnimationGraphManagerLo
 
 // @f4 0x140822200
 namespace ns_SimpleAnimationGraphManagerHolder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void SimpleAnimationGraphManagerHolder_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* SimpleAnimationGraphManagerHolder_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     SimpleAnimationGraphManagerHolder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -651,14 +643,10 @@ struct SimpleAnimationGraphManagerLoadingTask
     void* m60; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraphManagerLoadingTask*);
 void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(SimpleAnimationGraphManagerLoadingTask*, int);
-void* MemoryManager_Deallocate(void*, SimpleAnimationGraphManagerLoadingTask*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(SimpleAnimationGraphManagerLoadingTask* apArg1, int apArg2)
 {
@@ -671,11 +659,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_s
     IAnimationGraphManagerLoadingTask_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

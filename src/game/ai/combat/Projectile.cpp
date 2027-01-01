@@ -11241,11 +11241,6 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
 
 // @f4 0x140fdd680
 namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_Projectile {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Projectile {
@@ -11271,10 +11266,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -11282,11 +11274,6 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
 
 // @f4 0x140fdd700
 namespace ns_ApplyTypedDamageFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVApplyTypedDamageFunctor@?A0x3b4f66ec@@; in an anonymous namespace in the original)
 class ApplyTypedDamageFunctor : public MagicItemTraversalFunctor {
 public:
@@ -11301,10 +11288,7 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ApplyTypedDamageFunctor::~ApplyTypedDamageFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -11312,22 +11296,14 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140fdd750
 namespace ns_BSClonePools_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSClonePools_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSClonePools_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -11335,11 +11311,6 @@ void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140fdd7b0
 namespace ns_HealthDamageFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVHealthDamageFunctor@@)
 class HealthDamageFunctor : public MagicItemTraversalFunctor {
 public:
@@ -11354,10 +11325,7 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HealthDamageFunctor::~HealthDamageFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -11365,11 +11333,6 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140fdd800
 namespace ns_Projectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Projectile;
 
 void Projectile_dtor(Projectile* object);  // Projectile's destructor
@@ -11380,10 +11343,7 @@ void* ScalarDeletingDestructor(Projectile* object, unsigned int flags)
 {
     Projectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

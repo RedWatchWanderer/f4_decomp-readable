@@ -3282,15 +3282,11 @@ struct CombatPathRequestStraightPath
     bool Build(CombatPath* apPath);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_CombatPathManager;
 
 extern "C" void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 extern "C" void* CombatPathManager_SetPathData(void*, void*, void*);
 BSPathingSolution* CombatPathUtilities_BuildStraightPath_BSPathingLocation(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void BSPathingSolution_dtor(void*);
 
 static inline void FreePathingSolution(BSPathingSolution* p)
@@ -3300,11 +3296,7 @@ static inline void FreePathingSolution(BSPathingSolution* p)
         if (_InterlockedDecrement((long*)&p->refCount) == 0)
         {
             BSPathingSolution_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 }
@@ -3346,11 +3338,7 @@ bool CombatPathRequestStraightPath::Build(CombatPath* apPath)
         if (_InterlockedDecrement((long*)&queued.spPath->refCount) == 0)
         {
             BSPathingSolution_dtor(queued.spPath);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, queued.spPath, 0);
+            MemoryManager::Instance().Deallocate(queued.spPath, false);
         }
     }
     if (queued.spRequest)
@@ -5514,7 +5502,6 @@ extern unsigned char atexit_BSPathManager_QInstance_instance[];
 extern "C" void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 extern "C" void* CombatPathManager_SetPathData(void*, void*, void*);
 extern "C" Object* MemoryManager_Allocate(void*, int, int, int);
-extern "C" void MemoryManager_Deallocate(void*, void*, int);
 extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void BSTArrayBase_ctor(void*);
 extern "C" void BSPathingSolution_dtor(void*);
@@ -5583,11 +5570,7 @@ bool CombatPathManager_QueueRequest(void* apArg1, void* apPath, BSTSmartPointer_
             {
                 BSPathingSolution* oldPath = pathData.spPath;
                 BSPathingSolution_dtor(oldPath);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldPath, 0);
+                MemoryManager::Instance().Deallocate(oldPath, false);
             }
         }
         if (pathData.spRequest != 0)
@@ -5670,12 +5653,8 @@ struct CombatPathManager_QueuedPathData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
 void* CombatPathManager_SetPathData(void*, void*, void*, BSTSmartPointer_BSPathingSolution*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingSolution_dtor(void*);
 
 struct CombatPathManager
@@ -5708,11 +5687,7 @@ bool CombatPathManager::SetPath(void* apPath, BSTSmartPointer_BSPathingRequest* 
         if (_InterlockedDecrement((long*)&pathData.spPath->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(pathData.spPath);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pathData.spPath, 0);
+            MemoryManager::Instance().Deallocate(pathData.spPath, false);
         }
     }
     if (pathData.spRequest != 0)
@@ -7211,12 +7186,7 @@ struct BSTScatterTableBase
     MapEntry* pTable;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void CombatPathManager_QueuedPathData_dtor(void* entry);
-void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 void BSTScatterTableBase_KillTable_CombatPath(BSTScatterTableBase* map, void (*aFunctor)(MapEntry*, MapEntry*), bool abFreeMemory)
 {
@@ -7238,9 +7208,7 @@ void BSTScatterTableBase_KillTable_CombatPath(BSTScatterTableBase* map, void (*a
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
+            MemoryManager::Instance().Deallocate((OwnedObject*)entry, false);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -7636,18 +7604,6 @@ CombatPathingLocationWeightedGoal* CombatPathingLocationWeightedGoal_ctor_BSPath
 
 // @f4 0x1411e0ee0  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CombatPath {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct EntryData {
     uint8_t unk00[0x18];
     void* object;
@@ -7686,7 +7642,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_CombatPath() {
             }
         }
         void* memory = pTable;
-        GetMemoryManager()->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
         uiSize = 0;
         uiFree = 0;
         pTable = 0;
@@ -7728,11 +7684,7 @@ void CombatAnimatedPath_dtor(CombatAnimatedPath* apThis)
 // @f4 0x1411e1190
 namespace ns_CombatPathManager_QueuedPathData_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSActorPathingMessageQueue_scalar_deleting_dtor(void* self, int flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct QueuedPathData {
     void* spQueue;
@@ -7755,10 +7707,7 @@ extern "C" void CombatPathManager_QueuedPathData_dtor(QueuedPathData* self)
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rdi)->refCount) == 0) {
             BSPathingSolution_dtor(rdi);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+            MemoryManager::Instance().Deallocate(rdi, false);
         }
     }
     void* rcx = self->spRequest;
@@ -7902,13 +7851,6 @@ extern "C" CombatPathManager_QueuedPathData* CombatPathManager_QueuedPathData_op
 
 // @f4 0x1411e1410
 namespace ns_AutoRegisterCombatObject_CombatAnimatedPath_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -7924,9 +7866,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterCombatObject_CombatAnimatedPath
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -7943,12 +7883,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatAnimatedPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -7956,10 +7890,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatAnimatedPath_ScalarDele
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -7967,13 +7898,6 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatAnimatedPath_ScalarDele
 
 // @f4 0x1411e14b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAnimatedPath {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (IBSTCreator<CombatObjectBase>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class IBSTCreator
@@ -7989,9 +7913,7 @@ void* IBSTCreator<CombatObjectBase>::AutoRegisterFactory_scalar_deleting_dtor_Co
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -8008,12 +7930,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatAnimatedPath, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -8021,10 +7937,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatAnimatedPath_ScalarDeleti
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        MemoryManager::Instance().Deallocate(creator, false);
     }
     return creator;
 }
@@ -8032,10 +7945,6 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatAnimatedPath_ScalarDeleti
 
 // @f4 0x1411e1550
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatPath {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct QueuedPathData
 {
 	char data[0x18];
@@ -8055,9 +7964,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_CombatPath(BSTSc
 	CombatPathManager_QueuedPathData_dtor(&apThis->Value);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		MemoryManager::Instance().Deallocate(apThis, false);
 	}
 	return apThis;
 }
@@ -8065,8 +7972,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_CombatPath(BSTSc
 
 // @f4 0x1411e15c0
 namespace ns_CombatAnimatedPath_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct CombatAnimatedPath
 {
     const void* dispatch;
@@ -8077,13 +7982,9 @@ struct CombatAnimatedPath
 };
 
 extern const void* CombatAnimatedPath_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatPath_Fail(CombatAnimatedPath* path);
 void CombatPath_dtor(CombatAnimatedPath* path);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 CombatAnimatedPath* CombatAnimatedPath_scalar_deleting_dtor(CombatAnimatedPath* path, uint32_t deletionFlags)
 {
@@ -8093,10 +7994,7 @@ CombatAnimatedPath* CombatAnimatedPath_scalar_deleting_dtor(CombatAnimatedPath* 
     }
     CombatPath_dtor(path);
     if (deletionFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, path, false);
+        MemoryManager::Instance().Deallocate(path, false);
     }
     return path;
 }
@@ -8144,22 +8042,12 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_CombatPathingLocatio
 
 // @f4 0x1411e16f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatPath {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatPath(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 40;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return MemoryManager::Instance().Allocate(auiCount * elementSize, 0, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatPath
 
@@ -8312,11 +8200,6 @@ void BSTScatterTableKernel_ConstructEntry_CombatPath(
 
 // @f4 0x1411e1860  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAnimatedPath_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -8380,10 +8263,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1411e1860
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
     return new (storage) Derived;
 }
 
@@ -8402,20 +8282,9 @@ int CombatAnimatedPath_CreateRequest(const CombatAnimatedPath*)
 
 // @f4 0x1411e1900  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_CombatPath(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    MemoryManager::Instance().Deallocate(apBlock, false);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_CombatPath
 
@@ -8968,12 +8837,6 @@ namespace ns_BSTScatterTableBase_Rehash_CombatPath {
 // array, marks every slot empty, then re-inserts each used old slot and frees
 // the old array.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
 
 struct BSTScatterTableEntry
@@ -9002,9 +8865,7 @@ void BSTScatterTableBase_Rehash_CombatPath(Table_BSTScatterTableBase_Rehash_Comb
     BSTScatterTableEntry* poldTable = table->entries;
     unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
+    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager::Instance().Allocate((size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
     table->capacity = uinewsize;
     table->freeCount = uinewsize;
     table->entries = entries;
@@ -9033,9 +8894,7 @@ void BSTScatterTableBase_Rehash_CombatPath(Table_BSTScatterTableBase_Rehash_Comb
             }
             ++pentry;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
+        MemoryManager::Instance().Deallocate(poldTable, false);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_CombatPath

@@ -65,13 +65,8 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 static inline void FreeMemory(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 extern void ImageSpaceManager_InitEffects(ImageSpaceManager* self);
 extern void ImageSpaceManager_InitGeometry(ImageSpaceManager* self);

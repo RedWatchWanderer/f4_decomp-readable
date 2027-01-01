@@ -17,6 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x14072f150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -706,12 +707,8 @@ extern "C" void BSPointerListBase_BSTempEffectDebris_dtor(BSPointerListBase_BSTe
 
 // @f4 0x14072ff90
 namespace ns_BSList_BSTempEffectDebris_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSPointerListBase_BSTempEffectDebris_vftable;
 extern "C" void* BSListBase_BSTempEffectDebris_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSListItem_BSTempEffectDebris_ptr {
     BSListItem_BSTempEffectDebris_ptr* m_pkNext;
@@ -743,10 +740,7 @@ extern "C" BSList_BSTempEffectDebris_ptr* BSList_BSTempEffectDebris_scalar_delet
     self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -754,13 +748,7 @@ extern "C" BSList_BSTempEffectDebris_ptr* BSList_BSTempEffectDebris_scalar_delet
 
 // @f4 0x140730040
 namespace ns_BSListBase_BSTempEffectDebris_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSListBase_BSTempEffectDebris_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSListBase_BSTempEffectDebris_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -769,12 +757,7 @@ void* BSListBase_BSTempEffectDebris_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -783,12 +766,8 @@ void* BSListBase_BSTempEffectDebris_scalar_deleting_dtor(PolymorphicObject* obje
 
 // @f4 0x140730090
 namespace ns_BSPointerListBase_BSTempEffectDebris_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSPointerListBase_BSTempEffectDebris_vftable;
 extern "C" void* BSListBase_BSTempEffectDebris_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSListItem_BSTempEffectDebris_ptr {
     BSListItem_BSTempEffectDebris_ptr* m_pkNext;
@@ -820,10 +799,7 @@ extern "C" BSPointerListBase_BSTempEffectDebris_ptr* BSPointerListBase_BSTempEff
     self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -831,22 +807,14 @@ extern "C" BSPointerListBase_BSTempEffectDebris_ptr* BSPointerListBase_BSTempEff
 
 // @f4 0x140730140
 namespace ns_BSTempEffectDebris_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectDebris_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTempEffectDebris_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -889,11 +857,6 @@ void BSPointerListBase_BSTempEffectDebris_AddHead(BSPointerListBase_BSTempEffect
 
 // @f4 0x140730240  bscore/bslist.inl:283
 namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
     uint64_t m_pkNext;
@@ -904,10 +867,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void BSPointerListBase_BSTempEffectDebris_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_element = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem
 
@@ -984,20 +944,9 @@ bool BSListBase_BSTempEffectDebris_ptr::BSListBase_BSTempEffectDebris_IsEmpty()
 
 // @f4 0x140730310  bscore/bslist.inl:277
 namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSPointerListBase_BSTempEffectDebris_NewItem()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return MemoryManager::Instance().Allocate(24, 0, false);
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem
 

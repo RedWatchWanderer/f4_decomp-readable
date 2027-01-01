@@ -157,12 +157,7 @@ bool NiParticlesData_IsEqual(const NiParticlesData*)
 // @f4 0x141bd2eb0  gamebryo/corelibs/nimain/NiParticlesData.cpp:235
 namespace ns_NiParticlesData_CreateObject {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void* MemoryManager_Allocate(HeapManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // The thread's memory context, saved for restoring.
 struct SavedContext {
@@ -180,9 +175,7 @@ NiParticlesData* NiParticlesData_CreateObject()
 {
     SavedContext saved = {etMemContextS};
     etMemContextS = 0x3b;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
     if (memory) {
         NiParticlesData* object = static_cast<NiParticlesData*>(memory)->NiParticlesData_ctor();
         etMemContextS = saved.context;
@@ -347,12 +340,8 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
 // @f4 0x141bd30b0  gamebryo/corelibs/nimain/NiParticlesData.cpp:91
 namespace ns_NiParticlesData_dtor {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* NiParticlesData_vftable;
 extern "C" void* NiRefObject_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 class NiQuaternion;
@@ -382,16 +371,10 @@ extern "C" void NiParticlesData_dtor(NiParticlesData* self)
     NiFree_NiMemoryDefines(self->m_pfRotationAngles);
 
     void* p30 = self->m_pkRotations;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p30, false);
+    MemoryManager::Instance().Deallocate(p30, false);
 
     void* p60 = self->m_pkRotationAxes;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p60, false);
+    MemoryManager::Instance().Deallocate(p60, false);
 
     if (self->m_pucTextureIndices != nullptr) {
         NiFree_NiMemoryDefines(self->m_pucTextureIndices);
@@ -550,11 +533,6 @@ void NiParticlesData::ReplaceSizes(void* pfSizes)
 
 // @f4 0x141bd35e0  gamebryo/corelibs/nimain/NiParticlesData.cpp:146
 namespace ns_NiParticlesData_ReplaceRotations {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 class NiQuaternion;
 struct NiParticlesData {
     uint8_t unk00[0x30];
@@ -564,10 +542,7 @@ struct NiParticlesData {
 extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* pkRotations)
 {
     void* old = self->m_pkRotations;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+    MemoryManager::Instance().Deallocate(old, false);
     self->m_pkRotations = pkRotations;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
@@ -601,18 +576,10 @@ struct NiParticlesData
     void ReplaceRotationAxes(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void NiParticlesData::ReplaceRotationAxes(unsigned __int64 pkRotationAxes)
 {
 	unsigned __int64 u602 = m_pkRotationAxes;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u602, false);
+	MemoryManager::Instance().Deallocate((void*)u602, false);
 	m_pkRotationAxes = pkRotationAxes;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
@@ -787,10 +754,7 @@ void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
 {
     NiParticlesData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

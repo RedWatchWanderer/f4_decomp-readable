@@ -2299,12 +2299,6 @@ bool BSTScatterTableKernel_GetAt_RefrInteraction(BSTScatterTableKernel* table, B
 
 // @f4 0x140f1e3b0
 namespace ns_RefrInteraction_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2323,10 +2317,7 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 {
     object->RefrInteraction::~RefrInteraction();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2334,12 +2325,6 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 
 // @f4 0x140f1e400
 namespace ns_SyncQueueObj_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2352,10 +2337,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 {
     object->SyncQueueObj::~SyncQueueObj();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

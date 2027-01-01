@@ -1826,12 +1826,6 @@ void BSTGlobalEvent_EventSource_EndLoadGameEvent_dtor(RegisteredObject* self)
 
 // @f4 0x140a0bf90
 namespace ns_BSTEventSink_EndLoadGameEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct EndLoadGameEvent;
 
 // src: RTTI (BSTEventSink<EndLoadGameEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1849,9 +1843,7 @@ void* BSTEventSink<EndLoadGameEvent>::BSTEventSink_EndLoadGameEvent_scalar_delet
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1860,18 +1852,11 @@ void* BSTEventSink<EndLoadGameEvent>::BSTEventSink_EndLoadGameEvent_scalar_delet
 // @f4 0x140a0bfe0
 namespace ns_BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_PlayerActiveEffectChanged_Event_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1886,18 +1871,11 @@ void* BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor(void** s
 // @f4 0x140a0c030
 namespace ns_BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent(void** self, uint32_t flags) {
@@ -1911,22 +1889,14 @@ void* BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent(void** self
 
 // @f4 0x140a0c080
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_PlayerActiveEffectIconsEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1937,10 +1907,6 @@ namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_EndLoadGameEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfEndLoadGameEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
@@ -1948,10 +1914,7 @@ void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1959,22 +1922,14 @@ void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a0c150
 namespace ns_HUDActiveEffectsModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDActiveEffectsModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDActiveEffectsModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDActiveEffectsModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1996,11 +1951,6 @@ struct PlayerActiveEffectData {
     ActiveEffect* spEffect;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: PlayerActiveEffectData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
@@ -2011,10 +1961,7 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
         delete object;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
     return holder;
 }

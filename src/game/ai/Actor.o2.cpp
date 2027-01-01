@@ -2661,11 +2661,6 @@ DetectionLevels Actor::GetKnowledgeResult(Actor* apTarget, int aePriority) {
 
 // @f4 0x140daa730  game/ai/Actor.cpp:29262
 namespace ns_Actor_ForceDetect {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-
 class DetectionLevels {
 public:
   short sVisualLevel;
@@ -2686,9 +2681,7 @@ struct AITimeStamp {
 class DetectionState {
 public:
   static void *operator new(size_t aSize) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+    return MemoryManager::Instance().Allocate(aSize, 0, false);
   }
   DetectionState() throw();
   void SetDetectionData(DetectionLevels aDetectionLevel,
@@ -5593,24 +5586,6 @@ void Actor::MakeMovementParametersWalk(
 
 // @f4 0x140daf5f0  game/ai/Actor.cpp:21349
 namespace ns_Actor_MakeMovementParametersRun {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned) throw();
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state) throw();
-};
-
 class MemoryContext {
 public:
     explicit MemoryContext(unsigned int context) : previousContext(etMemContextS)
@@ -5712,7 +5687,7 @@ void Actor::MakeMovementParametersRun(BSTSmartPointer<IMovementParameters, BSTSm
 {
     const MemoryContext memoryContext(74);
     MovementParameters* movement = static_cast<MovementParameters*>(
-        MemoryManager::GetSingleton().Allocate(sizeof(MovementParameters), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(MovementParameters), 0, false));
     if (movement) {
         const TESRace* movementRace = pRace;
         const __m128 one = _mm_set_ss(1.0f);
@@ -13511,10 +13486,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void Actor_DeletePerks(Actor* self) {
@@ -16128,9 +16100,6 @@ public:
 	virtual ~ActorMover();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 ActorMover_ctor(unsigned __int64, Actor*);
 
 void Actor_CreateActorMover(Actor* apThis)
@@ -16140,11 +16109,7 @@ void Actor_CreateActorMover(Actor* apThis)
 	{
 	delete p3082;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x10, 0, false);
 	if (r2)
 	{
 	unsigned __int64 r3 = ActorMover_ctor(r2, apThis);
@@ -16886,8 +16851,6 @@ float Actor_DoGetPathingRadius(const Actor* self)
 
 // @f4 0x140dc3590  game/ai/Actor.cpp:7338
 namespace ns_Actor_DoMakeDefaultMovementParameters {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MovementParameters_vftable[];
 extern float DefaultMovementParametersS_MaxRotationSpeedMult_x;
 extern float DefaultMovementParametersS_MaxRotationSpeedMult_y;
@@ -16896,9 +16859,6 @@ extern float DefaultMovementParametersS_fMaxSpeed;
 extern float DefaultMovementParametersS_fAcceleration;
 extern float DefaultMovementParametersS_fDeceleration;
 extern float DefaultMovementParametersS_fAngleAcceleration;
-
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
 
 struct IMovementParameters
 {
@@ -16936,11 +16896,7 @@ bool Actor::DoMakeDefaultMovementParameters(BSTSmartPointer_IMovementParameters&
     float f6 = DefaultMovementParametersS_MaxRotationSpeedMult_x;
     float f7 = DefaultMovementParametersS_MaxRotationSpeedMult_y;
     float f8 = DefaultMovementParametersS_MaxRotationSpeedMult_z;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    void* mem = MemoryManager::Instance().Allocate(0x30, 0, false);
     MovementParameters* p = (MovementParameters*)mem;
     if (p != 0)
     {
@@ -19722,25 +19678,12 @@ namespace ns_AddLevItemToActor {
 // bool `anonymous namespace'::AddLevItemToActor(TESLevItem* apItem, Actor& arActor): rolls the leveled item list at
 // the actor's level and adds every resulting bound object to the actor's inventory, with its extra data.
 
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* manager, int32_t* state);                                    // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);    // MemoryManager::Allocate
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);                        // MemoryManager::Deallocate
-
 inline void* MemoryManagerAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 inline void MemoryManagerFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class ExtraDataList {

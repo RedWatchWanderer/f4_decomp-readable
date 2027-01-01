@@ -1495,22 +1495,14 @@ void VATSCamera_ModifierBasePtrArray::BSTArray_VATSCamera_ModifierBase_BSTArrayH
 
 // @f4 0x1408406c0
 namespace ns_VATSCamera_ActorLookCameraState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void VATSCamera_ActorLookCameraState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* VATSCamera_ActorLookCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     VATSCamera_ActorLookCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1528,11 +1520,7 @@ struct BaseState
     int Mods_iSize; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char VATSCamera_BaseState_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1549,11 +1537,7 @@ void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
     BSTArrayHeapAllocator_dtor(&apArg1->Mods_pBuffer);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1561,13 +1545,7 @@ void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
 
 // @f4 0x1408407b0
 namespace ns_VATSCamera_LookAtCameraState_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void VATSCamera_LookAtCameraState_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* VATSCamera_LookAtCameraState_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1575,9 +1553,7 @@ void* VATSCamera_LookAtCameraState_scalar_deleting_dtor(void* object, uint32_t f
     VATSCamera_LookAtCameraState_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1588,9 +1564,6 @@ namespace ns_VATSCamera_StationaryCameraState_scalar_deleting_dtor {
 extern "C" {
     void BSTArrayBase_dtor(void* base);
     void BSTArrayHeapAllocator_dtor(void* allocator);
-    void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-    extern uint64_t MemoryManager_Instance_cbuffer;
-    extern int MemoryManager_Instance_uiinitFence;
     extern void* VATSCamera_BaseState_vftable[];
 }
 
@@ -1620,10 +1593,7 @@ StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(Sta
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

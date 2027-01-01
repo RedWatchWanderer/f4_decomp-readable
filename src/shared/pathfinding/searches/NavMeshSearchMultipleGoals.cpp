@@ -4,6 +4,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include <stdint.h>
+#include "MemoryManager.h"
 
 // @f4 0x14078cd80  shared/pathfinding/searches/NavMeshSearchMultipleGoals.cpp:21
 // Stand-in for the search base class; its constructor is BSNavmeshSearch_ctor.
@@ -85,13 +86,9 @@ bool NavMeshSearchMultipleGoals_IsGoalNode(Self* self, Key* apNode)
 // @f4 0x14078d320
 extern "C" {
 extern const void* const NavMeshSearchMultipleGoals_vftable[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void __fastcall BSScrapArrayAllocator_Deallocate(void* alloc);
 void __fastcall BSTArrayBase_dtor(void* base);
 void __fastcall BSNavmeshSearch_dtor(void* self);
-void __fastcall MemoryManager_UpdateInitState(void* mm, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mm, void* ptr, bool aligned);
 }
 
 struct ScrapArr {
@@ -125,10 +122,7 @@ void* LocalNavMeshSearchMultipleGoals::ScalarDtor(uint32_t flags) {
     GoalNodeKeys.~ScrapArr();
     BSNavmeshSearch_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

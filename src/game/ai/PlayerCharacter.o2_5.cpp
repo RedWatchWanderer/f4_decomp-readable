@@ -155,11 +155,6 @@ class TESCameraState;
 // @f4 0x140ebf760  game/ai/PlayerCharacter.cpp:5511
 namespace ns_PlayerCharacter_ConstructAnimationGraph {
 class PlayerCharacter;
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: modding community (NiRefObject: the reference count at +8; slot 0 the scalar deleting destructor)
 class BShkbAnimationGraph {
@@ -197,10 +192,7 @@ BShkbAnimationGraph* BShkbAnimationGraph_ctor(void* memory, PlayerCharacterCreat
 // is set.
 bool PlayerCharacter_ConstructAnimationGraph(PlayerCharacter* base, BSTSmartPointer_BShkbAnimationGraph* aspAnimGraph)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x3d0, 0x10, true);
+    void* memory = MemoryManager::Instance().Allocate(0x3d0, 0x10, true);
     BShkbAnimationGraph* object = memory ? BShkbAnimationGraph_ctor(memory, reinterpret_cast<PlayerCharacterCreateView*>(reinterpret_cast<char*>(base) - 0x48), 0) : 0;
     *aspAnimGraph = object;
     return aspAnimGraph->pPtr != 0;
@@ -4455,23 +4447,12 @@ struct VatsEffectControl {
     static void Disable(bool clear);
 };
 
-struct MemoryManager {
-public:
-    void Deallocate(void* memory, bool align);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-    friend void PerkUtilities::ClearHighlightedObjects();
-};
-
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiSize;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiFree;
 extern "C" uint32_t PerkUtilities_HighlightedObjectMap_uiLastFree;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" float ImageSpaceEffectVatsTarget_fBurstAmount;
 extern "C" float ImageSpaceEffectVatsTarget_fBrightness;
 extern "C" HighlightEntry* PerkUtilities_HighlightedObjectMap_pTable;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 extern "C" void BSTScatterTableKernel_NoOpFunctor_PlayerCharacter(const uint32_t* key, VatsEffectTarget* const* value);
 
 namespace PerkUtilities {
@@ -4499,9 +4480,7 @@ void ClearHighlightedObjects()
                         // Release the target and free it when the last reference goes away.
                         if (target != 0 && _InterlockedDecrement(&target->refCount) == 0) {
                             target->~VatsEffectTarget();
-                            if (MemoryManager_Instance_uiinitFence != 2)
-                                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                            MemoryManager_Instance_cbuffer.Deallocate(target, false);
+                            MemoryManager::Instance().Deallocate(target, false);
                         }
                     }
                     ++entry;
@@ -6196,8 +6175,6 @@ namespace ns_PlayerCharacter_lambda_ea09930a_operator_call {
 
 class PlayerCharacter;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern const char* sMiscUnknownEffect_uValue_str;
 extern const char* sChemsWornOff_uValue_str;
 extern PlayerCharacter* pPlayer;
@@ -6227,10 +6204,7 @@ struct StringBufferReleaser : public MemoryManager
     {
         if (apData)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-            MemoryManager_Instance_cbuffer.Deallocate(apData, false);
+            MemoryManager::Instance().Deallocate(apData, false);
         }
     }
 };
@@ -7804,10 +7778,6 @@ void* CombatUtilities_CheckDistance_TESObjectREFR_NiPoint3A(CombatUtilities_Chec
 
 // @f4 0x140eca730  bscore/BSTArray.h:614
 namespace ns_BSTArray_ConditionalRemove_MagicItem {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-
 class BSString {
 public:
   char *data;
@@ -7894,9 +7864,7 @@ void BSTArray<MagicItem *, BSTSmallArrayHeapAllocator<32>>::ConditionalRemove<
         char *text = message.data;
         SendHUDMessage_ShowHUDMessage(text ? text : "", 0, true, true);
         if (text) {
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Instance_cbuffer.Deallocate(text, false);
+          MemoryManager::Instance().Deallocate(text, false);
           message.data = 0;
         }
       }
@@ -12006,26 +11974,7 @@ template void BSTDefaultScatterTable<BSPointerHandle<TESObjectREFR, BSUntypedPoi
 
 // @f4 0x140ecff90  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_093ec977 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

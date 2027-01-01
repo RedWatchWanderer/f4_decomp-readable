@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include "shared/Scratch.h"
 #include "enums/BSVisit.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428a24b0  bsshader/BSCombinedNode.cpp:25
 namespace ns_BSCombinedNode_ctor {
@@ -717,20 +718,13 @@ uint32_t Traverse(NiAVObject* apAVObject, Functor& visitor) {
 // @f4 0x1428a2890
 extern const void* const BSCombinedNode_vftable[];
 void NiNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSCombinedNode; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSCombinedNode(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSCombinedNode_vftable;
     NiNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

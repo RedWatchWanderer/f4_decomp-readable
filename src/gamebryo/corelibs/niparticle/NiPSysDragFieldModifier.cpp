@@ -9,6 +9,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c6e0a0  gamebryo/corelibs/niparticle/NiPSysDragFieldModifier.cpp:219
 namespace ns_NiPSysDragFieldModifier_CreateClone {
@@ -18,14 +19,10 @@ namespace ns_NiPSysDragFieldModifier_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysFieldModifier_ctor(void* self);
 void NiPSysFieldModifier_CopyMembers(void* self, void* clone, void* cloning);
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const NiPoint3 NiPoint3_ZERO;  // default direction
 extern void* NiPSysDragFieldModifier_vftable;  // NiPSysDragFieldModifier vtable
 
@@ -48,9 +45,7 @@ struct NiPSysDragFieldModifier
 NiObject* NiPSysDragFieldModifier_CreateClone(NiPSysDragFieldModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysDragFieldModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysDragFieldModifier), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysDragFieldModifier), 0, false);
 	NiPSysDragFieldModifier* clone;
 	if (memory) {
 		NiPSysFieldModifier_ctor(memory);
@@ -215,16 +210,12 @@ struct NiPSysDragFieldModifier
     float m_kDirection_z;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 extern const char NiPSysDragFieldModifier_vftable;
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern __declspec(thread) unsigned int etMemContextS;
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 void NiPSysFieldModifier_ctor(NiPSysDragFieldModifier* object);
 
 NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
@@ -232,9 +223,7 @@ NiPSysDragFieldModifier* NiPSysDragFieldModifier_CreateObject()
     SavedState saved;
     saved.value = etMemContextS;
     etMemContextS = 0x3e;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+    NiPSysDragFieldModifier* pkObject = (NiPSysDragFieldModifier*)MemoryManager::Instance().Allocate(0x60, 0, false);
     if (pkObject)
     {
         NiPSysFieldModifier_ctor(pkObject);
@@ -469,10 +458,6 @@ void CreateNS_NiPSysDragFieldModifier_Create(void)
 }
 
 // @f4 0x141c6eee0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -480,11 +465,7 @@ void* NiPSysDragFieldModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

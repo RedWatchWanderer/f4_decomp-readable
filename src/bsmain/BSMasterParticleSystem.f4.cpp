@@ -13,30 +13,11 @@
 #include "types/NiTimeController.h"
 #include "types/NiExtraDataContainer.h"
 #include "types/NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cf9fe0  bsmain/BSMasterParticleSystem.cpp:451
 namespace ns_BSMasterParticleSystem_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -62,7 +43,7 @@ public:
 NiObject* BSMasterParticleSystem::CreateObject()
 {
     MemoryContextScope context(59);
-    void* memory = GetMemoryManager().Allocate(0x180, 0x10, true);  // sizeof(BSMasterParticleSystem)
+    void* memory = MemoryManager::Instance().Allocate(0x180, 0x10, true);  // sizeof(BSMasterParticleSystem)
     if (memory) {
         return static_cast<BSMasterParticleSystem*>(memory)->BSMasterParticleSystem_ctor();
     }

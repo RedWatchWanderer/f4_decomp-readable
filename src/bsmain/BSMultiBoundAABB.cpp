@@ -188,18 +188,11 @@ void BSMultiBoundAABB_SaveBinary(BSMultiBoundAABB* apThis, unsigned __int64 arSt
 
 // @f4 0x141cabbb0  bsmain/BSMultiBoundAABB.cpp:147
 namespace ns_BSMultiBoundAABB_CreateObject {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 struct NiObject
 {
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
     char data[0x40];
 };
@@ -595,11 +588,7 @@ void BSMultiBoundAABB_ctor(unsigned __int64);
 
 void CreateNS_BSMultiBoundAABB_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x40, 0x10, true);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x40, 0x10, true);
 	if (r1)
 	{
 	BSMultiBoundAABB_ctor(r1);

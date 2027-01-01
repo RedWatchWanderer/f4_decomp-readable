@@ -931,11 +931,6 @@ template BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_dtor::s
 
 // @f4 0x14211c720
 namespace ns_DebugText_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DebugText;
 
 void DebugText_dtor(DebugText* object);  // DebugText's destructor
@@ -946,10 +941,7 @@ void* ScalarDeletingDestructor(DebugText* object, unsigned int flags)
 {
     DebugText_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -957,10 +949,6 @@ void* ScalarDeletingDestructor(DebugText* object, unsigned int flags)
 
 // @f4 0x14211c780
 namespace ns_DebugTextData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void DebugTextData_dtor(void*, int);
 
 void* DebugTextData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -968,11 +956,7 @@ void* DebugTextData_scalar_deleting_dtor(void* apArg1, int apArg2)
     DebugTextData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -980,11 +964,6 @@ void* DebugTextData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14211c7e0
 namespace ns_IDebugText_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIDebugText@@)
 class IDebugText {
 public:
@@ -997,10 +976,7 @@ void* ScalarDeletingDestructor(IDebugText* object, unsigned int flags)
 {
     object->IDebugText::~IDebugText();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1019,29 +995,19 @@ namespace ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear { struct 
 template void BSTArray<ns_BSTArray_DebugText_sPrintData_BSTArrayHeapAllocator_Clear::sPrintData*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14211c900  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void DFALL_NiTListItem_DebugTextData_Deallocate(void*, void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // @f4 0x14211c940  gamebryo/corelibs/nimain/nitpointerlistbase.inl:50
 namespace ns_NiTPointerListBase_DeleteItem_DebugTextData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
     uint64_t m_pkNext;
@@ -1052,10 +1018,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTPointerListBase_DeleteItem_DFALL(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_element = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    MemoryManager::Instance().Deallocate(pkItem, false);
 }
 }   // namespace ns_NiTPointerListBase_DeleteItem_DebugTextData
 
@@ -1117,10 +1080,6 @@ DebugTextData* DebugTextList::Remove(DebugTextData* const& element)
 
 // @f4 0x14211ca50  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_RemoveAll_DebugTextData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 struct NiTListItem_DebugTextData_ptr {
     NiTListItem_DebugTextData_ptr* m_pkNext;
     uint8_t unk08[8];
@@ -1141,9 +1100,7 @@ void NiTPointerListBase_RemoveAll_DebugTextData(NiTPointerListBase* list)
         NiTListItem_DebugTextData_ptr* pkDel = pkCurr;
         pkCurr = pkCurr->m_pkNext;
         pkDel->m_element = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pkDel, false);
+        MemoryManager::Instance().Deallocate(pkDel, false);
     }
     list->m_kAllocator = 0;
     list->m_pkHead = 0;
@@ -1153,11 +1110,6 @@ void NiTPointerListBase_RemoveAll_DebugTextData(NiTPointerListBase* list)
 
 // @f4 0x14211cad0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:100
 namespace ns_NiTPointerListBase_RemoveHead_DFALL {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTListItem_DebugTextData_ptr {
     NiTListItem_DebugTextData_ptr* m_pkNext;
     NiTListItem_DebugTextData_ptr* m_pkPrev;
@@ -1182,10 +1134,7 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
     }
     DebugTextData* element = reinterpret_cast<DebugTextData*>(pkNode->m_element);
     pkNode->m_element = 0;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
+    MemoryManager::Instance().Deallocate(pkNode, false);
     --self->m_kAllocator;
     return element;
 }
@@ -1193,11 +1142,6 @@ extern "C" void* NiTPointerListBase_RemoveHead_DFALL(NiTPointerListBase* self)
 
 // @f4 0x14211cb50  gamebryo/corelibs/nimain/nitpointerlistbase.inl:148
 namespace ns_NiTPointerListBase_RemovePos_DFALL {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 struct NiTListItem_DebugTextData_ptr
 {
     NiTListItem_DebugTextData_ptr* m_pkNext;       // 0x00
@@ -1219,9 +1163,7 @@ void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* list, NiTListItem_
 
 static void FreeNode(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 void* NiTPointerListBase::NiTPointerListBase_RemovePos_DFALL(NiTListItem_DebugTextData_ptr** kPos)
@@ -1254,11 +1196,6 @@ void* NiTPointerListBase::NiTPointerListBase_RemovePos_DFALL(NiTListItem_DebugTe
 
 // @f4 0x14211cc10  gamebryo/corelibs/nimain/nitpointerlistbase.inl:124
 namespace ns_NiTPointerListBase_RemoveTail_DFALL {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTListItem_DebugTextData_ptr {
     NiTListItem_DebugTextData_ptr* m_pkNext;
     NiTListItem_DebugTextData_ptr* m_pkPrev;
@@ -1283,10 +1220,7 @@ extern "C" void* NiTPointerListBase_RemoveTail_DFALL(NiTPointerListBase* self)
     }
     void* element = pkNode->m_element;
     pkNode->m_element = nullptr;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNode, false);
+    MemoryManager::Instance().Deallocate(pkNode, false);
     --self->m_kAllocator;
     return element;
 }

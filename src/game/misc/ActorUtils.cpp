@@ -4154,18 +4154,8 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
 
 // @f4 0x140ca9cc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint32_t flags) {
@@ -4183,7 +4173,6 @@ template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectAr
 // @f4 0x140ca9f00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)

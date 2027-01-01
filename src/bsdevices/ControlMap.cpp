@@ -22,6 +22,7 @@
 #include "enums/UserEvents.h"
 #include "types/NiFile.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x141b27830  bsdevices/ControlMap.cpp:51
 namespace ns_ControlMap_ctor {
@@ -1991,10 +1992,6 @@ ControlMap_UserEventMapping* ControlMap_UserEventMapping_operator_assign(Control
 
 // @f4 0x141b2b300
 namespace ns_ControlMap_InputContext_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ControlMap_InputContext_dtor(void*, int);
 
 void* ControlMap_InputContext_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2002,11 +1999,7 @@ void* ControlMap_InputContext_scalar_deleting_dtor(void* apArg1, int apArg2)
     ControlMap_InputContext_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2023,10 +2016,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* ControlMap_LinkedMapping_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -2041,12 +2031,6 @@ void* ControlMap_LinkedMapping_scalar_deleting_dtor(uint8_t* self, uint32_t flag
 // @f4 0x141b2b3d0
 namespace ns_ControlMap_UserEventMapping_scalar_deleting_dtor {
 struct HeapManager;
-
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* memory, bool aligned);
 
 struct BSFixedString
 {
@@ -2069,9 +2053,7 @@ UserEventMapping* UserEventMapping::ControlMap_UserEventMapping_scalar_deleting_
     EventID.BSFixedString_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

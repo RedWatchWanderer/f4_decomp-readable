@@ -186,20 +186,13 @@ CombatInventoryItem* CombatInventoryItem::NiTriBasedGeom_ctor()
 namespace ns_NiTriBasedGeom_scalar_deleting_dtor {
 extern const void* const NiTriBasedGeom_vftable[];
 void NiGeometry_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTriBasedGeom; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteNiTriBasedGeom(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = NiTriBasedGeom_vftable;
     NiGeometry_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

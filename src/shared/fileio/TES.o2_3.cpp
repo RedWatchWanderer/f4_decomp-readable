@@ -642,11 +642,6 @@ void TESObjectCELLPtrArrayScrap::BSScrapArray_TESObjectCELL_dtor()
 
 // @f4 0x140106170  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_dtor {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* memoryManager, int32_t* state);
-
 // A reference-counted object whose second virtual slot releases it.  src: PDB 1.10.155 (name)
 struct ImageSpaceModifierInstance {
     virtual void slot0();
@@ -669,9 +664,7 @@ struct BSSimpleList_NiPointer_ImageSpaceModifierInstance {
 // Frees one node block through the memory manager.  src: reasoned name
 static __forceinline void FreeNode(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the node list and releases the reference-counted object.  src: reasoned name
@@ -1170,27 +1163,6 @@ namespace ns_TES_ParticleObjectCache_dtor {
 
 
 // src: PC_PDB_2019 0x141b0f2e0, 0x141b0f450
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton();
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// src: reasoned name for access to the lazily initialized memory manager
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 
 // src: PC_PDB_2019 0x140106830
 class TES {
@@ -1222,24 +1194,16 @@ TES::ParticleObjectCache::~ParticleObjectCache() throw()
         while (--remaining >= 0) {
             (--end)->~NiPointer();
         }
-        MemoryManager::GetSingleton()->Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 }
 }   // namespace ns_TES_ParticleObjectCache_dtor
 
 // @f4 0x140106940  shared/havok/LoadedAreaBound.h:55
 namespace ns_LoadedAreaBound_operator_new {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* LoadedAreaBound_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_LoadedAreaBound_operator_new
 
@@ -1505,11 +1469,6 @@ public:
 	volatile long iRefCount;  // 30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
 IOTask* TESModelDB_TESQueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
@@ -1529,9 +1488,7 @@ struct LazyObjectOwner106db0
 NiPointer<IOTask>& LazyObjectOwner106db0::BSAutoQueuedResourceCollection_operator_arrow_TESModelDB()
 {
 	if (!m_object.m_object) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+		void* memory = MemoryManager::Instance().Allocate(0xd0, 0, false);
 		IOTask* object = memory ? TESModelDB_TESQueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {

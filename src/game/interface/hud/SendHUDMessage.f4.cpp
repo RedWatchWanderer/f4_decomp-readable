@@ -8,6 +8,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ae1e90  game/interface/hud/SendHUDMessage.cpp:460
 namespace ns_SendHUDMessage_ShowHUDMessage {
@@ -289,25 +290,6 @@ struct TlsScopeGuard {
     ~TlsScopeGuard() { etMemContextS = saved; }
 };
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitState);
-public:
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-    static MemoryManager* GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 namespace InterfaceStrings {
     const BSFixedString& QHUDMenu();
 }
@@ -352,7 +334,7 @@ void GenerateHUDMessage(
 {
     TlsScopeGuard guard(0x42);
     if (BSTSingletonSDMBase_pinstanceS_UIMessageQueue) {
-        void* pMem = MemoryManager::GetSingleton()->Allocate(sizeof(HUDData), 0, false);
+        void* pMem = MemoryManager::Instance().Allocate(sizeof(HUDData), 0, false);
         HUDData* pRaw = pMem ? new (pMem) HUDData() : 0;
         std::unique_ptr<HUDData> phudData(pRaw);
         pRaw->MessageType = arType;

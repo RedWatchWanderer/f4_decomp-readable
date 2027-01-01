@@ -17,6 +17,7 @@
 #include "enums/Json.h"
 #include "enums/BGSJSONUtil_DataType.h"
 #include "layout/BSTBTreePolicy_Value_Value.h"
+#include "MemoryManager.h"
 
 // @f4 0x14296ecf0  bsdiag/JSONMetaData.cpp:128
 namespace ns_BGSJSONUtil_CreateRangedType_JSONMetaData {
@@ -1919,12 +1920,6 @@ void BSTBTreePolicy_dtor_Json(BSTBTreePolicy* self)
 // BSTScrapSet_Entry_scalar_deleting_dtor_Json: deleting destructor of a pooled object with nothing to tear down: returns
 // the block to the small-block pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 struct TrivialPooled
 {
     TrivialPooled* BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags);
@@ -1933,10 +1928,7 @@ struct TrivialPooled
 TrivialPooled* TrivialPooled::BSTScrapSet_Entry_scalar_deleting_dtor_Json(unsigned int a_flags)
 {
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

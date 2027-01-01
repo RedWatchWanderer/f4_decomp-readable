@@ -12,6 +12,7 @@
 #include "shared/FixedString.h"
 #include "types/NiRTTI.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140646eb0  shared/sky/Moon.cpp:453
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
@@ -261,12 +262,8 @@ struct NiBillboardNode
     int m_uiRefCount;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char Moon_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void SkyObject_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void Moon_dtor(Moon* apThis)
 {
@@ -329,11 +326,7 @@ void Moon_dtor(Moon* apThis)
         void* value = *(void**)entry;
         if (value != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
             *(void**)entry = 0;
         }
         count--;
@@ -679,13 +672,8 @@ NiPointer_NiBillboardNode* NiPointer_NiBillboardNode_operator_assign(NiPointer_N
 }   // namespace ns_NiPointer_NiBillboardNode_operator_assign
 
 // @f4 0x140648920
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void Moon_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -693,19 +681,13 @@ void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
     Moon_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140648980
 namespace ns_NiBillboardNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiNode_dtor(void*, int);
 
 void* NiBillboardNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -713,11 +695,7 @@ void* NiBillboardNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

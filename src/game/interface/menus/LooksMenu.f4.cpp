@@ -523,15 +523,8 @@ LooksMenu::LooksMenu(const UIMessage&)
 namespace ns_LooksMenu_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 static inline void MemoryFree(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
+    MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 class SWFToCodeFunctionHandler {

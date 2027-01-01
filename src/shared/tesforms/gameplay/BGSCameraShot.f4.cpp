@@ -264,10 +264,6 @@ struct NiAVObjectRef {
     }
   }
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 int FormatTextBuffer(char *, size_t, const char *, ...);
 struct ShotState {
   NiPoint3 position, velocity;
@@ -316,10 +312,8 @@ void BGSCameraShot::SetCameraLocation(NiAVObject *apLocation) {
                      apLocation->name.QString()
                          ? apLocation->name.QString()
                          : "NO NAME");
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiAVObject *node = static_cast<NiAVObject *>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
+        MemoryManager::Instance().Allocate(0x140, 16, true));
     BGSCameraShot_rContext->follow = node ? node->NiNode_ctor(0) : 0;
     NiAVObject *namedNode = BGSCameraShot_rContext->follow.node;
     namedNode->NiObjectNET_SetName_2(BSFixedString(nodeName));
@@ -403,11 +397,6 @@ public:
   operator T *() const { return m_pObject; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-
 class TESObjectREFR {
 public:
   virtual void v00(); virtual void GetFormComponentType(); virtual void InitializeDataComponent(); virtual void ClearDataComponent();
@@ -440,10 +429,8 @@ public:
 
 // src: PC_PDB_2019 0x1404a3e50
 void BGSCameraShot::SetCameraTargetRef(TESObjectREFR *apRef) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   NiNode *pNode =
-      static_cast<NiNode *>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
+      static_cast<NiNode *>(MemoryManager::Instance().Allocate(0x140, 16, true));
   NiPointer<NiNode> spNode(pNode ? pNode->NiNode_ctor(0) : 0);
   NiBound nodeBound;
   NiPoint3 refPos;

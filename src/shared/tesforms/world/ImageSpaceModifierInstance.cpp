@@ -957,17 +957,11 @@ void ImageSpaceModifierInstanceDOF::PrintInfo(char* apBuffer)
 
 // @f4 0x1403975b0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:496
 namespace ns_ImageSpaceModifierInstanceDOF_Trigger {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 
 struct HeapAllocated {
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct NiObject;
@@ -1508,13 +1502,7 @@ extern "C" int ImageSpaceModifierFinder_operator_call(Cls* self, void* apModifie
 
 // @f4 0x140398330
 namespace ns_ImageSpaceModifierInstance_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ImageSpaceModifierInstance_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ImageSpaceModifierInstance_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1522,9 +1510,7 @@ void* ImageSpaceModifierInstance_scalar_deleting_dtor(void* object, uint32_t fla
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1532,13 +1518,7 @@ void* ImageSpaceModifierInstance_scalar_deleting_dtor(void* object, uint32_t fla
 
 // @f4 0x140398390
 namespace ns_ImageSpaceModifierInstanceDOF_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ImageSpaceModifierInstance_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ImageSpaceModifierInstanceDOF_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1546,9 +1526,7 @@ void* ImageSpaceModifierInstanceDOF_scalar_deleting_dtor(void* object, uint32_t 
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1559,12 +1537,6 @@ namespace ns_ImageSpaceModifierInstanceForm_scalar_deleting_dtor {
 // ImageSpaceModifierInstanceForm_scalar_deleting_dtor: ImageSpaceModifierInstanceForm, virtual function slot 0 (the deleting
 // destructor). Runs the destructor body, then returns the object to its pool when bit 0 of
 // a_flags asks for it, setting the pool up first if that has not happened yet.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class ImageSpaceModifierInstanceForm
 {
@@ -1578,10 +1550,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::ImageSpaceModifi
 {
     ImageSpaceModifierInstanceForm_dtor();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1589,13 +1558,7 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::ImageSpaceModifi
 
 // @f4 0x140398450
 namespace ns_ImageSpaceModifierInstanceRB_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ImageSpaceModifierInstance_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ImageSpaceModifierInstanceRB_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1603,9 +1566,7 @@ void* ImageSpaceModifierInstanceRB_scalar_deleting_dtor(void* object, uint32_t f
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1626,21 +1587,13 @@ void* ImageSpaceModifierInstanceTemp_scalar_deleting_dtor(void* object, uint32_t
     ImageSpaceModifierInstance_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
 
 // @f4 0x140398510  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct ImageSpaceModifierInstance
 {
     void* vtable;
@@ -1696,9 +1649,7 @@ void BSSimpleList_NiPointer_ImageSpaceModifierInstance_AddTail(BSSimpleList_NiPo
             }
             else
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance), 0, false);
+                void* storage = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_NiPointer_ImageSpaceModifierInstance), 0, false);
                 pkCur->m_pkNext = storage ? new (storage) BSSimpleList_NiPointer_ImageSpaceModifierInstance(item) : 0;
             }
         }
@@ -1787,20 +1738,6 @@ namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove {
 // src: PC_PDB_2019 0x1403986c0
 // src: New Vegas twin BSSimpleList<T>::Remove (fnv_decomp staging/blk_00c80000_o2.cpp), CC0
 
-// MemoryManager's singleton storage and its init fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 class ImageSpaceModifierInstance : public NiRefObject
 {
 public:
@@ -1844,7 +1781,7 @@ class BSSimpleList
 public:
 	~BSSimpleList();
 	void Remove(const T& item, void (*apDeallocateFn)(BSSimpleList<T>*, void*), void* apArg);
-	void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	T m_item;
 	BSSimpleList<T>* m_pkNext;

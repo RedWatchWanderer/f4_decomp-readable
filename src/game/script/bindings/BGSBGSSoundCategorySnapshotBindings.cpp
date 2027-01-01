@@ -9,6 +9,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
+#include "MemoryManager.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -146,10 +147,6 @@ NativeFunction* BSScript_NativeFunction1_BGSSoundCategorySnapshot_void_float_cto
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -157,9 +154,7 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -169,10 +164,6 @@ Obj* BSScript_NativeFunction0_scalar_deleting_dtor_BGSSoundCategorySnapshot(Obj*
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategorySnapshot {
 struct Obj { uint8_t unknown0[8]; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSScript_NF_util_NativeFunctionBase_dtor(Obj* self);
 
 // Runs the base destructor and optionally returns the object to the cache.
@@ -180,9 +171,7 @@ Obj* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategorySnapshot(Obj*
 {
     BSScript_NF_util_NativeFunctionBase_dtor(self);
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

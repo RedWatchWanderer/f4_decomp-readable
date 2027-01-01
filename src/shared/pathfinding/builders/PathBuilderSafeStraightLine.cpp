@@ -14,6 +14,7 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/PathingRequestSafeStraightLine.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407a6630  shared/pathfinding/builders/PathBuilderSafeStraightLine.cpp:44
 namespace ns_PathBuilderSafeStraightLine_BuildPathToSafeStraightLine {
@@ -225,13 +226,7 @@ template AutoRegisterPathBuilderFactory<PathingRequestSafeStraightLine, PathBuil
 
 // @f4 0x1407a6c00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStraightLine(PolymorphicObject* object, uint32_t flags)
@@ -240,12 +235,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestSafeStra
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

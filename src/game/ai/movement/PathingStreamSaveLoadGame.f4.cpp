@@ -80,26 +80,11 @@ template unsigned int RequestPairArray::Add<BSPathingRequest*, BSTSmartPointer<B
 namespace ns_BSTArray_Add_BSPathingSolution {
 // src: PC_PDB_2019 0x140f40430
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-// The memory manager singleton, initialised on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 // A computed path.  src: PC_PDB_2019 (BSPathingSolution : BSIntrusiveRefCounted)
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     ~BSPathingSolution();
-    static void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 struct BSTSmartPointerIntrusiveRefCount {};
@@ -834,28 +819,11 @@ bool BSTPathingSmartPointerMap<BSPathingRequest, BSTSmartPointerPathingFactoryMa
 namespace ns_BSTPathingSmartPointerMap_Write_BSPathingSolution {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern char MemoryManager_Instance_cbuffer;        // MemoryManager cbuffer (the singleton's storage)
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager uiInitFence (2 = ready)
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* initFence);
-};
-
 class BSPathingSolution
 {
 public:
     ~BSPathingSolution();
-    void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     volatile long uiRefCount;       // 0x00 (BSIntrusiveRefCounted)
 };

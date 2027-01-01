@@ -19,6 +19,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSFootstepSet.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -483,10 +484,6 @@ BGSFootstep* TESForm_DefaultFormIDResolver_BGSFootstep_operator_call(Context* co
 // @f4 0x1404ab3e0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -508,10 +505,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -521,10 +515,6 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 // @f4 0x1404ab450
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -546,10 +536,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -558,13 +545,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 
 // @f4 0x1404ab4c0
 namespace ns_BGSFootstepSet_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSFootstepSet_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -572,9 +553,7 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSFootstepSet_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -591,14 +570,9 @@ template void BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404ab5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_Create {
-class MemoryManager;
 class BGSFootstepSet;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSFootstepSet* BGSFootstepSet_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -615,12 +589,9 @@ public:
 BGSFootstepSet* ConcreteFormFactory<BGSFootstepSet, static_cast<ENUM_FORM_ID>(115)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x98;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSFootstepSet_ctor(storage);
     }

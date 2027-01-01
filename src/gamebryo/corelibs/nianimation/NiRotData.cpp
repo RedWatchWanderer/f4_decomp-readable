@@ -9,6 +9,7 @@
 #include "shared/NiAnimationKey.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c44600  gamebryo/corelibs/nianimation/NiRotData.cpp:111
 namespace ns_NiRotData_LoadBinary {
@@ -440,8 +441,6 @@ namespace ns_NiRotData_scalar_deleting_dtor {
 extern const void* const NiRotData_vftable[];
 extern const void* const NiRefObject_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern long NiRefObject_ms_uiObjects;
 extern void (*NiAnimationKey_ms_deletes_12[])(void*);
 
@@ -454,8 +453,6 @@ struct NiRotData
     NiRotKey* m_pkKeys;
     int32_t m_eType;
 };
-void MemoryManager_UpdateInitState(void*,int*);
-void MemoryManager_Deallocate(uint64_t* heap, NiRotData* object, int mode);
 
 void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 {
@@ -472,9 +469,7 @@ void* NiRotData_scalar_deleting_dtor(NiRotData* object, uint32_t flags)
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

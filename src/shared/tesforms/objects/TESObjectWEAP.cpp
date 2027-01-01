@@ -407,22 +407,14 @@ namespace ns_TESObjectWEAP_InstanceData_operator_assign {
 // Assignment of a form's instance data: copies the plain fields, then makes
 // the owned sub-objects match the source (copy into, create, or free).
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
-
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 class TESFileArray;
@@ -835,19 +827,12 @@ public:
 	unsigned int iFormFlags;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BGSTypedFormValuePair_Clear(void*);
 
 void InstanceData::Clear()
 {
 	unsigned __int64 u982 = pRangedData;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u982, false);
+	MemoryManager::Instance().Deallocate((void*)u982, false);
 	pRangedData = 0;
 	DeleteKeywordData();
 	V8();
@@ -915,19 +900,12 @@ public:
 	unsigned __int64 pKeywords;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BGSKeywordForm_ctor(unsigned __int64);
 
 void TESObjectWEAP_InstanceData_CreateKeywordData(InstanceData* apThis)
 {
 	apThis->DeleteKeywordData();
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x20, 0, false);
 	if (r2)
 	{
 	unsigned __int64 r3 = BGSKeywordForm_ctor(r2);
@@ -1005,19 +983,12 @@ public:
 	unsigned __int64 pBlockBashData;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BGSBlockBashData_ctor(unsigned __int64);
 
 void TESObjectWEAP_InstanceData_CreateBlockBashData(InstanceData* apThis)
 {
 	apThis->DeleteBlockBashData();
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x18, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
 	if (r2)
 	{
 	unsigned __int64 r3 = BGSBlockBashData_ctor(r2);
@@ -1067,12 +1038,8 @@ void* TESObjectWEAP_InstanceData_GetEnchantmentArray(InstanceData* self) { retur
 
 // @f4 0x140349470  shared/tesforms/objects/TESObjectWEAP.cpp:2788
 namespace ns_TESObjectWEAP_InstanceData_CreateEnchantmentArray {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void BSTArrayHeapAllocator_ctor(void* self);
 extern "C" void BSTArrayBase_ctor(void* self);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct InstanceData {
     uint8_t unk00[0xa0];
@@ -1082,10 +1049,7 @@ struct InstanceData {
 extern "C" void TESObjectWEAP_InstanceData_CreateEnchantmentArray(InstanceData* self)
 {
     reinterpret_cast<TBO_InstanceData*>(self)->DeleteEnchantmentArray();
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, false, false);
+    void* mem = MemoryManager::Instance().Allocate(0x18, false, false);
     if (mem != nullptr) {
         BSTArrayHeapAllocator_ctor(mem);
         BSTArrayBase_ctor(reinterpret_cast<uint8_t*>(mem) + 0x10);
@@ -1148,11 +1112,6 @@ struct TESLevItem;
 struct TESAmmo;
 struct SpellItem;
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);                    // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* buffer, size_t size, unsigned int align, bool zeroed); // MemoryManager::Allocate  // src: PDB 1.10.155
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);                 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: PDB 1.10.155
 void BSTArrayBase_ctor(BSTArrayBase* arrayBase);                          // BSTArrayBase::BSTArrayBase  // src: PDB 1.10.155
 
@@ -1194,11 +1153,7 @@ namespace TESObjectWEAP {
 void TESObjectWEAP::InstanceData::CreateMaterialSwapArray()
 {
     DeleteMaterialSwapArray();
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    BSTArray<BGSMaterialSwap*>* array = (BSTArray<BGSMaterialSwap*>*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    BSTArray<BGSMaterialSwap*>* array = (BSTArray<BGSMaterialSwap*>*)MemoryManager::Instance().Allocate(0x18, 0, false);
     if (array)
     {
         BSTArrayHeapAllocator_ctor(array);
@@ -2172,11 +2127,6 @@ void TESObjectWEAP::InitItemImpl(){if(IsDeleted())return;
 
 // @f4 0x14034c250  shared/tesforms/objects/TESObjectWEAP.cpp:1887
 namespace ns_TESObjectWEAP_CopyHelper {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
-
 // Extra data the object owns at 0x2d0 (0x40 bytes); the class is not identified yet.
 class BGSModelMaterialSwap {
 public:
@@ -2317,10 +2267,7 @@ void TESObjectWEAP::TESObjectWEAP_CopyHelper(TESObjectWEAP* apCopy)
     pEmbeddedWeaponMod = apCopy->pEmbeddedWeaponMod;
     if (IsFlag14Set() || (apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
         if (!p1stPersonModel) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* memory = MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
             p1stPersonModel = memory ? BGSModelMaterialSwap_ctor(memory) : nullptr;
         }
     } else if (!IsFlag14Set() && p1stPersonModel && !(apCopy->p1stPersonModel && apCopy->p1stPersonModel->cModel.QLength() != 0)) {
@@ -2469,12 +2416,7 @@ struct TESObjectWEAP_InstanceData {
     uint8_t base[0x10];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 extern "C" {
-    void MemoryManager_UpdateInitState(void* manager, int* state);
-    void* MemoryManager_Allocate(void* manager, uint64_t size, unsigned int alignment, bool inPlace);
     TESObjectWEAP_InstanceData* TESObjectWEAP_InstanceData_ctor(TESObjectWEAP_InstanceData* instance);
     TESObjectWEAP_InstanceData& TESObjectWEAP_InstanceData_operator_assign(TESObjectWEAP_InstanceData* instance, const TESObjectWEAP_InstanceData* source);
 }
@@ -2483,10 +2425,8 @@ extern "C" {
 TBO_InstanceData* TESObjectWEAP::CreateInstanceData(TBO_InstanceData const* apCopyFrom) const
 {
     TESObjectWEAP_InstanceData* pretdata;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x138, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x138, 0, false);
     if (memory)
         pretdata = TESObjectWEAP_InstanceData_ctor((TESObjectWEAP_InstanceData*)memory);
     else
@@ -2817,9 +2757,6 @@ TESObjectWEAP* TESObjectWEAP::FindEmbeddedWeaponForModAndEquipSlot(BGSMod::Attac
 
 // @f4 0x14034c6e0  shared/tesforms/objects/TESObjectWEAP.cpp:2058
 namespace ns_TESObjectWEAP_SetFireSeconds {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2830,9 +2767,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class BGSProjectile;
 
@@ -2859,9 +2793,7 @@ public:
 
         static void* operator new(size_t size)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+            return MemoryManager::Instance().Allocate(size, 0, false);
         }
         static void operator delete(void* block);
 
@@ -2999,10 +2931,6 @@ void TESObjectWEAP_CollectSoundKeywords(void *owner, void *value, const void *ke
 
 // @f4 0x14034cbc0  shared/tesforms/objects/TESObjectWEAP.cpp:2194
 namespace ns_TESObjectWEAP_Set1stPersonModel {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 int BSFixedString_QLength(void* arg);
 void* BGSModelMaterialSwap_ctor(void* memory);
 
@@ -3030,9 +2958,7 @@ void TESObjectWEAP::Set1stPersonModel(BGSModelMaterialSwap* apModel)
     {
         if (p1stPersonModel == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+            void* memory = MemoryManager::Instance().Allocate(0x40, 0, false);
             p1stPersonModel = memory ? (BGSModelMaterialSwap*)BGSModelMaterialSwap_ctor(memory) : 0;
         }
         p1stPersonModel->CopyComponent(apModel);
@@ -5614,18 +5540,7 @@ namespace ns_WeaponProperties_GetOrCreateZoomData {
 // src: PC_PDB_2019 0x14034eb20
 // WeaponProperties::`anonymous namespace'::GetOrCreateZoomData
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
 class BGSZoomData;
-class MemoryManager
-{
-    friend class BGSZoomData;
-protected:
-    static void UpdateInitState(char* buffer, unsigned* state) throw();
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-};
 
 class TESForm
 {
@@ -5712,9 +5627,7 @@ public:
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, (unsigned*)&MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     uint8_t pad[0x40 - 0x18];
 };
@@ -6362,12 +6275,6 @@ void WeaponProperties_ModBlockBashMaterial(void)
 
 // @f4 0x14034f070  shared/tesforms/objects/tesobjectweapbridge.cxx:351
 namespace ns_WeaponProperties_GetOrCreateAimModel {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct AimModel
 {
     const void* const* vtable;
@@ -6394,11 +6301,7 @@ void TESForm_SetTemporary(AimModel* model);
 inline void* AllocateAimModel()
 {
     const size_t aimModelSize = 0x60;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aimModelSize, 0, false);
+    return MemoryManager::Instance().Allocate(aimModelSize, 0, false);
 }
 
 struct WeaponAimData
@@ -6433,12 +6336,6 @@ AimModel* WeaponAimData::WeaponProperties_GetOrCreateAimModel()
 
 // @f4 0x14034f160  shared/tesforms/objects/tesobjectweapbridge.cxx:367
 namespace ns_WeaponProperties_GetOrCreateRangedData {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* initFlag);
-void* MemoryManager_Allocate(MemoryManager* pool, size_t size, uint32_t alignment, bool aligned);
-
 namespace TESObjectWEAP {
 struct RangedData {
     void* pOverrideProjectile;
@@ -6468,9 +6365,7 @@ TESObjectWEAP::RangedData* GetOrCreateRangedData(TESObjectWEAP::InstanceData& ar
 {
     TESObjectWEAP::RangedData* pret = arData.pRangedData;
     if (!pret) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        pret = static_cast<TESObjectWEAP::RangedData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+        pret = static_cast<TESObjectWEAP::RangedData*>(MemoryManager::Instance().Allocate(0x30, 0, false));
         if (pret) {
             pret->pOverrideProjectile = nullptr;
             pret->fFireSeconds = 0;
@@ -16837,10 +16732,6 @@ template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBas
 // @f4 0x140357260  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*) throw();
-void* MemoryManager_Allocate(void*, int, int, int) throw();
 
 struct ScopedMemoryContext {
     ScopedMemoryContext(uint32_t context) : saved(etMemContextS) { etMemContextS = context; }
@@ -16877,11 +16768,7 @@ void SetRangedData_lambda_37800fb6_unsigned_int(SetRangedDataLambda const& arSet
     if (aSetValue != aDefaultValue && arData.pRangedData == 0)
     {
         ScopedMemoryContext context(0x62);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+        TESObjectWEAP_RangedData* ranged = (TESObjectWEAP_RangedData*)MemoryManager::Instance().Allocate(0x30, 0, false);
         if (ranged)
         {
             ranged->pad00 = 0;
@@ -16909,15 +16796,9 @@ void SetRangedData_lambda_37800fb6_unsigned_int(SetRangedDataLambda const& arSet
 
 // @f4 0x140357580  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_74d39317_unsigned_char {
-struct MemoryManager;
 class BGSProjectile;
 
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // Remembers the thread's allocation context while another one is active.
 struct AllocationContextScope
@@ -16956,11 +16837,7 @@ struct RangedData
 
 inline void* AllocateRangedData(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct TESObjectWEAP_InstanceData
@@ -16995,12 +16872,7 @@ void SetRangedData_lambda_74d39317_unsigned_char(const SetProjectileCount& arSet
 
 // @f4 0x140357790  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_9a19d451_BGSProjectile {
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-void* MemoryManager_Allocate(char* buffer, size_t size, uint32_t alignment, bool aligned);
 
 struct MemoryContextGuard {
     int32_t previous;
@@ -17016,10 +16888,7 @@ struct MemoryContextGuard {
 };
 
 inline void* AllocateGameMemory(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class BGSProjectile;
@@ -17087,9 +16956,6 @@ void SetRangedData_lambda_9a19d451_BGSProjectile(const SetProjectileFunctor& arS
 
 // @f4 0x140357890  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_bd6032ff_WEAPON_RUMBLE_PATTERN {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // The thread's current memory context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -17100,9 +16966,6 @@ struct MemoryContextScope
     ~MemoryContextScope() { etMemContextS = saved; }
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 
 class BGSProjectile;
 
@@ -17129,9 +16992,7 @@ public:
 
         static void* operator new(size_t size)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+            return MemoryManager::Instance().Allocate(size, 0, false);
         }
         static void operator delete(void* block);
 
@@ -18019,26 +17880,6 @@ extern "C" void BGSMod_Property_Bridge_Entry_operator_call_TESObjectWEAP(void* s
 
 // @f4 0x140358ba0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MELEE_ATTACK_SPEED {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, MELEE_ATTACK_SPEED>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED {
     uint32_t Key;
@@ -18054,7 +17895,7 @@ BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* BSTScatterTableEntry_unsig
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -18063,10 +17904,6 @@ BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* BSTScatterTableEntry_unsig
 // @f4 0x140358bf0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteBoundObjectFormFactory_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -18088,10 +17925,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteBoundObjectFormFactory_scalar_de
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18101,10 +17935,6 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteBoundObjectFormFactory_scalar_de
 // @f4 0x140358c60
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -18126,10 +17956,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteFormFactory_TESObjectWEAP_43_sca
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18139,10 +17966,6 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteFormFactory_TESObjectWEAP_43_sca
 // @f4 0x140358cd0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectWEAP_43_12_1_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -18164,10 +17987,7 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteObjectFormFactory_TESObjectWEAP_
 {
     object->ConcreteFormFactory<TESObjectWEAP, 43>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18176,12 +17996,6 @@ ConcreteFormFactory<TESObjectWEAP, 43>* ConcreteObjectFormFactory_TESObjectWEAP_
 
 // @f4 0x140358d40
 namespace ns_NiPointer_Projectile_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned) throw();
-
 class NiRefObject
 {
 public:
@@ -18214,9 +18028,7 @@ struct Holder
 {
     static void operator delete(void* p)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 
     void* NiPointer_Projectile_scalar_deleting_dtor(uint32_t flags);
@@ -18238,10 +18050,6 @@ namespace ns_TESObjectWEAP_Data_scalar_deleting_dtor {
 void TESObjectWEAP_InstanceData_Clear(void* object);
 extern const void* const TESObjectWEAP_InstanceData_vftable[];
 void TBO_InstanceData_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI TESObjectWEAPData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteTESObjectWEAPData(void* object, uint32_t flags) {
@@ -18249,10 +18057,7 @@ void* DeleteTESObjectWEAPData(void* object, uint32_t flags) {
     TESObjectWEAP_InstanceData_Clear(object);
     TBO_InstanceData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18260,20 +18065,11 @@ void* DeleteTESObjectWEAPData(void* object, uint32_t flags) {
 
 // @f4 0x140358e30
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_SubgraphIdentifier {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_SubgraphIdentifier(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -18284,10 +18080,6 @@ namespace ns_TESObjectWEAP_InstanceData_scalar_deleting_dtor {
 void TESObjectWEAP_InstanceData_Clear(void* object);
 extern const void* const TESObjectWEAP_InstanceData_vftable[];
 void TBO_InstanceData_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI TESObjectWEAPInstanceData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteTESObjectWEAPInstanceData(void* object, uint32_t flags) {
@@ -18295,10 +18087,7 @@ void* DeleteTESObjectWEAPInstanceData(void* object, uint32_t flags) {
     TESObjectWEAP_InstanceData_Clear(object);
     TBO_InstanceData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -18306,13 +18095,7 @@ void* DeleteTESObjectWEAPInstanceData(void* object, uint32_t flags) {
 
 // @f4 0x140358ef0
 namespace ns_TESObjectWEAP_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectWEAP_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -18320,9 +18103,7 @@ void* TESObjectWEAP_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectWEAP_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

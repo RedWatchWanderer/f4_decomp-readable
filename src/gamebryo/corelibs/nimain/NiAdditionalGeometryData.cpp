@@ -114,11 +114,7 @@ bool NiAdditionalGeometryData::IsEqual(NiObject* pkObject)
 
 // @f4 0x141bd9280  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:673
 namespace ns_NiAdditionalGeometryData_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
@@ -201,9 +197,7 @@ NiAdditionalGeometryData::~NiAdditionalGeometryData() throw()
     NiAGDDataStream* entries = m_pkDataStreamEntries;
     if (entries)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(entries, false);
+        MemoryManager::Instance().Deallocate(entries, false);
     }
 }
 }   // namespace ns_NiAdditionalGeometryData_dtor
@@ -256,11 +250,7 @@ bool NiAdditionalGeometryData::NiAdditionalGeometryData_SetDataBlock(const void*
 
 // @f4 0x141bd9440  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:736
 namespace ns_NiAdditionalGeometryData_RemoveDataBlock {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void NiFree(void* p) throw();
 
@@ -902,11 +892,6 @@ Object* NiAdditionalGeometryData_ctor(Object* apThis)
 
 // @f4 0x141bda290
 namespace ns_NiAdditionalGeometryData_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 class NiAdditionalGeometryData
 {
 public:
@@ -914,19 +899,13 @@ public:
 };
 
 void NiAdditionalGeometryData_dtor(NiAdditionalGeometryData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 NiAdditionalGeometryData* NiAdditionalGeometryData::NiAdditionalGeometryData_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     NiAdditionalGeometryData_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }

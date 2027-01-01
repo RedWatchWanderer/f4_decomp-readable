@@ -18,6 +18,7 @@
 #include "types/EffectItem.h"
 #include "enums/BSContainer.h"
 #include "types/CombatInventoryItem.h"
+#include "types/CheckForHostileCasterFunctor.h"
 
 // @f4 0x141055760  game/ai/combat/CombatMagicCaster.cpp:952
 namespace ns_CombatMagicCasterWard_CheckStopCast {
@@ -295,13 +296,6 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
 
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
 
-class MagicItem;
-class CheckForHostileCasterFunctor {
-public:
-  float fDistanceSquared;
-  bool bCheckCharge;
-  bool bHostileCaster;
-};
 class Actor : public TESObjectREFR {
 public:
   char actorState[0x130 - sizeof(TESObjectREFR)];

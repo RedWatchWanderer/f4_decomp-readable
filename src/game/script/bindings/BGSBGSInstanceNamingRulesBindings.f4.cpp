@@ -56,9 +56,6 @@ public:
 } // namespace BSScript
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
     void GameScript_mem_InstanceNamingRules_MergeWith(BSScript::IVirtualMachine*, unsigned int,
                        BGSInstanceNamingRules*, BGSInstanceNamingRules const*);
 }
@@ -82,10 +79,8 @@ void GameScript::BindBGSInstanceNamingRulesToScript(
     BSTSmartPointer<BSScript::IVirtualMachine, BSTSmartPointerIntrusiveRefCount> const& apVM)
 {
     TlsGuard guard;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* p = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
+    void* p = MemoryManager::Instance().Allocate(0x58, 0, false);
     typedef BSScript::NativeFunction1<BGSInstanceNamingRules, void,
                                       BGSInstanceNamingRules const*> NFCtor;
     NFCtor* fn;

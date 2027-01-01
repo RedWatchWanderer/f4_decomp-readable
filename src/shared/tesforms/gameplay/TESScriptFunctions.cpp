@@ -296,17 +296,7 @@ namespace ns_Script_BuildMessageBoxButtonsFromParameters {
 template <class T> inline T smaller(T a, T b) { return b < a ? b : a; }
 
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(Heap *, unsigned *);
-extern void *MemoryManager_Allocate(Heap *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(Heap *, void *, bool);
 
-inline Heap *getHeap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 struct BSStringT_char_1 {
   char *pString;
   unsigned short sLen, sMaxLen;
@@ -316,7 +306,7 @@ struct BSStringT_char_1 {
     char *oldData = pString;
     if (required > sMaxLen) {
       size_t bytes = smaller<size_t>(required, size_t(-1) / sizeof(*pString));
-      pString = static_cast<char *>(MemoryManager_Allocate(getHeap(), bytes, 0, false));
+      pString = static_cast<char *>(MemoryManager::Instance().Allocate(bytes, 0, false));
       size_t allocated = pString ? bytes : 0;
       sMaxLen = static_cast<unsigned short>(
           allocated <= USHRT_MAX ? allocated : USHRT_MAX);
@@ -338,7 +328,7 @@ struct BSStringT_char_1 {
         sLen = 0;
       }
       if (oldData != pString && oldData)
-        MemoryManager_Deallocate(getHeap(), oldData, false);
+        MemoryManager::Instance().Deallocate(oldData, false);
     }
   }
   void BSStringT_char_1_DynamicMemoryManagementPol_Set(const char *text, size_t length);

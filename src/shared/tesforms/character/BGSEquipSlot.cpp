@@ -1942,11 +1942,6 @@ namespace ns_ConcreteObjectFormFactory_BGSEquipSlot_124_81_5_scalar_deleting_dto
 
 class BGSEquipSlot;
 
-extern uint8_t MemoryManager_Instance_cbuffer[];   // the engine heap
-extern int32_t MemoryManager_Instance_uiinitFence;     // its initialisation state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 void IFormFactory_UnregisterFormFactory(uint8_t formType);   // clears the factory slot of a form type
 void IFormFactory_dtor(IFormFactory* factory);   // IFormFactory's destructor
 
@@ -1962,9 +1957,7 @@ public:
 
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -1973,23 +1966,15 @@ template class ConcreteFormFactory<BGSEquipSlot, EQUP_ID>;
 
 // @f4 0x140565d10
 class BGSEquipSlot;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSEquipSlot_dtor(BGSEquipSlot* slot);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BGSEquipSlot* BGSEquipSlot_scalar_deleting_dtor(BGSEquipSlot* slot, uint32_t deletionFlags)
 {
     BGSEquipSlot_dtor(slot);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, slot, false);
+        MemoryManager::Instance().Deallocate(slot, false);
     }
     return slot;
 }

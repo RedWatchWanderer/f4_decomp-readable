@@ -534,13 +534,8 @@ template<class T> class BSTSingletonSDM {
 public:
     BSTSingletonSDM() { BSTSingletonSDMBase_pinstanceS_BSTextureStreamer = static_cast<T*>(this); }
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 inline void* Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {

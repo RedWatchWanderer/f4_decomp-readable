@@ -197,11 +197,6 @@ extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 aui
 template <class T> struct BSTSmartPointerIntrusiveRefCount {
   static void Release(T *);
 };
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 template <class T, template <class> class Policy> class BSTSmartPointer {
 public:
@@ -370,9 +365,7 @@ public:
   unsigned uiDesiredClones;
   ClonePool(NiAVObject *, unsigned);
   static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), n, 0,
+    return MemoryManager::Instance().Allocate(n, 0,
                          false);
   }
 };
@@ -542,17 +535,9 @@ uint32_t Unknown_Lambda::BSClonePool_lambda_0c6397cb_operator_call(const Unknown
 // @f4 0x1401cafe0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSClonePools {
 extern void BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(void* p);
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 __forceinline void BSFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 struct NiAVObject {
@@ -651,13 +636,9 @@ void ScatterTableBase::KillTable(Callback aFunctor, bool abFreeMemory) {
 
 // @f4 0x1401cb9d0
 namespace ns_BSCloneReserver_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
 extern void* BSTSingletonSDMBase_pinstanceS_BSClonePools;           // clone pool
 
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSClonePools_KillClones(void* pool, void* object, uint32_t count) throw();
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
@@ -669,9 +650,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     volatile long m_uiRefCount;   // 0x08

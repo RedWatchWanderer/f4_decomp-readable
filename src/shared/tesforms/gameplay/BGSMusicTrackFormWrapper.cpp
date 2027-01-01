@@ -916,11 +916,6 @@ ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::~ConcreteFormFactory()
 
 // @f4 0x1404bad60
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSMusicTrackFormWrapper (form type 0x78).
 struct BGSMusicTrackFormWrapperFormFactory {
     const void* vtable;
@@ -937,9 +932,7 @@ BGSMusicTrackFormWrapperFormFactory* BGSMusicTrackFormWrapperFormFactory_Deletin
     IFormFactory_UnregisterFormFactory(0x78);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -947,11 +940,6 @@ BGSMusicTrackFormWrapperFormFactory* BGSMusicTrackFormWrapperFormFactory_Deletin
 
 // @f4 0x1404badd0
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMusicTrackFormWrapper {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void IFormFactory_dtor(void* factory);
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 
@@ -979,11 +967,7 @@ MusicTrackFactory* MusicTrackFactory::ConcreteObjectFormFactory_scalar_deleting_
     this->ConcreteFormFactory::~ConcreteFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -996,10 +980,6 @@ extern "C" void* BGSMusicTrackFormWrapper_vftable_BSIMusicTrack;
 extern "C" void* BSIMusicTrack_vftable;
 extern "C" void BGSMusicTrackFormWrapper_ClearData(void* self);
 extern "C" void TESForm_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BGSMusicTrackFormWrapper {
     void* vtable;
@@ -1017,10 +997,7 @@ extern "C" void* BGSMusicTrackFormWrapper_scalar_deleting_dtor(BGSMusicTrackForm
     self->vtable20 = &BSIMusicTrack_vftable;
     TESForm_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

@@ -23,6 +23,7 @@
 #include "NiTransform.h"
 #include "enums/BSVisit.h"
 #include "ENUM_FORM_ID.h"
+#include "MemoryManager.h"
 
 // @f4 0x1401e3110  shared/misc/RagDollData.cpp:50
 namespace ns_RagDollData_ctor {
@@ -54,18 +55,10 @@ RagDollData* RagDollData_ctor(RagDollData* apThis)
 }   // namespace ns_RagDollData_ctor
 
 // @f4 0x1401e3150  shared/misc/RagDollData.cpp:58
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeBuffer(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct ByteSizedBuffer

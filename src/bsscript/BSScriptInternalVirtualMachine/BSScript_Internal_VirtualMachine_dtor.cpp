@@ -1,18 +1,11 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "MemoryManager.h"
 typedef uint64_t vfunc_t(...);
 
-class MemoryManager;
 class ScatterTable;
 void DestroyAllocatedStringPairs(void *, void *);
 void BSScript_Internal_VirtualMachine_dtor(uint8_t *self);
-class MemoryManager {
-    friend void ::BSScript_Internal_VirtualMachine_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class ScatterTable {
 public:
     void Clear();
@@ -24,8 +17,6 @@ extern uint8_t BSScript_Internal_VirtualMachine_vftable_IVirtualMachine;
 extern uint8_t BSScript_Internal_VirtualMachine_vftable_IVMObjectBindInterface;
 extern uint8_t BSScript_Internal_VirtualMachine_vftable_IVMSaveLoadInterface;
 extern uint8_t BSScript_Internal_VirtualMachine_vftable_IVMDebugInterface;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 void BSTScatterTableBase_dtor_uint_BSFixedString(uint8_t *);
 void BSTArray_Clear_BSScript_Object(uint8_t *, bool);
 void BSTObjectArena_dtor_ReadableStringTable(uint8_t *);
@@ -124,10 +115,7 @@ void BSScript_Internal_VirtualMachine_dtor(uint8_t *self)
     this_01 = *(uint8_t **)(self + 0xc010);
     if (this_01 != (uint8_t *)0x0) {
         BSTObjectArena_dtor_ReadableStringTable (this_01);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_01), false);
+        MemoryManager::Instance().Deallocate((void *)(this_01), false);
     }
     BSScript_Internal_WritableStringTable_dtor((uint8_t *)(self + 0xbff8));
     BSTScatterTableBase_KillTable_Internal_EventRelay ((uint8_t *)(self + 0xbfc0),(vfunc_t *)BSTScatterTableKernel_NoOpFunctor_Internal_EventRelay,true);
@@ -155,10 +143,7 @@ void BSScript_Internal_VirtualMachine_dtor(uint8_t *self)
     if (this_02 != (uint8_t *)0x0) {
         if (_InterlockedDecrement((long *)&*this_02) == 0) {
             BSScript_Stack_dtor(this_02);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_02), false);
+            MemoryManager::Instance().Deallocate((void *)(this_02), false);
         }
     }
     BSTArray_Clear_PendingLatentReturn((uint8_t *)(self + 0xbdd0),true);

@@ -3,31 +3,15 @@
 #include <intrin.h>
 #include "NiAVObject.h"
 #include "shared/BGSEquipIndex.h"
+#include "MemoryManager.h"
 
 // @f4 0x14040a190  shared/tesforms/world/TESObjectREFR.cpp:9301
 class Actor;
 class TESObjectREFR;
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" TESObjectREFR* TESObjectREFR_pPlayerRefr;
 extern "C" __declspec(thread) NiAVObject* TESObjectREFR_pBackgroundLoading3D;
 extern "C" __declspec(thread) const TESObjectREFR* TESObjectREFR_pBackgroundLoadingRef;
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 class BipedAnim {
 public:
@@ -35,7 +19,7 @@ public:
     void RemoveBipedAmmo();
 
     static void operator delete(void* allocation) {
-        MemoryManager::GetSingleton()->Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
 private:

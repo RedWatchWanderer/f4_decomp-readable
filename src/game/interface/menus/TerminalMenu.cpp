@@ -709,13 +709,9 @@ struct GlobalRef
 };
 extern GlobalRef TerminalMenuUtils_spTerminalRef;
 extern DataHolder* pPlayer;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 void MemoryManager_AutoScrapBuffer_ctor_uint64(AutoScrapBuffer*, uint64_t, uint64_t);
 void MemoryManager_AutoScrapBuffer_dtor(AutoScrapBuffer*);
-void MemoryManager_UpdateInitState(void*, unsigned int*);
-void MemoryManager_Deallocate(void*, void*, bool);
 BGSTerminal* BGSNote_GetNoteTerminal(BGSNote*);
 const char* BGSLocalizedString_QString(const BSStringT_char_1*);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT_char_1*, const char*, uint64_t);
@@ -817,9 +813,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     char* oldString = strwelcomeText.pString;
     if (oldString != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, oldString, false);
+        MemoryManager::Instance().Deallocate(oldString, false);
     }
 }
 }   // namespace ns_TerminalMenu_SetWelcomeText
@@ -1263,10 +1257,6 @@ bool TerminalMenu_CanHandleWhenDisabled(char* self, char* apEvent)
 namespace ns_TerminalMenu_OnHolotapeActivate {
 class BGSNote;
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 
@@ -1329,9 +1319,7 @@ public:
 
     static void* operator new(size_t aSize) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), aSize, 0, false);
+        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
     static void operator delete(void*) throw() {}
 };
@@ -1904,24 +1892,17 @@ void UpdateCount()
 
 // @f4 0x140bcbbd0  game/interface/menus/TerminalMenu.cpp:507
 namespace ns_HackingGame_Reset {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 template <class T, int N> class DynamicMemoryManagementPol {
 protected:
   size_t Allocate(size_t count, T *&buffer) {
     if (count > static_cast<size_t>(N))
       count = static_cast<size_t>(N);
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    buffer = static_cast<T *>(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(T), 0, false));
+    buffer = static_cast<T *>(MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
     return buffer ? count : 0;
   }
   void Deallocate(T *&buffer) {
     T *allocation = buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
     buffer = 0;
   }
 };
@@ -5380,21 +5361,13 @@ LocalBSStringT& LocalBSStringT::Append(const char* apStr) {
 
 // @f4 0x140bd19b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5405,10 +5378,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dto
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
 extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_TerminalRunResultsCallback[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfTerminalRunResultsCallback; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* object, uint32_t flags) {
@@ -5416,10 +5385,7 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5428,18 +5394,11 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
 // @f4 0x140bd1a70
 namespace ns_TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t TESObjectREFRDef_ILinkedReferenceFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5464,11 +5423,7 @@ struct HolotapeSelectionCallback
     int HolotapeObjectsA_iSize; // +0x20
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IMessageBoxCallback_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, HolotapeSelectionCallback*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -5485,11 +5440,7 @@ HolotapeSelectionCallback* TerminalMenuUtils_HolotapeSelectionCallback_scalar_de
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5543,11 +5494,6 @@ void *TerminalMenuButtons::TerminalMenuButtons_scalar_deleting_dtor(unsigned int
 
 // @f4 0x140bd1bd0
 namespace ns_TerminalRunResultsCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class TerminalRunResultsCallback;
 
 void REFREventCallbacks_IEventCallback_dtor(TerminalRunResultsCallback* object);  // TerminalRunResultsCallback's destructor
@@ -5558,10 +5504,7 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 {
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5569,22 +5512,14 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 
 // @f4 0x140bd1c30
 namespace ns_HackingGame_WordBucket_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HackingGame_WordBucket_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HackingGame_WordBucket_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HackingGame_WordBucket_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5592,10 +5527,6 @@ void* HackingGame_WordBucket_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140bd1c90
 namespace ns_HackingGame_WordMapping_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5603,11 +5534,7 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6004,12 +5931,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_TerminalRunR
 
 #define LocalTerminalRunResultsCallback TerminalRunResultsCallback
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSIntrusiveRefCounted {
 public:
     BSIntrusiveRefCounted() : m_uiRefCount(0) // starts unreferenced
@@ -6058,9 +5979,7 @@ public:
 
     static void* operator new(size_t size) // from the game heap
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) // never reached here
     {

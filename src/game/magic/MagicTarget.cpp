@@ -495,21 +495,11 @@ public:
 };
 
 
-class MemoryManager {
-    friend ActiveEffect* ActiveEffectFactory::Activate(Actor*, MagicSystem::CastingSource, MagicItem*, EffectItem*, TESBoundObject*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    void* Allocate(unsigned __int64, unsigned int, bool);
-};
-
 __declspec(thread) char AAApad[0x9c0];
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
 extern "C" {
     extern void* InstantiateFunctionsA[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern MemoryManager MemoryManager_Instance_cbuffer;
 
     typedef ActiveEffect* (*InstantiateFn)(Actor*, MagicItem*, EffectItem*);
     ActiveEffect* ActiveEffect_ctor(ActiveEffect*, Actor*, MagicItem*, EffectItem*);
@@ -528,9 +518,7 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
         if (pfunction) {
             result = pfunction(apCaster, apSpell, apEffectItem);
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = MemoryManager_Instance_cbuffer.Allocate(0x98, 0, false);
+            void* mem = MemoryManager::Instance().Allocate(0x98, 0, false);
             if (mem)
                 result = ActiveEffect_ctor((ActiveEffect*)mem, apCaster, apSpell, apEffectItem);
         }
@@ -548,17 +536,6 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
 namespace ns_MagicTarget_dtor {
 // src: RTTI (MagicTarget vtable; its scalar deleting destructor 0x140c72a30 calls this). Frees the target's list of
 // post-creation modifications: each node releases its modification reference and goes back to the MemoryManager.
-
-extern int MemoryManager_Instance_uiinitFence;               // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class MagicTarget
 {
@@ -580,7 +557,7 @@ public:
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 delete object;
         }
-        static void operator delete(void* block) { GetMemoryManager().Deallocate(block, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         void* unk00;
         void* unk08;
@@ -4410,10 +4387,6 @@ namespace ns_MagicTarget_QueueSpellDispel {
 class MagicItem;
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct NiRefObject {
     virtual ~NiRefObject();
 
@@ -4456,9 +4429,7 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x5c;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(SpellDispelData), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(SpellDispelData), 0, false);
     SpellDispelData* entry;
     if (memory) {
         entry = static_cast<SpellDispelData*>(memory);
@@ -4481,23 +4452,6 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
 
 // @f4 0x140c6de60  game/magic/MagicTarget.cpp:1070
 namespace ns_MagicTarget_DispelQueuedSpells {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* p, bool aligned);
-    static __forceinline MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void MemoryManager_UpdateInitState(char* a, unsigned* b);
-};
-
 template <int A, int B>
 class BSUntypedPointerHandle
 {
@@ -4538,7 +4492,7 @@ public:
         BSPointerHandle<Actor> hCaster;
         BSTSmartPointer_ActiveEffect spActiveEffect;
         SpellDispelData* pNext;
-        static __forceinline void operator delete(void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
+        static __forceinline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     };
     virtual ~MagicTarget();
     bool Dispel(const MagicItem* apSpell, BSPointerHandle<Actor> ahCaster, ActiveEffect* apEffect);
@@ -12170,14 +12124,6 @@ uint32_t StartSpellHelpers_SpellEffectGatherFunctor_operator_call(char* arg0, ch
 
 // @f4 0x140c72970
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_ActiveEffect {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, void* c);
-}
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
 struct ActiveEffect {
     void** vtable;
     volatile long uiRefCount;
@@ -12195,9 +12141,7 @@ extern "C" BSTSmartPointer_ActiveEffect* BSTSmartPointer_scalar_deleting_dtor_Ac
         }
     }
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -12205,11 +12149,6 @@ extern "C" BSTSmartPointer_ActiveEffect* BSTSmartPointer_scalar_deleting_dtor_Ac
 
 // @f4 0x140c729e0
 namespace ns_FindEffectKeywordOnTargetFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVMagicItemFindFunctor@@)
 class MagicItemFindFunctor : public MagicItemTraversalFunctor {
 public:
@@ -12234,10 +12173,7 @@ void* ScalarDeletingDestructor(FindEffectKeywordOnTargetFunctor* object, unsigne
 {
     object->FindEffectKeywordOnTargetFunctor::~FindEffectKeywordOnTargetFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -12245,11 +12181,6 @@ void* ScalarDeletingDestructor(FindEffectKeywordOnTargetFunctor* object, unsigne
 
 // @f4 0x140c72a30
 namespace ns_MagicTarget_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MagicTarget;
 
 void MagicTarget_dtor(MagicTarget* object);  // MagicTarget's destructor
@@ -12260,10 +12191,7 @@ void* ScalarDeletingDestructor(MagicTarget* object, unsigned int flags)
 {
     MagicTarget_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -12271,11 +12199,6 @@ void* ScalarDeletingDestructor(MagicTarget* object, unsigned int flags)
 
 // @f4 0x140c72a90
 namespace ns_MagicTarget_SpellDispelData_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct ActiveEffect {
     void** vtable;
     volatile long uiRefCount;
@@ -12296,10 +12219,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

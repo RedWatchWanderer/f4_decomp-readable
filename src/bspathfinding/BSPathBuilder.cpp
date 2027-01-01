@@ -289,11 +289,7 @@ struct BSPathingRequest
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSPathBuilder_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSPathingLocation_ctor(void*, void*, void*);
 void* BSPathingLocation_operator_assign(void*, void*);
 void* BSPathingLocation_ResolveNavMeshLocation(void*);
@@ -314,11 +310,7 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
     {
         _InterlockedIncrement((long*)&aspSolution->pPtr->uiRefCount);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* threadScrapHeap = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     BSPathingRequest* value6 = this->spRequest_pPtr;
     this->bPathUpdate = 0;
     this->pScrapHeap = threadScrapHeap;
@@ -332,13 +324,9 @@ BSPathBuilder::BSPathBuilder(BSTSmartPointer_BSPathingRequest* aspRequest, BSTSm
 // @f4 0x1425206a0  bspathfinding/BSPathBuilder.cpp:210
 namespace ns_BSPathBuilder_dtor {
 extern "C" void BSPathingSolution_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSPathingLocation_dtor(void* self);
 extern "C" void* BSPathBuilder_vftable;
 extern "C" void* IPathBuilder_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long refCount;
@@ -364,10 +352,7 @@ extern "C" void BSPathBuilder_dtor(BSPathBuilder* self)
     if (rsi != nullptr) {
         if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(rsi)->refCount) == 0) {
             BSPathingSolution_dtor(rsi);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
+            MemoryManager::Instance().Deallocate(rsi, false);
         }
     }
     void* rcx = self->spRequest;
@@ -2541,12 +2526,6 @@ void BSTScatterTableBase_dtor_BSNavmesh(BSTScatterTableBase* map)
 
 // @f4 0x142528e00
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_BSPathingRequest {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathBuilderFactoryBase, vtable slot 0 is its scalar deleting destructor)
 class IPathBuilderFactoryBase
 {
@@ -2560,9 +2539,7 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 {
 	this->IPathBuilderFactoryBase::~IPathBuilderFactoryBase();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2570,11 +2547,6 @@ void* IPathBuilderFactoryBase::AutoRegisterPathBuilderFactory_scalar_deleting_dt
 
 // @f4 0x142528e50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmesh {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*, int);
 
 struct BSNavmesh {
@@ -2599,10 +2571,7 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSNav
         }
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2610,10 +2579,6 @@ extern "C" BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSNav
 
 // @f4 0x142528ed0
 namespace ns_BSPathBuilder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathBuilder_dtor(void*, int);
 
 void* BSPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2621,11 +2586,7 @@ void* BSPathBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2636,16 +2597,10 @@ namespace ns_CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor {
 // The event sink's virtual table.
 extern const void* const BSPathing_CheckLineOfSightFilter_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct CheckLineOfSightTriangleFlagFiltersAdapter
 {
     const void* const* vtable; // 0x00
 };
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, CheckLineOfSightTriangleFlagFiltersAdapter* object, int mode);
 
 void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineOfSightTriangleFlagFiltersAdapter* sink, uint32_t flags)
 {
@@ -2653,9 +2608,7 @@ void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineO
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, 0);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2663,10 +2616,6 @@ void* CheckLineOfSightTriangleFlagFiltersAdapter_scalar_deleting_dtor(CheckLineO
 
 // @f4 0x142528f80
 namespace ns_BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2674,11 +2623,7 @@ void* BSPathBuilder_ApplyMeanderSettings_NodeLocationData_scalar_deleting_dtor(v
     BSPathingLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2736,7 +2681,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings {
     float fAmplitude;
     float fDistance;
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2762,7 +2706,6 @@ template unsigned int BSTArray<bool, BSScrapArrayAllocator>::Add(bool&&);
 // @f4 0x142529200  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_NodeData {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeData;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::NodeData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_NodeDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2789,7 +2732,6 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_VirtualNodeSegment::
 // @f4 0x142529280  bscore/BSTArray.inl:731
 namespace ns_BSTArray_AddUninitialized_WaveSettings {
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettings;  // `BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`5'::WaveSettings, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_5_WaveSettingsArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -2820,9 +2762,6 @@ struct HeapPath
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
 void BSPathingSolution_dtor(HeapPath*) throw();
 uint32_t BSPathingRequest_GetClassType() throw();
 
@@ -2860,9 +2799,7 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingReque
     if (heap && _InterlockedDecrement(&heap->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(heap);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     return bret;
 }
@@ -2870,10 +2807,6 @@ bool Factory::AutoRegisterPathBuilderFactory_BuildPath_PathBuilderBSPathingReque
 
 // @f4 0x142529420  bspathfinding/BSPathBuilder.cpp:181
 namespace ns_PathBuilderBSPathingRequest_BuildPath {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, unsigned*) throw();
-
 struct BSPathingSolution
 {
     volatile long uiRefCount;
@@ -2904,9 +2837,7 @@ BSPathBuilder::~BSPathBuilder() throw()
     if (heap && _InterlockedDecrement(&heap->uiRefCount) == 0)
     {
         BSPathingSolution_dtor(heap);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(heap, false);
+        MemoryManager::Instance().Deallocate(heap, false);
     }
     BSPathingRequest* r = request;
     if (r && _InterlockedDecrement(&r->references) == 0)
@@ -3084,7 +3015,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData {
 
     uint8_t bytes[64];
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {
@@ -3201,7 +3131,6 @@ struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationData {
 
     uint8_t bytes[64];
 };
-class ScrapHeap;
 
 // BSTArray<`BSPathBuilder::ApplyMeanderSettings(void)'::`41'::NodeLocationData, BSScrapArrayAllocator>
 struct BSPathBuilder_ApplyMeanderSettingsVoid_41_NodeLocationDataArrayScrap : BSScrapArrayAllocator, BSTArrayBase {

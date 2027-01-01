@@ -4435,26 +4435,6 @@ bool BShkbAnimationGraph::RemoveRagdollFromPhysicsWorldImpl()
 
 // @f4 0x1416271b0  bsanimation/BShkbAnimationGraph.cpp:3809
 namespace ns_BShkbAnimationGraph_InitRagdollImpl {
-// MemoryManager singleton storage (cbuffer, initialized data) and its init fence (uiinitFence, bss).
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 // hkString::memCpy: the symbol map names this address hkString::memSet, but its body forwards to memcpy.
 void hkString_memCpy(void* dst, const void* src, int n);
 
@@ -4614,7 +4594,7 @@ public:
     }
     ~BShkbAutoScrapTracks() {
         if (!bBorrowedMemory) {
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(pScrapTracks);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pScrapTracks);
         }
     }
 

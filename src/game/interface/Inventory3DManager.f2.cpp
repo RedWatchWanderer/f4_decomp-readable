@@ -661,21 +661,6 @@ void Inventory3DManager::StartItemInterpolation(LoadedInventoryModel &arModel, R
 
 // @f4 0x14128f200  game/interface/Inventory3DManager.cpp:629
 namespace ns_Inventory3DManager_lambda_cf545824_operator_call {
-class MemoryManager {
-public:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
-
 class NiMatrix3 {
 public:
   struct Row {
@@ -811,9 +796,9 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
     unsigned int vertCount = tri->usVertexCount;
 
     NiPoint3 *pverts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
     NiPoint3 *pworldVerts = static_cast<NiPoint3 *>(
-        GetMemoryManager().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
+        MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertCount * sizeof(NiPoint3), 8));
 
     BSGraphics::TriShapeDataAccess *paccess =
         BSGraphics_gRenderer.GetTriShapeDataAccess(dyn, true);
@@ -833,8 +818,8 @@ int Closure::Inventory3DManager_lambda_cf545824_operator_call(BSGeometry *apGeom
       SetMax(maxZ, pverts[j].z);
     }
     BSGraphics_gRenderer.ReleaseTriShapeDataAccess(paccess);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pverts);
-    GetMemoryManager().GetThreadScrapHeap()->Deallocate(pworldVerts);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pverts);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pworldVerts);
   }
   return BSVisit::Continue;
 }

@@ -1752,11 +1752,6 @@ void* BSTObjectArena_ctor_AnimationSpeedInformationTypes(void* apArg1)
 
 // @f4 0x140f64490
 namespace ns_ActorMovementDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1774,10 +1769,7 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 {
     object->ActorMovementDeltaSmoothedChannel<Actor, float>::~ActorMovementDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1785,11 +1777,6 @@ void* ScalarDeletingDestructor(ActorMovementDeltaSmoothedChannel<Actor, float>* 
 
 // @f4 0x140f644e0
 namespace ns_ActorSpeedSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1816,10 +1803,7 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 {
     object->ActorSpeedSmoothedChannel<Actor, float>::~ActorSpeedSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1827,11 +1811,6 @@ void* ScalarDeletingDestructor(ActorSpeedSmoothedChannel<Actor, float>* object, 
 
 // @f4 0x140f64530
 namespace ns_ActorTurnDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1858,10 +1837,7 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 {
     object->ActorTurnDeltaSmoothedChannel<Actor, float>::~ActorTurnDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1869,11 +1845,6 @@ void* ScalarDeletingDestructor(ActorTurnDeltaSmoothedChannel<Actor, float>* obje
 
 // @f4 0x140f64580
 namespace ns_PlayerControllerXSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1900,10 +1871,7 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerXSmoothedChannel<Actor, float>::~PlayerControllerXSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1911,11 +1879,6 @@ void* ScalarDeletingDestructor(PlayerControllerXSmoothedChannel<Actor, float>* o
 
 // @f4 0x140f645d0
 namespace ns_PlayerControllerYSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1942,10 +1905,7 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 {
     object->PlayerControllerYSmoothedChannel<Actor, float>::~PlayerControllerYSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1953,11 +1913,6 @@ void* ScalarDeletingDestructor(PlayerControllerYSmoothedChannel<Actor, float>* o
 
 // @f4 0x140f64620
 namespace ns_PlayerFirstSpeedSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -1984,10 +1939,7 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 {
     object->PlayerFirstSpeedSmoothedChannel<Actor, float>::~PlayerFirstSpeedSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1995,11 +1947,6 @@ void* ScalarDeletingDestructor(PlayerFirstSpeedSmoothedChannel<Actor, float>* ob
 
 // @f4 0x140f64670
 namespace ns_PlayerPitchDeltaSmoothedChannel_Actor_float_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Actor;
 
 template <class T0, class T1> class ActorMovementDeltaSmoothedChannel;
@@ -2026,10 +1973,7 @@ void* ScalarDeletingDestructor(PlayerPitchDeltaSmoothedChannel<Actor, float>* ob
 {
     object->PlayerPitchDeltaSmoothedChannel<Actor, float>::~PlayerPitchDeltaSmoothedChannel();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

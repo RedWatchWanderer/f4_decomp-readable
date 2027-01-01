@@ -8,6 +8,7 @@
 #include "types/PathingRequestFlee.h"
 #include "types/BSPathingRequest.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x14079af50  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSVirtualPathingNode_112_NiPoint3_BSNavmeshInfo {
@@ -130,13 +131,7 @@ template AutoRegisterPathBuilderFactory<PathingRequestFlee, PathBuilderFlee::Pat
 
 // @f4 0x14079b1e0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(PolymorphicObject* object, uint32_t flags)
@@ -145,12 +140,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlee(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -209,13 +199,8 @@ struct BSPathingSolution
 	long uiRefCount;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 unsigned int PathingRequestFlee_GetClassType(); // PathingRequestFlee::GetClassType  // src: PDB 1.10.155
 bool PathBuilderFlee_BuildFleePath(BSTSmartPointer_PathingRequestFlee* aspRequest, BSTSmartPointer_BSPathingSolution* aspRetSolution); // PathBuilderFlee::BuildFleePath  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* apManager, void* apMemory, unsigned int abAlignment); // MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* apManager, unsigned int* apFence); // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void BSPathingSolution_dtor(void* apThis); // BSPathingSolution::~BSPathingSolution  // src: PDB 1.10.155
 
 // AutoRegisterPathBuilderFactory<PathingRequestFlee,PathBuilderFlee::PathBuilderFleePath>::BuildPath  // src: PDB 1.10.155
@@ -257,11 +242,7 @@ release_solution:
 			if (_InterlockedDecrement(&pSolution->uiRefCount) == 0)
 			{
 				BSPathingSolution_dtor(pSolution);
-				if (MemoryManager_Instance_uiinitFence != 2)
-				{
-					MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-				}
-				MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pSolution, 0);
+				MemoryManager::Instance().Deallocate(pSolution, false);
 			}
 		}
 	}

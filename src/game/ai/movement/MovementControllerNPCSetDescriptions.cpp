@@ -12,6 +12,7 @@
 #include "shared/FixedString.h"
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f30bb0  game/ai/movement/MovementControllerNPCSetDescriptions.cpp:63
 namespace ns_LoadedSetForHighActorDescription_ctor {
@@ -2271,18 +2272,11 @@ void SmallArray::BSTArray_BSFixedString_BSTSmallArrayHeapAllocator_40_dtor() thr
 
 // @f4 0x140f36e90
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_256(void** self, uint32_t flags) {
@@ -2295,13 +2289,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 
 // @f4 0x140f36ee0
 namespace ns_BSPathingStreamSimpleBufferWrite_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
@@ -2315,9 +2302,7 @@ void* BSPathingStreamWrite::BSPathingStreamSimpleBufferWrite_scalar_deleting_dto
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2325,13 +2310,6 @@ void* BSPathingStreamWrite::BSPathingStreamSimpleBufferWrite_scalar_deleting_dto
 
 // @f4 0x140f36f30
 namespace ns_BSPathingStreamWrite_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSPathingStreamWrite, vtable slot 0 is its scalar deleting destructor)
 class BSPathingStreamWrite
 {
@@ -2345,9 +2323,7 @@ void* BSPathingStreamWrite::BSPathingStreamWrite_scalar_deleting_dtor(unsigned i
 {
 	this->BSPathingStreamWrite::~BSPathingStreamWrite();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }

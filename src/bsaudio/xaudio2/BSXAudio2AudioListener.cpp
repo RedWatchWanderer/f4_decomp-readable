@@ -190,10 +190,6 @@ struct Point3 { float x,y,z; Point3& D3DXVECTOR3_operator_div_assign(float divis
 Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float fInv=1.0f/divisor; x*=fInv; y*=fInv; z*=fInv; return *this; }
 
 // @f4 0x141af57c0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
@@ -213,10 +209,7 @@ void* ScalarDeletingDestructor(BSXAudio2AudioListener* object, unsigned int flag
 {
     object->BSXAudio2AudioListener::~BSXAudio2AudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

@@ -4,26 +4,10 @@
 #include <intrin.h>
 #include <new>
 #include "types/NiCloningProcess.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c67540  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:109
 namespace ns_NiPSysUpdateCtlr_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 extern __declspec(thread) unsigned int etMemContextS;
 class MemoryContext {
 public:
@@ -47,7 +31,7 @@ public:
     NiPSysUpdateCtlr() { lowKeyTime = 0.0f; highKeyTime = 0.0f; }
     virtual ~NiPSysUpdateCtlr();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t n) { return MemoryManager::GetSingleton()->Allocate(n,0,false); }
+    static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n,0,false); }
 
 };
 static_assert(sizeof(NiPSysUpdateCtlr) == 72, "class layout");
@@ -63,27 +47,7 @@ NiObject* NiPSysUpdateCtlr::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c67670  gamebryo/corelibs/niparticle/NiPSysUpdateCtlr.cpp:121
 namespace ns_NiPSysUpdateCtlr_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -124,7 +88,7 @@ public:
 NiObject* NiPSysUpdateCtlr::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiPSysUpdateCtlr), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(NiPSysUpdateCtlr), 0, false);
     if (memory) {
         return new (memory) NiPSysUpdateCtlr;
     }

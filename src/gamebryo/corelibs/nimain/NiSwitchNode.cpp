@@ -39,6 +39,8 @@
 #include "types/NiControllerManager.h"
 #include "types/NiAlphaProperty.h"
 #include "NiRefObject.h"
+#include "types/NiSwitchNode.h"
+#include "types/NiUpdateData.h"
 
 // @f4 0x141ba72e0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:381
 namespace ns_NiSwitchNode_CopyMembers {
@@ -87,7 +89,6 @@ void NiSwitchNode::CopyMembers(Arg1* pkDest, unsigned __int64 kCloning)
 // @f4 0x141ba7350  gamebryo/corelibs/nimain/NiSwitchNode.cpp:398
 namespace ns_NiSwitchNode_LoadBinary {
 struct NiTFlags_unsigned_short_NiSwitchNode { unsigned short Flags; };   // the members used here
-struct NiSwitchNode { char pad00[0x140]; NiTFlags_unsigned_short_NiSwitchNode m_uFlags; };   // the members used here
 
 uint64_t NiNode_LoadBinary();
 
@@ -1164,20 +1165,6 @@ namespace ns_NiSwitchNode_UpdateRigidDownwardPass {
 
 // Private stand-ins until include/ has the types.
 class NiSwitchNode;
-class NiLight;
-class bhkNiCollisionObject;
-class bhkBlendCollisionObject;
-class bhkRigidBody;
-class bhkLimitedHingeConstraint;
-
-// Gamebryo's base object: its virtual slots 00-27 after CommonLibF4 NiObject.h and NiRefObject.h.
-class NiUpdateData
-{
-public:
-    float fTime;
-    unsigned char unknown004[0xC];
-    uint32_t Flags;
-};
 
 class NiBound
 {
@@ -1192,20 +1179,6 @@ public:
     float radius;
 };
 
-class PerformOpFunc;
-
-// src: RTTI (NiTimeController); next after the NIF format (NifTools nif.xml: Next Controller).
-class NiTimeController : public NiObject
-{
-public:
-    // Slots 0x140-0x148 are not used here; named by their offsets.
-    virtual void Start();
-    virtual void Stop();
-    virtual void Update(NiUpdateData& data);   // updates the controller
-
-    unsigned char unknown010[0x30];
-    NiTimeController* m_spNext;
-};
 
 // NiAVObject's slots 28-34 after CommonLibF4 NiAVObject.h.
 class NiAVObject : public NiObject
@@ -1366,15 +1339,6 @@ void NiSwitchNode_UpdateWorldBound(NiSwitchNode* node)
 
 // @f4 0x141ba7fb0  gamebryo/corelibs/nimain/NiSwitchNode.cpp:275
 namespace ns_NiSwitchNode_OnVisible {
-struct NiCullingProcess;
-struct NiUpdateData
-{
-    float fTime;
-    void* pCamera;
-    uint32_t Flags;
-    uint32_t RenderObjects;
-    uint32_t FadeNodeDepth;
-};
 
 struct NiAVObject;
 struct AnimationDispatch
@@ -1656,11 +1620,7 @@ struct NiSwitchNode
     void* m_kChildRevID_m_pBase; // +0x158
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*, int);
 void* NiNode_dtor(void*);
 
@@ -1671,11 +1631,7 @@ void* NiSwitchNode_scalar_deleting_dtor(NiSwitchNode* apArg1, int apArg2)
     NiNode_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1683,20 +1639,17 @@ void* NiSwitchNode_scalar_deleting_dtor(NiSwitchNode* apArg1, int apArg2)
 
 // @f4 0x141ba82a0  gamebryo/corelibs/nimain/NiSwitchNode.h:26
 namespace ns_NiSwitchNode_GetRTTI {
-struct NiRTTI;
 extern const NiRTTI NiSwitchNode_ms_RTTI;
 
-class NiSwitchNode {
-public:
-    virtual const NiRTTI* GetRTTI() const;
-};
+}   // namespace ns_NiSwitchNode_GetRTTI
 
 // src: RTTI identifies the class. Modding community identifies NiObject slot 2 as GetRTTI.
 const NiRTTI* NiSwitchNode::GetRTTI() const
 {
+    using namespace ns_NiSwitchNode_GetRTTI;
     return &NiSwitchNode_ms_RTTI;
 }
-}   // namespace ns_NiSwitchNode_GetRTTI
+
 
 // @f4 0x141ba82b0  gamebryo/corelibs/nimain/NiTArray.inl:53
 struct UnkObject {

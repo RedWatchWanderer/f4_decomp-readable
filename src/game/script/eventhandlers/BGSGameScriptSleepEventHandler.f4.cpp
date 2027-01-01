@@ -10,6 +10,7 @@
 #include "BSScrapArray.h"
 #include "types/ScrapHeap.h"
 #include "types/TESSleepStartEvent.h"
+#include "MemoryManager.h"
 
 // @f4 0x141353d80  game/script/eventhandlers/BGSGameScriptSleepEventHandler.cpp:103
 namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
@@ -17,21 +18,6 @@ namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStartEvent {
 // GameScript::SleepEventHandler::ProcessEvent (Game/Script/EventHandlers/BGSGameScriptSleepEventHandler.cpp): sends
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
-
-// src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    template <class T> friend struct BSTThreadScrapSTLAllocator;
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
 
 // src: RTTI (BSTThreadScrapSTLAllocator<T>: STL allocator over the thread's scrap heap)
 template <class T>
@@ -44,9 +30,7 @@ struct BSTThreadScrapSTLAllocator
     ~BSTThreadScrapSTLAllocator() {}
     T* allocate(size_t count)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return static_cast<T*>(MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
+        return static_cast<T*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
     }
     int state;   // set by the default constructor; copies leave it unset
 };
@@ -218,21 +202,6 @@ namespace ns_GameScript_SleepEventHandler_ProcessEvent_TESSleepStopEvent {
 // the sleep-stop event to every script registered for it, with a functor that fills in the event's arguments.
 
 
-// src: PC_PDB_2019 (MemoryManager, only what the scrap allocator uses)
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    template <class T> friend struct BSTThreadScrapSTLAllocator;
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // src: RTTI (BSTThreadScrapSTLAllocator<T>: STL allocator over the thread's scrap heap)
 template <class T>
 struct BSTThreadScrapSTLAllocator
@@ -244,9 +213,7 @@ struct BSTThreadScrapSTLAllocator
     ~BSTThreadScrapSTLAllocator() {}
     T* allocate(size_t count)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return static_cast<T*>(MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
+        return static_cast<T*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(count * sizeof(T), 8));
     }
     int state;   // set by the default constructor; copies leave it unset
 };

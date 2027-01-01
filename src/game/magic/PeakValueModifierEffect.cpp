@@ -1356,13 +1356,9 @@ struct ActiveEffect
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char PeakValueModifierEffect_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ActiveEffect_dtor(void*);
 void* ActiveEffect_ClearTarget(PeakValueModifierEffect*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PeakValueModifierEffect_scalar_deleting_dtor(PeakValueModifierEffect* apArg1, int apArg2)
 {
@@ -1379,11 +1375,7 @@ void* PeakValueModifierEffect_scalar_deleting_dtor(PeakValueModifierEffect* apAr
     ActiveEffect_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

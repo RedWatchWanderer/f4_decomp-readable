@@ -868,15 +868,9 @@ enum DXGI_FORMAT
 };
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 static inline void GameFree(void* memory, bool aligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, aligned);
+    MemoryManager::Instance().Deallocate(memory, aligned);
 }
 struct Image
 {

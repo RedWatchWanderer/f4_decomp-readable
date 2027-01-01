@@ -1925,10 +1925,6 @@ TESObjectWEAP* TESForm_DefaultFormIDResolver_TESObjectWEAP_operator_call(void* c
 // @f4 0x1402fb8d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSProjectile_51_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1950,10 +1946,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_BGSProjectile_51_sca
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1963,10 +1956,6 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteFormFactory_BGSProjectile_51_sca
 // @f4 0x1402fb940
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSProjectile_51_32_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1988,10 +1977,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_BGSProjectile_
 {
     object->ConcreteFormFactory<BGSProjectile, 51>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2000,13 +1986,7 @@ ConcreteFormFactory<BGSProjectile, 51>* ConcreteObjectFormFactory_BGSProjectile_
 
 // @f4 0x1402fb9b0
 namespace ns_BGSProjectile_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSProjectile_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2014,9 +1994,7 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSProjectile_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2024,14 +2002,9 @@ void* BGSProjectile_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1402fbab0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSProjectile_51_Create {
-class MemoryManager;
 class BGSProjectile;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSProjectile* BGSProjectile_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2047,12 +2020,9 @@ public:
 BGSProjectile* ConcreteFormFactory<BGSProjectile, static_cast<ENUM_FORM_ID>(51)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x188;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = MemoryManager::Instance().Allocate(formSize, 0, false);
     if (storage) {
         return BGSProjectile_ctor(storage);
     }

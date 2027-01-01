@@ -56,6 +56,7 @@
 #include "enums/BSVisit.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 // @f4 0x141d66700  bshavok/BSConnectPoint.cpp:215
 void* BSConnectPoint_Children_CreateClone(void* value)
@@ -488,23 +489,6 @@ void BSConnectPoint_Children_IsEqual(void)
 
 // @f4 0x141d66970  bshavok/BSConnectPoint.cpp:342
 namespace ns_BSConnectPoint_Children_CreateObject {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool aligned);   // 0x141b0efd0
-    static MemoryManager* GetInstance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return (MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* manager, unsigned int* state);                 // 0x141b0f450
-};
-
 class NiObject {
 public:
     const void* const* vtable;
@@ -547,7 +531,7 @@ public:
 // src: PC_PDB_2019 0x141d66970
 NiObject* BSConnectPoint::Children::CreateObject()
 {
-    Children* node = (Children*)MemoryManager::GetInstance()->Allocate(sizeof(Children), 0, false);
+    Children* node = (Children*)MemoryManager::Instance().Allocate(sizeof(Children), 0, false);
     if (node) {
         NiExtraData_ctor_BSFixedString(node, &BSConnectPoint_Children_TagS);
         node->vtable = BSConnectPoint_Children_vftable;
@@ -2039,21 +2023,6 @@ extern "C" int BSConnectPoint_lambda_9c565d60_helper_func_cdecl(NiAVObject* pobj
 namespace ns_BSConnectPoint_lambda_45517b40_operator_call {
 // 0x141d69050
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    void Deallocate(void* ptr, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    static char MemoryManager_Instance_cbuffer[];
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -2066,7 +2035,7 @@ public:
         T* p = pPtr;
         if (p && _InterlockedDecrement(&p->refCount) == 0) {
             p->~T();
-            MemoryManager::GetSingleton()->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     BSTSmartPointer& operator=(BSTSmartPointer&& rhs) {
@@ -2703,21 +2672,13 @@ struct NiCollisionObject
     void* m_pkSceneObject;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void* bhkNPCollisionObject_ctor(void*, int, void*);
 
 int BSConnectPoint_lambda_778fbeb9_operator_call(Object* apArg1, bhkNPCollisionObject* apColObj)
 {
     if (apColObj->spSystem == apArg1->arData->pOldSystem)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+        void* result2 = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
         if (result2 != 0)
         {
             result2 = bhkNPCollisionObject_ctor(result2, apArg1->uicurrentBodyIdx->m0, apArg1->pnewSystem->m0);
@@ -5462,11 +5423,6 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTableEntry_NiPointer_NiAVObject_BSFlattenedBoneRef* apArg1, int apArg2)
 {
     apArg1->pNext = 0;
@@ -5489,11 +5445,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTab
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5501,10 +5453,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFlattenedBoneRef(BSTScatterTab
 
 // @f4 0x141d6b350
 namespace ns_BSConnectPoint_Children_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSConnectPoint_Children_dtor(void*, int);
 
 void* BSConnectPoint_Children_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -5512,11 +5460,7 @@ void* BSConnectPoint_Children_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSConnectPoint_Children_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5534,11 +5478,7 @@ struct Parents
     unsigned char m28; // +0x28
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSTArray_Clear_BSConnectPoint(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 void* NiExtraData_dtor(void*);
@@ -5551,11 +5491,7 @@ void* BSConnectPoint_Parents_scalar_deleting_dtor(Parents* apArg1, int apArg2)
     NiExtraData_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7347,7 +7283,6 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 void __fastcall MemoryManager_UpdateInitState(char*, uint32_t*);
-void __fastcall MemoryManager_Deallocate(void*, void*, bool);
 void __fastcall BSFixedString_dtor(void*);
 bool __fastcall BSTArrayHeapAllocator_Allocate(void*, uint32_t, uint32_t);
 bool __fastcall BSTArrayHeapAllocator_Reallocate(void*, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t);
@@ -7363,10 +7298,7 @@ struct SmartPtr {
             if (_InterlockedDecrement(&p->refCount) == 0) {
                 BSFixedString_dtor(reinterpret_cast<char*>(p) + 0x10);
                 BSFixedString_dtor(reinterpret_cast<char*>(p) + 0x8);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+                MemoryManager::Instance().Deallocate(p, false);
             }
         }
     }

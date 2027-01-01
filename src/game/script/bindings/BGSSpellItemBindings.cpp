@@ -463,11 +463,7 @@ union ParameterType {
     ParameterType(unsigned type) : value(0) { rawType = type; }
 };
 struct NativeParameter { const char* name; ParameterType type; };
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(void*, unsigned*);
-extern void* MemoryManager_Allocate(void*, size_t, size_t, bool);
 
 typedef bool (*CastCallback)(PapyrusVM*, unsigned, SpellItem*, TESObjectREFR*, TESObjectREFR*);
 typedef bool (*RemoteCastCallback)(PapyrusVM*, unsigned, SpellItem*, TESObjectREFR*, Actor*, TESObjectREFR*);
@@ -500,9 +496,7 @@ struct SpellNative {
     unsigned userFlags;
     const char* documentation;
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*);
 };
@@ -945,11 +939,6 @@ struct CastFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_vftable[];  // ConcreteDelayFunctorFactory<CastFunctor, 21> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(CastFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -960,10 +949,7 @@ CastFunctorFactory* CastFunctorFactory_ScalarDeletingDestructor(CastFunctorFacto
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_CAST);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -971,10 +957,6 @@ CastFunctorFactory* CastFunctorFactory_ScalarDeletingDestructor(CastFunctorFacto
 
 // @f4 0x1413e86e0
 namespace ns_BSScript_NativeFunction0_SpellItem_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_SpellItem_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -982,11 +964,7 @@ void* BSScript_NativeFunction0_SpellItem_bool_scalar_deleting_dtor(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -994,10 +972,6 @@ void* BSScript_NativeFunction0_SpellItem_bool_scalar_deleting_dtor(void* apArg1,
 
 // @f4 0x1413e8740
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_SpellItem_bool {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_SpellItem_bool(void* apArg1, int apArg2)
@@ -1005,11 +979,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_SpellItem_bool(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1021,20 +991,13 @@ namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_SpellItem {
 // object's destructor, then release the object back to the game heap.
 
 void BSScript_NF_util_NativeFunctionBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* heap, void* header);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 void* BSScript_NativeFunction3_scalar_deleting_dtor_SpellItem(void* object, uint32_t flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1042,10 +1005,6 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_SpellItem(void* object, uint
 
 // @f4 0x1413e8800
 namespace ns_BSScript_NativeLatentFunction2_scalar_deleting_dtor_SpellItem {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_SpellItem(void* apArg1, int apArg2)
@@ -1053,11 +1012,7 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_SpellItem(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1065,10 +1020,6 @@ void* BSScript_NativeLatentFunction2_scalar_deleting_dtor_SpellItem(void* apArg1
 
 // @f4 0x1413e8860
 namespace ns_BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem(void* apArg1, int apArg2)
@@ -1076,11 +1027,7 @@ void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1088,11 +1035,6 @@ void* BSScript_NativeLatentFunction3_scalar_deleting_dtor_SpellItem(void* apArg1
 
 // @f4 0x1413e88c0
 namespace ns_GameScript_CastFunctor_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager*, void* memory, bool aligned);
-
 struct IVirtualMachine {
     virtual void Destroy(uint32_t flags);
     volatile long uiRefCount;
@@ -1116,9 +1058,7 @@ CastFunctor* CastFunctor::GameScript_CastFunctor_scalar_deleting_dtor(uint32_t f
     GameScript_DelayFunctor_dtor();
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1319,18 +1259,6 @@ bool BSScript_NativeFunction2_StubHandler_CallStub_SpellItem_bool(LocalVariable&
 
 // @f4 0x1413e8bc0  game/script/BGSGameScriptDelayFunctor.h:136
 namespace ns_GameScript_ConcreteDelayFunctorFactory_GameScript_CastFunctor_21_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -1385,8 +1313,8 @@ public:
     DelayFunctor() : uiStackID(0) {}
     virtual ~DelayFunctor();
     virtual void Run(BSScript::Variable& arResult) = 0;
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     unsigned int uiStackID;
 };
 

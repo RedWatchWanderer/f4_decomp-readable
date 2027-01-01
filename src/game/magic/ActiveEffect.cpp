@@ -304,10 +304,6 @@ ActiveEffect::~ActiveEffect() throw()
 
 // @f4 0x140c4e610  game/magic/ActiveEffect.cpp:1032
 namespace ns_ActiveEffect_StopHitEffects {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 class Unknown_Item;
 
 // One node of a singly linked list; the head node is allocated too.
@@ -320,10 +316,7 @@ void BSSimpleList_ReferenceEffect_dtor(BSSimpleList_ReferenceEffect_ptr* node);
 
 inline void Unknown_Free(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 inline void Unknown_Delete(BSSimpleList_ReferenceEffect_ptr* node)
@@ -2572,25 +2565,6 @@ namespace ns_ReplaceTagsWithText_ActiveEffectReplaceTagsFunc {
 //      the parameter names)
 
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-};
-
-
 template <>
 class BSStringT<char, -1, DynamicMemoryManagementPol>
 {
@@ -2743,21 +2717,12 @@ char* CollectUsedUniqueIDsFunctor_ctor(char* self)
 namespace ns_ActiveEffectReplaceTagsFunc_dtor {
 struct ActiveEffectReplaceTagsFunc { layout::BSStringT_char_DynamicMemoryManagementPol cBuffer; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void ActiveEffectReplaceTagsFunc_dtor(ActiveEffectReplaceTagsFunc* apArg1)
 {
     void* obj = apArg1->cBuffer.pString;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        MemoryManager::Instance().Deallocate(obj, false);
         apArg1->cBuffer.pString = nullptr;
     }
 }
@@ -3122,11 +3087,6 @@ uint32_t StopHitEffectsVisitor_operator_call(void* arg0, ReferenceEffect* arHitE
 
 // @f4 0x140c51e10
 namespace ns_ActiveEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ActiveEffect;
 
 void ActiveEffect_dtor(ActiveEffect* object);  // ActiveEffect's destructor
@@ -3137,10 +3097,7 @@ void* ScalarDeletingDestructor(ActiveEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3148,11 +3105,6 @@ void* ScalarDeletingDestructor(ActiveEffect* object, unsigned int flags)
 
 // @f4 0x140c51e70
 namespace ns_ActiveEffectReferenceEffectController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ActiveEffectReferenceEffectController;
 
 void ActiveEffectReferenceEffectController_dtor(ActiveEffectReferenceEffectController* object);  // ActiveEffectReferenceEffectController's destructor
@@ -3163,10 +3115,7 @@ void* ScalarDeletingDestructor(ActiveEffectReferenceEffectController* object, un
 {
     ActiveEffectReferenceEffectController_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3174,11 +3123,6 @@ void* ScalarDeletingDestructor(ActiveEffectReferenceEffectController* object, un
 
 // @f4 0x140c51ed0
 namespace ns_ActiveEffect_ForEachHitEffectVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVForEachHitEffectVisitor@ActiveEffect@@)
 class ActiveEffect {
 public:
@@ -3194,10 +3138,7 @@ void* ScalarDeletingDestructor(ActiveEffect::ForEachHitEffectVisitor* object, un
 {
     object->ActiveEffect::ForEachHitEffectVisitor::~ForEachHitEffectVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3205,11 +3146,6 @@ void* ScalarDeletingDestructor(ActiveEffect::ForEachHitEffectVisitor* object, un
 
 // @f4 0x140c51f20
 namespace ns_StopHitEffectsVisitor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVForEachHitEffectVisitor@ActiveEffect@@)
 class ActiveEffect {
 public:
@@ -3231,10 +3167,7 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 {
     object->StopHitEffectsVisitor::~StopHitEffectsVisitor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3244,11 +3177,6 @@ void* ScalarDeletingDestructor(StopHitEffectsVisitor* object, unsigned int flags
 template unsigned int BSTArray<unsigned short, BSScrapArrayAllocator>::Add(unsigned short&&);
 
 // @f4 0x140c51fd0  bscore/BSSimpleList.inl:93
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
 
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* context),
@@ -3266,10 +3194,7 @@ void BSSimpleList_ReferenceEffect_AddHead(ValueChainNode* head, void** item, Val
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, context);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = MemoryManager::Instance().Allocate(sizeof(ValueChainNode), 0, false);
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;

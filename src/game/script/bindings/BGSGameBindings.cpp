@@ -1181,15 +1181,6 @@ enum RESET_3D_FLAGS { RESET_3D_MODEL = 1 };
 struct AIProcess {
   void Set3DUpdateFlag(RESET_3D_FLAGS flag);
 };
-struct MemoryManager {
-  void Deallocate(void* mem, bool aligned);
-
- protected:
-  static void UpdateInitState(char* mgr, unsigned int* fence);
-  friend void GameScript_st_Game_ShowFirstPersonGeometry(void*, unsigned int, void*, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;   // uiinitFence
 
 struct PlayerCharacter {
   virtual void vfunc0();
@@ -1378,10 +1369,7 @@ void GameScript_st_Game_ShowFirstPersonGeometry(void* apVM, unsigned int auiStac
       anim->RemoveAllParts();
       if (_InterlockedDecrement(&anim->uiRefCount) == 0) {
         anim->~BipedAnim();
-        if (MemoryManager_Instance_uiinitFence != 2) {
-          MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(anim, false);
+        MemoryManager::Instance().Deallocate(anim, false);
       }
     }
   }
@@ -2280,11 +2268,6 @@ bool GameScript_st_Game_IsFastTravelControlsEnabled()
 
 // @f4 0x1413c1980  game/script/bindings/BGSGameBindings.cpp:809
 namespace ns_GameScript_st_Game_IsFastTravelEnabled {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 bool PlayerCharacter_CanFastTravel(char*, uint32_t, void*);
 extern char* pPlayer;
 
@@ -2302,10 +2285,7 @@ bool GameScript_st_Game_IsFastTravelEnabled(char* apVM, uint32_t auiStackID)
     bool result3 = PlayerCharacter_CanFastTravel(player, auiStackID | 0xffffffff, &failureMessage);
     char* value4 = failureMessage.f0;
     if (value4 != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(value4, false);
+        MemoryManager::Instance().Deallocate(value4, false);
     }
     return result3;
 }
@@ -2580,19 +2560,12 @@ struct IFadeDoneCallback
 	unsigned int uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* GameScript_FadeThenMainMenuCallback_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void SendUIMessage_StartLoadingScreenFade(unsigned char, float, IFadeDoneCallback*, float);
 
 void GameScript_st_Game_QuitToMainMenu()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	IFadeDoneCallback* r1 = static_cast<IFadeDoneCallback*>(MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false));
+	IFadeDoneCallback* r1 = static_cast<IFadeDoneCallback*>(MemoryManager::Instance().Allocate(0x10, 0, false));
 	if (r1)
 	{
 	r1->uiRefCount = 0;
@@ -4181,10 +4154,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -4195,9 +4164,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -4418,10 +4385,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -4432,9 +4395,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 
@@ -7001,12 +6962,6 @@ void GameScript_PlayBinkFunctor_dtor(char* self)
 
 // @f4 0x1413c9ab0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_5d7495b6 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_5d7495b6 {
     const void* const* vtable;
@@ -7025,10 +6980,7 @@ CachedErrorMessageImpl_5d7495b6* CachedErrorMessageImpl_5d7495b6::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7044,11 +6996,6 @@ struct PlayBinkFunctorFactory
 
 extern const void* const GameScript_ConcreteDelayFunctorFactory_vftable_PlayBinkFunctor[];  // ConcreteDelayFunctorFactory<PlayBinkFunctor, 25> vftable
 
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void GameScript_DelayFunctorFactory_UnregisterFactory(uint32_t functorType);       // DelayFunctorFactory registry: unregister type
 void GameScript_DelayFunctorFactory_dtor(PlayBinkFunctorFactory* factory);  // DelayFunctorFactory base destructor
 
@@ -7059,10 +7006,7 @@ PlayBinkFunctorFactory* PlayBinkFunctorFactory_ScalarDeletingDestructor(PlayBink
     GameScript_DelayFunctorFactory_UnregisterFactory(GameScript::DelayFunctor::FUNCTOR_PLAY_BINK);
     GameScript_DelayFunctorFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, false);
+        MemoryManager::Instance().Deallocate(factory, false);
     }
     return factory;
 }
@@ -7070,10 +7014,6 @@ PlayBinkFunctorFactory* PlayBinkFunctorFactory_ScalarDeletingDestructor(PlayBink
 
 // @f4 0x1413c9b90
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_int {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_int(void* apArg1, int apArg2)
@@ -7081,11 +7021,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_int(void* apArg1, int apArg2
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7093,10 +7029,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_int(void* apArg1, int apArg2
 
 // @f4 0x1413c9bf0
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_float {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_float(void* apArg1, int apArg2)
@@ -7104,11 +7036,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_float(void* apArg1, int apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7116,10 +7044,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_float(void* apArg1, int apAr
 
 // @f4 0x1413c9c50
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_Actor(void* apArg1, int apArg2)
@@ -7127,11 +7051,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_Actor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7139,10 +7059,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_Actor(void
 
 // @f4 0x1413c9cb0
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR(void* apArg1, int apArg2)
@@ -7150,11 +7066,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7162,10 +7074,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
 
 // @f4 0x1413c9d10
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_ActorValueInfo {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_ActorValueInfo(void* apArg1, int apArg2)
@@ -7173,11 +7081,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_ActorValueInfo(void* apArg1,
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7185,10 +7089,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_ActorValueInfo(void* apArg1,
 
 // @f4 0x1413c9d70
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_ArrayWrapper_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_ArrayWrapper_Actor(void* apArg1, int apArg2)
@@ -7196,11 +7096,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_ArrayWrapper_Actor(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7208,10 +7104,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_ArrayWrapper_Actor(void* apA
 
 // @f4 0x1413c9dd0
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_bool {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_bool(void* apArg1, int apArg2)
@@ -7219,11 +7111,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_bool(void*
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7231,10 +7119,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_StaticFunctionTag_bool(void*
 
 // @f4 0x1413c9e30
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int_BSFixedString {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int_BSFixedString(void* apArg1, int apArg2)
@@ -7242,11 +7126,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int_BSFixe
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7254,10 +7134,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int_BSFixe
 
 // @f4 0x1413c9e90
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBindings {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBindings(void* apArg1, int apArg2)
@@ -7265,11 +7141,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBin
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7277,10 +7149,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBin
 
 // @f4 0x1413c9ef0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFixedString {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFixedString(void* apArg1, int apArg2)
@@ -7288,21 +7156,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFi
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BSFixedString
 
 // @f4 0x1413c9f50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESForm_int(void* apArg1, int apArg2)
@@ -7310,21 +7170,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESForm_int(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1413c9fb0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_BGSGameBindings {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_BGSGameBindings(void* apArg1, int apArg2)
@@ -7332,11 +7184,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7344,10 +7192,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
 
 // @f4 0x1413ca010
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int(void* apArg1, int apArg2)
@@ -7355,11 +7199,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7367,10 +7207,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_int(void* 
 
 // @f4 0x1413ca070
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBindings_2 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBindings_2(void* apArg1, int apArg2)
@@ -7378,11 +7214,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBin
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7390,12 +7222,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_BGSGameBin
 
 // @f4 0x1413ca0d0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_float_BGSGameBindings {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct NativeFunction;
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* function);
 
@@ -7409,9 +7235,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction1_scalar_deleting_dtor_St
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7419,10 +7243,6 @@ NativeFunction* NativeFunction::BSScript_NativeFunction1_scalar_deleting_dtor_St
 
 // @f4 0x1413ca130
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_Actor(void* apArg1, int apArg2)
@@ -7430,11 +7250,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_Actor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7443,10 +7259,6 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_StaticFunctionTag_Actor(void
 // @f4 0x1413ca190
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_bool_float {
 struct LocalMemoryManager;
-extern LocalMemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(LocalMemoryManager* pool, int* initFlag);
-void MemoryManager_Deallocate(LocalMemoryManager* pool, void* block, int flags);
 void BSScript_NF_util_NativeFunctionBase_dtor(void* object);
 
 // Original: BSScript::NativeFunction1<BSScript::StaticFunctionTag,bool,float>::scalar deleting destructor. src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the heap)
@@ -7454,9 +7266,7 @@ void* ScalarDeletingDestructor(void* object, unsigned int flags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7464,10 +7274,6 @@ void* ScalarDeletingDestructor(void* object, unsigned int flags)
 
 // @f4 0x1413ca1f0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_TESForm {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_TESForm(void* apArg1, int apArg2)
@@ -7475,11 +7281,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_TESForm(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7487,10 +7289,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_TESForm(vo
 
 // @f4 0x1413ca250
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_int {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_int(void* apArg1, int apArg2)
@@ -7498,11 +7296,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7510,10 +7304,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
 
 // @f4 0x1413ca2b0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_float {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedString_float(void* apArg1, int apArg2)
@@ -7521,11 +7311,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7533,10 +7319,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_BSFixedStr
 
 // @f4 0x1413ca310
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSSoundDescriptorForm {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSSoundDescriptorForm(void* apArg1, int apArg2)
@@ -7544,11 +7326,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSSoundDescriptorForm(void*
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7556,10 +7334,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSSoundDescriptorForm(void*
 
 // @f4 0x1413ca370
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGameBindings {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGameBindings(void* apArg1, int apArg2)
@@ -7567,11 +7341,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGa
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7579,10 +7349,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGa
 
 // @f4 0x1413ca3d0
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_ActorValueInfo {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_ActorValueInfo(void* apArg1, int apArg2)
@@ -7590,11 +7356,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_ActorValue
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7602,10 +7364,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_ActorValue
 
 // @f4 0x1413ca430
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSCameraShot {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSCameraShot(void* apArg1, int apArg2)
@@ -7613,11 +7371,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSCameraShot(void* apArg1, 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7625,10 +7379,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_BGSCameraShot(void* apArg1, 
 
 // @f4 0x1413ca490
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGameBindings_2 {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGameBindings_2(void* apArg1, int apArg2)
@@ -7636,11 +7386,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGa
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7648,10 +7394,6 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_StaticFunctionTag_bool_BGSGa
 
 // @f4 0x1413ca4f0
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_float {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_float(void* apArg1, int apArg2)
@@ -7659,11 +7401,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_float(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7671,10 +7409,6 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_float(void
 
 // @f4 0x1413ca550
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR_float {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR_float(void* apArg1, int apArg2)
@@ -7682,11 +7416,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7694,10 +7424,6 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
 
 // @f4 0x1413ca5b0
 namespace ns_BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_bool {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_bool(void* apArg1, int apArg2)
@@ -7705,11 +7431,7 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_bool(void*
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7717,10 +7439,6 @@ void* BSScript_NativeFunction3_scalar_deleting_dtor_StaticFunctionTag_bool(void*
 
 // @f4 0x1413ca610
 namespace ns_BSScript_NativeFunction4_scalar_deleting_dtor_StaticFunctionTag {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction4_scalar_deleting_dtor_StaticFunctionTag(void* apArg1, int apArg2)
@@ -7728,11 +7446,7 @@ void* BSScript_NativeFunction4_scalar_deleting_dtor_StaticFunctionTag(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7740,12 +7454,6 @@ void* BSScript_NativeFunction4_scalar_deleting_dtor_StaticFunctionTag(void* apAr
 
 // @f4 0x1413ca670
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSListForm {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct NativeFunction;
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* function);
 
@@ -7759,9 +7467,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction5_scalar_deleting_dtor_BG
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -7769,12 +7475,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction5_scalar_deleting_dtor_BG
 
 // @f4 0x1413ca6d0
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESForm {
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager initFence
-
 extern void BSScript_NF_util_NativeFunctionBase_dtor(void *thisPtr);                        // BSScript::NF_util::NativeFunctionBase::~NativeFunctionBase  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // BSScript::NativeFunction5<BSScript::StaticFunctionTag, TESObjectREFR *, TESForm *, float, float, float, float>::`scalar deleting destructor'  // src: PDB 1.10.155
 void *BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESForm(void *thisPtr, int shouldDeallocate)
@@ -7783,9 +7484,7 @@ void *BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESForm(vo
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        MemoryManager::Instance().Deallocate(thisPtr, false);
     }
     return thisPtr;
 }
@@ -7793,10 +7492,6 @@ void *BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESForm(vo
 
 // @f4 0x1413ca730
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESObjectREFR(void* apArg1, int apArg2)
@@ -7804,11 +7499,7 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7816,13 +7507,8 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_TESObjectR
 
 // @f4 0x1413ca790
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_bool {
-struct MemoryManager;
 struct HeapObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 void BSScript_NF_util_NativeFunctionBase_dtor(HeapObject* object);
 
 HeapObject* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_bool(HeapObject* object, uint32_t destroyFlags)
@@ -7830,11 +7516,7 @@ HeapObject* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_bool
     BSScript_NF_util_NativeFunctionBase_dtor(object);
     if (destroyFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -7842,10 +7524,6 @@ HeapObject* BSScript_NativeFunction5_scalar_deleting_dtor_StaticFunctionTag_bool
 
 // @f4 0x1413ca7f0
 namespace ns_BSScript_NativeFunction6_scalar_deleting_dtor_StaticFunctionTag {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction6_scalar_deleting_dtor_StaticFunctionTag(void* apArg1, int apArg2)
@@ -7853,11 +7531,7 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_StaticFunctionTag(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7865,10 +7539,6 @@ void* BSScript_NativeFunction6_scalar_deleting_dtor_StaticFunctionTag(void* apAr
 
 // @f4 0x1413ca850
 namespace ns_BSScript_NativeLatentFunction6_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction6_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7876,11 +7546,7 @@ void* BSScript_NativeLatentFunction6_scalar_deleting_dtor(void* apArg1, int apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -7888,13 +7554,6 @@ void* BSScript_NativeLatentFunction6_scalar_deleting_dtor(void* apArg1, int apAr
 
 // @f4 0x1413ca8b0
 namespace ns_GameScript_FadeThenMainMenuCallback_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IFadeDoneCallback, vtable slot 0 is its scalar deleting destructor)
 class IFadeDoneCallback
 {
@@ -7908,9 +7567,7 @@ void* IFadeDoneCallback::GameScript_FadeThenMainMenuCallback_scalar_deleting_dto
 {
 	this->IFadeDoneCallback::~IFadeDoneCallback();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -7935,11 +7592,8 @@ struct PlayBinkFunctor
     IVirtualMachine* pVM;      // 0x28
 };
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" void GameScript_DelayFunctor_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 // Destroys the functor and, when deleting is set, frees its storage.
 extern "C" PlayBinkFunctor* GameScript_PlayBinkFunctor_scalar_deleting_dtor(PlayBinkFunctor* self, uint32_t deleting)
@@ -7956,9 +7610,7 @@ extern "C" PlayBinkFunctor* GameScript_PlayBinkFunctor_scalar_deleting_dtor(Play
 
     if ((deleting & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

@@ -5,16 +5,6 @@
 #include <new>
 
 // @f4 0x142519a90  bspathfinding/BSPathingAvoidNode.cpp:126
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSPathingAvoidNodeArray;
 void BSTArrayHeapAllocator_ctor(BSPathingAvoidNodeArray* list);
@@ -42,7 +32,7 @@ void BSTArray_CopyTo_BSPathingAvoidNode(ChildOwner* owner, BSPathingAvoidNodeArr
 
 // Creates a child list and registers it with owner.
 BSPathingAvoidNodeArray* BSPathingAvoidNodeArray_Clone(ChildOwner* owner) {
-    void* memory = GetMemoryManager().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
     BSPathingAvoidNodeArray* list = memory ? new (memory) BSPathingAvoidNodeArray() : 0;
     BSTArray_CopyTo_BSPathingAvoidNode(owner, list);
     return list;

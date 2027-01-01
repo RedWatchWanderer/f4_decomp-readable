@@ -1059,10 +1059,6 @@ BGSLocation* TESForm_DefaultFormIDResolver_BGSLocation_operator_call(Context* co
 // @f4 0x1403736b0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1084,10 +1080,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteFormFactory_BGSEncounterZone
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1097,10 +1090,6 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteFormFactory_BGSEncounterZone
 // @f4 0x140373720
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSEncounterZone_106_61_7_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1122,10 +1111,7 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteObjectFormFactory_BGSEncount
 {
     object->ConcreteFormFactory<BGSEncounterZone, 106>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1134,13 +1120,6 @@ ConcreteFormFactory<BGSEncounterZone, 106>* ConcreteObjectFormFactory_BGSEncount
 
 // @f4 0x140373790
 namespace ns_BGSEncounterZone_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -1157,9 +1136,7 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 {
 	this->BGSEncounterZone::~BGSEncounterZone();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1167,10 +1144,6 @@ void* BGSEncounterZone::BGSEncounterZone_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x140373800  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool) throw();
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 class TESFileArray;
@@ -1216,9 +1189,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140373800
 TESForm* ConcreteFormFactory<BGSEncounterZone, 106>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSEncounterZone), 0, false);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSEncounterZone), 0, false);
     return new (storage) BGSEncounterZone;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEncounterZone_106_Create

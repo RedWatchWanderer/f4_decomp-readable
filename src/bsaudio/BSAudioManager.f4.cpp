@@ -247,17 +247,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-public:
-    friend class BSAudioManager;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 void BSAudioAPIInitializer_InitSDM();
 
 extern BSNullImplAudio NullAudioPlatform;
@@ -267,9 +256,7 @@ public:
     BSAudioManager() throw();
     static void InitSDM();
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     char pad[568];
 };
@@ -326,16 +313,6 @@ namespace BSAudioAPIInitializer {
 void KillSDM();
 }
 
-class MemoryManager {
-public:
-    void Deallocate(void* apMem, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-    friend class BSAudioManager;
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSAudio* tPlatformInstanceS;
 extern BSAudio NullAudioPlatform;
 
@@ -369,10 +346,7 @@ void BSAudioManager::KillSDM()
     BSAudioManager* pManager = tManagerInstanceS;
     if (pManager) {
         pManager->~BSAudioManager();
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(pManager, false);
+        MemoryManager::Instance().Deallocate(pManager, false);
     }
     tManagerInstanceS = 0;
 }
@@ -3075,23 +3049,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* pBlock, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 
 namespace BSResource { struct ID; }
 
@@ -3216,7 +3173,7 @@ void BSAudioManager::ClearCache()
         node->pNext->pPrev = node->pPrev;
         node->pPrev = 0;
         node->pNext = 0;
-        MemoryManager::GetSingleton().Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
         iter = BSTListIterator<BSGameSound*>(next);
         tPlatformInstanceS->ReleaseGameSound(psoundToDelete);
     }

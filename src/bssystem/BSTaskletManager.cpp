@@ -458,11 +458,6 @@ void BSTaskletData_OnComplete(BSTaskletData* object)
 
 // @f4 0x141b6cab0
 namespace ns_BSTasklet_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTasklet@@)
 class BSTasklet {
 public:
@@ -475,10 +470,7 @@ void* ScalarDeletingDestructor(BSTasklet* object, unsigned int flags)
 {
     object->BSTasklet::~BSTasklet();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -486,11 +478,6 @@ void* ScalarDeletingDestructor(BSTasklet* object, unsigned int flags)
 
 // @f4 0x141b6cb00
 namespace ns_BSTaskletData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletData@@)
 class BSTaskletData {
 public:
@@ -503,10 +490,7 @@ void* ScalarDeletingDestructor(BSTaskletData* object, unsigned int flags)
 {
     object->BSTaskletData::~BSTaskletData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -514,11 +498,6 @@ void* ScalarDeletingDestructor(BSTaskletData* object, unsigned int flags)
 
 // @f4 0x141b6cb50
 namespace ns_BSTaskletGroupData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletGroupData@@)
 class BSTaskletGroupData {
 public:
@@ -531,10 +510,7 @@ void* ScalarDeletingDestructor(BSTaskletGroupData* object, unsigned int flags)
 {
     object->BSTaskletGroupData::~BSTaskletGroupData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -542,11 +518,6 @@ void* ScalarDeletingDestructor(BSTaskletGroupData* object, unsigned int flags)
 
 // @f4 0x141b6cba0
 namespace ns_BSTaskletManagerCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSTaskletManagerCallback@@)
 class BSTaskletManagerCallback {
 public:
@@ -559,10 +530,7 @@ void* ScalarDeletingDestructor(BSTaskletManagerCallback* object, unsigned int fl
 {
     object->BSTaskletManagerCallback::~BSTaskletManagerCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

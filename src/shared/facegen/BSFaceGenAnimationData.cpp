@@ -1093,13 +1093,7 @@ int BSFaceGenAnimationData_lambda_3cef1b28_operator_call(TypeMatcher* matcher, F
 
 // @f4 0x140669c90
 namespace ns_BSFaceGenAnimationData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenAnimationData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenAnimationData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1107,9 +1101,7 @@ void* BSFaceGenAnimationData_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenAnimationData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

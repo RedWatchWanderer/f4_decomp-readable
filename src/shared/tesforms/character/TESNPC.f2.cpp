@@ -685,11 +685,6 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
 
 // @f4 0x1405bc9f0  shared/tesforms/character/TESNPC.cpp:4766
 namespace ns_TESNPC_Revert {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // The pending model data (+0x1B8): its node at +0xA0.
 
 // The object being updated.
@@ -765,10 +760,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
     if (C9F0Became(apLoadGameBuffer, 11)) {
         void* cache = object->pHeadRelatedData;
         if (cache) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(cache, false);
+            MemoryManager::Instance().Deallocate(cache, false);
             object->pHeadRelatedData = NULL;
         }
         cresetFlags |= 8;
@@ -792,18 +784,6 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1405bfec0  shared/tesforms/character/TESNPC.cpp:7090
 namespace ns_TESNPC_SetBodyMorphRegionValue {
 // src: PC_PDB_2019 0x1405bfec0
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(char* apManager, uint32_t* apState);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
 
 struct BSTArrayHeapAllocatorParts : BSTArrayHeapAllocator
 {
@@ -831,8 +811,8 @@ public:
 		static_cast<BSTArrayHeapAllocatorParts*>(static_cast<Allocator*>(this))->BSTArrayHeapAllocator_dtor();
 	}
 
-	void* operator new(size_t aSize) { return GetMemoryManager().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+	void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
+	void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	void AddDefault(uint32_t auiCount)
 	{
@@ -887,7 +867,7 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 			if (pArray)
 			{
 				pArray->~BSTArray();
-				GetMemoryManager().Deallocate(pArray, false);
+				MemoryManager::Instance().Deallocate(pArray, false);
 			}
 			pMorphRegionSliderValuesA = 0;
 		}

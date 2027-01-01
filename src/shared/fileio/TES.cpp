@@ -700,13 +700,9 @@ struct TES {
 };
 
 extern unsigned uGridsToLoad_uValue_str;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern SettingT<INIPrefSettingCollection> uGridsToLoad;
 
 void SettingHandlerMap_SettingUpdated(const Setting* setting);
-void MemoryManager_UpdateInitState(void* state, void* counter);
-void* MemoryManager_Allocate(void* manager, size_t size, unsigned int alignment, bool zero);
 GridCellArray* GridCellArray_ctor(GridCellArray* self);
 bool GridArray_SetCenter(GridArray* self, int x, int y);
 
@@ -728,10 +724,8 @@ void TES::ResizeGrid(unsigned int aiNewGridSize) throw()
     {
         uGridsToLoad_uValue_str = aiNewGridSize;
         SettingHandlerMap_SettingUpdated(&uGridsToLoad);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x68, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
         GridCellArray* pnewGrid = memory ? GridCellArray_ctor(static_cast<GridCellArray*>(memory)) : nullptr;
 
         GridArray_SetCenter(pnewGrid, tes->pGridCellA->iCenterX, tes->pGridCellA->iCenterY);
@@ -797,8 +791,6 @@ void TES::TES_CleanUpUnusedTextures(bool abWaitForCompletion)
 
 // @f4 0x1400f67c0  shared/fileio/TES.cpp:3138
 namespace ns_TES_UpdateCellAnimations {
-class MemoryManager;
-class ScrapHeap;
 namespace BSJobs {
 class JobList;
 }
@@ -810,13 +802,9 @@ struct Sky
     float fWindAngle;  // 320
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern float fCellAppTime;
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 void ScrapHeap_SetKeepPages(ScrapHeap* heap);
 void ScrapHeap_ClearKeepPages(ScrapHeap* heap);
 void BSWindModifier_SetWind(float yaw, float pitch);
@@ -846,9 +834,7 @@ struct TES
 
 void TES::TES_UpdateCellAnimations(BSJobs::JobList* apJobList)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_SetKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
+    ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 
     TESObjectCELL* pcell = pInteriorCell;
     if (pcell)
@@ -875,9 +861,7 @@ void TES::TES_UpdateCellAnimations(BSJobs::JobList* apJobList)
 
     FOCollisionListener_DealObjectDamage(BSTSingletonSDMBase_pinstanceS_FOCollisionListener);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ScrapHeap_ClearKeepPages(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer));
+    ScrapHeap_ClearKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 }
 }   // namespace ns_TES_UpdateCellAnimations
 
@@ -1656,7 +1640,6 @@ namespace ns_TES_RunReferenceMovement {
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();  // BSTArrayBase::BSTArrayBase
 extern void BSTArrayBase_dtor(BSTArrayBase* self) throw();  // BSTArrayBase::~BSTArrayBase
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     void Deallocate() throw();
@@ -4138,17 +4121,6 @@ bool TES_IsHandleInQueuedRefArray(TES* unused, uint32_t* ahRef)
 
 // @f4 0x1400fcd90  shared/fileio/TES.cpp:8356
 namespace ns_TES_InitGridCellArray {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class GridCellArray {
 public:
     virtual ~GridCellArray();
@@ -4169,7 +4141,7 @@ void TES::TES_InitGridCellArray(bool abInitStatics) {
     if (pGridCellA) {
         delete pGridCellA;
     }
-    void* memory = GetMemoryManager()->Allocate(0x68, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x68, 0, false);
     GridCellArray* created = memory ? GridCellArray_ctor(memory) : 0;
     pGridCellA = created;
     GridCellArray_Init(created, abInitStatics);
@@ -5857,7 +5829,6 @@ bool TES_FindClosestReferenceOfBaseObjectWithinRadius(const void* self, const vo
 
 // @f4 0x1400feec0  shared/fileio/TES.cpp:10781
 namespace ns_TES_FindRandomReferenceOfBaseObjectWithinRadius {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -6151,7 +6122,6 @@ bool TES_FindClosestReferenceOfAnyBaseObjectOfSetWithinRadius(const void* self, 
 
 // @f4 0x1400ff1d0  shared/fileio/TES.cpp:10864
 namespace ns_TES_FindRandomReferenceOfAnyBaseObjectOfSetWithinRadius {
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* pScrapHeap;
@@ -8660,8 +8630,6 @@ unsigned int ActorBaseTupleArray::BSTArray_Add_TESActorBase(TESActorBase* aP0, u
 
 // @f4 0x140102000  bscore/bstarrayalg.h:351
 namespace ns_AddUnique_TESObjectCELL_BSScrapArrayAllocator {
-class ScrapHeap;
-
 struct BSScrapArrayOfPointers {
     BSScrapArrayAllocator allocator;
     BSTArrayBase base;
@@ -10899,7 +10867,6 @@ struct Unknown_Functor {
     void* allocator;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
     ScrapHeap* allocator;

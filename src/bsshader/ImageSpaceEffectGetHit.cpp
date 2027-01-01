@@ -8,6 +8,7 @@
 #include "types/ImageSpaceModData.h"
 #include "types/ImageSpaceTexture.h"
 #include "layout/ImageSpaceManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -164,9 +165,6 @@ void ImageSpaceEffectGetHit_dtor(ImageSpaceEffectGetHit* apArg1)
 
 // @f4 0x142899870  bsshader/ImageSpaceEffectGetHit.cpp:68
 namespace ns_ImageSpaceEffectGetHit_Setup {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct InputSlots {
     void* items[4];
 };
@@ -234,8 +232,6 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Tex
 void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectGetHit* effect, int slot, int input, uint32_t filter);
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectGetHit* effect, int slot, void* source, void* param, int filter);
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectGetHit* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* shader);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam* shader, int countA, int countB);
 
@@ -256,10 +252,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x90, 0, false);
     ImageSpaceShaderParam* pparam;
     if (memory)
         pparam = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
@@ -480,11 +473,7 @@ void* ImageSpaceEffectGetHit_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectGetHit_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

@@ -253,11 +253,8 @@ struct Actor
 	Member110_Result5 k110;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_ProcessLists;
 extern unsigned __int64 pPlayer;
-void MemoryManager_UpdateInitState(void*, void*);
 Result2* DisguiseEffect_DetectionChecker_ctor(unsigned __int64, DisguiseEffect*);
 void ProcessLists_ForHighProcessArray_DisguiseEffect(unsigned __int64, void*);
 void DetectionCollector_Start(Result2*);
@@ -268,11 +265,7 @@ void DisguiseEffect::InitiateDetectionCheck()
 {
 	Local8 initiateDetection;
 	eState = 0;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)MemoryManager::Instance().Allocate(0x40, 0, false);
 	Result2* v0;
 	if (r1)
 	{
@@ -892,22 +885,14 @@ DisguiseEffect::DisguiseEffect() : eState(0)
 
 // @f4 0x140c5be60
 namespace ns_DisguiseEffect_DetectionChecker_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void DetectionCollector_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* DisguiseEffect_DetectionChecker_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     DetectionCollector_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -915,11 +900,6 @@ void* DisguiseEffect_DetectionChecker_scalar_deleting_dtor(void* apArg1, int apA
 
 // @f4 0x140c5bec0
 namespace ns_DisguiseEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DisguiseEffect;
 
 void ActiveEffect_dtor(DisguiseEffect* object);  // DisguiseEffect's destructor
@@ -930,10 +910,7 @@ void* ScalarDeletingDestructor(DisguiseEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

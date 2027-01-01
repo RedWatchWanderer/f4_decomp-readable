@@ -349,14 +349,8 @@ void SaveBinary(NiPointLightStreamView* object, NiStream& stream)
 
 // @f4 0x141ba86f0  gamebryo/corelibs/nimain/NiPointLight.cpp:54
 namespace ns_NiPointLight_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size, uint32_t alignment) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, true);
+    return MemoryManager::Instance().Allocate(size, alignment, true);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -466,10 +460,6 @@ NiPointLight* NiPointLight_ctor(NiPointLight* apThis)
 }   // namespace ns_NiPointLight_ctor
 
 // @f4 0x141ba8830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiLight_dtor(void*, int);
 
 void* NiPointLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -477,11 +467,7 @@ void* NiPointLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
