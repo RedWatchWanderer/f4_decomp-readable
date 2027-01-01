@@ -15,6 +15,7 @@
 #include "NiPoint3.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -1360,7 +1361,7 @@ int BSVisit_TraverseScenegraphGeometries_lambda_aedd03bc(Object*, void*);
 
 void nsWorkshopMenu_Fade3D(NiAVObject* apObj, float aAlpha)
 {
-    AlphaProperty* created = (AlphaProperty*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    AlphaProperty* created = (AlphaProperty*)operator new(0x30);
     if (created) {
         NiObjectNET_ctor(created);
         created->vtable = &NiAlphaProperty_vftable;
@@ -3482,7 +3483,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_16(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3500,7 +3501,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_17(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3518,7 +3519,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_18(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3536,7 +3537,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_19(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3554,7 +3555,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_20(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3572,7 +3573,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_21(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3590,7 +3591,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_22(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3608,7 +3609,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_23(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3626,7 +3627,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_24(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3644,7 +3645,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_33(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3662,7 +3663,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_34(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3680,7 +3681,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_35(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3698,7 +3699,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_36(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3717,10 +3718,6 @@ class Created_BSGFxShaderFXTarget_ctor_Value_char
 public:
     Created_BSGFxShaderFXTarget_ctor_Value_char(BSGFxObject* owner, void* argument) throw();
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char data[0xb0];
@@ -3755,7 +3752,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_50(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3773,7 +3770,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_53(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3791,7 +3788,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_14(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -3809,7 +3806,7 @@ Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* sec
 // Allocates and constructs an object, stores it through the output pointer (null on failure) and returns the pointer.
 Object** BSGFxObject_AcquireMember_BSGFxShaderFXTarget_char_15(void* first, Object** result, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* object = 0;
     if (memory)
         object = BSGFxShaderFXTarget_ctor_Value_char(memory, first, arParam1);
@@ -5885,7 +5882,7 @@ struct std_unique_ptr_WorkshopMenu_FXWorkshopMenu
 
 void BSGFxObject_make_unique_ptr_WorkshopMenu(std_unique_ptr_WorkshopMenu_FXWorkshopMenu* dst, void* arParam1)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x1e8, 0, false);
+    void* memory = operator new(0x1e8);
     std_unique_ptr_WorkshopMenu_FXWorkshopMenu made(memory ? new (memory) FXWorkshopMenu(arParam1) : 0);
     *dst = made;
 }
@@ -7054,7 +7051,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::BuildableAreaEvent>* objec
 {
     object->BSTEventSink<Workshop::BuildableAreaEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7081,7 +7078,7 @@ void* ScalarDeletingDestructor(BSTEventSink<Workshop::PlacementStatusEvent>* obj
 {
     object->BSTEventSink<Workshop::PlacementStatusEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7106,7 +7103,7 @@ void* ScalarDeletingDestructor(BSTEventSink<UserEventEnabledEvent>* object, unsi
 {
     object->BSTEventSink<UserEventEnabledEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7121,7 +7118,7 @@ void* BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor(void* apArg1,
     BaseLoadedInventoryModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7130,7 +7127,7 @@ void* BSTTuple_DisplayItemModel_TESObjectREFR_scalar_deleting_dtor(void* apArg1,
 // @f4 0x140bff5a0
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTTuple_scalar_deleting_dtor_nsInventory3DManager(void** self, uint32_t flags) {
@@ -7153,7 +7150,7 @@ void* WorkshopMenu_FXWorkshopMenu_scalar_deleting_dtor(void* apArg1, int apArg2)
     WorkshopMenu_FXWorkshopMenu_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7173,7 +7170,7 @@ void* ScalarDeletingDestructor(nsInventory3DManager::NewInventoryMenuItemLoadTas
 {
     nsInventory3DManager_NewInventoryMenuItemLoadTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7252,7 +7249,7 @@ void* WorkshopMenuGeometry_scalar_deleting_dtor(WorkshopMenuGeometry* apArg1, in
     SimpleAnimationGraphManagerHolder_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7272,7 +7269,7 @@ void* ScalarDeletingDestructor(nsInventory3DManager::WorkshopMenuItemLoadTask* o
 {
     nsInventory3DManager_WorkshopMenuItemLoadTask_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7292,7 +7289,7 @@ void* ScalarDeletingDestructor(nsWorkshopMenu::WorkshopMenuPromptRequest* object
 {
     IPromptMenuRequest_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -8583,7 +8580,7 @@ void atexit_nsWorkshopMenu_spInputLayer()
     SharedData* data = nsWorkshopMenu_spInputLayer;
     if (data && BSInputEnableLayer_DecRef(data) == 0)
     {
-        MemoryManager::Instance().Deallocate(data, false);
+        operator delete(data);
     }
 }
 }   // namespace ns_atexit_nsWorkshopMenu_spInputLayer

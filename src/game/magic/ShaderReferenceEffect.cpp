@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/EntryNode.h"
 #include "shared/HandleOwner.h"
@@ -2361,7 +2361,7 @@ void* BSTTuple_scalar_deleting_dtor_BSResource(BSTTuple* apArg1, uint32_t apArg2
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2387,7 +2387,7 @@ void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2405,7 +2405,7 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
 {
     ShaderReferenceEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2537,7 +2537,7 @@ ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_c
     const int initialized = 2;
 
     const size_t objectSize = 0x120;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return ShaderReferenceEffect_ctor(storage);
     }

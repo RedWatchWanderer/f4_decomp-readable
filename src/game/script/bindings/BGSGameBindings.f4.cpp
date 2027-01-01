@@ -38,7 +38,7 @@
 #include "types/TESFaction.h"
 #include "types/TESWeather.h"
 #include "enums/BSContainer.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413c00e0  game/script/bindings/BGSGameBindings.cpp:213
 namespace ns_GameScript_st_Game_AdvanceSkill {
@@ -593,7 +593,7 @@ GameScript::DelayFunctor* CreatePlayBinkFunctor(void* apMemory, const BSFixedStr
 // src: PC_PDB_2019 0x1413c1b90
 bool GameScript_latentST_Game_PlayBink(BSScript::IVirtualMachine* apVM, unsigned int auiStackID, void*, const BSFixedString& arg1, bool arg2, bool arg3, bool arg4, bool arg5, bool arg6)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x30, 0, false);
+    void* memory = operator new(0x30);
     GameScript::DelayFunctor* functor;
     if (memory)
         functor = GameScript_PlayBinkFunctor_ctor::CreatePlayBinkFunctor(memory, arg1, arg2, arg3, arg4, arg5, arg6, apVM, auiStackID);
@@ -673,7 +673,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };
@@ -801,7 +801,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager::Instance().Deallocate(p, false);
+            ourFree(p);
         }
     }
 };

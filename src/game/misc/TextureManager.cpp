@@ -10,7 +10,7 @@
 #include "BSFixedString.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
@@ -103,7 +103,7 @@ struct ProcessObjectsCheck {
 
 extern "C" ProcessObjectsCheck* ProcessObjectsCheck_ctor(ProcessObjectsCheck* self)
 {
-    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(MemoryManager::Instance().Allocate(0x58, false, false));
+    ProcessObjectsLocal* obj = static_cast<ProcessObjectsLocal*>(operator new(0x58));
     void* zero = nullptr;
     if (obj != nullptr) {
         *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(obj) + 0x10) = zero;
@@ -1924,7 +1924,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSResource::CacheEvent>* object, uns
 {
     object->BSTEventSink<BSResource::CacheEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1954,7 +1954,7 @@ void* ArchiveCacheEvent_scalar_deleting_dtor(ArchiveCacheEvent* apArg1, int apAr
     apArg1->m0 = BSTEventSink_BSResource_CacheEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1979,7 +1979,7 @@ void* BSTEventSink<CellAttachDetachEvent>::CellDetachWatcher_scalar_deleting_dto
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2002,7 +2002,7 @@ void* ScalarDeletingDestructor(BSShaderProperty::ForEachVisitor* object, unsigne
 {
     object->BSShaderProperty::ForEachVisitor::~ForEachVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2020,7 +2020,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2038,7 +2038,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2056,7 +2056,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2074,7 +2074,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2091,7 +2091,7 @@ char* ProcessObjects_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = ProcessObjects_vftable;
     *reinterpret_cast<char**>((arg0 + 0x8)) = BSShaderProperty_ForEachVisitor_vftable;
     if ((arg1 & 1) != 0) {
-        MemoryManager::Instance().Deallocate(arg0, false);
+        operator delete(arg0);
     }
     return arg0;
 }
@@ -2109,7 +2109,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2127,7 +2127,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2145,7 +2145,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2163,7 +2163,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->visitorVtable = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2192,7 +2192,7 @@ ProcessObjects* ProcessObjects_ScalarDeletingDestructor(ProcessObjects* object, 
     object->vtable = ProcessObjects_vftable;
     object->vtable08 = BSShaderProperty_ForEachVisitor_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

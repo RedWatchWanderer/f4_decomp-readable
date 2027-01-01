@@ -1,7 +1,7 @@
 // Functions of game/magic/NightEyeEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
@@ -278,7 +278,7 @@ void* ScalarDeletingDestructor(NightEyeEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

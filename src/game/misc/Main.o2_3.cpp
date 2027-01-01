@@ -1,6 +1,7 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <time.h>
 #include <windows.h>
@@ -41,7 +42,7 @@ void BSTEventSource_MainStatus_StageEvent_Notify(void* p, int* a);
 
 static inline void* HeapAlloc_FUN(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct ContextSave {

@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/DispatchObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141353a70  game/script/BGSGameScriptSavePatcher.cpp:17
 namespace ns_GameScript_SavePatcher_dtor {
@@ -43,7 +43,7 @@ namespace GameScript
 	{
 		this->SavePatcher::~SavePatcher();
 		if (flags & 1) {
-			MemoryManager::Instance().Deallocate(this, false);
+			operator delete(this);
 		}
 		return this;
 	}

@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
@@ -110,8 +111,6 @@ public:
             if (aFunction(*it) != BSContainer::kContinue)
                 break;
     }
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 template <class T> inline void SwapItems(T& aLeft, T& aRight)
 {
@@ -614,7 +613,6 @@ class FaceGenData
 public:
     FaceGenData();
     ~FaceGenData() {}
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef()
@@ -995,9 +993,6 @@ struct Group {
 typedef BGSCharacterMorph::Group Group;
 typedef BGSCharacterMorph::Preset Preset;
 struct PresetArray : MorphArray<Preset> {
-  void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   __forceinline explicit PresetArray(unsigned count) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     InitialReserve(allocator, count, sizeof(Preset));

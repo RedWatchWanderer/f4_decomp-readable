@@ -24,6 +24,7 @@
 #include <memory>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
@@ -5520,7 +5521,7 @@ struct BSTSmallArray {
 // src: reasoned name
 void* AddItem(void* first, BSTSmallArray* arArray, void* arInit)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x218, false, false);
+    void* memory = operator new(0x218);
     if (memory != NULL)
         memory = VATSMenuPrivate_VatsMenuObj_FXPartInfo_ctor(memory, first, arInit);
     BSTArray_Add_FXPartInfo(arArray, memory);
@@ -5601,7 +5602,7 @@ struct UsesBSGFXFunctionHandler : BSTArrayHeapAllocator, BSTArrayBase {
 // Binds a method of the VATS menu object into a new callback and appends it to the array (a null entry when allocation fails).
 void UsesBSGFXFunctionHandler::UsesBSGFXFunctionHandler_AddFunction_VATSMenuPrivate_VatsMenuObj(VatsMenuObj* arOwner, VatsFunction::Method pMemberFunc, void* arFuncName, void* arFlashTarget)
 {
-    void* memory = MemoryManager::Instance().Allocate(sizeof(VatsFunction), 0, false);
+    void* memory = operator new(sizeof(VatsFunction));
     VatsFunction* function = memory ? ConstructVatsFunction(memory, arOwner, pMemberFunc, arFuncName, arFlashTarget) : 0;
     PushBack(function);
 }
@@ -9423,7 +9424,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_26(void** self, uint32_t flags) {
@@ -9442,7 +9443,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_896(void** self, uint32_t flags) {
@@ -9461,7 +9462,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_168(void** self, uint32_t flags) {
@@ -9480,7 +9481,7 @@ extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2944(void** self, uint32_t flags) {
@@ -9513,7 +9514,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<ShowingVATSCrit
 {
     object->BSTEventSink<BSTValueRequestEvent<ShowingVATSCritAnim>>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9534,7 +9535,7 @@ Object* BSTFunction_VATSMenuPrivate_VatsMenuObj_scalar_deleting_dtor(Object* apT
 	BSGFxFunctionBase_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -9559,7 +9560,7 @@ void* BSTSmallArray_VATSMenuPrivate_ActionInfo_3_scalar_deleting_dtor(Object* ap
     BSTArrayBase_dtor(&apArg1->mb0);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9579,7 +9580,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<ShowingVATSCritAnim>* object,
 {
     BSTValueEventSource_ShowingVATSCritAnim_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -9654,7 +9655,7 @@ std_unique_ptr_VATSMenuPrivate_VatsMenuObj_FXPartInfo* std_unique_ptr_scalar_del
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -9742,7 +9743,7 @@ void* VATSMenuPrivate_ActionInfo_scalar_deleting_dtor(ActionInfo* apArg1, int ap
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9771,7 +9772,7 @@ FXPartInfo* VATSMenuPrivate_VatsMenuObj_FXPartInfo_scalar_deleting_dtor(FXPartIn
 	BSGFxShaderFXTarget_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -9865,7 +9866,7 @@ void* HUDActionPointData_scalar_deleting_dtor(HUDActionPointData* p, unsigned in
     p->m_vptr = IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_HUDActionPointData_scalar_deleting_dtor
@@ -9882,7 +9883,7 @@ void* VATSMenuPrivate_PartInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     VATSMenuPrivate_PartInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9927,7 +9928,7 @@ void* Scaleform_RefCountImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     Scaleform_RefCountImplCore_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9993,7 +9994,7 @@ void* ScalarDeletingDestructor(VATSMenuPrivate::VatsMenuObj* object, unsigned in
 {
     VATSMenuPrivate_VatsMenuObj_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -10631,7 +10632,7 @@ template void BSTArray<BSTTuple<TESObjectREFR*,BGSBodyPart const*>, BSScrapArray
 namespace ns_BSTArray_VATSMenuPrivate_PotentialVATSTarget_BSTArrayHeapAllocator_Clear {
 static inline void HeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct VatsEffectTarget {
@@ -11138,9 +11139,6 @@ public:
         return _InterlockedDecrement(&uiRefCount);
     }
     ~VatsEffectTarget() { VatsEffectTarget_dtor(this); }
-    static void operator delete(void* object) {
-        MemoryManager::Instance().Deallocate(object, false);
-    }
 };
 
 template<class T> class BSTSmartPointer {

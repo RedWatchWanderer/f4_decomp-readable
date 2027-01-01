@@ -1,6 +1,6 @@
 // Functions of game/interface/menus/PipboySpecialMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ConstructedObject.h"
@@ -272,7 +272,7 @@ void* ScalarDeletingDestructor(PipboySpecialMenu* object, unsigned int flags)
 {
     object->PipboySpecialMenu::~PipboySpecialMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

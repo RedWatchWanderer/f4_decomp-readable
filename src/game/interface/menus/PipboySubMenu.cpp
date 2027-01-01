@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
@@ -247,7 +247,7 @@ void* ScalarDeletingDestructor(PipboySubMenu* object, unsigned int flags)
 {
     object->PipboySubMenu::~PipboySubMenu();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

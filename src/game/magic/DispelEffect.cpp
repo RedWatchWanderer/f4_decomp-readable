@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <type_traits>
 #include "BSTArray.h"
@@ -496,7 +496,7 @@ void* ScalarDeletingDestructor(DispelEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

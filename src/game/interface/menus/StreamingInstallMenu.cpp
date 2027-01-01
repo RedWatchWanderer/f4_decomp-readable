@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/AllocatorStub.h"
 #include "shared/ManagedObject.h"
@@ -760,7 +761,7 @@ BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, v
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_30(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
@@ -1036,7 +1037,7 @@ void atexit_StreamingInstallMenu_VideoToPlay()
     void* rbx = StreamingInstallMenu_VideoToPlay;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlay = 0;
     }
 }
@@ -1051,7 +1052,7 @@ void atexit_StreamingInstallMenu_VideoToPlaySuffixToTry()
     void* rbx = StreamingInstallMenu_VideoToPlaySuffixToTry;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlaySuffixToTry = 0;
     }
 }

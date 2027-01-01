@@ -21,6 +21,7 @@
 #include "shared/ReferenceHandle.h"
 #include "shared/TESDataHandler.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "AIProcess.h"
 #include "BSFixedString.h"
 #include "shared/BSAutoLockWriteLockPolicy.h"
@@ -260,8 +261,7 @@ void BGSSaveLoadGame::InitForms(bool abLoadModels) {
           form->iFormFlags &= ~0x200000u;
         }
       }
-      MemoryManager::Instance().Deallocate(ploadFormData,
-                    false);
+      operator delete(ploadFormData);
     }
     BGSSaveLoadGame_PerformQueuedMoveToEditorLocations(this);
   }

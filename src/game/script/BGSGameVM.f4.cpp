@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include <intrin.h>
@@ -552,8 +553,6 @@ public:
     Store() : pFile(0), bUnk38(false), bUnk39(true) {}
     virtual ~Store();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pFile;
     BSTSmartPointer<BSStorage> spUnk28;
@@ -1114,10 +1113,6 @@ public:
   virtual ~Logger();
   Logger(const char *name)
       : ErrorLogger(name), sLogFolder("Logs/Script/User"), pLog(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size,
-                         0, false);
-  }
 };
 } // namespace GameScript
 extern bool ValidateUserLogName(const BSFixedString &);
@@ -2444,8 +2439,6 @@ class IMessageBoxCallback {
 public:
     IMessageBoxCallback() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-
     const void* pVTable;
     uint32_t uiRefCount;
 };
@@ -2994,7 +2987,6 @@ struct BSCounterStorage {
 template <class Allocator>
 class BSMemStorageAllocated : public BSStorage {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     explicit BSMemStorageAllocated(uint64_t auiSize);
     char pad20[0x38 - 0x18];
 };
@@ -3264,8 +3256,6 @@ namespace BSScript
     public:
         virtual ~IStackCallbackFunctor();
 
-        static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     };
 
     class TypeInfo

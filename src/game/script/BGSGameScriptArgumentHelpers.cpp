@@ -14,6 +14,7 @@
 #include "layout/NiPointer_TESObjectREFR.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -451,7 +452,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 

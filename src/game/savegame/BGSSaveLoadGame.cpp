@@ -22,6 +22,7 @@
 #include <windows.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AlwaysMatchFunctor.h"
 #include "shared/ArrayCount.h"
 #include "shared/BGSChangeFlags.h"
@@ -196,7 +197,7 @@ void BGSSaveLoadGame::BGSSaveLoadGame_dtor()
     BGSSaveLoadChangesMap* owned = pChangesMap;
     if (owned) {
         owned->BGSSaveLoadChangesMap_dtor();
-        MemoryManager::Instance().Deallocate(owned, false);
+        operator delete(owned);
     }
     SavedGameVersion.BSFixedString_dtor();
     FormDataArray.Destroy();
@@ -222,7 +223,7 @@ void BGSSaveLoadFormInfo_InitSaveGameFormTypes();
 
 void BGSSaveLoadGame_Create()
 {
-    void* result = MemoryManager::Instance().Allocate(880, 0, false);
+    void* result = operator new(880);
     if (result != 0) {
         pSaveLoadGame = BGSSaveLoadGame_ctor(result);
         BGSSaveLoadFormInfo_InitSaveGameFormTypes();
@@ -245,7 +246,7 @@ void BGSSaveLoadGame_Destroy()
     void* value = pSaveLoadGame;
     if (value != 0) {
         BGSSaveLoadGame_dtor(value);
-        MemoryManager::Instance().Deallocate(value, false);
+        operator delete(value);
     }
     pSaveLoadGame = 0;
 }
@@ -3433,7 +3434,7 @@ void BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil(Table* self, void* aFunct
         if (abFreeMemory)
         {
             Entry* tbl = s->pTable;
-            MemoryManager::Instance().Deallocate(tbl, false);
+            ourFree(tbl);
             s->count = z;
             s->pTable = (Entry*)z;
         }
@@ -4376,7 +4377,7 @@ int LoadReconstructedFormFunctor_operator_call(Handler* self, ConstructFormData*
 // @f4 0x140ce2a80
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadGame {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadGame(void** self, uint32_t flags) {
@@ -4397,7 +4398,7 @@ void* BGSSaveLoadChangesMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSSaveLoadChangesMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4412,7 +4413,7 @@ void* BGSSaveLoadGame_scalar_deleting_dtor(void* apArg1, int apArg2)
     BGSSaveLoadGame_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4424,7 +4425,7 @@ void* ExpiredCellMapEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

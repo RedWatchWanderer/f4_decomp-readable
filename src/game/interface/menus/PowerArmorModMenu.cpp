@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -1587,7 +1588,7 @@ void PowerArmorModMenu::onModSelected()
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
 __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
 {
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
+    return operator new(aSize);
 }
 
 class ExamineMenu;
@@ -1744,7 +1745,7 @@ public:
     ~BSStringT() throw() {
         CharT* str = pString;
         if (str) {
-            MemoryManager::Instance().Deallocate(str, false);
+            operator delete[](str);
         }
     }
     CharT* pString;
@@ -4533,7 +4534,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -4591,7 +4592,7 @@ void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags
 {
     object->RepairFailureCallback::~RepairFailureCallback();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

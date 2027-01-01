@@ -31,6 +31,7 @@
 #include "TESObjectREFR.h"
 #include "types/ScrapHeap.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSNumericIDIndex.h"
 #include "types/BGSStoryEvent.h"
 #include "types/BGSStoryEventManager.h"
@@ -1911,7 +1912,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 
@@ -2198,7 +2199,7 @@ inline void ReleaseObject(ObjectTypeInfo* object)
     if (object != 0) {
         if (BSScript_Object_DecRef(object) == 0) {
             BSScript_Object_dtor(object);
-            MemoryManager::Instance().Deallocate(object, false);
+            ourFree(object);
         }
     }
 }
@@ -9534,7 +9535,7 @@ CachedErrorMessageImpl_336031de* CachedErrorMessageImpl_336031de::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9560,7 +9561,7 @@ CachedErrorMessageImpl_3f05b228* CachedErrorMessageImpl_3f05b228::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9638,7 +9639,7 @@ CachedErrorMessageImpl_b3124df4* CachedErrorMessageImpl_b3124df4::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9664,7 +9665,7 @@ CachedErrorMessageImpl_d523c09a* CachedErrorMessageImpl_d523c09a::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9703,7 +9704,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_FormStoryEventArgConverter_EmptyStoryEventArgConverter(void** self, uint32_t flags) {
@@ -9720,7 +9721,7 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_KeywordStoryEventArgConverter {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSScript
@@ -9755,7 +9756,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_EmptyStoryEventArgConverter(void** self, uint32_t flags) {
@@ -9774,7 +9775,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils(void** self, uint32_t flags) {
@@ -9793,7 +9794,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_2(void** self, uint32_t flags) {
@@ -9812,7 +9813,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_3(void** self, uint32_t flags) {
@@ -9831,7 +9832,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_4(void** self, uint32_t flags) {
@@ -9850,7 +9851,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_5(void** self, uint32_t flags) {
@@ -9877,7 +9878,7 @@ ScriptArrayCallable* ScriptArrayCallable::std_Func_impl_scalar_deleting_dtor_Cal
     dispatch = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -9890,7 +9891,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_7(void** self, uint32_t flags) {
@@ -9909,7 +9910,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_LocationStoryEventArgConverter_BoolStoryEventArgConverter(void** self, uint32_t flags) {
@@ -9928,7 +9929,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_8(void** self, uint32_t flags) {
@@ -9947,7 +9948,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_9(void** self, uint32_t flags) {
@@ -9966,7 +9967,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_10(void** self, uint32_t flags) {
@@ -9985,7 +9986,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_11(void** self, uint32_t flags) {
@@ -10002,7 +10003,7 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEve
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSScript
@@ -10046,7 +10047,7 @@ Cls* Cls::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventA
 {
     vtbl = &std_Func_base_vftable_BSScrapArray;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10059,7 +10060,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter_BoolStoryEventArgConverter(void** self, uint32_t flags) {
@@ -10076,7 +10077,7 @@ namespace ns_std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEve
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 namespace BSScript
@@ -10121,7 +10122,7 @@ StoryEventCallable* std_Func_impl_scalar_deleting_dtor_RefStoryEventArgConverter
     callable->StoryEventCallable::~StoryEventCallable();
     if (destructionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(callable, false);
+        operator delete(callable);
     }
     return callable;
 }
@@ -10134,7 +10135,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_15(void** self, uint32_t flags) {
@@ -10164,7 +10165,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10177,7 +10178,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_17(void** self, uint32_t flags) {
@@ -10195,7 +10196,7 @@ extern uint8_t std_Func_base_vftable_BSScrapArray[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript_StoryEventArguments_BGSGameScriptUtils_18(void** self, uint32_t flags) {
@@ -10224,7 +10225,7 @@ EventSink* EventSink::std_Func_impl_scalar_deleting_dtor_Callable_obj_GameScript
     vftable = std_Func_base_vftable_BSScrapArray;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -10245,7 +10246,7 @@ ScriptCallback* ScriptCallback::std_Func_impl_scalar_deleting_dtor_UIntStoryEven
     dispatch = std_Func_base_vftable_BSScrapArray;
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

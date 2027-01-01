@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -1286,7 +1286,7 @@ void* ScalarDeletingDestructor(ValueModifierEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

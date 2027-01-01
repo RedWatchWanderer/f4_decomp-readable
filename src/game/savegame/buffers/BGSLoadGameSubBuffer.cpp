@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstring>
 #include "TESObjectREFR.h"
 #include <stddef.h>
@@ -593,7 +594,7 @@ void BGSSaveLoadQueuedSubBufferMap_dtor(uint8_t *self)
                     --v4;
                     if (*v5 != 0) {
                         w_v1.v = (uint8_t *)v5[-1];
-                        MemoryManager::Instance().Deallocate((void *)(w_v1.v), false);
+                        operator delete[]((void *)(w_v1.v));
                         *v5 = 0;
                     }
                     v5 += 3;
@@ -707,7 +708,7 @@ void BGSSaveLoadQueuedSubBufferMap::ClearQueuedSubBuffer(TESForm* apForm) {
             if (entry->Key == apForm) {
                 BGSLoadGameSubBuffer buffer;
                 table.Remove(entry, previous, buffer);
-                MemoryManager::Instance().Deallocate(buffer.Buffer, false);
+                operator delete[](buffer.Buffer);
                 break;
             }
             previous = entry;
@@ -951,11 +952,6 @@ template void BSTDefaultScatterTable<TESForm*, BGSLoadGameSubBuffer>::TableBase:
 
 // @f4 0x140d08450  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_QueuedSubBufferClearFunctor {
-inline void __cdecl operator delete[](void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
-
 class BGSLoadGameSubBuffer
 {
 public:
@@ -990,7 +986,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* memory) const
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
 };
 
@@ -1099,7 +1095,7 @@ void BSTScatterTableBase_KillTable_QueuedSubBufferLoadFunctor(BSTScatterTableBas
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            MemoryManager::Instance().Deallocate(entry, false);
+            ourFree(entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -1135,7 +1131,7 @@ struct Allocator
 
 void Allocator::QueuedSubBufferClearFunctor_operator_call(Count count, void* aBuffer)
 {
-    MemoryManager::Instance().Deallocate(aBuffer, false);
+    operator delete[](aBuffer);
 }
 }   // namespace ns_QueuedSubBufferClearFunctor_operator_call
 
@@ -1236,7 +1232,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer {
 struct BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer { char pad00[0x10]; BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* pNext; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLoadGameSubBuffer(BSTScatterTableEntry_TESForm_ptr_BGSLoadGameSubBuffer* self, uint32_t flags) {

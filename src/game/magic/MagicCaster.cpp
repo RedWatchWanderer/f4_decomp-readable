@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "TESForm.h"
 #include "BSTArray_inst.h"
@@ -4445,7 +4445,7 @@ void* ScalarDeletingDestructor(ActorTargetCheck* object, unsigned int flags)
 {
     object->ActorTargetCheck::~ActorTargetCheck();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4468,7 +4468,7 @@ void* ScalarDeletingDestructor(ProcessLists::GetActorsFilter* object, unsigned i
 {
     object->ProcessLists::GetActorsFilter::~GetActorsFilter();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4486,7 +4486,7 @@ void* ScalarDeletingDestructor(MagicCaster* object, unsigned int flags)
 {
     MagicCaster_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4501,7 +4501,7 @@ void* MagicCaster_PostCreationCallback_scalar_deleting_dtor(void* apArg1, int ap
     MagicTarget_IPostCreationModification_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

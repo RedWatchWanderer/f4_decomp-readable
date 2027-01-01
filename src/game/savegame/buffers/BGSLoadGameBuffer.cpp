@@ -12,6 +12,7 @@
 #include "layout/BGSSaveLoadScrapBuffer.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d069a0  game/savegame/buffers/BGSLoadGameBuffer.cpp:21
 namespace ns_BGSLoadGameBuffer_ctor {
@@ -501,7 +502,7 @@ void* BGSLoadGameBuffer_scalar_deleting_dtor(BGSLoadGameBuffer* apArg1, int apAr
     apArg1->Buffer_uiSize = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

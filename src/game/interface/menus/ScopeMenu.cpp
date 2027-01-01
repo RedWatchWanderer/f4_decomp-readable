@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/AllocatorStub.h"
@@ -119,7 +119,7 @@ void ScopeMenu_dtor(char* self)
     if (oldInputLayer != 0) {
         uint32_t result22 = BSInputEnableLayer_DecRef(oldInputLayer);
         if (result22 == 0) {
-            MemoryManager::Instance().Deallocate(oldInputLayer, false);
+            operator delete(oldInputLayer);
         }
     }
     char* oldFadeCallback = *reinterpret_cast<char**>((self + 0xE0));
@@ -1011,7 +1011,7 @@ FadeCallback* ScopeMenuUtil_FadeCallback_scalar_deleting_dtor(FadeCallback* self
         Scaleform_RefCountImpl_Release(owned);
     self->vtable = IFadeDoneCallback_vftable;
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

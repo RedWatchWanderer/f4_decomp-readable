@@ -6,6 +6,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -813,7 +814,7 @@ void TerminalMenu::SetWelcomeText() // src: PC_PDB_2019 0x140bc95b0
     char* oldString = strwelcomeText.pString;
     if (oldString != nullptr)
     {
-        MemoryManager::Instance().Deallocate(oldString, false);
+        operator delete[](oldString);
     }
 }
 }   // namespace ns_TerminalMenu_SetWelcomeText
@@ -938,7 +939,7 @@ void TerminalMenu::SetBodyText() throw()
                     SetDisplayText(strdisplayText.c_str());
                     char* allocation = strdisplayText.pString;
                     if (allocation)
-                        MemoryManager::Instance().Deallocate(allocation, false);
+                        operator delete[](allocation);
                     return;
                 }
                 break;
@@ -1317,10 +1318,6 @@ public:
     BSTArrayHeapAllocator HolotapeAllocator;
     BSTArrayBase HolotapeBase;
 
-    static void* operator new(size_t aSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
     static void operator delete(void*) throw() {}
 };
 }
@@ -5367,7 +5364,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TerminalMenu(OwnedObject* object
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5385,7 +5382,7 @@ void* DeleteConcreteEventCallbackFactoryOfTerminalRunResultsCallback(void* objec
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5398,7 +5395,7 @@ extern uint8_t TESObjectREFRDef_ILinkedReferenceFunctor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* TESObjectREFRDef_NativeLinkFunctor_lambda_8a3e806b_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5440,7 +5437,7 @@ HolotapeSelectionCallback* TerminalMenuUtils_HolotapeSelectionCallback_scalar_de
     apArg1->m0 = IMessageBoxCallback_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5504,7 +5501,7 @@ void* ScalarDeletingDestructor(TerminalRunResultsCallback* object, unsigned int 
 {
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5519,7 +5516,7 @@ void* HackingGame_WordBucket_scalar_deleting_dtor(void* apArg1, int apArg2)
     HackingGame_WordBucket_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5534,7 +5531,7 @@ void* HackingGame_WordMapping_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5977,10 +5974,6 @@ public:
     }
     virtual ~LocalTerminalRunResultsCallback();
 
-    static void* operator new(size_t size) // from the game heap
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*) // never reached here
     {
     }

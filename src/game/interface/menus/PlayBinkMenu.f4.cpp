@@ -10,7 +10,7 @@
 #include "shared/BSInputEventUser.h"
 #include "shared/IMenu.h"
 #include "shared/SWFToCodeFunctionHandler.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColor.h"
 #include "shared/BSGFxShaderFXTarget.h"
 #include "BSTEventSink.h"
@@ -52,9 +52,6 @@ namespace nsPlayBinkMenu {
 
         explicit InitDataMessage(const InitData& source) : data(source) {}
 
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
         static void operator delete(void* apMem);
     };
 

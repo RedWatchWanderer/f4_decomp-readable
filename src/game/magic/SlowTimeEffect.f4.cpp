@@ -1,6 +1,6 @@
 // Functions of game/magic/SlowTimeEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class Actor;
 class EffectItem;
@@ -39,7 +39,7 @@ struct ContextGuard {
 ActiveEffect* SlowTimeEffect_Instantiate(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
     ContextGuard guard(0x5c);
-    ActiveEffect* effect = (ActiveEffect*)MemoryManager::Instance().Allocate(0xc0, 0, false);
+    ActiveEffect* effect = (ActiveEffect*)operator new(0xc0);
     if (effect) {
         ScriptEffect_ctor(effect, apCaster, apSpell, apEffect);
         effect->vtbl = SlowTimeEffect_vftable_ScriptEffect;

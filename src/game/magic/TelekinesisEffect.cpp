@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include "hkPlanarPrelude.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -492,7 +492,7 @@ void* ScalarDeletingDestructor(TelekinesisEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

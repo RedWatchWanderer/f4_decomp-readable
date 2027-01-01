@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "shared/BGSSaveLoadManager.h"
 #include "shared/BGSSaveLoadBuffer.h"
@@ -50,7 +51,7 @@ struct SaveBufferStorage
     ~SaveBufferStorage() throw()
     {
         char* p = buffer;
-        MemoryManager::Instance().Deallocate(p, false);
+        operator delete[](p);
         buffer = 0;
     }
     char* buffer;

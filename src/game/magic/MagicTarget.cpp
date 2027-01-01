@@ -8,6 +8,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
@@ -518,7 +519,7 @@ ActiveEffect* ActiveEffectFactory::Activate(Actor* apCaster, MagicSystem::Castin
         if (pfunction) {
             result = pfunction(apCaster, apSpell, apEffectItem);
         } else {
-            void* mem = MemoryManager::Instance().Allocate(0x98, 0, false);
+            void* mem = operator new(0x98);
             if (mem)
                 result = ActiveEffect_ctor((ActiveEffect*)mem, apCaster, apSpell, apEffectItem);
         }
@@ -557,7 +558,6 @@ public:
             if (object && _InterlockedDecrement(&object->refCount) == 0)
                 delete object;
         }
-        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
         void* unk00;
         void* unk08;
@@ -4429,7 +4429,7 @@ void MagicTarget::MagicTarget_QueueSpellDispel(void* apSpell, const uint32_t& ah
 {
     SavedContext saved = { etMemContextS };
     etMemContextS = 0x5c;
-    void* memory = MemoryManager::Instance().Allocate(sizeof(SpellDispelData), 0, false);
+    void* memory = operator new(sizeof(SpellDispelData));
     SpellDispelData* entry;
     if (memory) {
         entry = static_cast<SpellDispelData*>(memory);
@@ -4492,7 +4492,6 @@ public:
         BSPointerHandle<Actor> hCaster;
         BSTSmartPointer_ActiveEffect spActiveEffect;
         SpellDispelData* pNext;
-        static __forceinline void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     };
     virtual ~MagicTarget();
     bool Dispel(const MagicItem* apSpell, BSPointerHandle<Actor> ahCaster, ActiveEffect* apEffect);
@@ -12141,7 +12140,7 @@ extern "C" BSTSmartPointer_ActiveEffect* BSTSmartPointer_scalar_deleting_dtor_Ac
         }
     }
     if (flag & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12173,7 +12172,7 @@ void* ScalarDeletingDestructor(FindEffectKeywordOnTargetFunctor* object, unsigne
 {
     object->FindEffectKeywordOnTargetFunctor::~FindEffectKeywordOnTargetFunctor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12191,7 +12190,7 @@ void* ScalarDeletingDestructor(MagicTarget* object, unsigned int flags)
 {
     MagicTarget_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12219,7 +12218,7 @@ extern "C" SpellDispelData* MagicTarget_SpellDispelData_scalar_deleting_dtor(Spe
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }

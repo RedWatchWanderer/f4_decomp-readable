@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <stdint.h>
@@ -108,7 +108,7 @@ void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -121,7 +121,7 @@ void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFileFactory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -144,7 +144,7 @@ MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apT
 	IMemoryManagerFile_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -165,7 +165,7 @@ MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryMa
 	IMemoryManagerFileFactory_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

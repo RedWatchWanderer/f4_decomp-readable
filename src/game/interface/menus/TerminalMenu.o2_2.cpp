@@ -7,7 +7,7 @@
 #include "NiPointer.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142a8c1a0  game/interface/menus/TerminalMenu.cpp:180
 namespace ns_init_TerminalRunResultsCallback_RunCallbackCS {
@@ -686,7 +686,7 @@ void atexit_HackingGame_strGameBoard()
     void* rbx = HackingGame_strGameBoard;
     if (rbx != 0)
     {
-        MemoryManager::Instance().Deallocate(rbx, false);
+        operator delete[](rbx);
         HackingGame_strGameBoard = 0;
     }
 }
