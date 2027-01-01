@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/IMovementQueryPathingState.h"
 #include "shared/MovementArbiter.h"
@@ -1308,7 +1309,7 @@ void MovementPathManagerArbiter_LoadGame(MovementPathManagerArbiter* apArg1, BSP
 
     if ((&apArg1->eState)[0] == 1)
     {
-        Object3* pNew = (Object3*)MemoryManager::Instance().Allocate(0 + 0x38, 0, false);
+        Object3* pNew = (Object3*)operator new(0 + 0x38);
 
         Object3* value10;
         if (pNew != 0)
@@ -1988,7 +1989,7 @@ void MovementPathManagerArbiter::SetStaticPathState(bool abState)
 	IMovementMessageInterface* pmessageInterface = p402->GetInterface(IMovementMessageInterface_TypeString);
 	if (pmessageInterface)
 	{
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager::Instance().Allocate(0x18, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x18);
 	MovementMessageSetStaticPath* v1;
 	if (r2)
 	{
@@ -2755,7 +2756,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2778,7 +2779,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2801,7 +2802,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2825,7 +2826,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPathManagerArbiter_Scala
 {
     creator->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2838,7 +2839,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IMovementAgentDataTracker_scalar_deleting_dtor_IMovementPathManagerAgent(void** self, uint32_t flags) {
@@ -2859,7 +2860,7 @@ void* IMovementPathManagerAgent_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPipelineStageInterface_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2872,7 +2873,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* IMovementPathManagerDataTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -2902,7 +2903,7 @@ void* IMovementQueryPathingState::IMovementQueryPathingState_scalar_deleting_dto
 {
 	this->IMovementQueryPathingState::~IMovementQueryPathingState();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2926,7 +2927,7 @@ void* IMovementSetGoal::IMovementSetGoal_scalar_deleting_dtor(unsigned int flags
 {
 	this->IMovementSetGoal::~IMovementSetGoal();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2941,7 +2942,7 @@ void* MovementMessageNewPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementMessageNewPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2965,7 +2966,7 @@ void* MovementMessageUpdateRequestImmediate::MovementMessageUpdateRequestImmedia
 {
 	this->MovementMessageUpdateRequestImmediate::~MovementMessageUpdateRequestImmediate();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2995,7 +2996,7 @@ MovementPathManagerAgent* MovementPathManagerAgent_ScalarDeletingDestructor(Move
     IPipelineStageInterface_dtor(&object->vtableIMovementPathManagerAgent);
     MovementAgent_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3015,7 +3016,7 @@ MovementPathManagerAgentReturnData* MovementPathManagerAgentReturnData_scalar_de
 {
     BSPathingLocation_dtor(object->member);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3030,7 +3031,7 @@ void* MovementPathManagerArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPathManagerArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3044,7 +3045,7 @@ extern uint8_t IMovementAgentDataTracker_vftable_IMovementPathManagerAgent[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementPathManagerNullTracker_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3105,7 +3106,7 @@ MovementArbiter* MovementPathManagerArbiter_ctor(void* memory);  // MovementPath
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPathManagerArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
+    void* memory = operator new(0x80);
     if (memory) {
         return MovementPathManagerArbiter_ctor(memory);
     }

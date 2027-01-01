@@ -13,7 +13,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/IPathFollowerAction.h"
 #include "shared/BSPathingActorAttributes.h"
@@ -462,7 +462,7 @@ bool BSPathingSearchRayCast::RayCastRecurse(const BSPathingLocation& arStart, co
             if (t <= minStep) t = minStep;
             int j = int(t);
             NiPoint3 jumpPoint = j < s ? pathArray[j] + (pathArray[j+1] - pathArray[j]) * (t-float(j)) : NiPoint3(pathArray[j]);
-            void* memory = MemoryManager::Instance().Allocate(sizeof(MovementMessageJump),0,false);
+            void* memory = operator new(sizeof(MovementMessageJump));
             ActionPtr action(memory ? new (memory) MovementMessageJump(fMaxJump) : 0);
             BSPathingLocation jumpLocation, landingLocation;
             BSTArray_Add_576_MovementMessage(&arPathNodeArray,BSPathingLocation_ctor_NiPoint3(&jumpLocation,jumpPoint,arStart),&action);

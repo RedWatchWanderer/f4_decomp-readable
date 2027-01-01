@@ -1,6 +1,6 @@
 // Functions of bspathfinding/MovementMessageJump in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -450,7 +450,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -473,7 +473,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -496,7 +496,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -520,7 +520,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageJump_ScalarDeleti
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -550,7 +550,7 @@ MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessag
     IPathFollowerAction_dtor(&object->vtableIPathFollowerAction);
     MovementMessage_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -570,10 +570,6 @@ public:
 
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     MovementMessageJump() : jumpState(0) {}
     virtual ~MovementMessageJump();
     unsigned jumpState;

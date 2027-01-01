@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 
@@ -298,8 +298,7 @@ bool BSScript::Internal::IFuncCallQuery::ReadQuery(const BSStorage& akStorage, c
     }
 
     if (hasData) {
-        void* memory = MemoryManager::Instance().Allocate(sizeof(RawFuncCallQuery), 0, false);
-        RawFuncCallQuery* newQuery = memory ? new (memory) RawFuncCallQuery(kind, pobjType, sfuncName, kself, kargs) : 0;
+        RawFuncCallQuery* newQuery = new RawFuncCallQuery(kind, pobjType, sfuncName, kself, kargs);
 
         IFuncCallQuery* prev = arkNewQuery.ptr;
         if (newQuery != prev) {

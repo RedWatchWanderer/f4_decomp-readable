@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BlockTree.h"
 #include "shared/FixedString.h"
 #include "shared/TreeBlock.h"
@@ -634,7 +635,7 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
                          DiffType aeDiffType, const ScrapMap &arMap) throw() {
   MemoryContext scope(0x16);
   unsigned count = arMap.capacity - arMap.freeSlots;
-  void *mem = MemoryManager::Instance().Allocate(((unsigned __int64)count << 5) + 0x18, 0, false);
+  void *mem = ourMalloc(((unsigned __int64)count << 5) + 0x18);
   BoundScript *script = mem ? new (mem) BoundScript(asType, aeDiffType, count) : 0;
   BoundScript *old = arOutResult.pPtr;
   if (script != old) {
@@ -2194,7 +2195,7 @@ namespace ns_BSScript_BoundScript_operator_new {
 // Allocates base + count 32-byte entries on the engine heap.
 void* BSScript_BoundScript_operator_new(size_t auiObjectSize, uint32_t auiPropCount)
 {
-    return MemoryManager::Instance().Allocate(auiObjectSize + (static_cast<size_t>(auiPropCount) << 5), 0, false);
+    return ourMalloc(auiObjectSize + (static_cast<size_t>(auiPropCount) << 5));
 }
 }   // namespace ns_BSScript_BoundScript_operator_new
 
@@ -2444,7 +2445,7 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString(void* apArg1, int apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2460,7 +2461,7 @@ void* BSScript_BoundScript_PropertySetting_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2477,7 +2478,7 @@ void* BSScript_StructElement_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

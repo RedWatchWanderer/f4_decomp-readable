@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <xmmintrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14256a2e0  bspathfinding/MovementArbitrationVectorAdd.cpp:24
 extern void* MovementArbitrationVectorAdd_vftable[];
@@ -46,7 +46,7 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationScheme_Movem
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -71,7 +71,7 @@ void* MovementArbitrationScheme<MovementVector>::MovementArbitrationVectorAdd_sc
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }

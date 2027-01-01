@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include <atomic>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashMap.h"
 #include "shared/Member40_Object.h"
 #include "shared/PoolEntry.h"
@@ -1130,11 +1130,6 @@ public:
     BSPathingLOSGrid() throw() : pNavMeshInfo(0) {}
     virtual ~BSPathingLOSGrid();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     LocalBSTArray<uint32_t> LOSGridCells;     // 0x08
     BSNavmeshInfo* pNavMeshInfo;                            // 0x20
 };
@@ -1831,7 +1826,7 @@ namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLOSGrid {
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Holder that forgets its target pointer (0x10) when destroyed.
@@ -1864,7 +1859,7 @@ void* BSPathingLOSGrid_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLOSGrid_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1926,7 +1921,7 @@ void* BSPathingLOSGridCell::Destroy(unsigned int flags)
     SeenTriangleList.~BSPathingLOSGridCellPtrArray();
 
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
 
     return this;
@@ -1961,7 +1956,7 @@ BSPathingLOSGridMap* BSPathingLOSGridMap_scalar_deleting_dtor(BSPathingLOSGridMa
 	BSTScatterTableBase_dtor_BSPathingLOSGrid(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

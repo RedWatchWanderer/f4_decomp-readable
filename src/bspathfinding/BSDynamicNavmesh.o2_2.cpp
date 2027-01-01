@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
@@ -66,9 +66,6 @@ public:
   virtual void *GetChildCell() const;
   NavMesh();
   void MakeCopy(BSTSmartPointer<NavMesh> &) const;
-  void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {

@@ -21,6 +21,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <climits>
 #include <xlocale>
@@ -4462,7 +4463,7 @@ EventSink* EventSink::BSTAlignedScrapArrayAllocator_AllocatorFunctor_scalar_dele
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4493,7 +4494,7 @@ void* BSPathing_scalar_deleting_dtor(BSPathing* apArg1, int apArg2)
     BSTSingletonExplicit_BSPathing_QinstancePtr_pInstanceS = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4522,7 +4523,7 @@ void* ScalarDeletingDestructor(CheckSphereVisitor* object, unsigned int flags)
 {
     object->CheckSphereVisitor::~CheckSphereVisitor();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4535,7 +4536,7 @@ extern uint8_t BSPathing_EdgeFoundVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSPathing_EdgeFoundVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4554,7 +4555,7 @@ extern uint8_t BSPathing_EdgeFoundVisitor_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* FindClosestOpenEdgeFunctor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4581,7 +4582,7 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationTraversableFilter_sc
 {
 	this->FindTriangleForLocationFilter::~FindTriangleForLocationFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4602,7 +4603,7 @@ void* FindTriangleForLocationFilter::FindTriangleForLocationWaterFilter_scalar_d
 {
 	this->FindTriangleForLocationFilter::~FindTriangleForLocationFilter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4617,7 +4618,7 @@ void* IPathSmootherRayCast_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathSmootherRayCast_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4638,7 +4639,7 @@ void* ITrianglePathSplitter::ITrianglePathSplitter_scalar_deleting_dtor(unsigned
 {
 	this->ITrianglePathSplitter::~ITrianglePathSplitter();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4696,7 +4697,7 @@ void* PathSmootherRayCastBuildNodesForLargeZDelta_scalar_deleting_destructor(Obj
     BSTArrayBase_dtor(pSize);
     IPathSmootherRayCast_dtor(obj);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -4711,7 +4712,7 @@ void* TrianglePathSegment_scalar_deleting_dtor(void* apArg1, int apArg2)
     TrianglePathSegment_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4726,7 +4727,7 @@ void* TrianglePathWaterAndLedgeSplitter_scalar_deleting_dtor(void* apArg1, int a
     TrianglePathWaterAndLedgeSplitter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

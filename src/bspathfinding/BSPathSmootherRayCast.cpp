@@ -22,7 +22,7 @@
 #include "shared/ScatterTable.h"
 #include "shared/Extra.h"
 #include "shared/Scratch.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ScatterTableEntry.h"
 #include "shared/BSPathingLockData.h"
 #include "shared/BSFastNavmeshTriHandle.h"
@@ -996,7 +996,7 @@ bool EdgeFilterFunctor::operator()(const BSFastNavmeshEdgeLocation& arSource,
 // @f4 0x14252d7d0
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshTriangle(void** self, uint32_t flags) {
@@ -1043,7 +1043,7 @@ void* PathSmootherRayCastUsePreferredTris_scalar_deleting_dtor(PathSmootherRayCa
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1089,7 +1089,7 @@ void* PathSmootherRayCastUseTrianglePath_scalar_deleting_dtor(PathSmootherRayCas
     apArg1->m0 = IPathSmootherRayCast_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

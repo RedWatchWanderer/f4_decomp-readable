@@ -50,6 +50,7 @@
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -3470,7 +3471,7 @@ void* AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, unsigne
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3485,7 +3486,7 @@ void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int a
     AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3500,7 +3501,7 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathSmootherPOVSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

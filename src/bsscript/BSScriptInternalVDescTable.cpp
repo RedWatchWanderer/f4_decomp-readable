@@ -9,6 +9,7 @@
 #include <memory>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 #include "layout/Internal_VDescTable.h"
 #include "BSFixedString.h"
@@ -89,7 +90,7 @@ void VDescTable::RemoveTable()
             --slot;
             slot->First.~BSFixedString();
         }
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete[](block);
         pEntries = 0;
     }
 }
@@ -301,7 +302,7 @@ void* BSScript_Internal_StackIndexMap_Slot_scalar_deleting_dtor(void* apArg1, un
 {
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

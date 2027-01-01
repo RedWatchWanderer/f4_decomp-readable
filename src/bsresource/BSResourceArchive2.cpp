@@ -15,6 +15,7 @@
 #include <string.h>
 #include <cstdint>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <type_traits>
 #include <stddef.h>
@@ -563,7 +564,7 @@ void BSTSmartPointer_operator_assign_BGSLocalizedString(void* result, void* stre
 
 void BSResource_Archive2_ReaderStream_DoClone(void* self, void* arspResult)
 {
-    void* clone = MemoryManager::Instance().Allocate(0x40, 0, false);
+    void* clone = operator new(0x40);
     if (clone != nullptr)
         clone = BSResource_Archive2_ReaderStream_ctor(clone, self);
     BSTSmartPointer_operator_assign_BGSLocalizedString(arspResult, clone);
@@ -3271,7 +3272,7 @@ uint32_t RoundUpToPowerOfTwo(uint32_t v);
 
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 inline uint32_t Capacity(uint32_t n)
@@ -4884,7 +4885,7 @@ unsigned int BSContainer_ArrayElementDeleter_operator_call_BSResource(void*, BSR
 	apThing->k160.~BSFixedString();
 	}
 	apThing->E_StringName.~BSFixedString();
-	MemoryManager::Instance().Deallocate(apThing, false);
+	operator delete(apThing);
 	}
 	return BSContainer::Continue;
 }
@@ -4911,7 +4912,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSThreadEvent::ThreadEvent>* object,
 {
     object->BSTEventSink<BSThreadEvent::ThreadEvent>::~BSTEventSink();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4933,7 +4934,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::AsyncReaderStream* object, 
 {
     BSResource_Archive2_AsyncReaderStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4963,7 +4964,7 @@ void* ScalarDeletingDestructor(BSResource::AsyncStream* object, unsigned int fla
 {
     object->BSResource::AsyncStream::~AsyncStream();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4994,7 +4995,7 @@ Cursor* BSResource_SDirectory2_Cursor_scalar_deleting_dtor(Cursor* apArg1, int a
     BSFixedString_dtor(&apArg1->E_StringName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5025,7 +5026,7 @@ Entry* BSResource_Archive2_Index_Entry_scalar_deleting_dtor(Entry* apArg1, int a
     BSFixedString_dtor(&apArg1->StringName);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5047,7 +5048,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::Index* object, unsigned int
 {
     BSResource_Archive2_Index_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5062,7 +5063,7 @@ void* BSResource_Archive2_Index_Loose_scalar_deleting_dtor(void* apArg1, int apA
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5080,7 +5081,7 @@ void* BSResource_Archive2_Manager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_Archive2_Manager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5109,7 +5110,7 @@ namespace BSResource
 			{
 				this->MemoryCacheLocation::~MemoryCacheLocation();
 				if (flags & 1) {
-					MemoryManager::Instance().Deallocate(this, false);
+					operator delete(this);
 				}
 				return this;
 			}
@@ -5134,7 +5135,7 @@ void* ScalarDeletingDestructor(BSResource::Archive2::ReaderStream* object, unsig
 {
     BSResource_Archive2_ReaderStream_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5149,7 +5150,7 @@ void* BSResource_Archive2_ReaderStream_StandardContext_scalar_deleting_dtor(void
     inflateEnd_2(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5179,7 +5180,7 @@ void* ScalarDeletingDestructor(BSResource::Stream* object, unsigned int flags)
 {
     object->BSResource::Stream::~Stream();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5201,7 +5202,7 @@ void* ScalarDeletingDestructor(BSResource::StreamBase* object, unsigned int flag
 {
     object->BSResource::StreamBase::~StreamBase();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5223,7 +5224,7 @@ void* ScalarDeletingDestructor(BSResource::SDirectory2::ThreadCursor* object, un
 {
     BSResource_SDirectory2_ThreadCursor_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7008,7 +7009,7 @@ void BSResource_Archive2_AsyncReaderStream_DoClone(AsyncReaderStream* self, Targ
     saved.value = etMemContextS;
     etMemContextS = 9;
 
-    void* object = MemoryManager::Instance().Allocate(0x38, 0, false);
+    void* object = operator new(0x38);
     if (object != NULL)
         object = BSResource_Archive2_AsyncReaderStream_ctor_BSResourceArchive2(object, self);
 

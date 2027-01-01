@@ -3,7 +3,7 @@
 #include "BSSpinLock.h"
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <emmintrin.h>
@@ -1825,7 +1825,7 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB* object, unsigned int flags)
 {
     object->BSResource::IEntryDB::~IEntryDB();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1850,7 +1850,7 @@ void* ScalarDeletingDestructor(BSResource::IEntryDB::PostFlushNotify* object, un
 {
     object->BSResource::IEntryDB::PostFlushNotify::~PostFlushNotify();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

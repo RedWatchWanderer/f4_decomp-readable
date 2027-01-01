@@ -10,7 +10,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 
 // @f4 0x1424f5f30  bspathfinding/MovementMessageAnimationGraphControl.cpp:39
@@ -316,7 +316,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageFreezeDirection
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -339,7 +339,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -351,7 +351,7 @@ namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirec
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 // Factory interface that creates objects of type T.  src: RTTI (struct key)
@@ -394,7 +394,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageFreezeDirection_S
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -417,7 +417,7 @@ void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_dele
 {
 	this->MovementMessageFreezeDirection::~MovementMessageFreezeDirection();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -437,10 +437,6 @@ public:
 
 class MovementMessageFreezeDirection : public MovementMessage {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     MovementMessageFreezeDirection() : direction(1), duration(0.0f) {}
     virtual ~MovementMessageFreezeDirection();
     int direction;

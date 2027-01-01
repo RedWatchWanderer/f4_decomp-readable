@@ -4,13 +4,14 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 
 // @f4 0x142518550  bspathfinding/MovementManager.cpp:51
 namespace ns_MovementManager_ctor {
 struct EngineHeap;
 inline void* movementStorage(size_t size) {
-    return MemoryManager::Instance().Allocate(size,0,false);
+    return operator new(size);
 }
 
 struct MovementArbitrator {
@@ -235,7 +236,7 @@ extern uint8_t MovementArbitrationScheme_float_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementArbitrationAverage_float_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -254,7 +255,7 @@ extern uint8_t MovementArbitrationScheme_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementArbitrationMaxWeight_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -285,7 +286,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeight_NiPoint3
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -309,7 +310,7 @@ EventSink* EventSink::MovementArbitrationScheme_float_scalar_deleting_dtor(uint3
     vftable = MovementArbitrationScheme_float_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -322,7 +323,7 @@ extern uint8_t MovementArbitrationScheme_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementArbitrationScheme_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -353,7 +354,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationScheme_NiPoint3_sc
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -365,7 +366,7 @@ extern uint8_t MovementArbitrationScheme_float_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* MovementArbitrationAverageFloat_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -389,7 +390,7 @@ MovementArbitrationMaxWeightParameters* MovementArbitrationMaxWeightParameters_s
 {
     object->vtable = MovementArbitrationScheme_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -414,7 +415,7 @@ void* MovementArbitrationScheme<NiPoint3>::MovementArbitrationMaxWeightPoint_sca
 {
 	this->MovementArbitrationScheme::~MovementArbitrationScheme();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -429,7 +430,7 @@ void* NullMovementSelectIdleResult_scalar_deleting_dtor(void* apArg1, int apArg2
     IMovementPlayIdleResult_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

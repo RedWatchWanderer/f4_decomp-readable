@@ -14,6 +14,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/IMovementControllerRegisterInterface.h"
@@ -3018,7 +3019,7 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
     vftable = BSTArrayBase_IAllocatorFunctor_vftable;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3027,7 +3028,7 @@ EventSink* EventSink::BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArra
 // @f4 0x1424f19f0
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementAgent {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementAgent(void** self, uint32_t flags) {
@@ -3045,7 +3046,7 @@ void* BSTSmartPointer_scalar_deleting_dtor_MovementAgent(void** self, uint32_t f
 // @f4 0x1424f1a60
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_MovementArbiter {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_MovementArbiter(void** self, uint32_t flags) {
@@ -3069,7 +3070,7 @@ void* BSTTuple_BSFixedString_IMovementInterface_scalar_deleting_dtor(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3098,7 +3099,7 @@ extern "C" void* MovementControllerAI_ActiveAgentSmartPtr_scalar_deleting_dtor(A
         }
     }
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3132,7 +3133,7 @@ ActiveArbiterSmartPtr* MovementControllerAI_ActiveArbiterSmartPtr_scalar_deletin
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3153,7 +3154,7 @@ void* BSPathingStreamRead::BSPathingStreamSimpleBufferRead_scalar_deleting_dtor(
 {
 	this->BSPathingStreamRead::~BSPathingStreamRead();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3174,7 +3175,7 @@ void* IMovementControllerDataTracker::IMovementControllerDataTracker_scalar_dele
 {
 	this->IMovementControllerDataTracker::~IMovementControllerDataTracker();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3195,7 +3196,7 @@ void* IMovementControllerRegisterInterface::IMovementControllerRegisterInterface
 {
 	this->IMovementControllerRegisterInterface::~IMovementControllerRegisterInterface();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3243,7 +3244,7 @@ MovementControllerAI* MovementControllerAI_scalar_deleting_dtor(MovementControll
 	apThis->pVtable = IMovementControllerRegisterInterface_vftable;
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3264,7 +3265,7 @@ void* IMovementControllerDataTracker::MovementControllerNullDataTracker_scalar_d
 {
 	this->IMovementControllerDataTracker::~IMovementControllerDataTracker();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3279,7 +3280,7 @@ void* DestroyAndOptionallyFreeObject(void* object, unsigned int flags)
 {
     VelocityObstacle_ObstacleMovingSphere_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3293,7 +3294,7 @@ extern "C" void VelocityObstacle_ObstaclePolygon_dtor(void* a, int b);
 void* VelocityObstacle_ObstaclePolygon_scalar_deleting_dtor(void* thisPtr, int arg) {
     VelocityObstacle_ObstaclePolygon_dtor(thisPtr, arg);
     if (arg & 1) {
-        MemoryManager::Instance().Deallocate(thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }

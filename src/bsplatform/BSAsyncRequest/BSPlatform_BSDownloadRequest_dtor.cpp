@@ -3,13 +3,7 @@
 #include <memory>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStorage.h"
-#include "MemoryManager.h"
-
-// The game's array delete goes to the memory manager.
-inline void operator delete[](void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>, reduced)
@@ -22,7 +16,7 @@ public:
         CharT* pOld = pString;
         if (pOld)
         {
-            MemoryManager::Instance().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }

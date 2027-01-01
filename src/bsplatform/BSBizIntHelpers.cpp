@@ -16,7 +16,7 @@
 #include "Setting.h"
 #include <stdlib.h>
 #include "shared/SettingLifetime.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425ad2d0
 void* std_forward_bnet_ServerInfo_Protocol(void* value)
@@ -919,7 +919,7 @@ struct BSEventLogInfo
         {
             char* block = data;
             if (block) {
-                MemoryManager::Instance().Deallocate(block, false);
+                operator delete[](block);
                 data = nullptr;
             }
         }

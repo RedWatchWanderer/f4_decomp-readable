@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSActorPathingMessage.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
@@ -124,7 +124,6 @@ void BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> >::DestructI
 
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
 public:
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > Messages;
 };
@@ -137,7 +136,6 @@ public:
 class BSPathingSolution : public BSIntrusiveRefCounted {
 public:
     ~BSPathingSolution();
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class BSNavmeshInfo;
@@ -171,8 +169,6 @@ public:
 };
 
 struct BSRayCastPathRequest {
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
     void* unk00;
     BSTSmartPointer<BSPathingRequest> spRequest;
     BSPathingLocation Start;
@@ -181,8 +177,6 @@ struct BSRayCastPathRequest {
 };
 
 struct BSRayCastPath {
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
     int32_t eType;
     int32_t eResult;
     BSTArray<BSPathingNode> Nodes;

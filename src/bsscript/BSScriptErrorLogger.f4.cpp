@@ -14,7 +14,7 @@
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "BSTObjectArena.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14270a430  bsscript/BSScriptErrorLogger.cpp:101
 namespace ns_BSScript_ErrorLogger_GetThreadWarningCount {
@@ -224,7 +224,7 @@ void BSScript::ErrorLogger::Reset()
             }
         }
         void* memory = table.pTable;
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
         table.uiSize = 0;
         table.pTable = 0;
     } else {

@@ -17,7 +17,7 @@
 #include "stddef.h"
 #include "types/IMovementQueryDeltas.h"
 #include "types/IMovementDeltaStore.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 
 // @f4 0x1425391d0  bspathfinding/MovementPostUpdateArbiter.cpp:37
@@ -984,7 +984,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterCreator_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1009,7 +1009,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1034,7 +1034,7 @@ void* IBSTCreator<MovementArbiter>::AutoRegisterMovementArbiterCreator_scalar_de
 {
 	this->IBSTCreator::~IBSTCreator();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1058,7 +1058,7 @@ IBSTCreator<MovementArbiter>* BSTDerivedCreator_MovementPostUpdateArbiter_Moveme
 {
     object->IBSTCreator<MovementArbiter>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1081,7 +1081,7 @@ void* IMovementDeltaStore::IMovementDeltaStore_scalar_deleting_dtor(unsigned int
 {
 	this->IMovementDeltaStore::~IMovementDeltaStore();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1105,7 +1105,7 @@ void* IMovementQueryDeltas::IMovementQueryDeltas_scalar_deleting_dtor(unsigned i
 {
 	this->IMovementQueryDeltas::~IMovementQueryDeltas();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1120,7 +1120,7 @@ void* MovementPostUpdateArbiter_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementPostUpdateArbiter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1140,7 +1140,7 @@ MovementArbiter* MovementPostUpdateArbiter_ctor(void* memory);  // MovementPostU
 // engine heap for this creator.
 MovementArbiter* Create(BSTDerivedCreator<MovementPostUpdateArbiter, MovementArbiter>* creator)
 {
-    void* memory = MemoryManager::Instance().Allocate(0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return MovementPostUpdateArbiter_ctor(memory);
     }

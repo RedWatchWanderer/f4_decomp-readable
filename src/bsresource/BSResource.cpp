@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/ArrayQuickSortFunctor.h"
 #include "shared/BSTArrayIterator.h"
@@ -3294,19 +3295,19 @@ extern "C" void BSResource_GlobalLocations_dtor(GlobalLocations* self)
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     node = self->pPendingMount;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     node = self->pFree;
     while (node != nullptr) {
         void* cur = node;
         node = *reinterpret_cast<void**>(node);
-        MemoryManager::Instance().Deallocate(cur, false);
+        operator delete(cur);
     }
     BSTSingletonSDMBase_pinstanceS_GlobalLocations = 0;
     self->vtable = &BSResource_Location_vftable;
@@ -3516,7 +3517,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IEntryDB(OwnedObject* object, ui
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3531,7 +3532,7 @@ void* BSResource_DevNull_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_DevNull_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3559,7 +3560,7 @@ void* BSResource_EventSources_scalar_deleting_dtor(EventSources* apArg1, int apA
     BSTSingletonSDMBase_pinstanceS_EventSources = 0;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3586,7 +3587,7 @@ void* BSResource_scalar_deleting_destructor(ExtensionToDB* this_, unsigned int f
     BSTSingletonSDMBase_pinstanceS_ExtensionToDB = 0;
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this_, false);
+        operator delete(this_);
     }
     return this_;
 }
@@ -3601,7 +3602,7 @@ void* BSResource_GlobalLocations_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalLocations_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3616,7 +3617,7 @@ void* BSResource_GlobalPaths_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSResource_GlobalPaths_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3638,7 +3639,7 @@ void* ScalarDeletingDestructor(BSResource::LocationTraverser* object, unsigned i
 {
     object->BSResource::LocationTraverser::~LocationTraverser();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3683,7 +3684,7 @@ namespace BSResource
 
             if ((flags & 1) != 0)
             {
-                MemoryManager::Instance().Deallocate(this, false);
+                operator delete(this);
             }
 
             return this;
@@ -3714,7 +3715,7 @@ void* BSResource::StreamBase::BSResource_DevNull_NullStream_scalar_deleting_dtor
     this->StreamBase::StreamBase();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3730,7 +3731,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3743,7 +3744,7 @@ void* BSResource_RegisterFoundStreamTraverser_scalar_deleting_dtor(void** self, 
 
 // @f4 0x141b812f0
 namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor {
-extern void* BSResource_LocationTraverser_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){MemoryManager::Instance().Deallocate(this,false);}return this;}
+extern void* BSResource_LocationTraverser_vftable[];struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};void BSResource_SDirectory2_HandlePolicy_ReleaseWriter(void*);struct ReplicateFoundFunctor{void* vtable;void* rID;void* rTargetID;void* hW;ReplicateFoundFunctor* BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned);};ReplicateFoundFunctor* ReplicateFoundFunctor::BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor(unsigned flags){BSResource_SDirectory2_HandlePolicy_ReleaseWriter(hW);vtable=BSResource_LocationTraverser_vftable;if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_BSResource_ReplicateAt_ReplicateFoundFunctor_scalar_deleting_dtor
 
 // @f4 0x141b81360
@@ -3767,7 +3768,7 @@ void* BSResource_RegisterPrefix_Traverser_scalar_deleting_dtor(Traverser* apArg1
     apArg1->m0 = BSResource_LocationTraverser_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3819,7 +3820,7 @@ extern "C" void BSResource_GlobalLocations_ClearList(void* self, Entry** apList)
         do {
             Entry* pdel = pentry;
             pentry = pentry->pNext;
-            MemoryManager::Instance().Deallocate(pdel, false);
+            operator delete(pdel);
         } while (pentry != nullptr);
     }
 }
@@ -3900,7 +3901,7 @@ void BSTSmartPointer_operator_assign_BGSLocalizedString(unsigned __int64, BSReso
 
 void NullStream::DoClone(unsigned __int64 arspResult)
 {
-	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(MemoryManager::Instance().Allocate(0x10, 0, false));
+	BSResource_Stream* r1 = static_cast<BSResource_Stream*>(operator new(0x10));
 	if (r1)
 	{
 	r1->pVtable = BSResource_StreamBase_vftable;

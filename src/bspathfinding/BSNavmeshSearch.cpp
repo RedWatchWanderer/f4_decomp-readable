@@ -15,6 +15,7 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14251a590  bspathfinding/BSNavmeshSearch.cpp:58
 namespace ns_BSNavmeshSearch_ctor {
@@ -408,7 +409,7 @@ void* BSNavmeshSearch::BSNavmeshSearch_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSNavmeshSearch::~BSNavmeshSearch();
 	if (flags & 1) {
-		MemoryManager::Instance().Deallocate(this, false);
+		operator delete(this);
 	}
 	return this;
 }
