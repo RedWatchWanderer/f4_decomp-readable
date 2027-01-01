@@ -586,7 +586,7 @@ void CellLoaderTask_Cancel(CellLoaderTask* apThis)
 	if (pcell)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, pcell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	TESDataHandler_UnloadCell_TESObjectCELL(BSTSingletonSDMBase_pinstanceS_TESDataHandler, pcell);
 	return;
@@ -2912,7 +2912,6 @@ BSTObjectArena::~BSTObjectArena() {
 
 // @f4 0x140394a80  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_CellLoaderTask {
-
 struct CellLoaderTask
 {
     virtual void unk00(int flags) = 0;
@@ -2969,8 +2968,8 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((uint64_t*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), (OwnedObject*)block, false);
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;

@@ -6306,7 +6306,7 @@ void BSTScatterTableBase_dtor_BGSWaterCollisionManager(BSTScatterTableBase* tabl
         }
         entry = table->pTable;
         if ((*&MemoryManager_Instance_uiinitFence) != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (int*)(&MemoryManager_Instance_uiinitFence));
+            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         MemoryManager_Deallocate((uint64_t*)(&MemoryManager_Instance_cbuffer), entry, false);
         table->uiSize = 0;
         table->uiFree = 0;
@@ -8254,7 +8254,7 @@ uint64_t * hkSlot_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 
   *argument1 = reinterpret_cast<uint64_t>(hkSlot_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue((uint32_t)(hkMemoryRouter_s_memoryRouter));
+    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
@@ -8346,8 +8346,8 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = (unsigned int)iindex;
-	CELLJobs_AnimatedRefJobData* ploc = (CELLJobs_AnimatedRefJobData*)&((CELLJobs_AnimatedRefJobData*)apThis->k0.data)[(unsigned __int64)(v1)];
+	unsigned int v1 = iindex;
+	CELLJobs_AnimatedRefJobData* ploc = &((CELLJobs_AnimatedRefJobData*)apThis->k0.data)[(unsigned __int64)(v1)];
 	if (ploc)
 	{
 	ploc->sp3D = amValue->sp3D;
@@ -8360,7 +8360,7 @@ unsigned int BSTArray_CELLJobs_AnimatedRefJobData_BSTArrayHeapAllocator_Add(Obje
 	ploc->hRef = amValue->hRef;
 	ploc->fTime = amValue->fTime;
 	ploc->uiFlags = amValue->uiFlags;
-	ploc->bAllowTransformUpdates = (unsigned char)amValue->bAllowTransformUpdates;
+	ploc->bAllowTransformUpdates = amValue->bAllowTransformUpdates;
 	}
 	return v1;
 }
@@ -11974,9 +11974,9 @@ void BSTBTreePolicy_MoveToNode_CollectedObjectData(int64_t apDestNode,uint32_t a
 
 {
   if (auiCount != 0) {
-    memcpy_s((void*)((uint64_t)auiDestIndex * 0x10 + apDestNode), (size_t)((uint64_t)auiCount << 4), (const void*)((auiSourceIndex & 0xffffffff) * 0x10 + apSourceNode), (size_t)((uint64_t)auiCount << 4));
+    memcpy_s((void*)((uint64_t)auiDestIndex * 0x10 + apDestNode), (uint64_t)auiCount << 4, (const void*)((auiSourceIndex & 0xffffffff) * 0x10 + apSourceNode), (uint64_t)auiCount << 4);
 
-    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x15) * 8), (size_t)((uint64_t)auiCount * 8), (const void*)((auiSourceIndex & 0xffffffff) * 8 + 0xa8 + apSourceNode), (size_t)((uint64_t)auiCount * 8));
+    memcpy_s((void*)(apDestNode + ((uint64_t)auiDestIndex + 0x15) * 8), (uint64_t)auiCount * 8, (const void*)((auiSourceIndex & 0xffffffff) * 8 + 0xa8 + apSourceNode), (uint64_t)auiCount * 8);
   }
 }
 }   // namespace ns_BSTBTreePolicy_MoveToNode_CollectedObjectData
@@ -12106,13 +12106,13 @@ void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEnd(vo
 // @f4 0x1403db9d0  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x3000); }
+Obj* BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd(Obj* apPage) { return apPage + 0x3000; }
 }   // namespace ns_BSTObjectArena_CollectedObjectData_BSTObjectArenaScrapAlloc_64_PageEnd
 
 // @f4 0x1403db9e0  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_hknpBodyCinfo_BSTObjectArenaScrapAlignAlloc_16_32_PageEnd
 
 // @f4 0x1403db9f0  bscore/BSTObjectArena.h:66
@@ -12162,7 +12162,7 @@ void* BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_64_PageEndT(v
 // @f4 0x1403dba50  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_hknpBodyCinfo {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_hknpBodyCinfo(Obj* apPage) { return (Obj*)(apPage + 0xc00); }
+Obj* BSTObjectArena_PageEndT_hknpBodyCinfo(Obj* apPage) { return apPage + 0xc00; }
 }   // namespace ns_BSTObjectArena_PageEndT_hknpBodyCinfo
 
 // @f4 0x1403dba60  bscore/BSTObjectArena.h:68
@@ -12677,7 +12677,7 @@ uint8_t * BSTArray_RemoveAt_TESObjectCELL(BSTArray* self,uint8_t *a1,BSTArrayIte
         }
     }
     else {
-        BSTArrayBase_MoveItems((uint8_t *)(reinterpret_cast<uint8_t*>(self) + 0x18),v1,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
+        BSTArrayBase_MoveItems(reinterpret_cast<uint8_t*>(self) + 0x18,v1,v2,v2 + 1, (self->iSize - v2) - 1,0x10);
         --self->iSize;
     }
     if (self->iSize == 0) {

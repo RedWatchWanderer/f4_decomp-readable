@@ -355,7 +355,7 @@ public:
       HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
       out.Set(static_cast<T *>(entry.object));
       if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          (out.m_pObject->m_uiRefCount >> 11) != index)
         out.Set(0);
     } else
       out.Set(0);

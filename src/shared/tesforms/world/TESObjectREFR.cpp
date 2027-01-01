@@ -4663,7 +4663,6 @@ struct Type1_e0;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -4730,7 +4729,7 @@ struct Type1_e0
 unsigned char TESObjectREFR::IsProceduralWater()
 {
 	unsigned char r0 = V49();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	return (unsigned char)((data_pObjectReference->u140 >> 2) & 1);
 	}
@@ -4745,7 +4744,6 @@ struct Type1_e0;
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -4812,7 +4810,7 @@ struct Type1_e0
 unsigned char TESObjectREFR::IsLODWater()
 {
 	unsigned char r0 = V49();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	return (unsigned char)((data_pObjectReference->u140 >> 3) & 1);
 	}
@@ -6053,7 +6051,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren()
                 if (((uint8_t)(tmp->m10 >> 10) & 1) != 0)
                 {
                     value5 = (Object4*)tmp;
-                    result3 = (REF_ACTIVATE_DATA*)(ExtraDataList_GetActivateData(tmp->m100, this));
+                    result3 = ExtraDataList_GetActivateData(tmp->m100, this);
                     if (result3 != 0)
                     {
                         result4 = ExtraDataList_GetOrCreateMissingIDExtra(value5->m100);
@@ -6752,10 +6750,10 @@ bool TESObjectREFR::IsWaterRef(TESObjectREFR* apRef, __int64)
     if (apRef != nullptr)
     {
         unsigned int iFormFlags = apRef->iFormFlags;
-        unsigned char hasFormFlag20 = (unsigned char)((unsigned int)iFormFlags >> 5) & 1;
+        unsigned char hasFormFlag20 = (unsigned char)(iFormFlags >> 5) & 1;
         if (hasFormFlag20 == 0)
         {
-            unsigned char hasFormFlag4000 = (unsigned char)((unsigned int)iFormFlags >> 14) & 1;
+            unsigned char hasFormFlag4000 = (unsigned char)(iFormFlags >> 14) & 1;
             if (hasFormFlag4000 == 0)
             {
                 TESBoundObject* pbaseobj = apRef->data.pObjectReference;
@@ -7703,7 +7701,7 @@ uint8_t ExtraDataList_HasQuestObjectAlias(void* extraData);
 // Queries the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetQuestObject(const TESObjectREFR* self)
 {
-    return ExtraDataList_HasQuestObjectAlias(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
+    return ExtraDataList_HasQuestObjectAlias(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 }   // namespace ns_TESObjectREFR_GetQuestObject
 
@@ -9534,7 +9532,7 @@ void* ExtraDataList_GetSceneExtra(void* extraData);
 // Reads one extra-data entry from the list owned by this reference.
 void* TESObjectREFR_GetCurrentScene(void* self)
 {
-    return ExtraDataList_GetSceneExtra(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
+    return ExtraDataList_GetSceneExtra(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 
 // @f4 0x1403f79a0  shared/tesforms/world/TESObjectREFR.cpp:16034
@@ -10753,7 +10751,7 @@ uint8_t ExtraDataList_GetLight(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetLight(const TESObjectREFR* self, void* arLightOut)
 {
-    return ExtraDataList_GetLight(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, arLightOut);
+    return ExtraDataList_GetLight(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, arLightOut);
 }
 }   // namespace ns_TESObjectREFR_GetLight
 
@@ -10983,7 +10981,7 @@ uint8_t ExtraDataList_GetSpellEffectLight(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 uint8_t TESObjectREFR_GetSpellEffectLight(void* self, void* functor)
 {
-    return ExtraDataList_GetSpellEffectLight(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
+    return ExtraDataList_GetSpellEffectLight(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 
 // @f4 0x1403f8d10  shared/tesforms/world/TESObjectREFR.cpp:9875
@@ -11592,7 +11590,7 @@ uint8_t ExtraDataList_GetActionFlag(void* extraData);
 // Reads the extra-data list owned by this reference and forwards to the list.
 uint8_t TESObjectREFR_GetActionFlag(TESObjectREFR* self)
 {
-    void* extraData = *(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
+    void* extraData = *&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
     return ExtraDataList_GetActionFlag(extraData);
 }
 }   // namespace ns_TESObjectREFR_GetActionFlag
@@ -11604,7 +11602,7 @@ uint8_t ExtraDataList_GetAction(void* extraData, int mask);
 // Reads the extra-data list owned by this reference and forwards the mask to it.
 uint8_t TESObjectREFR_GetAction(void* self, int mask)
 {
-    void* extraData = *(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
+    void* extraData = *&((fields::TESObjectREFR *)self)->spExtraList_pPtr;
     return ExtraDataList_GetAction(extraData, mask);
 }
 
@@ -11617,7 +11615,7 @@ void ExtraDataList_SetActionFlag(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 void TESObjectREFR_SetActionFlag(TESObjectREFR* self, void* type)
 {
-    ExtraDataList_SetActionFlag(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, type);
+    ExtraDataList_SetActionFlag(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, type);
 }
 }   // namespace ns_TESObjectREFR_SetActionFlag
 
@@ -11731,7 +11729,7 @@ void ExtraDataList_SetActionRef(void* extraData, void* functor);
 // Forwards the functor to the extra-data list owned by this reference.
 void TESObjectREFR_SetActionRef(void* self, void* functor)
 {
-    ExtraDataList_SetActionRef(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
+    ExtraDataList_SetActionRef(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr, functor);
 }
 
 // @f4 0x1403f92d0  shared/tesforms/world/TESObjectREFR.cpp:10171
@@ -11796,7 +11794,7 @@ void* ExtraDataList_GetActionRef(void* extraData);
 // Reads one extra-data entry from the list owned by this reference.
 void* TESObjectREFR_GetActionRef(TESObjectREFR* self)
 {
-    return ExtraDataList_GetActionRef(*(void* *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
+    return ExtraDataList_GetActionRef(*&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
 }
 }   // namespace ns_TESObjectREFR_GetActionRef
 
@@ -14395,7 +14393,7 @@ extern "C" uint32_t BGSInventoryList_FindItemIndex(void* rcx);
 
 extern "C" uint32_t TESObjectREFR_FindInventoryItemIndex(void* self)
 {
-    void* ptr = *(void* *)&((fields::TESObjectREFR *)self)->pInventoryList;
+    void* ptr = *&((fields::TESObjectREFR *)self)->pInventoryList;
     if (ptr != nullptr)
     {
         return BGSInventoryList_FindItemIndex(ptr);
@@ -24052,7 +24050,7 @@ int64_t TESObjectREFR_GetSpace(int64_t self)
     }
     return value2;
   }
-  value1 = ExtraDataList_GetPersistentCell((uint64_t)(*(uint64_t *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr));
+  value1 = ExtraDataList_GetPersistentCell(*(uint64_t *)&((fields::TESObjectREFR *)self)->spExtraList_pPtr);
   if ((value1 != 0) && ((*(uint8_t *)(value1 + 0x40) & 1) == 0)) {
     return *(int64_t *)(value1 + 200);
   }

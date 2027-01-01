@@ -1305,8 +1305,8 @@ struct vc0 {
 
 unsigned int BSIMusicTrack_GetTrackType(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    return ((vc0*)((__int64)(self)))->GetType();
+    (*(__int64*)((char*)(self)));
+    return ((vc0*)(self))->GetType();
 }
 
 // @f4 0x1404bb200  bscore/BSTScatterTable.h:215

@@ -1127,7 +1127,6 @@ class Entry;
 
 class BGSCharacterTint_Entry
 {
-
 public:
 	virtual void V0();
 	virtual void GetIsIdentical();
@@ -1141,7 +1140,6 @@ public:
 
 class Entry
 {
-
 public:
 	virtual void V0();
 	virtual void V1();
@@ -1158,7 +1156,7 @@ void BGSCharacterTint_Entry_CopyData(Entry* apThis, BGSCharacterTint_Entry* arCo
 	arCopy->GetType();
 	apThis->GetType();
 	unsigned char u122 = arCopy->cTintingValue;
-	apThis->cTintingValue = (unsigned char)u122;
+	apThis->cTintingValue = u122;
 }
 }   // namespace ns_BGSCharacterTint_Entry_CopyData
 
@@ -3089,13 +3087,13 @@ BSContainer::ForEachResult SaveToBufferFunctor::operator()(Entry* apEntry)
         if (apEntry->GetType() == Type_Palette)
             arStreamer->Write(static_cast<PaletteEntry*>(apEntry)->uiTintingColor);
         else
-            arStreamer->Write((uint32_t)0xFFFFFFFF);
+            arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write((float)apEntry->cTintingValue * 0.01f);
     }
     else
     {
         arStreamer->Write((uint16_t)0xFFFF);
-        arStreamer->Write((uint32_t)0xFFFFFFFF);
+        arStreamer->Write(0xFFFFFFFF);
         arStreamer->Write(3.402823466e38f);
     }
     return BSContainer::Continue;
@@ -5334,8 +5332,8 @@ Mask* BGSCharacterTint_Template_Mask_ctor(Mask* apThis, unsigned int aeSlot, uns
 	BGSLocalizedString_ctor(&apThis->Name);
 	TESCondition_ctor(&apThis->ChargenConditions);
 	apThis->pVtable = BGSCharacterTint_Template_Mask_vftable;
-	apThis->eSlot = (unsigned int)aeSlot;
-	apThis->usUniqueID = (unsigned short)((unsigned short)ausID);
+	apThis->eSlot = aeSlot;
+	apThis->usUniqueID = ausID;
 	apThis->cFlags = 0;
 	BSFixedString_ctor(&apThis->cMaskTextureName);
 	apThis->eBlendOp = BGSCharacterTint::Op_Default;
@@ -6794,7 +6792,7 @@ public:
 
 Iter NodeArray::BSTArray_RemoveAt_BGSCharacterTint(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

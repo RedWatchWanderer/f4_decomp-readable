@@ -1211,7 +1211,6 @@ class TESBoundObject;
 
 class TESBoundObject
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -1309,7 +1308,7 @@ void TESBoundObject_Clone3D_bool(TESBoundObject* apThis, unsigned __int64 apRequ
 	unsigned int v0 = etMemContextS;
 	etMemContextS = 0x64;
 	unsigned __int64 r0 = apThis->LoadGraphics();
-	TESBoundObject_CloneLoadedGraphics(apThis, apRequester, r0, arsp3d, (unsigned char)((unsigned char)aDeepCopy));
+	TESBoundObject_CloneLoadedGraphics(apThis, apRequester, r0, arsp3d, (unsigned char)aDeepCopy);
 	etMemContextS = v0;
 }
 }   // namespace ns_TESBoundObject_Clone3D_bool

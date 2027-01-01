@@ -1146,14 +1146,14 @@ void Script_Init(uint8_t* self, uint8_t* apCompileData)
     if ((uint8_t)((uint8_t)(((fields::Script *)self)->iFormFlags >> (uint8_t)0x3) & (uint8_t)0x1) == (uint8_t)0x0) {
         ((Script *)self)->InitItemImpl();
     }
-    if ((uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff) {
+    if (((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen == (uint16_t)0xffff) {
         v0 = ((uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen | 0xffffffffffffffffull);
         do {
             v0 = (v0 + (uint64_t)1);
-        } while (*(uint8_t*)(((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString + v0)) != (uint8_t)0x0);
+        } while (*((uint8_t*)*(uint64_t *)&((fields::ScriptCompileData *)apCompileData)->cScriptName_pString + v0) != (uint8_t)0x0);
         v1 = v0;
     } else {
-        v1 = (uint64_t)(uint32_t)(uint16_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
+        v1 = (uint64_t)(uint32_t)((fields::ScriptCompileData *)apCompileData)->cScriptName_sLen;
     }
     if ((uint32_t)v1 == 0) {
         ((Script *)self)->SetDelete(true);
@@ -2179,9 +2179,9 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
     if (pCopyToList != nullptr) {
         for (; (pCopyFromList != nullptr && (*(int64_t *)(pCopyFromList + 8) != 0 || (*(int64_t *)pCopyFromList != 0))); pCopyFromList = *(uint8_t **)(pCopyFromList + 8)) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+            self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
             if (self != nullptr) {
                 v1 = *(int64_t **)pCopyFromList;
                 *(uint64_t *)self = 0;
@@ -2201,9 +2201,9 @@ void Script_CopyReferencedObjectList(uint8_t *pCopyFromList, uint8_t *pCopyToLis
                 }
                 if (*(int64_t *)v3 != 0) {
                     if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                     }
-                    v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
+                    v4 = (uint64_t *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false))));
                     uint64_t *node;
                     if (v4 != nullptr) {
                         v4[0] = (uint64_t)(self);

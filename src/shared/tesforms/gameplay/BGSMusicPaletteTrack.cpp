@@ -1404,8 +1404,8 @@ struct BSIMusicTrack {
 
 void BSIMusicTrack_Finish(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSIMusicTrack*)((__int64)(self)))->DoFinish();
+    (*(__int64*)((char*)(self)));
+    ((BSIMusicTrack*)(self))->DoFinish();
 }
 }   // namespace ns_BSIMusicTrack_Finish
 
@@ -1627,8 +1627,8 @@ struct BSIMusicTrack {
 
 void BSIMusicTrack_Pause(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((BSIMusicTrack*)((__int64)(self)))->DoPause();
+    (*(__int64*)((char*)(self)));
+    ((BSIMusicTrack*)(self))->DoPause();
 }
 }   // namespace ns_BSIMusicTrack_Pause
 

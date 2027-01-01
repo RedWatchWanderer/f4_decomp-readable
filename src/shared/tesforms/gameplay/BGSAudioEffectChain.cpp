@@ -568,10 +568,10 @@ uint64_t * BSMemStorageAllocated_BSMemStorageScrapAllocator_ctor(uint64_t *self,
   *self = (uint64_t)BSMemStorageAllocated_BSMemStorageScrapAllocator_vftable;
   self[4] = auiBufferSize;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t value1 = MemoryManager_GetThreadScrapHeap((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)));
-  value1 = ScrapHeap_Allocate((uint64_t)(value1),(uint64_t)(auiBufferSize),(uint64_t)(8));
+  uint64_t value1 = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
+  value1 = ScrapHeap_Allocate(value1,auiBufferSize,(uint64_t)(8));
   self[6] = value1;
   return self;
 }

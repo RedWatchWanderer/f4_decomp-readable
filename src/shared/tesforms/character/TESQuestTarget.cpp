@@ -1303,7 +1303,7 @@ uint64_t TESQuestTarget_REF_DATA_dtor(uint64_t self)
     if (value1 == 0) {
         return TeleportPath_dtor(self);
     }
-    const uint32_t atomicValue2 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1);
+    const uint32_t atomicValue2 = reinterpret_cast<std::atomic<uint32_t>*>(value1)->fetch_sub(1) - 1;
     if (atomicValue2 != 0) {
         return TeleportPath_dtor(self);
     }
@@ -1575,7 +1575,7 @@ void BSPathingRequest::SetDestination()
 	unsigned char u832 = Goal_Location_uiClientData;
 	unsigned __int64 k582 = BSPathingLocation_operator_assign(&Goal_Location);
 	unsigned __int64 v1 = k582;
-	Goal_Location_uiClientData = (unsigned char)u832;
+	Goal_Location_uiClientData = u832;
 }
 
 // @f4 0x1405fcf50  bspathfinding/BSPathingGoal.h:129
@@ -1602,7 +1602,7 @@ void BSPathingGoal::SetLocation()
 	unsigned char byte = Location_uiClientData;
 	unsigned __int64 k102 = BSPathingLocation_operator_assign(&Location);
 	unsigned __int64 v1 = k102;
-	Location_uiClientData = (unsigned char)byte;
+	Location_uiClientData = byte;
 }
 }   // namespace ns_BSPathingGoal_SetLocation
 

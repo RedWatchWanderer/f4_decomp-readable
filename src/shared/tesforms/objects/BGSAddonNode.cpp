@@ -1414,9 +1414,9 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
                             decref_21(v1, v3);
                         }
                         if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                         }
-                        ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
+                        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)((uint8_t *)(v2)), false);
                     }
                 }
             }
@@ -1425,9 +1425,9 @@ void BSTScatterTableBase_KillTable_BGSAddonNodeSoundHandleExtra(int64_t self,vfu
         if (abFreeMemory != '\0') {
             v4 = *(uint8_t **)(self + 0x20);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

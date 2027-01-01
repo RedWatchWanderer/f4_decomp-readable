@@ -498,7 +498,7 @@ void BSStorageDefs_StreamBuffer_Write(layout::BSStorageDefs_StreamBuffer* self, 
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->pHead);
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->Buffer.pPtr);
     const uint64_t value3 = self->Capacity;
-    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), static_cast<size_t>(((value2 - value1) + value3)), reinterpret_cast<const void*>(apData), static_cast<size_t>(aSize)));
+    static_cast<uint32_t>(memcpy_s(reinterpret_cast<void*>(value1), ((value2 - value1) + value3), reinterpret_cast<const void*>(apData), aSize));
     self->pHead = reinterpret_cast<unsigned char*>(reinterpret_cast<uint64_t>(self->pHead) + aSize);
 }
 

@@ -2111,7 +2111,7 @@ void BGSLocalizedString_ctor(void*);
 BGSEntryPointFunctionDataText* BGSEntryPointFunctionDataText_ctor(BGSEntryPointFunctionDataText* apThis, unsigned __int64 apParent, unsigned short ausID)
 {
 	apThis->pParent = apParent;
-	apThis->ID = (unsigned short)ausID;
+	apThis->ID = ausID;
 	apThis->pVtable = BGSEntryPointFunctionDataText_vftable;
 	BGSLocalizedString_ctor(&apThis->cText);
 	return apThis;

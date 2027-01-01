@@ -3707,7 +3707,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSTArrayHeapAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_QuestTargetArray
 
@@ -3731,7 +3731,7 @@ void UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(unsigned __in
 
 void TESQuest::UpdateCurrentTargets(unsigned __int64 arTargetArray, unsigned __int64 arPlayerObjectives, unsigned char abRepath)
 {
-	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, (unsigned char)abRepath);
+	UpdateCurrentTargetsUtil_TESQuestTarget_BSScrapArrayAllocator(arTargetArray, arPlayerObjectives, &m_listObjectives, this, abRepath);
 }
 }   // namespace ns_TESQuest_UpdateCurrentTargets_BSScrapArray
 
@@ -5054,8 +5054,8 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     unsigned int uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (uiindex != -1)
     {
-        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]);
-        if ((((void**)pAliasesA_pBuffer)[(unsigned int)uiindex]) != 0 && apRef != 0)
+        value18 = (BGSBaseAlias*)(((void**)pAliasesA_pBuffer)[uiindex]);
+        if ((((void**)pAliasesA_pBuffer)[uiindex]) != 0 && apRef != 0)
         {
             sub = value18;
             result2 = sub->QType();
@@ -5586,19 +5586,19 @@ bool TESQuest_CanRefBeAlias_SpecialRefData(SpecialRefData* aSpecialRefData,bool 
   char value1;
 
   bool value2 = true;
-  if ((abAllowReserved == '\0') && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
+  if (!abAllowReserved && (value1 = TESQuest_IsFormReserved((uint64_t)(aSpecialRefData->RefData.iRefID)), value1 != '\0')) {
     return false;
   }
-  if (abAllowDead == '\0') {
+  if (!abAllowDead) {
     value1 = BGSLocation_IsRefDead((uint64_t)(aSpecialRefData->RefData.iRefID));
     value2 = value1 == '\0';
   }
   if (value2) {
-    if (abAllowDisabled == '\0') {
+    if (!abAllowDisabled) {
       value1 = BGSLocation_IsRefDisabled((uint64_t)(aSpecialRefData->RefData.iRefID));
       value2 = value1 == '\0';
     }
-    if (value2 && (abAllowDestroyed == '\0')) {
+    if (value2 && !abAllowDestroyed) {
       value1 = BGSLocation_IsRefDestroyed((uint64_t)(aSpecialRefData->RefData.iRefID));
       return value1 == '\0';
     }
@@ -6417,7 +6417,7 @@ void TESQuest_GetJournalTextForInstance(int64_t self,uint64_t arOutString,unsign
     } while (index < ((fields::TESQuest *)self)->InstanceDataA_iSize);
     if (value2 != nullptr) {
 finish:
-      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), (uint64_t)(arOutString));
+      BGSQuestInstanceText_GetJournalText((uint64_t)(value2), (uint64_t)(self), arOutString);
     }
   }
 }

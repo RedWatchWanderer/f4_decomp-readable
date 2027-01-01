@@ -549,23 +549,23 @@ unsigned char TESQuestStageItem::Load(unsigned __int64 apFile)
 	return 0;
 	}
 	unsigned int tESChunk = TESFile_GetTESChunk(apFile);
-	if ((unsigned int)tESChunk == 0x54445351)
+	if (tESChunk == 0x54445351)
 	{
 	TESFile_GetChunkData_uint(apFile, &k14, 1);
 	}
 	unsigned char nextChunk = TESFile_NextChunk(apFile);
-	if (!(unsigned char)nextChunk)
+	if (!nextChunk)
 	{
 	return 0;
 	}
 	unsigned int tESChunk2 = TESFile_GetTESChunk(apFile);
 	unsigned __int64 v0 = tESChunk2;
-	if ((unsigned int)tESChunk2 == 0x304d414e)
+	if (tESChunk2 == 0x304d414e)
 	{
 	TESFile_GetChunkData_uint(apFile, &kLocal10, 4);
 	m_pNextQuest = (unsigned __int64)kLocal10.u0;
 	unsigned char nextChunk2 = TESFile_NextChunk(apFile);
-	if (!(unsigned char)nextChunk2)
+	if (!nextChunk2)
 	{
 	return 0;
 	}
@@ -615,10 +615,10 @@ void TESQuestStageItem_InitItem(TESQuestStageItem* self,int64_t apOwner,uint64_t
   self->m_pOwner = reinterpret_cast<TESQuest*>(apOwner);
   self->pOwningStage = reinterpret_cast<TESQuestStage*>(apItem);
   if ((buffer8[0] != 0) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESQuest_RTTI_Type_Descriptor), 0);
     self->m_pNextQuest = reinterpret_cast<TESQuest*>(value1);
   }
 }

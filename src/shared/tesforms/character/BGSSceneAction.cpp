@@ -305,8 +305,8 @@ struct Arg1
 void BGSSceneAction_Copy(BGSSceneAction* apThis, Arg1* apCopy)
 {
 	apThis->iActorID = apCopy->iActorID;
-	apThis->iStartPhase = (unsigned short)apCopy->iStartPhase;
-	apThis->iEndPhase = (unsigned short)apCopy->iEndPhase;
+	apThis->iStartPhase = apCopy->iStartPhase;
+	apThis->iEndPhase = apCopy->iEndPhase;
 	unsigned int u102 = apCopy->iFlags;
 	apThis->iFlags = u102;
 }
@@ -929,26 +929,26 @@ void BGSSceneActionDialogue_dtor(uint8_t* self)
     if (t0 != (uint64_t)0) {
         t1 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiSize;
         t2 = h8;
-        if (*(uint64_t*)(((uint8_t*)(uint8_t*)t0 + (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0) {
+        if (*(uint64_t*)(((uint8_t*)t0 + (((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * 8) + 0x10) != (uint64_t)0) {
             v0 = 0;
             v1 = (t0 + ((((uint64_t)(t1 - 1) & (uint64_t)t2) + (((uint64_t)(t1 - 1) & (uint64_t)t2) * (uint64_t)2)) * (uint64_t)8));
             t3 = BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_pTerminator;
             do {
-                t4 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
-                if (*(uint64_t*)((uint8_t*)(uint8_t*)v1) == (uint64_t)self) {
-                    t5 = *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10);
+                t4 = *(uint64_t*)((uint8_t*)v1 + 0x10);
+                if (*(uint64_t*)((uint8_t*)v1) == (uint64_t)self) {
+                    t5 = *(uint64_t*)((uint8_t*)v1 + 0x10);
                     if (t5 == t3) {
                         if (v0 != (uint64_t)0) {
-                            *(uint64_t*)((uint8_t*)(uint8_t*)v0 + 0x10) = t3;
+                            *(uint64_t*)((uint8_t*)v0 + 0x10) = t3;
                             v2 = v0;
                         } else {
                             v2 = (uint64_t)0;
                         }
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                     } else {
-                        *(uint64_t*)((uint8_t*)(uint8_t*)v1 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)v1 + 0x10) = (uint64_t)0;
                         ((void (*)(uint64_t, uint32_t, uint64_t, uint32_t))imp_memcpy_s)(v1, 0x18, t5, 0x18);
-                        *(uint64_t*)((uint8_t*)(uint8_t*)t5 + 0x10) = (uint64_t)0;
+                        *(uint64_t*)((uint8_t*)t5 + 0x10) = (uint64_t)0;
                     }
                     BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree = (BGSSceneActionDialogue_PlayerDialogueFOVOverrideMap_uiFree + 1);
                     t6 = *(uint64_t *)&((fields::BGSSceneActionDialogue *)self)->pInputLayer_pPtr;

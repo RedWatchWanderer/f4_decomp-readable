@@ -1121,9 +1121,9 @@ void TESObjectWEAP_InstanceData_DeleteEnchantmentArray(InstanceData* self)
     BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self->pEnchantments = nullptr;
     return;
   }
@@ -1237,9 +1237,9 @@ void TESObjectWEAP_InstanceData_DeleteMaterialSwapArray(InstanceData* self)
     BSTArrayBase_dtor((uint64_t)(reinterpret_cast<int64_t*>(value1) + 2));
     BSTArrayHeapAllocator_dtor((uint64_t)(value1));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
     self->pMaterialSwapA = nullptr;
     return;
   }
@@ -12373,7 +12373,7 @@ void WeaponProperties_ModcAccuracyBonus(layout::TESObjectWEAP_InstanceData* arDa
   }
   value1 = 0;
 finish:
-  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->cAccuracyBonus),(uint64_t)(value1),(uint64_t)(acRank)));
+  value1 = (uint8_t)(BGSMod_Property_Mod_StepValue_int(arMod,(uint64_t)(arData->cAccuracyBonus),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->cAccuracyBonus = value1;
 }
 }   // namespace ns_WeaponProperties_ModcAccuracyBonus
@@ -15116,7 +15116,7 @@ int BSTArray_ForEach_lambda_ea9bc667(BSTArray_SubgraphIdentifier_BSScrapArrayAll
             value6 = functor->bfoundData;
             functor->bfoundData->m0 = value5;
             cur = (uint8_t*)cur + 0x8;
-        } while (((void*)(cur)) != value2);
+        } while (cur != value2);
         value7 = cur;
     }
     return BSContainer::Continue;

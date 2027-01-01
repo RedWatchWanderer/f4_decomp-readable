@@ -111,8 +111,8 @@ struct vc0 {
 
 void BGSZoomData_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearData();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearData();
 }
 
 // @f4 0x140309b80  shared/tesforms/objects/BGSZoomData.cpp:77

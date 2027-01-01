@@ -817,7 +817,7 @@ public:
 
     void DecRef()
     {
-        if ((_InterlockedDecrement((long*)&refCount) & 0x3ff) == 0)
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
             DeleteThis();
     }
 };

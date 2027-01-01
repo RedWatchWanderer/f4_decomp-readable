@@ -3413,7 +3413,7 @@ uint64_t BGSLocation_lambda_6abf1cb5_operator_call(lambda_6abf1cb5* self,uint32_
   }
   int64_t value2 = reinterpret_cast<uint64_t>(reinterpret_cast<TESForm*>(formByNumericID)->IsReference());
   if (value2 != 0) {
-    BGSDynamicPersistenceManager_PromoteReference((uint64_t)(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager),(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
+    BGSDynamicPersistenceManager_PromoteReference(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager,(uint64_t)(formByNumericID),(uint64_t)(self->__this->pLocation));
   }
   return BSContainer::Continue;
 }
@@ -11961,7 +11961,7 @@ public:
 
 Iter NodeArray::BSTArray_SpecialRefData_BSTArrayHeapAllocator_RemoveAt(const VoltIter& aWhere)
 {
-    uint32_t index = (uint32_t)(((__int64)aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
+    uint32_t index = (uint32_t)((aWhere.pCurrent - (__int64)data) / (__int64)sizeof(ColorValue));
     if (size == 1) {
         if (data) size = 0;
     } else {

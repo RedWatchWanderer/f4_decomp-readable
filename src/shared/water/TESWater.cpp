@@ -414,7 +414,7 @@ uint64_t TESWaterReflections_dtor(uint8_t* self)
     }
     uint64_t t0 = *(uint64_t *)&((fields::TESWaterReflections *)self)->spWaterMaterial_pPtr;
     if (t0 != (uint64_t)0) {
-        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)t0 + 0x8));
         if (interlockedDecrement == 0) {
             delete (BSWaterShaderMaterial *)t0;
         }
@@ -6243,48 +6243,48 @@ void ImageSpaceEffectDepthOfField_DoFog(uint8_t* self)
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         v0 = 0;
     } else {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase) == (uint8_t)0x0) {
+        if (*(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
         v0 = *(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase;
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase) = (uint8_t)(0 + 0x1);
+    *(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase = (uint8_t)(0 + 0x1);
     if ((uint16_t)(0 + 0x1) >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x2;
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
     } else {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) == (uint8_t)0x0) {
+        if (*((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) = (uint8_t)(0 + 0x1);
+    *((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x1) = (uint8_t)(0 + 0x1);
     if ((uint16_t)0x2 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x3;
     } else {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) != (uint8_t)0x0) {
+        if (*((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) != (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) = (uint8_t)0x0;
+    *((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x2) = (uint8_t)0x0;
     if ((uint16_t)0x3 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x4;
     } else {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) != (uint8_t)0x0) {
+        if (*((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) != (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0xffff);
         }
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) = (uint8_t)0x0;
+    *((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x3) = (uint8_t)0x0;
     if ((uint16_t)0x4 >= ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize) {
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usSize = (uint16_t)0x5;
         ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         v1 = 5;
     } else {
-        if (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) == (uint8_t)0x0) {
+        if (*((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) == (uint8_t)0x0) {
             ((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize = (uint16_t)(((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_usESize + (uint16_t)0x1);
         }
         v1 = *(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase;
     }
-    *(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) = (uint8_t)0x1;
+    *((uint8_t*)*(uint64_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->pEffectOn_m_pBase + 0x4) = (uint8_t)0x1;
     *(uint8_t *)&((fields::ImageSpaceEffectDepthOfField *)self)->UseFog = (uint8_t)0x1;
 }
 
@@ -6452,7 +6452,7 @@ void NiTMapBase_GetNext_NiTPointerAllocator(FreeNodeList* list, TreeNode** pos, 
     }
 
     uint32_t key = node->key;
-    uint32_t index = (uint32_t)list->KeyToHashIndex(&key) + 1;
+    uint32_t index = list->KeyToHashIndex(&key) + 1;
     uint32_t capacity = list->m_uiHashSize;
 
     for (; index < capacity; ++index)

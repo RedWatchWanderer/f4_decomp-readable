@@ -3258,8 +3258,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetAttenuation(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetAttenuation();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetAttenuation();
 }
 
 // @f4 0x1402d0650  bscore/BSTScatterTable.h:236

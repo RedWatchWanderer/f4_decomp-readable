@@ -6282,7 +6282,7 @@ bool Cmd_ToggleFlyCam_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
     }
     PlayerCamera_ToggleFreeCameraMode(BSTSingletonSDMBase_pinstanceS_PlayerCamera, ifreezeTime == 1 || ifreezeTime == 2 || ifreezeTime == 5);
     const bool flying = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 3);
-    reinterpret_cast<PlayerCamera*>(BSTSingletonSDMBase_pinstanceS_PlayerCamera)->SetEnabled(flying || bcameraPreviouslyEnabled);
+    BSTSingletonSDMBase_pinstanceS_PlayerCamera->SetEnabled(flying || bcameraPreviouslyEnabled);
     if (flying) {
         ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_TFC);
     } else {
@@ -7436,7 +7436,7 @@ bool Cmd_PlayExplosion_Execute(const SCRIPT_PARAMETER* apParameters, const char*
                                ScriptLocals* apScriptLocals, float& afReturnValue, uint32_t& auiOffset)
 {
     if (apRefObject) {
-        NiAVObject* root = reinterpret_cast<TESObjectREFR*>(apRefObject)->Get3D();
+        NiAVObject* root = apRefObject->Get3D();
         if (root) {
             void* node = reinterpret_cast<NiObject*>(root)->IsNode();
             if (node && *reinterpret_cast<void**>(static_cast<char*>(node) + 0x18)) {
@@ -7701,7 +7701,7 @@ inline bool IsCulled(const NiAVObject* object)
 // The player as its virtuals class.
 inline PlayerCharacter* Player()
 {
-    return reinterpret_cast<PlayerCharacter*>(pPlayer);
+    return pPlayer;
 }
 
 // src: STRING "Show1stPerson" in the console command table (its execute slot points here); named the way the modding
@@ -7919,23 +7919,23 @@ bool Script_SetDisplayPlayerID(uint8_t *apParameters,const char* apCompiledParam
 
     pstring[0] = '\0';
     if (apParameters != nullptr) {
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), pstring);
         if (!v1) {
             return false;
         }
     }
     pend[0] = nullptr;
     uint32_t strtoui = (uint32_t)(_strtoui64(pstring,pend,0x10));
-    ((BGSSaveLoadManager *)(pSaveLoadManager))->ChangeDisplayPlayerID(strtoui & 0xffffffff);
+    pSaveLoadManager->ChangeDisplayPlayerID(strtoui & 0xffffffff);
     if ((int)strtoui != 0) {
         BSFixedString_ctor((uint8_t *)(&name));
-        ((BGSSaveLoadManager *)(pSaveLoadManager))->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
+        pSaveLoadManager->GetDisplayPlayerName(strtoui & 0xffffffff, *(BSFixedString *)((uint8_t *)(&name)));
         v3 = ((char *)(((BSFixedString *)((uint8_t *)(&name)))->QString()));
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list filtered for player ID %08X ('%s')"), strtoui & 0xffffffff, v3);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list filtered for player ID %08X ('%s')", strtoui & 0xffffffff, v3);
         BSFixedString_dtor((uint8_t *)(&name));
     }
     else {
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("SaveGame list displaying ALL."));
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("SaveGame list displaying ALL.");
     }
     return true;
 }
@@ -9436,15 +9436,15 @@ uint8_t Script_ReloadCurrentClimate(const SCRIPT_PARAMETER* apParameters, const 
 
   int64_t value2 = Sky_GetInstance();
   int64_t *value1 = *(int64_t **)(value2 + 0x40);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
+  value2 = TESForm_GetFile((uint64_t)(value1),0xffffffff);
   if (value2 != 0) {
     value3 = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(value3),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(value3),(uint64_t)(value1));
+    TESFile_OpenTES(value3,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(value3,(uint64_t)(value1));
     reinterpret_cast<TESForm*>(value1)->ClearData();
     reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(value3));
     value3 = Sky_GetInstance();
-    Sky_SetCurrentClimate((uint64_t)(value3),(uint64_t)(value1),(uint8_t)(1));
+    Sky_SetCurrentClimate(value3,(uint64_t)(value1),(uint8_t)(1));
   }
   return 1;
 }
@@ -9466,11 +9466,11 @@ uint8_t Script_ReloadCurrentWeather(const SCRIPT_PARAMETER* apParameters, const 
 
   int64_t value2 = Sky_GetInstance();
   int64_t *value1 = *(int64_t **)(value2 + 0x48);
-  value2 = TESForm_GetFile((uint64_t)(value1),(uint32_t)(0xffffffff));
+  value2 = TESForm_GetFile((uint64_t)(value1),0xffffffff);
   if (value2 != 0) {
     threadSafeFile = TESFile_GetThreadSafeFile((uint64_t)(value2),(uint64_t)(0x4000));
-    TESFile_OpenTES((uint64_t)(threadSafeFile),(uint64_t)(0),(uint64_t)(0));
-    TESFile_FindForm((uint64_t)(threadSafeFile),(uint64_t)(value1));
+    TESFile_OpenTES(threadSafeFile,(uint64_t)(0),(uint64_t)(0));
+    TESFile_FindForm(threadSafeFile,(uint64_t)(value1));
     reinterpret_cast<TESForm*>(value1)->ClearData();
     reinterpret_cast<TESForm*>(value1)->Load(reinterpret_cast<TESFile*>(threadSafeFile));
   }
@@ -15520,7 +15520,7 @@ unsigned char Script_SwitchSkeletonFunction(unsigned __int64 apParameters, unsig
 	uiskeleton.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &uiskeleton);
 	unsigned __int64 v2 = parseParameters;
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	unsigned __int64 v1 = parseParameters;
 	if (apRefObject)
@@ -15605,7 +15605,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
 
     if (apRefObject != nullptr) {
         iregionIndex = 0x7fffffff;
-        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), (char const *)(apCompiledParams), *(unsigned int *)(&auiOffset), (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
+        v1 = Script::ParseParameters((SCRIPT_PARAMETER const *)(apParameters), apCompiledParams, *&auiOffset, (TESObjectREFR *)(apRefObject), (TESObjectREFR *)(apContainer), (Script *)(apScript), (ScriptLocals *)(apScriptLocals), &iregionIndex);
         if (!v1) {
             return false;
         }
@@ -15625,7 +15625,7 @@ bool Script_SetBoneTintRegionFunction(uint8_t *apParameters,const char* apCompil
     }
     else {
         if (Script_m_bSystemOutput != '\0') {
-            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("No Reference Selected"));
+            ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("No Reference Selected");
         }
     }
     return true;
@@ -15829,11 +15829,11 @@ unsigned char Script_HasSharedPowerGridFunction(unsigned __int64 apParameters, u
 	Localm88 pCompareRefr;
 	pCompareRefr.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pCompareRefr);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pCompareRefr.k10, apRefObject);
 	unsigned char bresult = Script_HasSharedPowerGridConditionFunction(&pCompareRefr.k10, pCompareRefr.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }

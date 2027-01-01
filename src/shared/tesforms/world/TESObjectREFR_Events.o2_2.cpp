@@ -275,7 +275,7 @@ int64_t TESHitEvent_ctor(int64_t self,int64_t *aspTarget,int64_t *aspCause,uint3
         _InterlockedIncrement((long *)((int *)(value1 + 0x28)));
   }
   *(int64_t *)&((fields::TESHitEvent *)self)->spCause_m_pObject = value1;
-  BSFixedString_ctor_2((uint64_t)(self + 0xf0),(uint64_t)(arMaterial));
+  BSFixedString_ctor_2((uint64_t)(self + 0xf0),arMaterial);
   ((fields::TESHitEvent *)self)->uiProjectileFormID = auiProjectileFormID;
   ((fields::TESHitEvent *)self)->uiSourceFormID = auiSourceFormID;
   *(uint8_t *)&((fields::TESHitEvent *)self)->bUsesHitData = 0;

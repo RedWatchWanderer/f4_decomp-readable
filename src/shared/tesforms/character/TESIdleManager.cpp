@@ -3013,10 +3013,10 @@ uint32_t ObjectEventFinder_operator_call(uint8_t* a0, uint64_t apIdle)
         uint64_t paramdata[14];
         ConditionCheckParams_ctor_TESForm((uint8_t*)paramdata, *(uint8_t**)(a0), *(uint8_t**)(a0 + 0x8), 0);
         uint64_t itemchecker = *(uint64_t*)(a0 + 0x18);
-        if (*(uint8_t*)(a0 + 0x20) != 0 || TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck(form + 0x20, (uint8_t*)paramdata, (uint8_t*)&itemchecker)) {
+        if (*(a0 + 0x20) != 0 || TESCondition_IsTrue_ConditionItemIsTrueForActivateObjectCheck(form + 0x20, (uint8_t*)paramdata, (uint8_t*)&itemchecker)) {
             if (BSFixedString_QLength(form + 0x50) != 0) {
                 BSTArray_TESIdleForm_BSScrapArrayAllocator_Add_BGSInteractionUtils(*(uint8_t**)(a0 + 0x10), (uint8_t*)&apIdle);
-                *(uint8_t*)(a0 + 0x21) = 1;
+                *(a0 + 0x21) = 1;
             }
             result = 1;
         }

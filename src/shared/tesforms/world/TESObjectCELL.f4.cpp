@@ -414,7 +414,7 @@ public:
       BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
         aHandle.uiHandle = 0;
       }
@@ -7443,7 +7443,7 @@ void TESObjectCELL::ClearPortalGraph()
 
     MemoryContextScope ctx0(0x18);
     if ((*(int64_t *)(self + 0xd0) != 0) && (v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8), v3 != 0)) {
-        if ((((uint8_t)self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
+        if (((self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
             ((ShadowSceneNode *)(BSShaderManager_St))->SetPortalGraph((BSPortalGraph *)((uint8_t *)0x0));
         }
         v4 = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
@@ -7452,7 +7452,7 @@ void TESObjectCELL::ClearPortalGraph()
             v1 = v4 + 1;
             decref_13(v1, v4);
         }
-        if ((((uint8_t)self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
+        if (((self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
         }
     }

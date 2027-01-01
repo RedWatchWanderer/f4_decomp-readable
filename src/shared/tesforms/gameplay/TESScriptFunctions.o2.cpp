@@ -972,7 +972,7 @@ Script_SetIgnoreFriendlyHitsFunction(uint64_t apParameters,uint64_t apCompiledPa
   uint32_t iindex [4];
 
   iindex[0] = 0xffffffff;
-  char parseParameters = (char)(Script_ParseParameters((uint64_t)(apParameters),(uint64_t)(apCompiledParams),(uint64_t)(auiOffset),(uint64_t)(apRefObject),(uint64_t)(apContainer),(uint64_t)(apScript),(uint64_t)(apScriptLocals),(uint64_t)(iindex)));
+  char parseParameters = (char)(Script_ParseParameters(apParameters,apCompiledParams,auiOffset,(uint64_t)(apRefObject),apContainer,apScript,apScriptLocals,(uint64_t)(iindex)));
   if (parseParameters == '\0') {
     return 0;
   }
@@ -2381,9 +2381,9 @@ unsigned char Script_SetImageSpace(unsigned __int64 apParameters, unsigned __int
 	Localm18 pimagespace;
 	pimagespace.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pimagespace);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
-	return (unsigned char)parseParameters;
+	return parseParameters;
 	}
 	unsigned __int64 v0 = pimagespace.u0;
 	unsigned __int64 v1 = ImageSpaceManager_pInstance;
@@ -4799,9 +4799,9 @@ unsigned char Script_MatchFaceGeometryFunction(unsigned __int64 apParameters, un
 	ival.u8 = 0;
 	ival.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &ival.u8, &ival);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
-	return (unsigned char)parseParameters;
+	return parseParameters;
 	}
 	TaskQueueInterface_QueueScriptFunctionCall(TaskQueueInterface_pInstance, 0x11de, apRefObject, ival.u8, ival.u0);
 	return 1;
@@ -8720,11 +8720,11 @@ bool Cmd_SetCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                         return true;
                     }
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer)->SetCrimeGoldValue(pfaction, false, gold);
+                pPlayer->SetCrimeGoldValue(pfaction, false, gold);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer)->GetCrimeGoldValue(pfaction);
+                    const uint32_t current = pPlayer->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been set to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -9030,11 +9030,11 @@ bool Cmd_ModCrimeGold_Execute(const SCRIPT_PARAMETER* apParameters, const char* 
                 if (violent > 0) {
                     isViolent = true;
                 }
-                reinterpret_cast<PlayerCharacter*>(pPlayer)->ModCrimeGoldValue(pfaction, isViolent, icount);
+                pPlayer->ModCrimeGoldValue(pfaction, isViolent, icount);
                 if (Script_m_bSystemOutput) {
                     TESFullName* name = reinterpret_cast<TESFullName*>(reinterpret_cast<char*>(pfaction) + 0x20);
                     ConsoleLog* console = BSTSingletonSDMBase_pinstanceS_ConsoleLog;
-                    const uint32_t current = reinterpret_cast<PlayerCharacter*>(pPlayer)->GetCrimeGoldValue(pfaction);
+                    const uint32_t current = pPlayer->GetCrimeGoldValue(pfaction);
                     console->PrintLine("Actor Crime Gold for faction %s has been modified to %u ", name->GetFullName(), current);
                     return true;
                 }
@@ -9885,11 +9885,11 @@ unsigned char Script_GetIsCrimeFactionFunction(unsigned __int64 apParameters, un
 	Localm88 locals;
 	locals.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
 	unsigned char bresult = Script_GetIsCrimeFactionConditionFunction(&locals.k10, locals.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -11130,11 +11130,11 @@ unsigned char Script_GetStolenItemValueNoCrimeFunction(unsigned __int64 apParame
 	Localm88 locals;
 	locals.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &locals);
-	if (!(unsigned char)parseParameters)
+	if (!parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&locals.k10, apRefObject);
 	unsigned char bresult = Script_GetStolenItemValueNoCrimeConditionFunction(&locals.k10, 0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }
@@ -11912,11 +11912,11 @@ unsigned char Script_WouldRefuseCommandFunction(unsigned __int64 apParameters, u
 	Localm88 pref;
 	pref.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pref);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pref.k10, apRefObject);
 	unsigned char bresult = Script_WouldRefuseCommandConditionFunction(&pref.k10, pref.u0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 1;
 }
@@ -13761,11 +13761,11 @@ unsigned char Script_GetIsWarningAboutFunction(unsigned __int64 apParameters, un
 	Localm88 pform;
 	pform.u0 = 0;
 	unsigned char parseParameters = Script_ParseParameters(apParameters, apCompiledParams, auiOffset, apRefObject, apContainer, apScript, apScriptLocals, &pform);
-	if ((unsigned char)parseParameters)
+	if (parseParameters)
 	{
 	ConditionCheckParams_ctor_TESObjectREFR(&pform.k10, apRefObject);
 	unsigned char bresult = Script_GetIsWarningAboutConditionFunction(&pform.k10, 0, 0, afReturnValue);
-	return (unsigned char)bresult;
+	return bresult;
 	}
 	return 0;
 }

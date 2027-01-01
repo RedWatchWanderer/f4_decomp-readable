@@ -521,9 +521,9 @@ void BGSSoundOutput_ClearData(int64_t self)
   uint64_t pSpeakerOutputArrays2 = *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pAttenuation = 0;
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pSpeakerOutputArrays2),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),pSpeakerOutputArrays2,(uint64_t)(0));
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pSpeakerOutputArrays = 0;
   *(uint64_t *)&((fields::BGSSoundOutput *)self)->pEffectChain = 0;
 }
@@ -1039,10 +1039,10 @@ void SetupFadeOutOnly(BGSSoundOutput_DynamicAttenuationCharacteristics_DataType*
 	arNewData->fFadeOutEnd = afMax;
 	arNewData->u0 = 0;
 	arNewData->ucFadeInCurveA = 0;
-	arNewData->ucFadeOutCurveA[1] = (unsigned char)((unsigned char)aucFadeOut2);
-	arNewData->ucFadeOutCurveA[0] = (unsigned char)aucFadeOut1;
-	arNewData->ucFadeOutCurveA[2] = (unsigned char)((unsigned char)aucFadeOut3);
-	arNewData->ucFadeOutCurveA[3] = (unsigned char)((unsigned char)aucFadeOut4);
+	arNewData->ucFadeOutCurveA[1] = aucFadeOut2;
+	arNewData->ucFadeOutCurveA[0] = aucFadeOut1;
+	arNewData->ucFadeOutCurveA[2] = aucFadeOut3;
+	arNewData->ucFadeOutCurveA[3] = aucFadeOut4;
 }
 }   // namespace ns_SetupFadeOutOnly
 

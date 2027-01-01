@@ -436,7 +436,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result2 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0));
+            Object6* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
             void* value4;
             if (result2 != 0)
             {
@@ -467,7 +467,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result7 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result7 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value12;
             if (result7 != 0)
             {
@@ -515,7 +515,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result17 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result17 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             Object6* value27;
             if (result17 != 0)
             {
@@ -564,7 +564,7 @@ void* TESObjectARMO_InstanceData_operator_assign(TESObjectARMO_InstanceData* apA
             {
                 MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
             }
-            Object6* result27 = (Object6*)(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0));
+            Object6* result27 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x18, 0, 0);
             void* value40 = 0;
             if (result27 != 0)
             {
@@ -2624,7 +2624,6 @@ struct Result0;
 
 class TESObjectARMO
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2733,7 +2732,7 @@ void BGSTypedFormValuePair_ModValues(void*, unsigned __int64, TESObjectARMO*, un
 void ModActorValues(TESObjectARMO_InstanceData* arData, unsigned __int64 arMod, TESObjectARMO* apObj, unsigned char acRank)
 {
 	Result0* r0 = apObj->GetBaseInstanceData();
-	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, (unsigned char)((unsigned char)acRank));
+	BGSTypedFormValuePair_ModValues(&arData->pActorValuesA, arMod, apObj, r0->u38, acRank);
 }
 }   // namespace ns_ModActorValues
 
@@ -3218,7 +3217,7 @@ void ModusIndex(layout::TESObjectARMO_InstanceData* arData,uint64_t arMod,int64_
   }
   value1 = 0;
 finish:
-  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int((uint64_t)(arMod),(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
+  value1 = (uint16_t)(BGSMod_Property_Mod_StepValue_int(arMod,(uint64_t)(arData->usIndex),(uint64_t)(value1),(uint64_t)(acRank)));
   arData->usIndex = value1;
 }
 }   // namespace ns_ModusIndex

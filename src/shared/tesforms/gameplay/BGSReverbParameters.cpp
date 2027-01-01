@@ -412,29 +412,29 @@ struct Object
 
 unsigned char BGSReverbParameters_ReverbParams_operator_eq(Object* apThis, Arg1* arOther)
 {
-	if (apThis->usDecayTime == (unsigned short)arOther->usDecayTime)
+	if (apThis->usDecayTime == arOther->usDecayTime)
 	{
-	if (apThis->usHFReference == (unsigned short)arOther->usHFReference)
+	if (apThis->usHFReference == arOther->usHFReference)
 	{
-	if (apThis->cRoomFilter == (unsigned char)arOther->cRoomFilter)
+	if (apThis->cRoomFilter == arOther->cRoomFilter)
 	{
-	if (apThis->cRoomHFFilter == (unsigned char)arOther->cRoomHFFilter)
+	if (apThis->cRoomHFFilter == arOther->cRoomHFFilter)
 	{
-	if (apThis->cReflections == (unsigned char)arOther->cReflections)
+	if (apThis->cReflections == arOther->cReflections)
 	{
 	unsigned char v0 = arOther->cReverb;
-	if (apThis->cReverb == (unsigned char)v0)
+	if (apThis->cReverb == v0)
 	{
-	if (apThis->ucDecayHFRatio == (unsigned char)arOther->ucDecayHFRatio)
+	if (apThis->ucDecayHFRatio == arOther->ucDecayHFRatio)
 	{
-	if (apThis->ucReflectionDelay == (unsigned char)arOther->ucReflectionDelay)
+	if (apThis->ucReflectionDelay == arOther->ucReflectionDelay)
 	{
-	if (apThis->ucReverbDelay == (signed char)((unsigned char)v0))
+	if (apThis->ucReverbDelay == (signed char)(v0))
 	{
-	if (apThis->ucDiffusionPct == (unsigned char)arOther->ucDiffusionPct)
+	if (apThis->ucDiffusionPct == arOther->ucDiffusionPct)
 	{
 	unsigned char v1 = arOther->ucDensityPct;
-	if (apThis->ucDensityPct == (unsigned char)v1)
+	if (apThis->ucDensityPct == v1)
 	{
 	return 1;
 	}

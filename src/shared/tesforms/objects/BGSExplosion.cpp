@@ -138,8 +138,8 @@ void BGSExplosion_dtor(uint8_t *self)
     *(uint8_t ***)(self + 200) = (uint8_t **)(&BaseFormComponent_vftable);
     *(uint8_t ***)(self + 0xc0) = (uint8_t **)(&BaseFormComponent_vftable);
     *(uint8_t ***)(self + 0xa8) = (uint8_t **)(&BaseFormComponent_vftable);
-    TESModel_dtor((uint8_t *)(self + 0x78));
-    BSFixedStringCS_dtor((uint8_t *)(self + 0x70));
+    TESModel_dtor(self + 0x78);
+    BSFixedStringCS_dtor(self + 0x70);
     *(uint8_t ***)(self + 0x68) = (uint8_t **)(&BaseFormComponent_vftable);
     TESBoundObject_dtor(self);
 }
@@ -150,7 +150,7 @@ namespace ns_BGSExplosion_GetData {
     struct BGSExplosion { char m_pad[1];
     BGSExplosion* GetData();
 };
-BGSExplosion* BGSExplosion::GetData() { return (BGSExplosion*)(this + 0xd8); }
+BGSExplosion* BGSExplosion::GetData() { return this + 0xd8; }
 }   // namespace ns_BGSExplosion_GetData
 
 // @f4 0x1402ed3d0  shared/tesforms/objects/BGSExplosion.cpp:180

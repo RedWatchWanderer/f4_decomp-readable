@@ -317,7 +317,7 @@ unsigned char ImageSpaceModifierInstanceForm_StartTransition(Object* apArg1, Obj
         }
     }
     apArg1->fTransitionTime = apArg3;
-    (*(float*)&apArg1->fStrength) = apArg4;
+    (*&apArg1->fStrength) = apArg4;
     apArg1->fAge = 0;
     (&apArg1->pImageSpaceMod)[0] = (Object2*)apArg2;
     if ((void*)apArg1->spTarget != apArg5)
@@ -743,7 +743,7 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
         if (h10 != (uint64_t)0) {
             interlockedDecrement = _InterlockedDecrement(&((ImageSpaceModifierInstanceForm*)t0)->m_uiRefCount);
             if (interlockedDecrement == 0) {
-                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)h10) + 0x8))(h10);
+                ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)*(uint64_t*)((uint8_t*)h10) + 0x8))(h10);
             }
         }
         v0 = t0;

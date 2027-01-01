@@ -1414,12 +1414,12 @@ void TESObjectDOOR_HandleOpenStart(Object* apThis, TESObjectREFR* apItemActivate
 	unsigned __int64 v2 = teleport;
 	if (!teleport)
 	{
-	if (!(unsigned char)((unsigned char)abSnap))
+	if (!(unsigned char)abSnap)
 	{
 	if (apThis->u50)
 	{
 	unsigned char sleepingorResting = PlayerCharacter_IsSleepingorResting(pPlayer);
-	if (!(unsigned char)sleepingorResting)
+	if (!sleepingorResting)
 	{
 	TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, apThis->u50);
 	}

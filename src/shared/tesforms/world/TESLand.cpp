@@ -829,7 +829,7 @@ int TESObjectLAND_GetMainTexture_NiPoint3(TESObjectLAND* self, void* aCoord)
 {
     Local cdata;
     if (TESObjectLAND_GetCoordData(self, &cdata, aCoord, 6))
-        return TESObjectLAND_GetMainTexture_uchar(self, (unsigned char)cdata.d, (unsigned short)cdata.n);
+        return TESObjectLAND_GetMainTexture_uchar(self, (unsigned char)cdata.d, cdata.n);
     return 0;
 }
 }   // namespace ns_TESObjectLAND_GetMainTexture_NiPoint3
@@ -1710,7 +1710,7 @@ void TESObjectLAND_SetCell(int64_t self,int64_t apCell)
   if (value1 == 0) {
     return;
   }
-  TESObjectCELL_GetDataXandY((uint64_t)(*(uint64_t *)&((fields::TESObjectLAND *)self)->pParentCell), (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
+  TESObjectCELL_GetDataXandY(*(uint64_t *)&((fields::TESObjectLAND *)self)->pParentCell, (uint64_t)(value1 + 0x6560), (uint64_t)(value1 + 0x6564));
 }
 }   // namespace ns_TESObjectLAND_SetCell
 

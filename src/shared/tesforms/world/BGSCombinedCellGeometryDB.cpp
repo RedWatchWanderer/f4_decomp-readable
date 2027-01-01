@@ -1043,7 +1043,7 @@ void BGSCombinedCellGeometryDB_CDX_PreloadGrid(unsigned __int64, unsigned int, u
 
 void BGSCombinedCellGeometryDB_PreloadGrid(unsigned int aFormID, int aStartCellX, int aStartCellY, unsigned __int64 apWorldSpace, unsigned int aePriority)
 {
-	BGSCombinedCellGeometryDB_CDX_PreloadGrid(BSTSingletonSDMBase_pinstanceS_CDX, (unsigned int)aFormID, (unsigned int)aStartCellX, (unsigned int)aStartCellY, apWorldSpace, (unsigned int)aePriority);
+	BGSCombinedCellGeometryDB_CDX_PreloadGrid(BSTSingletonSDMBase_pinstanceS_CDX, aFormID, (unsigned int)aStartCellX, (unsigned int)aStartCellY, apWorldSpace, aePriority);
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_PreloadGrid
 
@@ -14383,7 +14383,7 @@ void BGSCombinedCellGeometryDB_CDXInfoKey_GetResourceID(LocalSource* src, Key* a
     BSResource_FileID_ctor_uint(&res, (uint32_t)src->id, type);
 
     aOutResourceID->extra = high;
-    uint64_t combined = ((uint64_t)res.hi << 32) | (uint32_t)res.lo;
+    uint64_t combined = ((uint64_t)res.hi << 32) | res.lo;
     aOutResourceID->id.lo = (uint32_t)combined;
     aOutResourceID->id.hi = (uint32_t)(combined >> 32);
 }
@@ -15118,7 +15118,7 @@ void BSBTreeFile_BPTree_NewRoot_BGSCombinedCellGeometryDB(Object* apThis, Arg1* 
 	uinewPage.u0 = 0;
 	kLocal8.u0 = 0;
 	unsigned char r0 = BSBTreeFile_MemoryPager_AllocatePage(v0, &kLocal8, &uinewPage);
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	memcpy_s((void*)kLocal8.u0, 0x1000, apThis->pRoot, 0x1000);
 	Type4_8* v1 = apThis->pRoot;
@@ -15496,7 +15496,7 @@ void* BSTObjectArena_PageEnd_ModelDB(void* apPage)
 // @f4 0x14036c0e0  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_PageEnd_CDXInfoKey {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEnd_CDXInfoKey(Obj* apPage) { return (Obj*)(apPage + 0x300); }
+Obj* BSTObjectArena_PageEnd_CDXInfoKey(Obj* apPage) { return apPage + 0x300; }
 }   // namespace ns_BSTObjectArena_PageEnd_CDXInfoKey
 
 // @f4 0x14036c0f0  bscore/BSTObjectArena.h:68
@@ -15518,7 +15518,7 @@ void* BSTObjectArena_PageEndT_ModelDB(void* apPage)
 // @f4 0x14036c110  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_PageEndT_CDXInfoKey {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_PageEndT_CDXInfoKey(Obj* apPage) { return (Obj*)(apPage + 0x300); }
+Obj* BSTObjectArena_PageEndT_CDXInfoKey(Obj* apPage) { return apPage + 0x300; }
 }   // namespace ns_BSTObjectArena_PageEndT_CDXInfoKey
 
 // @f4 0x14036c120  bssystem/BSTMessageQueue.h:298
@@ -16647,7 +16647,7 @@ void* BSResource_Entry_QData_BGSCombinedCellGeometryDB(UnkObject* self) {
 namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_QDir {
 // src: REASONED returns the field with the observed unsigned shift or mask applied.
 uint64_t ShiftRightQwordAt8By20(const layout::BGSCombinedCellGeometryDB_CDXInfoKey* fields) {
-    return static_cast<uint64_t>(fields->LowBits) >> 0x20;
+    return fields->LowBits >> 0x20;
 }
 }   // namespace ns_BGSCombinedCellGeometryDB_CDXInfoKey_QDir
 
@@ -16737,13 +16737,13 @@ int BGSCombinedCellGeometryDB_CDXInfoKey_QFile(Owner* p) { return p->value; }
 // @f4 0x14036d360  bssystem/BSTBTreeFile.h:241
 namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB {
 struct Obj { char m_pad[1]; };
-Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB(Obj* apPage) { return (Obj*)(apPage + 0xffc); }
+Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB(Obj* apPage) { return apPage + 0xffc; }
 }   // namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB
 
 // @f4 0x14036d370  bssystem/BSTBTreeFile.h:235
 namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2 {
 struct Obj { char m_pad[1]; };
-Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2(Obj* apPage) { return (Obj*)(apPage + 0xffc); }
+Obj* BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2(Obj* apPage) { return apPage + 0xffc; }
 }   // namespace ns_BSBTreeFile_PageBasics_QFlagsAddr_BGSCombinedCellGeometryDB_2
 
 // @f4 0x14036d380  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:360
@@ -18333,7 +18333,7 @@ struct BSTAtomicValue
 {
     T CompareExchange(T aOld, T aNew)
     {
-        return _InterlockedCompareExchange(&value, static_cast<long>(aNew), static_cast<long>(aOld));
+        return _InterlockedCompareExchange(&value, aNew, aOld);
     }
 
     T value;
@@ -18510,7 +18510,7 @@ void BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_char(unsig
 
 void BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_ID(unsigned __int64 auiArg0, unsigned __int64 arNameID, unsigned __int64 arResult, unsigned char abCreateIfNotExist, unsigned int aPriority, unsigned __int64 arUserArgs)
 {
-	BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_char(auiArg0, 0, arNameID, arResult, (unsigned char)abCreateIfNotExist, (unsigned int)aPriority, arUserArgs);
+	BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_char(auiArg0, 0, arNameID, arResult, abCreateIfNotExist, aPriority, arUserArgs);
 }
 }   // namespace ns_BSResource_EntryDBBase_Request_BGSCombinedCellGeometryDB_ModelDB_ID
 

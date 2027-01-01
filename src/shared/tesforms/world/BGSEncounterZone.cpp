@@ -381,7 +381,6 @@ class BGSEncounterZone;
 
 class BGSEncounterZone
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -405,7 +404,7 @@ public:
 
 void BGSEncounterZone::SetDetachTime(unsigned int aiVal)
 {
-	GameData_iDetachTime = (unsigned int)aiVal;
+	GameData_iDetachTime = aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetDetachTime
@@ -526,7 +525,6 @@ class BGSEncounterZone;
 
 class BGSEncounterZone
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -550,7 +548,7 @@ public:
 
 void BGSEncounterZone::SetZoneLevel(unsigned short aiVal)
 {
-	GameData_sZoneLevel = (unsigned short)aiVal;
+	GameData_sZoneLevel = aiVal;
 	AddChange(0x80000000);
 }
 }   // namespace ns_BGSEncounterZone_SetZoneLevel
@@ -680,7 +678,7 @@ public:
         uint32_t uiNewPos = uiPosition + sizeof(T);
         if (uiNewPos > uiSize)
             ExpandBuffer(uiNewPos);
-        *reinterpret_cast<T*>(pBuffer + uiPosition) = aValue;
+        *(pBuffer + uiPosition) = aValue;
         uiPosition = uiNewPos;
     }
 

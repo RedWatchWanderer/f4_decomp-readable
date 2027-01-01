@@ -304,7 +304,7 @@ void BGSSceneActionTimer_Copy(BGSSceneActionTimer* apThis, Arg1* apCopy)
 	apThis->fSeconds = apCopy->u20;
 	unsigned int u202 = apCopy->u20;
 	unsigned short questStage = BGSSceneActionTimer_GetQuestStage(apCopy);
-	BGSSceneActionTimer_SetQuestStage(apThis, (unsigned short)questStage);
+	BGSSceneActionTimer_SetQuestStage(apThis, questStage);
 	unsigned int u242 = apCopy->u24;
 	apThis->fMinSeconds = u242;
 }

@@ -203,10 +203,10 @@ void BGSAutoWeaponSoundDef_InitItem(int64_t self,int64_t apOwner)
   BGSSoundDescriptor_InitItem();
   if (((*(int64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor != 0) &&
       (buffer8[0] = *(int *)(self + 0x18), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundDescriptorForm_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSAutoWeaponSoundDef *)self)->pBaseDescriptor = value1;
   }
 }

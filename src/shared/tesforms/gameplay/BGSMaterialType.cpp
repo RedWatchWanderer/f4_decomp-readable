@@ -794,7 +794,7 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
 {
-    Object* result = (Object*)(BGSMaterialType_GetMaterialFromID(auiMaterialCRC, arMaterialName));
+    Object* result = BGSMaterialType_GetMaterialFromID(auiMaterialCRC, arMaterialName);
     void* value4;
     if (result != 0)
     {

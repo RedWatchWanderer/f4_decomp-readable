@@ -1060,7 +1060,7 @@ uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,floa
     uint8_t *v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
     if (v2 != nullptr) {
         v4 = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(v2 + 0x1c));
-        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(v2 + 8), v4);
+        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],v2 + 8, v4);
     }
     else {
         v3 = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));

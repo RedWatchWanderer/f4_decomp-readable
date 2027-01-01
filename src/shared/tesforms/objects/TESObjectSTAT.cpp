@@ -587,7 +587,7 @@ void TESForm_SetInGameFormFlags(unsigned __int64, unsigned int, unsigned int);
 
 void TESObjectSTAT_SetIsSkyObject(unsigned __int64 auiArg0, unsigned char abSetting)
 {
-	TESForm_SetInGameFormFlags(auiArg0, 0x20, (unsigned char)abSetting);
+	TESForm_SetInGameFormFlags(auiArg0, 0x20, abSetting);
 }
 
 // @f4 0x1403468f0  shared/tesforms/objects/TESObjectSTAT.cpp:186

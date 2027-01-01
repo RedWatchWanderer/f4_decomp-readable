@@ -744,7 +744,7 @@ int Find_TESConditionFunctions(SearchArray* object, SearchValue* target, uint32_
             break;
         void** entries;
         if (object->unknown000 & 0x80000000)
-            entries = (void**)&object->data;
+            entries = &object->data;
         else
             entries = (void**)object->data;
         if (entries[startIndex] == target->value)
@@ -1744,7 +1744,7 @@ FindStatByCRC* MiscStatManager_FindStatByCRC_ctor(FindStatByCRC* apThis, unsigne
 {
 	apThis->pVtable = MiscStatManager_FindStatByCRC_vftable;
 	BSFixedString_ctor(&apThis->strResult);
-	apThis->uiTargetCRC = (unsigned int)auiTargetCRC;
+	apThis->uiTargetCRC = auiTargetCRC;
 	return apThis;
 }
 }   // namespace ns_MiscStatManager_FindStatByCRC_ctor
@@ -2137,7 +2137,6 @@ struct Object;
 
 class TESForm
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -2200,7 +2199,7 @@ unsigned char TESObjectREFR_WearingObject(unsigned __int64, TESForm*, unsigned i
 unsigned int CheckIfItemIsEquippedFunctor_operator_call(Object* apThis, TESForm* apForm)
 {
 	unsigned char r0 = apForm->IsBoundObject();
-	if ((unsigned char)r0)
+	if (r0)
 	{
 	unsigned char wearingObject = TESObjectREFR_WearingObject(apThis->rRef, apForm, 0);
 	unsigned __int64 v0 = wearingObject;
@@ -2270,9 +2269,9 @@ int FindAliasWithScript_operator_call(int64_t a1,int64_t arRefAlias)
             if ((home_8 != nullptr) && (v3 = ((BSScript::Object *)(home_8))->DecRef(), v3 == 0)) {
                 BSScript_Object_dtor(self);
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
+                ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(self), false);
             }
         }
     }

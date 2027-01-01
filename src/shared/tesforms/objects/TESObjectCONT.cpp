@@ -182,16 +182,16 @@ void TESObjectCONT_dtor(uint8_t *self)
     *(uint8_t ***)(self + 0x118) = (uint8_t **)(&TESObjectCONT_vftable_BGSForcedLocRefType);
     *(uint8_t ***)(self + 0x128) = (uint8_t **)(&TESObjectCONT_vftable_BGSPropertySheet);
     *(uint8_t ***)(self + 0x138) = (uint8_t **)(&BaseFormComponent_vftable);
-    BGSPropertySheet_dtor((uint8_t *)(self + 0x128));
+    BGSPropertySheet_dtor(self + 0x128);
     *(uint8_t ***)(self + 0x118) = (uint8_t **)(&BaseFormComponent_vftable);
-    BGSKeywordForm_dtor((uint8_t *)(self + 0xf8));
+    BGSKeywordForm_dtor(self + 0xf8);
     *(uint8_t ***)(self + 0xf0) = (uint8_t **)(&BGSOpenCloseForm_vftable);
-    BGSDestructibleObjectForm_dtor((uint8_t *)(self + 0xe0));
-    ConstructBaseFormComponent((BaseFormComponent *)((uint8_t *)(self + 0xd0)));
-    BGSModelMaterialSwap_dtor((uint8_t *)(self + 0x90));
-    BSFixedStringCS_dtor((uint8_t *)(self + 0x88));
+    BGSDestructibleObjectForm_dtor(self + 0xe0);
+    ConstructBaseFormComponent((BaseFormComponent *)(self + 0xd0));
+    BGSModelMaterialSwap_dtor(self + 0x90);
+    BSFixedStringCS_dtor(self + 0x88);
     *(uint8_t ***)(self + 0x80) = (uint8_t **)(&BaseFormComponent_vftable);
-    TESContainer_dtor((uint8_t *)(self + 0x68));
+    TESContainer_dtor(self + 0x68);
     TESBoundAnimObject_dtor(self);
 }
 }   // namespace ns_TESObjectCONT_dtor

@@ -520,7 +520,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             strtmp.pString = nullptr;
             strtmp.sLen = 0;
             strtmp.sMaxLen = 0;
-            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", (int)eid);
+            BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(&strtmp, "BGSShaderParticleGeometryData - Undefined data type found (id=%d)", eid);
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
@@ -1406,7 +1406,7 @@ namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QGravityVelocity();
 };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return (BSParticleShaderCubeEmitter*)(this + 0xf4c); }
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QGravityVelocity() { return this + 0xf4c; }
 }   // namespace ns_BSParticleShaderCubeEmitter_QGravityVelocity
 
 // @f4 0x1403909c0  bsshader/shaders/BSParticleShaderEmitter.h:250
@@ -1414,7 +1414,7 @@ namespace ns_BSParticleShaderCubeEmitter_QOffsetVector {
     struct BSParticleShaderCubeEmitter { char m_pad[1];
     BSParticleShaderCubeEmitter* QOffsetVector();
 };
-BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return (BSParticleShaderCubeEmitter*)(this + 0xf1c); }
+BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::QOffsetVector() { return this + 0xf1c; }
 }   // namespace ns_BSParticleShaderCubeEmitter_QOffsetVector
 
 // @f4 0x1403909d0  bsshader/shaders/BSParticleShaderEmitter.h:259

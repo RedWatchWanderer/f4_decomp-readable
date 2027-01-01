@@ -3770,9 +3770,9 @@ void BSTEventSource_TESQuestStageItemDoneEvent_Notify(unsigned __int64, void*);
 void TESObjectREFR_Events_SendQuestStageItemDone(unsigned int auiQuestFormID, unsigned short ausStageID, unsigned char aucItemID)
 {
 	TESQuestStageItemDoneEvent kLocal20;
-	kLocal20.uiQuestFormID = (unsigned int)auiQuestFormID;
-	kLocal20.usStageID = (unsigned short)ausStageID;
-	kLocal20.ucItemID = (unsigned char)aucItemID;
+	kLocal20.uiQuestFormID = auiQuestFormID;
+	kLocal20.usStageID = ausStageID;
+	kLocal20.ucItemID = aucItemID;
 	unsigned __int64 tESQuestStageItemDoneEvent = QSource_TESQuestStageItemDoneEvent();
 	BSTEventSource_TESQuestStageItemDoneEvent_Notify(tESQuestStageItemDoneEvent, &kLocal20);
 }
@@ -3822,7 +3822,7 @@ void BSTEventSource_TESQuestStartStopEvent_Notify(unsigned __int64, void*);
 void TESObjectREFR_Events_SendQuestStartStop(unsigned int auiQuestFormID, bool abQuestStarted, bool abQuestFailed)
 {
 	TESQuestStartStopEvent kLocal20;
-	kLocal20.uiQuestFormID = (unsigned int)auiQuestFormID;
+	kLocal20.uiQuestFormID = auiQuestFormID;
 	kLocal20.bQuestStarted = (unsigned char)abQuestStarted;
 	kLocal20.bQuestFailed = (unsigned char)abQuestFailed;
 	unsigned __int64 tESQuestStartStopEvent = QSource_TESQuestStartStopEvent();

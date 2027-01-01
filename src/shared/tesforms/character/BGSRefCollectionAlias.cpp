@@ -608,7 +608,6 @@ struct Type1_70
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -627,10 +626,10 @@ void BSTArray_ForEach_lambda_1a7bc838(unsigned __int64, unsigned __int64);
 
 void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
-	if ((unsigned int)uint != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = (unsigned int)uint;
+	unsigned int v0 = uint;
 	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{
@@ -667,7 +666,6 @@ struct Type1_70
 
 class BGSBaseAlias
 {
-
 public:
 	virtual void V0();
 	virtual void Load();
@@ -686,10 +684,10 @@ void BSTArray_ForEach_lambda_d437f942(unsigned __int64, unsigned __int64);
 
 void TESQuest::ForEachRefInCollection(unsigned __int64 arFunc, unsigned int auiAliasID)
 {
-	unsigned int uint = TESQuest_GetAliasIndex_uint(this, (unsigned int)auiAliasID);
-	if ((unsigned int)uint != 0xffffffff)
+	unsigned int uint = TESQuest_GetAliasIndex_uint(this, auiAliasID);
+	if (uint != 0xffffffff)
 	{
-	unsigned int v0 = (unsigned int)uint;
+	unsigned int v0 = uint;
 	BGSBaseAlias* v1 = pAliasesA_pBuffer->a0[(unsigned __int64)(v0)];
 	if (v1)
 	{

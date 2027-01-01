@@ -1982,11 +1982,11 @@ void TESNPC_ComputePackage(uint64_t, uint64_t, uint64_t);
 void TESNPC_ComputeCorpseOverrideInteruptPackage(int64_t self,int64_t apActor)
 
 {
-  int64_t value1 = ExtraDataList_GetExtraAliasInstanceArray((uint64_t)(*(uint64_t *)&((fields::Actor *)apActor)->spExtraList_pPtr));
+  int64_t value1 = ExtraDataList_GetExtraAliasInstanceArray(*(uint64_t *)&((fields::Actor *)apActor)->spExtraList_pPtr);
   if ((value1 != 0) && (value1 = ExtraAliasInstanceArray_FindCorpseOverrideInteruptPackage((uint64_t)(value1),(uint64_t)(apActor)), value1 != 0)) {
     return;
   }
-  TESNPC_ComputePackage((uint64_t)(self),(uint64_t)(apActor),(uint64_t)(*(uint64_t *)&((fields::TESNPC *)self)->pObserveCorpseOverRidePackList));
+  TESNPC_ComputePackage((uint64_t)(self),(uint64_t)(apActor),*(uint64_t *)&((fields::TESNPC *)self)->pObserveCorpseOverRidePackList);
 }
 }   // namespace ns_TESNPC_ComputeCorpseOverrideInteruptPackage
 
@@ -7393,9 +7393,9 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
         t1 = *(uint64_t *)&((fields::TESNPC *)self)->pFormRace;
         if (t1 != (uint64_t)0) {
             sex = TESActorBase_GetSex(self);
-            if (*(uint64_t*)(((uint8_t*)(uint8_t*)t1 + (int64_t)sex * 8) + 0x698) != (uint64_t)0) {
-                v2 = *(uint64_t*)(((uint8_t*)(uint8_t*)t1 + (int64_t)sex * 8) + 0x698);
-                v3 = *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(((uint8_t*)(uint8_t*)t1 + (int64_t)sex * 8) + 0x698));
+            if (*(uint64_t*)(((uint8_t*)t1 + (int64_t)sex * 8) + 0x698) != (uint64_t)0) {
+                v2 = *(uint64_t*)(((uint8_t*)t1 + (int64_t)sex * 8) + 0x698);
+                v3 = *(uint64_t*)((uint8_t*)*(uint64_t*)(((uint8_t*)t1 + (int64_t)sex * 8) + 0x698));
             } else {
                 v2 = (uint64_t)0;
                 v3 = 0;
@@ -7410,7 +7410,7 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
         return;
     } else {
         file = TESForm_GetFile(self, (int32_t)((uint32_t)abOnlyIfUnused | 0xffffffffu));
-        if ((uint8_t)(uint8_t)abOnlyIfUnused != (uint8_t)0x0) {
+        if ((uint8_t)abOnlyIfUnused != (uint8_t)0x0) {
             if ((uint8_t)((uint8_t)(*(uint32_t *)&((fields::TESNPC *)self)->actorData_iActorBaseFlags >> (uint8_t)0x2) & (uint8_t)0x1) == (uint8_t)0x0) {
                 if (BSFaceGenManager_bUseFaceGenPreprocessedHeads_uValue_str != (uint8_t)0x0) {
                     compileIndex = TESFile_GetCompileIndex(file);
@@ -7420,9 +7420,9 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
                             t6 = *(uint64_t *)&((fields::TESNPC *)self)->pTintingData;
                             if (t6 != (uint64_t)0) {
                                 BGSCharacterTint_Entries_Clear((uint8_t*)t6);
-                                if (*(uint64_t*)((uint8_t*)(uint8_t*)t6) != (uint64_t)0) {
+                                if (*(uint64_t*)((uint8_t*)t6) != (uint64_t)0) {
                                     BSTArrayHeapAllocator_Deallocate((uint8_t*)t6);
-                                    *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x10) = 0;
+                                    *(uint32_t*)((uint8_t*)t6 + 0x10) = 0;
                                 }
                                 BSTArrayBase_dtor((uint8_t*)(t6 + (uint64_t)0x10));
                                 BSTArrayHeapAllocator_dtor((uint8_t*)t6);
@@ -7447,9 +7447,9 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
                         t7 = *(uint64_t *)&((fields::TESNPC *)self)->pTintingData;
                         if (t7 != (uint64_t)0) {
                             BGSCharacterTint_Entries_Clear((uint8_t*)t7);
-                            if (*(uint64_t*)((uint8_t*)(uint8_t*)t7) != (uint64_t)0) {
+                            if (*(uint64_t*)((uint8_t*)t7) != (uint64_t)0) {
                                 BSTArrayHeapAllocator_Deallocate((uint8_t*)t7);
-                                *(uint32_t*)((uint8_t*)(uint8_t*)t7 + 0x10) = 0;
+                                *(uint32_t*)((uint8_t*)t7 + 0x10) = 0;
                             }
                             BSTArrayBase_dtor((uint8_t*)(t7 + (uint64_t)0x10));
                             BSTArrayHeapAllocator_dtor((uint8_t*)t7);
@@ -7483,9 +7483,9 @@ void TESNPC_FreeTintingData(uint8_t* self, bool abOnlyIfUnused)
             t8 = *(uint64_t *)&((fields::TESNPC *)self)->pTintingData;
             if (t8 != (uint64_t)0) {
                 BGSCharacterTint_Entries_Clear((uint8_t*)t8);
-                if (*(uint64_t*)((uint8_t*)(uint8_t*)t8) != (uint64_t)0) {
+                if (*(uint64_t*)((uint8_t*)t8) != (uint64_t)0) {
                     BSTArrayHeapAllocator_Deallocate((uint8_t*)t8);
-                    *(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x10) = 0;
+                    *(uint32_t*)((uint8_t*)t8 + 0x10) = 0;
                 }
                 BSTArrayBase_dtor((uint8_t*)(t8 + (uint64_t)0x10));
                 BSTArrayHeapAllocator_dtor((uint8_t*)t8);
@@ -9082,7 +9082,7 @@ void TESNPC_BakeChargenMorphs(uint8_t* self, uint8_t* apDestFaceNode, uint64_t a
         *(float*)(l30) = 0.0f;
         NiAVObject_Update(apDestFaceNode, ((uint8_t*)l30));
         NiAVObject_Update((uint8_t*)apSrcFaceNode, ((uint8_t*)l30));
-        *(uint64_t*)(l48) = (uint64_t)(uint8_t*)&apSrcFaceNode;
+        *l48 = (uint64_t)(uint8_t*)&apSrcFaceNode;
         *(uint64_t*)((uint8_t*)l48 + 0x10) = (uint64_t)(uint8_t*)&apBoneScaleMap;
         *(uint64_t*)((uint8_t*)l48 + 0x8) = (uint64_t)self;
         NiNode_ForEachChild_lambda_eff6b177(apDestFaceNode, ((uint8_t*)l48));
@@ -10681,15 +10681,15 @@ bool TESNPC_lambda_515a81c7_operator_call(uint8_t* self, uint32_t auiTestID)
     uint8_t* ownerMorphGroupForPreset;
     uint64_t t6;
     uint64_t t0 = *(uint64_t*)(self);
-    uint64_t t1 = *(uint64_t*)((uint8_t*)(uint8_t*)t0 + 0x1b8);
+    uint64_t t1 = *(uint64_t*)((uint8_t*)t0 + 0x1b8);
     uint8_t* morphPreset = TESRace_GetMorphPreset((uint8_t*)t1, auiTestID);
     if ((uint64_t)morphPreset != (uint64_t)0) {
         t3 = *(uint64_t*)(self);
-        t4 = *(uint64_t*)((uint8_t*)(uint8_t*)t3 + 0x1b8);
+        t4 = *(uint64_t*)((uint8_t*)t3 + 0x1b8);
         ownerMorphGroupForPreset = TESRace_GetOwnerMorphGroupForPreset((uint8_t*)t4, auiTestID);
-        if ((uint64_t)ownerMorphGroupForPreset == *(uint64_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x8))) {
+        if ((uint64_t)ownerMorphGroupForPreset == *(uint64_t*)((uint8_t*)*(uint64_t*)(self + 0x8))) {
             t6 = *(uint64_t*)(self + 0x10);
-            *(uint8_t*)((uint8_t*)(uint8_t*)t6) = (uint8_t)0x0;
+            *(uint8_t*)t6 = (uint8_t)0x0;
             v0 = (uint8_t*)t6;
         } else {
             v0 = ownerMorphGroupForPreset;
@@ -10698,7 +10698,7 @@ bool TESNPC_lambda_515a81c7_operator_call(uint8_t* self, uint32_t auiTestID)
     } else {
         v1 = 0;
     }
-    return (*(uint8_t*)((uint8_t*)(uint8_t*)*(uint64_t*)(self + 0x10)) != (uint8_t)0x0);
+    return (*(uint8_t*)*(uint64_t*)(self + 0x10) != (uint8_t)0x0);
 }
 }   // namespace ns_TESNPC_lambda_515a81c7_operator_call
 
@@ -11900,8 +11900,8 @@ uint32_t TESNPC_lambda_2b5e59b9_operator_call(lambda_2b5e59b9* self, uint8_t* ap
     const lambda_52269e97* t1;
     TESNPC* t2;
     if ((uint64_t)apForm != (uint64_t)0) {
-        if (*(uint32_t*)((uint8_t*)(uint8_t*)self->aeType) != 0xa) {
-            if (*(uint32_t*)(apForm + 0x170) == *(uint32_t*)((uint8_t*)(uint8_t*)self->aeType)) {
+        if (*(uint32_t*)((uint8_t*)self->aeType) != 0xa) {
+            if (*(uint32_t*)(apForm + 0x170) == *(uint32_t*)((uint8_t*)self->aeType)) {
                 if ((uint8_t)((uint8_t)(*(uint32_t*)(apForm + 0x16c) >> (uint8_t)0x1) & (uint8_t)0x1) == (uint8_t)0x0) {
                     BGSPropertySheet_SetPropertyValue((uint8_t*)(reinterpret_cast<uint64_t>(self->arFunctor->__this) + (uint64_t)0x1a0), apForm, 0.0f);
                 }
@@ -12356,7 +12356,7 @@ Object2* BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(void*, voi
 
 int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
 {
-    Object2* result = (Object2*)(BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(aP0, apArg1));
+    Object2* result = BSTObjectArena_NiAVObject_BSTObjectArenaScrapAlloc_6_Reserve(aP0, apArg1);
     if (0 != result)
     {
         result->m0 = apArg1->m0;
@@ -19263,7 +19263,7 @@ Entries* BGSCharacterTint_Entries_ctor(Entries* apThis, unsigned int auiInitialS
 {
 	BSTArrayHeapAllocator_ctor();
 	BSTArrayBase_ctor(&apThis->k10);
-	BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_SetSize(apThis, (unsigned int)auiInitialSize);
+	BSTArray_BGSCharacterTint_Entry_BSTArrayHeapAllocator_SetSize(apThis, auiInitialSize);
 	return apThis;
 }
 }   // namespace ns_BGSCharacterTint_Entries_ctor
@@ -20090,12 +20090,12 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
     if (!((*(int64_t *)(arData + 0x10) == 0) || ((uint32_t)*(int *)(*(int64_t *)(arData + 0x10) + 0x10) <= 0))) {
         if (*(int64_t *)(self + 0x10) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v1 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+            v1 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
             if (v1 != nullptr) {
                 BSTArrayHeapAllocator_ctor(v1);
-                BSTArrayBase_ctor((uint8_t *)(v1 + 0x10));
+                BSTArrayBase_ctor(v1 + 0x10);
                 v3 = v1;
             }
             else {
@@ -20112,12 +20112,12 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
                 BSTArrayHeapAllocator_Deallocate(v3);
                 *(uint32_t *)(v3 + 0x10) = 0;
             }
-            BSTArrayBase_dtor((uint8_t *)(v3 + 0x10));
+            BSTArrayBase_dtor(v3 + 0x10);
             BSTArrayHeapAllocator_dtor(v3);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
         }
         *(uint64_t *)(self + 0x10) = 0;
     }
@@ -20125,12 +20125,12 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
     if (!((*(int64_t *)(arData + 0x18) == 0) || ((uint32_t)*(int *)(*(int64_t *)(arData + 0x18) + 0x10) <= 0))) {
         if (*(int64_t *)(self + 0x18) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+            v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
             if (v2 != nullptr) {
                 BSTArrayHeapAllocator_ctor(v2);
-                BSTArrayBase_ctor((uint8_t *)(v2 + 0x10));
+                BSTArrayBase_ctor(v2 + 0x10);
                 v1 = v2;
             }
             else {
@@ -20147,24 +20147,24 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
                 BSTArrayHeapAllocator_Deallocate(v1);
                 *(uint32_t *)(v1 + 0x10) = 0;
             }
-            BSTArrayBase_dtor((uint8_t *)(v1 + 0x10));
+            BSTArrayBase_dtor(v1 + 0x10);
             BSTArrayHeapAllocator_dtor(v1);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
         }
         *(uint64_t *)(self + 0x18) = 0;
     }
     if (!((*(int64_t *)(arData + 0x20) == 0) || ((uint32_t)*(int *)(*(int64_t *)(arData + 0x20) + 0x10) <= 0))) {
         if (*(int64_t *)(self + 0x20) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            v2 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+            v2 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
             if (v2 != nullptr) {
                 BSTArrayHeapAllocator_ctor(v2);
-                BSTArrayBase_ctor((uint8_t *)(v2 + 0x10));
+                BSTArrayBase_ctor(v2 + 0x10);
                 v1 = v2;
             }
             else {
@@ -20181,21 +20181,21 @@ uint8_t * TESNPC_InstanceData_operator_assign(uint8_t *self,uint8_t *arData)
                 BSTArrayHeapAllocator_Deallocate(v1);
                 *(uint32_t *)(v1 + 0x10) = 0;
             }
-            BSTArrayBase_dtor((uint8_t *)(v1 + 0x10));
+            BSTArrayBase_dtor(v1 + 0x10);
             BSTArrayHeapAllocator_dtor(v1);
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
         }
         *(uint64_t *)(self + 0x20) = 0;
     }
     if (!((*(int64_t *)(arData + 0x28) == 0) || (*(int *)(*(int64_t *)(arData + 0x28) + 0x18) == 0))) {
         if (*(int64_t *)(self + 0x28) == 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            this_00 = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
+            this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
             if (this_00 != nullptr) {
                 v3 = (uint8_t *)BGSKeywordForm_ctor(this_00);
             }

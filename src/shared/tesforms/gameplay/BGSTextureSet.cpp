@@ -533,7 +533,7 @@ void BGSTextureSet_UnClone3D(Form* form, Reference* apRequester)
 // @f4 0x1404c35b0  shared/tesforms/gameplay/BGSTextureSet.cpp:294
 uint64_t BGSTextureSet_GetTESTexture(uint64_t self, uint64_t aeType)
 {
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= static_cast<int32_t>(8))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeType)) >= 8)) {
         return (((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeType)))) + 8) << 4) + self);
     }
     return static_cast<uint64_t>(0);

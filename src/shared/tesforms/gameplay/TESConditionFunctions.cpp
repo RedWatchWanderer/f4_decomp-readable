@@ -21696,13 +21696,13 @@ bool Script_GetDialogueTargetDistanceConditionFunction(layout::ConditionCheckPar
         ResolveHandle((unsigned int const *)(lastTarget), *(SmartPtr *)(sptar));
         v2 = sptar[0];
         if (sptar[0] != nullptr) {
-            v5 = ((TESObjectREFR *)(arData->pActionRef))->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
+            v5 = arData->pActionRef->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
             *afReturnValue = v5;
             DecRefCount(v2 + 0x20);
         }
     }
     if (Script_m_bSystemOutput != '\0') {
-        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine((char const *)("Distance to current target: %0.f"), (double)*afReturnValue);
+        ((ConsoleLog *)(BSTSingletonSDMBase_pinstanceS_ConsoleLog))->PrintLine("Distance to current target: %0.f", (double)*afReturnValue);
     }
     return true;
 }

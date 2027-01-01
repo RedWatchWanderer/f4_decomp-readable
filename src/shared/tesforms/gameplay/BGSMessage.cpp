@@ -759,7 +759,7 @@ loopTop:
     }
     if (!valid)
         goto increment;
-    if ((uint32_t)(eState - 3) <= 1)
+    if ((eState - 3) <= 1)
     {
         if (isdigit(ccurChar) != 0)
         {

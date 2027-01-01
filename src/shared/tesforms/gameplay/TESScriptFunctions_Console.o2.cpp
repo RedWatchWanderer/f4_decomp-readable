@@ -5675,7 +5675,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_operator_call(void*, TES
 	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
 	}
@@ -5889,7 +5889,7 @@ unsigned int TESScriptFunctions_Console_lambda_573b1479_helper_func_cdecl(TESObj
 	if (apRef->cFormType == ACHR_ID ? apRef : 0)
 	{
 	unsigned char cellLoaded = TES_IsCellLoaded(tes, apRef->pParentCell, 0);
-	if ((unsigned char)cellLoaded)
+	if (cellLoaded)
 	{
 	ModelLoader_QueueReference(BSTSingletonSDMBase_pinstanceS_ModelLoader, apRef, IO_TASK_PRIORITY_HIGH, 0);
 	}

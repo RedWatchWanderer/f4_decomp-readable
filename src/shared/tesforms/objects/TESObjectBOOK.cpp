@@ -595,17 +595,17 @@ void TESObjectBOOK_dtor(TESObjectBOOK *self)
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x148)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_IKeywordFormBase));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x160)) = (uint8_t **)(reinterpret_cast<uint64_t>(TESObjectBOOK_vftable_BGSFeaturedItemMessage));
   *(uint8_t ***)&self->ItemCardDescription = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage*)((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160))));
-  BGSKeywordForm_dtor((BGSKeywordForm*)((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140))));
-  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds*)((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128))));
-  BGSMessageIcon_dtor((BGSMessageIcon*)((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110))));
-  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm*)((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100))));
+  BGSFeaturedItemMessage_dtor((BGSFeaturedItemMessage *)&(*(uint8_t *)((char *)self + 0x160)));
+  BGSKeywordForm_dtor((BGSKeywordForm *)&(*(uint8_t *)((char *)self + 0x140)));
+  BGSPickupPutdownSounds_dtor((BGSPickupPutdownSounds *)&(*(uint8_t *)((char *)self + 0x128)));
+  BGSMessageIcon_dtor((BGSMessageIcon *)&(*(uint8_t *)((char *)self + 0x110)));
+  BGSDestructibleObjectForm_dtor((BGSDestructibleObjectForm *)&(*(uint8_t *)((char *)self + 0x100)));
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0xe8)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
-  TESWeightForm_dtor((TESWeightForm*)((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8))));
-  TESValueForm_dtor((TESValueForm*)((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8))));
-  TESTexture_dtor((TESTexture*)((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8))));
-  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap*)((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78))));
-  BSFixedStringCS_dtor((BSFixedStringCS*)(&(self->strFullName).StringData));
+  TESWeightForm_dtor((TESWeightForm *)&(*(uint8_t *)((char *)self + 0xd8)));
+  TESValueForm_dtor((TESValueForm *)&(*(uint8_t *)((char *)self + 0xc8)));
+  TESTexture_dtor((TESTexture *)&(*(uint8_t *)((char *)self + 0xb8)));
+  BGSModelMaterialSwap_dtor((BGSModelMaterialSwap *)&(*(uint8_t *)((char *)self + 0x78)));
+  BSFixedStringCS_dtor(&(self->strFullName).StringData);
   *(uint8_t ***)&(*(uint8_t *)((char *)self + 0x68)) = (uint8_t **)(reinterpret_cast<uint64_t>(BaseFormComponent_vftable));
   TESBoundObject_dtor((TESBoundObject*)(self));
 }

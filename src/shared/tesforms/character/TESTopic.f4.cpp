@@ -828,17 +828,17 @@ void TESTopic::InitSDM()
         struct { char *f0; uint32_t f1; } csettingName;
         csettingName.f0 = 0;
         csettingName.f1 = 0;
-        FormatBSString((BSString *)((uint8_t *)&csettingName.f0), (char const *)("sTopicSubtypeText%s%s"), table[idx * 2], prefix);
+        FormatBSString((BSString *)((uint8_t *)&csettingName.f0), "sTopicSubtypeText%s%s", table[idx * 2], prefix);
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        uint8_t *self = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint8_t *self = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
         char *str = csettingName.f0;
         e->fs = self ? BSFixedString_ctor_char(self,str ? str : (char *)"") : 0;
         if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
         }
-        obj = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
+        obj = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x18, 0, false)));
         if (obj != 0) {
             char *q = ((char *)(((BSFixedString *)(e->fs))->QString()));
             uint64_t pf = e->prefix;
@@ -849,9 +849,9 @@ void TESTopic::InitSDM()
             uint8_t *coll = SettingT_GameSettingCollection_pCollection;
             if (coll == 0) {
                 if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                    MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
                 }
-                uint8_t *mem = ((uint8_t *)(((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x138, 0, false)));
+                uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x138, 0, false)));
                 SettingT_GameSettingCollection_pCollection = mem ? (uint8_t *)GameSettingCollection_ctor(mem) : 0;
                 coll = SettingT_GameSettingCollection_pCollection;
             }
@@ -862,9 +862,9 @@ void TESTopic::InitSDM()
         e->obj = obj;
         if (str != 0) {
             if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
+                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
             }
-            ((MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
+            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(str), false);
             csettingName.f0 = 0;
         }
         ++e;

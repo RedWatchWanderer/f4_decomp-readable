@@ -136,10 +136,10 @@ void BGSStandardSoundDef_InitItem(int64_t self,int64_t apOwner)
   buffer8[0] = 0;
   if (((*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel != 0) &&
       (buffer8[0] = *(int *)(self + 0x48), buffer8[0] != 0)) && (apOwner != 0)) {
-    value1 = TESForm_GetFile((uint64_t)(apOwner), (uint32_t)(0xffffffff));
-    TESForm_AddCompileIndex((uint64_t)(buffer8), (uint64_t)(value1));
+    value1 = TESForm_GetFile((uint64_t)(apOwner), 0xffffffff);
+    TESForm_AddCompileIndex((uint64_t)(buffer8), value1);
     value1 = TESForm_GetFormByNumericID((uint32_t)(buffer8[0]));
-    value1 = (uint64_t)__RTDynamicCast((void *)(value1), (int32_t)(0), (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), (int)(0));
+    value1 = (uint64_t)__RTDynamicCast((void *)(value1), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(BGSSoundOutput_RTTI_Type_Descriptor), 0);
     *(uint64_t *)&((fields::BGSStandardSoundDef *)self)->pOutputModel = value1;
   }
   if (*(int64_t *)&((fields::BGSStandardSoundDef *)self)->pConditions != 0) {
@@ -392,9 +392,9 @@ unsigned char TestConditions(unsigned __int64 apConditions)
 	if (apConditions)
 	{
 	unsigned char tESObjectREFR = TESCondition_IsTrue_TESObjectREFR(apConditions, pPlayer, pPlayer);
-	if (!(unsigned char)tESObjectREFR)
+	if (!tESObjectREFR)
 	{
-	return (unsigned char)tESObjectREFR;
+	return tESObjectREFR;
 	}
 	}
 	return 1;
@@ -905,8 +905,8 @@ struct vc0 {
 
 void BSISoundOutputModel_GetAudibility(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->DoGetAudibility();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->DoGetAudibility();
 }
 
 // @f4 0x1404c2c30  shared/tesforms/gameplay/BGSSoundOutput.h:242

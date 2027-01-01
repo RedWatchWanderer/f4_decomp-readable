@@ -2110,7 +2110,7 @@ unsigned char ScriptCompiler_IsValidVariableName(Object* apVarName)
 	memset(&checkword, 0, 0x200);
 	strcpy_s((char*)&checkword, 0x200, (const char*)apVarName);
 	unsigned char function = ScriptCompiler_GetFunction(&checkword);
-	return !(unsigned char)function;
+	return !function;
 	}
 	}
 	}
@@ -3793,7 +3793,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_CurrentState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_CurrentState(arFromState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{
@@ -3840,7 +3840,7 @@ unsigned int FindMovementIdleEnumHelper_operator_call_DesiredState(Object* apThi
 	Localm118 stateName;
 	MovementLargeDelta_GenerateIdleSelectionString_DesiredState(arToState, &stateName, 0x104);
 	unsigned int u182 = (unsigned int)_stricmp((const char*)&stateName, (const char*)apThis->pTextToMatch);
-	unsigned char v0 = !(unsigned int)u182;
+	unsigned char v0 = !u182;
 	apThis->bMatched = v0;
 	if (v0)
 	{

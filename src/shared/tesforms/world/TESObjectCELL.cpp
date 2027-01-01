@@ -392,16 +392,16 @@ void EXTERIOR_DATA_dtor(EXTERIOR_DATA* self)
 {
   uint64_t pMaxHeightData2 = reinterpret_cast<uint64_t>(self->pMaxHeightData);
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pMaxHeightData2),(uint64_t)(0));
+  MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),pMaxHeightData2,(uint64_t)(0));
   BGSTerrainVisibilityData* pLODVisData2 = self->pLODVisData;
   if (pLODVisData2 != 0) {
     BGSTerrainVisibilityData_dtor((uint64_t)(pLODVisData2));
     if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+      MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(pLODVisData2),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(pLODVisData2),(uint64_t)(0));
   }
 }
 }   // namespace ns_EXTERIOR_DATA_dtor
@@ -11691,15 +11691,15 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	if (apFile)
 	{
 	unsigned char master = TESFile_GetMaster(apFile);
-	if ((unsigned char)master)
+	if (master)
 	{
 	if (apThis->u40 & 1)
 	{
 	unsigned int ioffset = TESObjectCELL_GetInteriorOffset(apThis, apFile);
 	unsigned __int64 v0 = ioffset;
-	if ((unsigned int)ioffset)
+	if (ioffset)
 	{
-	unsigned __int64 setOffset = TESFile_SetOffset(apFile, (unsigned int)ioffset);
+	unsigned __int64 setOffset = TESFile_SetOffset(apFile, ioffset);
 	v0 = setOffset;
 	}
 	}
@@ -11725,7 +11725,7 @@ unsigned char TESObjectCELL_FindInFileFast(TESObjectCELL* apThis, TESFile* apFil
 	}
 	}
 	unsigned int tESForm = TESFile_GetTESForm(apFile);
-	if ((unsigned int)tESForm == 0x3f)
+	if (tESForm == 0x3f)
 	{
 	unsigned int u142 = apThis->iFormID;
 	if (apFile->m_currentform_iFormID == u142)
@@ -11801,7 +11801,7 @@ void TESObjectCELL::GetVisibilityFilename(char * apOutBuffer, unsigned int auiBu
             if (v2 == 0xffffffff) {
                 v2 = *(uint32_t *)(self + 0x14);
             }
-            BSsprintf(apOutBuffer, auiBufferSize, (char const *)("Data\\Vis\\%s\\%08X.uvd"), v1 + 0x70, v2 & 0xffffff);
+            BSsprintf(apOutBuffer, auiBufferSize, "Data\\Vis\\%s\\%08X.uvd", v1 + 0x70, v2 & 0xffffff);
             return;
         }
         *apOutBuffer = '\0';
@@ -12495,7 +12495,7 @@ bool TESObjectCELL::RenderTestPosRot(TESObjectCELL* apCell, const NiPoint3& aTes
         faildata.TestRot = aTestRot;
         apTestData->pFailureCallbackFunc(&faildata, apTestData->pFailureCallbackData);
     }
-    return bFailed == false;
+    return !bFailed;
 }
 
 static_assert(sizeof(NiPointer<NiAVObject>) == 8, "child slot");
@@ -15315,7 +15315,7 @@ public:
     long uiRefCount;
     void DecRefCount()
     {
-        if ((_InterlockedDecrement((long*)&uiRefCount) & 0x3FF) == 0)
+        if ((_InterlockedDecrement(&uiRefCount) & 0x3FF) == 0)
             DeleteThis();
     }
 };
@@ -17912,7 +17912,7 @@ void CELLJobs_QueuePostRenderUpdate(unsigned __int64 ap3D, const RunAnimationsPa
 	float v2 = apArg1.fElapsedTime;
 	kLocal10.u0 = v0;
 	unsigned int addJobData = CELLJobs_AddJobData(v2, &kLocal10, ap3D, 0);
-	BSJobs_JobList_AddJob(apArg1.pPostRenderJobList, CELLJobs_PostRenderUpdateJob, (unsigned int)addJobData, 0);
+	BSJobs_JobList_AddJob(apArg1.pPostRenderJobList, CELLJobs_PostRenderUpdateJob, addJobData, 0);
 	etMemContextS = v1;
 }
 }   // namespace ns_CELLJobs_QueuePostRenderUpdate
@@ -19499,7 +19499,7 @@ typedef void (__fastcall* PFN_168)(void*, unsigned char);
 
 void ProcessReference(lambda_4406c6e1* aThis, TESObjectREFR* apRef)
 {
-    int kind = ((int*)aThis->aeAsProxyForNode)[0];
+    int kind = aThis->aeAsProxyForNode[0];
     if (kind != 0)
     {
         if (kind != 4)

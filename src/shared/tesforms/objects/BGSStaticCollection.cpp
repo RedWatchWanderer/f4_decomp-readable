@@ -1267,9 +1267,9 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, layout::BSResource_ID* arOut
     __int64 value = obj + 104;
     if (abMerged != 0) {
         BSModelDB_NameContext_ctor((__int64)&locals.third, ((Callback)*(__int64*)(ptr + 0x38))(value));
-        ptr2 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)locals.item36);
-        arOutID->uiDir = (unsigned int)ptr2->uiDir;
-        value2 = ((__int64)(unsigned int)ptr2->uiExt << 32) | (unsigned int)ptr2->uiFile;
+        ptr2 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, locals.item36);
+        arOutID->uiDir = ptr2->uiDir;
+        value2 = ((__int64)ptr2->uiExt << 32) | ptr2->uiFile;
         arOutID->uiFile = (unsigned int)value2;
         arOutID->uiExt = (unsigned int)(__int64)((unsigned __int64)value2 >> 32);
         BSModelDB_NameContext_dtor((__int64)&locals.third);
@@ -1277,8 +1277,8 @@ void BGSStaticCollection_GenerateNIFID(__int64 obj, layout::BSResource_ID* arOut
     }
     BSsprintf_char_uint64((__int64)&locals.third, 260, (__int64)"Meshes\\UCNL\\%s", ((Callback)*(__int64*)(ptr + 0x38))(value));
     layout::BSResource_ID* ptr3 = BSResource_ID_ctor_char_BSResourceID((__int64)&locals, (__int64)&locals.third);
-    arOutID->uiDir = (unsigned int)ptr3->uiDir;
-    __int64 value3 = ((__int64)(unsigned int)ptr3->uiExt << 32) | (unsigned int)ptr3->uiFile;
+    arOutID->uiDir = ptr3->uiDir;
+    __int64 value3 = ((__int64)ptr3->uiExt << 32) | ptr3->uiFile;
     arOutID->uiFile = (unsigned int)value3;
     arOutID->uiExt = (unsigned int)(__int64)((unsigned __int64)value3 >> 32);
 }
@@ -1669,15 +1669,15 @@ uint32_t BGSStaticCollection_lambda_cbeb122f_operator_call(lambda_cbeb122f* self
     uint32_t addUninitialized;
     if (apCol != (uint64_t)0) {
         bhkNPCollisionObject_GetCollisionFilterInfo(apCol, (uint8_t*)&colInfo);
-        if ((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)(uint8_t*)self->aLayer)) {
+        if ((colInfo & 0x7f) == *(uint32_t*)((uint8_t*)self->aLayer)) {
             t0 = self->colA;
             t1 = t0->iAllocSize;
-            *(uint64_t*)(l18) = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
+            *l18 = (uint64_t)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             *(uint64_t*)((uint8_t*)l18 + 0x8) = reinterpret_cast<uint64_t>(t0);
             addUninitialized = BSTArrayBase_AddUninitialized((uint8_t*)(reinterpret_cast<uint64_t>(t0) + (uint64_t)0x10), ((uint8_t*)l18), t1, 8);
             if (addUninitialized != 0xffffffffu) {
                 if ((reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8)) != (uint64_t)0) {
-                    *(uint64_t*)((uint8_t*)(uint8_t*)(reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
+                    *(uint64_t*)((uint8_t*)(reinterpret_cast<uint64_t>(t0->pBuffer) + ((uint64_t)addUninitialized * (uint64_t)8))) = apCol;
                     return BSContainer::Continue;
                 } else {
                     return BSContainer::Continue;
@@ -3692,7 +3692,7 @@ void BSAutoQueuedResourceCollection_QueuedBGSStaticCollection_dtor(BSAutoQueuedR
     }
     QueuedBGSStaticCollection* value331 = self->spCollection.pPtr;
     if (value331 != 0) {
-        const uint32_t atomicValue421 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1);
+        const uint32_t atomicValue421 = reinterpret_cast<std::atomic<uint32_t>*>(&value331->iRefCount)->fetch_sub(1) - 1;
         if (atomicValue421 == 0) {
             const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value331);
             reinterpret_cast<IOTask*>(value331)->Invoke(1);
@@ -4597,25 +4597,25 @@ hknpMaterial* hknpMaterial_operator_assign(hknpMaterial* apThis, Arg1* apArg1)
 	hkStringPtr_operator_assign();
 	apThis->m_isExclusive = apArg1->m_isExclusive;
 	apThis->m_flags = apArg1->m_flags;
-	apThis->m_triggerType = (unsigned char)apArg1->m_triggerType;
-	apThis->m_triggerManifoldTolerance = (unsigned char)apArg1->m_triggerManifoldTolerance;
-	apThis->m_dynamicFriction = (unsigned short)apArg1->m_dynamicFriction;
-	apThis->m_staticFriction = (unsigned short)apArg1->m_staticFriction;
-	apThis->m_restitution = (unsigned short)apArg1->m_restitution;
-	apThis->m_frictionCombinePolicy = (unsigned char)apArg1->m_frictionCombinePolicy;
-	apThis->m_restitutionCombinePolicy = (unsigned char)apArg1->m_restitutionCombinePolicy;
-	apThis->m_weldingTolerance = (unsigned short)apArg1->m_weldingTolerance;
+	apThis->m_triggerType = apArg1->m_triggerType;
+	apThis->m_triggerManifoldTolerance = apArg1->m_triggerManifoldTolerance;
+	apThis->m_dynamicFriction = apArg1->m_dynamicFriction;
+	apThis->m_staticFriction = apArg1->m_staticFriction;
+	apThis->m_restitution = apArg1->m_restitution;
+	apThis->m_frictionCombinePolicy = apArg1->m_frictionCombinePolicy;
+	apThis->m_restitutionCombinePolicy = apArg1->m_restitutionCombinePolicy;
+	apThis->m_weldingTolerance = apArg1->m_weldingTolerance;
 	apThis->m_maxContactImpulse = apArg1->m_maxContactImpulse;
 	apThis->m_fractionOfClippedImpulseToApply = apArg1->m_fractionOfClippedImpulseToApply;
-	apThis->m_massChangerCategory = (unsigned char)apArg1->m_massChangerCategory;
-	apThis->m_massChangerHeavyObjectFactor = (unsigned short)apArg1->m_massChangerHeavyObjectFactor;
-	apThis->m_softContactForceFactor = (unsigned short)apArg1->m_softContactForceFactor;
-	apThis->m_softContactDampFactor = (unsigned short)apArg1->m_softContactDampFactor;
-	apThis->m_softContactSeperationVelocity = (unsigned char)apArg1->m_softContactSeperationVelocity;
+	apThis->m_massChangerCategory = apArg1->m_massChangerCategory;
+	apThis->m_massChangerHeavyObjectFactor = apArg1->m_massChangerHeavyObjectFactor;
+	apThis->m_softContactForceFactor = apArg1->m_softContactForceFactor;
+	apThis->m_softContactDampFactor = apArg1->m_softContactDampFactor;
+	apThis->m_softContactSeperationVelocity = apArg1->m_softContactSeperationVelocity;
 	apThis->m_surfaceVelocity = apArg1->m_surfaceVelocity;
-	apThis->m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance = (unsigned short)apArg1->m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
+	apThis->m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance = apArg1->m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;
 	apThis->m_userData = apArg1->m_userData;
-	apThis->m_isShared = (unsigned char)apArg1->m_isShared;
+	apThis->m_isShared = apArg1->m_isShared;
 	return apThis;
 }
 }   // namespace ns_hknpMaterial_operator_assign
@@ -5342,7 +5342,7 @@ void BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_BGSS
     value2 = (kind == 0x10000000 || kind == 0x20000000);
   }
   uint64_t value1 = BSFixedString_ctor((uint64_t)(buffer10));
-  BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool((uint64_t)(self), (uint64_t)(amHandle), (uint64_t)(value2), (uint64_t)(value1));
+  BSQueuedResourceCollection_BSResource_EntryDB_BSModelDB_DBTraits_2_Add_bool(self, (uint64_t)(amHandle), (uint64_t)(value2), value1);
   BSFixedString_dtor((uint64_t)(buffer10));
 }
 
@@ -5373,7 +5373,7 @@ unsigned int BSTArray_Add_NiNode(Object* apThis, Arg1* amValue)
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 8);
-	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)((unsigned int)iindex)];
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)(iindex)];
 	if (ploc)
 	{
 	ploc->u0 = amValue->pEntry;
@@ -6291,9 +6291,9 @@ uint64_t * ConcreteFormFactory_BGSStaticCollection_37_Create(void)
 
 {
   if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence)));
+    MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
   }
-  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate((uint64_t)(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer)),(uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
+  uint64_t *destination1 = (uint64_t *)MemoryManager_Allocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(0xb0),(uint64_t)(0),(uint64_t)(0));
   if (destination1 != nullptr) {
     TESBoundObject_ctor((uint64_t)(destination1));
     BGSModelMaterialSwap_ctor((uint64_t)(destination1 + 0xd));
@@ -6888,7 +6888,7 @@ void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEnd(void* 
 // @f4 0x140305010  bscore/BSTObjectArena.h:66
 namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEnd
 
 // @f4 0x140305020  bscore/BSTObjectArena.h:68
@@ -6900,7 +6900,7 @@ void* BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_PageEndT(void*
 // @f4 0x140305030  bscore/BSTObjectArena.h:68
 namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT {
 struct Obj { char m_pad[1]; };
-Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return (Obj*)(apPage + 0x80); }
+Obj* BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT(Obj* apPage) { return apPage + 0x80; }
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_PageEndT
 
 // @f4 0x140305040  bscore/BSTObjectArena.h:157

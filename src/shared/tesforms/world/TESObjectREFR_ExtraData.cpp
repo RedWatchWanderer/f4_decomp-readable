@@ -1111,8 +1111,8 @@ float TESObjectREFR_GetReceiverFrequency(uint8_t* self)
     uint64_t receiverData[3];
     float fretval = RadioManager_QInvalidStation();
     float t1 = 1.0f;
-    *(uint64_t*)(receiverData) = (uint64_t)0;
-    *(uint8_t*)((uint8_t*)receiverData + 0x10) = (uint8_t)0x1; *(uint8_t*)(((uint8_t*)receiverData + 0x10) + 1) = (uint8_t)0x0;
+    *receiverData = (uint64_t)0;
+    *((uint8_t*)receiverData + 0x10) = (uint8_t)0x1; *(((uint8_t*)receiverData + 0x10) + 1) = (uint8_t)0x0;
     *(float*)((uint8_t*)receiverData + 0x8) = 0.0f;
     *(float*)((uint8_t*)receiverData + 0xc) = t1;
     bool currentReceiverData = TESObjectREFR_GetCurrentReceiverData(self, ((uint8_t*)receiverData));
@@ -3677,7 +3677,6 @@ extern "C" uint8_t TESObjectREFR_IsValidLeveledItemBase(Cls* self, Cls* other)
 
 // @f4 0x1404805d0  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:2153
 namespace ns_TESObjectREFR_QBoundInsideMultibound {
-
 struct Cls_b {
     uint8_t unk00[0xb0];
     uint32_t unk0b0;
@@ -3697,7 +3696,7 @@ extern "C" bool TESObjectREFR_QBoundInsideMultibound(TESObjectREFR* self, BSMult
     if (p3D == nullptr || p3D->unk0bc == 0) {
         return false;
     }
-    int r = reinterpret_cast<BSMultiBoundShape*>(apBound->spShape)->CheckBound(*reinterpret_cast<const NiBound*>(&p3D->unk0b0));
+    int r = apBound->spShape->CheckBound(*reinterpret_cast<const NiBound*>(&p3D->unk0b0));
     return r == 2;
 }
 }   // namespace ns_TESObjectREFR_QBoundInsideMultibound
@@ -8575,7 +8574,7 @@ bool BSTScatterTableBase_GetAtImpl_uint_bool_BSTScatterTableScrapAllocator(HashM
 
     bool result = found != NULL;
     if (result)
-        *aValue = (unsigned char)found->m_ucField4;
+        *aValue = found->m_ucField4;
     return result;
 }
 }   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_bool_BSTScatterTableScrapAllocator

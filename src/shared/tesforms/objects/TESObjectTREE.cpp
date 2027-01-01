@@ -545,10 +545,9 @@ unsigned char TESProduceForm_HandleActivate(void*, unsigned __int64, unsigned __
 unsigned char TESObjectTREE_Activate(TESObjectTREE* apThis, unsigned __int64 apItemActivated, unsigned __int64 apActionRef)
 {
 	unsigned int r0 = apThis->ka8.GetFullNameLength();
-	if ((unsigned int)r0)
+	if (r0)
 	{
 	return TESProduceForm_HandleActivate(&apThis->kb8, apItemActivated, apActionRef);
-
 	}
 	return 0;
 }

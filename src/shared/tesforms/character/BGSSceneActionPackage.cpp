@@ -377,7 +377,7 @@ void BGSSceneActionPackage_CleanUpActionActor(BGSSceneActionPackage* apThis, BGS
     void* value3 = 0;
     if (apThis->PackagesA_iSize != 0)
     {
-        value3 = ((void**)apThis->PackagesA_pBuffer)[(unsigned int)apThis->iCurrentPackIndex];
+        value3 = ((void**)apThis->PackagesA_pBuffer)[apThis->iCurrentPackIndex];
     }
     Actor* value18 = 0;
     void* value19 = spref;
@@ -717,7 +717,7 @@ uint32_t BGSSceneActionPackage_CalculateCurrentScenePackageFunctor_operator_call
                 bstop = true;
             }
             else {
-                ((Actor *)((uint8_t *)*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
+                ((Actor *)(*(uint8_t **)(self + 8)))->RememberPackageStartLocation();
                 bstop = true;
             }
             goto LAB;

@@ -1668,9 +1668,9 @@ unsigned int TESObjectACTI_CalculateDoFavor(void*, Arg1* apArg1, bool auiArg2, u
 	}
 	}
 	unsigned char canInteract = TESObjectACTI_GetCanInteract(apArg1, auiArg3);
-	if (!(unsigned char)canInteract)
+	if (!canInteract)
 	{
-	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, (unsigned char)canInteract, (unsigned char)canInteract, 1, (unsigned char)canInteract);
+	AIProcess_ProcessGreet_DIALOGUE_TYPE(apArg1->pCurrentProcess, apArg1, DT_FAVORS, DST_FAVOR_REFUSE, pPlayer, 0, canInteract, canInteract, 1, canInteract);
 	AIProcess_SetDoingCommand(apArg1->pCurrentProcess, 0);
 	return COMMAND_REFUSAL_IMPOSSIBLE;
 	}
@@ -2194,7 +2194,7 @@ unsigned char TESObjectACTI::GetRadioDoesntPlayStatic()
 	bool r0 = Get(RadioReceiverDataMap, u142, hv0);
 	if (r0)
 	{
-	return (unsigned char)hv0->u11;
+	return hv0->u11;
 	}
 	return 0;
 }

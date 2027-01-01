@@ -2222,7 +2222,7 @@ uint32_t FindTextDataFunctor_operator_call_ExtraDataList(FindTextDataFunctor* ap
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(&scratch, (apArg1->rExtraRef));
         handle = Handle(scratch);
     }
-    BSPointerHandle_TESObjectREFR* result = (BSPointerHandle_TESObjectREFR*)(ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2));
+    BSPointerHandle_TESObjectREFR* result = ExtraDataList_GetOriginalReferenceHandle(arExtra, &tmp2);
     if (result->iBits == handle.m0)
     {
         void* __restrict data = ExtraDataList_GetTextData(arExtra);
@@ -2835,7 +2835,7 @@ public:
         BSTArrayAllocatorFunctor<Allocator> functor(&allocator);
         uint32_t index = base.AddUninitialized(functor, allocator.capacity, sizeof(T));
         if (index != 0xFFFFFFFFu) {
-            T* items = allocator.isInline != 0 ? reinterpret_cast<T*>(allocator.inlineItems) : static_cast<T*>(allocator.data);
+            T* items = allocator.isInline != 0 ? allocator.inlineItems : static_cast<T*>(allocator.data);
             T* slot = items + index;
             if (slot != 0) {
                 *slot = arValue;
@@ -3754,8 +3754,8 @@ unsigned int BSTArray_Add_bhkNPCollisionObjectBase(Object* apThis, Arg1* amValue
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int r0 = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x10);
-	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = (BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)&((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)((unsigned int)r0)];
-	unsigned int v2 = (unsigned int)r0;
+	BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int* ploc = &((BSTTuple_NiPointer_bhkNPCollisionObjectBase_unsigned_int*)apThis->k0.data)[(unsigned __int64)(r0)];
+	unsigned int v2 = r0;
 	if (ploc)
 	{
 	ploc->First = amValue->First;
@@ -5466,16 +5466,16 @@ uint64_t GetBestArmorFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64_
   char value1;
 
   if (*(char *)&((fields::GetBestArmorFunctor *)self)->bUseCannotWear != '\0') {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestArmorFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestArmorFunctor_EvaluateObject
@@ -5492,16 +5492,16 @@ uint64_t GetBestWeaponFunctor_EvaluateObject(int64_t self,uint64_t arItem,uint64
   char value1;
 
   if (((fields::GetBestWeaponFunctor *)self)->eBipedObject != -1) {
-    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged((uint64_t)(arItem), (uint64_t)(3)));
+    value1 = (char)(BGSInventoryItem_IsAnyStackFlagged(arItem, (uint64_t)(3)));
     if (value1 != '\0') {
-      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT((uint64_t)(arItem), (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
+      value1 = (char)(BGSInventoryItem_IsEquipped_BIPED_OBJECT(arItem, (uint64_t)(*(uint32_t *)&((fields::GetBestWeaponFunctor *)self)->eBipedObject)));
       if (value1 != '\0') {
-        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), (uint64_t)(arObject));
+        BGSObjectInstance_operator_assign((uint64_t)(self + 0x10), arObject);
         return BSContainer::Stop;
       }
     }
   }
-  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), (uint64_t)(arItem), (uint64_t)(arObject));
+  uint64_t evaluateObject = InventoryScoringFunctor_EvaluateObject((uint64_t)(self), arItem, arObject);
   return evaluateObject;
 }
 }   // namespace ns_GetBestWeaponFunctor_EvaluateObject
@@ -7803,7 +7803,7 @@ struct TargetStruct
 
 extern "C" bool GetBestAmmoFunctor_ItemQualifies(const GetBestAmmoFunctor* unused, TargetStruct** arObject)
 {
-    TargetStruct* target = (TargetStruct*)*arObject;
+    TargetStruct* target = *arObject;
     if (target != nullptr)
     {
         if (target->cFormType == 0x2c)

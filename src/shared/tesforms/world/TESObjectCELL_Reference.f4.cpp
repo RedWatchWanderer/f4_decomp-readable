@@ -540,7 +540,7 @@ public:
       BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
       spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
       if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != uiindex) {
+          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
         spSmartPointerOut.Set(0);
         aHandle.uiHandle = 0;
       }
@@ -592,7 +592,6 @@ template<class V> struct RefMap {
         while (!SetAt(table, crc, handle, value, previous))
             Rehash();
     }
-
 };
 extern bool BSTScatterTableKernel_SetAt_TESObjectCELL_Reference_2(void*, void*, unsigned, const ObjectRefHandle&, NiNode* const&, NoOpPreviousValueFunctor&);
 extern void BSTScatterTableBase_Rehash_BSPointerHandle_NiNode(void*);
@@ -1542,7 +1541,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
         v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
         if (v7) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
             spref = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&href, (uint8_t *)&spref);
@@ -1558,7 +1557,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
                 ((TESObjectCELL *)(*(uint8_t * *)&((fields::TESObjectREFR *)apRef)->pParentCell))->RemoveReference((TESObjectREFR *)(apRef));
             }
             ((TESObjectCELL *)(self))->CellRefLockEnter();
-            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR ((uint8_t *)(self + 0x70),apRef);
+            BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectREFR *)apRef)->SetParentCell((::TESObjectCELL *)self);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
             if (!bit_14(((fields::TESObjectREFR *)apRef)->iFormFlags)) {

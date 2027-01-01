@@ -1841,10 +1841,10 @@ int BGSConstructibleObject_lambda_aa5ef523_operator_call(lambda_aa5ef523* self,l
     if ((v1 != 0) && (static_cast<char>(v1->cFormType) == '#')) {
         v2 = (int *)self->uihas;
         *v2 += (BGSTypedFormValuePair_GetFormValue(*(uint8_t **)(reinterpret_cast<int64_t>(v1) + 0x158),*(uint8_t **)self->prequireditem)) * (int)reinterpret_cast<int64_t*>(arPair)[1];
-        if (*(uint32_t *)self->uihas >= *(uint32_t *)self->uiscaledcount) {
+        if (*self->uihas >= *self->uiscaledcount) {
             *(uint8_t *)self->bhasit = 1;
-            if (*(uint32_t **)self->apiOutNeedsMore != nullptr) {
-                **(uint32_t **)self->apiOutNeedsMore = 0;
+            if (*self->apiOutNeedsMore != nullptr) {
+                **self->apiOutNeedsMore = 0;
             }
         }
     }

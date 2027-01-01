@@ -1076,7 +1076,7 @@ void TESWorldSpace::ClearCellMap()
                     if (*v4 != 0) {
                         v2 = (uint64_t *)v4[-1];
                         if (v2 != nullptr) {
-                            (*(vfunc_t *)(*(vfunc_t **)*v2))(v2,1);
+                            (**(vfunc_t **)*v2)(v2,1);
                         }
                         *v4 = 0;
                     }

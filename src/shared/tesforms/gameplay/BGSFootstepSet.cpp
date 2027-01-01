@@ -468,7 +468,7 @@ void BSTArrayHeapAllocator_dtor(Object2*);
 
 void BGSFootstepSet_dtor(Object* apArg1)
 {
-    uint8_t* cur = (uint8_t*)&apArg1->m98;
+    uint8_t* cur = &apArg1->m98;
     int cur2 = 4;
     do
     {

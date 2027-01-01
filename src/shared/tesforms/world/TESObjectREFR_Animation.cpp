@@ -114,7 +114,7 @@ unsigned char TESObjectREFR_PopulateGraphProjectsToLoad(TESObjectREFR* apThis, u
 	if (ap3D)
 	{
 	unsigned char animationGraphPath = TESObjectREFR_GetAnimationGraphPath(apThis, ap3D, &strpath);
-	if ((unsigned char)animationGraphPath)
+	if (animationGraphPath)
 	{
 	BSTArray_BSStaticStringT_260_BSScrapArrayAllocator_Add(arProjectFilenameA, &strpath);
 	return 1;
@@ -140,7 +140,6 @@ struct BSAnimationUpdateData
 
 class TESObjectREFR
 {
-
 public:
 	virtual void V0();
 	virtual void GetFormComponentType();
@@ -307,7 +306,7 @@ unsigned char TESObjectREFR_GetHasMandatoryAnimUpdate();
 BSAnimationUpdateData* TESObjectREFR::SetupAnimationUpdateDataForReference(BSAnimationUpdateData& arUpdateData)
 {
 	unsigned char hasMandatoryAnimUpdate = TESObjectREFR_GetHasMandatoryAnimUpdate();
-	arUpdateData.bForceUpdate = (unsigned char)hasMandatoryAnimUpdate;
+	arUpdateData.bForceUpdate = hasMandatoryAnimUpdate;
 	ModifyAnimationUpdateData(&arUpdateData);
 	return &arUpdateData;
 }
@@ -1045,10 +1044,10 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t self,layout::BSTSmartPoint
   int64_t lStackX_10;
 
   if (arspNewAnimGraphMgr->pPtr == 0) {
-    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(arspOldAnimGraphMgr));
+    BGSFootIkRaycastInterfaceDB_ReleaseFootIKData(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB,(uint64_t)(arspOldAnimGraphMgr));
     value1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
     handle = TESObjectREFR_GetHandle((uint64_t)(self - 0x48),(uint64_t)(&lStackX_10));
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference((uint64_t)(value1),(uint64_t)(handle));
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(value1,handle);
     if (arspOldAnimGraphMgr->pPtr != 0) {
       lStackX_10 = self - 0x48;
       BSAnimationGraphManager_ForEachAnimationGraph_lambda_89ccc007((uint64_t)(arspOldAnimGraphMgr->pPtr),(uint64_t)(&lStackX_10));
@@ -1056,7 +1055,7 @@ void TESObjectREFR_PostChangeAnimationManager(int64_t self,layout::BSTSmartPoint
     }
   }
   else {
-    BGSFootIkRaycastInterfaceDB_RegisterFootIKData((uint64_t)(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB),(uint64_t)(self - 0x48));
+    BGSFootIkRaycastInterfaceDB_RegisterFootIKData(BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB,(uint64_t)(self - 0x48));
   }
 }
 }   // namespace ns_TESObjectREFR_PostChangeAnimationManager
@@ -1667,10 +1666,8 @@ typedef void (*StoredCallback2)(uint64_t, uint64_t, uint64_t);
 uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(lambda_12e39f4b* self,int64_t *apBone)
 
 {
-
   if ((*apBone != 0) && (*apBone != reinterpret_cast<int64_t>(self->spchild->m_pObject))) {
-
-    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self->arNodeToTest + 0x1f8)))((uint64_t)(self->arNodeToTest), (uint64_t)(*(uint32_t *)self->ichild))
+    (*reinterpret_cast<const StoredCallback1*>((*(int64_t *)self->arNodeToTest + 0x1f8)))((uint64_t)(self->arNodeToTest), (uint64_t)(*self->ichild))
 
     ;
 
@@ -1681,11 +1678,9 @@ uint64_t TESObjectREFR_Animation_lambda_12e39f4b_operator_call(lambda_12e39f4b* 
     *(uint8_t *)self->bwarn = 1;
 
     return 0;
-
   }
 
   return 1;
-
 }
 }   // namespace ns_TESObjectREFR_Animation_lambda_12e39f4b_operator_call
 
@@ -2412,7 +2407,7 @@ void BSAnimationGraphManager_ForEachAnimationGraph_lambda_d895dbed(BSAnimationGr
     {
         if (result != 1)
             break;
-        void** data = (owner->arrayFlags & 0x80000000) ? (void**)&owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
+        void** data = (owner->arrayFlags & 0x80000000) ? &owner->spGraphA_ExtendedBuffer_Core_Buffer : (void**)owner->spGraphA_ExtendedBuffer_Core_Buffer;
         void** slot = &data[uigraph];
         result = 1;
         if (*slot && *BShkbAnimationGraph_GetGraphTypeImpl(*slot) == BShkbAnimationGraph_GraphTypeName)
@@ -2687,7 +2682,7 @@ uint8_t LoadBipedObjectsFunctor_operator_call(LoadBipedObjectsFunctor* arg1, uin
     const uint64_t callResult461 = IAnimationGraphManagerHolder_LoadAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1));
     const uint64_t value511 = outputValue1;
     if (value511 != 0) {
-        const uint32_t atomicValue641 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu)));
+        const uint32_t atomicValue641 = reinterpret_cast<std::atomic<uint32_t>*>(value511 + 0x8)->fetch_add((static_cast<uint32_t>(callResult461) | 0xffffffffu));
         if ((atomicValue641 - 1) == 0) {
             const uint64_t value731 = *reinterpret_cast<const uint64_t*>(value511);
             delete reinterpret_cast<BSAnimationGraphManager*>(value511);
@@ -2728,7 +2723,7 @@ uint8_t SaveBipedObjectsFunctor_operator_call(SaveBipedObjectsFunctor* arg1, uin
     const uint64_t callResult491 = IAnimationGraphManagerHolder_SaveAnimationGraphManager_BSTSmartPointer(reinterpret_cast<uint64_t>(value381), reinterpret_cast<uintptr_t>(&outputValue1), 1);
     const uint64_t value541 = outputValue1;
     if (value541 != 0) {
-        const uint32_t atomicValue671 = static_cast<uint32_t>(reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu)));
+        const uint32_t atomicValue671 = reinterpret_cast<std::atomic<uint32_t>*>(value541 + 0x8)->fetch_add((static_cast<uint32_t>(callResult491) | 0xffffffffu));
         if ((atomicValue671 - 1) == 0) {
             const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value541);
             delete reinterpret_cast<BSAnimationGraphManager*>(value541);

@@ -161,7 +161,7 @@ void SpellData::LoadFrom(ScrapStreamer* arStreamer)
 uint64_t TESWeather_CheckApplySpell(uint64_t self, uint64_t aeContext, float afData)
 {
     uint64_t result;
-    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeContext)) >= static_cast<int32_t>(2))) {
+    if (!(static_cast<int32_t>(static_cast<uint32_t>(aeContext)) >= 2)) {
         const float value181 = *reinterpret_cast<const float*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + 0xdb) * 8));
         if (!(!(afData >= value181))) {
             const uint64_t value271 = *reinterpret_cast<const uint64_t*>(self + ((static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext)))) + static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(aeContext))))) * 8) + 0xda8);

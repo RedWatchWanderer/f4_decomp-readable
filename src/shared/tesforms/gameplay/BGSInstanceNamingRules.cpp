@@ -108,8 +108,8 @@ struct vc0 {
 
 void BGSInstanceNamingRules_InitializeData(__int64 self)
 {
-    (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->ClearData();
+    (*(__int64*)((char*)(self)));
+    ((vc0*)(self))->ClearData();
 }
 
 // @f4 0x1402d26d0  shared/tesforms/gameplay/BGSInstanceNamingRules.cpp:56
