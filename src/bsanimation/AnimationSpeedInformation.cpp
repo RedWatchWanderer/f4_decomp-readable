@@ -34,6 +34,8 @@
 #include "shared/RefCountedObject.h"
 #include "shared/NiBinaryStream.h"
 
+template <unsigned N> class BSStaticStringT;
+
 // @f4 0x1416eb4d0  bsanimation/AnimationSpeedInformation.cpp:33
 namespace ns_AnimationSpeedInformationTypes_RequestedSpeed_ctor {
 struct RequestedSpeed {
@@ -549,11 +551,11 @@ void SaveLoadBinaryHelpers_LoadFixedString(void)
 }
 
 // @f4 0x1416ebdf0  bsanimation/AnimationSpeedInformation.cpp:448
-void LoadStringHelper_BSStaticStringT_260();
+void LoadStringHelper_BSStaticStringT_260(NiBinaryStream&, BSStaticStringT<260>&);
 
-void SaveLoadBinaryHelpers_LoadStringA(void)
+void SaveLoadBinaryHelpers_LoadStringA(NiBinaryStream& arStream, BSStaticStringT<260>& arString)
 {
-    LoadStringHelper_BSStaticStringT_260();
+    LoadStringHelper_BSStaticStringT_260(arStream, arString);
     return;
 }
 

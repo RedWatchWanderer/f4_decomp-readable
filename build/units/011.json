@@ -21091,7 +21091,7 @@
 },
 {
 "address":"0x1417d55b0",
-"symbol":"?hkStringMap_char_hkContainerHeapAllocator_isValid@@YAPEAXPEAX0@Z",
+"symbol":"?hkStringMap_char_hkContainerHeapAllocator_isValid@@YAPEAXPEAX0PEAVDummy@@@Z",
 "size":23
 },
 {
@@ -22246,6 +22246,7 @@
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert@ns_hkDataWorldDict_ObjectTracker_replaceClassNameInInternHandle@@YAXPEAX_KPEAUResult0@1@@Z":"0x1417c8ee0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_insert@ns_hkDataWorldNative_findClass@@YAXPEAX0PEAUObject5@1@@Z":"0x1417c8ee0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@@YAXPEAX0@Z":"0x1417c90b0",
+"?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@@YAXPEAX0PEAVDummy@@@Z":"0x1417c90b0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@ns_hkStringMap_InternedStringRefCounted_hkContainerHeapAllocator_isValid@@YAXPEAX0@Z":"0x1417c90b0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@ns_hkStringMap_char_hkContainerHeapAllocator_isValid@@YAXPEAX0@Z":"0x1417c90b0",
 "?hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid@ns_hkStringMap_hkDataClassDict_hkContainerHeapAllocator_hasKey@@YAX_K00@Z":"0x1417c90b0",

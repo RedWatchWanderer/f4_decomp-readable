@@ -5980,13 +5980,13 @@ struct HUDQuestVaultBoySwfName {
     bool OptionalValue_hasValue;       // 8
 };
 
-void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional);  // constructs the value in place
+void BSFixedString_ctor_2(HUDQuestVaultBoySwfName* optional, const BSFixedString&);  // constructs the value in place
 
 // src: reasoned name (one instance of an optional constructor template). Constructs the value and marks it held.
-HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional)
+HUDQuestVaultBoySwfName* HUDQuestVaultBoySwfName_ctor(HUDQuestVaultBoySwfName* optional, const BSFixedString& arValue)
 {
     optional->OptionalValue_hasValue = false;
-    BSFixedString_ctor_2(optional);
+    BSFixedString_ctor_2(optional, arValue);
     optional->OptionalValue_hasValue = true;
     return optional;
 }

@@ -10171,13 +10171,16 @@ namespace ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch {
 extern "C" char CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch[];
 
 // Base constructor, bound by its address in the executable's symbol map.
-extern "C" void CombatPathBuilderOpen_ctor(void* self);
+extern "C" void CombatPathBuilderOpen_ctor(void* self, const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>&,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>&);
 
 // Constructor of the CombatPathBuilderT specialization: run the engine base
 // constructor, then install this specialization's own vftable.
-void* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch(void* self)
+void* CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch(void* self,
+    const BSTSmartPointer<CombatPathingRequest,BSTSmartPointerIntrusiveRefCount>& arspRequest,
+    const BSTSmartPointer<BSPathingSolution,BSTSmartPointerIntrusiveRefCount>& arspSolution)
 {
-    CombatPathBuilderOpen_ctor(self);
+    CombatPathBuilderOpen_ctor(self, arspRequest, arspSolution);
     *(void**)self = &CombatPathBuilderT_vftable_CombatPathingGoalPolicySearch;
     return self;
 }

@@ -1466,13 +1466,13 @@ struct Object
     Actor evaluator; // 0x58
 };
 
-Object* Workshop_IsTurret();
+Object* Workshop_IsTurret(const TESObjectREFR*);
 ActorValue*   BSTSingletonImplicit_ActorValue_QInstance();
 
 // True when the current object's evaluated value is not positive.
-bool Workshop_IsDamagedTurret()
+bool Workshop_IsDamagedTurret(const TESObjectREFR* apItem)
 {
-    Object* pturret = Workshop_IsTurret();
+    Object* pturret = Workshop_IsTurret(apItem);
     if (pturret)
     {
         ActorValue* data = BSTSingletonImplicit_ActorValue_QInstance();

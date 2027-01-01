@@ -30,6 +30,8 @@
 #include "layout/Render_Primitive.h"
 #include "layout/Render_RenderQueueProcessor.h"
 
+namespace Scaleform { namespace Render { class BundleEntry; } }
+
 // @f4 0x142397c10  Scaleform/kernel/SF_RefCount.h:402
 namespace ns_Scaleform_Ptr_Scaleform_Render_ComplexMesh_ctor_Render_PrimitiveBundle {
 struct Object;
@@ -254,9 +256,9 @@ struct Object
 	volatile unsigned int FrameId;
 };
 extern void* Scaleform_Render_Bundle_vftable[];
-void Scaleform_Render_Bundle_UpdateChain(Object* apThis);
+void Scaleform_Render_Bundle_UpdateChain(Object* apThis, Scaleform::Render::BundleEntry*);
 
-Object* Scaleform_Render_Bundle_ctor(Object* apThis)
+Object* Scaleform_Render_Bundle_ctor(Object* apThis, Scaleform::Render::BundleEntry* top)
 {
 	apThis->RefCount = 1;
 	apThis->pVtable = Scaleform_Render_Bundle_vftable;
@@ -265,7 +267,7 @@ Object* Scaleform_Render_Bundle_ctor(Object* apThis)
 	apThis->Entries_Data_Policy = 0;
 	apThis->NeedUpdate = 1;
 	apThis->FrameId = 0;
-	Scaleform_Render_Bundle_UpdateChain(apThis);
+	Scaleform_Render_Bundle_UpdateChain(apThis, top);
 	apThis->NeedUpdate = 1;
 	return apThis;
 }

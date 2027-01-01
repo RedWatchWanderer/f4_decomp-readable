@@ -379,12 +379,12 @@ void TextFormat::fontSet(const Value&, const ASString& value)
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_text_TextFormat_fontSet
 
 // @f4 0x1423b4500  Scaleform/gfx/as3/obj/text/as3_obj_text_textfield.cpp:1208
-void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result);
+void Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(void* context, uint64_t* result, long);
 
-uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result)
+uint64_t* Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_AS3_Obj_Text_All(void* context, uint64_t* result, long charIndex)
 {
     *result = 0;
-    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result);
+    Scaleform_GFx_AS3_Instances_fl_text_TextField_getCharBoundaries_SPtr(context, result, charIndex);
     return result;
 }
 

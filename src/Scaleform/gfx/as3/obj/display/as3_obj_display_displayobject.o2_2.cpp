@@ -21,6 +21,8 @@
 #include "layout/AS3_SPtr_DisplayObject.h"
 #include "layout/ASString.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace Instances { namespace fl_geom { class Point; } } } } }
+
 // @f4 0x142256680  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:646
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_addChild_AS3_Obj_Display_All {
 struct DisplayObject;
@@ -6088,12 +6090,14 @@ struct Point
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_SPtr(void*, Point*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_SPtr(void*, Point*,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_AS3_Obj_Display_All(void* apArg1, Point* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_AS3_Obj_Display_All(void* apArg1, Point* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_SPtr(apArg1, apArg2, point);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_getObjectsUnderPoint_AS3_Obj_Display_All
@@ -6256,12 +6260,13 @@ struct Point
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(void*, Point*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(void*, Point*, Scaleform::GFx::AS3::Instances::fl_geom::Point*);
 
-void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All(void* apArg1, Point* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All(void* apArg1, Point* apArg2,
+    Scaleform::GFx::AS3::Instances::fl_geom::Point* point)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_SPtr(apArg1, apArg2, point);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_globalToLocal_AS3_Obj_Display_All

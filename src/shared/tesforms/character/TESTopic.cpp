@@ -3721,11 +3721,11 @@ void* BSTScatterTableEntry_QValue_TESTopic_uint(UnkObject* self) {
 }   // namespace ns_BSTScatterTableEntry_QValue_TESTopic_uint
 
 // @f4 0x14061e660  bscore/BSRandom.h:66
-void BSRandom_UnsignedInt_uint_2();
+void BSRandom_UnsignedInt_uint_2(unsigned int, unsigned int);
 
-void RandomUnsignedInt(void)
+void RandomUnsignedInt(unsigned int aiMin, unsigned int aiMax)
 {
-    BSRandom_UnsignedInt_uint_2();
+    BSRandom_UnsignedInt_uint_2(aiMin, aiMax);
     return;
 }
 

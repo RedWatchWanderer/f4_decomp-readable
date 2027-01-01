@@ -9704,12 +9704,12 @@ void* BSTDefaultScrapScatterTable_BGSScene_float_ctor(void* apThis)
 
 // @f4 0x140c96b70  bscore/bsthashmap.h:153
 namespace ns_BSTHashMapBase_ctor_BGSScene {
-void BSTScatterTableBase_ctor_BGSScene(void*);
+void BSTScatterTableBase_ctor_BGSScene(void*, unsigned int);
 
-void* BSTHashMapBase_ctor_BGSScene(void* apArg1)
+void* BSTHashMapBase_ctor_BGSScene(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BGSScene(ptr);
+    BSTScatterTableBase_ctor_BGSScene(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMapBase_ctor_BGSScene

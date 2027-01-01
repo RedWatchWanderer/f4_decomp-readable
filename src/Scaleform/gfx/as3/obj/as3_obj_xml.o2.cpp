@@ -14334,12 +14334,12 @@ struct ASString
     void* pObject; // +0x0
 };
 
-void Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(void*, ASString*);
+void Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(void*, ASString*, const Scaleform::GFx::ASString&);
 
-void* Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_AS3_Obj_All(void* apArg1, ASString* apArg2)
+void* Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_AS3_Obj_All(void* apArg1, ASString* apArg2, const Scaleform::GFx::ASString& s)
 {
     apArg2->pObject = 0;
-    Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(apArg1, apArg2);
+    Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_SPtr(apArg1, apArg2, s);
     return apArg2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_RegExp_AS3exec_AS3_Obj_All

@@ -25,6 +25,8 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "types/BSSafeSleep.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x142114650  bsmenu/BSScaleformFileOpener.cpp:139
 extern "C" void* Scaleform_RefCountImplCore_vftable;
 extern "C" void* BSScaleformFileOpener_vftable;
@@ -1463,11 +1465,11 @@ struct Object
     unsigned int UserFlags; // +0x28
 };
 
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
-void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1)
+void* BSResource_Entry_ctor_ScaleformFile(Object* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     apArg1->pNext = 0;
     apArg1->Data = 0;
     apArg1->UserFlags = 0;

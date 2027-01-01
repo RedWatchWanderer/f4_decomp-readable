@@ -5,6 +5,8 @@
 #include <stdint.h>
 #include <new>
 
+class NiAnimationKey;
+
 // @f4 0x141c51a50  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:20
 namespace ns_NiStepRotKey_RegisterLoader {
 extern void (*NiAnimationKey_ms_loaders_17)();
@@ -211,11 +213,11 @@ void* NiStepRotKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 // @f4 0x141c521f0  gamebryo/corelibs/nianimation/NiStepRotKey.inl:35
 namespace ns_NiStepRotKey_Equal {
 // Same code as 0x14019c020 (matched). Original name unknown.
-void NiRotKey_Equal();
+void NiRotKey_Equal(const NiAnimationKey&, const NiAnimationKey&);
 
-void NiStepRotKey_Equal(void)
+void NiStepRotKey_Equal(const NiAnimationKey& key0, const NiAnimationKey& key1)
 {
-    NiRotKey_Equal();
+    NiRotKey_Equal(key0, key1);
     return;
 }
 }   // namespace ns_NiStepRotKey_Equal

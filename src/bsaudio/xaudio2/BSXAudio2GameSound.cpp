@@ -2216,11 +2216,11 @@ InitializedOwner* BSTArray_BSXAudio2DataSrc_StreamPacket_BSScrapArrayAllocator_c
 
 // @f4 0x141aff3e0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor {
-void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void* apThis);
+void BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis)
+void* BSTDefaultScrapScatterTable_unsigned_int_float_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(apThis);
+	BSTScatterTableBase_ctor_float_BSTScatterTableScrapAllocator(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_unsigned_int_float_ctor

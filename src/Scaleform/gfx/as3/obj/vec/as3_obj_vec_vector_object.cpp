@@ -11,6 +11,8 @@
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 #include "layout/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x1422abaa0  Scaleform/gfx/as3/as3_marshalling.h:2636
@@ -9074,11 +9076,11 @@ struct Vector_String
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_ctor(Vector_String* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_ctor(Vector_String* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_vec_Vector_String_vftable;
     return apArg1;
 }

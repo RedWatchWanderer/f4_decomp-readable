@@ -78,11 +78,11 @@ struct LightEffect
 	volatile unsigned __int64 uiValue;
 };
 extern void* LightEffect_vftable[];
-void ActiveEffect_ctor(LightEffect* apThis);
+void ActiveEffect_ctor(LightEffect* apThis, Actor*, MagicItem*, EffectItem*);
 
-LightEffect* LightEffect_ctor(LightEffect* apThis)
+LightEffect* LightEffect_ctor(LightEffect* apThis, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-	ActiveEffect_ctor(apThis);
+	ActiveEffect_ctor(apThis, apCaster, apSpell, apEffect);
 	apThis->pVtable = LightEffect_vftable;
 	apThis->uiValue = 0;
 	return apThis;

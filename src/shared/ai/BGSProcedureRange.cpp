@@ -86,6 +86,8 @@
 #include "layout/BSPointerHandle_Actor.h"
 #include "layout/hknpMaterialId.h"
 
+class RangeFollowerInfo;
+
 template <class L, class R> struct ArrayEqualFunctor;
 
 // @f4 0x140014a00  bsmain/BSModelDB.h:365
@@ -8411,11 +8413,12 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(void*);
+void BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(void*, const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >&, RangeFollowerInfo*&);
 
-void BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo(Object* apArg1)
+void BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo(Object* apArg1, const BSPointerHandle<Actor,BSUntypedPointerHandle<21,5> >& aKey,
+    RangeFollowerInfo*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_RangeFollowerInfo(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_BSPointerHandle_Actor_RangeFollowerInfo
 

@@ -14,6 +14,10 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 
+class Actor;
+class MagicItem;
+class EffectItem;
+
 // @f4 0x140c59fc0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_DarknessEffect_lambda_3917b636_operator_call {
 struct lambda_3917b636 { int aeNewPriority; };   // the members used here
@@ -64,15 +68,15 @@ extern const void* const DarknessEffect_vftable[];
 struct DarknessEffect {
     const void* const* vftable;
 
-    DarknessEffect* DarknessEffect_ctor();
+    DarknessEffect* DarknessEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
 };
 // Base class constructor.
-void ValueModifierEffect_ctor(DarknessEffect* effect);
+void ValueModifierEffect_ctor(DarknessEffect* effect, Actor*, MagicItem*, EffectItem*);
 
 // src: RTTI - DarknessEffect constructor.
-DarknessEffect* DarknessEffect::DarknessEffect_ctor()
+DarknessEffect* DarknessEffect::DarknessEffect_ctor(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(this);
+    ValueModifierEffect_ctor(this, apCaster, apSpell, apEffect);
     vftable = DarknessEffect_vftable;
     return this;
 }

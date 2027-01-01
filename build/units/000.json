@@ -154044,7 +154044,7 @@
 },
 {
 "address":"0x1416ebdf0",
-"symbol":"?SaveLoadBinaryHelpers_LoadStringA@@YAXXZ",
+"symbol":"?SaveLoadBinaryHelpers_LoadStringA@@YAXAEAVNiBinaryStream@@AEAV?$BSStaticStringT@$0BAE@@@@Z",
 "size":5
 },
 {
@@ -154747,7 +154747,7 @@
 "?InternedNullRefCounted@ns_atexit_InternedNullRefCounted@@3PEAXEA":"0x143830478",
 "?LoadStringHelper_BSFixedString@@YAXXZ":"0x1416eced0",
 "?LoadStringHelper_BSFixedString@ns_SaveLoadBinaryHelpers_LoadFixedString@@YAXXZ":"0x1416eced0",
-"?LoadStringHelper_BSStaticStringT_260@@YAXXZ":"0x1416ece20",
+"?LoadStringHelper_BSStaticStringT_260@@YAXAEAVNiBinaryStream@@AEAV?$BSStaticStringT@$0BAE@@@@Z":"0x1416ece20",
 "?LoadStringHelper_BSStaticStringT_260@ns_SaveLoadBinaryHelpers_LoadStringA@@YAXXZ":"0x1416ece20",
 "?LoadedHandleAndBindingA@ns_atexit_LoadedHandleAndBindingA@@3VBSTArrayHeapAllocator@@A":"0x145b02f38",
 "?LoadedHandleAndBindingA@ns_init_LoadedHandleAndBindingA@@3PAEA":"0x145b02f38",
@@ -169660,7 +169660,7 @@
 },
 {
 "address":"0x14162fe70",
-"symbol":"?BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@@YAPEAXPEAX@Z",
+"symbol":"?BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@@YAPEAXPEAXI@Z",
 "size":23
 },
 {
@@ -170924,7 +170924,7 @@
 "?BSTScatterTableBase_ctor_ClipGeneratorSaveData@ns_BSTHashMapBase_ctor_ClipGeneratorSaveData@@YAXPEAX@Z":"0x141630b70",
 "?BSTScatterTableBase_ctor_ClipGeneratorSaveData@ns_BSTScrapHashMap_BSFixedString_BShkbUtils_ClipGeneratorSaveData_ctor@@YAXPEAX@Z":"0x141630b70",
 "?BSTScatterTableBase_ctor_SavedDirectAtModifierData@OwnedMember@ns_BSTHashMapBase_ctor_SavedDirectAtModifierData@@QEAAXXZ":"0x141630c60",
-"?BSTScatterTableBase_ctor_SavedDirectAtModifierData@ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@@YAXPEAX@Z":"0x141630c60",
+"?BSTScatterTableBase_ctor_SavedDirectAtModifierData@ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData@@YAXPEAXI@Z":"0x141630c60",
 "?BSTScatterTableBase_ctor_SavedDirectAtModifierData@ns_BSTScrapHashMap_BSFixedString_BShkbUtils_SavedDirectAtModifierData_ctor@@YAXPEAX@Z":"0x141630c60",
 "?BSTScatterTableBase_ctor_SavedLookAtModifierData@ns_BSTDefaultScrapScatterTable_ctor_SavedLookAtModifierData@@YAXPEAX@Z":"0x141630dc0",
 "?BSTScatterTableBase_ctor_SavedLookAtModifierData@ns_BSTHashMapBase_ctor_SavedLookAtModifierData@@YAXPEAX@Z":"0x141630dc0",

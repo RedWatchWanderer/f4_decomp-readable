@@ -33,6 +33,8 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/ASString.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
 
@@ -9474,13 +9476,13 @@ struct FontType
 	void** EMBEDDED;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_FontType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(FontType* apThis);
+void Scaleform_GFx_AS3_Class_ctor(FontType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_device[];
 extern void* str_embedded[];
 
-FontType* Scaleform_GFx_AS3_Classes_fl_text_FontType_ctor(FontType* apThis)
+FontType* Scaleform_GFx_AS3_Classes_fl_text_FontType_ctor(FontType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_FontType_vftable;
 	apThis->DEVICE = str_device;
 	apThis->EMBEDDED = str_embedded;
@@ -9524,11 +9526,11 @@ struct GridFitType
     const char* SUBPIXEL;
 };
 
-void Scaleform_GFx_AS3_Class_ctor(GridFitType* object);
+void Scaleform_GFx_AS3_Class_ctor(GridFitType* object, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-GridFitType* Scaleform_GFx_AS3_Classes_fl_text_GridFitType_ctor(GridFitType* object)
+GridFitType* Scaleform_GFx_AS3_Classes_fl_text_GridFitType_ctor(GridFitType* object, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(object);
+    Scaleform_GFx_AS3_Class_ctor(object, t);
     object->unknown000 = Scaleform_GFx_AS3_Classes_fl_text_GridFitType_vftable;
     object->NONE = "none";
     object->PIXEL = "pixel";
@@ -9778,13 +9780,13 @@ struct TextColorType
 	void** LIGHT_COLOR;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextColorType* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextColorType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_dark[];
 extern void* str_light[];
 
-TextColorType* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_ctor(TextColorType* apThis)
+TextColorType* Scaleform_GFx_AS3_Classes_fl_text_TextColorType_ctor(TextColorType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_TextColorType_vftable;
 	apThis->DARK_COLOR = str_dark;
 	apThis->LIGHT_COLOR = str_light;
@@ -9825,14 +9827,14 @@ struct TextDisplayMode
 	void** LCD;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextDisplayMode* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextDisplayMode* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_crt[];
 extern void* str_default[];
 extern void* str_lcd[];
 
-TextDisplayMode* Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_ctor(TextDisplayMode* apThis)
+TextDisplayMode* Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_ctor(TextDisplayMode* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_TextDisplayMode_vftable;
 	apThis->CRT = str_crt;
 	apThis->DEFAULT = str_default;
@@ -9991,13 +9993,13 @@ struct TextFieldType
 	void** INPUT;
 };
 extern void* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(TextFieldType* apThis);
+void Scaleform_GFx_AS3_Class_ctor(TextFieldType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits&);
 extern void* str_dynamic[];
 extern void* str_input[];
 
-TextFieldType* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_ctor(TextFieldType* apThis)
+TextFieldType* Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_ctor(TextFieldType* apThis, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-	Scaleform_GFx_AS3_Class_ctor(apThis);
+	Scaleform_GFx_AS3_Class_ctor(apThis, t);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_text_TextFieldType_vftable;
 	apThis->DYNAMIC = str_dynamic;
 	apThis->INPUT = str_input;

@@ -7505,11 +7505,11 @@ void* BSTArray_CombatEquippedItem_BSTArrayHeapAllocator_ctor(void* array)
 
 // @f4 0x141049980  bscore/BSTScatterTable.h:1679
 namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor {
-void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis);
+void BSTScatterTableBase_ctor_BGSObjectInstance(void* apThis, unsigned int);
 
-void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis)
+void* BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BGSObjectInstance(apThis);
+	BSTScatterTableBase_ctor_BGSObjectInstance(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor

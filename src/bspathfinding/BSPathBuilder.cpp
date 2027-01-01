@@ -2294,11 +2294,11 @@ BSTArray_bool_BSScrapArrayAllocator* __fastcall BSTArray_bool_BSScrapArrayAlloca
 
 // @f4 0x1425287b0  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh {
-void BSTScatterTableBase_ctor_BSNavmesh(void* apThis);
+void BSTScatterTableBase_ctor_BSNavmesh(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_BSNavmesh(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_BSNavmesh(apThis);
+	BSTScatterTableBase_ctor_BSNavmesh(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_BSNavmesh

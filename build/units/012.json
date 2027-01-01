@@ -51850,7 +51850,7 @@
 },
 {
 "address":"0x1418ec060",
-"symbol":"?hkMapBase_ctor_hknpPairCollisionFilter@@YAPEAXPEAX@Z",
+"symbol":"?hkMapBase_ctor_hknpPairCollisionFilter@@YAPEAXPEAX0H@Z",
 "size":23
 },
 {
@@ -51976,7 +51976,7 @@
 "?hkMapBase_clear_hknpPairCollisionFilter@ns_hknpPairCollisionFilter_clearAll@@YAXPEAX@Z":"0x1418ec320",
 "?hkMapBase_findKey_hknpPairCollisionFilter@ns_hkMapBase_hasKey_hknpPairCollisionFilter@@YAHPEAX00@Z":"0x1418ec3e0",
 "?hkMapBase_findKey_hknpPairCollisionFilter@ns_hknpPairCollisionFilter_isCollisionEnabled_hknpBodyId@@YAPEAUhknpMapDummy@1@PEBUhknpPairCollisionFilterMap@1@_K@Z":"0x1418ec3e0",
-"?hkMapBase_init_hknpPairCollisionFilter@@YAXPEAX@Z":"0x1418ec770",
+"?hkMapBase_init_hknpPairCollisionFilter@@YAXPEAX0H@Z":"0x1418ec770",
 "?hkMapBase_init_hknpPairCollisionFilter@ns_hkMapBase_ctor_hknpPairCollisionFilter@@YAXPEAX@Z":"0x1418ec770",
 "?hkMapBase_reserve_hknpPairCollisionFilter@ns_hkMap_ctor_hknpPairCollisionFilter@@YAXPEAXPEBDI@Z":"0x1418ecb30",
 "?hkMemoryRouter_s_memoryRouter@@3KA":"0x145b02960",

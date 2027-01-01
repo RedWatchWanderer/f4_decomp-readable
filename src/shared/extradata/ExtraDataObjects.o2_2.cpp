@@ -8049,13 +8049,13 @@ void* BSTDefaultScatterTable_ctor_BGSMaterialType(void* apThis)
 
 // @f4 0x1400d1b20  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_ctor_BGSMaterialType {
-extern "C" void BSTScatterTableBase_ctor_BGSMaterialType(void* p);
+extern "C" void BSTScatterTableBase_ctor_BGSMaterialType(void* p, unsigned int);
 
 struct S { char pad[8]; };
 
-S* BSTHashMap_ctor_BGSMaterialType(S* self)
+S* BSTHashMap_ctor_BGSMaterialType(S* self, unsigned int auiBaseSize)
 {
-    BSTScatterTableBase_ctor_BGSMaterialType((char*)self + 8);
+    BSTScatterTableBase_ctor_BGSMaterialType((char*)self + 8, auiBaseSize);
     return self;
 }
 }   // namespace ns_BSTHashMap_ctor_BGSMaterialType

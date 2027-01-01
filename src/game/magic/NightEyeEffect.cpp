@@ -62,14 +62,14 @@ bool HolderStub::NightEyeEffect_lambda_3763db3e_operator_call(layout::HandleList
 // @f4 0x140c76df0  game/magic/NightEyeEffect.cpp:40
 namespace ns_NightEyeEffect_ctor {
 // Base constructor of the object.
-void ValueModifierEffect_ctor(ConstructedObject* object);
+void ValueModifierEffect_ctor(ConstructedObject* object, Actor*, MagicItem*, EffectItem*);
 
 extern const char NightEyeEffect_vftable;
 
 // Constructor: builds the base part, then installs this class's vtable.
-ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object)
+ConstructedObject* NightEyeEffect_ctor(ConstructedObject* object, Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect)
 {
-    ValueModifierEffect_ctor(object);
+    ValueModifierEffect_ctor(object, apCaster, apSpell, apEffect);
     object->vtable = &NightEyeEffect_vftable;
     return object;
 }

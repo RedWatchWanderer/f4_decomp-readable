@@ -1508,11 +1508,11 @@ uint8_t* InitializeHeapArrayFor18ByteEntries(uint8_t* fields, uint32_t aiReserve
 
 // @f4 0x140d1c6e0  game/misc/BGSImpactManager.cpp:689
 namespace ns_FindImpactEffectFunctor_ctor {
-void BSFixedString_ctor_char(void*);
+void BSFixedString_ctor_char(void*, const char*);
 
-void* FindImpactEffectFunctor_ctor(void* apArg1)
+void* FindImpactEffectFunctor_ctor(void* apArg1, const char* apEffectName)
 {
-    BSFixedString_ctor_char(apArg1);
+    BSFixedString_ctor_char(apArg1, apEffectName);
     *reinterpret_cast<uintptr_t*>(reinterpret_cast<uint8_t*>(apArg1) + 8) = 0;
     return apArg1;
 }

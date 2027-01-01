@@ -1689,12 +1689,12 @@ void* BSTDefaultScatterTable_unsigned_int64_GrassType_ctor(void* apThis)
 
 // @f4 0x140194720  bscore/bsthashmap.h:455
 namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_GrassType(void*);
+void BSTScatterTableBase_ctor_GrassType(void*, unsigned int);
 
-void* BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor(void* apArg1)
+void* BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor(void* apArg1, unsigned int auiBaseSize)
 {
     void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_GrassType(ptr);
+    BSTScatterTableBase_ctor_GrassType(ptr, auiBaseSize);
     return apArg1;
 }
 }   // namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor

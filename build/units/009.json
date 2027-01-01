@@ -85753,7 +85753,7 @@
 },
 {
 "address":"0x141a55fd0",
-"symbol":"?hkbInternal_lua_insert@@YAXXZ",
+"symbol":"?hkbInternal_lua_insert@@YAXPEAUlua_State@hkbInternal@@H@Z",
 "size":5
 },
 {
@@ -85823,7 +85823,7 @@
 },
 {
 "address":"0x141a560b0",
-"symbol":"?hkbInternal_lua_objlen@@YAXXZ",
+"symbol":"?hkbInternal_lua_objlen@@YAXPEAUlua_State@hkbInternal@@H@Z",
 "size":5
 },
 {
@@ -86868,7 +86868,7 @@
 "?hkbInternal_hksi_lua_getmetatable@ns_hkbInternal_lua_getmetatable@@YAXXZ":"0x141a517d0",
 "?hkbInternal_hksi_lua_gettable@@YAXXZ":"0x141a518c0",
 "?hkbInternal_hksi_lua_gettable@ns_hkbInternal_lua_gettable@@YAXXZ":"0x141a518c0",
-"?hkbInternal_hksi_lua_insert@@YAXXZ":"0x141a519b0",
+"?hkbInternal_hksi_lua_insert@@YAXPEAUlua_State@hkbInternal@@H@Z":"0x141a519b0",
 "?hkbInternal_hksi_lua_insert@ns_hkbInternal_lua_insert@@YAXXZ":"0x141a519b0",
 "?hkbInternal_hksi_lua_isboolean@@YAXXZ":"0x141a51a30",
 "?hkbInternal_hksi_lua_isboolean@ns_hkbInternal_lua_isboolean@@YAXXZ":"0x141a51a30",
@@ -86891,7 +86891,7 @@
 "?hkbInternal_hksi_lua_lessthan@ns_hkbInternal_lua_lessthan@@YAXXZ":"0x141a52390",
 "?hkbInternal_hksi_lua_next@@YAXXZ":"0x141a52530",
 "?hkbInternal_hksi_lua_next@ns_hkbInternal_lua_next@@YAXXZ":"0x141a52530",
-"?hkbInternal_hksi_lua_objlen@@YAXXZ":"0x141a52620",
+"?hkbInternal_hksi_lua_objlen@@YAXPEAUlua_State@hkbInternal@@H@Z":"0x141a52620",
 "?hkbInternal_hksi_lua_objlen@ns_hkbInternal_lua_objlen@@YAXXZ":"0x141a52620",
 "?hkbInternal_hksi_lua_pushlstring@@YAXXZ":"0x141a52750",
 "?hkbInternal_hksi_lua_pushlstring@ns_hkbInternal_hksi_lua_getfield@@YAXPEAUObject@1@PEBD_K@Z":"0x141a52750",

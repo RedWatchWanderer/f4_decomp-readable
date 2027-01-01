@@ -11136,11 +11136,11 @@ void* BSTDefaultScrapScatterTable_ctor_ClipGeneratorSaveData(void* apThis)
 
 // @f4 0x14162fe70  bscore/bstscraphashmap.h:63
 namespace ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData {
-void BSTScatterTableBase_ctor_SavedDirectAtModifierData(void* apThis);
+void BSTScatterTableBase_ctor_SavedDirectAtModifierData(void* apThis, unsigned int);
 
-void* BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData(void* apThis)
+void* BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData(void* apThis, unsigned int auiSize)
 {
-	BSTScatterTableBase_ctor_SavedDirectAtModifierData(apThis);
+	BSTScatterTableBase_ctor_SavedDirectAtModifierData(apThis, auiSize);
 	return apThis;
 }
 }   // namespace ns_BSTDefaultScrapScatterTable_ctor_SavedDirectAtModifierData

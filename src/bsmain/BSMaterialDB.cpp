@@ -31,6 +31,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSShaderData.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 
+namespace BSResource { struct ID; }
+
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
@@ -1594,7 +1596,7 @@ void* BSTSmallArray_ctor_BSMaterialDB_2(Object* obj)
 
 // @f4 0x141c9e6b0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_BSShaderData {
-void BSResource_EntryBase_ctor_BSResourceEntryDB(void*);
+void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 
 struct Object
 {
@@ -1604,9 +1606,9 @@ struct Object
     int32_t field3;
 };
 
-void* BSResource_Entry_ctor_BSShaderData(void* apArg1)
+void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arNameID)
 {
-    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1);
+    BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
     obj->field1 = nullptr;
     obj->field2 = nullptr;

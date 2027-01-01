@@ -1579,15 +1579,15 @@ bool TESFileArray::IsInArray() {
 
 // @f4 0x140129820  shared/formcomponents/TESFileContainer.h:111
 namespace ns_TESFileContainer_IsInArray {
-extern uint32_t TESFileArray_IndexInArray(void *object);
+extern uint32_t TESFileArray_IndexInArray(void *object, TESFile*);
 
 // src: reasoned test for a changed cached identifier on an optional object.
-bool HasChangedObjectIdentifier(void *const *capture) {
+bool HasChangedObjectIdentifier(void *const *capture, TESFile* apFile) {
   void *object = *capture;
   if (object) {
     uint32_t previous = *reinterpret_cast<const uint32_t *>(
         static_cast<const uint8_t *>(object) + 8);
-    return TESFileArray_IndexInArray(object) != previous;
+    return TESFileArray_IndexInArray(object, apFile) != previous;
   }
   return false;
 }

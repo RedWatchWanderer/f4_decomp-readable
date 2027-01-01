@@ -14,6 +14,8 @@
 #include "shared/EffectItemData.h"
 #include "types/CombatInventoryItem.h"
 
+struct CombatMagicEffectData;
+
 // @f4 0x14107c750  game/ai/combat/CombatInventoryItem.h:443
 namespace ns_CombatInventoryItemMagicT_CreateCaster_CombatInventoryItemPotion_CombatMagicCasterArmor {
 extern int32_t MemoryManager_Instance_uiinitFence;
@@ -3594,11 +3596,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(void*);
+void BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(void*, const unsigned __int64&, CombatMagicEffectData*&);
 
-void BSTHashMapBase_GetAt_CombatMagicEffectData(Object* apArg1)
+void BSTHashMapBase_GetAt_CombatMagicEffectData(Object* apArg1, const unsigned __int64& aKey, CombatMagicEffectData*& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_CombatMagicEffectData(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_CombatMagicEffectData
 

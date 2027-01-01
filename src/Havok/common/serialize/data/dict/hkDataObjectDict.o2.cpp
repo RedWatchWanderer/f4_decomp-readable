@@ -24,6 +24,8 @@
 #include "types/hkDataRefCounted.h"
 #include "types/ArrayOfTuplesImplementation.h"
 
+class Dummy;
+
 // @f4 0x1417d4c70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1663
 namespace ns_ArrayOfTuplesImplementation_View_getType {
 // src: RTTI (ArrayOfTuplesImplementation::View, virtual function slot 1)
@@ -1259,11 +1261,11 @@ hkBool hkDataClassDict::isSuperClass(const hkDataClassImpl* k) const
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417d55b0  Havok/common/base/container/stringmap/hkstringmap.h:161
-void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*);
+void hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(void*, void*, Dummy*);
 
-void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2)
+void* hkStringMap_char_hkContainerHeapAllocator_isValid(void* apArg1, void* apArg2, Dummy* i)
 {
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(apArg1, apArg2, i);
     return apArg2;
 }
 

@@ -1798,11 +1798,11 @@ struct Object
     Element* unknown000;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_GASRefCountBase(Object* object);
+int64_t Scaleform_HashSetBase_findIndexAlt_GASRefCountBase(Object* object, Scaleform::GFx::AS3::GASRefCountBase* const&);
 
-Element* Scaleform_HashSetBase_GetAlt_GASRefCountBase(Object* object)
+Element* Scaleform_HashSetBase_GetAlt_GASRefCountBase(Object* object, Scaleform::GFx::AS3::GASRefCountBase* const& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_GASRefCountBase(object);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_GASRefCountBase(object, key);
     if (index >= 0)
         return &object->unknown000[index + 1];
     return nullptr;

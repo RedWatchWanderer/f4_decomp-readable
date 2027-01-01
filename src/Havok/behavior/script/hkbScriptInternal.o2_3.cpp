@@ -23,6 +23,8 @@
 #include "layout/hks_StructProto.h"
 #include "layout/hks_StructSlot.h"
 
+namespace hkbInternal { struct lua_State; }
+
 // @f4 0x141a4ed60  Havok/script/vm/virtualmachine/hksstruct.h:256
 namespace ns_hkbInternal_hks_StructProto_findSlot_lua_State {
 namespace hkbInternal {
@@ -11444,11 +11446,11 @@ int64_t hkbInternal_lua_gettop(lua_State* s)
 }   // namespace ns_hkbInternal_lua_gettop
 
 // @f4 0x141a55fd0  Havok/script/vm/virtualmachine/lua_impl.inl:941
-void hkbInternal_hksi_lua_insert();
+void hkbInternal_hksi_lua_insert(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_insert(void)
+void hkbInternal_lua_insert(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_insert();
+    hkbInternal_hksi_lua_insert(s, index);
     return;
 }
 
@@ -11580,11 +11582,11 @@ void hkbInternal_lua_next(void)
 }
 
 // @f4 0x141a560b0  Havok/script/vm/virtualmachine/lua_impl.inl:1407
-void hkbInternal_hksi_lua_objlen();
+void hkbInternal_hksi_lua_objlen(hkbInternal::lua_State*, int);
 
-void hkbInternal_lua_objlen(void)
+void hkbInternal_lua_objlen(hkbInternal::lua_State* s, int index)
 {
-    hkbInternal_hksi_lua_objlen();
+    hkbInternal_hksi_lua_objlen(s, index);
     return;
 }
 

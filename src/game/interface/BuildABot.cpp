@@ -12784,11 +12784,11 @@ struct Object
     unsigned char m8; // +0x8
 };
 
-void BSTScatterTableBase_GetAtImpl_uint_uchar(void*);
+void BSTScatterTableBase_GetAtImpl_uint_uchar(void*, const unsigned int&, unsigned char&);
 
-void BSTHashMapBase_GetAt_uchar(Object* apArg1)
+void BSTHashMapBase_GetAt_uchar(Object* apArg1, const unsigned int& aKey, unsigned char& aValue)
 {
-    BSTScatterTableBase_GetAtImpl_uint_uchar(&apArg1->m8);
+    BSTScatterTableBase_GetAtImpl_uint_uchar(&apArg1->m8, aKey, aValue);
 }
 }   // namespace ns_BSTHashMapBase_GetAt_uchar
 

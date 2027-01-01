@@ -23,6 +23,9 @@
 #include "layout/fl_display_Sprite.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { namespace ClassTraits { class Traits; } } } }
+namespace Scaleform { namespace GFx { namespace AS3 { namespace InstanceTraits { class Traits; } } } }
+
 namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
 
 // @f4 0x14222d770  Scaleform/gfx/as3/obj/display/as3_obj_display_graphicspathcommand.cpp:74
@@ -22530,11 +22533,11 @@ struct LoaderInfo
 };
 
 extern unsigned char Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_vftable[];
-void Scaleform_GFx_AS3_Class_ctor(void*);
+void Scaleform_GFx_AS3_Class_ctor(void*, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
-void* Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_ctor(LoaderInfo* apArg1)
+void* Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_ctor(LoaderInfo* apArg1, Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Class_ctor(apArg1);
+    Scaleform_GFx_AS3_Class_ctor(apArg1, t);
     apArg1->m0 = Scaleform_GFx_AS3_Classes_fl_display_LoaderInfo_vftable;
     return apArg1;
 }
@@ -23167,7 +23170,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_display_Sprite_ctor(Sprite* apArg1)
 // @f4 0x142247db0  Scaleform/gfx/as3/obj/display/as3_obj_display_sprite.cpp:75
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor {
 struct ConstructedObject;
-void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*);
+void Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor(ConstructedObject*, Scaleform::GFx::AS3::InstanceTraits::Traits&);
 
 extern const char Scaleform_GFx_AS3_Instances_fl_display_Sprite_vftable;
 
@@ -23184,9 +23187,9 @@ struct Sprite {
     uint64_t pGraphics;
 };
 
-Sprite* Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor(Sprite* object)
+Sprite* Scaleform_GFx_AS3_Instances_fl_display_Sprite_ctor(Sprite* object, Scaleform::GFx::AS3::InstanceTraits::Traits& t)
 {
-    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object);
+    Scaleform_GFx_AS3_Instances_fl_display_DisplayObject_ctor((ConstructedObject*)object, t);
     uint64_t zero = 0;
     const void** vtableSlot = &object->vtable;
     object->pContextMenu = zero;

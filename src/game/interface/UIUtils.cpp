@@ -57,6 +57,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 
+class UpdateHPGainFunctor;
+
 // @f4 0x1412be2b0  game/interface/UIUtils.cpp:109
 namespace ns_UIUtils_PlayPipboySound {
 // src: modding community (BSSoundHandle)
@@ -2930,20 +2932,20 @@ int BSTArray_ForEach_UpdateHPGainFunctor(ElementList* list, void* functor)
 namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor {
 class TESObjectREFR;
 
-void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr);
+void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr, UpdateHPGainFunctor&);
 
 class TESObjectREFR {
 public:
-    void ActiveEffectList_ForEach_UpdateHPGainFunctor();
+    void ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor);
 
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor()
+void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_UpdateHPGainFunctor(this);
+    BSTArray_ForEach_UpdateHPGainFunctor(this, arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor

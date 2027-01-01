@@ -12538,11 +12538,11 @@ struct Container
     TArrayData array;
 };
 
-int64_t Scaleform_HashSetBase_findIndexAlt_Function(Container* container);
+int64_t Scaleform_HashSetBase_findIndexAlt_Function(Container* container, const unsigned long&);
 
-void* Scaleform_Hash_Get_Function(Container* container)
+void* Scaleform_Hash_Get_Function(Container* container, const unsigned long& key)
 {
-    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(container);
+    int64_t index = Scaleform_HashSetBase_findIndexAlt_Function(container, key);
     if (index >= 0)
     {
         void* pointer = (uint8_t*)container->array.data + ((index + 1) << 5);

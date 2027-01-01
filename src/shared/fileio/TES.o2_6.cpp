@@ -171,13 +171,13 @@ void TES_GetLandMaterialType(void)
 // @f4 0x1400fa420  shared/fileio/TES.cpp:7356
 struct ValueProvider;
 struct ValueProviderOwner;
-extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner);
+extern ValueProvider* TES_GetLandTexture(ValueProviderOwner* owner, const NiPoint3&);
 extern float TESLandTexture_GetHavokFrictionValue(ValueProvider* provider);
 
 // src: reasoned name; reads the available provider or returns the shared default value.
-float QueryPrimaryValueOrDefault(ValueProviderOwner* owner)
+float QueryPrimaryValueOrDefault(ValueProviderOwner* owner, const NiPoint3& aCoord)
 {
-    ValueProvider* ptex = TES_GetLandTexture(owner);
+    ValueProvider* ptex = TES_GetLandTexture(owner, aCoord);
     if (ptex)
         return TESLandTexture_GetHavokFrictionValue(ptex);
     return 0.3f;

@@ -131587,7 +131587,7 @@
 },
 {
 "address":"0x1411a2280",
-"symbol":"?CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch@ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch@@YAPEAXPEAX@Z",
+"symbol":"?CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch@ns_CombatPathBuilderT_ctor_CombatPathingGoalPolicySearch@@YAPEAXPEAXAEBV?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@AEBV?$BSTSmartPointer@VBSPathingSolution@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":33
 },
 {
@@ -159765,7 +159765,7 @@
 },
 {
 "address":"0x1408b2a80",
-"symbol":"?CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@@YAPEAUVtableObject@@PEAU2@@Z",
+"symbol":"?CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@@YAPEAUVtableObject@@PEAU2@PEAVCombatPathBuilder@@AEBV?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z",
 "size":33
 },
 {
@@ -161747,7 +161747,7 @@
 "?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel@ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCovered@@YAXPEAXPEAUPathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCovered@1@PEAPEAUOwner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyCovered@1@@Z":"0x1408b26f0",
 "?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard@ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@@YAPEAUCombatNavmeshSearch@1@PEAXPEAUCombatPathBuilderT@1@PEAPEAUCombatPathingRequest@1@@Z":"0x1408b29c0",
 "?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard@ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@@YAPEAUSearch_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@1@PEAXPEAUPathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@1@PEAPEAUOwner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@1@@Z":"0x1408b29c0",
-"?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel@ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@@YAXPEAUVtableObject@@@Z":"0x1408b2910",
+"?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel@ns_CombatNavmeshSearchTunnel_ctor_CombatPathingGoalPolicyStandard@@YAXPEAUVtableObject@@PEAVCombatPathBuilder@@AEBV?$BSTSmartPointer@VCombatPathingRequest@@UBSTSmartPointerIntrusiveRefCount@@@@@Z":"0x1408b2910",
 "?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel@ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@@YAXPEAXPEAUCombatPathBuilderT@1@PEAPEAUCombatPathingRequest@1@@Z":"0x1408b2910",
 "?CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel@ns_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@@YAXPEAXPEAUPathBuilder_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@1@PEAPEAUOwner_CombatPathBuilderT_CreateNavmeshSearch_CombatPathingGoalPolicyStandard@1@@Z":"0x1408b2910",
 "?CombatNavmeshSearchT_vftable_CombatPathingGoalPolicyCovered@ns_CombatNavmeshSearchT_ctor_CombatPathingSearchPolicyCovered@@3PAEA":"0x142d0edd8",
@@ -180436,7 +180436,7 @@
 },
 {
 "address":"0x141049980",
-"symbol":"?BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@@YAPEAXPEAX@Z",
+"symbol":"?BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@@YAPEAXPEAXI@Z",
 "size":23
 },
 {
@@ -181467,7 +181467,7 @@
 "?BSTScatterTableBase_Rehash_BGSObjectInstance_uint@ns_BSTScatterTableBase_SetAtImpl_BGSObjectInstance_uint_BSTScatterTableKernel@@YAXPEAUPairTable@1@@Z":"0x14104c630",
 "?BSTScatterTableBase_Rehash_BGSObjectInstance_uint@ns_CombatInventoryItemDataMap_SetCount@@YAXPEAUBSTScatterTableBase@1@@Z":"0x14104c630",
 "?BSTScatterTableBase_SetAtImpl_BGSObjectInstance_uint_BSTScatterTableHeapAllocator@ns_BSTHashMapBase_CopyKV_operator_call_BGSObjectInstance@@YAXPEAX0@Z":"0x14104d1e0",
-"?BSTScatterTableBase_ctor_BGSObjectInstance@ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@@YAXPEAX@Z":"0x141049ae0",
+"?BSTScatterTableBase_ctor_BGSObjectInstance@ns_BSTDefaultScatterTable_BGSObjectInstance_unsigned_int_ctor@@YAXPEAXI@Z":"0x141049ae0",
 "?BSTScatterTableBase_ctor_BGSObjectInstance@ns_BSTHashMapBase_ctor_BGSObjectInstance@@YAXPEAXH@Z":"0x141049ae0",
 "?BSTScatterTableBase_ctor_BGSObjectInstance@ns_BSTHashMap_BGSObjectInstance_unsigned_int_BSTDefaultScatterTable_ctor@@YAXPEAUEntryTable@1@I@Z":"0x141049ae0",
 "?BSTScatterTableBase_ctor_BGSObjectInstance@ns_BSTScatterTable_ctor_BGSObjectInstance@@YAXPEAX@Z":"0x141049ae0",
@@ -189733,7 +189733,7 @@
 },
 {
 "address":"0x1410660c0",
-"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@@QEAAPEAU12@XZ",
+"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@@QEAAPEAU12@PEAVTESForm@@M@Z",
 "size":33
 },
 {
@@ -189798,7 +189798,7 @@
 },
 {
 "address":"0x1410666c0",
-"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@@QEAAPEAU12@XZ",
+"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@@QEAAPEAU12@PEAVTESForm@@M@Z",
 "size":33
 },
 {
@@ -189808,7 +189808,7 @@
 },
 {
 "address":"0x1410667c0",
-"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@@QEAAPEAU12@XZ",
+"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@@QEAAPEAU12@PEAVTESForm@@M@Z",
 "size":33
 },
 {
@@ -189968,7 +189968,7 @@
 },
 {
 "address":"0x1410676c0",
-"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@@QEAAPEAU12@XZ",
+"symbol":"?CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@CombatInventoryItem@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@@QEAAPEAU12@PEAVTESForm@@M@Z",
 "size":33
 },
 {
@@ -191578,13 +191578,13 @@
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterRestore_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterScript_TESForm@@YAPEAUCombatInventoryItemMagic@1@PEAU21@PEAUItemForm@1@M@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterStagger_TESForm@@YAXPEAUCombatInventoryItemMagicStagger@1@PEAVTESForm@1@M@Z":"0x14104ffe0",
-"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
+"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterSummon_TESForm@@YAXPEAUCombatInventoryItem@1@PEAVTESForm@@M@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemMagic_CombatMagicCasterWard_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterArmor_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterBoundItem_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterChameleon_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
-"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
-"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
+"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterCloak_TESForm@@YAXPEAUCombatInventoryItem@1@PEAVTESForm@@M@Z":"0x14104ffe0",
+"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterDisarm_TESForm@@YAXPEAUCombatInventoryItem@1@PEAVTESForm@@M@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterInvisibility_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterLight_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterOffensive_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
@@ -191598,7 +191598,7 @@
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemPotion_CombatMagicCasterWard_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterBoundItem_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterChameleon_TESForm@@YAXPEAUChameleonScrollItem@1@PEAUSpellScroll@1@M@Z":"0x14104ffe0",
-"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
+"?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterCloak_TESForm@@YAXPEAUCombatInventoryItem@1@PEAVTESForm@@M@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterDisarm_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterInvisibility_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
 "?CombatInventoryItemMagic_ctor_TESForm@ns_CombatInventoryItemMagicT_ctor_CombatInventoryItemScroll_CombatMagicCasterLight_TESForm@@YAXPEAUCombatInventoryItem@1@@Z":"0x14104ffe0",
@@ -201316,7 +201316,7 @@
 },
 {
 "address":"0x14107f300",
-"symbol":"?BSTHashMapBase_GetAt_CombatMagicEffectData@ns_BSTHashMapBase_GetAt_CombatMagicEffectData@@YAXPEAUObject@1@@Z",
+"symbol":"?BSTHashMapBase_GetAt_CombatMagicEffectData@ns_BSTHashMapBase_GetAt_CombatMagicEffectData@@YAXPEAUObject@1@AEB_KAEAPEAUCombatMagicEffectData@@@Z",
 "size":9
 },
 {
@@ -202370,7 +202370,7 @@
 "?BSCRC32_GenerateCRC_uint64@ns_BSTScatterTableBase_Rehash_CombatMagicEffectData@@YAXPEAIPEAXI@Z":"0x141b10830",
 "?BSCRC32_GenerateCRC_uint64@ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator@@YAXPEAIPEAXI@Z":"0x141b10830",
 "?BSCRC32_GenerateCRC_uint64@ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator@@YAXPEAI_KI@Z":"0x141b10830",
-"?BSTScatterTableBase_GetAtImpl_CombatMagicEffectData@ns_BSTHashMapBase_GetAt_CombatMagicEffectData@@YAXPEAX@Z":"0x14107f370",
+"?BSTScatterTableBase_GetAtImpl_CombatMagicEffectData@ns_BSTHashMapBase_GetAt_CombatMagicEffectData@@YAXPEAXAEB_KAEAPEAUCombatMagicEffectData@@@Z":"0x14107f370",
 "?BSTScatterTableBase_GetAtImpl_CombatMagicEffectData@ns_CombatMagicEffectDataManager_GetEffectData@@YAXPEAUMember@1@PEBQEAX@Z":"0x14107f370",
 "?BSTScatterTableBase_Rehash_CombatMagicEffectData@ns_BSTScatterTableBase_SetAtImpl_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator@@YAXPEAUHashMap@1@@Z":"0x141083740",
 "?BSTScatterTableKernel_GetNewEntry_CombatMagicEffectData@ns_BSTScatterTableKernel_SetAt_uint64_CombatMagicEffectData_BSTScatterTableHeapAllocator@@YAPEAUHashEntry@1@PEAUHashTable@1@PEAU21@@Z":"0x141083130",

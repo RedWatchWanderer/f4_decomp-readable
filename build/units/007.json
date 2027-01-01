@@ -103672,7 +103672,7 @@
 },
 {
 "address":"0x141c11780",
-"symbol":"?BSTHashMapBase_SetAt_NiControllerSequence@ns_BSTHashMapBase_SetAt_NiControllerSequence@@YAXPEAUObject@1@@Z",
+"symbol":"?BSTHashMapBase_SetAt_NiControllerSequence@ns_BSTHashMapBase_SetAt_NiControllerSequence@@YAXPEAUObject@1@AEBVBSFixedString@@AEBQEAVNiControllerSequence@@@Z",
 "size":9
 },
 {
@@ -103900,7 +103900,7 @@
 "?BSTScatterTableBase_Rehash_NiControllerSequence@ns_BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableKernel@@YAXPEAUScatterTable@@@Z":"0x141c11300",
 "?BSTScatterTableBase_RemoveAtImpl_NiControllerSequence@@YAXPEAX0@Z":"0x141c115b0",
 "?BSTScatterTableBase_RemoveAtImpl_NiControllerSequence@ns_BSTHashMapBase_RemoveAt_NiControllerSequence@@YAXPEAX0@Z":"0x141c115b0",
-"?BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator@ns_BSTHashMapBase_SetAt_NiControllerSequence@@YAXPEAX@Z":"0x141c11a00",
+"?BSTScatterTableBase_SetAtImpl_BSFixedString_NiControllerSequence_BSTScatterTableHeapAllocator@ns_BSTHashMapBase_SetAt_NiControllerSequence@@YAXPEAXAEBVBSFixedString@@AEBQEAVNiControllerSequence@@@Z":"0x141c11a00",
 "?BSTScatterTableBase_dtor_BSAttachTechniques@ns_atexit_BSAttachTechniques_AttachTechniqueM@@YAXPEAX@Z":"0x140173ae0",
 "?BSTScatterTableBase_dtor_Setting_BSTScatterTableHeapAllocator@ns_atexit_SettingHandlerMap_anonymous_namespace_QSettingEventHandlers_mHandlers@@YAXPEAX@Z":"0x141c929c0",
 "?BSTScatterTableKernel_ConstructEntry_NiControllerSequence@ns_BSTScatterTableKernel_SetAt_BSFixedString_NiControllerSequence_NoOpPreviousValueFunctor@@YAXPEAUBSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr@1@0AEBVBSFixedString@1@AEBQEAX@Z":"0x141c10e40",
@@ -131222,7 +131222,7 @@
 },
 {
 "address":"0x141c521f0",
-"symbol":"?NiStepRotKey_Equal@ns_NiStepRotKey_Equal@@YAXXZ",
+"symbol":"?NiStepRotKey_Equal@ns_NiStepRotKey_Equal@@YAXAEBVNiAnimationKey@@0@Z",
 "size":5
 },
 {
@@ -131496,7 +131496,7 @@
 "?NiRTTI_ctor@ns_init_NiPSysUpdateCtlr_ms_RTTI@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z":"0x141ba6400",
 "?NiRTTI_ctor@ns_init_NiParticleSystem_ms_RTTI@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z":"0x141ba6400",
 "?NiRTTI_ctor@ns_init_NiPoint3InterpController_ms_RTTI@@YAXPEAUTypeRegistration@1@PEBDPEAUTypeInfo@1@@Z":"0x141ba6400",
-"?NiRotKey_Equal@ns_NiStepRotKey_Equal@@YAXXZ":"0x141c2de10",
+"?NiRotKey_Equal@ns_NiStepRotKey_Equal@@YAXAEBVNiAnimationKey@@0@Z":"0x141c2de10",
 "?NiRotKey_FillDerivedVals@@YAXXZ":"0x141c2de90",
 "?NiRotKey_FillDerivedVals@ns_NiStepRotKey_FillDerivedVals@@YAXXZ":"0x141c2de90",
 "?NiRotKey_SaveBinary@@YAXPEAXPEAUElement20@@@Z":"0x141c2dd80",

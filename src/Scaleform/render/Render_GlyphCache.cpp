@@ -21,6 +21,8 @@
 #include "layout/Render_GlyphCache.h"
 #include "layout/Render_ImagePlane.h"
 
+namespace Scaleform { namespace Render { class GlyphCache; } }
+
 // @f4 0x14242ff30  Scaleform/kernel/sf_hash.h:383
 namespace ns_Scaleform_HashSetBase_GetAlt_VectorGlyphShape {
 struct VectorGlyphKey {
@@ -4287,15 +4289,15 @@ struct Font
 {
     char reserved[0x20];
     short cachedValue;
-    int GetLowerCaseTop();
+    int GetLowerCaseTop(Scaleform::Render::GlyphCache* log);
 };
 
-void Scaleform_Render_Font_calcLowerUpperTop(Font* object);
+void Scaleform_Render_Font_calcLowerUpperTop(Font* object, Scaleform::Render::GlyphCache*);
 
-int Font::GetLowerCaseTop()
+int Font::GetLowerCaseTop(Scaleform::Render::GlyphCache* log)
 {
     if (cachedValue == 0)
-        Scaleform_Render_Font_calcLowerUpperTop(this);
+        Scaleform_Render_Font_calcLowerUpperTop(this, log);
     if (cachedValue <= 0)
         return 0;
     return cachedValue;

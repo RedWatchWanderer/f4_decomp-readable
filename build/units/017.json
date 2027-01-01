@@ -9292,7 +9292,7 @@
 },
 {
 "address":"0x1401d86c0",
-"symbol":"?BSResource_Entry_ctor_LipSynchAnim@ns_BSResource_Entry_ctor_LipSynchAnim@@YAPEAXPEAX@Z",
+"symbol":"?BSResource_Entry_ctor_LipSynchAnim@ns_BSResource_Entry_ctor_LipSynchAnim@@YAPEAXPEAXAEBUID@BSResource@@@Z",
 "size":36
 },
 {
@@ -10003,7 +10003,7 @@
 "?BSResource_DAP_Deallocate@ns_BSResource_REntryCache_Acquire_lambda_a586cead@@YAXPEAX@Z":"0x141b7dbe0",
 "?BSResource_DAP_Deallocate@ns_BSResource_REntryCache_dtor_LipSynchAnim@@YAXPEAX@Z":"0x141b7dbe0",
 "?BSResource_EntryBase_ctor_BSResourceEntryDB@BSResource@ns_BSResource_REntryCache_Acquire_lambda_a586cead@@YAXPEAUEntryBase@12@AEBUID@12@@Z":"0x141b6cfb0",
-"?BSResource_EntryBase_ctor_BSResourceEntryDB@ns_BSResource_Entry_ctor_LipSynchAnim@@YAXPEAX@Z":"0x141b6cfb0",
+"?BSResource_EntryBase_ctor_BSResourceEntryDB@ns_BSResource_Entry_ctor_LipSynchAnim@@YAXPEAXAEBUID@BSResource@@@Z":"0x141b6cfb0",
 "?BSResource_EntryBase_ctor_BSResourceEntryDB@ns_BSResource_REntryCache_Acquire_LipSynchAnim_LipSynchAnimDB@@YAXPEAXAEBULocalID@BSResource@1@@Z":"0x141b6cfb0",
 "?BSResource_EntryBase_ctor_BSResourceEntryDB@ns_BSResource_REntryCache_Create_LipSynchAnim@@YAXPEAUBSResource_Entry@1@PEAX@Z":"0x141b6cfb0",
 "?BSResource_EntryBucketQueue_Process_lambda_3e6bbc5c@ns_BSResource_EntryDBBase_FlushReleaseQueue_LipSynchAnimDB@@YAXPEAX0@Z":"0x1401d7eb0",
@@ -26300,7 +26300,7 @@
 },
 {
 "address":"0x140226ad0",
-"symbol":"?ForEachLoadedCell@TES@ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb@@QEAAHAEAUForEachReferenceFunc@2@@Z",
+"symbol":"?ForEachLoadedCell@TES@ns_TES_ForEachLoadedCell_ForEachReferenceFunc_lambda_e6d372fb@@QEAAHAEAUForEachReferenceFunc@2@PEAVTESObjectCELL@@@Z",
 "size":134
 },
 {
@@ -43778,7 +43778,7 @@
 },
 {
 "address":"0x1401fb0a0",
-"symbol":"?Workshop_IsDamagedTurret@ns_Workshop_IsDamagedTurret@@YA_NXZ",
+"symbol":"?Workshop_IsDamagedTurret@ns_Workshop_IsDamagedTurret@@YA_NPEBVTESObjectREFR@@@Z",
 "size":67
 },
 {
@@ -44135,7 +44135,7 @@
 "?Workshop_IsMannequin@ns_Workshop_IsTurret_2@@YA_NPEAURef@1@@Z":"0x1401eecf0",
 "?Workshop_IsReferenceWithinBuildableArea@ns_Workshop_lambda_3f2169cc_operator_call@@YA_NPEAUReference@1@PEAX@Z":"0x1401f4960",
 "?Workshop_IsReferenceWithinBuildableArea@ns_Workshop_lambda_3f2169cc_operator_call@@YA_NPEAUTESObjectREFR@1@PEAX@Z":"0x1401f4960",
-"?Workshop_IsTurret@ns_Workshop_IsDamagedTurret@@YAPEAUObject@1@XZ":"0x1401eec50",
+"?Workshop_IsTurret@ns_Workshop_IsDamagedTurret@@YAPEAUObject@1@PEBVTESObjectREFR@@@Z":"0x1401eec50",
 "?Workshop_ItemCanBeMoved@ns_Workshop_CheckStackItem@@YA_NPEAUObject@1@@Z":"0x14020e4d0",
 "?Workshop_ItemCanBeMoved@ns_Workshop_CheckStackItem@@YA_NPEAUTESObjectREFR@1@@Z":"0x14020e4d0",
 "?Workshop_ItemHasScrapComponents@ns_Workshop_PrepareToMoveStackedItem@@YA_NPEAUEntity@1@@Z":"0x14020e260",
@@ -123246,7 +123246,7 @@
 },
 {
 "address":"0x140291870",
-"symbol":"?TESRegionGrassObjectList_RemoveTOL_uint@ns_TESRegionGrassObjectList_RemoveTOL_uint@@YAXPEAX@Z",
+"symbol":"?TESRegionGrassObjectList_RemoveTOL_uint@ns_TESRegionGrassObjectList_RemoveTOL_uint@@YAXPEAXIH@Z",
 "size":30
 },
 {
@@ -218508,7 +218508,7 @@
 },
 {
 "address":"0x14061e660",
-"symbol":"?RandomUnsignedInt@@YAXXZ",
+"symbol":"?RandomUnsignedInt@@YAXII@Z",
 "size":5
 },
 {
@@ -218851,7 +218851,7 @@
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_TESTopicInfo@@3PAEA":"0x1438cd038",
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic@@3EA":"0x1438cd028",
 "?BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopicInfo@@3EA":"0x1438cd028",
-"?BSRandom_UnsignedInt_uint_2@@YAXXZ":"0x141b12d20",
+"?BSRandom_UnsignedInt_uint_2@@YAXII@Z":"0x141b12d20",
 "?BSRandom_UnsignedInt_uint_2@ns_RandomUnsignedInt_TESTopic@@YAXXZ":"0x141b12d20",
 "?BSReadWriteLock_ctor@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopic@@YAPEAXPEAX@Z":"0x141b10910",
 "?BSReadWriteLock_ctor@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_TESTopicInfo@@YAPEAXPEAX@Z":"0x141b10910",

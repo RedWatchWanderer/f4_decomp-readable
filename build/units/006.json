@@ -49896,7 +49896,7 @@
 },
 {
 "address":"0x1412c3640",
-"symbol":"?ActiveEffectList_ForEach_UpdateHPGainFunctor@TESObjectREFR@ns_ActiveEffectList_ForEach_UpdateHPGainFunctor@@QEAAXXZ",
+"symbol":"?ActiveEffectList_ForEach_UpdateHPGainFunctor@TESObjectREFR@ns_ActiveEffectList_ForEach_UpdateHPGainFunctor@@QEAAXAEAVUpdateHPGainFunctor@@@Z",
 "size":26
 },
 {
@@ -50593,7 +50593,7 @@
 "?BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e897b703@ns_BGSInventoryList_ForEach_lambda_e897b703@@YAXPEAX0@Z":"0x1412c3510",
 "?BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_e897b703@ns_TESObjectREFR_ForEachInventoryItem_lambda_e897b703@@YAXPEAUComponentArray@1@PEAUComponentVisitor@1@@Z":"0x1412c3510",
 "?BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize@ns_GameScript_SingleObjectRefrHandleArgument_operator_call@@YA_NPEAUBSScrapArray@1@I@Z":"0x140551440",
-"?BSTArray_ForEach_UpdateHPGainFunctor@ns_ActiveEffectList_ForEach_UpdateHPGainFunctor@@YAXPEAVTESObjectREFR@1@@Z":"0x1412c35d0",
+"?BSTArray_ForEach_UpdateHPGainFunctor@ns_ActiveEffectList_ForEach_UpdateHPGainFunctor@@YAXPEAVTESObjectREFR@1@AEAVUpdateHPGainFunctor@@@Z":"0x1412c35d0",
 "?BSTArray_ForEach_UpdateHPGainFunctor@ns_MagicTarget_ForEachActiveEffect_UpdateHPGainFunctor@@YAXPEAD0@Z":"0x1412c35d0",
 "?BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_dtor@ns_RobotSelectionCallback_dtor@@YAXPEAX@Z":"0x1412c4160",
 "?BSTArray_NiPointer_Actor_BSTArrayHeapAllocator_dtor@ns_RobotSelectionCallback_scalar_deleting_dtor@@YAXPEAX@Z":"0x1412c4160",
@@ -62012,7 +62012,7 @@
 },
 {
 "address":"0x140c5a060",
-"symbol":"?DarknessEffect_ctor@DarknessEffect@ns_DarknessEffect_ctor@@QEAAPEAU12@XZ",
+"symbol":"?DarknessEffect_ctor@DarknessEffect@ns_DarknessEffect_ctor@@QEAAPEAU12@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "size":33
 },
 {
@@ -62575,7 +62575,7 @@
 "?ValueModifierEffect_Finish@@YAXPEAUMenu@@@Z":"0x140c8b0d0",
 "?ValueModifierEffect_Finish@ns_DarknessEffect_Finish@@YAXPEAUMenu@1@@Z":"0x140c8b0d0",
 "?ValueModifierEffect_ctor@ns_DarknessEffect_ctor@@YAXPEAUDarknessEffect@1@@Z":"0x140c8a820",
-"?ValueModifierEffect_ctor@ns_DarknessEffect_ctor@@YAXPEAUEffect@1@@Z":"0x140c8a820",
+"?ValueModifierEffect_ctor@ns_DarknessEffect_ctor@@YAXPEAUDarknessEffect@1@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z":"0x140c8a820",
 "?ValueModifierEffect_ctor_ActorValueInfo@ns_DamageEffect_ctor@@YAXPEAD0000@Z":"0x140c8a890",
 "?atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DamageEffect@@YAXXZ":"0x142bd4c90",
 "?atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect@ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DarknessEffect@@YAXXZ":"0x142bd4d20",
@@ -72469,7 +72469,7 @@
 },
 {
 "address":"0x140c618d0",
-"symbol":"?LightEffect_ctor@ns_LightEffect_ctor@@YAPEAULightEffect@1@PEAU21@@Z",
+"symbol":"?LightEffect_ctor@ns_LightEffect_ctor@@YAPEAULightEffect@1@PEAU21@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "size":44
 },
 {
@@ -72735,7 +72735,7 @@
 "?ActiveEffect_Revert@ns_LightEffect_Revert@@YAXPEAX@Z":"0x140c4fa80",
 "?ActiveEffect_ctor@ns_LightEffect_Instantiate@@YAXPEAX000@Z":"0x140c4e360",
 "?ActiveEffect_ctor@ns_LightEffect_ctor@@YAXPEAULightEffect@1@@Z":"0x140c4e360",
-"?ActiveEffect_ctor@ns_LightEffect_ctor@@YAXPEAUObject@1@@Z":"0x140c4e360",
+"?ActiveEffect_ctor@ns_LightEffect_ctor@@YAXPEAULightEffect@1@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z":"0x140c4e360",
 "?ActiveEffect_ctor@ns_LockEffect_ctor@@YAXPEAUCombatInventoryItem@1@@Z":"0x140c4e360",
 "?ActiveEffect_dtor@ns_JetpackEffect_scalar_deleting_dtor@@YAXPEAUObject@1@@Z":"0x140c4e550",
 "?ActiveEffect_dtor@ns_LightEffect_dtor@@YAXPEAULightEffect@1@@Z":"0x140c4e550",
@@ -80845,7 +80845,7 @@
 },
 {
 "address":"0x140c76df0",
-"symbol":"?NightEyeEffect_ctor@ns_NightEyeEffect_ctor@@YAPEAUConstructedObject@@PEAU2@@Z",
+"symbol":"?NightEyeEffect_ctor@ns_NightEyeEffect_ctor@@YAPEAUConstructedObject@@PEAU2@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z",
 "size":33
 },
 {
@@ -81255,7 +81255,7 @@
 "?ValueModifierEffect_Start@Object@ns_NightEyeEffect_Start@@QEAAXXZ":"0x140c8ade0",
 "?ValueModifierEffect_Update@@YAXXZ":"0x140c8aee0",
 "?ValueModifierEffect_Update@ns_NightEyeEffect_Update@@YAXXZ":"0x140c8aee0",
-"?ValueModifierEffect_ctor@ns_NightEyeEffect_ctor@@YAXPEAUConstructedObject@@@Z":"0x140c8a820",
+"?ValueModifierEffect_ctor@ns_NightEyeEffect_ctor@@YAXPEAUConstructedObject@@PEAVActor@@PEAVMagicItem@@PEAVEffectItem@@@Z":"0x140c8a820",
 "?atexit_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect@ns_init_BSAttachTechniques_AttachTechniqueM_ModelReferenceEffect@@YAXXZ":"0x142bd5870",
 "?atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffect@ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffect@@YAXXZ":"0x142bd5d90",
 "?atexit_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers@ns_init_BSAttachTechniques_AttachTechniqueM_ReferenceEffectControllers@@YAXXZ":"0x142bd5e70",
@@ -107117,7 +107117,7 @@
 },
 {
 "address":"0x140d1c6e0",
-"symbol":"?FindImpactEffectFunctor_ctor@ns_FindImpactEffectFunctor_ctor@@YAPEAXPEAX@Z",
+"symbol":"?FindImpactEffectFunctor_ctor@ns_FindImpactEffectFunctor_ctor@@YAPEAXPEAXPEBD@Z",
 "size":31
 },
 {
@@ -107501,7 +107501,7 @@
 "?BSFixedString_QString@ns_GetFootstepLocationDetails@@YAPEBDPEAUFixedStringState@1@@Z":"0x141b41fe0",
 "?BSFixedString_QString@ns_TESDataHandler_ForEachFormOfType_FindImpactEffectFunctor@@YAPEBDPEBVBSFixedString@@@Z":"0x141b41fe0",
 "?BSFixedString_ctor_char@@YAXPEAVBSFixedString@@PEBD@Z":"0x141b41d40",
-"?BSFixedString_ctor_char@ns_FindImpactEffectFunctor_ctor@@YAXPEAX@Z":"0x141b41d40",
+"?BSFixedString_ctor_char@ns_FindImpactEffectFunctor_ctor@@YAXPEAXPEBD@Z":"0x141b41d40",
 "?BSFixedString_ctor_char@ns_init_DaySubTag@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z":"0x141b41d40",
 "?BSFixedString_ctor_char@ns_init_DefaultWaterName@@YAXPEAVBSFixedString@1@PEBD@Z":"0x141b41d40",
 "?BSFixedString_ctor_char@ns_init_Hour12SubTag@@YAPEAVBSFixedString@1@PEAV21@PEBD@Z":"0x141b41d40",

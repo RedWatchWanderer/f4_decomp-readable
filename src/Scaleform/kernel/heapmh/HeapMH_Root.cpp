@@ -34,11 +34,11 @@ Pointer* Scaleform_RadixTree_ctor_HeapMH(Pointer* ptr)
 }
 
 // @f4 0x14211e390  Scaleform/kernel/SF_Atomic.h:1101
-void Scaleform_Lock_ctor(void* apThis);
+void Scaleform_Lock_ctor(void* apThis, unsigned int);
 
-void* Scaleform_LockSafe_ctor(void* apThis)
+void* Scaleform_LockSafe_ctor(void* apThis, unsigned int spinCount)
 {
-	Scaleform_Lock_ctor(apThis);
+	Scaleform_Lock_ctor(apThis, spinCount);
 	return apThis;
 }
 

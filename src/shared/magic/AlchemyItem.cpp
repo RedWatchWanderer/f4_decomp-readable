@@ -2213,14 +2213,14 @@ struct Data
 {
     uint8_t pad0[0x20];
     unsigned char m20; // +0x20
-    void LoadAddictionName();
+    void LoadAddictionName(TESFile& arFile);
 };
 
-void BGSLocalizedString_LoadChunk(void*);
+void BGSLocalizedString_LoadChunk(void*, TESFile&);
 
-void Data::LoadAddictionName()
+void Data::LoadAddictionName(TESFile& arFile)
 {
-    BGSLocalizedString_LoadChunk(&m20);
+    BGSLocalizedString_LoadChunk(&m20, arFile);
 }
 }   // namespace ns_AlchemyItem_Data_LoadAddictionName
 

@@ -9963,7 +9963,7 @@ OptionalCopiedF8* BSTOptional_BGSLocalizedString_ctor(OptionalCopiedF8* optional
 // @f4 0x140ac1db0  bscore/BSTOptional.h:155
 namespace ns_BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel {
 extern "C" {
-    void ShowRolloverParameters_ctor_HUDRollover(void* param);
+    void ShowRolloverParameters_ctor_HUDRollover(void* param, const ShowRolloverParameters&);
 }
 
 struct TargetObject {
@@ -9984,9 +9984,9 @@ struct TargetObject {
     uint8_t unk_field_14;
 };
 
-TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self) {
+TargetObject* BSTOptional_ShowRolloverParameters_ctor_HUDRolloverModel(TargetObject* self, const ShowRolloverParameters& arValue) {
     ((uint8_t*)self)[0x28] = 0;
-    ShowRolloverParameters_ctor_HUDRollover(self);
+    ShowRolloverParameters_ctor_HUDRollover(self, arValue);
     ((uint8_t*)self)[0x28] = 1;
     return self;
 }
