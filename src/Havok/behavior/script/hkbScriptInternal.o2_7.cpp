@@ -1015,13 +1015,9 @@ struct ByteBuffer {
 
 void hkbInternal_hks_HksCharacterBuffer_replaceChar(ByteBuffer* buffer, uint8_t from, uint8_t to)
 {
-    uint64_t i = 0;
-    if (buffer->m_dataLen > 0) {
-        do {
-            if (buffer->m_buffer[i] == from)
-                buffer->m_buffer[i] = to;
-            ++i;
-        } while (i < buffer->m_dataLen);
+    for (uint64_t i = 0; i < buffer->m_dataLen; ++i) {
+        if (buffer->m_buffer[i] == from)
+            buffer->m_buffer[i] = to;
     }
 }
 
@@ -1341,15 +1337,13 @@ fail:
 uint32_t hkbInternal_hks_TrivialHash_hashString(const uint8_t* data, uint64_t length)
 {
     uint32_t eax = 0x3be7d3e7;
-    uint64_t index = 0;
-    while (index < length)
+    for (uint64_t index = 0; index < length; ++index)
     {
         int32_t ch = (int8_t)data[index];
         uint32_t shiftedLeft = eax << 5;
         uint32_t shiftedRight = eax >> 2;
         uint32_t sum = (uint32_t)ch + shiftedLeft + shiftedRight;
         eax = eax ^ sum;
-        index++;
     }
 
     uint32_t ecx = eax;

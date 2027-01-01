@@ -964,15 +964,10 @@ extern void hkbBehaviorClient_rebuildScripts(uint64_t, uint64_t);
 void hkbBehaviorClient_rebuildScriptsAll(int64_t self)
 {
   int64_t characterStateByIndex;
-  int index;
 
-  index = 0;
-  if (0 < ((fields::hkbBehaviorClient *)self)->m_characters_m_size) {
-    do {
-      characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
-      hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
-      index = index + 1;
-    } while (index < ((fields::hkbBehaviorClient *)self)->m_characters_m_size);
+  for (int index = 0; index < ((fields::hkbBehaviorClient *)self)->m_characters_m_size; index = index + 1) {
+    characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
+    hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
   }
   return;
 }

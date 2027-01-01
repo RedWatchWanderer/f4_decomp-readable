@@ -1849,13 +1849,11 @@ public:
 Render::BlendMode DisplayObjectBase::GetActiveBlendMode() const
 {
     Render::BlendMode mode = Render::Blend_None;
-    const DisplayObjectBase* pobj = this;
-    while (pobj)
+    for (const DisplayObjectBase* pobj = this; pobj; pobj = pobj->pParent)
     {
         mode = pobj->GetBlendMode();
         if (mode > Render::Blend_Layer)
             return mode;
-        pobj = pobj->pParent;
     }
     return mode;
 }
@@ -2278,8 +2276,7 @@ extern "C" Log* Scaleform_GFx_MovieImpl_GetCachedLog(const MovieImpl* movie);
 // src: PC_PDB_2019 0x1421e5dc0
 Log* DisplayObjectBase::GetLog() const
 {
-    const DisplayObjectBase* obj = this;
-    while (obj)
+    for (const DisplayObjectBase* obj = this; obj; obj = obj->pParentChar)
     {
         uint16_t flags = obj->Flags;
         uint8_t flag = static_cast<uint8_t>(flags >> 7);
@@ -2289,7 +2286,6 @@ Log* DisplayObjectBase::GetLog() const
             MovieImpl* movie = root->pMovieImpl;
             return Scaleform_GFx_MovieImpl_GetCachedLog(movie);
         }
-        obj = obj->pParentChar;
     }
     return Scaleform_GFx_MovieImpl_GetCachedLog(0);
 }

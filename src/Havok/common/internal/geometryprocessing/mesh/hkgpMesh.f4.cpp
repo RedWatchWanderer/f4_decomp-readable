@@ -3811,10 +3811,8 @@ hkBool hkgpMesh::checkEdgeCollapseConvex(Edge edge) const {
       cursor = cursor.prev().link();
     } while (cursor.m_triangle && cursor != start);
     if (!cursor.m_triangle) {
-      cursor = start.link().next();
-      while (cursor.m_triangle) {
+      for (cursor = start.link().next(); cursor.m_triangle; cursor = cursor.link().next()) {
         fan(cursor);
-        cursor = cursor.link().next();
       }
     }
   return checkEdgeCollapseConvex(fan, edge);

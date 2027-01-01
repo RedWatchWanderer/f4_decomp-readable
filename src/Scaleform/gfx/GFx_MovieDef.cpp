@@ -6011,15 +6011,13 @@ void Scaleform_ArrayDataBase_dtor_Ptr_MovieDefImpl_264(Scaleform_ArrayDataBase* 
     unsigned __int64 value = apArg1->Size;
     void* value3 = (uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data);
 }
@@ -6105,15 +6103,13 @@ void Scaleform_ArrayLH_dtor_MovieDefImpl(Scaleform_ArrayLH_Scaleform_Ptr_Scalefo
     unsigned __int64 value = apArg1->Data_Size;
     void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data_Data);
 }
@@ -7189,30 +7185,26 @@ void Scaleform_GFx_MovieDefImpl_BindTaskData_dtor(BindTaskData* apArg1)
     unsigned __int64 value7 = apArg1->ResourceImports_Data_Size;
     void* value8 = (uint8_t*)apArg1->ResourceImports_Data_Data + (apArg1->ResourceImports_Data_Size - 1) * 8;
     Object3* cur = (Object3*)value8;
-    unsigned __int64 cur2 = value7;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value7; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur->m0);
         }
         cur = (Object3*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->ResourceImports_Data_Data);
     Scaleform_Lock_dtor(&apArg1->m98);
     void* value14 = (uint8_t*)apArg1->ImportSourceMovies_Data_Data + (apArg1->ImportSourceMovies_Data_Size - 1) * 8;
     unsigned __int64 value15 = apArg1->ImportSourceMovies_Data_Size;
     Object5* cur3 = (Object5*)value14;
-    unsigned __int64 cur4 = value15;
-    while ((cur4) != 0)
+    for (unsigned __int64 cur4 = value15; (cur4) != 0; cur4 = cur4 - 1)
     {
         if (cur3->m0 != 0)
         {
             Scaleform_GFx_Resource_Release(cur3->m0);
         }
         cur3 = (Object5*)((uint8_t*)cur3 - 0x8);
-        cur4 = cur4 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->ImportSourceMovies_Data_Data);
     Scaleform_GFx_ResourceBinding_dtor(&apArg1->m30);

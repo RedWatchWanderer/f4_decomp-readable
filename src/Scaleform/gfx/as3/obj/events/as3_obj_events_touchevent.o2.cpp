@@ -2563,24 +2563,20 @@ void Scaleform_ArrayStaticBuff_Clear(Scaleform_ArrayStaticBuff* container)
     Scaleform_GFx_AS3_RefCountBaseGC_328** inlineBuffer = (Scaleform_GFx_AS3_RefCountBaseGC_328**)&container->inlineBuffer;
 
     if (items != inlineBuffer) {
-        uint64_t remaining = container->Size;
-        if (remaining != 0) {
-            do {
-                Scaleform_GFx_AS3_RefCountBaseGC_328* object = *items;
-                if (object != 0) {
-                    if ((uintptr_t)object & 1) {
-                        *items = (Scaleform_GFx_AS3_RefCountBaseGC_328*)((uintptr_t)object - 1);
-                    } else {
-                        uint32_t refAndFlags = object->RefCount;
-                        if ((refAndFlags & 0x3fffff) != 0) {
-                            object->RefCount = refAndFlags - 1;
-                            Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
-                        }
+        for (uint64_t remaining = container->Size; remaining != 0; --remaining) {
+            Scaleform_GFx_AS3_RefCountBaseGC_328* object = *items;
+            if (object != 0) {
+                if ((uintptr_t)object & 1) {
+                    *items = (Scaleform_GFx_AS3_RefCountBaseGC_328*)((uintptr_t)object - 1);
+                } else {
+                    uint32_t refAndFlags = object->RefCount;
+                    if ((refAndFlags & 0x3fffff) != 0) {
+                        object->RefCount = refAndFlags - 1;
+                        Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(object);
                     }
                 }
-                ++items;
-                --remaining;
-            } while (remaining != 0);
+            }
+            ++items;
         }
         MemoryHeap* allocator = Scaleform_Memory_pGlobalHeap;
         allocator->Free(container->Data);
@@ -10208,19 +10204,15 @@ void Scaleform_ArrayData_Resize_fl_events(Scaleform_ArrayData* array, uint64_t n
     if (newSize > oldSize)
     {
         Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_Listener* element = &array->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        if (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
-            do
+            if (element)
             {
-                if (element)
-                {
-                    element->Priority = 0;
-                    element->mFunction_Flags = 0;
-                    element->mFunction_Bonus = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+                element->Priority = 0;
+                element->mFunction_Flags = 0;
+                element->mFunction_Bonus = 0;
+            }
+            ++element;
         }
     }
 }

@@ -146,13 +146,11 @@ void* EventDispatcher::CreateProgressEventObject(void** result, void* type)
     };
     Scaleform_GFx_AS3_ASVM_constructInstance(vm, result, vm->ProgressEventTraits, 3, params);
     Value* p = params + 3;
-    int i = 2;
-    do
+    for (int i = 2; i >= 0; --i)
     {
         --p;
         p->Release();
-        --i;
-    } while (i >= 0);
+    }
     return result;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_events_EventDispatcher_CreateProgressEventObject

@@ -2649,18 +2649,14 @@ void hkMeshVertexBufferUtil_convertUint8ToUint16(StringRow* source, StringRow* d
     uint64_t row = (uint32_t)rowCount;
     do
     {
-        int64_t i = 0;
-        while (i < n)
+        for (int64_t i = 0; i < n; ++i)
         {
             destData[i] = sourceData[i];
-            ++i;
         }
 
-        int64_t j = n;
-        while (j < m)
+        for (int64_t j = n; j < m; ++j)
         {
             destData[j] = sourceData[n - 1];
-            ++j;
         }
 
         destData = (uint16_t*)((uint8_t*)destData + destStride);

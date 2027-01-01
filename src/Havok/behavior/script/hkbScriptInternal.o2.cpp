@@ -24186,17 +24186,11 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hkbInternal_hks_Visitor_visit_children_ApiStack(int64_t *self,layout::hks_ApiStack* obj)
 {
-  int64_t value1;
-
-  value1 = reinterpret_cast<int64_t>(obj->bottom);
-  if (value1 != reinterpret_cast<int64_t>(obj->top)) {
-    do {
-      ((Callback2V)(*(uint64_t *)(*self + 0x1f0)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0x328)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0xb8)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0x460)))((uint64_t)(self), (uint64_t)(value1));
-      value1 = value1 + 0x10;
-    } while (value1 != reinterpret_cast<int64_t>(obj->top));
+  for (int64_t value1 = reinterpret_cast<int64_t>(obj->bottom); value1 != reinterpret_cast<int64_t>(obj->top); value1 = value1 + 0x10) {
+    ((Callback2V)(*(uint64_t *)(*self + 0x1f0)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0x328)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0xb8)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0x460)))((uint64_t)(self), (uint64_t)(value1));
   }
   return;
 }
@@ -24769,17 +24763,11 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hkbInternal_hks_Visitor_visit_children_CallStack(int64_t *self,layout::hks_CallStack* obj)
 {
-  uint64_t value1;
-
-  value1 = reinterpret_cast<uint64_t>(obj->m_records);
-  if (value1 < reinterpret_cast<uint64_t>(obj->m_current)) {
-    do {
-      ((Callback2V)(*(uint64_t *)(*self + 0x1b8)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0x2f0)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0x80)))((uint64_t)(self), (uint64_t)(value1));
-      ((Callback2V)(*(uint64_t *)(*self + 0x428)))((uint64_t)(self), (uint64_t)(value1));
-      value1 = value1 + 0x18;
-    } while (value1 < reinterpret_cast<uint64_t>(obj->m_current));
+  for (uint64_t value1 = reinterpret_cast<uint64_t>(obj->m_records); value1 < reinterpret_cast<uint64_t>(obj->m_current); value1 = value1 + 0x18) {
+    ((Callback2V)(*(uint64_t *)(*self + 0x1b8)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0x2f0)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0x80)))((uint64_t)(self), (uint64_t)(value1));
+    ((Callback2V)(*(uint64_t *)(*self + 0x428)))((uint64_t)(self), (uint64_t)(value1));
   }
   return;
 }
@@ -24812,19 +24800,14 @@ typedef void (*Callback2V)(uint64_t, uint64_t);
 
 void hkbInternal_hks_Visitor_visit_children_ResumeStack(int64_t *self,int64_t *obj)
 {
-  int index;
   int64_t value2;
 
-  index = 0;
-  if (0 < (int)obj[1]) {
-    do {
-      value2 = (int64_t)index * 0x20 + *obj;
-      ((Callback2V)(*(uint64_t *)(*self + 0x1a8)))((uint64_t)(self), (uint64_t)(value2));
-      ((Callback2V)(*(uint64_t *)(*self + 0x2e0)))((uint64_t)(self), (uint64_t)(value2));
-      ((Callback2V)(*(uint64_t *)(*self + 0x70)))((uint64_t)(self), (uint64_t)(value2));
-      ((Callback2V)(*(uint64_t *)(*self + 0x418)))((uint64_t)(self), (uint64_t)(value2));
-      index = index + 1;
-    } while (index < (int)obj[1]);
+  for (int index = 0; index < (int)obj[1]; index = index + 1) {
+    value2 = (int64_t)index * 0x20 + *obj;
+    ((Callback2V)(*(uint64_t *)(*self + 0x1a8)))((uint64_t)(self), (uint64_t)(value2));
+    ((Callback2V)(*(uint64_t *)(*self + 0x2e0)))((uint64_t)(self), (uint64_t)(value2));
+    ((Callback2V)(*(uint64_t *)(*self + 0x70)))((uint64_t)(self), (uint64_t)(value2));
+    ((Callback2V)(*(uint64_t *)(*self + 0x418)))((uint64_t)(self), (uint64_t)(value2));
   }
   return;
 }
@@ -26925,11 +26908,9 @@ int hkbInternal::hks::base_getfenv(lua_State* s)
             HksObject* top = s->m_apistack_top;
             if (top > base && (base->t & 0xf) == 9)
                 goto pushResult;
-            HksObject* scan = top;
-            while (scan < base)
+            for (HksObject* scan = top; scan < base; ++scan)
             {
                 scan->t = 0;
-                ++scan;
             }
             HksObject* slot = base;
             slot->v = s;
@@ -28471,12 +28452,8 @@ int hkbInternal_hks_base_rawset(lua_State* s)
     hkbInternal_luaL_checkany(s, 3);
 
     uint8_t* end = s->m_apistack_base + 0x30;
-    uint8_t* cur = s->m_apistack_top;
-    if (cur < end) {
-        do {
-            *(uint32_t*)cur = 0;
-            cur += 0x10;
-        } while (cur < end);
+    for (uint8_t* cur = s->m_apistack_top; cur < end; cur += 0x10) {
+        *(uint32_t*)cur = 0;
     }
 
     uint8_t* c = end - 0x10;

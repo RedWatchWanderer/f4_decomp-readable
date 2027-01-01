@@ -588,15 +588,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticScalar(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; index = index + 1) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
   return;
 }
@@ -607,15 +601,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_StaticRotation(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; index = index + 1) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x10 + (int64_t)index * 0x20));
   }
   return;
 }
@@ -626,15 +614,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicScalar(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; index = index + 1) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 0x22 + (int64_t)index * 0x30));
   }
   return;
 }
@@ -645,15 +627,9 @@ extern void hkaQuantizedAnimationBuilder_appendData_ushort(uint64_t, uint64_t);
 
 void hkaQuantizedAnimationBuilder_appendElements_DynamicRotation(uint64_t self,int64_t *data)
 {
-  int index;
-
   hkaQuantizedAnimationBuilder_align_hkaQuantizedAnimationCtor((uint64_t)(self), (uint64_t)(2));
-  index = 0;
-  if (0 < (int)data[1]) {
-    do {
-      hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 2 + (int64_t)index * 4));
-      index = index + 1;
-    } while (index < (int)data[1]);
+  for (int index = 0; index < (int)data[1]; index = index + 1) {
+    hkaQuantizedAnimationBuilder_appendData_ushort((uint64_t)(self), (uint64_t)(*data + 2 + (int64_t)index * 4));
   }
   return;
 }

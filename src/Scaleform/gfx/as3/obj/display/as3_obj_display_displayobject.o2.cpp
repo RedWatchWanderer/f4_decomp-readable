@@ -296,15 +296,13 @@ void Scaleform_ArrayDH_dtor_DisplayObjectBase(Scaleform_ArrayDH* apArg1)
     unsigned __int64 value = apArg1->Data_Size;
     void* value3 = (uint8_t*)apArg1->Data_Data + (apArg1->Data_Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             Scaleform_RefCountNTSImpl_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data_Data);
 }
@@ -440,15 +438,13 @@ void Scaleform_ArrayDataBase_dtor_DisplayObjectBase(Scaleform_ArrayDataBase* apA
     unsigned __int64 value = apArg1->Size;
     void* value3 = (uint8_t*)apArg1->Data + (apArg1->Size - 1) * 8;
     Object2* cur = (Object2*)value3;
-    unsigned __int64 cur2 = value;
-    while ((cur2) != 0)
+    for (unsigned __int64 cur2 = value; (cur2) != 0; cur2 = cur2 - 1)
     {
         if (cur->m0 != 0)
         {
             Scaleform_RefCountNTSImpl_Release(cur->m0);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
-        cur2 = cur2 - 1;
     }
     Scaleform_Memory_pGlobalHeap->Free(apArg1->Data);
 }
@@ -17023,13 +17019,11 @@ void Scaleform_ArrayData_Resize_String(Scaleform_ArrayData* self, uint64_t newSi
     if (newSize > oldSize)
     {
         void** element = &self->Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
             if (element != 0)
                 Scaleform_String_ctor_SF_String_2(element);
             ++element;
-            --remaining;
         }
     }
 }

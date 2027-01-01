@@ -3321,13 +3321,11 @@ void Scaleform_ArrayBase_PopBack_InteractiveObject(Scaleform_ArrayBase* self, ui
     if (removed > oldSize)
     {
         void** slot = &self->Data_Data[oldSize];
-        uint64_t remaining = removed - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = removed - oldSize; remaining != 0; --remaining)
         {
             if (slot)
                 *slot = 0;
             ++slot;
-            --remaining;
         }
     }
 }
@@ -3362,19 +3360,14 @@ void Scaleform_ArrayBase_PopBack_Value(Scaleform_ArrayBase* container, uint64_t 
     if (removed > oldSize)
     {
         Value* element = container->Data_Data + oldSize;
-        uint64_t remaining = removed - oldSize;
-        if (remaining != 0)
+        for (uint64_t remaining = removed - oldSize; remaining != 0; --remaining)
         {
-            do
+            if (element != 0)
             {
-                if (element != 0)
-                {
-                    element->Flags = 0;
-                    element->Bonus = 0;
-                }
-                ++element;
-                --remaining;
-            } while (remaining != 0);
+                element->Flags = 0;
+                element->Bonus = 0;
+            }
+            ++element;
         }
     }
 }
@@ -3755,19 +3748,14 @@ void Scaleform::GFx::AS3::TR::State::PopOp(unsigned __int64 count)
     if (removed > oldSize)
     {
         Scaleform__GFx__AS3__Value* value = *(Scaleform__GFx__AS3__Value**)opStack + oldSize;
-        unsigned __int64 index = removed - oldSize;
-        if (index != 0)
+        for (unsigned __int64 index = removed - oldSize; index != 0; --index)
         {
-            do
+            if (value != 0)
             {
-                if (value != 0)
-                {
-                    *(int*)value = 0;
-                    *(unsigned __int64*)((uint8_t*)value + 8) = 0;
-                }
-                value = (Scaleform__GFx__AS3__Value*)((uint8_t*)value + 0x20);
-                --index;
-            } while (index != 0);
+                *(int*)value = 0;
+                *(unsigned __int64*)((uint8_t*)value + 8) = 0;
+            }
+            value = (Scaleform__GFx__AS3__Value*)((uint8_t*)value + 0x20);
         }
     }
 }
@@ -3960,18 +3948,14 @@ void State::PopScope(uint64_t count)
     if (newSize > oldSize)
     {
         Scaleform_GFx_AS3_Value* element = &array->data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        if (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
-            do
+            if (element)
             {
-                if (element)
-                {
-                    element->Flags = 0;
-                    element->Bonus = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+                element->Flags = 0;
+                element->Bonus = 0;
+            }
+            ++element;
         }
     }
 }
@@ -13878,8 +13862,7 @@ struct MovieRoot {
 
 void MovieRoot::RemoveActionQueueEntriesFor(int lvl, void* dobj)
 {
-    ListEntry* entry = buckets[lvl * 3];
-    while (entry != 0)
+    for (ListEntry* entry = buckets[lvl * 3]; entry != 0; entry = entry->next)
     {
         void* current = entry->object;
         if (current == dobj)
@@ -13888,7 +13871,6 @@ void MovieRoot::RemoveActionQueueEntriesFor(int lvl, void* dobj)
                 Scaleform_RefCountNTSImpl_Release((Outer*)current);
             entry->object = 0;
         }
-        entry = entry->next;
     }
 }
 }   // namespace ns_Scaleform_GFx_AS3_MovieRoot_RemoveActionQueueEntriesFor
@@ -20996,12 +20978,10 @@ void Scaleform_ArrayBase_Resize_Button(Scaleform_ArrayBase* owner, uint64_t newS
 
     if (newSize > oldSize) {
         CharToRec* item = &owner->Data_Data[oldSize];
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0) {
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining) {
             if (item != 0)
                 item->Char = 0;
             ++item;
-            --remaining;
         }
     }
 }
@@ -21089,8 +21069,7 @@ void Scaleform_ArrayBase_Resize_ArrayDataCC(Scaleform_ArrayBase* array, uint64_t
     if (newSize > oldSize)
     {
         Scaleform_GFx_ASStringNode** slot = array->Data_Data + oldSize;
-        uint64_t remaining = newSize - oldSize;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldSize; remaining != 0; --remaining)
         {
             if (slot != 0)
             {
@@ -21099,7 +21078,6 @@ void Scaleform_ArrayBase_Resize_ArrayDataCC(Scaleform_ArrayBase* array, uint64_t
                 ++fill->RefCount;
             }
             ++slot;
-            --remaining;
         }
     }
 }
@@ -21156,19 +21134,14 @@ void Scaleform::ArrayBase<Scaleform::ArrayDataDH<Scaleform::GFx::AS3::Value, Sca
     if (newSize > oldSize)
     {
         uint8_t* dest = *(uint8_t**)this + (oldSize << 5);
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
+            if (dest != nullptr)
             {
-                if (dest != nullptr)
-                {
-                    *(uint32_t*)dest = 0;
-                    *(uint64_t*)(dest + 8) = 0;
-                }
-                dest += 0x20;
-                --count;
-            } while (count != 0);
+                *(uint32_t*)dest = 0;
+                *(uint64_t*)(dest + 8) = 0;
+            }
+            dest += 0x20;
         }
     }
 }
@@ -22132,13 +22105,11 @@ void Scaleform_ArrayDataDH_Resize_DisplayObjectBase(Scaleform_ArrayDataDH* conta
     if (newSize > size)
     {
         void** slot = container->Data + size;
-        uint64_t remaining = newSize - size;
-        while (remaining)
+        for (uint64_t remaining = newSize - size; remaining; --remaining)
         {
             if (slot)
                 *slot = 0;
             ++slot;
-            --remaining;
         }
     }
 }
@@ -22188,16 +22159,11 @@ void Scaleform::ArrayDataDH<Scaleform::Ptr<Scaleform::GFx::InteractiveObject>, S
     if (newSize > oldSize)
     {
         unsigned __int64* dest = *(unsigned __int64**)this + oldSize;
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
-            {
-                if (dest != nullptr)
-                    *dest = 0;
-                ++dest;
-                --count;
-            } while (count != 0);
+            if (dest != nullptr)
+                *dest = 0;
+            ++dest;
         }
     }
 }

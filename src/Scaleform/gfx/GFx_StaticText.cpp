@@ -1258,25 +1258,21 @@ struct Elem {
 extern "C" void Scaleform_GFx_StaticTextRecordList_Clear(StaticTextRecordList* self)
 {
     uint64_t count = self->Records_Data_Size;
-    uint64_t i = 0;
-    if (count != 0) {
-        do {
-            Elem* elem = reinterpret_cast<Elem*>(self->Records_Data_Data[i]);
-            if (elem != nullptr) {
-                if (elem->unk18 == 0) {
-                    void* p = elem->unk20;
-                    if (p != nullptr) {
-                        Scaleform_GFx_Resource_Release(p);
-                    }
+    for (uint64_t i = 0; i < count; ++i) {
+        Elem* elem = reinterpret_cast<Elem*>(self->Records_Data_Data[i]);
+        if (elem != nullptr) {
+            if (elem->unk18 == 0) {
+                void* p = elem->unk20;
+                if (p != nullptr) {
+                    Scaleform_GFx_Resource_Release(p);
                 }
-                void* mgr = Scaleform_Memory_pGlobalHeap;
-                void** vtbl = *reinterpret_cast<void***>(mgr);
-                reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, *reinterpret_cast<void**>(elem));
-                void* mgr2 = Scaleform_Memory_pGlobalHeap;
-                reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(elem);
             }
-            ++i;
-        } while (i < count);
+            void* mgr = Scaleform_Memory_pGlobalHeap;
+            void** vtbl = *reinterpret_cast<void***>(mgr);
+            reinterpret_cast<void(*)(void*, void*)>(vtbl[0xc])(mgr, *reinterpret_cast<void**>(elem));
+            void* mgr2 = Scaleform_Memory_pGlobalHeap;
+            reinterpret_cast<Scaleform::MemoryHeap*>(mgr2)->Free(elem);
+        }
     }
     if (self->Records_Data_Size > 0 && (self->Records_Data_Policy & ~1ULL) > 0) {
         void* p = self->Records_Data_Data;

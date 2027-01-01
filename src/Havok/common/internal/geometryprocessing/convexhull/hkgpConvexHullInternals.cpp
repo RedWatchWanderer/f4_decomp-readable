@@ -1156,8 +1156,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
     int64_t v6;
 
     w_v5.v = a1 + 0x10;
-    v6 = 3;
-    do {
+    for (v6 = 3; v6 != 0; v6 = v6 + -1) {
         v2 = *(int64_t *)w_v5.v;
         v1 = (int *)(v2 + 0x30);
         *v1 = *v1 + -1;
@@ -1192,8 +1191,7 @@ void hkgpConvexHullImpl::removeTriangle(hkgpConvexHullImpl::Triangle * t)
             }
         }
         w_v5.v = w_v5.v + 8;
-        v6 = v6 + -1;
-    } while (v6 != 0);
+    }
     v6 = *(int64_t *)a1;
     v3 = *(int64_t **)(a1 + 8);
     if (v6 != 0) {

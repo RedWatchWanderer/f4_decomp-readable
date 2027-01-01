@@ -1071,12 +1071,10 @@ struct DynamicData {
 void hkJobQueue_DynamicData_dtor(DynamicData* owner)
 {
     Handle* cursor = (Handle*)((char*)owner + 0x218);
-    int index = 0x13;
-    do {
+    for (int index = 0x13; index >= 0; --index) {
         cursor -= 1;
         hkQueue_hkJobQueue_JobQueueEntry_dtor(cursor);
-        --index;
-    } while (index >= 0);
+    }
 }
 }   // namespace ns_hkJobQueue_DynamicData_dtor
 

@@ -58864,11 +58864,9 @@ template <class Storage> struct Tree : Storage {
             const hkUlong parent = node;
             int level = getLevel(parent);
             if (getNode(node)->isInternal()) {
-                node = getNode(node)->getChild(0);
-                while (node) {
+                for (node = getNode(node)->getChild(0); node; node = nextLeftNode(node, parent)) {
                     if (!getNode(node)->isInternal())
                         maxHeight = hkMath::max2(maxHeight, getLevel(node) - level);
-                    node = nextLeftNode(node, parent);
                 }
             } else {
                 maxHeight = hkMath::max2(maxHeight, getLevel(node) - level);

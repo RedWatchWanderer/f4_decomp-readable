@@ -8866,14 +8866,12 @@ public:
         ResizeNoConstruct(pHeap, newSize);
         if (newSize > oldSize) {
             T* p = Data + oldSize;
-            unsigned __int64 count = newSize - oldSize;
-            while (count) {
+            for (unsigned __int64 count = newSize - oldSize; count; --count) {
                 if (p) {
                     p->Flags = 0;
                     p->VWeak = 0;
                 }
                 ++p;
-                --count;
             }
         }
     }
@@ -88382,16 +88380,13 @@ CheckResult Tracer::MergeValues(UPInt ind, TR::State& to, const TR::State& from,
         }
 
         // Check tmp bit.
-        tr = from_tr;
-        while (tr)
+        for (tr = from_tr; tr; tr = tr->GetParent())
         {
             if (tr->IsTmpBit())
             {
                 // We found a common base.
                 break;
             }
-
-            tr = tr->GetParent();
         }
 
         if (tr)
@@ -88408,11 +88403,9 @@ CheckResult Tracer::MergeValues(UPInt ind, TR::State& to, const TR::State& from,
 
         // Clear tmp bit. It should always be false.
         {
-            tr = to_tr;
-            while (tr)
+            for (tr = to_tr; tr; tr = tr->GetParent())
             {
                 tr->SetTmpBit(false);
-                tr = tr->GetParent();
             }
         }
     }

@@ -547,12 +547,8 @@ struct hkClass {
 
 extern "C" uint8_t* hkClass_hasVtable(hkClass* self, uint8_t* out)
 {
-    hkClass* node = reinterpret_cast<hkClass*>(hkClass_getParent(self));
-    if (node != nullptr) {
-        do {
-            self = node;
-            node = reinterpret_cast<hkClass*>(hkClass_getParent(node));
-        } while (node != nullptr);
+    for (hkClass* node = reinterpret_cast<hkClass*>(hkClass_getParent(self)); node != nullptr; node = reinterpret_cast<hkClass*>(hkClass_getParent(node))) {
+        self = node;
     }
     *out = (self->m_numImplementedInterfaces != 0) ? 1 : 0;
     return out;
@@ -1218,17 +1214,12 @@ int hkString_strCmp(uint64_t key, void* context);
 
 Entry*hkCustomAttributes::getAttribute(void* id) const
 {
-    int index = 0;
-    if (m_numAttributes > 0)
+    for (int index = 0; index < m_numAttributes; ++index)
     {
-        do
-        {
-            uint64_t itemOffset = (uint64_t)index * sizeof(Entry);
-            char* itemBase = (char*)m_attributes;
-            if (hkString_strCmp(*(uint64_t*)(itemBase + itemOffset), id) == 0)
-                return (Entry*)((char*)&m_attributes[index] + 8);
-            ++index;
-        } while (index < m_numAttributes);
+        uint64_t itemOffset = (uint64_t)index * sizeof(Entry);
+        char* itemBase = (char*)m_attributes;
+        if (hkString_strCmp(*(uint64_t*)(itemBase + itemOffset), id) == 0)
+            return (Entry*)((char*)&m_attributes[index] + 8);
     }
     return 0;
 }

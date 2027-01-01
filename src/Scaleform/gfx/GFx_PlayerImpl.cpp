@@ -1732,26 +1732,22 @@ extern "C" void Scaleform_ArrayDataBase_dtor_IndirectTransPair(Scaleform_ArrayDa
 {
     Elem* elem = reinterpret_cast<Elem*>(
         reinterpret_cast<uint8_t*>(self->Data) - 0x20 + (self->Size << 5));
-    uint64_t n = self->Size;
-    if (n != 0) {
-        do {
-            void* p10 = elem->unk10;
-            if (p10 != nullptr) {
-                Scaleform_RefCountNTSImpl_Release(p10);
+    for (uint64_t n = self->Size; n != 0; --n) {
+        void* p10 = elem->unk10;
+        if (p10 != nullptr) {
+            Scaleform_RefCountNTSImpl_Release(p10);
+        }
+        void* p08 = elem->unk08;
+        if (p08 != nullptr) {
+            Scaleform_RefCountNTSImpl_Release(p08);
+        }
+        void* p00 = elem->unk00;
+        if (p00 != nullptr) {
+            if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
+                Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
             }
-            void* p08 = elem->unk08;
-            if (p08 != nullptr) {
-                Scaleform_RefCountNTSImpl_Release(p08);
-            }
-            void* p00 = elem->unk00;
-            if (p00 != nullptr) {
-                if (--*reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(p00) + 8) == 0) {
-                    Scaleform_Render_ContextImpl_Entry_destroyHelper(p00);
-                }
-            }
-            elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) - 0x20);
-            --n;
-        } while (n != 0);
+        }
+        elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) - 0x20);
     }
     void* obj = Scaleform_Memory_pGlobalHeap;
     void* arg = self->Data;
@@ -18171,15 +18167,11 @@ extern "C" void Scaleform_ArrayBase_Resize_InteractiveObject(Scaleform_ArrayBase
     Scaleform_ArrayDataBase_ResizeNoConstruct_InteractiveObject_AllocatorDH_327(self, self->Data_pHeap, reinterpret_cast<void*>(newSize));
     if (newSize > oldCount) {
         uint64_t* p = reinterpret_cast<uint64_t*>(self->Data_Data) + oldCount;
-        uint64_t n = newSize - oldCount;
-        if (n != 0) {
-            do {
-                if (p != nullptr) {
-                    *p = 0;
-                }
-                ++p;
-                --n;
-            } while (n != 0);
+        for (uint64_t n = newSize - oldCount; n != 0; --n) {
+            if (p != nullptr) {
+                *p = 0;
+            }
+            ++p;
         }
     }
 }
@@ -18202,18 +18194,14 @@ extern "C" void Scaleform_ArrayData_Resize_FontDesc(Scaleform_ArrayData* self, u
     if (newSize > oldSize)
     {
         uint64_t* p = (uint64_t*)(self->Data + (oldSize << 4));
-        uint64_t n = newSize - oldSize;
-        if (n != 0)
+        for (uint64_t n = newSize - oldSize; n != 0; --n)
         {
-            do
+            if (p != nullptr)
             {
-                if (p != nullptr)
-                {
-                    p[0] = 0;
-                    p[1] = 0;
-                }
-                p += 2;
-            } while (--n);
+                p[0] = 0;
+                p[1] = 0;
+            }
+            p += 2;
         }
     }
 }

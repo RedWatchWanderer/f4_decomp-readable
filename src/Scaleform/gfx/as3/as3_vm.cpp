@@ -10353,18 +10353,14 @@ Scaleform_ArrayData* Scaleform_ArrayData_ctor_int(Scaleform_ArrayData* array, in
     if ((uint64_t)count > oldSize)
     {
         Value* element = array->Data + oldSize;
-        uint64_t remaining = (uint64_t)count - oldSize;
-        if (remaining != 0)
+        for (uint64_t remaining = (uint64_t)count - oldSize; remaining != 0; --remaining)
         {
-            do
+            if (element != 0)
             {
-                if (element != 0)
-                {
-                    element->Flags = 0;
-                    element->Bonus = 0;
-                }
-                ++element;
-            } while (--remaining != 0);
+                element->Flags = 0;
+                element->Bonus = 0;
+            }
+            ++element;
         }
     }
 

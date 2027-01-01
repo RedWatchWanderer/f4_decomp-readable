@@ -24420,16 +24420,12 @@ void State::exec_setglobalslot(unsigned long slot_index)
     Scaleform_ArrayDataBase_ResizeNoConstruct_Value_AllocatorDH(arr, arr->Data_pHeap, newSize);
     if (newSize > oldSize) {
         Value *ptr = arr->Data_Data + oldSize;
-        newSize = newSize - oldSize;
-        if (newSize != 0) {
-            do {
-                if (ptr != 0) {
-                    ptr->Flags = 0;
-                    ptr->Bonus = 0;
-                }
-                ++ptr;
-                --newSize;
-            } while (newSize != 0);
+        for (newSize = newSize - oldSize; newSize != 0; --newSize) {
+            if (ptr != 0) {
+                ptr->Flags = 0;
+                ptr->Bonus = 0;
+            }
+            ++ptr;
         }
     }
 }
@@ -24928,19 +24924,14 @@ void Scaleform::GFx::AS3::TR::State::exec_setlocal1()
     if (newSize > oldSize)
     {
         Scaleform::GFx::AS3::Value* dest = (Scaleform::GFx::AS3::Value*)((uint8_t*)opStack->Data + oldSize * 0x20);
-        unsigned __int64 count = newSize - oldSize;
-        if (count != 0)
+        for (unsigned __int64 count = newSize - oldSize; count != 0; --count)
         {
-            do
+            if (dest != nullptr)
             {
-                if (dest != nullptr)
-                {
-                    *(uint32_t*)dest = 0;
-                    *(uint64_t*)((uint64_t*)dest + 1) = 0;
-                }
-                dest = (Scaleform::GFx::AS3::Value*)((uint64_t*)dest + 4);
-                --count;
-            } while (count != 0);
+                *(uint32_t*)dest = 0;
+                *(uint64_t*)((uint64_t*)dest + 1) = 0;
+            }
+            dest = (Scaleform::GFx::AS3::Value*)((uint64_t*)dest + 4);
         }
     }
 }

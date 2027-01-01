@@ -995,12 +995,10 @@ void hkgpMesh::collapseEdge(hkgpMeshBase::Edge edge, bool updatePlanes) {
     current = current.prev().twin();
   } while (current.m_triangle && current.encoded() != start.encoded());
   if (!current.m_triangle) {
-    current = start.twin().next();
-    while (current.m_triangle) {
+    for (current = start.twin().next(); current.m_triangle; current = current.twin().next()) {
       current.start() = vertex;
       if (updatePlanes)
         updatePlane(current.m_triangle);
-      current = current.twin().next();
     }
   }
   Edge opposite = edge.twin();
@@ -1704,13 +1702,11 @@ struct hkgpMesh {
 
 void hkgpMesh::copyPartIdToVerticesW()
 {
-    Triangle* node = m_triangles_m_used;
-    while (node != 0)
+    for (Triangle* node = m_triangles_m_used; node != 0; node = node->m_next)
     {
         node->targetA->value = node->m_partId | 0x3f000000;
         node->targetB->value = node->m_partId | 0x3f000000;
         node->targetC->value = node->m_partId | 0x3f000000;
-        node = node->m_next;
     }
 }
 }   // namespace ns_hkgpMesh_copyPartIdToVerticesW

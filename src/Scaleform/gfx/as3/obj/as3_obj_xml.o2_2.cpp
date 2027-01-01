@@ -6224,18 +6224,13 @@ extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 void Scaleform_GFx_AS3_Instances_fl_GlobalObjectCPP_ForEachChild_GC(GlobalObjectCPP* self,uint64_t prcc,Callback2V op)
 {
   uint64_t value1;
-  uint64_t index;
 
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
   value1 = self->CTraits.Data.Size;
-  index = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8));
-      }
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; index = index + 1) {
+    if (*(int64_t *)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(reinterpret_cast<int64_t>(self->CTraits.Data.Data) + index * 8));
+    }
   }
   return;
 }
@@ -6568,24 +6563,16 @@ void Scaleform_GFx_AS3_Instances_fl_XMLElement_ForEachChild_GC(int64_t self,uint
   }
   value1 = *(uint64_t *)(self + 0x60);
   index = 0;
-  index2 = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x58) + index2 * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index2 * 8));
-      }
-      index2 = index2 + 1;
-    } while (index2 < value1);
+  for (index2 = 0; index2 < value1; index2 = index2 + 1) {
+    if (*(int64_t *)(*(int64_t *)(self + 0x58) + index2 * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index2 * 8));
+    }
   }
   value1 = *(uint64_t *)(self + 0x78);
-  index2 = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x70) + index2 * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x70) + index2 * 8));
-      }
-      index2 = index2 + 1;
-    } while (index2 < value1);
+  for (index2 = 0; index2 < value1; index2 = index2 + 1) {
+    if (*(int64_t *)(*(int64_t *)(self + 0x70) + index2 * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x70) + index2 * 8));
+    }
   }
   value1 = *(uint64_t *)(self + 0x90);
   if (value1 != 0) {
@@ -6608,7 +6595,6 @@ extern void Scaleform_GFx_AS3_Object_ForEachChild_GC(void);
 void Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild_GC(int64_t self,uint64_t prcc,Callback2V op)
 {
   uint64_t value1;
-  uint64_t index;
 
   Scaleform_GFx_AS3_Object_ForEachChild_GC();
   if (*(int64_t *)(self + 0x40) != 0) {
@@ -6618,14 +6604,10 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_ForEachChild_GC(int64_t self,uint64_
     (*op)((uint64_t)(prcc), (uint64_t)(self + 0x50));
   }
   value1 = *(uint64_t *)(self + 0x60);
-  index = 0;
-  if (value1 != 0) {
-    do {
-      if (*(int64_t *)(*(int64_t *)(self + 0x58) + index * 8) != 0) {
-        (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index * 8));
-      }
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; index = index + 1) {
+    if (*(int64_t *)(*(int64_t *)(self + 0x58) + index * 8) != 0) {
+      (*op)((uint64_t)(prcc), (uint64_t)(*(int64_t *)(self + 0x58) + index * 8));
+    }
   }
   return;
 }
@@ -10065,16 +10047,11 @@ void Scaleform_GFx_AS3_Instances_fl_XMLList_GetDescendants(int64_t self,uint64_t
 {
   uint64_t value1;
   int64_t *value2;
-  uint64_t index;
 
   value1 = *(uint64_t *)(self + 0x60);
-  index = 0;
-  if (value1 != 0) {
-    do {
-      value2 = *(int64_t **)(*(int64_t *)(self + 0x58) + index * 8);
-      ((Scaleform::GFx::AS3::Instances::fl::XML *)value2)->GetDescendants(*(Scaleform::GFx::AS3::Instances::fl::XMLList *)list, *(const Scaleform::GFx::AS3::Multiname *)prop_name);
-      index = index + 1;
-    } while (index < value1);
+  for (uint64_t index = 0; index < value1; index = index + 1) {
+    value2 = *(int64_t **)(*(int64_t *)(self + 0x58) + index * 8);
+    ((Scaleform::GFx::AS3::Instances::fl::XML *)value2)->GetDescendants(*(Scaleform::GFx::AS3::Instances::fl::XMLList *)list, *(const Scaleform::GFx::AS3::Multiname *)prop_name);
   }
   return;
 }
