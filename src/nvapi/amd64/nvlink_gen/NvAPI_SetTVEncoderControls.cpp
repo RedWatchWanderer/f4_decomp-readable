@@ -5,7 +5,7 @@
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
-struct NvPhysicalGpuHandle__;
+struct NvDisplayHandle__;
 struct _NV_GPU_CONNECTOR_INFO_V1;
 
 extern int g_module_numApiInUse[];
@@ -16,12 +16,12 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_SetTVEncoderControls(NvPhysicalGpuHandle__* hNvDisplay, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pTvEncoderInfo)
+_NvAPI_Status NvAPI_SetTVEncoderControls(NvDisplayHandle__* hNvDisplay, unsigned long outputId, _NV_GPU_CONNECTOR_INFO_V1* pTvEncoderInfo)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
     unsigned __int64 callStart;
-    _NvAPI_Status (*cast)(NvPhysicalGpuHandle__*, unsigned long, _NV_GPU_CONNECTOR_INFO_V1*);
+    _NvAPI_Status (*cast)(NvDisplayHandle__*, unsigned long, _NV_GPU_CONNECTOR_INFO_V1*);
 
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
     retCode = ValidateModuleHandle(nvapiModuleId);
@@ -35,7 +35,7 @@ _NvAPI_Status NvAPI_SetTVEncoderControls(NvPhysicalGpuHandle__* hNvDisplay, unsi
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return NVAPI_NO_IMPLEMENTATION;
     }
-    cast = (_NvAPI_Status (*)(NvPhysicalGpuHandle__*, unsigned long, _NV_GPU_CONNECTOR_INFO_V1*))nvapi_vtbl_205;
+    cast = (_NvAPI_Status (*)(NvDisplayHandle__*, unsigned long, _NV_GPU_CONNECTOR_INFO_V1*))nvapi_vtbl_205;
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xCA36A3AB, &callStart);

@@ -5,7 +5,7 @@
 enum _NvAPI_Status { NVAPI_OK = 0, NVAPI_NO_IMPLEMENTATION = -3 };
 enum _NVAPI_MODULE_ID { NVAPI_MODULE_ID_0 = 0 };
 
-struct NvDisplayHandle__;
+struct NV_3D_APP_INFO_V2;
 struct _NV_HDCP_INFO_V2;
 
 extern int g_module_numApiInUse[];
@@ -16,12 +16,12 @@ extern void (*g_nvapi_callReturn)(unsigned int id, unsigned __int64 start, int s
 
 _NvAPI_Status ValidateModuleHandle(_NVAPI_MODULE_ID moduleId);
 
-_NvAPI_Status NvAPI_GetHDCPLinkParameters(NvDisplayHandle__* apps, _NV_HDCP_INFO_V2* total)
+_NvAPI_Status NvAPI_GetHDCPLinkParameters(NV_3D_APP_INFO_V2* apps, _NV_HDCP_INFO_V2* total)
 {
     _NVAPI_MODULE_ID nvapiModuleId = NVAPI_MODULE_ID_0;
     _NvAPI_Status retCode;
     unsigned __int64 callStart;
-    _NvAPI_Status (*cast)(NvDisplayHandle__*, _NV_HDCP_INFO_V2*);
+    _NvAPI_Status (*cast)(NV_3D_APP_INFO_V2*, _NV_HDCP_INFO_V2*);
 
     g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] + 1;
     retCode = ValidateModuleHandle(nvapiModuleId);
@@ -35,7 +35,7 @@ _NvAPI_Status NvAPI_GetHDCPLinkParameters(NvDisplayHandle__* apps, _NV_HDCP_INFO
         g_module_numApiInUse[nvapiModuleId] = g_module_numApiInUse[nvapiModuleId] - 1;
         return NVAPI_NO_IMPLEMENTATION;
     }
-    cast = (_NvAPI_Status (*)(NvDisplayHandle__*, _NV_HDCP_INFO_V2*))nvapi_vtbl_9;
+    cast = (_NvAPI_Status (*)(NV_3D_APP_INFO_V2*, _NV_HDCP_INFO_V2*))nvapi_vtbl_9;
     callStart = 0;
     if (g_nvapi_callStart != 0)
         g_nvapi_callStart(0xBB9EF1C3, &callStart);

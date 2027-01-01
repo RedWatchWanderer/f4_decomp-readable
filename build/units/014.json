@@ -195,7 +195,7 @@
 "functions":[
 {
 "address":"0x14294f360",
-"symbol":"?NvAPI_DISP_ValidateHCloneTopology@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DISP_ValidateHCloneTopology@@YA?AW4_NvAPI_Status@@PEAUNV_HCLONE_TOPOLOGY_V1@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -351,7 +351,7 @@
 "functions":[
 {
 "address":"0x1429680b0",
-"symbol":"?NvAPI_DRS_DeleteProfile@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DRS_DeleteProfile@@YA?AW4_NvAPI_Status@@PEAUNvDRSSessionHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -845,7 +845,7 @@
 "functions":[
 {
 "address":"0x142967c80",
-"symbol":"?NvAPI_DRS_LoadSettingsFromFile@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DRS_LoadSettingsFromFile@@YA?AW4_NvAPI_Status@@PEAUNvDRSSessionHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -897,7 +897,7 @@
 "functions":[
 {
 "address":"0x14296a1b0",
-"symbol":"?NvAPI_DRS_RestoreProfileDefault@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DRS_RestoreProfileDefault@@YA?AW4_NvAPI_Status@@PEAUNvDRSSessionHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -975,7 +975,7 @@
 "functions":[
 {
 "address":"0x142967de0",
-"symbol":"?NvAPI_DRS_SaveSettingsToFile@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DRS_SaveSettingsToFile@@YA?AW4_NvAPI_Status@@PEAUNvDRSSessionHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -1001,7 +1001,7 @@
 "functions":[
 {
 "address":"0x142968210",
-"symbol":"?NvAPI_DRS_SetCurrentGlobalProfile@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_DRS_SetCurrentGlobalProfile@@YA?AW4_NvAPI_Status@@PEAUNvDRSSessionHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -1313,7 +1313,7 @@
 "functions":[
 {
 "address":"0x142945420",
-"symbol":"?NvAPI_Event_RegisterCallback@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_Event_RegisterCallback@@YA?AW4_NvAPI_Status@@PEAUNV_EVENT_REGISTER_CALLBACK@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -1443,7 +1443,7 @@
 "functions":[
 {
 "address":"0x142951f80",
-"symbol":"?NvAPI_GetCurrentMosaicTopology@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GetCurrentMosaicTopology@@YA?AW4_NvAPI_Status@@PEAUNV_MOSAIC_TOPOLOGY@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -1677,7 +1677,7 @@
 "functions":[
 {
 "address":"0x142949900",
-"symbol":"?NvAPI_GetDVCInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetDVCInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -1703,7 +1703,7 @@
 "functions":[
 {
 "address":"0x142949be0",
-"symbol":"?NvAPI_GetDVCInfoEx@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetDVCInfoEx@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -1807,7 +1807,7 @@
 "functions":[
 {
 "address":"0x142949ec0",
-"symbol":"?NvAPI_GetHUEInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetHUEInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -1859,7 +1859,7 @@
 "functions":[
 {
 "address":"0x14294a1a0",
-"symbol":"?NvAPI_GetImageSharpeningInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetImageSharpeningInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -2249,7 +2249,7 @@
 "functions":[
 {
 "address":"0x14294a480",
-"symbol":"?NvAPI_GetTVEncoderControls@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetTVEncoderControls@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -2275,7 +2275,7 @@
 "functions":[
 {
 "address":"0x14294a760",
-"symbol":"?NvAPI_GetTVOutputBorderColor@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetTVOutputBorderColor@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -2301,7 +2301,7 @@
 "functions":[
 {
 "address":"0x142938c20",
-"symbol":"?NvAPI_GetTVOutputInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_GetTVOutputInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -2353,7 +2353,7 @@
 "functions":[
 {
 "address":"0x142941980",
-"symbol":"?NvAPI_GetValidGpuTopologies@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GetValidGpuTopologies@@YA?AW4_NvAPI_Status@@PEAUNV_GPU_TOPOLOGIES@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2561,7 +2561,7 @@
 "functions":[
 {
 "address":"0x1429444c0",
-"symbol":"?NvAPI_GPS_GetVPStateCap@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPS_GetVPStateCap@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2665,7 +2665,7 @@
 "functions":[
 {
 "address":"0x142947460",
-"symbol":"?NvAPI_GPU_ClientFanPoliciesGetControl@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientFanPoliciesGetControl@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2691,7 +2691,7 @@
 "functions":[
 {
 "address":"0x1429471a0",
-"symbol":"?NvAPI_GPU_ClientFanPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientFanPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2717,7 +2717,7 @@
 "functions":[
 {
 "address":"0x142947300",
-"symbol":"?NvAPI_GPU_ClientFanPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientFanPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2743,7 +2743,7 @@
 "functions":[
 {
 "address":"0x1429475c0",
-"symbol":"?NvAPI_GPU_ClientFanPoliciesSetControl@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientFanPoliciesSetControl@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2769,7 +2769,7 @@
 "functions":[
 {
 "address":"0x142942ce0",
-"symbol":"?NvAPI_GPU_ClientPowerPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientPowerPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2795,7 +2795,7 @@
 "functions":[
 {
 "address":"0x142942e40",
-"symbol":"?NvAPI_GPU_ClientPowerPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientPowerPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2821,7 +2821,7 @@
 "functions":[
 {
 "address":"0x142942fa0",
-"symbol":"?NvAPI_GPU_ClientPowerPoliciesSetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientPowerPoliciesSetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2847,7 +2847,7 @@
 "functions":[
 {
 "address":"0x142942a20",
-"symbol":"?NvAPI_GPU_ClientPowerTopologyGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientPowerTopologyGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2873,7 +2873,7 @@
 "functions":[
 {
 "address":"0x142942b80",
-"symbol":"?NvAPI_GPU_ClientPowerTopologyGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientPowerTopologyGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2899,7 +2899,7 @@
 "functions":[
 {
 "address":"0x142940fc0",
-"symbol":"?NvAPI_GPU_ClientThermalPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientThermalPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2925,7 +2925,7 @@
 "functions":[
 {
 "address":"0x142941120",
-"symbol":"?NvAPI_GPU_ClientThermalPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientThermalPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -2951,7 +2951,7 @@
 "functions":[
 {
 "address":"0x142941280",
-"symbol":"?NvAPI_GPU_ClientThermalPoliciesSetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_ClientThermalPoliciesSetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -3055,7 +3055,7 @@
 "functions":[
 {
 "address":"0x142942600",
-"symbol":"?NvAPI_GPU_Get_DisplayPort_DongleInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_Get_DisplayPort_DongleInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -3601,7 +3601,7 @@
 "functions":[
 {
 "address":"0x142945840",
-"symbol":"?NvAPI_GPU_GetCurrentFanSpeedLevel@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetCurrentFanSpeedLevel@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -3653,7 +3653,7 @@
 "functions":[
 {
 "address":"0x1429401d0",
-"symbol":"?NvAPI_GPU_GetCurrentPstate@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetCurrentPstate@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -3679,7 +3679,7 @@
 "functions":[
 {
 "address":"0x1429456e0",
-"symbol":"?NvAPI_GPU_GetCurrentThermalLevel@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetCurrentThermalLevel@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -3809,7 +3809,7 @@
 "functions":[
 {
 "address":"0x142944e80",
-"symbol":"?NvAPI_GPU_GetECCErrorInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetECCErrorInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4017,7 +4017,7 @@
 "functions":[
 {
 "address":"0x142943af0",
-"symbol":"?NvAPI_GPU_GetHDCPSupportStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetHDCPSupportStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4121,7 +4121,7 @@
 "functions":[
 {
 "address":"0x14293b4b0",
-"symbol":"?NvAPI_GPU_GetMemPartitionMask@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetMemPartitionMask@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4173,7 +4173,7 @@
 "functions":[
 {
 "address":"0x14293b350",
-"symbol":"?NvAPI_GPU_GetPartitionCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetPartitionCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4277,7 +4277,7 @@
 "functions":[
 {
 "address":"0x142942340",
-"symbol":"?NvAPI_GPU_GetPerGpuTopologyStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetPerGpuTopologyStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4433,7 +4433,7 @@
 "functions":[
 {
 "address":"0x14293fae0",
-"symbol":"?NvAPI_GPU_GetPstatesInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetPstatesInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4511,7 +4511,7 @@
 "functions":[
 {
 "address":"0x14293e9a0",
-"symbol":"?NvAPI_GPU_GetRamType@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetRamType@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4537,7 +4537,7 @@
 "functions":[
 {
 "address":"0x14293eb00",
-"symbol":"?NvAPI_GPU_GetRamVendorID@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetRamVendorID@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4563,7 +4563,7 @@
 "functions":[
 {
 "address":"0x142947040",
-"symbol":"?NvAPI_GPU_GetRasterBackendCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetRasterBackendCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4719,7 +4719,7 @@
 "functions":[
 {
 "address":"0x14293b090",
-"symbol":"?NvAPI_GPU_GetShaderPipeCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetShaderPipeCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4875,7 +4875,7 @@
 "functions":[
 {
 "address":"0x14293ba40",
-"symbol":"?NvAPI_GPU_GetTotalSMCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetTotalSMCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4901,7 +4901,7 @@
 "functions":[
 {
 "address":"0x14293bba0",
-"symbol":"?NvAPI_GPU_GetTotalSPCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetTotalSPCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4927,7 +4927,7 @@
 "functions":[
 {
 "address":"0x14293b8e0",
-"symbol":"?NvAPI_GPU_GetTotalTPCCount@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetTotalTPCCount@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -4953,7 +4953,7 @@
 "functions":[
 {
 "address":"0x14293b610",
-"symbol":"?NvAPI_GPU_GetTPCMask@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetTPCMask@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5005,7 +5005,7 @@
 "functions":[
 {
 "address":"0x14293dbe0",
-"symbol":"?NvAPI_GPU_GetVbiosRevision@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetVbiosRevision@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5109,7 +5109,7 @@
 "functions":[
 {
 "address":"0x142942760",
-"symbol":"?NvAPI_GPU_GetVoltageDomainsInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetVoltageDomainsInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5135,7 +5135,7 @@
 "functions":[
 {
 "address":"0x1429428c0",
-"symbol":"?NvAPI_GPU_GetVoltageDomainsStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetVoltageDomainsStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5161,7 +5161,7 @@
 "functions":[
 {
 "address":"0x142940cf0",
-"symbol":"?NvAPI_GPU_GetVoltages@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GetVoltages@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5187,7 +5187,7 @@
 "functions":[
 {
 "address":"0x1429436d0",
-"symbol":"?NvAPI_GPU_GPIOQueryLegalPins@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GPIOQueryLegalPins@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5213,7 +5213,7 @@
 "functions":[
 {
 "address":"0x142943830",
-"symbol":"?NvAPI_GPU_GPIOReadFromPin@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GPIOReadFromPin@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5239,7 +5239,7 @@
 "functions":[
 {
 "address":"0x142943990",
-"symbol":"?NvAPI_GPU_GPIOWriteToPin@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_GPIOWriteToPin@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5265,7 +5265,7 @@
 "functions":[
 {
 "address":"0x142940610",
-"symbol":"?NvAPI_GPU_PerfPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_PerfPoliciesGetInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5291,7 +5291,7 @@
 "functions":[
 {
 "address":"0x142940770",
-"symbol":"?NvAPI_GPU_PerfPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_PerfPoliciesGetStatus@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5785,7 +5785,7 @@
 "functions":[
 {
 "address":"0x142940070",
-"symbol":"?NvAPI_GPU_SetPstates20@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_SetPstates20@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -5811,7 +5811,7 @@
 "functions":[
 {
 "address":"0x14293fdb0",
-"symbol":"?NvAPI_GPU_SetPstatesInfo@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GPU_SetPstatesInfo@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -6279,7 +6279,7 @@
 "functions":[
 {
 "address":"0x14294df80",
-"symbol":"?NvAPI_Hybrid_QueryBlockedMigratableApps@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_Hybrid_QueryBlockedMigratableApps@@YA?AW4_NvAPI_Status@@PEAUNV_HYBRID_APP_INFO@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -6305,7 +6305,7 @@
 "functions":[
 {
 "address":"0x14294de20",
-"symbol":"?NvAPI_Hybrid_QueryUnblockedNonMigratableApps@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_Hybrid_QueryUnblockedNonMigratableApps@@YA?AW4_NvAPI_Status@@PEAUNV_HYBRID_APP_INFO@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -6357,7 +6357,7 @@
 "functions":[
 {
 "address":"0x142941ae0",
-"symbol":"?NvAPI_I2CRead@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_I2CRead@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -6409,7 +6409,7 @@
 "functions":[
 {
 "address":"0x142941c40",
-"symbol":"?NvAPI_I2CWrite@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_I2CWrite@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -6696,7 +6696,7 @@
 "functions":[
 {
 "address":"0x142950e10",
-"symbol":"?NvAPI_Mosaic_GetMosaicCapabilities@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_Mosaic_GetMosaicCapabilities@@YA?AW4_NvAPI_Status@@PEAUNV_GPU_TOPOLOGIES@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -7091,7 +7091,7 @@
 "functions":[
 {
 "address":"0x142939340",
-"symbol":"?NvAPI_GetHDCPLinkParameters@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_GetHDCPLinkParameters@@YA?AW4_NvAPI_Status@@PEAUNV_3D_APP_INFO_V2@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -7117,7 +7117,7 @@
 "functions":[
 {
 "address":"0x14294c330",
-"symbol":"?NvAPI_QueryUnderscanCap@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_QueryUnderscanCap@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -7377,7 +7377,7 @@
 "functions":[
 {
 "address":"0x142948930",
-"symbol":"?NvAPI_SetDisplayPort@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_SetDisplayPort@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -7481,7 +7481,7 @@
 "functions":[
 {
 "address":"0x142949d50",
-"symbol":"?NvAPI_SetDVCLevelEx@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_SetDVCLevelEx@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -7793,7 +7793,7 @@
 "functions":[
 {
 "address":"0x14294a5f0",
-"symbol":"?NvAPI_SetTVEncoderControls@@YA?AW4_NvAPI_Status@@PEAUNvPhysicalGpuHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
+"symbol":"?NvAPI_SetTVEncoderControls@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@KPEAU_NV_GPU_CONNECTOR_INFO_V1@@@Z",
 "size":354
 }
 ],
@@ -8625,7 +8625,7 @@
 "functions":[
 {
 "address":"0x142961800",
-"symbol":"?NvAPI_Stereo_GetStereoSupport@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_Stereo_GetStereoSupport@@YA?AW4_NvAPI_Status@@PEAUNvMonitorHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -10271,7 +10271,7 @@
 "functions":[
 {
 "address":"0x14295f830",
-"symbol":"?NvAPI_VIO_SetConfig@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_VIO_SetConfig@@YA?AW4_NvAPI_Status@@PEAUNvVioHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -10349,7 +10349,7 @@
 "functions":[
 {
 "address":"0x14295ff10",
-"symbol":"?NvAPI_VIO_SetSyncDelay@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_VIO_SetSyncDelay@@YA?AW4_NvAPI_Status@@PEAUNvVioHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
@@ -10401,7 +10401,7 @@
 "functions":[
 {
 "address":"0x14295f410",
-"symbol":"?NvAPI_VIO_Status@@YA?AW4_NvAPI_Status@@PEAUNvDisplayHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
+"symbol":"?NvAPI_VIO_Status@@YA?AW4_NvAPI_Status@@PEAUNvVioHandle__@@PEAU_NV_HDCP_INFO_V2@@@Z",
 "size":346
 }
 ],
