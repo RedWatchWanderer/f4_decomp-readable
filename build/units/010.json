@@ -43302,7 +43302,7 @@
 "functions":[
 {
 "address":"0x141505020",
-"symbol":"?hkContainerHeapAllocator_Allocator_getAllocatedSize@ns_hkContainerHeapAllocator_Allocator_getAllocatedSize@@YAX_K0I@Z",
+"symbol":"?hkContainerHeapAllocator_Allocator_getAllocatedSize@ns_hkContainerHeapAllocator_Allocator_getAllocatedSize@@YAH_K0I@Z",
 "size":55
 },
 {
@@ -43317,7 +43317,7 @@
 },
 {
 "address":"0x1415050d0",
-"symbol":"?hkContainerDebugAllocator_Allocator_bufAlloc@ns_hkContainerDebugAllocator_Allocator_bufAlloc@@YAX_K0@Z",
+"symbol":"?hkContainerDebugAllocator_Allocator_bufAlloc@ns_hkContainerDebugAllocator_Allocator_bufAlloc@@YAPEAX_K0@Z",
 "size":40
 },
 {
@@ -43337,7 +43337,7 @@
 },
 {
 "address":"0x1415051c0",
-"symbol":"?hkContainerDebugAllocator_Allocator_getAllocatedSize@ns_hkContainerDebugAllocator_Allocator_getAllocatedSize@@YAX_K0I@Z",
+"symbol":"?hkContainerDebugAllocator_Allocator_getAllocatedSize@ns_hkContainerDebugAllocator_Allocator_getAllocatedSize@@YAH_K0I@Z",
 "size":55
 },
 {
@@ -52824,7 +52824,7 @@
 },
 {
 "address":"0x14174c9a0",
-"symbol":"?hkMemoryAllocator_bufAlloc@@YAXPEAVhkMemoryAllocator@@PEAUObject2@@@Z",
+"symbol":"?hkMemoryAllocator_bufAlloc@@YAPEAXPEAVhkMemoryAllocator@@PEAUObject2@@@Z",
 "size":9
 },
 {

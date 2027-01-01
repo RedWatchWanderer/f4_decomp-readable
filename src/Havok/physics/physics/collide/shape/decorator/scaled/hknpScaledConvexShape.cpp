@@ -144,9 +144,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfSupportVertices(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfSupportVertices();
+    return apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices
 
@@ -300,9 +300,9 @@ struct hknpScaledConvexShapeBase
 
 
 
-void hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
+int hknpScaledConvexShapeBase_getNumberOfFaces(const hknpScaledConvexShapeBase* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfFaces();
+    return apArg1->m_coreShape->getNumberOfFaces();
 }
 }   // namespace ns_hknpScaledConvexShapeBase_getNumberOfFaces
 

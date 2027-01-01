@@ -38031,7 +38031,7 @@
 },
 {
 "address":"0x1418bb8e0",
-"symbol":"?hkAllocateChunk_void@ns_hkAllocateChunk_void@@YAXI@Z",
+"symbol":"?hkAllocateChunk_void@ns_hkAllocateChunk_void@@YAPEAXI@Z",
 "size":38
 },
 {

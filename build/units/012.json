@@ -57805,12 +57805,12 @@
 },
 {
 "address":"0x141897760",
-"symbol":"?hknpDecoratorShape_getMutationSignals@ns_hknpDecoratorShape_getMutationSignals@@YAXPEAUhknpDecoratorShape@1@@Z",
+"symbol":"?hknpDecoratorShape_getMutationSignals@ns_hknpDecoratorShape_getMutationSignals@@YAPEAVhknpShapeSignals@@PEAUhknpDecoratorShape@1@@Z",
 "size":11
 },
 {
 "address":"0x141897780",
-"symbol":"?hknpDecoratorShape_getNumberOfSupportVertices@@YAXPEBVhknpDecoratorShape@@@Z",
+"symbol":"?hknpDecoratorShape_getNumberOfSupportVertices@@YAHPEBVhknpDecoratorShape@@@Z",
 "size":11
 },
 {
@@ -57830,7 +57830,7 @@
 },
 {
 "address":"0x141897800",
-"symbol":"?hknpDecoratorShape_getNumberOfFaces@@YAXPEBVhknpDecoratorShape@@@Z",
+"symbol":"?hknpDecoratorShape_getNumberOfFaces@@YAHPEBVhknpDecoratorShape@@@Z",
 "size":11
 },
 {
@@ -58217,7 +58217,7 @@
 },
 {
 "address":"0x1416df630",
-"symbol":"?hknpScaledConvexShapeBase_getNumberOfSupportVertices@ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices@@YAXPEBUhknpScaledConvexShapeBase@1@@Z",
+"symbol":"?hknpScaledConvexShapeBase_getNumberOfSupportVertices@ns_hknpScaledConvexShapeBase_getNumberOfSupportVertices@@YAHPEBUhknpScaledConvexShapeBase@1@@Z",
 "size":11
 },
 {
@@ -58232,7 +58232,7 @@
 },
 {
 "address":"0x1416dfad0",
-"symbol":"?hknpScaledConvexShapeBase_getNumberOfFaces@ns_hknpScaledConvexShapeBase_getNumberOfFaces@@YAXPEBUhknpScaledConvexShapeBase@1@@Z",
+"symbol":"?hknpScaledConvexShapeBase_getNumberOfFaces@ns_hknpScaledConvexShapeBase_getNumberOfFaces@@YAHPEBUhknpScaledConvexShapeBase@1@@Z",
 "size":11
 },
 {

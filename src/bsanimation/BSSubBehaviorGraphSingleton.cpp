@@ -5192,12 +5192,12 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(BSTScatterTableBas
 
 // Adds the key to the table: hashes the key's id, then inserts it into the
 // bucket chain that the hash selects.
-void BSTScatterTableBase_RemoveImpl_SubgraphHandle(BSTScatterTableBase* self, void* aKey)
+bool BSTScatterTableBase_RemoveImpl_SubgraphHandle(BSTScatterTableBase* self, void* aKey)
 {
     uint32_t entryIndex;
     uint64_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *(uint64_t*)aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, self->pTable, static_cast<uint32_t>(hash), aKey, entryIndex);
+    return BSTScatterTableKernel_ConditionalRemoveAt_SubgraphHandle(self, self->pTable, static_cast<uint32_t>(hash), aKey, entryIndex);
 }
 }   // namespace ns_BSTScatterTableBase_RemoveImpl_SubgraphHandle
 

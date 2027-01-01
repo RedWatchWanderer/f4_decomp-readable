@@ -189607,7 +189607,7 @@
 },
 {
 "address":"0x141716f40",
-"symbol":"?BSTScatterTableBase_RemoveImpl_SubgraphHandle@ns_BSTScatterTableBase_RemoveImpl_SubgraphHandle@@YAXPEAUBSTScatterTableBase@1@PEAX@Z",
+"symbol":"?BSTScatterTableBase_RemoveImpl_SubgraphHandle@ns_BSTScatterTableBase_RemoveImpl_SubgraphHandle@@YA_NPEAUBSTScatterTableBase@1@PEAX@Z",
 "size":73
 },
 {

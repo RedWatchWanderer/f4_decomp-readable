@@ -19723,7 +19723,7 @@
 },
 {
 "address":"0x1417d3f90",
-"symbol":"?StructArrayImplementation_Object_getClass@Object@ns_StructArrayImplementation_Object_getClass@@QEAAXXZ",
+"symbol":"?StructArrayImplementation_Object_getClass@Object@ns_StructArrayImplementation_Object_getClass@@QEAAPEBVhkDataClassImpl@@XZ",
 "size":11
 },
 {

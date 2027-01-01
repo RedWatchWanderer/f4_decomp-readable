@@ -12233,12 +12233,12 @@ struct Object {
     uint64_t unk08;  // 08
     StructArrayImplementation* m_impl;  // 10
 
-    void StructArrayImplementation_Object_getClass();
+    const hkDataClassImpl* StructArrayImplementation_Object_getClass();
 };
 
-void Object::StructArrayImplementation_Object_getClass()
+const hkDataClassImpl* Object::StructArrayImplementation_Object_getClass()
 {
-    m_impl->getClass();
+    return m_impl->getClass();
 }
 }   // namespace ns_StructArrayImplementation_Object_getClass
 

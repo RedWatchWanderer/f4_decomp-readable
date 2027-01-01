@@ -112,9 +112,9 @@ struct hknpDecoratorShape
 
 
 
-void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
+hknpShapeSignals* hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getMutationSignals();
+    return apArg1->m_coreShape->getMutationSignals();
 }
 }   // namespace ns_hknpDecoratorShape_getMutationSignals
 
@@ -123,9 +123,9 @@ void hknpDecoratorShape_getMutationSignals(hknpDecoratorShape* apArg1)
 
 
 
-void hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
+int hknpDecoratorShape_getNumberOfSupportVertices(const hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfSupportVertices();
+    return apArg1->m_coreShape->getNumberOfSupportVertices();
 }
 
 // @f4 0x1418977a0  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:63
@@ -232,9 +232,9 @@ void hknpDecoratorShape_convertVertexIdsToVertices(hknpDecoratorShape* apArg1)
 
 
 
-void hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
+int hknpDecoratorShape_getNumberOfFaces(const hknpDecoratorShape* apArg1)
 {
-    apArg1->m_coreShape->getNumberOfFaces();
+    return apArg1->m_coreShape->getNumberOfFaces();
 }
 
 // @f4 0x141897820  Havok/physics/physics/collide/shape/decorator/hknpDecoratorShape.cpp:83
