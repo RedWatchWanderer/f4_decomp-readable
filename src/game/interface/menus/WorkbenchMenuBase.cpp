@@ -1633,8 +1633,8 @@ struct Object6;
 
 struct Object
 {
-    void** m0;
-    uint32_t m8;
+    void** pBuffer;
+    uint32_t iAllocSize;
     uint8_t padc[0x4];
     uint8_t m10;
 };
@@ -1686,7 +1686,7 @@ uint32_t BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(Object* aP0, Objec
     allocatorFunctor.m0 = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocatorFunctor.m8 = aP0;
 
-    uint32_t index = BSTArrayBase_AddUninitialized((uint8_t*)aP0 + 0x10, &allocatorFunctor, aP0->m8, 8);
+    uint32_t index = BSTArrayBase_AddUninitialized((uint8_t*)aP0 + 0x10, &allocatorFunctor, aP0->iAllocSize, 8);
     int32_t decrementValue = -1;
 
     if (index != 0xffffffff)
@@ -1697,7 +1697,7 @@ uint32_t BSTArray_Add_NiPointer_TESObjectREFR_PlayerCharacter(Object* aP0, Objec
             _InterlockedIncrement((long*)&item->m28);
         }
 
-        Object4* destination = (Object4*)(aP0->m0 + index);
+        Object4* destination = (Object4*)(aP0->pBuffer + index);
         if (destination != 0)
         {
             destination->m0 = item;

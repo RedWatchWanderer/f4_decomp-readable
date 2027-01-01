@@ -2943,7 +2943,7 @@ struct Button
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
-    virtual void vf70();
+    virtual void Restart();
     virtual void vf71();
     virtual bool OnEvent(EventId*);
 };
@@ -3522,7 +3522,7 @@ struct DisplayObjectBase
     virtual void vf67();
     virtual void vf68();
     virtual void vf69();
-    virtual void vf70();
+    virtual void Restart();
 };
 
 struct Button
@@ -3545,7 +3545,7 @@ void Button::Restart()
             DisplayObjectBase* c = group->data[i].pCharacter;
             if (c != 0)
             {
-                c->vf70();
+                c->Restart();
             }
         }
         group = (StateGroup*)((uint8_t*)group + 0x20);
@@ -3635,7 +3635,7 @@ struct DisplayObjectBase {
     virtual void unk260();
     virtual void unk268();
     virtual void unk270();
-    virtual void unk278(uint8_t flag);
+    virtual void SetStateChangeFlags(uint8_t flag);
 };
 
 struct Slot {
@@ -3668,7 +3668,7 @@ void Scaleform_GFx_Button_SetStateChangeFlags(Button* owner, uint8_t flag)
         {
             DisplayObjectBase* entry = group->slots[i].entry;
             if (entry)
-                entry->unk278(flag);
+                entry->SetStateChangeFlags(flag);
         }
     }
 }

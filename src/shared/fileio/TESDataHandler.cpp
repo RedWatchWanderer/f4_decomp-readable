@@ -7125,7 +7125,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_48af346b(int64_t self,uint64_t
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
           value1 = *get;
-          if ((value1 != 0) && (*(char *)(value1 + 0x44) == '\b')) {
+          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
@@ -7171,7 +7171,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_75764778(int64_t self,uint64_t
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
           value1 = *get;
-          if ((value1 != 0) && (*(char *)(value1 + 0x44) == '\b')) {
+          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
@@ -7219,7 +7219,7 @@ uint64_t GridCellArray_ForEachAttachedCell_lambda_dbd4a933(int64_t self,uint64_t
         do {
           get = (int64_t *)GridCellArray_Get((uint64_t)(self),(uint32_t)(x),(uint32_t)(index2));
           value1 = *get;
-          if ((value1 != 0) && (*(char *)(value1 + 0x44) == '\b')) {
+          if ((value1 != 0) && (((TESObjectCELL*)value1)->cCellState == '\b')) {
             if (apStartCell != 0) {
               if (apStartCell != value1) goto finish;
               apStartCell = 0;
@@ -11580,17 +11580,13 @@ void BSTScatterTableBase_dtor_BSPointerHandle_char(BSTScatterTableBase* map)
 {
     BSTScatterTableEntry* entry = map->pTable;
     if (entry != 0) {
-        uint32_t remaining = map->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->pNext != 0) {
-                    uint32_t key = entry->Key;
-                    BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_char(&key, &entry->Value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = map->uiSize; remaining-- != 0;) {
+            if (entry->pNext != 0) {
+                uint32_t key = entry->Key;
+                BSTScatterTableKernel_NoOpFunctor_BSPointerHandle_char(&key, &entry->Value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(map->pThreadScrapHeap, map->pTable);
         map->uiSize = 0;

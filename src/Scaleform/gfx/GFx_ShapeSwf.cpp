@@ -3996,13 +3996,11 @@ void Scaleform_ArrayBase_Resize_FillStyleType(Scaleform_ArrayBase* object, uint6
     if (newSize > oldCount)
     {
         FillStyleType* element = object->Data_Data + oldCount;
-        uint64_t remaining = newSize - oldCount;
-        while (remaining != 0)
+        for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
         {
             if (element)
                 element->unknown008 = 0;
             ++element;
-            --remaining;
         }
     }
 }
@@ -4032,8 +4030,7 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_259(Scaleform_ArrayBase* array, 
     if (newSize <= oldCount)
         return;
     StrokeStyleType* element = array->Data_Data + oldCount;
-    uint64_t remaining = newSize - oldCount;
-    while (remaining != 0)
+    for (uint64_t remaining = newSize - oldCount; remaining != 0; --remaining)
     {
         if (element)
         {
@@ -4041,7 +4038,6 @@ void Scaleform_ArrayBase_Resize_StrokeStyleType_259(Scaleform_ArrayBase* array, 
             element->pDashes = 0;
         }
         ++element;
-        --remaining;
     }
 }
 }   // namespace ns_Scaleform_ArrayBase_Resize_StrokeStyleType_259

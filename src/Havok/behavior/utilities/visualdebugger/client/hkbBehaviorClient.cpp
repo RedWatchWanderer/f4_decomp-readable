@@ -964,15 +964,10 @@ extern void hkbBehaviorClient_rebuildScripts(uint64_t, uint64_t);
 void hkbBehaviorClient_rebuildScriptsAll(int64_t self)
 {
   int64_t characterStateByIndex;
-  int index;
 
-  index = 0;
-  if (0 < ((fields::hkbBehaviorClient *)self)->m_characters_m_size) {
-    do {
-      characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
-      hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
-      index = index + 1;
-    } while (index < ((fields::hkbBehaviorClient *)self)->m_characters_m_size);
+  for (int index = 0; index < ((fields::hkbBehaviorClient *)self)->m_characters_m_size; ++index) {
+    characterStateByIndex = hkbBehaviorClient_getCharacterStateByIndex((uint64_t)(self), (uint32_t)(index));
+    hkbBehaviorClient_rebuildScripts((uint64_t)(self), (uint64_t)(*(uint64_t *)(characterStateByIndex + 0x70)));
   }
   return;
 }
@@ -1491,6 +1486,12 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
 
 // @f4 0x141f46f40  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1044
 namespace ns_hkbBehaviorClient_handleSimulationStateInfo {
+struct hkbSimulationStateInfo
+{
+    char pad0[0x10];
+    uint8_t m_simulationState; // +0x10
+};
+
 
 void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
 {
@@ -1499,12 +1500,12 @@ void hkbBehaviorClient_handleSimulationStateInfo(int64_t self,int64_t info)
   int index;
 
   index = 0;
-  ((fields::hkbBehaviorClient *)self)->m_simulationState_m_storage = *(uint8_t *)(info + 0x10);
+  ((fields::hkbBehaviorClient *)self)->m_simulationState_m_storage = ((hkbSimulationStateInfo*)info)->m_simulationState;
   if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-      ((hkbBehaviorClientListener *)listeners_m_data)->onSimulationStateChanged((hkbBehaviorClient *)self, *(uint8_t *)(info + 0x10));
+      ((hkbBehaviorClientListener *)listeners_m_data)->onSimulationStateChanged((hkbBehaviorClient *)self, ((hkbSimulationStateInfo*)info)->m_simulationState);
       index = index + 1;
       index2 = index2 + 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -2982,7 +2983,7 @@ struct hkReferencedObject {
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void destroy();
+    virtual void deleteThisReferencedObject();
     union {
         struct {
             uint16_t refCount;
@@ -3010,7 +3011,7 @@ struct hkReferencedObject {
                 long newVal = (oldVal & 0xFFFF0000) | ((oldVal - 1) & 0xFFFF);
                 if (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newVal, oldVal) == oldVal) {
                     if (static_cast<uint16_t>(newVal) == 0) {
-                        const_cast<hkReferencedObject*>(this)->destroy();
+                        const_cast<hkReferencedObject*>(this)->deleteThisReferencedObject();
                     }
                     break;
                 }
@@ -3049,7 +3050,7 @@ struct hkReferencedObject {
     virtual void dtor() = 0;
     virtual void f08() = 0;
     virtual void getClassType() = 0;
-    virtual void deleteThis() const = 0;
+    virtual void deleteThisReferencedObject() const = 0;
     union {
         long m_refCountAndSize;
         struct {
@@ -3085,7 +3086,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&p->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((int16_t)nextVal == 0) {
-                p->deleteThis();
+                p->deleteThisReferencedObject();
             }
         }
         m_pntr = 0;
@@ -3110,7 +3111,7 @@ struct hkRefPtr {
                 nextVal = oldVal ^ (((oldVal - 1) ^ oldVal) & 0xFFFF);
             } while (_InterlockedCompareExchange((long*)&old->m_refCountAndSize, nextVal, oldVal) != oldVal);
             if ((int16_t)nextVal == 0) {
-                old->deleteThis();
+                old->deleteThisReferencedObject();
             }
         }
         m_pntr = rp.m_pntr;

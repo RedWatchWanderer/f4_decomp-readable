@@ -4198,11 +4198,10 @@ void std_Tree_Erase_wchar_t(__int64 value, __int64 obj)
                 if (value2 != 0) {
                     ((Callback)value2)(value3);
                     value2 = std_Alloc_destroy_Fn_data;
-                    goto done;
+                } else {
+                    ((Callback)imp_free)(value3);
                 }
-                ((Callback)imp_free)(value3);
             }
-            done:
             *(__int64*)(ptr + 0x38) = 7;
             value4 = ptr;
             *(__int64*)(ptr + 0x30) = 0;

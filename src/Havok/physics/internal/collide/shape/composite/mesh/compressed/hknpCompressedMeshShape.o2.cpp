@@ -3418,7 +3418,7 @@ struct hknpCompressedMeshShapeCinfo;
 struct Object
 {
     uint8_t pad0[0x8];
-    GeometryProvider* m8; // +0x8
+    GeometryProvider* m_provider; // +0x8
 };
 
 struct GeometryProvider
@@ -3437,7 +3437,7 @@ struct hknpCompressedMeshShapeCinfo
 
 void hkcdStaticMeshTree_BuildGeometryProvider_getVertex(Object* apArg1)
 {
-    apArg1->m8->m_cInfo->getVertex();
+    apArg1->m_provider->m_cInfo->getVertex();
 }
 }   // namespace ns_hkcdStaticMeshTree_BuildGeometryProvider_getVertex
 

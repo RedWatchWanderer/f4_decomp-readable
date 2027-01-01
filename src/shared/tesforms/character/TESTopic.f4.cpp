@@ -822,8 +822,7 @@ void TESTopic::InitSDM()
     MemoryContextScope ctx0(0x62);
     Ent *e = pTopicSubtypeData;
     uint8_t *obj;
-    int n = 0;
-    do {
+    for (int n = 0; n != 0x7d; ++n) {
         uint64_t prefix = e->prefix;
         int64_t idx = e->idx;
         struct { char *f0; uint32_t f1; } csettingName;
@@ -869,8 +868,7 @@ void TESTopic::InitSDM()
             csettingName.f0 = 0;
         }
         ++e;
-        ++n;
-    } while (n != 0x7d);
+    }
 }
 }   // namespace ns_TESTopic_InitSDM
 

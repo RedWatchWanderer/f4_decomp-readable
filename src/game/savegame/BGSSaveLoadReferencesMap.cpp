@@ -1188,8 +1188,7 @@ void BSTScatterTableBase_dtor_uint_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -1241,8 +1240,7 @@ void BSTScatterTableBase_dtor_BGSCellNumericIDArrayMap(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCellNumericIDArrayMap(entry, &entry->owner);
                 entry->data = 0;

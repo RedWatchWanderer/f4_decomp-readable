@@ -1891,7 +1891,7 @@ struct ActorInventoryEvent
 struct Object3
 {
     uint8_t pad0[0x130];
-    void* m130;
+    void* pLEFT_WEAPON_SPEED_MULT;
 };
 
 struct Object4
@@ -1939,8 +1939,8 @@ int EnhanceWeaponEffect_ProcessEvent(Object* apThis, const ActorInventoryEvent& 
     sink = (Object4*)(base - 0xb8);
     psecondaryActorValue = (ActorValueInfo *)((EnhanceWeaponEffect *)sink)->GetAdditionalActorValue();
     instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance();
-    if ((*(void**)(base - 0x20) == instance->m130) ||
-        ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->m130))))
+    if ((*(void**)(base - 0x20) == instance->pLEFT_WEAPON_SPEED_MULT) ||
+        ((psecondaryActorValue != 0) && ((instance = (Object3*)BSTSingletonImplicit_ActorValue_QInstance(), psecondaryActorValue == instance->pLEFT_WEAPON_SPEED_MULT))))
     {
         bleft = true;
     }

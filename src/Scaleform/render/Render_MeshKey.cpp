@@ -1121,7 +1121,7 @@ public:
 	virtual void HitTestShape();  // 40
 	virtual void GetLayerCount();  // 48
 	virtual void GetFillCount();  // 50
-	virtual void Slot11(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 58
+	virtual void GetFillData(void* a_first, void* a_second, void* a_third, void* a_fourth);  // 58
 };
 
 // The shared part the owner points to.
@@ -1147,7 +1147,7 @@ struct MeshKeySet
 // Forwards to slot 11 of the shared part's interface.
 void MeshKeySet::Scaleform_Render_MeshKeySet_GetFillData(void* data, void* layer, void* fillIndex, void* meshGenFlags)
 {
-	pDelegate->m_interface.Slot11(data, layer, fillIndex, meshGenFlags);
+	pDelegate->m_interface.GetFillData(data, layer, fillIndex, meshGenFlags);
 }
 }   // namespace ns_Scaleform_Render_MeshKeySet_GetFillData
 

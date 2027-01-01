@@ -9713,25 +9713,21 @@ struct Inner {
 
 extern "C" void BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb(BGSTypedKeywordValueArray_2* self, Sub* aFunc)
 {
-    uint32_t i = 0;
-    if (self->uiSize > 0) {
-        do {
-            void* rbp = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->pArray[i]);
-            Inner* inner = reinterpret_cast<Inner*>(aFunc->arEntry);
-            uint8_t* p;
-            if (inner->flags & 0x80000000U) {
-                p = reinterpret_cast<uint8_t*>(inner) + 0x10;
-            } else {
-                p = inner->unk10;
-            }
-            void* r = BGSInventoryItem_GetStackAt(*aFunc->apItem, *reinterpret_cast<uint16_t*>(p));
-            bool res = UIUtils_ShouldShowModSlot(rbp, *aFunc->apItem, r, aFunc->containerToEvalA);
-            *aFunc->shouldShowASlot = res;
-            if (*aFunc->shouldShowASlot != 0) {
-                break;
-            }
-            ++i;
-        } while (i < self->uiSize);
+    for (uint32_t i = 0; i < self->uiSize; ++i) {
+        void* rbp = BGSKeyword_GetTypedKeywordByIndex(BGSKeyword::AttachPoint, self->pArray[i]);
+        Inner* inner = reinterpret_cast<Inner*>(aFunc->arEntry);
+        uint8_t* p;
+        if (inner->flags & 0x80000000U) {
+            p = reinterpret_cast<uint8_t*>(inner) + 0x10;
+        } else {
+            p = inner->unk10;
+        }
+        void* r = BGSInventoryItem_GetStackAt(*aFunc->apItem, *reinterpret_cast<uint16_t*>(p));
+        bool res = UIUtils_ShouldShowModSlot(rbp, *aFunc->apItem, r, aFunc->containerToEvalA);
+        *aFunc->shouldShowASlot = res;
+        if (*aFunc->shouldShowASlot != 0) {
+            break;
+        }
     }
 }
 }   // namespace ns_BGSTypedKeywordValueArray_2_ForEachKeyword_lambda_62d768cb

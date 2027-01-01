@@ -1168,37 +1168,32 @@ extern "C" void TESLeveledList_SaveGame(TESLeveledList* src, BGSSaveFormBuffer* 
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = first;
     apSaveGameBuffer->iBufferPosition = idx;
 
-    uint32_t i = 0;
-    if (src->ucScriptListCount > 0) {
-        do {
-            void** items = src->pScriptAddedListA;
-            Item* item = reinterpret_cast<Item*>(items[i]);
-            BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
+    for (uint32_t i = 0; i < src->ucScriptListCount; ++i) {
+        void** items = src->pScriptAddedListA;
+        Item* item = reinterpret_cast<Item*>(items[i]);
+        BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, *reinterpret_cast<void**>(item), 0);
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u122 = item->u12;
-            if (idx2 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
-            apSaveGameBuffer->iBufferPosition = idx2;
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx2 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u122 = item->u12;
+        if (idx2 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx2);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u122;
+        apSaveGameBuffer->iBufferPosition = idx2;
 
-            items = src->pScriptAddedListA;
-            item = reinterpret_cast<Item*>(items[i]);
-            uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
-            std::atomic_signal_fence(std::memory_order_seq_cst);
-            uint16_t u102 = item->u10;
-            if (idx3 > apSaveGameBuffer->iBufferSize) {
-                BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
-            }
-            *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
-            apSaveGameBuffer->iBufferPosition = idx3;
-
-            ++i;
-        } while (i < src->ucScriptListCount);
+        items = src->pScriptAddedListA;
+        item = reinterpret_cast<Item*>(items[i]);
+        uint32_t idx3 = apSaveGameBuffer->iBufferPosition + 2;
+        std::atomic_signal_fence(std::memory_order_seq_cst);
+        uint16_t u102 = item->u10;
+        if (idx3 > apSaveGameBuffer->iBufferSize) {
+            BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, idx3);
+        }
+        *reinterpret_cast<uint16_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = u102;
+        apSaveGameBuffer->iBufferPosition = idx3;
     }
 }
 }   // namespace ns_TESLeveledList_SaveGame
@@ -2522,8 +2517,7 @@ void BSTScatterTableBase_dtor_TESLeveledList(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESLeveledList(entry, &entry->owner);
                 entry->data = 0;

@@ -331,7 +331,7 @@ struct NiStream {
 
 struct Reader {
     uint8_t unk00[8];
-    uint64_t unk08;
+    uint64_t m_uiAbsoluteCurrentPos;
 };
 
 extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
@@ -339,13 +339,13 @@ extern "C" void NiStream_LoadCString(NiStream* self, void** pcString)
     Reader* reader = static_cast<Reader*>(self->m_pkIstr);
     int32_t count;
     uint64_t read = reinterpret_cast<NiBinaryStream*>(reader)->DoRead(&count, 4);
-    reader->unk08 += read;
+    reader->m_uiAbsoluteCurrentPos += read;
     if (count > 0) {
         void* buf = NiMalloc_uint64(static_cast<int64_t>(count + 1));
         *pcString = buf;
         Reader* reader2 = static_cast<Reader*>(self->m_pkIstr);
         uint64_t read2 = reinterpret_cast<NiBinaryStream*>(reader2)->DoRead(buf, static_cast<int64_t>(count));
-        reader2->unk08 += read2;
+        reader2->m_uiAbsoluteCurrentPos += read2;
         reinterpret_cast<uint8_t*>(*pcString)[static_cast<int64_t>(count)] = 0;
         return;
     }
@@ -659,6 +659,12 @@ public:
 	virtual void GetBufferInfo();
 	virtual unsigned __int64 DoRead(void*, unsigned int);
 	unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Read(void* apBuffer, unsigned auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct Local8
@@ -684,8 +690,7 @@ void NiStream::ReadLinkID()
 {
 	Local8 uiLinkID;
 	NiBinaryStream* p3982 = m_pkIstr;
-	unsigned __int64 r0 = p3982->DoRead(&uiLinkID, 4);
-	p3982->m_uiAbsoluteCurrentPos = p3982->m_uiAbsoluteCurrentPos + r0;
+	p3982->Read(&uiLinkID, 4);
 	Type* v1 = pLinkIDAS;
 	unsigned int capacity2 = v1->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&v1->k0);
@@ -1787,8 +1792,7 @@ bool NiStream_SaveStream(NiStream* stream)
     NiStream_UpdateObjectGroups(stream);
     NiStream_SaveObjectGroups(stream);
 
-    uint32_t i = 0;
-    while (i < stream->m_kObjects_m_uiSize)
+    for (uint32_t i = 0; i < stream->m_kObjects_m_uiSize; ++i)
     {
         NiObject* object = stream->m_kObjects_m_pBase[i];
         uint64_t before = stream->m_pkOstr->GetPosition();
@@ -1817,14 +1821,12 @@ bool NiStream_SaveStream(NiStream* stream)
             }
         }
         sizes->m_pBase[i] = delta;
-        ++i;
     }
 
     stream->SaveTopLevelObjects();
     stream->SaveObjectSizeTable(link);
 
-    uint32_t j = 0;
-    while (j < stream->m_kObjects_m_uiSize)
+    for (uint32_t j = 0; j < stream->m_kObjects_m_uiSize; ++j)
     {
         NiObject* object = stream->m_kObjects_m_pBase[j];
         if (object)
@@ -1834,7 +1836,6 @@ bool NiStream_SaveStream(NiStream* stream)
             if (count0 == 0)
                 object->DeleteThis();
         }
-        ++j;
     }
 
     stream->m_kObjects_m_uiSize = 0;
@@ -2024,6 +2025,12 @@ public:
     virtual uint64_t DoWrite(const void* buffer, uint64_t bytes);
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    uint64_t Write(const void* apBuffer, uint64_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Object stream; only the fields used here.
@@ -2043,7 +2050,7 @@ uint64_t NiStream::PreSaveObjectSizeTable()
     uint32_t uiStandInValue = 0;
     for (uint32_t ui = 0; ui < m_kObjects_m_uiSize; ++ui) {
         NiBinaryStream* output = m_pkOstr;
-        output->m_uiAbsoluteCurrentPos += output->DoWrite(&uiStandInValue, 4);
+        output->Write(&uiStandInValue, 4);
     }
     return uiOffset;
 }
@@ -2092,6 +2099,12 @@ struct NiBinaryStream
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);
     size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct CountedArray
@@ -2142,7 +2155,7 @@ bool NiStream_LoadObjectSizeTable(BSStream* self)
     {
         NiBinaryStream* s = self->m_pkIstr;
         uint32_t v = 0;
-        s->m_uiAbsoluteCurrentPos += s->DoRead(&v, 4);
+        s->Read(&v, 4);
         values->SetAt(ui, v);
     }
     return true;
@@ -2579,7 +2592,7 @@ struct Stream
 
 void NiBinaryStreamSave_bool(Stream* os, const void* pValue, unsigned int uiNumEls)
 {
-	os->m_uiAbsoluteCurrentPos += os->DoWrite(pValue, uiNumEls);
+	reinterpret_cast<NiBinaryStream*>(os)->Write(pValue, uiNumEls);
 }
 
 // @f4 0x141bbcaa0  gamebryo/corelibs/nimain/NiStream.inl:48
@@ -3663,17 +3676,13 @@ extern "C" void NiTStringTemplateMap_dtor_NiObject(NiTStringTemplateMap* self)
 {
     self->vtable = &NiTStringTemplateMap_vftable_NiObject;
     if (self->m_bCopy != 0) {
-        uint32_t i = 0;
-        if (self->m_uiHashSize > 0) {
-            do {
-                NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
-                while (pkItem != nullptr) {
-                    void* p = pkItem->m_key;
-                    pkItem = pkItem->m_pkNext;
-                    NiFree_NiMemoryDefines(p);
-                }
-                ++i;
-            } while (i < self->m_uiHashSize);
+        for (uint32_t i = 0; i < self->m_uiHashSize; ++i) {
+            NiTMapItem_char_ptr_NiObject_void* pkItem = self->m_ppkHashTable[i];
+            while (pkItem != nullptr) {
+                void* p = pkItem->m_key;
+                pkItem = pkItem->m_pkNext;
+                NiFree_NiMemoryDefines(p);
+            }
         }
     }
     self->vtable = &NiTPointerMap_char_NiObject_cdecl_void_vftable;
@@ -5292,7 +5301,7 @@ void NiTLargeArray_unsigned_int_NiTMallocInterface_unsigned_int_RemoveAll(Contai
 namespace ns_NiTLargeArray_RemoveAll {
 struct NiRefObject {
     virtual void unk00();
-    virtual void release();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -5312,7 +5321,7 @@ void NiTLargeArray_RemoveAll(NiTLargeArray* container)
             container->m_pBase[i] = 0;
             long count0 = _InterlockedDecrement(&object->m_uiRefCount);
             if (count0 == 0)
-                object->release();
+                object->DeleteThis();
         }
     }
     container->m_uiSize = 0;

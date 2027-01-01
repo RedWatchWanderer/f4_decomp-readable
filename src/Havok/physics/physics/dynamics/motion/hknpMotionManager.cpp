@@ -104,7 +104,7 @@ MotionIterator* hknpMotionManager_MotionIterator_ctor(MotionIterator* object, co
 struct Bounds
 {
     uint64_t m_bodyManager;
-    uint64_t unk08;
+    uint64_t m_motions_m_data;
     uint32_t m_motions_m_size;
     uint32_t m_motions_m_capacityAndFlags;
     uint32_t unk18;
@@ -120,7 +120,7 @@ Bounds* hknpMotionManager_ctor(Bounds* bounds)
 {
     uint32_t zero = 0;
     bounds->m_motions_m_capacityAndFlags = 0x80000000;
-    memset(&bounds->unk08, zero, 12);
+    memset(&bounds->m_motions_m_data, zero, 12);
     bounds->m_firstFreeMotionId = 0x7fffffff;
     bounds->unk20 = 0x7fffffff;
     memset(&bounds->unk28, zero, 20);

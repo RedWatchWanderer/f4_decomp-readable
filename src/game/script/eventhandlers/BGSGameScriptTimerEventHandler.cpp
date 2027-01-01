@@ -1362,7 +1362,7 @@ struct BSStorage {
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
-    virtual uint32_t unk28(uint32_t size, uint32_t* value);
+    virtual uint32_t Write(uint32_t size, uint32_t* value);
 
     uint64_t unk08Field;
     StreamBuffer* upStreamBuffer;
@@ -1430,7 +1430,7 @@ int32_t State::operator()(GameScript_TimerEventHandler_WaitingTimer* source, uin
                 ++buffer->pHead;
             }
         } else {
-            result = storage->unk28(4, &valueToWrite);
+            result = storage->Write(4, &valueToWrite);
         }
 
         *state->bretVal = (result == 0);

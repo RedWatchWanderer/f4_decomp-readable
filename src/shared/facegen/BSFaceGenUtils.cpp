@@ -3062,17 +3062,17 @@ struct Object
 	unsigned __int64 u0;
 	unsigned __int64 u8;
 	unsigned __int64 u10;
-	unsigned __int64 u18;
-	unsigned __int64 u20;
+	unsigned __int64 uimapIndex;
+	unsigned __int64 layerCount;
 };
 
 Object* BSFaceGenUtils_lambda_5f145208_ctor(Object* apThis, unsigned __int64 _ArFaceGenData, unsigned __int64 _LayerTexIDA, unsigned __int64 _TexIDA, unsigned __int64 _UimapIndex, unsigned __int64 _LayerCount)
 {
 	apThis->u0 = _ArFaceGenData;
 	apThis->u8 = _LayerTexIDA;
-	apThis->u18 = _UimapIndex;
+	apThis->uimapIndex = _UimapIndex;
 	apThis->u10 = _TexIDA;
-	apThis->u20 = _LayerCount;
+	apThis->layerCount = _LayerCount;
 	return apThis;
 }
 }   // namespace ns_BSFaceGenUtils_lambda_5f145208_ctor

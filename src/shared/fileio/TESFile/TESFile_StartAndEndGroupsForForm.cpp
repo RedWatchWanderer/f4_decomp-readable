@@ -29,6 +29,12 @@ public:
     virtual void Seek(__int64 aiOffset, int aiWhence) = 0;
 
     unsigned __int64 m_uiAbsoluteCurrentPos;
+    unsigned __int64 Write(const void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: PC_PDB_2019 bssystem/bsfile.h:111
@@ -118,8 +124,7 @@ void TESFile::StartAndEndGroupsForForm(TESForm* apForm) {
             unsigned __int64 uiPos = m_pFile->GetPosition();
             pNewGroup->iGroupOffset = (unsigned int)uiPos;
             BSFile* pFile = m_pFile;
-            unsigned __int64 written = pFile->DoWrite(pNewGroup, sizeof(FORM));
-            pFile->m_uiAbsoluteCurrentPos += written;
+            unsigned __int64 written = pFile->Write(pNewGroup, sizeof(FORM));
             if (written < sizeof(FORM)) {
                 (void)*_errno();
                 fileHeaderInfo.iFormCount++;

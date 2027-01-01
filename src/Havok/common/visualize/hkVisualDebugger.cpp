@@ -99,10 +99,10 @@ void hkVisualDebugger_capture(uint8_t *self,uint8_t *outgoingMemory,uint8_t *inc
             hkErrStream_dtor(ostr);
         }
         streamWriter = hkOArchive_getStreamWriter(*(uint8_t **)(*(int64_t *)(clients_m_data + 8) + 0x30));
-        (*(vfunc_t *)(*(vfunc_t **)(*(int64_t *)streamWriter + 0x30)))(streamWriter);
+        reinterpret_cast<hkStreamWriter*>(streamWriter)->flush();
         viewerNames.m_string.m_size = 0;
         if ((int)viewerNames.m_string.m_capacityAndFlags >= 0) {
-            (**(vfunc_t **)(hkContainerTempAllocator_s_alloc + 0x20)) (&hkContainerTempAllocator_s_alloc,viewerNames.m_string.m_data,viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
+            reinterpret_cast<hkMemoryAllocator*>(&hkContainerTempAllocator_s_alloc)->bufFree(viewerNames.m_string.m_data, viewerNames.m_string.m_capacityAndFlags & 0x3fffffff);
         }
         }
     } else {

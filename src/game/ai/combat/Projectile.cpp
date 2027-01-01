@@ -8334,7 +8334,7 @@ struct EnchantmentItem
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void InitializeDataComponent();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -8456,7 +8456,7 @@ struct Actor
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void vf2();
+    virtual void InitializeDataComponent();
     virtual void vf3();
     virtual void vf4();
     virtual void vf5();
@@ -8578,14 +8578,14 @@ struct Actor
     virtual void vf121();
     virtual void vf122();
     virtual void vf123();
-    virtual MagicCaster* vf124(int);
+    virtual MagicCaster* GetMagicCaster(int);
 };
 
 struct MagicCaster
 {
     virtual void vf0();
     virtual void vf1();
-    virtual void* vf2(void*, int, void*, float, unsigned char, float, __int64);
+    virtual void* CastSpellImmediate(void*, int, void*, float, unsigned char, float, __int64);
 };
 
 
@@ -8599,8 +8599,8 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* a
             int result2 = apEnch->GetDelivery();
             if (result2 == 1)
             {
-                MagicCaster* result3 = apArg1->ptargetActor->m0->vf124(3);
-                result3->vf2(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
+                MagicCaster* result3 = apArg1->ptargetActor->m0->GetMagicCaster(3);
+                result3->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
             }
         }
     }
@@ -13835,7 +13835,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13849,7 +13849,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13876,7 +13876,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13890,7 +13890,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13917,7 +13917,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13931,7 +13931,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }
@@ -13958,7 +13958,7 @@ public:
     virtual void Unk00();
     virtual void Unk01();
     virtual void Unk02();
-    virtual void DeleteThis();  // slot 3
+    virtual void deleteThisReferencedObject();  // slot 3
 
     // Drops one reference (the low 16 bits at +8), deleting the object on the last one; nothing when its size is 0.
     void RemoveReference()
@@ -13972,7 +13972,7 @@ public:
                 next = (((old - 1) ^ old) & 0xFFFF) ^ old;
             } while (static_cast<uint32_t>(_InterlockedCompareExchange(word, next, old)) != old);
             if (!static_cast<uint16_t>(next)) {
-                DeleteThis();
+                deleteThisReferencedObject();
             }
         }
     }

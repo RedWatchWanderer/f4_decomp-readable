@@ -724,11 +724,9 @@ bool BGSSoundCategory_CategoryPaused(ChainOwner* self)
     uint8_t a = (uint8_t)(flags >> 3);
     uint8_t b = (uint8_t)(flags >> 2);
     bool bpaused = (a & 1) != 0 || (b & 1) != 0;
-    ChainNode* pparentCat = self->chain;
-    while (!bpaused && pparentCat != NULL)
+    for (ChainNode* pparentCat = self->chain; !bpaused && pparentCat != NULL; pparentCat = pparentCat->next)
     {
         bpaused = ((pparentCat->flags >> 2) & 1) != 0;
-        pparentCat = pparentCat->next;
     }
     return bpaused;
 }

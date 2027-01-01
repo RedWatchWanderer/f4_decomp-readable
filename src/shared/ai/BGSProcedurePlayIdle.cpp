@@ -2583,7 +2583,7 @@ namespace ns_atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEnt
 // Reference-counted object: virtual slots, then a 32-bit count.
 struct NiRefObject {
     virtual void VirtualSlot0();
-    virtual void VirtualSlot1();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 
@@ -2604,7 +2604,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
         NiRefObject* object = cursor->object;
         if (object != 0) {
             if ((_InterlockedDecrement(&object->m_uiRefCount) & 0x3ff) == 0) {
-                object->VirtualSlot1();
+                object->DeleteThis();
             }
         }
     }

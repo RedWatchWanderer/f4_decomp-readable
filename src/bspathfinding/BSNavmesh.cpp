@@ -7840,16 +7840,12 @@ void BSTScatterTableBase_KillTable_ushort_BSTSetKeyValuePolicy(EntryTable* table
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -7895,8 +7891,7 @@ void BSTScatterTableBase_KillTable_ushort_uint_BSTScatterTableScrapAllocator(BST
 {
     BSTScatterTableEntry_unsigned_short_unsigned_int* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = 0;
@@ -9599,16 +9594,12 @@ void BSTScatterTableBase_dtor_ushort_BSTSetKeyValuePolicy(BSTScatterTableBase* c
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_ushort_BSTSetKeyValuePolicy(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_ushort_BSTSetKeyValuePolicy(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -11677,16 +11668,12 @@ extern "C" bool BSPathingStream_Trait_BSTArray_unsigned_short_BSTArrayHeapAlloca
 
     BSTArray_unsigned_short_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
 
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint16_t* data = *reinterpret_cast<uint16_t**>(arRetVal);
-            void** vt = self->vtable;
-            typedef void (*FUN_VTABLE_FUNC2)(void*, uint16_t*);
-            FUN_VTABLE_FUNC2 func2 = reinterpret_cast<FUN_VTABLE_FUNC2>(vt[6]);
-            func2(self, data + i);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint16_t* data = *reinterpret_cast<uint16_t**>(arRetVal);
+        void** vt = self->vtable;
+        typedef void (*FUN_VTABLE_FUNC2)(void*, uint16_t*);
+        FUN_VTABLE_FUNC2 func2 = reinterpret_cast<FUN_VTABLE_FUNC2>(vt[6]);
+        func2(self, data + i);
     }
     return true;
 }
@@ -11807,13 +11794,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSNavmeshTriangleDoorPortal(BSPathing
     void (*fn)(BSPathingStreamRead*, uint32_t*) = reinterpret_cast<void (*)(BSPathingStreamRead*, uint32_t*)>(self->vtable[4]);
     fn(self, &isize);
     BSTArray_BSNavmeshTriangleDoorPortal_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + (static_cast<uint64_t>(i) << 4);
-            BSNavmeshTriangleDoorPortal_Read(item, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        uint8_t* item = reinterpret_cast<uint8_t*>(arRetVal->pBuffer) + (static_cast<uint64_t>(i) << 4);
+        BSNavmeshTriangleDoorPortal_Read(item, self);
     }
     return true;
 }
@@ -11927,13 +11910,9 @@ extern "C" bool BSPathingStream_Trait_Read_BSNavmeshCoverEdge(BSPathingStreamRea
     uint32_t isize;
     reinterpret_cast< ::BSPathingStreamRead*>(self)->DoRead(isize);
     BSTArray_BSNavmeshCoverEdge_BSTArrayHeapAllocator_SetSize(arRetVal, isize);
-    uint32_t i = 0;
-    if (isize > 0) {
-        do {
-            void** data = reinterpret_cast<void**>(arRetVal->pBuffer);
-            BSNavmeshCoverEdge_Read(data + i, self);
-            ++i;
-        } while (i < isize);
+    for (uint32_t i = 0; i < isize; ++i) {
+        void** data = reinterpret_cast<void**>(arRetVal->pBuffer);
+        BSNavmeshCoverEdge_Read(data + i, self);
     }
     return true;
 }

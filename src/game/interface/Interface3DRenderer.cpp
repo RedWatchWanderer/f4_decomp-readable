@@ -422,16 +422,14 @@ bool Interface3D_Renderer_GetHasOffscreen3D()
 
     uint32_t count = Interface3D_Renderer_Create_data;
     bool found = false;
-    uint32_t i = 0;
 
-    while (i < count) {
+    for (uint32_t i = 0; i < count; ++i) {
         if (found)
             break;
 
         ScanElement* element = reinterpret_cast<ScanElement**>(Interface3D_Renderers)[i];
         found = element->tagA != 0 && element->tagB != 0
                 && (element->first != NULL || (element->second != NULL && element->flag != 0));
-        ++i;
     }
 
     BSReadWriteLock_UnlockRead(lock);
@@ -699,14 +697,14 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     uint32_t m8; // +0x8
 };
 
 struct NiAVObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -738,7 +736,7 @@ void Renderer::MainScreen_ClearLights()
                     int count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (0 == count0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
@@ -747,7 +745,7 @@ void Renderer::MainScreen_ClearLights()
                     value7 = cur->m0;
                     if (_InterlockedDecrement((long*)&cur->m0->m_uiRefCount) == 0)
                     {
-                        value7->vf1();
+                        value7->DeleteThis();
                     }
                 }
                 cur2 = cur2 - 1;
@@ -1090,7 +1088,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -1125,7 +1123,7 @@ void Renderer::Offscreen_ClearLights()
                     long count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (!count0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)
@@ -3151,7 +3149,7 @@ struct Object4
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount;
 };
 
@@ -3161,15 +3159,13 @@ void BSShaderProperty_ClearRenderPasses(void*);
 
 void Renderer::DisableDisplays()
 {
-    unsigned int i = 0;
-    while (i < spDisplayGeometryA_iSize)
+    for (unsigned int i = 0; i < spDisplayGeometryA_iSize; ++i)
     {
         Object2* sub = (Object2*)((void**)spDisplayGeometryA_pBuffer)[i];
         void* psp = sub->m138;
         BSShaderProperty_SetFlag(sub->m138, 0 + 0x3c, 0);
         BSShaderProperty_SetFlag(psp, 0 + 0x37, 0);
         BSShaderProperty_ClearRenderPasses(psp);
-        i = i + 1;
     }
     Object3* sub2 = (Object3*)&spDisplayGeometryA_pBuffer;
     unsigned __int64 value13 = (unsigned __int64)this;
@@ -3192,7 +3188,7 @@ void Renderer::DisableDisplays()
                     long count0 = _InterlockedDecrement((long*)&cur2->m0->m_uiRefCount);
                     if (count0 == 0)
                     {
-                        value10->vf1();
+                        value10->DeleteThis();
                     }
                 }
                 cur2 = (Object4*)((uint8_t*)cur2 + 0x8);
@@ -3618,7 +3614,7 @@ struct Object2;
 struct NiNode
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     virtual void vf2();
     virtual void vf3();
     virtual void vf4();

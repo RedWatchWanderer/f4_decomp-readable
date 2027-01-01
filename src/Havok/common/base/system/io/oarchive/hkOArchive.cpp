@@ -41,7 +41,7 @@ struct hkMemoryAllocator;
 struct hkOArchive
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_writer; // +0x10
     unsigned char m_byteSwap; // +0x18
@@ -85,7 +85,7 @@ static inline void HkRemoveReference(void* p)
 
 hkOArchive* hkOArchive_ctor_hkArray(hkOArchive* apArg1, void* arr, unsigned char bs)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hkOArchive_vftable;
     (&apArg1->m_writer)[0] = 0;
     apArg1->m_byteSwap = bs;

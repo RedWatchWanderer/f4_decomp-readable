@@ -531,6 +531,12 @@ void* LinkedNode_GetFinalValue(TESCustomPackageData* node)
 
 // @f4 0x140720550  shared/ai/PackageDataCustom.cpp:1060
 namespace ns_TESCustomPackageData_GetName {
+struct TESCustomPackageData
+{
+    char pad0[0x28];
+    void* spNameMap; // +0x28
+};
+
 extern "C" uint8_t BGSPackageDataList_GetUIDForData(void* self);
 extern "C" const char* BGSPackageDataNameMap_GetName(void* self, uint8_t index);
 
@@ -538,7 +544,7 @@ extern "C" const char* TESCustomPackageData_GetName(void* self)
 {
     uint8_t uid = BGSPackageDataList_GetUIDForData(reinterpret_cast<uint8_t*>(self) + 8);
     if (uid != 0xFF) {
-        void* table = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self) + 0x28);
+        void* table = ((TESCustomPackageData*)self)->spNameMap;
         if (table != nullptr) {
             return BGSPackageDataNameMap_GetName(table, uid);
         }

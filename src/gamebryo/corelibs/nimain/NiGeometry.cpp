@@ -1287,15 +1287,13 @@ void NiGeometryData_SetConsistency(void* target, int value);
 void NiGeometry_CalculateConsistency(NiGeometry* object)
 {
     int value = 0x4000;
-    NiTimeController* pkController = object->m_spControllers;
-    while (pkController)
+    for (NiTimeController* pkController = object->m_spControllers; pkController; pkController = pkController->m_spNext)
     {
         if (pkController->IsVertexController())
         {
             value = 0;
             break;
         }
-        pkController = pkController->m_spNext;
     }
     NiGeometryData_SetConsistency(object->m_spModelData, value);
 }

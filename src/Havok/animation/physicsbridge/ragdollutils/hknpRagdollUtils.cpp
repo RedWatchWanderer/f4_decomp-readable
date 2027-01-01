@@ -614,7 +614,7 @@ struct Object;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_data; // +0x0
     void* m8; // +0x8
     void* m10; // +0x10
 };
@@ -622,7 +622,7 @@ struct Object
 
 Object* hkQueue_hknpRagdollUtils_ConstraintTreeNode_ctor(Object* apArg1)
 {
-    apArg1->m0 = 0;
+    apArg1->m_data = 0;
     apArg1->m8 = 0;
     apArg1->m10 = 0;
     return apArg1;
@@ -1319,7 +1319,7 @@ struct hknpConstraintCinfo
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* m_constraintData; // +0x0
     int m8; // +0x8
     int mc; // +0xc
     unsigned char m10; // +0x10
@@ -1358,7 +1358,7 @@ void hkArray_hknpConstraintCinfo_hkContainerHeapAllocator_pushBack(hkArray_hknpC
             HkAddReference(e->m_constraintData_m_pntr);
             value6 = (Object3*)value4;
         }
-        value6->m0 = e->m_constraintData_m_pntr;
+        value6->m_constraintData = e->m_constraintData_m_pntr;
         value6->m8 = e->m_bodyA_m_value;
         value6->mc = e->m_bodyB_m_value;
         value6->m10 = e->m_flags_m_storage;

@@ -1351,8 +1351,7 @@ void BSTScatterTableBase_dtor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(Coll
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_hkbBehaviorGraph_BSTScatterTableHeapAllocator(entry, &entry->owner);
                 entry->data = 0;
@@ -1404,8 +1403,7 @@ void BSTScatterTableBase_dtor_UniqueBehaviorServerHelper(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_UniqueBehaviorServerHelper(entry, &entry->owner);
                 entry->data = 0;
@@ -2670,7 +2668,7 @@ public:
     virtual void v0();
     virtual void v1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
 
     union
     {
@@ -2706,7 +2704,7 @@ public:
                 desired = old ^ (((old - 1) ^ old) & 0xffff);
             } while (_InterlockedCompareExchange(&state, desired, old) != old);
             if ((desired & 0xffff) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

@@ -797,22 +797,17 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_LatentPathingCallback(vo
 	BSTScatterTableEntry* pentry = pTable;
 	if (pentry)
 	{
-		uint32_t uisize = uiSize;
-		if (uisize)
+		for (uint32_t uisize = uiSize; uisize-- != 0;)
 		{
-			do
+			if (pentry->pNext)
 			{
-				--uisize;
-				if (pentry->pNext)
-				{
-					aFunctor(pentry, &pentry->data);
-					IVirtualMachine* v = pentry->Value_spVM;
-					pentry->pNext = 0;
-					if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
-						delete v;
-				}
-				++pentry;
-			} while (uisize);
+				aFunctor(pentry, &pentry->data);
+				IVirtualMachine* v = pentry->Value_spVM;
+				pentry->pNext = 0;
+				if (v && _InterlockedDecrement(&v->uiRefCount) == 0)
+					delete v;
+			}
+			++pentry;
 		}
 		if (abFreeMemory)
 		{

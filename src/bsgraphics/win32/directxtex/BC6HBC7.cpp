@@ -2549,14 +2549,12 @@ extern "C" EncodeParams* DirectX_D3DX_BC6H_EncodeParams_ctor(EncodeParams* self,
     self->aHDRPixels = aOriginal;
     uint8_t* rdi = self->unk610;
     void* rbx = aOriginal;
-    uint64_t ebp = 0x10;
-    do {
+    for (uint64_t ebp = 0x10; ebp != 0; --ebp) {
         uint8_t r8b = self->bSigned;
         DirectX_INTColor_Set(rdi, rbx, r8b);
         rbx = static_cast<uint8_t*>(rbx) + 0x10;
         rdi += 0xC;
-        --ebp;
-    } while (ebp != 0);
+    }
     return self;
 }
 }   // namespace ns_DirectX_D3DX_BC6H_EncodeParams_ctor

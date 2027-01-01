@@ -3636,11 +3636,9 @@ template <> template <> bool HullEdge::applyFan<HullFanVolume>(HullFanVolume &ac
   } while (true);
 
   // At a boundary, visit the remaining triangles from the other direction.
-  edge = start.across().next();
-  while (edge.m_triangle) {
+  for (edge = start.across().next(); edge.m_triangle; edge = edge.across().next()) {
     if (!action(edge))
       return false;
-    edge = edge.across().next();
   }
   return true;
 }
@@ -4915,8 +4913,7 @@ void hkgpConvexHullImpl::getFarthestVertex(const float* point, float* vertexOut)
     _mm_store_ps(vertexOut, targetVec);
 
     __m128 best = _mm_setzero_ps();
-    Vertex* node = m_mesh_m_vertices_m_used;
-    while (node != 0)
+    for (Vertex* node = m_mesh_m_vertices_m_used; node != 0; node = node->m_next)
     {
         __m128 nodePos = _mm_load_ps(node->m_source);
         __m128 diff = _mm_sub_ps(_mm_load_ps(point), nodePos);
@@ -4928,7 +4925,6 @@ void hkgpConvexHullImpl::getFarthestVertex(const float* point, float* vertexOut)
             best = total;
             _mm_store_ps(vertexOut, nodePos);
         }
-        node = node->m_next;
     }
 }
 }   // namespace ns_hkgpConvexHullImpl_getFarthestVertex_hkgpConvexHullImpl_PositionAsSource

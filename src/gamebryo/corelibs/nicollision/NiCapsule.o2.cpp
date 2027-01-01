@@ -18,6 +18,12 @@ public:
     virtual void GetBufferInfo();
     virtual __int64 DoRead(void* data, unsigned int size);
     __int64 m_uiAbsoluteCurrentPos;   // 0x08
+    __int64 Read(void* apBuffer, unsigned int auiBytes)
+    {
+        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // Stand-in for the object in parameter 1. NiSegment_LoadBinary consumes the six 4-byte
@@ -43,7 +49,7 @@ void NiCapsule_LoadBinary(State* self, NiStream& kStream)
 {
     NiSegment_LoadBinary(self, &kStream);
     NiBinaryStream* acc = kStream.m_pkIstr;
-    acc->m_uiAbsoluteCurrentPos += acc->DoRead(&self->m_fRadius, 4);
+    acc->Read(&self->m_fRadius, 4);
 }
 
 // @f4 0x141bfe400  gamebryo/corelibs/nicollision/NiCapsule.cpp:39

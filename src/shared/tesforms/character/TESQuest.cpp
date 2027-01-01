@@ -13052,12 +13052,10 @@ extern "C" uint32_t Find_BGSInstancedQuestObjective_ArrayEqualFunctor(BSTArray_B
 {
     uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    uint32_t i = aiStartIndex;
-    while (i < isize && iretIndex == 0xFFFFFFFF) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         if (BGSInstancedQuestObjective_operator_eq(static_cast<uint8_t*>(arArray->pBuffer) + (static_cast<uint64_t>(i) << 4), arValue)) {
             iretIndex = i;
         }
-        ++i;
     }
     return iretIndex;
 }

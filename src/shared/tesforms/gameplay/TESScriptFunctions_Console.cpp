@@ -6981,14 +6981,14 @@ struct IVirtualMachine {
     virtual void GetScriptStructTypeNoLoad(); virtual void GetChildStructTypes(); virtual void unkb0(); virtual void unkb8();
     virtual void CreateStruct(); virtual void unkc8(); virtual void unkd0(); virtual void BindNativeMethod();
     virtual void unke0(); virtual void unke8();
-    virtual void ForEachObject(void* apObj, void* apFunctor); // +0xf0 (slot 30)
+    virtual void ForEachBoundObject(void* apObj, void* apFunctor); // +0xf0 (slot 30)
     virtual void FindBoundObject();
     virtual void MoveBoundObjects(); virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue();
     virtual void GetPropertyValue(); virtual void unk128(); virtual void unk130(); virtual void HandleImplementsEvent();
     virtual void AddEventRelay(); virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent();
     virtual void DispatchStaticCall(); virtual void unk168(); virtual void unk170(); virtual void DispatchUnboundMethodCall();
     virtual void IsWaitingOnLatent(); virtual void ReturnFromLatent(); virtual void GetErrorLogger();
-    virtual IObjectHandlePolicy& GetValueObject(); // +0x198 (slot 51)
+    virtual IObjectHandlePolicy& GetObjectHandlePolicy(); // +0x198 (slot 51)
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     unsigned int DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -7086,7 +7086,7 @@ bool Script::SetPapyrusQuestVariable(const SCRIPT_PARAMETER* apParameters,
     {
         BSTSmartPointer<IVirtualMachine> spVM;
         spVM = BSTSingletonSDMBase_pinstanceS_GameVM->spVM;
-        void* pSelected = spVM->GetValueObject().GetHandleForObject(static_cast<ENUM_FORM_ID>(pquest->cFormType), pquest);
+        void* pSelected = spVM->GetObjectHandlePolicy().GetHandleForObject(static_cast<ENUM_FORM_ID>(pquest->cFormType), pquest);
 
         SetPapyrusVarFunctor kfunctor(spVM, pvarvalueA);
         char* pVar = strstr(pvarnameA, "_var");
@@ -7096,7 +7096,7 @@ bool Script::SetPapyrusQuestVariable(const SCRIPT_PARAMETER* apParameters,
 
         std_function_BSContainer_ForEachResult_BSScript_Object holder;
         BSCore_CreateThreadScrapFunction_SetPapyrusVarFunctor(&holder, &kfunctor);
-        spVM->ForEachObject(pSelected, &holder);
+        spVM->ForEachBoundObject(pSelected, &holder);
         if (holder._Impl)
             holder._Impl->DeleteThis(holder._Impl != reinterpret_cast<FunctorForwarder*>(&holder));
     }

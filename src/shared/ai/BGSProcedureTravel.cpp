@@ -1412,7 +1412,7 @@ void BGSProcedureTravelExecState::UpdateActorSpeed(Actor*** arContext, float afR
     if (ractor == TESObjectREFR_pPlayerRefr) {
         return;
     }
-    AIProcess* pproc = *reinterpret_cast<AIProcess**>(reinterpret_cast<char*>(ractor) + 0x300);
+    AIProcess* pproc = ractor->pCurrentProcess;
     ActorPackage* pactorPack = AIProcess_GetActorPackageThatIsRunning(pproc);
     int emovemode;
     if (AIProcess_QCommandType(pproc)) {

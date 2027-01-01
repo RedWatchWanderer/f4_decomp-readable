@@ -5482,11 +5482,9 @@ void ResponseListWrapper_CopyResponseList(void*, void*);
 
 void* TESTopicInfo_GetResponseList(TESTopicInfo* object, ResponseListWrapper* apList)
 {
-    TESTopicInfo* next = object->pDataInfo;
-    while (next != NULL)
+    for (TESTopicInfo* next = object->pDataInfo; next != NULL; next = next->pDataInfo)
     {
         object = next;
-        next = next->pDataInfo;
     }
     if (apList != NULL)
     {
@@ -8953,8 +8951,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -9006,8 +9003,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_BSTScatterTableHeapAllocator(Collecti
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BSTScatterTableHeapAllocator(entry, &entry->owner);
                 entry->data = 0;
@@ -9059,8 +9055,7 @@ void BSTScatterTableBase_dtor_TESTopicInfo_BSTArray(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopicInfo_BSTArray(entry, &entry->owner);
                 entry->data = 0;
@@ -9112,8 +9107,7 @@ void BSTScatterTableBase_dtor_BGSSoundOutput(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSSoundOutput(entry, &entry->owner);
                 entry->data = 0;
@@ -9165,8 +9159,7 @@ void BSTScatterTableBase_dtor_TESActorBase(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESActorBase(entry, &entry->owner);
                 entry->data = 0;
@@ -9218,8 +9211,7 @@ void BSTScatterTableBase_dtor_TOPIC_INFO_QUESTSTAGEDATA(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TOPIC_INFO_QUESTSTAGEDATA(entry, &entry->owner);
                 entry->data = 0;
@@ -9479,8 +9471,7 @@ void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_DIFFICULTY(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_DIFFICULTY(entry, &entry->owner);
                 entry->data = 0;
@@ -9532,8 +9523,7 @@ void BSTScatterTableBase_dtor_CHARISMA_CHALLENGE_SUCCESS(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_CHARISMA_CHALLENGE_SUCCESS(entry, &entry->owner);
                 entry->data = 0;

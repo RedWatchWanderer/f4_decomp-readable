@@ -3266,7 +3266,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x20];
-    Object5* m20; // +0x20
+    Object5* Data; // +0x20
 };
 
 struct Object3
@@ -3284,7 +3284,7 @@ struct Object5
 {
     virtual void vf0();
     virtual void* vf1(void*);
-    int m8; // +0x8
+    unsigned int m_uiRefCount; // +0x8
 };
 
 
@@ -3296,22 +3296,22 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
 {
     Object2* pentry = (Object2*)(BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1));
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, pentry);
-    if (pentry->m20 != (void*)arResult->m0)
+    if (pentry->Data != (void*)arResult->m0)
     {
         void* value5 = arResult->m0;
-        Object5* value6 = pentry->m20;
+        Object5* value6 = pentry->Data;
         if (arResult->m0 != 0)
         {
-            void* value3 = pentry->m20;
+            void* value3 = pentry->Data;
             void* value4 = arResult->m0;
             _InterlockedIncrement((long*)&arResult->m0->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }
-        pentry->m20 = (Object5*)value5;
+        pentry->Data = (Object5*)value5;
         if (value6 != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value6->m8);
+            long count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
             if (count0 == 0)
             {
                 value6->vf1(value5);

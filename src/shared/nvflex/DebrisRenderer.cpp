@@ -115,7 +115,7 @@ DebrisRenderer* NVFlex_DebrisRenderer_ctor(DebrisRenderer* self, void* sim)
 namespace ns_NVFlex_DebrisRenderer_dtor {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char NiRefObject_vftable_global[];
@@ -184,7 +184,7 @@ __int64 NVFlex_DebrisRenderer_dtor(__int64 self)
                             t13 = (int)_InterlockedDecrement((long*)(t11));
                             if (t13 == (int)0) {
                                 (*(__int64*)((char*)(v1041)));
-                                ((NiRefObject*)(v1041))->s1();
+                                ((NiRefObject*)(v1041))->DeleteThis();
                             }
                         }
                     }
@@ -555,19 +555,15 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_TESObjectCELL_DebrisNode
 {
     BSTScatterTableEntry* pentry = pTable;
     if (pentry) {
-        uint32_t uisize = uiSize;
-        if (uisize) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    aFunctor(pentry, &pentry->Value);
-                    NiRefObject* s = pentry->Value;
-                    pentry->pNext = 0;
-                    if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
-                        s->DeleteThis();
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                aFunctor(pentry, &pentry->Value);
+                NiRefObject* s = pentry->Value;
+                pentry->pNext = 0;
+                if (s && AtomicDecrement(&s->m_uiRefCount) == 0)
+                    s->DeleteThis();
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             BSTScatterTableEntry* block = pTable;
@@ -796,7 +792,7 @@ struct Object
     void* m0; // +0x0
     int m8; // +0x8
     uint8_t padc[0x4];
-    void* m10; // +0x10
+    void* pKey; // +0x10
 };
 
 struct Object2
@@ -812,7 +808,7 @@ void SettingT_INIPrefSettingCollection_InitCollection();
 
 Object* SettingT_INIPrefSettingCollection_ctor_bool(Object* apID, void* abValue, unsigned char apArg1)
 {
-    apID->m10 = abValue;
+    apID->pKey = abValue;
     apID->m8 = 0;
     (*(unsigned char*)&apID->m8) = apArg1;
     apID->m0 = SettingT_INIPrefSettingCollection_vftable;

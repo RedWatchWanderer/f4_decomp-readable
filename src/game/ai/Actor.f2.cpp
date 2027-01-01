@@ -5858,7 +5858,7 @@ struct MovementTarget {
 class IMovementQueryState {
 public:
     virtual ~IMovementQueryState();
-    virtual const MovementTarget* VirtualSlot01() const;
+    virtual const MovementTarget* QFaceTarget() const;
 };
 
 // Interface ID object (runtime-initialized, bss).
@@ -5901,7 +5901,7 @@ float Actor::GetDesiredAimHeading() const {
     if (spMovementController) {
         IMovementQueryState* pInterface = spMovementController->GetInterface(&IMovementQueryState_TypeString);
         if (pInterface) {
-            const MovementTarget* pTarget = pInterface->VirtualSlot01();
+            const MovementTarget* pTarget = pInterface->QFaceTarget();
             if (pTarget->iKind == 2 || pTarget->iKind == 3) {
                 NiPoint3 vec = pTarget->Point - Location;
                 if (vec.x == 0.0f && vec.y == 0.0f) {

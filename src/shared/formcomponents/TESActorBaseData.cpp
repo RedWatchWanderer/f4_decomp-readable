@@ -1121,9 +1121,8 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
     if (apBase->ppTemplateFormA != 0)
     {
         MapObject* map = reinterpret_cast<MapObject*>(&checkedmap);
-        uint64_t remaining = 13;
 
-        while (remaining != 0)
+        for (uint64_t remaining = 13; remaining != 0; --remaining)
         {
             void* templ = apBase->ppTemplateFormA[slot];
             if (templ != 0)
@@ -1149,7 +1148,6 @@ bool TESActorBaseData_HasCircularTemplateHierarchy(TESActorBase* apBase)
             }
 
             ++slot;
-            --remaining;
         }
     }
 
@@ -3229,16 +3227,12 @@ void BSTScatterTableBase_dtor_TESLevCharacter(BSTScatterTableBase* table)
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;

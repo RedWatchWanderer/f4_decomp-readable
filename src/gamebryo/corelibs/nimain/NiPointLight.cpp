@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141ba84d0  gamebryo/corelibs/nimain/NiPointLight.cpp:38
 namespace ns_NiPointLight_CopyMembers {
@@ -40,9 +41,15 @@ struct NiBinaryStream
     virtual void Seek() = 0;
     virtual void GetPosition() = 0;
     virtual void GetBufferInfo() = 0;
-    virtual uint64_t Add(const void* value, uint32_t byteSize) = 0;
+    virtual uint64_t DoRead(const void* value, uint32_t byteSize) = 0;
 
     uint64_t m_uiAbsoluteCurrentPos;                                  // +0x08
+    uint64_t Read(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The point-light object; only the three trailing parameters are needed here.  src: RTTI
@@ -228,15 +235,15 @@ void NiPointLight_AppendParameters(NiPointLight* self, NiStream* stream)
     NiLight_LoadBinary(self, stream);
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten0, 4);
+        collector->Read(&self->m_fAtten0, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten1, 4);
+        collector->Read(&self->m_fAtten1, 4);
     }
     {
         NiBinaryStream* collector = stream->m_pkIstr;
-        collector->m_uiAbsoluteCurrentPos += collector->Add(&self->m_fAtten2, 4);
+        collector->Read(&self->m_fAtten2, 4);
     }
 }
 }   // namespace ns_NiPointLight_LoadBinary
@@ -293,7 +300,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: RTTI (.?AVNiPointLight@@); the fields this function streams

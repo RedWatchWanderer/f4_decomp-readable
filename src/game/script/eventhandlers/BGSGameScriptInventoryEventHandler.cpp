@@ -2506,7 +2506,7 @@ struct IObjectHandlePolicy {
     virtual void IsHandleObjectAvailable();
     virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38
 };
 
 struct Registry {
@@ -2550,7 +2550,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptInventoryEventHandler(BS
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -3256,17 +3256,13 @@ void BSTScatterTableBase_KillTable_InventoryFilter(BSTScatterTableBase* containe
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSTScatterTableDefaultKVStorage_dtor_InventoryFilter(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -4224,8 +4220,7 @@ void BSTScatterTableBase_dtor_InventoryFilter(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

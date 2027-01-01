@@ -801,7 +801,7 @@ struct SecondNode
     SecondNode* unk00;
     SecondNode* unk08;
     uint64_t unk10;
-    SecondNode* unk18;
+    SecondNode* pOlderSnapshotPage;
     SecondNode* unk20;
 };
 
@@ -893,9 +893,9 @@ void Scaleform_Render_ContextImpl_Snapshot_dtor(Snapshot* object)
                 node->unk00 = reinterpret_cast<SecondNode*>(static_cast<uintptr_t>(-1));
                 node->unk08 = reinterpret_cast<SecondNode*>(static_cast<uintptr_t>(-1));
                 if (nextLink)
-                    nextLink->unk18 = node->unk18;
-                if (node->unk18)
-                    node->unk18->unk20 = node->unk20;
+                    nextLink->pOlderSnapshotPage = node->pOlderSnapshotPage;
+                if (node->pOlderSnapshotPage)
+                    node->pOlderSnapshotPage->unk20 = node->unk20;
                 (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free(node);
             } while (head->unk08 != head);
         }
@@ -5633,7 +5633,7 @@ struct EntryData
     virtual void unk08() = 0;
     virtual void unk10() = 0;
     virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void Destroy() = 0;
 };
 
 struct MemoryHeap
@@ -5694,7 +5694,7 @@ void Context::destroyNativeNodes(Node* destroyList)
         node->prev->next = node->next;
         node->next->prev = node->prev;
 
-        ((EntryData*)(node->taggedObject & ~(uintptr_t)1))->unk20();
+        ((EntryData*)(node->taggedObject & ~(uintptr_t)1))->Destroy();
         (*reinterpret_cast<MemoryHeap**>(&Scaleform_Memory_pGlobalHeap))->Free((EntryData*)(node->taggedObject & ~(uintptr_t)1));
         node->taggedObject = 0;
 

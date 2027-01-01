@@ -1263,56 +1263,56 @@ extern void BSScript_ObjectBindPolicy_BindObject(Registry* registry, void* owner
 struct IVirtualMachine
 {
     virtual void slot_00();
-    virtual void slot_08();
-    virtual void slot_10();
-    virtual void slot_18();
-    virtual void slot_20();
-    virtual void slot_28();
-    virtual void slot_30();
-    virtual void slot_38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_40();
     virtual void slot_48();
     virtual void slot_50();
     virtual void slot_58();
     virtual bool GetTypeIDForScriptObject(void* key, uint32_t* result);
-    virtual void slot_68();
-    virtual void slot_70();
-    virtual void slot_78();
-    virtual void slot_80();
-    virtual void slot_88();
-    virtual void slot_90();
-    virtual void slot_98();
-    virtual void slot_a0();
-    virtual void slot_a8();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_b0();
     virtual void slot_b8();
-    virtual void slot_c0();
+    virtual void CreateStruct();
     virtual void slot_c8();
     virtual void slot_d0();
-    virtual void slot_d8();
+    virtual void BindNativeMethod();
     virtual void slot_e0();
     virtual void slot_e8();
-    virtual void slot_f0();
-    virtual void slot_f8();
-    virtual void slot_100();
-    virtual void slot_108();
-    virtual void slot_110();
-    virtual void slot_118();
-    virtual void slot_120();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_128();
     virtual void slot_130();
-    virtual void slot_138();
-    virtual void slot_140();
-    virtual void slot_148();
-    virtual void slot_150();
-    virtual void slot_158();
-    virtual void slot_160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_168();
     virtual void slot_170();
-    virtual void slot_178();
-    virtual void slot_180();
-    virtual void slot_188();
-    virtual void slot_190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void slot_198();
     virtual void slot_1a0();
     virtual Registry* GetObjectBindPolicy();
@@ -3728,29 +3728,24 @@ void BSTScatterTableBase_KillTable_AnimationEventCallback(BSTScatterTableBase* l
     BSTScatterTableEntry* pentry = list->pTable;
     if (pentry != 0)
     {
-        uint32_t uisize = list->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = list->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->pNext != 0)
             {
-                --uisize;
-                if (pentry->pNext != 0)
+                aFunctor(pentry, &pentry->Value);
+                AnimationEventCallback* holder = pentry->Value;
+                pentry->pNext = 0;
+                if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
                 {
-                    aFunctor(pentry, &pentry->Value);
-                    AnimationEventCallback* holder = pentry->Value;
-                    pentry->pNext = 0;
-                    if (holder != 0 && _InterlockedDecrement(&holder->uiRefCount) == 0)
+                    GameScript_Internal_AnimationEventCallback_dtor(holder);
+                    if (MemoryManager_Instance_uiinitFence != 2)
                     {
-                        GameScript_Internal_AnimationEventCallback_dtor(holder);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
                     }
+                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {
@@ -3815,8 +3810,7 @@ int BSTScatterTableBase_KillTable_CallbackList(BSTScatterTableBase* self, EntryR
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -3920,65 +3914,65 @@ struct MessageObject {
 class IVirtualMachine {
 public:
     virtual void Slot00();
-    virtual void Slot01();
-    virtual void Slot02();
-    virtual void Slot03();
-    virtual void Slot04();
-    virtual void Slot05();
-    virtual void Slot06();
-    virtual void Slot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Slot08();
     virtual void Slot09();
     virtual void Slot0A();
     virtual void Slot0B();
-    virtual void Slot0C();
-    virtual void Slot0D();
-    virtual void Slot0E();
-    virtual void Slot0F();
-    virtual void Slot10();
-    virtual void Slot11();
-    virtual void Slot12();
-    virtual void Slot13();
-    virtual void Slot14();
-    virtual void Slot15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Slot16();
     virtual void Slot17();
-    virtual void Slot18();
+    virtual void CreateStruct();
     virtual void Slot19();
     virtual void Slot1A();
-    virtual void Slot1B();
+    virtual void BindNativeMethod();
     virtual void Slot1C();
     virtual void Slot1D();
-    virtual void Slot1E();
-    virtual void Slot1F();
-    virtual void Slot20();
-    virtual void Slot21();
-    virtual void Slot22();
-    virtual void Slot23();
-    virtual void Slot24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Slot25();
     virtual void Slot26();
-    virtual void Slot27();
-    virtual void Slot28();
-    virtual void Slot29();
-    virtual void Slot2A();
-    virtual void Slot2B();
-    virtual void Slot2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Slot2D();
     virtual void Slot2E();
-    virtual void Slot2F();
-    virtual void Slot30();
-    virtual void Slot31();
-    virtual void Slot32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Slot33();
     virtual void Slot34();
     virtual void Slot35();
     virtual void Slot36();
-    virtual void Slot37();
-    virtual void Slot38();
-    virtual void Slot39();
-    virtual void Slot3A();
-    virtual void Slot3B();
+    virtual void GetSavePatcherInterface();
+    virtual void RegisterForLogEvent();
+    virtual void UnregisterForLogEvent();
+    virtual void RegisterForStatsEvent();
+    virtual void UnregisterForStatsEvent();
     virtual void Slot3C();
     virtual void Report(MessageObject* message, uint32_t flags);
 public:

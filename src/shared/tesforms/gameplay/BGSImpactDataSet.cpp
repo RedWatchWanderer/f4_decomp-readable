@@ -2031,8 +2031,7 @@ void BSTScatterTableBase_dtor_BGSImpactData(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSImpactData(entry, &entry->owner);
                 entry->data = 0;

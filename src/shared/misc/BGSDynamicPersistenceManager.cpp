@@ -3143,9 +3143,9 @@ struct Object
 {
     uint8_t pad0[0x8];
     int m8; // +0x8
-    int mc; // +0xc
-    void* m10; // +0x10
-    Object2* m18; // +0x18
+    unsigned int uiAllocatedSize; // +0xc
+    void* pRoot; // +0x10
+    Object2* pAvailNodes; // +0x18
 };
 
 struct Object2
@@ -3194,26 +3194,26 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
     BSTBTreePolicy_EntryAccum tmp3;
     int tmp4;
-    if (arKey->m10 == 0)
+    if (arKey->pRoot == 0)
     {
         Object3* value4;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value4 = (Object3*)value;
         }
         else
         {
             void* result = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value4 = (Object3*)result;
         }
         value4->m68 = 0;
-        arKey->m10 = value4;
+        arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->m10;
+    void* value5 = arKey->pRoot;
     tmp2.rHandler = &tmp;
     tmp3.pNode = 0;
     tmp4 = 0;
@@ -3222,23 +3222,23 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
     if (tmp4 != 0)
     {
         Object4* value9;
-        if (arKey->m18 != 0)
+        if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->m18;
-            arKey->m18 = (Object2*)arKey->m18->m20;
+            void* value7 = arKey->pAvailNodes;
+            arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
             value9 = (Object4*)value7;
         }
         else
         {
             void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
-            arKey->mc += 8;
+            arKey->uiAllocatedSize += 8;
             value9 = (Object4*)result3;
         }
         value9->m68 = 1;
         value9->m20 = value5;
         value9->m0 = tmp3.Entry;
         value9->m28 = tmp3.pNode;
-        arKey->m10 = value9;
+        arKey->pRoot = value9;
     }
     arKey->m8 += tmp2.uiUniqueKey;
     return result2;

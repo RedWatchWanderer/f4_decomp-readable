@@ -426,16 +426,11 @@ bool hkbCharacter_hasScriptConditional(ElementOwner* owner)
     if (owner == 0)
         return false;
 
-    int index = 0;
-    if (owner->m_size > 0)
+    for (int index = 0; index < owner->m_size; ++index)
     {
-        do
-        {
-            Checkable* item = (Checkable*)owner->m_data[index].unk28;
-            if (item != 0 && item->unk28())
-                return true;
-            ++index;
-        } while (index < owner->m_size);
+        Checkable* item = (Checkable*)owner->m_data[index].unk28;
+        if (item != 0 && item->unk28())
+            return true;
     }
     return false;
 }

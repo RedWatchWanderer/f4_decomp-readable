@@ -11268,26 +11268,22 @@ struct KeywordDispelFunctor {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_KeywordDispelFunctor(BGSKeywordForm* self, KeywordDispelFunctor* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
-                void* p = arFunc->spThisEffect;
-                if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
-                    arFunc->pCurrentKeyword = item;
-                    void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
-                    void** vtbl = *reinterpret_cast<void***>(q);
-                    void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
-                    if (r != nullptr) {
-                        ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                        BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
-                        --*(reinterpret_cast<uint8_t*>(r) + 0x18);
-                    }
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        if (item != nullptr && BGSKeyword_IsType(item, ::BGSKeyword::DispelEffect)) {
+            void* p = arFunc->spThisEffect;
+            if (*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58) != nullptr) {
+                arFunc->pCurrentKeyword = item;
+                void* q = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x58);
+                void** vtbl = *reinterpret_cast<void***>(q);
+                void* r = reinterpret_cast<void*(*)(void*)>(vtbl[7])(q);
+                if (r != nullptr) {
+                    ++*(reinterpret_cast<uint8_t*>(r) + 0x18);
+                    BSTArray_ForEach_KeywordDispelFunctor(r, arFunc);
+                    --*(reinterpret_cast<uint8_t*>(r) + 0x18);
                 }
             }
-            ++i;
-        } while (i < self->uiNumKeywords);
+        }
     }
 
     void** vtbl = *reinterpret_cast<void***>(self);
@@ -12110,7 +12106,7 @@ public:
     virtual void IsCausingHealthDamage(); virtual void IsCausingRadDamage(); virtual void SetLocation(); virtual void SaveGame();
     virtual void LoadGame(); virtual void FinishLoadGame(); virtual void Revert(); virtual void Compare();
     virtual void HandleEvent(); virtual void SwitchAttachedRoot(); virtual void HandleQueuedStart(); virtual void ShouldDispelOnDeath();
-    virtual bool CheckSlot20();         // 0xa0
+    virtual bool GetAllowMultipleCastingSourceStacking();         // 0xa0
 
     bool IsCaster(const Actor* caster) const;
     EffectSetting* QEffectSetting() const;
@@ -12169,7 +12165,7 @@ int ResetElapsedTimeMatchingEffects::ResetElapsedTimeMatchingEffects_operator_ca
     ActiveEffect* effect = arspEffect.get();
     if (effect && !effect->IsFlag18() && effect->pSpell == rData->pSpell)
     {
-        if (arspEffect->CheckSlot20())
+        if (arspEffect->GetAllowMultipleCastingSourceStacking())
         {
             if (rData->eCastingSource != arspEffect->eCastingSource || rData->pSource != arspEffect->pSource)
                 return BSContainer::Continue;

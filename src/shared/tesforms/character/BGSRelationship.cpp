@@ -822,9 +822,8 @@ uint32_t BGSRelationship_NumericValueToRelationship(int aiLevel)
     bool bfound = false;
     uint32_t eretVal = 4;
     const uint32_t* current = BGSRelationship_iNumericValueForRelationShip;
-    uint32_t uiindex = 0;
 
-    do
+    for (uint32_t uiindex = 0; uiindex < 9; ++uiindex)
     {
         if (bfound)
             break;
@@ -833,9 +832,8 @@ uint32_t BGSRelationship_NumericValueToRelationship(int aiLevel)
             eretVal = uiindex;
             bfound = true;
         }
-        ++uiindex;
         ++current;
-    } while (uiindex < 9);
+    }
 
     return eretVal;
 }
@@ -1532,8 +1530,7 @@ void BSTScatterTableBase_dtor_BGSRelationship(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSRelationship(entry, &entry->owner);
                 entry->data = 0;

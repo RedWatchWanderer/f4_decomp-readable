@@ -5665,7 +5665,7 @@ struct TESObjectREFR
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void vf139();
-    virtual void* vf140();
+    virtual void* Get3D();
     void AttachAllChildRef3D();
     uint8_t pad8[0xe8];
     LOADED_REF_DATA* pLoadedData;
@@ -5678,7 +5678,7 @@ void TESObjectREFR::AttachAllChildRef3D()
     BSSimpleList<uint32_t>* result = ExtraDataList_GetAttachRefChildren(this->spExtraList_pPtr);
     if (result && (result->m_pkNext || result->m_item))
     {
-        NiObject* result3 = BSUtilities_GetObjectByName(this->vf140(), FixedStrings_strRefAttachNode, 1, true);
+        NiObject* result3 = BSUtilities_GetObjectByName(this->Get3D(), FixedStrings_strRefAttachNode, 1, true);
         if (result3)
         {
             void* pattachnode = result3->IsNode();
@@ -5729,7 +5729,7 @@ void TESObjectREFR::AttachAllChildRef3D()
                     }
                     result = pkNext;
                 } while (result != 0);
-                void* result14 = this->vf140();
+                void* result14 = this->Get3D();
                 NiUpdateData ud;
                 ud.pCamera = 0;
                 ud.fTime = 0.0f;
@@ -7502,8 +7502,7 @@ void BSTScatterTableBase_KillTable_TESObjectREFR_ExtraData(BSTScatterTableBase* 
 {
     BSTScatterTableEntry_unsigned_int_bool* pentry = table->pTable;
     if (pentry) {
-        uint32_t uisize = table->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = table->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->value);
                 pentry->pNext = 0;
@@ -8368,16 +8367,12 @@ void BSTScatterTableBase_dtor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(B
 {
     Entry* entry = table->pTable;
     if (entry) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->field_10) {
-                    BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(entry, &entry->field_08);
-                    entry->field_10 = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
+            if (entry->field_10) {
+                BSTScatterTableKernel_NoOpFunctor_TESObjectREFR_bool_BSTScatterTableScrapAllocator(entry, &entry->field_08);
+                entry->field_10 = 0;
+            }
+            ++entry;
         }
         ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
         table->uiSize = 0;
@@ -8496,16 +8491,12 @@ extern "C" uint32_t BSTScatterTableBase_ClearImpl_uint(BSTScatterTableBase* self
     Node* node = static_cast<Node*>(self->pTable);
     uint32_t result;
     if (node != nullptr) {
-        uint32_t count = self->uiSize;
-        if (count != 0) {
-            do {
-                --count;
-                if (node->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(node, &node->unk04);
-                    node->unk08 = nullptr;
-                }
-                node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
-            } while (count != 0);
+        for (uint32_t count = self->uiSize; count-- != 0;) {
+            if (node->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_uint_bool_BSTScatterTableScrapAllocator(node, &node->unk04);
+                node->unk08 = nullptr;
+            }
+            node = reinterpret_cast<Node*>(reinterpret_cast<uint8_t*>(node) + 0x10);
         }
         if (abFreeMemory != 0) {
             ScrapHeap_Deallocate(self->pThreadScrapHeap, self->pTable);
@@ -8674,6 +8665,12 @@ bool FormFlagTable::BSTScatterTableBase_GetAtImpl_TESObjectREFR_bool_BSTScatterT
 
 // @f4 0x140486670  shared/tesforms/world/TESObjectREFR_ExtraData.cpp:1837
 namespace ns_GetLinkedDoorFromTeleportData {
+struct DoorTeleportData
+{
+    char pad0[0x8];
+    uint32_t hLinkedDoor; // +0x8
+};
+
 class DoorTeleportData;
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, void** out);
 
@@ -8685,7 +8682,7 @@ struct Obj {
 extern "C" void GetLinkedDoorFromTeleportData_DoorTeleportData_BSPointerHandleSmartPointer(DoorTeleportData* self, layout::BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_TESObjectREFR* arDoor)
 {
     if (self != nullptr) {
-        uint32_t handle = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 8);
+        uint32_t handle = self->hLinkedDoor;
         void* resolved = nullptr;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&handle, &resolved);
         void* old = arDoor->m_pObject;

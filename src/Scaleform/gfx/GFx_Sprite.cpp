@@ -909,7 +909,7 @@ public:
     virtual void ve0();
     virtual void ve8();
     virtual void vf0();
-    virtual bool LocalVf8(); // slot 31
+    virtual bool MustBeInPlaylist(); // slot 31
 };
 
 class AvmDisplayObjBase
@@ -1068,12 +1068,12 @@ int Sprite::CheckAdvanceStatus(bool playingNow)
     }
     else if (playingNow)
     {
-        if (advanceDisabled || !AvmObjOffset || !GetAvmObjImpl()->ToAvmSpriteBase()->LocalVf8())
+        if (advanceDisabled || !AvmObjOffset || !GetAvmObjImpl()->ToAvmSpriteBase()->MustBeInPlaylist())
             rv = -1;
     }
     else
     {
-        if (!advanceDisabled && AvmObjOffset && GetAvmObjImpl()->ToAvmSpriteBase()->LocalVf8())
+        if (!advanceDisabled && AvmObjOffset && GetAvmObjImpl()->ToAvmSpriteBase()->MustBeInPlaylist())
             rv = 1;
     }
     return rv;
@@ -1358,7 +1358,6 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
     __int64 value4;
     unsigned int value5;
     __int64 value6;
-    unsigned int index2;
     __int64 ptr3;
     unsigned char flag;
     __int64 value7;
@@ -1375,19 +1374,15 @@ void Scaleform_GFx_Sprite_ExecuteImportedInitActions(__int64 value, __int64 psou
             actionsList.first = 0;
             actionsList.second = (unsigned int)0;
             if ((unsigned char)((Callback)*(__int64*)(ptr2 + 0x60))(value6, value4, (int)value5) != 0) {
-                index2 = 0;
-                if ((unsigned int)actionsList.second > index2) {
-                    do {
-                        ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
-                        flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
-                        value7 = ptr3;
-                        if (flag != 0) {
-                            Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
-                        } else {
-                            ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
-                        }
-                        ++index2;
-                    } while (index2 < (unsigned int)actionsList.second);
+                for (unsigned int index2 = 0; index2 < (unsigned int)actionsList.second; ++index2) {
+                    ptr3 = *(__int64*)((char*)(__int64)actionsList.first + (__int64)index2 * 8);
+                    flag = ((Callback2)*(__int64*)((char*)*(__int64*)ptr3 + 0x28))(ptr3);
+                    value7 = ptr3;
+                    if (flag != 0) {
+                        Scaleform_GFx_GFxInitImportActions_ExecuteInContext(value7, value, psourceMovie, 1);
+                    } else {
+                        ((Callback3)*(__int64*)((char*)*(__int64*)ptr3 + 0x10))(value7, value, 0);
+                    }
                 }
             }
             ++index;
@@ -1717,7 +1712,7 @@ struct TimelineDef;
 struct Sprite
 {
     uint8_t pad0[0x110];
-    TimelineDef* m110; // +0x110
+    TimelineDef* pDef; // +0x110
 };
 
 struct TimelineDef
@@ -1741,7 +1736,7 @@ struct TimelineDef
 
 void Scaleform_GFx_Sprite_GetLabeledFrame(Sprite* apArg1)
 {
-    apArg1->m110->GetLabeledFrame();
+    apArg1->pDef->GetLabeledFrame();
 }
 }   // namespace ns_Scaleform_GFx_Sprite_GetLabeledFrame
 
@@ -2003,7 +1998,7 @@ class DisplayObjectBase
 public:
     virtual ~DisplayObjectBase();
     virtual void v1();
-    virtual void v2();
+    virtual void GetMatrix();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -3290,7 +3285,7 @@ class TimelineDef
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void GetResourceTypeCode();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -3468,8 +3463,8 @@ void Sprite::IncrementFrameAndCheckForLoop()
 namespace ns_Scaleform_GFx_Sprite_IsFocusEnabled {
 struct AvmInteractiveObjBase {
     virtual void unk00() = 0;
-    virtual void unk08() = 0;
-    virtual void unk10() = 0;
+    virtual void ToAvmInteractiveObjBase() = 0;
+    virtual void ToAvmSpriteBase() = 0;
     virtual void unk18() = 0;
     virtual void unk20() = 0;
     virtual void unk28() = 0;
@@ -3479,7 +3474,7 @@ struct AvmInteractiveObjBase {
     virtual void unk48() = 0;
     virtual void unk50() = 0;
     virtual void unk58() = 0;
-    virtual bool unk60() = 0;
+    virtual bool ActsAsButton() = 0;
     virtual void unk68() = 0;
     virtual void unk70() = 0;
     virtual void unk78() = 0;
@@ -3487,13 +3482,13 @@ struct AvmInteractiveObjBase {
     virtual void unk88() = 0;
     virtual void unk90() = 0;
     virtual void unk98() = 0;
-    virtual bool unka0(int action) = 0;
+    virtual bool IsFocusEnabled(int action) = 0;
 };
 
 struct AvmDisplayObjBase {
     virtual void unk00() = 0;
-    virtual AvmInteractiveObjBase* unk08() = 0;
-    virtual AvmInteractiveObjBase* unk10() = 0;
+    virtual AvmInteractiveObjBase* ToAvmInteractiveObjBase() = 0;
+    virtual AvmInteractiveObjBase* ToAvmSpriteBase() = 0;
 };
 
 struct Sprite {
@@ -3517,8 +3512,8 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
         if (index != 0)
         {
             AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
-            AvmInteractiveObjBase* result = handler->unk10();
-            return result->unka0(fmt);
+            AvmInteractiveObjBase* result = handler->ToAvmSpriteBase();
+            return result->IsFocusEnabled(fmt);
         }
     }
     if (state->FocusEnabled == 2)
@@ -3527,8 +3522,8 @@ bool Scaleform_GFx_Sprite_IsFocusEnabled(Sprite* state, int fmt)
         if (index != 0)
         {
             AvmDisplayObjBase* handler = reinterpret_cast<AvmDisplayObjBase*>(&state->slots[index]);
-            AvmInteractiveObjBase* result = handler->unk08();
-            return result->unk60();
+            AvmInteractiveObjBase* result = handler->ToAvmInteractiveObjBase();
+            return result->ActsAsButton();
         }
         return false;
     }
@@ -3806,15 +3801,15 @@ struct Sprite
 struct AvmDisplayObjBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void* unk10();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void* ToAvmSpriteBase();
 };
 
 struct AvmSpriteBase
 {
     virtual void unk00();
-    virtual void unk08();
-    virtual void unk10();
+    virtual void ToAvmInteractiveObjBase();
+    virtual void ToAvmSpriteBase();
     virtual void unk18();
     virtual void unk20();
     virtual void unk28();
@@ -3824,7 +3819,7 @@ struct AvmSpriteBase
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void ActsAsButton();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
@@ -3843,7 +3838,7 @@ struct AvmSpriteBase
     virtual void unke0();
     virtual void unke8();
     virtual void unkf0();
-    virtual bool unkf8();
+    virtual bool MustBeInPlaylist();
 };
 
 bool Sprite::MustBeInPlaylist()
@@ -3852,8 +3847,8 @@ bool Sprite::MustBeInPlaylist()
     if (index != 0)
     {
         AvmDisplayObjBase* base = (AvmDisplayObjBase*)((uint32_t*)this + (uint32_t)index);
-        AvmSpriteBase* result = (AvmSpriteBase*)base->unk10();
-        return result->unkf8();
+        AvmSpriteBase* result = (AvmSpriteBase*)base->ToAvmSpriteBase();
+        return result->MustBeInPlaylist();
     }
     return false;
 }
@@ -3867,7 +3862,7 @@ class AvmSpriteBase {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void ToAvmSpriteBase();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -4153,7 +4148,7 @@ class AvmSpriteBase {
 public:
     virtual void v0();
     virtual void v1();
-    virtual void v2();
+    virtual void ToAvmSpriteBase();
     virtual void v3();
     virtual void v4();
     virtual void v5();
@@ -5951,7 +5946,7 @@ struct Sprite;
 struct Sprite
 {
     uint8_t pad0[0xf8];
-    void* mf8; // +0xf8
+    void* mDisplayList_pCachedChar; // +0xf8
 };
 
 void Scaleform_GFx_DisplayObject_SetName(void*);
@@ -5959,7 +5954,7 @@ void Scaleform_GFx_DisplayObject_SetName(void*);
 void Scaleform_GFx_Sprite_SetName(Sprite* apArg1)
 {
     Scaleform_GFx_DisplayObject_SetName(apArg1);
-    apArg1->mf8 = 0;
+    apArg1->mDisplayList_pCachedChar = 0;
 }
 }   // namespace ns_Scaleform_GFx_Sprite_SetName
 

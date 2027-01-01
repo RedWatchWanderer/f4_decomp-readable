@@ -10006,16 +10006,12 @@ void BSTScatterTableBase_KillTable_BSFixedString_float(BSTScatterTableBase* map,
 {
     BSTScatterTableEntry_BSFixedString_ptr_float* entry = map->pTable;
     if (entry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (entry->pNext != 0) {
-                    aFunctor(entry->Key, &entry->value);
-                    entry->pNext = 0;
-                }
-                ++entry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (entry->pNext != 0) {
+                aFunctor(entry->Key, &entry->value);
+                entry->pNext = 0;
+            }
+            ++entry;
         }
         if (abFreeMemory) {
             entry = map->pTable;
@@ -11240,7 +11236,7 @@ struct HashTable
     int unk00;
     uint32_t count;    // 04
     uint32_t limit;    // 08
-    uint32_t unk0C;    // 0C
+    uint32_t uiLastFree;    // 0C
     void* end;         // 10
     int m_version;
     int m_mask;
@@ -11278,13 +11274,13 @@ void BSTScatterTableBase_dtor_BSFixedString_float(HashTable* table)
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->limit = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_BSFixedString_float
@@ -11318,8 +11314,7 @@ void BSTScatterTableBase_dtor_BGSCharacterMorph_Group(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterMorph_Group(entry, &entry->owner);
                 entry->data = 0;
@@ -11371,8 +11366,7 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Template_Group(Collection* object
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Template_Group(entry, &entry->owner);
                 entry->data = 0;
@@ -11528,8 +11522,7 @@ void BSTScatterTableBase_dtor_Preset(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_Preset(entry, &entry->owner);
                 entry->data = 0;
@@ -11581,8 +11574,7 @@ void BSTScatterTableBase_dtor_BGSCharacterTint_Template_Entry(Collection* object
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSCharacterTint_Template_Entry(entry, &entry->owner);
                 entry->data = 0;
@@ -12877,16 +12869,12 @@ void TESNPC::CopyMorphSlidersTo(BSTHashMap_unsigned_int_float_BSTDefaultScatterT
 {
     SlotEntry* e = arCopyTo->pTable;
     if (e) {
-        uint32_t n = arCopyTo->uiSize;
-        if (n) {
-            do {
-                --n;
-                if (e->held) {
-                    BSTScatterTableKernel_NoOpFunctor_uint_float(e, &e->key);
-                    e->held = 0;
-                }
-                ++e;
-            } while (n);
+        for (uint32_t n = arCopyTo->uiSize; n-- != 0;) {
+            if (e->held) {
+                BSTScatterTableKernel_NoOpFunctor_uint_float(e, &e->key);
+                e->held = 0;
+            }
+            ++e;
         }
     } else {
         arCopyTo->uiSize = 0;

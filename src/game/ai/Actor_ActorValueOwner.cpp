@@ -1514,7 +1514,7 @@ void Actor_WardPowerModifiedCallback(uint8_t *apActor,uint8_t *arInfo,float afOr
     }
     else {
         if (!(afDelta >= 0.0f)) {
-            MagicItem *v4 = (MagicItem *)(*(uint64_t (**)(uint8_t *))(*(int64_t *)(apActor + 0x110) + 0x38))(apActor + 0x110);
+            MagicItem *v4 = (MagicItem *)reinterpret_cast<MagicTarget*>(apActor + 0x110)->GetActiveEffectList();
             if (v4 != (MagicItem *)0x0) {
                 v4->busy = v4->busy + 1;
                 uint8_t **it = v4->begin();
@@ -1579,13 +1579,13 @@ struct Result0;
 struct Object
 {
 	char pad00[0x300];
-	unsigned __int64 u300;
+	unsigned __int64 pCurrentProcess;
 };
 
 struct Result0
 {
 	char pad00[0xd8];
-	unsigned __int64 ud8;
+	unsigned __int64 pHEALTH;
 };
 
 Result0* BSTSingletonImplicit_ActorValue_QInstance();
@@ -1593,12 +1593,12 @@ void AIProcess_SetRegenDelay(unsigned __int64, unsigned __int64, float);
 
 void Actor_CombatHealthRegenMultModifiedCallback(Object* apActor, void*, void*, float afDelta)
 {
-	if (apActor->u300)
+	if (apActor->pCurrentProcess)
 	{
 	if (afDelta > 0.0f)
 	{
 	Result0* instance = BSTSingletonImplicit_ActorValue_QInstance();
-	AIProcess_SetRegenDelay(apActor->u300, instance->ud8, 0.0f);
+	AIProcess_SetRegenDelay(apActor->pCurrentProcess, instance->pHEALTH, 0.0f);
 	}
 	}
 }
@@ -3182,25 +3182,20 @@ SetMovementState:
         ++ppKeyword;
     }
 
-    if (uiprevNumInjured < 2)
+    if (uiprevNumInjured < 2 && uicurrentNumInjured == 2)
     {
-        if (uicurrentNumInjured == 2)
+        if (apActor != TESObjectREFR_pPlayerRefr
+            && !Actor_IsKnockedOut(apActor)
+            && apActor->State.nLifeState != 7)
         {
-            if (apActor != TESObjectREFR_pPlayerRefr
-                && !Actor_IsKnockedOut(apActor)
-                && apActor->State.nLifeState != 7)
-            {
-                Actor_ClearPath(apActor);
-                apActor->State.uFlags &= 0xFEFFFFFF;
-                apActor->State.uFlags |= 0xE00000;
-            }
-            IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
-                          (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
-            goto UpdateAnimations;
+            Actor_ClearPath(apActor);
+            apActor->State.uFlags &= 0xFEFFFFFF;
+            apActor->State.uFlags |= 0xE00000;
         }
+        IAnimationGraphManagerHolder_SetGraphVariable_bool(&apActor->pAnimationGraphManagerHolder,
+                      (const BSFixedString*)FixedStrings_ActorMobilityNotFullyCrippled, false);
     }
-
-    if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
+    else if (uiprevNumInjured == 2 && uicurrentNumInjured < 2)
     {
         if (apActor != TESObjectREFR_pPlayerRefr && Actor_IsKnockedDown(apActor))
             apActor->State.nKnockState = 0;
@@ -3225,8 +3220,6 @@ SetMovementState:
         BSFixedString_dtor(&action.AnimEvent);
         ActionInput_dtor(&action);
     }
-
-UpdateAnimations:
     Actor_HandleDefaultAnimationsSwitch(apActor);
     Actor_HandleItemEquip(apActor, false);
     Actor_ForceUpdateCachedMovementType(apActor);
@@ -4890,8 +4883,7 @@ struct Actor {
 extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(Actor* self)
 {
     void** slot = self->slots;
-    uint64_t count = 4;
-    do {
+    for (uint64_t count = 4; count != 0; --count) {
         void* rbx = *slot;
         if (rbx != nullptr) {
             void* rcx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x28);
@@ -4908,8 +4900,7 @@ extern "C" void Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor(A
             }
         }
         ++slot;
-        --count;
-    } while (count != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_InterruptWardSpellsMagicCasterVisitor
 

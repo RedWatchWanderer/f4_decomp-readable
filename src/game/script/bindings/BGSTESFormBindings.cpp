@@ -849,27 +849,23 @@ struct List {
     uint32_t* unk00;
     uint32_t unk08;
     uint8_t unk0c[4];
-    uint32_t unk10;
+    uint32_t iSize;
 };
 
 extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* self, lambda_29ca3d0a* arFunc)
 {
-    uint32_t i = 0;
-    if (self->ArrayOfForms_iSize > 0) {
-        do {
-            void** arr = self->ArrayOfForms_pBuffer;
-            Sub* pform = static_cast<Sub*>(arr[i]);
-            if (pform != nullptr && pform->unk1a == 4) {
-                void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
-                if (r != nullptr) {
-                    *static_cast<void**>(r) = pform;
-                }
+    for (uint32_t i = 0; i < self->ArrayOfForms_iSize; ++i) {
+        void** arr = self->ArrayOfForms_pBuffer;
+        Sub* pform = static_cast<Sub*>(arr[i]);
+        if (pform != nullptr && pform->unk1a == 4) {
+            void* r = BSTObjectArena_BGSKeyword_BSTObjectArenaScrapAlloc_32_Reserve(arFunc->keywords);
+            if (r != nullptr) {
+                *static_cast<void**>(r) = pform;
             }
-            ++i;
-        } while (i < self->ArrayOfForms_iSize);
+        }
     }
     List* list = static_cast<List*>(self->pScriptAddedTempFormA);
-    if (list != nullptr && list->unk10 > 0) {
+    if (list != nullptr && list->iSize > 0) {
         uint32_t j = 0;
         do {
             List* l = static_cast<List*>(self->pScriptAddedTempFormA);
@@ -883,7 +879,7 @@ extern "C" void BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a(BGSListForm* 
             }
             ++j;
             list = static_cast<List*>(self->pScriptAddedTempFormA);
-        } while (j < list->unk10);
+        } while (j < list->iSize);
     }
 }
 }   // namespace ns_BGSListForm_ForEachIDAndItemInList_lambda_29ca3d0a

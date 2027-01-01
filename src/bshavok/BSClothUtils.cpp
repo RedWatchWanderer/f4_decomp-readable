@@ -1925,8 +1925,8 @@ BSGeometry* BSClothUtils_ConvertBSTriShapeToBSDynamicTriShape(BSGeometry* apTriS
     {
         _InterlockedIncrement(&apTriShape->refCount);
         NiNode* pparentNode = apTriShape->m_pkParent;
-        ((void (*)(NiNode*, BSGeometry*))VCall(pparentNode, 0x1e8))(pparentNode, apTriShape);
-        ((void (*)(NiNode*, BSGeometry*, bool))VCall(pparentNode, 0x1d0))(pparentNode, shape, true);
+        pparentNode->DetachChild(reinterpret_cast<NiAVObject *>(apTriShape));
+        pparentNode->AttachChild(reinterpret_cast<NiAVObject *>(shape), true);
         NiAVObject_CopyTransforms(shape, apTriShape);
         NiObjectNET_SetName(shape, srcName);
         NiProperty* prop = apTriShape->property;
@@ -2318,7 +2318,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    unsigned int Size; // +0x38
 };
 
 struct NiRefObject
@@ -2338,10 +2338,10 @@ int BSTObjectArena_Add_NiAVObject_NiPointer(Object3* aP0, Object* apArg1)
     {
         result->m0 = apArg1->m0;
     }
-    int value5 = aP0->m38 - 1;
+    int value5 = aP0->Size - 1;
     if (apArg1->m0 != 0)
     {
-        int value2 = aP0->m38 - 1;
+        int value2 = aP0->Size - 1;
         NiRefObject* value3 = apArg1->m0;
         long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)

@@ -7636,7 +7636,7 @@ namespace ns_CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOpt
 struct NiRefObject
 {
     virtual void Slot00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -7731,7 +7731,7 @@ void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorMaintainOptimalRang
         {
             uint32_t remaining = _InterlockedDecrement((long*)&old->m_uiRefCount);
             if (remaining == 0)
-                old->Destroy();
+                old->DeleteThis();
         }
     }
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &entry->unk10, 12, 4);

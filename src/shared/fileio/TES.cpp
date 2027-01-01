@@ -4803,14 +4803,12 @@ extern AllocatorNode* pAllOptimizationData;
 
 void TES_ClearOptimizationData()
 {
-    AllocatorNode* pcurr = pAllOptimizationData;
-    while (pcurr)
+    for (AllocatorNode* pcurr = pAllOptimizationData; pcurr; pcurr = pcurr->pNext)
     {
         uint32_t zero = 0;
         pcurr->pGetLandTexLastTex = reinterpret_cast<void*>(zero);
         pcurr->iGetLandTexLastX = 0x7fffffff;
         pcurr->iGetLandTexLastY = 0x7fffffff;
-        pcurr = pcurr->pNext;
     }
 }
 }   // namespace ns_TES_ClearOptimizationData

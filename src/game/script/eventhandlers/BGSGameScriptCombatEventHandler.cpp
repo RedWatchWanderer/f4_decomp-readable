@@ -475,9 +475,9 @@ namespace BSScript
         virtual bool Unk_05(unsigned __int64 ahHandle);                                          // 05
         virtual unsigned __int64 EmptyHandle() const;                                            // 06
         virtual unsigned __int64 GetHandleForObject(unsigned int auiType, const void* apObject) const;   // 07
-        virtual void ClearData();                                                                   // 08
+        virtual void HasParent();                                                                   // 08
         virtual unsigned __int64 GetParentHandle(unsigned __int64 ahHandle) const;              // 09
-        virtual void LoadPartial();                                                                   // 0a
+        virtual void GetHandleScriptsMovedFrom();                                                                   // 0a
         virtual unsigned __int64 GetSaveRemappedHandle(unsigned __int64 ahHandle) const;        // 0b
         virtual void* GetObjectForHandle(unsigned int auiType, unsigned __int64 ahHandle) const; // 0c
     };
@@ -954,9 +954,9 @@ namespace BSScript
         virtual bool Slot05();
         virtual uint64_t EmptyHandle();
         virtual void Slot07();
-        virtual void Slot08();
+        virtual void HasParent();
         virtual void Slot09();
-        virtual void Slot10();
+        virtual void GetHandleScriptsMovedFrom();
         virtual void Slot11();
         virtual TESForm* GetObjectForHandle(uint32_t type, uint64_t handle);
     };
@@ -12465,23 +12465,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_HitRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_Internal_HitRegistrationList* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_HitFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_Internal_HitRegistrationList* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_HitFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -12540,23 +12536,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_MagicEffectApplyRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_Internal_MagicEffectApplyRegistrationList* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_Internal_MagicEffectApplyRegistrationList* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_MagicEffectApplyFilterSet(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_MagicEffectApplyFilterSet, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);
@@ -12615,23 +12607,19 @@ static inline void HeapFree(void* memory) {
 void BSTScatterTableBase_KillTable_RadiationDamageRegistrationList(EntryTable* table, EntryCallback aFunctor, bool abFreeMemory) {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, &pentry->Value);
-                    GameScript_Internal_RadiationDamageRegistrationList* shared = pentry->Value;
-                    pentry->pNext = 0;
-                    if (shared) {
-                        if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
-                            BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
-                            HeapFree(shared);
-                        }
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                GameScript_Internal_RadiationDamageRegistrationList* shared = pentry->Value;
+                pentry->pNext = 0;
+                if (shared) {
+                    if (_InterlockedDecrement(&shared->uiRefCount) == 0) {
+                        BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&shared->payload, &BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true);
+                        HeapFree(shared);
                     }
                 }
-                ++pentry;
-            } while (uisize != 0);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             HeapFree(table->entries);

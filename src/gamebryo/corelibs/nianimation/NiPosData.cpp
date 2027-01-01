@@ -7,6 +7,7 @@
 #include "shared/OwnedRef.h"
 #include "NiObject.h"
 #include "types/NiPosKey.h"
+#include "shared/NiBinaryStream.h"
 
 // @f4 0x141c2fba0  gamebryo/corelibs/nianimation/NiPosData.cpp:107
 namespace ns_NiPosData_LoadBinary {
@@ -17,9 +18,15 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual uint64_t Read(void* buffer, uint32_t size);
+    virtual uint64_t DoRead(void* buffer, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream {
@@ -50,7 +57,7 @@ void NiPosData_ReplaceAnim(NiPosData* value, void* data, int count, int type);
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
 {
     NiBinaryStream* r = stream->m_pkIstr;
-    r->m_uiAbsoluteCurrentPos += r->Read(buffer, size);
+    r->Read(buffer, size);
 }
 
 void NiPosData_LoadBinary(NiPosData* self, NiStream& stream)
@@ -123,7 +130,7 @@ template <class T>
 inline void PairSaveBinary(PairStream& stream, const T& value)
 {
     PairBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    reinterpret_cast<NiBinaryStream*>(output)->Write(&value, sizeof(T));
 }
 
 // src: modding community (Gamebryo NiAnimationKey: keys of one type saved through a per-type function)

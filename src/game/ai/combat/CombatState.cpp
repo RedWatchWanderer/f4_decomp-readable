@@ -1920,7 +1920,7 @@ class Actor;
 struct Result
 {
     uint8_t  pad000[0x24];
-    uint32_t field24;   // +0x24
+    uint32_t fTimeStamp;   // +0x24
 };
 
 // Looks the value up.  src: reasoned name
@@ -1937,7 +1937,7 @@ float CombatState::GetUnreachableTargetTime(Actor* apTarget) const
     if (punreachableTarget != NULL)
     {
         union { uint32_t u; float f; } v;
-        v.u = punreachableTarget->field24;
+        v.u = punreachableTarget->fTimeStamp;
         return AITimer_fTimer - v.f;
     }
     return -FLT_MAX;

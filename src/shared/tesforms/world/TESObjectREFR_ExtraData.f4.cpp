@@ -4005,14 +4005,12 @@ void TESFurniture::ForEachEnabledMarkerIndex<lambda_d6da41d18ea15e21aaa3a3bc7ee7
     lambda_d6da41d18ea15e21aaa3a3bc7ee7b18a& arFunc) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    unsigned int i = 0;
     // Q14: the answer is tested before the index; testing the index first lets the compiler move the test to the
     // end of the loop, 5 bytes shorter.
-    while (eResult == BSContainer::Continue && i < MAX_MARKERS) {
+    for (unsigned int i = 0; eResult == BSContainer::Continue && i < MAX_MARKERS; ++i) {
         // Only enabled markers are handed on; the function's answer decides whether to go on.
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);
-        ++i;
     }
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_lambda_d6da41d1
@@ -4253,14 +4251,12 @@ void TESFurniture::ForEachEnabledMarkerIndex<CalculateFirstFreeMarkerFunctor>(
     CalculateFirstFreeMarkerFunctor& arFunc) const
 {
     BSContainer::ForEachResult eResult = BSContainer::Continue;
-    unsigned int i = 0;
     // Q14: the answer is tested before the index; testing the index first lets the compiler move the test to the end
     // of the loop, 5 bytes shorter.
-    while (eResult == BSContainer::Continue && i < MAX_MARKERS) {
+    for (unsigned int i = 0; eResult == BSContainer::Continue && i < MAX_MARKERS; ++i) {
         // Only enabled markers are handed on; the function's answer decides whether to go on.
         if (GetMarkerEnabled(i))
             eResult = arFunc(i);
-        ++i;
     }
 }
 }   // namespace ns_TESFurniture_ForEachEnabledMarkerIndex_CalculateFirstFreeMarkerFunctor

@@ -1019,16 +1019,12 @@ void BSTScatterTableBase_KillTable_InitActionI(ExtendedMap* map, EntryCallback c
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    callback(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                callback(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (freeBuckets) {
             map->uiSize = 0;
@@ -1068,8 +1064,7 @@ void BSTScatterTableBase_dtor_InitActionI(BSTScatterTableBase* table)
     Entry* entry = table->pTable;
     if (entry)
     {
-        uint32_t count = table->uiSize;
-        while (count--)
+        for (uint32_t count = table->uiSize; count-- != 0;)
         {
             if (entry->next)
             {

@@ -1749,15 +1749,11 @@ struct BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 {
 extern "C" void CombatGroup_FillTargetArray(const CombatGroup* self, BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* apActorArray)
 {
     BSTArray_SetSize_Actor(apActorArray, self->TargetArray_iSize);
-    uint32_t i = 0;
-    if (self->TargetArray_iSize > 0) {
-        do {
-            uint8_t* data = self->TargetArray_pBuffer;
-            uint32_t* out = apActorArray->pBuffer;
-            uint32_t value = *reinterpret_cast<uint32_t*>(data + static_cast<uint64_t>(i) * 0xD0);
-            out[i] = value;
-            ++i;
-        } while (i < self->TargetArray_iSize);
+    for (uint32_t i = 0; i < self->TargetArray_iSize; ++i) {
+        uint8_t* data = self->TargetArray_pBuffer;
+        uint32_t* out = apActorArray->pBuffer;
+        uint32_t value = *reinterpret_cast<uint32_t*>(data + static_cast<uint64_t>(i) * 0xD0);
+        out[i] = value;
     }
 }
 }   // namespace ns_CombatGroup_FillTargetArray
@@ -4104,7 +4100,7 @@ namespace ns_CombatGroup_GetMemberCluster {
 struct UnkStruct {
     uint64_t unk00;
     uint64_t unk08;
-    uint64_t unk10;
+    uint64_t spCluster;
 };
 
 extern "C" UnkStruct* CombatGroup_GetCombatMemberForActor_2();
@@ -4115,7 +4111,7 @@ extern "C" uint64_t CombatGroup_GetMemberCluster()
 
     if (ptr != nullptr)
     {
-        return ptr->unk10;
+        return ptr->spCluster;
     }
 
     return 0;
@@ -12827,16 +12823,12 @@ void BSTScatterTableBase_KillTable_Actor_BSTSetKeyValuePolicy(EntryTable* table,
 {
     BSTScatterTableEntry* pentry = table->entries;
     if (pentry) {
-        uint32_t uisize = table->count;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext) {
-                    aFunctor(pentry, pentry);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = table->count; uisize-- != 0;) {
+            if (pentry->pNext) {
+                aFunctor(pentry, pentry);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = table->entries;
@@ -15027,16 +15019,12 @@ void BSTScatterTableBase_dtor_BSTScatterTableTraits_BSPointerHandle_Actor(BSTSca
     Entry* entries = container->pTable;
     if (entries) {
         Entry* entry = entries;
-        uint32_t remaining = container->counts.count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->resource) {
-                    BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_Actor(entry, entry);
-                    entry->resource = 0;
-                }
-                ++entry;
-            } while (remaining != 0);
+        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
+            if (entry->resource) {
+                BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_BSPointerHandle_Actor(entry, entry);
+                entry->resource = 0;
+            }
+            ++entry;
         }
         void* block = container->pTable;
         if (MemoryManager_Instance_uiinitFence != 2)

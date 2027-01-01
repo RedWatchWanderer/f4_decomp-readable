@@ -2258,7 +2258,7 @@ public:
 	virtual void UpdateAnimation();
 	virtual void CollectPickNodes();
 	virtual void V161();
-	virtual void V162();
+	virtual void GetBiped();
 	virtual void GetCurrentBiped();
 	virtual void SetBiped();
 	virtual void AttachWeapon();
@@ -15485,16 +15485,12 @@ struct BGSKeywordForm {
 
 extern "C" void BGSKeywordForm_ForEachKeyword_lambda_d9bb3bad(BGSKeywordForm* self, lambda_d9bb3bad* arFunc)
 {
-    uint32_t i = 0;
-    if (self->uiNumKeywords > 0) {
-        do {
-            void* item = self->pKeywordsA[i];
-            void* local = item;
-            if (item != nullptr) {
-                AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
-            }
-            ++i;
-        } while (i < self->uiNumKeywords);
+    for (uint32_t i = 0; i < self->uiNumKeywords; ++i) {
+        void* item = self->pKeywordsA[i];
+        void* local = item;
+        if (item != nullptr) {
+            AddUnique_BGSKeyword_BSScrapArrayAllocator_BGSMod_Container(arFunc->arOutKeywordA, &local);
+        }
     }
     void* result = reinterpret_cast< ::BGSKeywordForm*>(self)->GetDefaultKeyword();
     if (result != nullptr) {
@@ -15516,15 +15512,13 @@ struct Actor {
 void Actor::ForEachMagicCaster()
 {
     ActorMagicCaster** slot = subsystems;
-    uint64_t remaining = 4;
-    do {
+    for (uint64_t remaining = 4; remaining != 0; --remaining) {
         ActorMagicCaster* subsystem = *slot;
         if (subsystem != 0) {
             subsystem->ClearMagicNode();
         }
         ++slot;
-        --remaining;
-    } while (remaining != 0);
+    }
 }
 }   // namespace ns_Actor_ForEachMagicCaster_ClearMagicNodeVisitor
 
@@ -17590,16 +17584,12 @@ void BSTScatterTableBase_KillTable_BSTFreeListElem(ExtendedMap* map, EntryCallba
 {
     MapEntry* pentry = map->pTable;
     if (pentry != 0) {
-        uint32_t uisize = map->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->pNext != 0) {
-                    callback(pentry, &pentry->Value);
-                    pentry->pNext = 0;
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = map->uiSize; uisize-- != 0;) {
+            if (pentry->pNext != 0) {
+                callback(pentry, &pentry->Value);
+                pentry->pNext = 0;
+            }
+            ++pentry;
         }
         if (freeBuckets) {
             map->uiSize = 0;

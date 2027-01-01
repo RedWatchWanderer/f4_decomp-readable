@@ -66,7 +66,7 @@ struct BSPathingStreamRead {
     virtual void DoReadPlayIdleResult();
     virtual void v80();
     virtual void GetType();
-    virtual uint32_t GetVersion();
+    virtual uint32_t GetStaticDataVersionNumber();
 };
 
 extern float BSNavmeshTriangle_fMinHeightS;
@@ -87,12 +87,12 @@ void BSNavmeshTriangle_Read(LoadedEntry* entry, BSPathingStreamRead& aStream)
         aStream.ReadUInt16(&entry->Vertices[i]);
     for (int i = 0; i < 3; ++i)
         aStream.ReadUInt16(&entry->Triangles[i]);
-    if (aStream.GetVersion() >= 0x3a) {
+    if (aStream.GetStaticDataVersionNumber() >= 0x3a) {
         aStream.ReadFloat(&entry->fHeight);
         aStream.ReadUInt8(&entry->ucTraversalFlags);
     }
     aStream.ReadUInt32(&entry->TriangleFlags);
-    if (aStream.GetVersion() < 0x3a) {
+    if (aStream.GetStaticDataVersionNumber() < 0x3a) {
         entry->fHeight = BSNavmeshTriangle_fMinHeightS;
         entry->ucTraversalFlags = 0;
         if (entry->TriangleFlags & 0x10)

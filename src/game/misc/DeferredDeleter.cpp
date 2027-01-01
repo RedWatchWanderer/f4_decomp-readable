@@ -5426,7 +5426,7 @@ void DestroyPagedQueue(BSTObjectArena_NiPointer_QueuedFile_BSTObjectArenaHeapAll
 namespace ns_CleanupQueue_dtor_Actor3DQueuePolicy {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char IGCQueue_vftable[];
@@ -5461,7 +5461,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
             if (refs == 0)
-                item->s1();
+                item->DeleteThis();
         }
     } while (popped != 0);
 
@@ -5478,7 +5478,7 @@ __int64 CleanupQueue_dtor_Actor3DQueuePolicy(__int64 self)
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 8));
             if (refs == 0)
-                obj->s1();
+                obj->DeleteThis();
         }
     } while (--i >= 0);
 
@@ -5574,7 +5574,7 @@ void CleanupQueue_dtor_BipedAnimQueuePolicy(BipedAnimQueueBlock* a_queue)
 namespace ns_CleanupQueue_dtor_CloneReserverQueuePolicy {
 struct NiRefObject {
     virtual void s0();
-    virtual void s1();
+    virtual void DeleteThis();
 };
 
 extern unsigned char IGCQueue_vftable[];
@@ -5609,7 +5609,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
         if (item != 0) {
             refs = _InterlockedDecrement((long*)((char*)item + 8));
             if (refs == 0)
-                item->s1();
+                item->DeleteThis();
         }
     } while (popped != 0);
 
@@ -5626,7 +5626,7 @@ __int64 CleanupQueue_dtor_CloneReserverQueuePolicy(__int64 self)
         if (obj != 0) {
             refs = _InterlockedDecrement((long*)((char*)obj + 8));
             if (refs == 0)
-                obj->s1();
+                obj->DeleteThis();
         }
     } while (--i >= 0);
 
@@ -6730,7 +6730,7 @@ namespace ns_QueueWithOverflow_NiPointer_BSTempEffect_16_dtor {
 // with the engine's other counted objects and the virtual-call ABI).
 struct NiRefObject {
     virtual void Retain();
-    virtual void Release();
+    virtual void DeleteThis();
     volatile long refCount;
 };
 
@@ -6755,7 +6755,7 @@ void QueueWithOverflow_NiPointer_BSTempEffect_16::releaseAll()
         {
             long remaining = _InterlockedDecrement(&obj->refCount);
             if (remaining == 0)
-                obj->Release();
+                obj->DeleteThis();
         }
     }
 }

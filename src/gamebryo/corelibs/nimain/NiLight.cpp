@@ -41,20 +41,20 @@ struct NiLight
 struct Object2
 {
     uint8_t pad0[0x120];
-    int m120;
-    int m124;
-    int m128;
-    int m12c;
-    int m130;
-    int m134;
-    int m138;
-    int m13c;
-    int m140;
-    int m144;
+    int m_kAmb_r;
+    int m_kAmb_g;
+    int m_kAmb_b;
+    int m_kDiff_r;
+    int m_kDiff_g;
+    int m_kDiff_b;
+    int m_kSpec_r;
+    int m_kSpec_g;
+    int m_kSpec_b;
+    int m_fDimmer;
     uint8_t pad148[0x8];
-    int m150;
-    int m154;
-    int m158;
+    int ModelBound_m_kCenter_x;
+    int ModelBound_m_kCenter_y;
+    int ModelBound_m_kCenter_z;
     float m15c;
 };
 
@@ -63,20 +63,20 @@ void NiAVObject_CopyMembers(void*, void*);
 void NiLight::CopyMembers(Object2* pDest)
 {
     NiAVObject_CopyMembers(this, pDest);
-    pDest->m144 = m_fDimmer;
-    pDest->m120 = m_kAmb_r;
-    pDest->m124 = m_kAmb_g;
-    pDest->m128 = m_kAmb_b;
-    pDest->m12c = m_kDiff_r;
-    pDest->m130 = m_kDiff_g;
-    pDest->m134 = m_kDiff_b;
-    pDest->m138 = m_kSpec_r;
-    pDest->m13c = m_kSpec_g;
-    pDest->m140 = m_kSpec_b;
+    pDest->m_fDimmer = m_fDimmer;
+    pDest->m_kAmb_r = m_kAmb_r;
+    pDest->m_kAmb_g = m_kAmb_g;
+    pDest->m_kAmb_b = m_kAmb_b;
+    pDest->m_kDiff_r = m_kDiff_r;
+    pDest->m_kDiff_g = m_kDiff_g;
+    pDest->m_kDiff_b = m_kDiff_b;
+    pDest->m_kSpec_r = m_kSpec_r;
+    pDest->m_kSpec_g = m_kSpec_g;
+    pDest->m_kSpec_b = m_kSpec_b;
     float value = ModelBound_m_fRadius;
-    pDest->m150 = ModelBound_m_kCenter_x;
-    pDest->m154 = ModelBound_m_kCenter_y;
-    pDest->m158 = ModelBound_m_kCenter_z;
+    pDest->ModelBound_m_kCenter_x = ModelBound_m_kCenter_x;
+    pDest->ModelBound_m_kCenter_y = ModelBound_m_kCenter_y;
+    pDest->ModelBound_m_kCenter_z = ModelBound_m_kCenter_z;
     (&pDest->m15c)[0] = value;
 }
 }   // namespace ns_NiLight_CopyMembers
@@ -92,9 +92,15 @@ public:
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
-    virtual size_t Write(const void* buffer, size_t bytes);  // slot 6
+    virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -109,14 +115,14 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
+    input->Read(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->Write(&value, sizeof(T));
+    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
 }
 
 
@@ -172,10 +178,16 @@ public:
     virtual void Seek();
     virtual void GetPosition();
     virtual void GetBufferInfo();
-    virtual size_t Read(void* buffer, size_t bytes);         // slot 5
+    virtual size_t DoRead(void* buffer, size_t bytes);         // slot 5
     virtual size_t DoWrite(const void* buffer, size_t bytes);  // slot 6
 
     uint64_t m_uiAbsoluteCurrentPos;  // 08
+    size_t Write(const void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // src: modding community (NiStream: its input stream at +0x398, output stream at +0x3A0)
@@ -190,14 +202,14 @@ template <class T>
 inline void PairLoadBinary(NiStream& stream, T& value)
 {
     NiBinaryStream* input = stream.m_pkIstr;
-    input->m_uiAbsoluteCurrentPos += input->Read(&value, sizeof(T));
+    input->m_uiAbsoluteCurrentPos += input->DoRead(&value, sizeof(T));
 }
 
 template <class T>
 inline void PairSaveBinary(NiStream& stream, const T& value)
 {
     NiBinaryStream* output = stream.m_pkOstr;
-    output->m_uiAbsoluteCurrentPos += output->DoWrite(&value, sizeof(T));
+    output->Write(&value, sizeof(T));
 }
 
 

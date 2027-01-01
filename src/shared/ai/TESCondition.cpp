@@ -555,10 +555,8 @@ struct Node {
 
 extern "C" void TESCondition_InitItem(Node** head, TESForm* apOwner)
 {
-    Node* pitem = *head;
-    while (pitem != nullptr) {
+    for (Node* pitem = *head; pitem != nullptr; pitem = pitem->pNext) {
         TESConditionItem_InitItem(pitem, apOwner);
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_TESCondition_InitItem

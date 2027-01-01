@@ -100,9 +100,15 @@ class NiBinaryStream
 public:
     virtual void Unk_00(); virtual void Unk_01(); virtual void Seek(); virtual void GetPosition();
     virtual void GetBufferInfo(); virtual void DoRead();
-    virtual uint64_t Write(const void* a_data, uint32_t a_size);
+    virtual uint64_t DoWrite(const void* a_data, uint32_t a_size);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Write(const void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoWrite(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -132,7 +138,7 @@ void NiBSplineCompTransformInterpolator::SaveBinary(NiStream* kStream)
 {
     NiBSplineTransformInterpolator::SaveBinary(kStream);
     NiBinaryStream* file = kStream->m_pkOstr;
-    file->m_uiAbsoluteCurrentPos += file->Write(m_afCompScalars, sizeof(m_afCompScalars));
+    file->Write(m_afCompScalars, sizeof(m_afCompScalars));
 }
 }   // namespace ns_NiBSplineCompTransformInterpolator_SaveBinary
 

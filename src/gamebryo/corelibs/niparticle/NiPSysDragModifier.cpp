@@ -89,12 +89,12 @@ struct NiPSysDragModifier
 struct Arg1
 {
 	char pad00[0x38];
-	unsigned int u38;
-	unsigned int u3c;
-	unsigned int u40;
-	unsigned int u44;
-	unsigned int u48;
-	unsigned int u4c;
+	unsigned int m_kDragAxis_x;
+	unsigned int m_kDragAxis_y;
+	unsigned int m_kDragAxis_z;
+	unsigned int m_fPercentage;
+	unsigned int m_fRange;
+	unsigned int m_fFalloff;
 };
 
 void NiPSysModifier_CopyMembers();
@@ -102,13 +102,13 @@ void NiPSysModifier_CopyMembers();
 void NiPSysDragModifier::CopyMembers(Arg1* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->u38 = u38;
-	pkDest->u3c = u3c;
-	pkDest->u40 = u40;
-	pkDest->u44 = u44;
-	pkDest->u48 = u48;
+	pkDest->m_kDragAxis_x = u38;
+	pkDest->m_kDragAxis_y = u3c;
+	pkDest->m_kDragAxis_z = u40;
+	pkDest->m_fPercentage = u44;
+	pkDest->m_fRange = u48;
 	unsigned int u4c2 = m_fFalloff;
-	pkDest->u4c = u4c2;
+	pkDest->m_fFalloff = u4c2;
 }
 }   // namespace ns_NiPSysDragModifier_CopyMembers
 
@@ -126,6 +126,12 @@ struct NiBinaryStream
 	virtual void GetBufferInfo();
 	virtual size_t DoRead(void* buffer, size_t bytes);
 	size_t m_uiAbsoluteCurrentPos;
+    size_t Read(void* apBuffer, size_t auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiStream
@@ -139,7 +145,7 @@ struct NiStream
 inline void StreamRead(NiStream* stream, void* value, size_t bytes)
 {
 	NiBinaryStream* s = stream->m_pkIstr;
-	s->m_uiAbsoluteCurrentPos += s->DoRead(value, bytes);
+	s->Read(value, bytes);
 }
 
 void NiStream_ReadLinkID(NiStream* stream);

@@ -57,7 +57,7 @@ struct Object
 	void** pVtable;
 	char pad08[0x20];
 	unsigned __int64 u28;
-	unsigned int u30;
+	unsigned int uiInventoryVersion;
 };
 extern void* UseItemCommand_vftable[];
 void PipboyCommand_ctor(Object* apThis);
@@ -67,7 +67,7 @@ Object* UseItemCommand_ctor(Object* apThis)
 	PipboyCommand_ctor(apThis);
 	apThis->pVtable = UseItemCommand_vftable;
 	apThis->u28 = 0;
-	apThis->u30 = 0;
+	apThis->uiInventoryVersion = 0;
 	return apThis;
 }
 

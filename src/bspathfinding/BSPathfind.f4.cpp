@@ -180,7 +180,7 @@ public:
     virtual void GetExteriorCellWidth();
     virtual void GetPathingCell();
     virtual void IsCloseTo();
-    virtual void Unk18(Unknown_Object* object, float radius, BSTObjectArena* query);
+    virtual void FindPotentialNavmeshesForLocation(Unknown_Object* object, float radius, BSTObjectArena* query);
 };
 
 extern BSPathingCellManager* BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS;
@@ -223,7 +223,7 @@ uint32_t BSPathing::BSPathing_FindClosestEdges_BSPathfind(Unknown_Object* aLocat
         navmeshes.unk20 = _mm_setzero_si128();
         navmeshes.pCurrHeadPos = 0;
         navmeshes.Size = 0;
-        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->Unk18(aLocation, fMaxDist, &navmeshes);
+        BSTSingletonExplicit_BSPathingCellManager_QinstancePtr_pInstanceS->FindPotentialNavmeshesForLocation(aLocation, fMaxDist, &navmeshes);
         result = FindClosestEdgesInternal_BSTObjectArena(aLocation, aucActorTraversalFlags, aiMaxCount, &navmeshes, fMaxDist, aRetEdges) ? BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_OK : BSPathing_FIND_CLOSEST_EDGES_RESULT::FIND_CLOSEST_EDGES_NONE;
         BSTObjectArena_dtor_BSNavmesh(&navmeshes);
     }

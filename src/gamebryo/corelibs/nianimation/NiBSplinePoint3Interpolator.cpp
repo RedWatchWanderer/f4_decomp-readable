@@ -83,8 +83,14 @@ struct NiBinaryStream {
     virtual void Seek() = 0;
     virtual void GetPosition() = 0;
     virtual void GetBufferInfo() = 0;
-    virtual size_t AccumulateControlPoints(float* out, int count) = 0; // vtable +0x28
+    virtual size_t DoRead(float* out, int count) = 0; // vtable +0x28
     size_t m_uiAbsoluteCurrentPos; // +8
+    size_t Read(float* apBuffer, int auiBytes)
+    {
+        const size_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 // The data object handed to the interpolator.  src: executable offsets
@@ -106,7 +112,7 @@ void NiBSplinePoint3Interpolator__Update(NiBSplinePoint3Interpolator* self, NiSt
     NiPoint3_LoadBinary(self->m_kPoint3Value, kStream);
 
     NiBinaryStream* basis = kStream->m_pkIstr;
-    basis->m_uiAbsoluteCurrentPos += basis->AccumulateControlPoints(&self->m_kPoint3CPHandle, 4);
+    basis->Read(&self->m_kPoint3CPHandle, 4);
 }
 }   // namespace ns_NiBSplinePoint3Interpolator_LoadBinary
 

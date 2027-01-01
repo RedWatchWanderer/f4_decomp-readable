@@ -4481,7 +4481,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -4497,7 +4497,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_SystemEx(Scalefo
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -4516,7 +4516,7 @@ struct Scaleform_GFx_AS3_Value {
     uint32_t field_04;
     uint64_t Bonus;
     uint64_t field_10;
-    uint64_t field_18;
+    uint64_t value_2;
 };
 
 const Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Value_GetUndefined();
@@ -4532,7 +4532,7 @@ Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFieldEx(Scal
     uint64_t field_10 = source->field_10;
     object->Flags = flags;
     object->field_10 = field_10;
-    object->field_18 = source->field_18;
+    object->value_2 = source->value_2;
     if (static_cast<int>(flags & 0x1f) > 9) {
         if (static_cast<uint8_t>(flags >> 9) & 1) {
             Scaleform_GFx_AS3_Value_AddRefWeakRef(source);
@@ -5448,7 +5448,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     void* Result;
     uint32_t r;
     uint8_t gap_14[4];
-    void* field_18;
+    void* a0;
 };
 
 extern char Scaleform_GFx_AS3_fl_display_DisplayObjectTI;
@@ -5461,13 +5461,13 @@ Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_DisplayObj
     object->Vm = vm;
     object->Result = result;
     object->r = 0;
-    object->field_18 = da->_0;
+    object->a0 = da->_0;
     if (argc != 0) {
         Scaleform_GFx_AS3_Value record;
         record.Flags = 0;
         record.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_DisplayObjectTI, &record, argv);
-        object->field_18 = record.value;
+        object->a0 = record.value;
         if (static_cast<int32_t>(record.Flags & 0x1f) > 9) {
             if ((static_cast<uint8_t>(record.Flags >> 9) & 1) != 0) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(&record);
@@ -5496,7 +5496,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     void* Result;
     uint32_t r;
     uint8_t gap_14[4];
-    void* field_18;
+    void* a0;
 };
 
 extern char Scaleform_GFx_AS3_fl_display_InteractiveObjectTI;
@@ -5509,13 +5509,13 @@ Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_Interactiv
     object->Vm = vm;
     object->Result = result;
     object->r = 0;
-    object->field_18 = da->_0;
+    object->a0 = da->_0;
     if (argc != 0) {
         Scaleform_GFx_AS3_Value record;
         record.Flags = 0;
         record.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_InteractiveObjectTI, &record, argv);
-        object->field_18 = record.value;
+        object->a0 = record.value;
         if (static_cast<int32_t>(record.Flags & 0x1f) > 9) {
             if ((static_cast<uint8_t>(record.Flags >> 9) & 1) != 0) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(&record);
@@ -5544,7 +5544,7 @@ struct Scaleform_GFx_AS3_UnboxArgV1 {
     void* Result;
     uint32_t r;
     uint8_t gap_14[4];
-    void* field_18;
+    void* a0;
 };
 
 extern char Scaleform_GFx_AS3_fl_text_TextFieldTI;
@@ -5557,13 +5557,13 @@ Scaleform_GFx_AS3_UnboxArgV1* Scaleform_GFx_AS3_UnboxArgV1_ctor_ulong_TextField(
     object->Vm = vm;
     object->Result = result;
     object->r = 0;
-    object->field_18 = da->_0;
+    object->a0 = da->_0;
     if (argc != 0) {
         Scaleform_GFx_AS3_Value record;
         record.Flags = 0;
         record.Bonus = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_text_TextFieldTI, &record, argv);
-        object->field_18 = record.value;
+        object->a0 = record.value;
         if (static_cast<int32_t>(record.Flags & 0x1f) > 9) {
             if ((static_cast<uint8_t>(record.Flags >> 9) & 1) != 0) {
                 Scaleform_GFx_AS3_Value_ReleaseWeakRef(&record);
@@ -7837,7 +7837,7 @@ struct Result {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t a2;
 };
 
 // src: reasoned name
@@ -7902,13 +7902,13 @@ inline void Variant::Release()
 Result* Scaleform_GFx_AS3_UnboxArgV3_ctor_TextField(Result* self, VM* vm, void* result, uint32_t argc, Frame* argv, Source* da)
 {
     Scaleform_GFx_AS3_UnboxArgV2_ctor_fl_text_TextField_ASString(self, vm, result, argc, argv, da);
-    self->unk20 = da->unk10;
+    self->a2 = da->unk10;
     if (vm->HandleException == 0 && argc > 2) {
         Variant variant;
         variant.bits = 0;
         variant.value = 0;
         Scaleform_GFx_AS3_Impl_CoerceInternal(vm, &Scaleform_GFx_AS3_fl_display_BitmapDataTI, &variant, &argv->unk40);
-        self->unk20 = variant.extra;
+        self->a2 = variant.extra;
         variant.Release();
     }
     return self;
@@ -9696,8 +9696,8 @@ struct SystemEx
 {
 	void** pVtable;
 	char pad08[0x48];
-	unsigned int u50;
-	unsigned int u54;
+	unsigned long REPORT_SHORT_FILENAMES;
+	unsigned long REPORT_NO_CIRCULAR_REFERENCES;
 	unsigned int u58;
 	unsigned int u5c;
 };
@@ -9708,8 +9708,8 @@ SystemEx* Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_ctor(SystemEx* apThis)
 {
 	Scaleform_GFx_AS3_Class_ctor(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_vftable;
-	apThis->u50 = 1;
-	apThis->u54 = 2;
+	apThis->REPORT_SHORT_FILENAMES = 1;
+	apThis->REPORT_NO_CIRCULAR_REFERENCES = 2;
 	apThis->u58 = 4;
 	apThis->u5c = 8;
 	return apThis;
@@ -17191,7 +17191,7 @@ public:
 	virtual void V54();
 	virtual void V55();
 	virtual void V56();
-	virtual unsigned int V57(unsigned int);
+	virtual unsigned int GetControllerFocusGroup(unsigned int);
 };
 
 struct Arg1
@@ -17204,7 +17204,7 @@ void FocusManager::getControllerFocusGroup(Arg1* result, unsigned long controlle
 	Type2_80* p802 = pTraits->pVM;
 	if (p802->u3c0)
 	{
-	unsigned int r0 = p802->p2d0->p10->V57((unsigned int)controllerIdx);
+	unsigned int r0 = p802->p2d0->p10->GetControllerFocusGroup((unsigned int)controllerIdx);
 	unsigned __int64 v1 = r0;
 	result->u0 = (unsigned int)v1;
 	return;
@@ -19263,10 +19263,10 @@ public:
     virtual void v46();
     virtual void v47();
     virtual void v48();
-    virtual void Call188(uint32_t mode);
+    virtual void ForceCollectGarbage(uint32_t mode);
     virtual void v50();
     virtual void v51();
-    virtual void Call1a0(uint32_t a, uint32_t b, void* c, void* d, void* e);
+    virtual void PrintObjectsReport(uint32_t a, uint32_t b, void* c, void* d, void* e);
 };
 
 struct Level3 { char pad[0x10]; MovieImpl* target; };
@@ -19284,8 +19284,8 @@ void SystemEx::printObjectsReport(uint32_t result, bool runGarbageCollector, uns
 {
     MovieImpl* target = pTraits->pVM->next->target;
     if (runGarbageCollector)
-        target->Call188(2);
-    target->Call1a0(reportFlags, 0, **swfFilter, 0, 0);
+        target->ForceCollectGarbage(2);
+    target->PrintObjectsReport(reportFlags, 0, **swfFilter, 0, 0);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_printObjectsReport
 
@@ -19359,13 +19359,13 @@ struct MovieImpl
     virtual void vf30();
     virtual void vf31();
     virtual void vf32();
-    virtual void vf33(float);
+    virtual void SetBackgroundAlpha(float);
 };
 
 
 void SystemEx::setBackgroundAlpha(void* result, double value)
 {
-    pTraits->pVM->m2d0->m10->vf33((float)value);
+    pTraits->pVM->m2d0->m10->SetBackgroundAlpha((float)value);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Classes_fl_gfx_SystemEx_setBackgroundAlpha
 
@@ -19529,7 +19529,7 @@ public:
 	virtual void V53();
 	virtual void V54();
 	virtual void V55();
-	virtual unsigned char V56(unsigned int, unsigned int);
+	virtual unsigned char SetControllerFocusGroup(unsigned int, unsigned int);
 };
 
 struct Arg1
@@ -19542,7 +19542,7 @@ void FocusManager::setControllerFocusGroup(Arg1* result, unsigned long controlle
 	Type2_80* p802 = pTraits->pVM;
 	if (p802->u3c0)
 	{
-	unsigned char r0 = p802->p2d0->p10->V56((unsigned int)controllerIdx, (unsigned int)focusGroupIdx);
+	unsigned char r0 = p802->p2d0->p10->SetControllerFocusGroup((unsigned int)controllerIdx, (unsigned int)focusGroupIdx);
 	unsigned __int64 v1 = r0;
 	result->u0 = (unsigned char)v1;
 	return;

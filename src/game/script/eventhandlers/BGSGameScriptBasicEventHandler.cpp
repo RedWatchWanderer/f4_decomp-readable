@@ -1517,7 +1517,7 @@ uint32_t BasicEventHandler::GameScript_BasicEventHandler_ProcessEvent_TESCommand
 namespace ns_GameScript_BasicEventHandler_ProcessEvent_TESDeathEvent {
 struct NiRefObject {
   virtual ~NiRefObject();
-  virtual void deleteThis() throw();
+  virtual void DeleteThis() throw();
   volatile long references;
 };
 struct Actor : TESForm, NiRefObject {};
@@ -1569,7 +1569,7 @@ struct SingleActorArgument {
     if (pArg) {
       NiRefObject *ref = pArg;
       if ((_InterlockedDecrement(&ref->references) & 0x3ff) == 0)
-        ref->deleteThis();
+        ref->DeleteThis();
     }
   }
 };
@@ -2483,7 +2483,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2494,12 +2494,12 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, src.p0->f0, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f0, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_BGSMod_Attachment_Mod(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -2685,7 +2685,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2695,7 +2695,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t f102 = src.p0->f10;
+        uint32_t f102 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
@@ -2704,7 +2704,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -2764,7 +2764,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -2774,7 +2774,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t f102 = src.p0->f10;
+        uint32_t f102 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = f102;
@@ -2783,7 +2783,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     }
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_TESObjectREFR_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[1]);
     }
     return true;
@@ -3060,7 +3060,7 @@ struct Inner1 {
     const void* vm;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
     const Inner1* p1;
 };
 
@@ -3071,11 +3071,11 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
         Variable tmp;
-        BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler(&tmp, src.p0->f8, src.p1->vm);
+        BSScript_Internal_CreateVarFromValue_ActorValueInfo_BGSGameScriptBasicEventHandler(&tmp, src._Object_arEvt->f8, src.p1->vm);
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        bool b1 = src.p0->f10;
+        bool b1 = src._Object_arEvt->f10;
         Variable tmp(TypeInfo(5));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::BOOL) {
             tmp.value = b1 ? 1ull : 0ull;
@@ -3103,39 +3103,39 @@ struct HandlePolicy
 struct IVirtualMachine
 {
     virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void unknown040();
     virtual void unknown048();
     virtual void unknown050();
     virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void unknown0b0();
     virtual void unknown0b8();
-    virtual void unknown0c0();
+    virtual void CreateStruct();
     virtual void unknown0c8();
     virtual void unknown0d0();
-    virtual void unknown0d8();
+    virtual void BindNativeMethod();
     virtual void unknown0e0();
     virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108(void* value);
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects(void* value);
 };
 
 struct GameScript_BasicEventHandler
@@ -3156,7 +3156,7 @@ int BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call(Object* object,
     HandlePolicy* allocator = object->__this->rHandlePolicy;
     void* allocated = allocator->GetHandleForObject(0xa0, apAlias);
     IVirtualMachine* target = object->__this->pVM;
-    target->unknown108(allocated);
+    target->ResetAllBoundObjects(allocated);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_f84effd3_operator_call
@@ -3277,11 +3277,11 @@ namespace BSScript
     {
     public:
         virtual ~IObjectHandlePolicy();
-        virtual void Unk01();
-        virtual void Unk02();
-        virtual void Unk03();
-        virtual void Unk04();
-        virtual void Unk05();
+        virtual void HandleIsType();
+        virtual void GetHandleType();
+        virtual void IsHandleLoaded();
+        virtual void IsHandleObjectAvailable();
+        virtual void ShouldAttemptToCleanHandle();
         virtual uint64_t EmptyHandle() const;
         virtual uint64_t GetHandleForObject(uint32_t auiType, const void* apObject) const;
     };
@@ -3572,7 +3572,7 @@ struct Inner0 {
     uint32_t f4;
 };
 struct Src {
-    const Inner0* p0;
+    const Inner0* _Object_arEvt;
 };
 
 // Packs native struct fields into a Papyrus variable array under script memory context.
@@ -3581,7 +3581,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 2);
     {
-        uint32_t v0 = src.p0->f0;
+        uint32_t v0 = src._Object_arEvt->f0;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v0;
@@ -3589,7 +3589,7 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
         tmp.Swap(arArgs.pBuffer[0]);
     }
     {
-        uint32_t v1 = src.p0->f4;
+        uint32_t v1 = src._Object_arEvt->f4;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
             tmp.value = v1;
@@ -3996,12 +3996,12 @@ void BSScript_Variable_FromObject_BSScriptVariable(Variable* variable, const BST
 struct IObjectHandlePolicy
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
     virtual uint64_t GetHandleForObject(uint32_t formType, const void* object);
 };
 
@@ -4009,56 +4009,56 @@ struct IObjectHandlePolicy
 struct IVirtualMachine
 {
     virtual void Unk00();
-    virtual void Unk08();
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
-    virtual void Unk30();
-    virtual void Unk38();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk40();
     virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer_BSScript_ObjectTypeInfo& typeInfo);
     virtual void Unk50();
     virtual void Unk58();
-    virtual void Unk60();
-    virtual void Unk68();
-    virtual void Unk70();
-    virtual void Unk78();
-    virtual void Unk80();
-    virtual void Unk88();
-    virtual void Unk90();
-    virtual void Unk98();
-    virtual void UnkA0();
-    virtual void UnkA8();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void UnkB0();
     virtual bool CreateObject(const BSFixedString& className, BSTSmartPointer_BSScript_Object& object);
-    virtual void UnkC0();
+    virtual void CreateStruct();
     virtual void UnkC8();
     virtual void UnkD0();
-    virtual void UnkD8();
+    virtual void BindNativeMethod();
     virtual void UnkE0();
     virtual void UnkE8();
-    virtual void UnkF0();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(uint64_t handle, const char* className, bool allowConstructed, BSTSmartPointer_BSScript_Object& object, bool exactMatch);
-    virtual void Unk100();
-    virtual void Unk108();
-    virtual void Unk110();
-    virtual void Unk118();
-    virtual void Unk120();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk128();
     virtual void Unk130();
-    virtual void Unk138();
-    virtual void Unk140();
-    virtual void Unk148();
-    virtual void Unk150();
-    virtual void Unk158();
-    virtual void Unk160();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk168();
     virtual void Unk170();
-    virtual void Unk178();
-    virtual void Unk180();
-    virtual void Unk188();
-    virtual void Unk190();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -4174,67 +4174,67 @@ struct Info {
 
 struct IObjectHandlePolicy {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void* slot_07(uint32_t code, void* name);
+    virtual void HandleIsType();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
+    virtual void EmptyHandle();
+    virtual void* GetHandleForObject(uint32_t code, void* name);
 };
 
 struct IVirtualMachine {
     virtual void slot_00();
-    virtual void slot_01();
-    virtual void slot_02();
-    virtual void slot_03();
-    virtual void slot_04();
-    virtual void slot_05();
-    virtual void slot_06();
-    virtual void slot_07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void slot_08();
     virtual bool GetScriptObjectType(uint32_t code, ObjectTypeInfo** out);
     virtual void slot_0a();
     virtual void slot_0b();
-    virtual void slot_0c();
-    virtual void slot_0d();
-    virtual void slot_0e();
-    virtual void slot_0f();
-    virtual void slot_10();
-    virtual void slot_11();
-    virtual void slot_12();
-    virtual void slot_13();
-    virtual void slot_14();
-    virtual void slot_15();
+    virtual void GetTypeIDForScriptObject();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void slot_16();
     virtual bool CreateObject(void* key, ObjectTypeInfo** out);
-    virtual void slot_18();
+    virtual void CreateStruct();
     virtual void slot_19();
     virtual void slot_1a();
-    virtual void slot_1b();
+    virtual void BindNativeMethod();
     virtual void slot_1c();
     virtual void slot_1d();
-    virtual void slot_1e();
+    virtual void ForEachBoundObject();
     virtual bool FindBoundObject(void* handle, void* key, void* arg, ObjectTypeInfo** out, bool flag);
-    virtual void slot_20();
-    virtual void slot_21();
-    virtual void slot_22();
-    virtual void slot_23();
-    virtual void slot_24();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void slot_25();
     virtual void slot_26();
-    virtual void slot_27();
-    virtual void slot_28();
-    virtual void slot_29();
-    virtual void slot_2a();
-    virtual void slot_2b();
-    virtual void slot_2c();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void slot_2d();
     virtual void slot_2e();
-    virtual void slot_2f();
-    virtual void slot_30();
-    virtual void slot_31();
-    virtual void slot_32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual IObjectHandlePolicy* GetObjectHandlePolicy();
 };
 
@@ -4285,7 +4285,7 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEven
             owner->DecRef();
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         ObjectTypeInfo* pnewObj = 0;
-        void* handle = arVM->GetObjectHandlePolicy()->slot_07(0x6b, name);
+        void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
         void* key = BSFixedString_QString(&info->field_10);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
             if (arVM->CreateObject(&info->field_10, &pnewObj)) {
@@ -4562,12 +4562,12 @@ struct BSTSmartPointer_BSScript_Object {
 struct IObjectHandlePolicy {
     virtual void Unk00();
     virtual bool HandleIsType(uint32_t index, void* item);  // 08
-    virtual void Unk10();
-    virtual void Unk18();
-    virtual void Unk20();
-    virtual void Unk28();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                       // 30
-    virtual void* Find(void* key, void* value);   // 38
+    virtual void* GetHandleForObject(void* key, void* value);   // 38
 };
 
 struct Registry {
@@ -4587,16 +4587,16 @@ struct Registry {
 };
 
 struct IVirtualMachine : Registry {
-    virtual void Unk68(); virtual void Unk70(); virtual void Unk78(); virtual void Unk80();
-    virtual void Unk88(); virtual void Unk90(); virtual void Unk98(); virtual void UnkA0();
-    virtual void UnkA8(); virtual void UnkB0(); virtual void UnkB8(); virtual void UnkC0();
-    virtual void UnkC8(); virtual void UnkD0(); virtual void UnkD8(); virtual void UnkE0();
-    virtual void UnkE8(); virtual void UnkF0(); virtual void UnkF8(); virtual void Unk100();
-    virtual void Unk108(); virtual void Unk110(); virtual void Unk118(); virtual void Unk120();
-    virtual void Unk128(); virtual void Unk130(); virtual void Unk138(); virtual void Unk140();
-    virtual void Unk148(); virtual void Unk150(); virtual void Unk158(); virtual void Unk160();
-    virtual void Unk168(); virtual void Unk170(); virtual void Unk178(); virtual void Unk180();
-    virtual void Unk188(); virtual void Unk190(); virtual void Unk198(); virtual void Unk1A0();
+    virtual void GetScriptObjectsWithATypeID(); virtual void GetParentNativeType(); virtual void TypeIsValid(); virtual void ReloadType();
+    virtual void TasksToJobs(); virtual void CalculateFullReloadList(); virtual void GetScriptStructType(); virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes(); virtual void UnkB0(); virtual void UnkB8(); virtual void CreateStruct();
+    virtual void UnkC8(); virtual void UnkD0(); virtual void BindNativeMethod(); virtual void UnkE0();
+    virtual void UnkE8(); virtual void ForEachBoundObject(); virtual void FindBoundObject(); virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects(); virtual void CastObject(); virtual void SetPropertyValue(); virtual void GetPropertyValue();
+    virtual void Unk128(); virtual void Unk130(); virtual void HandleImplementsEvent(); virtual void AddEventRelay();
+    virtual void RemoveEventRelay(); virtual void RemoveAllEventRelays(); virtual void SendEvent(); virtual void DispatchStaticCall();
+    virtual void Unk168(); virtual void Unk170(); virtual void DispatchUnboundMethodCall(); virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent(); virtual void GetErrorLogger(); virtual void Unk198(); virtual void Unk1A0();
     virtual void* GetObjectBindPolicy();  // 1A8
 };
 
@@ -4611,7 +4611,7 @@ void BSScript_Internal_BindCObject_TESForm_BGSGameScriptBasicEventHandler(BSTSma
         _InterlockedIncrement(&object->refCount);
     }
     if (arVM->GetTypeIDForScriptObject(&object->name, &index)) {
-        void* item = akHandlePolicy->Find(0, akCObj);
+        void* item = akHandlePolicy->GetHandleForObject(0, akCObj);
         if (akHandlePolicy->HandleIsType(index, item) || item == akHandlePolicy->EmptyHandle()) {
             BSScript_ObjectBindPolicy_BindObject(arVM->GetObjectBindPolicy(), owner, item);
         }
@@ -4646,10 +4646,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -4658,56 +4658,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8
@@ -4775,56 +4775,56 @@ class IObjectBindPolicy;
 class IVirtualMachine {
 public:
     virtual ~IVirtualMachine();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void Unk08();
     virtual void Unk09();
     virtual void Unk0A();
     virtual void Unk0B();
     virtual bool GetTypeIDForScriptObject(const BSFixedString& className, uint32_t& typeId);
-    virtual void Unk0D();
-    virtual void Unk0E();
-    virtual void Unk0F();
-    virtual void Unk10();
-    virtual void Unk11();
-    virtual void Unk12();
-    virtual void Unk13();
-    virtual void Unk14();
-    virtual void Unk15();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void Unk16();
     virtual void Unk17();
-    virtual void Unk18();
+    virtual void CreateStruct();
     virtual void Unk19();
     virtual void Unk1A();
-    virtual void Unk1B();
+    virtual void BindNativeMethod();
     virtual void Unk1C();
     virtual void Unk1D();
-    virtual void Unk1E();
-    virtual void Unk1F();
-    virtual void Unk20();
-    virtual void Unk21();
-    virtual void Unk22();
-    virtual void Unk23();
-    virtual void Unk24();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void Unk25();
     virtual void Unk26();
-    virtual void Unk27();
-    virtual void Unk28();
-    virtual void Unk29();
-    virtual void Unk2A();
-    virtual void Unk2B();
-    virtual void Unk2C();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void Unk2D();
     virtual void Unk2E();
-    virtual void Unk2F();
-    virtual void Unk30();
-    virtual void Unk31();
-    virtual void Unk32();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void Unk33();
     virtual void Unk34();
     virtual IObjectBindPolicy* GetObjectBindPolicy();
@@ -4995,10 +4995,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -5007,56 +5007,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8
@@ -5111,10 +5111,10 @@ struct PayloadLink {
 struct IObjectHandlePolicy {
     virtual void vm00();
     virtual bool HandleIsType(int id, void* payload);   // +0x08
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
+    virtual void GetHandleType();
+    virtual void IsHandleLoaded();
+    virtual void IsHandleObjectAvailable();
+    virtual void ShouldAttemptToCleanHandle();
     virtual void* EmptyHandle();                        // +0x30
     virtual void* GetHandleForObject(int kind, void* key);     // +0x38
 };
@@ -5123,56 +5123,56 @@ struct IObjectHandlePolicy {
 // slot 53 returns the service the dispatch is forwarded to.
 struct IVirtualMachine {
     virtual void vm00();
-    virtual void vm01();
-    virtual void vm02();
-    virtual void vm03();
-    virtual void vm04();
-    virtual void vm05();
-    virtual void vm06();
-    virtual void vm07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void vm08();
     virtual void vm09();
     virtual void vm10();
     virtual void vm11();
     virtual bool GetTypeIDForScriptObject(void* value, int* id);     // +0x60
-    virtual void vm13();
-    virtual void vm14();
-    virtual void vm15();
-    virtual void vm16();
-    virtual void vm17();
-    virtual void vm18();
-    virtual void vm19();
-    virtual void vm20();
-    virtual void vm21();
+    virtual void GetScriptObjectsWithATypeID();
+    virtual void GetParentNativeType();
+    virtual void TypeIsValid();
+    virtual void ReloadType();
+    virtual void TasksToJobs();
+    virtual void CalculateFullReloadList();
+    virtual void GetScriptStructType();
+    virtual void GetScriptStructTypeNoLoad();
+    virtual void GetChildStructTypes();
     virtual void vm22();
     virtual void vm23();
-    virtual void vm24();
+    virtual void CreateStruct();
     virtual void vm25();
     virtual void vm26();
-    virtual void vm27();
+    virtual void BindNativeMethod();
     virtual void vm28();
     virtual void vm29();
-    virtual void vm30();
-    virtual void vm31();
-    virtual void vm32();
-    virtual void vm33();
-    virtual void vm34();
-    virtual void vm35();
-    virtual void vm36();
+    virtual void ForEachBoundObject();
+    virtual void FindBoundObject();
+    virtual void MoveBoundObjects();
+    virtual void ResetAllBoundObjects();
+    virtual void CastObject();
+    virtual void SetPropertyValue();
+    virtual void GetPropertyValue();
     virtual void vm37();
     virtual void vm38();
-    virtual void vm39();
-    virtual void vm40();
-    virtual void vm41();
-    virtual void vm42();
-    virtual void vm43();
-    virtual void vm44();
+    virtual void HandleImplementsEvent();
+    virtual void AddEventRelay();
+    virtual void RemoveEventRelay();
+    virtual void RemoveAllEventRelays();
+    virtual void SendEvent();
+    virtual void DispatchStaticCall();
     virtual void vm45();
     virtual void vm46();
-    virtual void vm47();
-    virtual void vm48();
-    virtual void vm49();
-    virtual void vm50();
+    virtual void DispatchUnboundMethodCall();
+    virtual void IsWaitingOnLatent();
+    virtual void ReturnFromLatent();
+    virtual void GetErrorLogger();
     virtual void vm51();
     virtual void vm52();
     virtual void* GetObjectBindPolicy();                        // +0x1a8
@@ -7783,8 +7783,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7800,8 +7800,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_00842126_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_00842126;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -7876,8 +7876,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object___this;
-    void* _Callee__Object_arEvt;
+    void* pThis;
+    void* arEvt;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7893,8 +7893,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_184a234d_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_184a234d;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->pThis = impl->pThis;
+        copy->arEvt = impl->arEvt;
     }
     return copy;
 }
@@ -7928,8 +7928,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7945,8 +7945,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1a447c76_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1a447c76;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -7980,8 +7980,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -7997,8 +7997,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1e19f6a5_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1e19f6a5;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8032,8 +8032,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8049,8 +8049,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_20bd48cc_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_20bd48cc;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8084,8 +8084,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8101,8 +8101,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2111e863_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_2111e863;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8136,8 +8136,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8153,8 +8153,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5dbdab_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_2f5dbdab;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8188,8 +8188,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8205,8 +8205,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_88f19725_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_88f19725;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8240,8 +8240,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8257,8 +8257,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_92df1e71_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_92df1e71;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8292,8 +8292,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8309,8 +8309,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_a7f34831_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_a7f34831;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8344,8 +8344,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8361,8 +8361,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ba86ef1f_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ba86ef1f;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8396,8 +8396,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8413,8 +8413,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_c442c15a_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_c442c15a;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8448,8 +8448,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8465,8 +8465,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_de53ae05_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_de53ae05;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8500,8 +8500,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8517,8 +8517,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebb41638_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ebb41638;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8552,8 +8552,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8569,8 +8569,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebeec7fc_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ebeec7fc;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8604,8 +8604,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -8621,8 +8621,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eccc8916_Copy(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_eccc8916;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -8707,7 +8707,7 @@ struct Lambda00842126FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda00842126FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -8757,7 +8757,7 @@ struct Lambda0bc91e0eFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda0bc91e0eFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -8842,7 +8842,7 @@ struct Lambda1a447c76FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda1a447c76FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -8931,7 +8931,7 @@ struct Lambda20bd48ccFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda20bd48ccFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -8981,7 +8981,7 @@ struct Lambda2111e863FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda2111e863FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9031,7 +9031,7 @@ struct Lambda2f5dbdabFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda2f5dbdabFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9081,7 +9081,7 @@ struct Lambda88f19725FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda88f19725FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9131,7 +9131,7 @@ struct Lambda92df1e71FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambda92df1e71FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9181,7 +9181,7 @@ struct Lambdaa7f34831FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaa7f34831FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9231,7 +9231,7 @@ struct Lambdaba86ef1fFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaba86ef1fFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9281,7 +9281,7 @@ struct Lambdac442c15aFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdac442c15aFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9331,7 +9331,7 @@ struct Lambdade53ae05FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdade53ae05FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9381,7 +9381,7 @@ struct Lambdaebb41638FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaebb41638FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9431,7 +9431,7 @@ struct Lambdaebeec7fcFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaebeec7fcFuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9481,7 +9481,7 @@ struct Lambdaeccc8916FuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~Lambdaeccc8916FuncImpl() {}
 
-    void* _Callee__Object_arEvt;
+    void* arEvt;
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -9531,7 +9531,7 @@ struct SingleSimpleArgumentBoolFuncImpl
     virtual void _Delete_this(bool deallocate);
     virtual ~SingleSimpleArgumentBoolFuncImpl() {}
 
-    bool _Callee__Object_TheValue;           // the wrapped SingleSimpleArgument<bool>
+    bool TheValue;           // the wrapped SingleSimpleArgument<bool>
     BSTThreadScrapSTLAllocator allocator;
 };
 
@@ -10331,8 +10331,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10348,8 +10348,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_00842126_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_00842126;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10383,8 +10383,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10400,8 +10400,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_0bc91e0e_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_0bc91e0e;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10435,8 +10435,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object___this;
-    void* _Callee__Object_arEvt;
+    void* pThis;
+    void* arEvt;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10452,8 +10452,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_184a234d_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_184a234d;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
+        copy->pThis = impl->pThis;
+        copy->arEvt = impl->arEvt;
     }
     return copy;
 }
@@ -10487,8 +10487,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10504,8 +10504,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1a447c76_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1a447c76;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10539,8 +10539,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10556,8 +10556,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_1e19f6a5_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_1e19f6a5;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10591,8 +10591,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10608,8 +10608,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_20bd48cc_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_20bd48cc;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10643,8 +10643,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10660,8 +10660,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2111e863_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_2111e863;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10695,8 +10695,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10712,8 +10712,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_2f5dbdab_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_2f5dbdab;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10747,8 +10747,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10764,8 +10764,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_88f19725_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_88f19725;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10799,8 +10799,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10816,8 +10816,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_92df1e71_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_92df1e71;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10851,8 +10851,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10868,8 +10868,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_a7f34831_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_a7f34831;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10903,8 +10903,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -10920,8 +10920,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ba86ef1f_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ba86ef1f;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -10943,8 +10943,8 @@ extern "C" {
 
 struct FuncImplStorage {
     void* vftable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
 };
 
 FuncImplStorage* FuncImpl_Copy(FuncImplStorage* self, void* where)
@@ -10963,8 +10963,8 @@ FuncImplStorage* FuncImpl_Copy(FuncImplStorage* self, void* where)
     if (where) {
         FuncImplStorage* copy = (FuncImplStorage*)where;
         copy->vftable = &std_Func_impl_vftable_lambda_c442c15a;
-        copy->_Callee__Object_arEvt = self->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = self->_Callee__Object___this;
+        copy->arEvt = self->arEvt;
+        copy->pThis = self->pThis;
     }
     return (FuncImplStorage*)where;
 }
@@ -10998,8 +10998,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -11015,8 +11015,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_de53ae05_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_de53ae05;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -11050,8 +11050,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -11067,8 +11067,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebb41638_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ebb41638;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -11102,8 +11102,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -11119,8 +11119,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_ebeec7fc_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_ebeec7fc;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }
@@ -11154,8 +11154,8 @@ struct ThreadScrapSTLAllocator {
 // The stored function object: the vtable followed by the lambda's two captures.
 struct ScriptArrayCallbackImpl2 {
     const void* vtable;
-    void* _Callee__Object_arEvt;
-    void* _Callee__Object___this;
+    void* arEvt;
+    void* pThis;
     ThreadScrapSTLAllocator allocator;
 };
 
@@ -11171,8 +11171,8 @@ ScriptArrayCallbackImpl2* ThreadScrapFunction_eccc8916_Move(const ScriptArrayCal
     }
     if (copy) {
         copy->vtable = &std_Func_impl_vftable_lambda_eccc8916;
-        copy->_Callee__Object_arEvt = impl->_Callee__Object_arEvt;
-        copy->_Callee__Object___this = impl->_Callee__Object___this;
+        copy->arEvt = impl->arEvt;
+        copy->pThis = impl->pThis;
     }
     return copy;
 }

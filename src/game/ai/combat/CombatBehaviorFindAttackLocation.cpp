@@ -369,6 +369,12 @@ void CombatBehaviorFindLateralAttackLocation::CombatBehaviorFindLateralAttackLoc
 
 // @f4 0x1411080c0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:193
 namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame {
+struct CombatBehaviorFindLateralAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindLateralAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -377,7 +383,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindLateralAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindLateralAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindLateralAttackLocation_SaveGame
@@ -717,6 +723,12 @@ extern "C" int CombatPathingGoalPolicyFindAttackLocation_CalculateKey(CombatPath
 
 // @f4 0x141108e90  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:433
 namespace ns_CombatBehaviorFindAttackLocation_SaveGame {
+struct CombatBehaviorFindAttackLocation
+{
+    char pad0[0x8];
+    void* spAimController; // +0x8
+};
+
 class BGSSaveFormBuffer;
 class CombatBehaviorFindAttackLocation;
 void AITimer_SaveGame(void*, void*);
@@ -725,7 +737,7 @@ void CombatObjectT_Save_CombatObject(void*, void*);
 void CombatBehaviorFindAttackLocation_SaveGame(void* apArg1, void* apSaveGameBuffer)
 {
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(apArg1));
-    CombatObjectT_Save_CombatObject(apSaveGameBuffer, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(apArg1) + 8));
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, ((CombatBehaviorFindAttackLocation*)apArg1)->spAimController);
     AITimer_SaveGame(reinterpret_cast<uint8_t*>(apArg1) + 0x10, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorFindAttackLocation_SaveGame
@@ -1727,7 +1739,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void* vf1();
+    virtual void* DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -1771,7 +1783,7 @@ void* CombatUtilities_CheckDistance_CombatHandlePtrProxy_Actor_NiPoint3(CombatUt
         result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
         if (((result2 - 1) & 0x3ff) == 0)
         {
-            result3 = sub->vf1();
+            result3 = sub->DeleteThis();
         }
         value5 = tmp.m8;
     }
@@ -2657,7 +2669,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2677,7 +2689,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -2749,7 +2761,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -2769,7 +2781,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)

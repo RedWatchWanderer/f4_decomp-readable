@@ -629,7 +629,7 @@ struct AccessibilityImplementation
 	void** pVtable;
 	char pad08[0x38];
 	unsigned int u40;
-	unsigned char u44;
+	unsigned char stub;
 };
 extern void* Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable[];
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(AccessibilityImplementation* apThis);
@@ -639,7 +639,7 @@ AccessibilityImplementation* Scaleform_GFx_AS3_Instances_fl_accessibility_Access
 	Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apThis);
 	apThis->pVtable = Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_vftable;
 	apThis->u40 = 0;
-	apThis->u44 = 0;
+	apThis->stub = 0;
 	return apThis;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_accessibility_AccessibilityImplementation_ctor

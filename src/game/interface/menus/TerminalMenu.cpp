@@ -5358,8 +5358,7 @@ void BSTScatterTableBase_dtor_TerminalMenu(Collection* object)
 {
     BSTScatterTableEntry_void_ptr_unsigned_int* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_TerminalMenu(entry, &entry->owner);
                 entry->pNext = 0;

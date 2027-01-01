@@ -3895,7 +3895,7 @@ struct Object2 {
 };
 
 struct Source {
-    void* unk00;
+    void* TotalResistanceValues;
     Object2* entries;
 };
 
@@ -3913,7 +3913,7 @@ int InventoryUserUIInterface_lambda_18b00a79_operator_call(Source* source, BGSIn
     void* pitemStack = BGSInventoryItem_GetStackAt(arItem, value);
 
     float scale = 1.0f;
-    PipboyInventoryUtils_FillResistTypeInfo(arItem, pitemStack, source->unk00, scale);
+    PipboyInventoryUtils_FillResistTypeInfo(arItem, pitemStack, source->TotalResistanceValues, scale);
 
     for (uint32_t slotIdx = 0; slotIdx < 9; ++slotIdx) {
         if (PipboyInventoryUtils_MatchesSlot(arItem->pObject, slotIdx)) {

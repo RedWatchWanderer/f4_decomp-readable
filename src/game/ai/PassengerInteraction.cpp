@@ -585,7 +585,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void unk458();
-    virtual void* unk460();
+    virtual void* Get3D();
 };
 
 struct SubObject {
@@ -615,7 +615,7 @@ bool PassengerInteraction_SeatIsAvailable(void* arPotentialRider, TESObjectREFR*
     bool bseatAvailable = false;
     if (!apSeatKeyword) {
         void* resolved = apSeatKeyword;
-        void* found = arMount->unk460();
+        void* found = arMount->Get3D();
         if (found) {
             void* sub = NiObjectNET_GetExtraData(found, &BSConnectPoint_Parents_TagS);
             if (sub) {
@@ -3082,16 +3082,12 @@ extern void BSTScatterTableKernel_NoOpFunctor_RefrInteraction(Record* record, ui
 void BSTScatterTableBase_dtor_RefrInteraction(BSTScatterTableBase* owner) {
     Record* records = owner->pTable;
     if (records != 0) {
-        uint32_t remaining = owner->uiSize;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (records->field_10 != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_RefrInteraction(records, &records->field_08);
-                    records->field_10 = 0;
-                }
-                ++records;
-            } while (remaining != 0);
+        for (uint32_t remaining = owner->uiSize; remaining-- != 0;) {
+            if (records->field_10 != 0) {
+                BSTScatterTableKernel_NoOpFunctor_RefrInteraction(records, &records->field_08);
+                records->field_10 = 0;
+            }
+            ++records;
         }
         owner->uiSize = 0;
         owner->uiFree = 0;

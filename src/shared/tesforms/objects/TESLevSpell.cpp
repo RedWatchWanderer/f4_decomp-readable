@@ -436,33 +436,33 @@ __int64 TESLevSpell_GetLeveledSpells_Actor(__int64 self, Actor* apCaster)
                         }
                         baddIt = (v1063 == (__int64)0);
                     }
-                    if (!baddIt) goto LCopy;
-                    if ((__int64)*(__int64*)((char*)(v1011)) != v1009) {
-                        if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
-                            v1064 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
-                            v1065 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                            MemoryManager_UpdateInitState((__int64)(v1065), (__int64)(v1064));
+                    if (baddIt) {
+                        if ((__int64)*(__int64*)((char*)(v1011)) != v1009) {
+                            if ((int)(*(int*)MemoryManager_Instance_uiinitFence) != (int)2) {
+                                v1064 = (__int64)((__int64)MemoryManager_Instance_uiinitFence);
+                                v1065 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+                                MemoryManager_UpdateInitState((__int64)(v1065), (__int64)(v1064));
+                            }
+                            v1079 = (unsigned int)((unsigned int)0);
+                            v1080 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
+                            v1081 = (unsigned int)((unsigned int)0);
+                            v1082 = (unsigned int)(v1079 + (unsigned int)16);
+                            allocate = (__int64)MemoryManager_Allocate((__int64)(v1080), (int)((int)(v1082)), (int)((int)(v1081)), (int)((int)(v1079)));
+                            v1096 = (__int64)(allocate);
+                            if (allocate != (__int64)0) {
+                                v1097 = (__int64)(*(__int64*)((char*)(v1011)));
+                                *(__int64*)((char*)(v1096) + 8) = (__int64)(v1009);
+                                *(__int64*)((char*)(v1096)) = (__int64)(v1097);
+                            } else {
+                                v1096 = (__int64)(v1009);
+                            }
+                            v1020 = (__int64)(*(__int64*)((char*)(v1011) + 8));
+                            *(__int64*)((char*)(v1096) + 8) = (__int64)(v1020);
+                            *(__int64*)((char*)(v1011) + 8) = (__int64)(v1096);
                         }
-                        v1079 = (unsigned int)((unsigned int)0);
-                        v1080 = (__int64)((__int64)MemoryManager_Instance_cbuffer);
-                        v1081 = (unsigned int)((unsigned int)0);
-                        v1082 = (unsigned int)(v1079 + (unsigned int)16);
-                        allocate = (__int64)MemoryManager_Allocate((__int64)(v1080), (int)((int)(v1082)), (int)((int)(v1081)), (int)((int)(v1079)));
-                        v1096 = (__int64)(allocate);
-                        if (allocate != (__int64)0) {
-                            v1097 = (__int64)(*(__int64*)((char*)(v1011)));
-                            *(__int64*)((char*)(v1096) + 8) = (__int64)(v1009);
-                            *(__int64*)((char*)(v1096)) = (__int64)(v1097);
-                        } else {
-                            v1096 = (__int64)(v1009);
-                        }
-                        v1020 = (__int64)(*(__int64*)((char*)(v1011) + 8));
-                        *(__int64*)((char*)(v1096) + 8) = (__int64)(v1020);
-                        *(__int64*)((char*)(v1011) + 8) = (__int64)(v1096);
+                        *(__int64*)((char*)(v1011)) = (__int64)(v1031);
                     }
-                    *(__int64*)((char*)(v1011)) = (__int64)(v1031);
                 }
-                LCopy:;
                 v1029 = (__int64)(*(__int64*)((char*)(v1029) + 8));
             } while (v1029 != (__int64)0);
             if ((__int64)*(__int64*)((char*)(phead) + 8) != v1009) {

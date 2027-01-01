@@ -1424,8 +1424,7 @@ extern Entry pTopicSubtypeData_0_pDefaultTopicTextSettingString[125];
 void TESTopic_KillSDM()
 {
     Entry* entry = pTopicSubtypeData_0_pDefaultTopicTextSettingString;
-    size_t count = 125;
-    do
+    for (size_t count = 125; count != 0; --count)
     {
         void* name = entry->name;
         if (name)
@@ -1438,7 +1437,7 @@ void TESTopic_KillSDM()
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, name, 0);
         }
         ++entry;
-    } while (--count);
+    }
 }
 }   // namespace ns_TESTopic_KillSDM
 
@@ -2427,8 +2426,7 @@ void BSTScatterTableBase_dtor_TESTopic_uint(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopic_uint(entry, &entry->owner);
                 entry->data = 0;
@@ -2480,8 +2478,7 @@ void BSTScatterTableBase_dtor_TESTopic_BGSScene(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESTopic_BGSScene(entry, &entry->owner);
                 entry->data = 0;

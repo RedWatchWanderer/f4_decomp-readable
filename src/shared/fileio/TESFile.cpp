@@ -2820,8 +2820,7 @@ TES_RETURN_CODE __fastcall TESFile_AddTESForm(TESFile *tesFile, TESForm *apForm,
     {
         unsigned int bufferSize = TESForm_iBufferSize;
         BSFile *file = tesFile->m_pFile;
-        size_t written = file->DoWrite(TESForm_pFormBuffer, bufferSize);
-        file->m_uiAbsoluteCurrentPos += written;
+        size_t written = reinterpret_cast<NiBinaryStream*>(file)->Write(TESForm_pFormBuffer, bufferSize);
         if (written < bufferSize)
         {
             _errno();
@@ -4300,8 +4299,7 @@ bool TESFile::ReadChunkHeader()
         }
     } else {
         BSFile* pFile = m_pFile;
-        unsigned long long uiRead = pFile->DoRead(&tempchunk, 6);
-        pFile->m_uiAbsoluteCurrentPos += uiRead;
+        unsigned long long uiRead = reinterpret_cast<NiBinaryStream*>(pFile)->Read(&tempchunk, 6);
         if (uiRead != 6)
             bRead = false;
     }
@@ -4434,8 +4432,7 @@ int TESFile::TESFile_EasyWrite(void* ptr, uint32_t count)
 {
     if (ptr) {
         BSFile* s = m_pFile;
-        uint64_t written = s->DoWrite(ptr, count);
-        s->m_uiAbsoluteCurrentPos += written;
+        uint64_t written = reinterpret_cast<NiBinaryStream*>(s)->Write(ptr, count);
         if (written < count) {
             _errno();
             m_lastError = TES_ERROR_WRITE_FAILURE;
@@ -5801,8 +5798,7 @@ void BSTScatterTableBase_dtor_uint_TESFile(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_TESFile(entry, &entry->owner);
                 entry->data = 0;

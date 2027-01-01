@@ -2357,8 +2357,7 @@ void BSTScatterTableBase_dtor_BSCompoundFrustum(Collection* object)
 {
     BSTScatterTableEntry_void_ptr_BSCompoundFrustum_ptr* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->pNext) {
                 BSTScatterTableKernel_NoOpFunctor_BSCompoundFrustum(entry, &entry->Value);
                 entry->pNext = 0;

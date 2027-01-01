@@ -113,7 +113,7 @@ struct Object
     virtual void DeleteThis();
     int m_uiRefCount;
     uint8_t padc[0xfc];
-    __int64 m108;
+    __int64 m_uFlags;
 };
 
 struct BGSDecalNode
@@ -196,7 +196,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal)
     if (result != 0)
     {
         _InterlockedIncrement((long*)&result->m_uiRefCount);
-        result->m108 &= -0x40000001;
+        result->m_uFlags &= -0x40000001;
     }
     int value2 = bSkinnedNode;
     tmp2 = apDecal;
@@ -305,9 +305,9 @@ class Result0
 public:
 	virtual void V0();
 	virtual unsigned __int64 DeleteThis();
-	volatile long u8;
+	volatile long m_uiRefCount;
 	char pad0c[0xfc];
-	unsigned __int64 u108;
+	unsigned __int64 m_uFlags;
 };
 
 struct Local8
@@ -325,8 +325,8 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 	Result0* parentFadeNode = BSFadeNode_FindParentFadeNode();
 	if (parentFadeNode)
 	{
-	_InterlockedIncrement(&parentFadeNode->u8);
-	parentFadeNode->u108 = parentFadeNode->u108 & 0xffffffffbfffffff;
+	_InterlockedIncrement(&parentFadeNode->m_uiRefCount);
+	parentFadeNode->m_uFlags = parentFadeNode->m_uFlags & 0xffffffffbfffffff;
 	}
 	unsigned char u1702 = bSkinnedNode;
 	kLocal8.pEffect = apDecal;
@@ -339,7 +339,7 @@ void BGSDecalNode::DetachChildEffect(BSTempEffect* apDecal, unsigned __int64 asp
 	{
 	unsigned __int64 v1;
 	v1 = niPointer;
-	if (!_InterlockedDecrement(&parentFadeNode->u8))
+	if (!_InterlockedDecrement(&parentFadeNode->m_uiRefCount))
 	{
 	unsigned __int64 r4 = parentFadeNode->DeleteThis();
 	v1 = r4;

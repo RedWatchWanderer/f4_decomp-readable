@@ -615,8 +615,8 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0xd48];
-    float md48; // +0xd48
-    int md4c; // +0xd4c
+    float fVATSCriticalCharge; // +0xd48
+    unsigned int uiVATSCriticalCount; // +0xd4c
 };
 
 extern "C" {
@@ -695,9 +695,9 @@ void* VATSMenuPrivate_StaticUpdate()
     }
     if (pPlayer != 0)
     {
-        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->md48)
+        if (fVATSCriticalChargeLimit_uValue_str > pPlayer->fVATSCriticalCharge)
         {
-            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer->md4c == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
+            VATSMenuPrivate_bPlayCriticalAvailable = (pPlayer->uiVATSCriticalCount == 0 ? 1 : VATSMenuPrivate_bPlayCriticalAvailable);
         }
     }
     return pPlayer;
@@ -2700,7 +2700,7 @@ struct Object2
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pData; // +0x0
 };
 
 extern int UserEvents_QLook_local_static_guard;
@@ -2735,7 +2735,7 @@ bool VATSMenuPrivate_VatsMenuObj_ShouldHandleEvent(void* apArg1, InputEvent* apE
         {
             Object3* result7 = UserEvents_QCursor(UserEvents_QChangePart_ChangePartStr);
             Object2* result8 = apEvent->QUserEvent();
-            if (result8->m0 != result7->m0 && apEvent->eEventType != IET_BUTTON)
+            if (result8->m0 != result7->pData && apEvent->eEventType != IET_BUTTON)
             {
                 return false;
             }
@@ -3558,12 +3558,10 @@ struct Finder
 
 int Finder::VATSMenu_lambda_b157552f_operator_call(BSTSmallArray_VATSMenuPrivate_ActionInfo_3* arActionGroup)
 {
-    uint32_t uiactionIndex = 0;
-    while (!*btargeted && uiactionIndex < arActionGroup->iSize)
+    for (uint32_t uiactionIndex = 0; !*btargeted && uiactionIndex < arActionGroup->iSize; ++uiactionIndex)
     {
         Element* data = (arActionGroup->capacityAndFlags & 0x80000000) ? (Element*)&arActionGroup->heapData : arActionGroup->heapData;
         *btargeted = data[uiactionIndex].key == arREFR;
-        ++uiactionIndex;
     }
     return !*btargeted;
 }
@@ -10893,14 +10891,14 @@ struct VirtualTable
     void* unk18;
     void* unk20;
     int32_t unk28;
-    void* unk30;
+    void* rTypedOwner;
 };
 
 void BSTFunction_VATSMenuPrivate_VatsMenuObj_CallFlashFunction(void* self)
 {
     VirtualTable* vtable = static_cast<VirtualTable*>(self);
     void (*func)(void*) = static_cast<void (*)(void*)>(vtable->unk20);
-    func(static_cast<char*>(vtable->unk30) + vtable->unk28);
+    func(static_cast<char*>(vtable->rTypedOwner) + vtable->unk28);
 }
 
 // @f4 0x140be5e80  bscore/BSTArray.inl:1188

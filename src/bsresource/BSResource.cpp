@@ -306,7 +306,7 @@ class Location {
 public:
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
+    virtual void DoUnmount();
     bool enabled;  // 08
 };
 
@@ -317,7 +317,7 @@ void BSResource_UnmountGlobalLocations()
 {
     Location* runner = BSTSingletonSDMBase_pinstanceS_GlobalLocations;
     if (runner->enabled) {
-        runner->Slot02();
+        runner->DoUnmount();
     }
 }
 }   // namespace ns_BSResource_UnmountGlobalLocations
@@ -2328,7 +2328,7 @@ struct Location
 {
     virtual void Slot00();
     virtual void Slot01();
-    virtual void Slot02();
+    virtual void DoUnmount();
     virtual int DoCreateStream(void* item, uint64_t a, uint64_t b, uint8_t flag, uint64_t c);
 };
 
@@ -2629,7 +2629,7 @@ struct Location {
     virtual void Unk_04();
     virtual void Unk_05();
     virtual void Unk_06();
-    virtual __int64 Unk_07(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2651,7 +2651,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoFunctor(__int64 obj, 
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->Unk_07(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
@@ -2827,7 +2827,7 @@ struct Location {
     virtual void Unk_03();
     virtual void Unk_04();
     virtual void Unk_05();
-    virtual __int64 Unk_06(__int64, __int64, __int64);
+    virtual __int64 DoGetInfo(__int64, __int64, __int64);
 };
 struct VObject2 {
     virtual void Unk_00();
@@ -2848,7 +2848,7 @@ __int64 BSResource_LocationTree_Traverse_BSResource_GetInfoLocationFunctor(__int
     ptr = *(__int64*)(obj + 0x10);
     result = 0;
     if (ptr != 0) {
-        result = ((Location*)ptr)->Unk_06(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
+        result = ((Location*)ptr)->DoGetInfo(apPath, *(__int64*)arFunctor, *(__int64*)(arFunctor + 8));
         if ((unsigned int)result == 0) return result;
     }
     ptr2 = *(__int64*)(obj + 0x18);
@@ -3411,8 +3411,7 @@ void BSTScatterTableBase_dtor_IEntryDB(InlineTable* table)
     TableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        while (remaining--)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
             if (entry->chain)
             {
@@ -4469,7 +4468,7 @@ struct Location {
     virtual void vf5();
     virtual void vf6();
     virtual void vf7();
-    virtual int Method(char* path);
+    virtual int DoDelete(char* path);
 };
 
 void BSResource_GlobalPaths_DoDelete(void* self, char* apPath) {
@@ -4481,11 +4480,11 @@ void BSResource_GlobalPaths_DoDelete(void* self, char* apPath) {
         char* path = BSFixedString_QString(entries + i);
         strcpy_s(buffer, 260, path);
         strcat_s(buffer, 260, apPath);
-        ok = reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(buffer);
+        ok = reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->DoDelete(buffer);
         ++i;
     }
     if (ok) {
-        reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->Method(apPath);
+        reinterpret_cast<Location*>(*reinterpret_cast<void**>(static_cast<char*>(self) + 0x30))->DoDelete(apPath);
     }
 }
 }   // namespace ns_BSResource_GlobalPaths_DoDelete

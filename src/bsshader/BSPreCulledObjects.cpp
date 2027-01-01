@@ -2403,8 +2403,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiAVObject_BSTTuple(Visi
     if (pTable)
     {
         Entry* pentry = pTable;
-        uint32_t uisize = uiSize;
-        while (uisize--)
+        for (uint32_t uisize = uiSize; uisize-- != 0;)
         {
             if (pentry->pNext)
             {

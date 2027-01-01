@@ -20,6 +20,12 @@ public:
     virtual uint64_t DoRead(void* pvBuffer, uint32_t uiBytes);
 
     uint64_t m_uiAbsoluteCurrentPos;
+    uint64_t Read(void* apBuffer, uint32_t auiBytes)
+    {
+        const uint64_t uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 class NiStream
@@ -60,7 +66,7 @@ public:
 static inline void LoadBinaryBytes(NiStream& kStream, void* pvBuffer, uint32_t uiBytes)
 {
     NiBinaryStream* pkStream = kStream.m_pkIstr;
-    pkStream->m_uiAbsoluteCurrentPos += pkStream->DoRead(pvBuffer, uiBytes);
+    pkStream->Read(pvBuffer, uiBytes);
 }
 
 // src: PC_PDB_2019 0x141c33500

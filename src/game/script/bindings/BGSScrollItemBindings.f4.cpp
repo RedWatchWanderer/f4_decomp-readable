@@ -51,13 +51,13 @@ struct NativeFn {
 };
 
 struct IVirtualMachine {
-    virtual void Pad0() = 0; virtual void Pad1() = 0; virtual void Pad2() = 0; virtual void Pad3() = 0;
-    virtual void Pad4() = 0; virtual void Pad5() = 0; virtual void Pad6() = 0; virtual void Pad7() = 0;
+    virtual void Pad0() = 0; virtual void SetLoader() = 0; virtual void SetLinkedCallback() = 0; virtual void Update() = 0;
+    virtual void UpdateTasklets() = 0; virtual void SetOverstressed() = 0; virtual void IsCompletelyFrozen() = 0; virtual void RegisterObjectType() = 0;
     virtual void Pad8() = 0; virtual void Pad9() = 0; virtual void Pad10() = 0; virtual void Pad11() = 0;
-    virtual void Pad12() = 0; virtual void Pad13() = 0; virtual void Pad14() = 0; virtual void Pad15() = 0;
-    virtual void Pad16() = 0; virtual void Pad17() = 0; virtual void Pad18() = 0; virtual void Pad19() = 0;
-    virtual void Pad20() = 0; virtual void Pad21() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
-    virtual void Pad24() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
+    virtual void GetTypeIDForScriptObject() = 0; virtual void GetScriptObjectsWithATypeID() = 0; virtual void GetParentNativeType() = 0; virtual void TypeIsValid() = 0;
+    virtual void ReloadType() = 0; virtual void TasksToJobs() = 0; virtual void CalculateFullReloadList() = 0; virtual void GetScriptStructType() = 0;
+    virtual void GetScriptStructTypeNoLoad() = 0; virtual void GetChildStructTypes() = 0; virtual void Pad22() = 0; virtual void Pad23() = 0;
+    virtual void CreateStruct() = 0; virtual void Pad25() = 0; virtual void Pad26() = 0;
     virtual bool BindNativeMethod(NativeFn* fn) = 0;
     virtual void Pad28() = 0;
     virtual void SetCallableFromTasklets(const char* clsName, const char* fnName, bool flag) = 0;

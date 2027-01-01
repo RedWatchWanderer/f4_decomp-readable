@@ -1642,7 +1642,7 @@ bool TESForm_IsInFile(const VersionedOwner* owner)
 {
     VersionedEntry* entry = *reinterpret_cast<VersionedEntry* const*>(reinterpret_cast<const uint8_t*>(owner) + 8);
     if (entry) {
-        uint32_t stored = *reinterpret_cast<const uint32_t*>(reinterpret_cast<const uint8_t*>(entry) + 8);
+        uint32_t stored = ((TESFileArray*)entry)->uiNumElements;
         return TESFileArray_IndexInArray(entry) != stored;
     }
     return false;

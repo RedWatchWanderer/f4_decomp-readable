@@ -452,8 +452,7 @@ int BSTScatterTableBase_KillTable_MemoryFileBuffer(BSTScatterTableBase* self, vo
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {

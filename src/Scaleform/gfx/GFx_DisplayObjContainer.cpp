@@ -2929,7 +2929,7 @@ struct DisplayObjContainer {
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();
@@ -3093,7 +3093,7 @@ struct DisplayObjContainer
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
     virtual void unk68();
     virtual void unk70();
     virtual void unk78();

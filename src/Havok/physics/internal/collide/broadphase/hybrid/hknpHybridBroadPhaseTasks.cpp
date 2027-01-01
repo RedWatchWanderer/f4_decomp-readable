@@ -186,25 +186,21 @@ void hknpHybridBroadPhaseTaskContext_dtor(int64_t self)
     ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
   }
   value2 = (int64_t *)(self + 0x30);
-  value3 = 8;
-  do {
+  for (value3 = 8; value3 != 0; --value3) {
     value1 = (uint64_t *)*value2;
     if (value1 != (uint64_t *)0x0) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
     }
     value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
+  }
   value2 = (int64_t *)(self + 0x70);
-  value3 = 0x10;
-  do {
+  for (value3 = 0x10; value3 != 0; --value3) {
     value1 = (uint64_t *)*value2;
     if (value1 != (uint64_t *)0x0) {
       ((Callback2V)(*(uint64_t *)*value1))((uint64_t)(value1), (uint64_t)(1));
     }
     value2 = value2 + 1;
-    value3 = value3 + -1;
-  } while (value3 != 0);
+  }
   return;
 }
 

@@ -17,10 +17,10 @@ namespace BSScript {
     class IVirtualMachine {
     public:
         virtual void v0();
-        virtual void v1();
-        virtual void v2();
-        virtual void v3();
-        virtual void v4();
+        virtual void SetLoader();
+        virtual void SetLinkedCallback();
+        virtual void Update();
+        virtual void UpdateTasklets();
         virtual void SetOverstressed(bool abOverstressed);
     };
 

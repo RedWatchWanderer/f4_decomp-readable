@@ -82,7 +82,7 @@ void hkaDefaultAnimationControl_dtor(hkaDefaultAnimationControl* apArg1)
 // @f4 0x1418dfee0  Havok/animation/animation/playback/control/default/hkaDefaultAnimationControl.cpp:293
 struct Node {
     char pad00[0xb8];
-    Node* unkB8;
+    Node* m_mapper;
 };
 
 struct Inner {
@@ -92,7 +92,7 @@ struct Inner {
 
 void* hkaDefaultAnimationControl_getSkeletonMapper(Node* node)
 {
-    Node* inner = node->unkB8;
+    Node* inner = node->m_mapper;
     if (inner == 0)
         return 0;
     return ((Inner*)inner)->unk10;

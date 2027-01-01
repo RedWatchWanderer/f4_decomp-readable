@@ -243,30 +243,30 @@ namespace ns_Scaleform_Render_Bundle_ctor {
 struct Object
 {
 	void** pVtable;
-	volatile unsigned int u8;
+	volatile unsigned int RefCount;
 	char pad0c[0x4];
-	volatile unsigned __int64 u10;
-	volatile unsigned __int64 u18;
-	volatile unsigned __int64 u20;
+	volatile unsigned __int64 Entries_Data_Data;
+	volatile unsigned __int64 Entries_Data_Size;
+	volatile unsigned __int64 Entries_Data_Policy;
 	char pad28[0x8];
-	volatile unsigned char u30;
+	volatile unsigned char NeedUpdate;
 	char pad31[0x3];
-	volatile unsigned int u34;
+	volatile unsigned int FrameId;
 };
 extern void* Scaleform_Render_Bundle_vftable[];
 void Scaleform_Render_Bundle_UpdateChain(Object* apThis);
 
 Object* Scaleform_Render_Bundle_ctor(Object* apThis)
 {
-	apThis->u8 = 1;
+	apThis->RefCount = 1;
 	apThis->pVtable = Scaleform_Render_Bundle_vftable;
-	apThis->u10 = 0;
-	apThis->u18 = 0;
-	apThis->u20 = 0;
-	apThis->u30 = 1;
-	apThis->u34 = 0;
+	apThis->Entries_Data_Data = 0;
+	apThis->Entries_Data_Size = 0;
+	apThis->Entries_Data_Policy = 0;
+	apThis->NeedUpdate = 1;
+	apThis->FrameId = 0;
 	Scaleform_Render_Bundle_UpdateChain(apThis);
-	apThis->u30 = 1;
+	apThis->NeedUpdate = 1;
 	return apThis;
 }
 }   // namespace ns_Scaleform_Render_Bundle_ctor
@@ -801,7 +801,7 @@ namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType {
 class SortKeyInterface {
 public:
     virtual void ReservedSlot0() = 0;
-    virtual uint64_t Invoke(int64_t) = 0;
+    virtual uint64_t AddRef(int64_t) = 0;
 };
 
 extern unsigned char SortKeyMaskInterfaces[];
@@ -811,7 +811,7 @@ uint64_t Scaleform_Render_SortKey_ctor_SortKeyMaskType(uint64_t self, uint64_t m
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(SortKeyMaskInterfaces) + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType)))) * 8));
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     *reinterpret_cast<uint64_t*>(self) = value1;
-    reinterpret_cast<SortKeyInterface*>(value1)->Invoke(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
+    reinterpret_cast<SortKeyInterface*>(value1)->AddRef(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(maskType))));
     return self;
 }
 }   // namespace ns_Scaleform_Render_SortKey_ctor_SortKeyMaskType
@@ -1319,7 +1319,7 @@ struct ComplexPrimitiveBundle
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* Entries_Data_Data; // +0x10
     uint8_t pad18[0x20];
     void* m38; // +0x38
     unsigned char m40; // +0x40
@@ -1357,7 +1357,7 @@ void Scaleform_Render_ComplexPrimitiveBundle_dtor(ComplexPrimitiveBundle* apArg1
     Scaleform_ArrayDataBase_dtor_ComplexPrimitiveBundle(&apArg1->m40);
     apArg1->m38 = Scaleform_Render_RenderQueueItem_Interface_vftable;
     apArg1->m0 = Scaleform_Render_Bundle_vftable;
-    Scaleform_Memory_pGlobalHeap->Free((&apArg1->m10)[0]);
+    Scaleform_Memory_pGlobalHeap->Free((&apArg1->Entries_Data_Data)[0]);
     Scaleform_RefCountNTSImplCore_dtor(apArg1);
 }
 }   // namespace ns_Scaleform_Render_ComplexPrimitiveBundle_dtor

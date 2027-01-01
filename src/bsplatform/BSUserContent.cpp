@@ -3766,13 +3766,13 @@ void BSTArray_ConstructDefaultItems_DLC()
 // The holder whose second pointer field this accessor returns.
 struct Holder {
     void* unk00;
-    void* unk08;
+    void* m_amount;
 };
 
 // Return the pointer stored at offset 8 of the holder.
 void* bnet_VCCS_Price_GetAmount(Holder* self)
 {
-    return self->unk08;
+    return self->m_amount;
 }
 
 // @f4 0x1425707c0  sdk/bethesdanet/bnet-sdk-cpp/include/ugc/UgcContent.h:114

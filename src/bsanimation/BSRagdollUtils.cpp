@@ -520,19 +520,14 @@ void BSTScatterTableBase_KillTable_short_BSTScatterTableHeapAllocator(Table* sel
     Table* s = self;
     if (pentry)
     {
-        unsigned int uisize = s->count;
-        if (uisize)
+        for (unsigned int uisize = s->count; uisize-- != 0;)
         {
-            do
+            if (pentry->next != (void*)z)
             {
-                --uisize;
-                if (pentry->next != (void*)z)
-                {
-                    f(pentry->key, pentry->value);
-                    pentry->next = (void*)z;
-                }
-                ++pentry;
-            } while (uisize);
+                f(pentry->key, pentry->value);
+                pentry->next = (void*)z;
+            }
+            ++pentry;
         }
         if (abFreeMemory)
         {

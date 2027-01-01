@@ -254,11 +254,9 @@ bool BSStreamParser<T>::GetToken(BSStringT<T, -1, DynamicMemoryManagementPol>& a
         // clear the marks again
         if (apDelimiters)
         {
-            pdelim = apDelimiters;
-            while ((c = *pdelim) != NullValueC)
+            for (pdelim = apDelimiters; (c = *pdelim) != NullValueC; ++pdelim)
             {
                 ClearDelimiterBit(c);
-                ++pdelim;
             }
         }
     }

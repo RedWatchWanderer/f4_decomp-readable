@@ -1221,14 +1221,12 @@ extern "C" uint32_t Find_hkStringPtr(BSTArray_BSFixedString* arArray, uint64_t* 
 {
     uint32_t isize = arArray->iSize;
     uint32_t iretIndex = 0xFFFFFFFF;
-    uint32_t i = aiStartIndex;
-    while (i < isize && iretIndex == 0xFFFFFFFF) {
+    for (uint32_t i = aiStartIndex; i < isize && iretIndex == 0xFFFFFFFF; ++i) {
         void** data = arArray->pBuffer;
         uint64_t k = *arValue & 0xFFFFFFFFFFFFFFFEULL;
         if (operator_eq_BSFixedString_char(&data[i], k)) {
             iretIndex = i;
         }
-        ++i;
     }
     return iretIndex;
 }
@@ -1552,28 +1550,23 @@ void BSTScatterTableBase_KillTable_SubgraphHandle(BSTScatterTableBase* apArg1, v
     void* zero = nullptr;
     if (pentry != nullptr)
     {
-        uint32_t uisize = apArg1->uiSize;
-        if (uisize != 0)
+        for (uint32_t uisize = apArg1->uiSize; uisize-- != 0;)
         {
-            do
+            if (pentry->m10 != zero)
             {
-                --uisize;
-                if (pentry->m10 != zero)
+                ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
+                IOTask* value = pentry->m8;
+                pentry->m10 = zero;
+                if (value != nullptr)
                 {
-                    ((void (*)(void*, void*))aFunctor)(pentry, (uint8_t*)pentry + 8);
-                    IOTask* value = pentry->m8;
-                    pentry->m10 = zero;
-                    if (value != nullptr)
+                    long refCount = _InterlockedDecrement(&value->iRefCount);
+                    if (refCount == 0)
                     {
-                        long refCount = _InterlockedDecrement(&value->iRefCount);
-                        if (refCount == 0)
-                        {
-                            value->vf0(1);
-                        }
+                        value->vf0(1);
                     }
                 }
-                pentry = (Object2*)((uint8_t*)pentry + 0x18);
-            } while (uisize != 0);
+            }
+            pentry = (Object2*)((uint8_t*)pentry + 0x18);
         }
         if (abFreeMemory != 0)
         {
@@ -2443,22 +2436,18 @@ void BSTScatterTableBase_dtor_SubgraphHandle(HashMap* map)
 {
     MapEntry* entry = map->buckets;
     if (entry != 0) {
-        uint32_t remaining = map->count;
-        if (remaining != 0) {
-            do {
-                --remaining;
-                if (entry->next != 0) {
-                    BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
-                    BSSubBehaviorGraphSingletonData* value = entry->value;
-                    entry->next = 0;
-                    if (value != 0) {
-                        long count0 = _InterlockedDecrement(&value->iRefCount);
-                        if (count0 == 0)
-                            value->unk00(1);
-                    }
+        for (uint32_t remaining = map->count; remaining-- != 0;) {
+            if (entry->next != 0) {
+                BSTScatterTableKernel_NoOpFunctor_SubgraphHandle(entry, &entry->value);
+                BSSubBehaviorGraphSingletonData* value = entry->value;
+                entry->next = 0;
+                if (value != 0) {
+                    long count0 = _InterlockedDecrement(&value->iRefCount);
+                    if (count0 == 0)
+                        value->unk00(1);
                 }
-                ++entry;
-            } while (remaining != 0);
+            }
+            ++entry;
         }
         void* block = map->buckets;
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -2953,7 +2942,7 @@ public:
     virtual void Reserved0();
     virtual void Reserved1();
     virtual void getClassType();
-    virtual void Destroy();
+    virtual void deleteThisReferencedObject();
     union {
         volatile long referenceState;
         struct { unsigned short count; unsigned short memSizeAndFlags; };
@@ -2977,7 +2966,7 @@ public:
                 updated = expected ^ (((expected - 1) ^ expected) & 0xffff);
             } while (_InterlockedCompareExchange(&referenceState, updated, expected) != expected);
             if (static_cast<unsigned short>(updated) == 0)
-                Destroy();
+                deleteThisReferencedObject();
         }
     }
 };

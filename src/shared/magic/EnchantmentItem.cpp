@@ -494,6 +494,12 @@ void EnchantmentItem::SetDelivery(int32_t aeDelivery)
 }   // namespace ns_EnchantmentItem_SetDelivery
 
 // @f4 0x1400738c0  shared/magic/EnchantmentItem.cpp:317
+struct ActorValue
+{
+    char pad0[0xB8];
+    void* pENCHANTING; // +0xB8
+};
+
 extern "C" {
     void* BSTSingletonImplicit_ActorValue_QInstance();
 }
@@ -501,7 +507,7 @@ extern "C" {
 void* EnchantmentItem_GetAssociatedSkill()
 {
     void* p = BSTSingletonImplicit_ActorValue_QInstance();
-    return *(void**)((char*)p + 0xb8);
+    return ((ActorValue*)p)->pENCHANTING;
 }
 
 // @f4 0x1400738e0  shared/magic/EnchantmentItem.cpp:237
@@ -2109,8 +2115,14 @@ void EnchantmentItemPtrArray::MoveItems(uint32_t aiDestIndex, uint32_t aiSrcInde
 
 // @f4 0x140074d90  shared/ai/ActorValue.h:214
 namespace ns_ActorValue_QENCHANTING {
+struct ActorValue
+{
+    char pad0[0xB8];
+    void* pENCHANTING; // +0xB8
+};
+
 extern "C" void* BSTSingletonImplicit_ActorValue_QInstance();
-void* ActorValue_QENCHANTING() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return *(void**)((char*)p + 0xb8); }
+void* ActorValue_QENCHANTING() { void* p = BSTSingletonImplicit_ActorValue_QInstance(); return ((ActorValue*)p)->pENCHANTING; }
 }   // namespace ns_ActorValue_QENCHANTING
 
 // @f4 0x140074e10  bscore/BSTArray.inl:1040

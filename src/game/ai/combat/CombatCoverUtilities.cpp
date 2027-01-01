@@ -2992,6 +2992,12 @@ bool CombatCoverUtilities::CheckCoverEdges(const CombatNavmeshSearchNode& arNode
 
 // @f4 0x14100c490  game/ai/combat/CombatCoverUtilities.cpp:1449
 namespace ns_CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode {
+struct CombatCoverLocation
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+};
+
 typedef void (code_t)(void*);
 
 struct CombatNavmeshSearchNode
@@ -3041,9 +3047,9 @@ bool CombatCoverUtilities_CheckCoverLocation_CombatNavmeshSearchNode(CombatNavme
     if (pResult)
     {
         int64_t* spLocation = pResult;
-        _InterlockedIncrement((long*)((uint8_t*)pResult + 8));
+        _InterlockedIncrement(&((CombatCoverLocation*)pResult)->m_uiRefCount);
         CombatCoverSearch_SetCoverLocation(apCoverSearch, &spLocation);
-        if (_InterlockedDecrement((long*)((uint8_t*)pResult + 8)) == 0)
+        if (_InterlockedDecrement(&((CombatCoverLocation*)pResult)->m_uiRefCount) == 0)
         {
             (*(code_t**)(*pResult + 8))(pResult);
         }

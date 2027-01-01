@@ -1430,7 +1430,7 @@ struct DisplayObjectBase
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void GetBlendMode();
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
@@ -1536,7 +1536,7 @@ struct DisplayObjectBase
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Has3D();
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();
@@ -1581,7 +1581,7 @@ struct DisplayObjectBase
     virtual void vf56();
     virtual void vf57();
     virtual void vf58();
-    virtual void vf59();
+    virtual void GetVisible();
     virtual void vf60();
     virtual void vf61();
     virtual void vf62();
@@ -6903,7 +6903,7 @@ struct Object7
     uint8_t pad0[0x20];
     int m20;
     uint8_t pad24[0x1c];
-    void* m40;
+    void* pDrawing;
     void* m48;
 };
 
@@ -6937,11 +6937,11 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
             {
                 ++result2->m8;
             }
-            if (value3->m40 != 0)
+            if (value3->pDrawing != 0)
             {
-                Scaleform_RefCountNTSImpl_Release(value3->m40);
+                Scaleform_RefCountNTSImpl_Release(value3->pDrawing);
             }
-            (&value3->m40)[0] = result2;
+            (&value3->pDrawing)[0] = result2;
             (&((Object5*)&pGraphics)->m0->m48)[0] = pDispObj;
         }
     }
@@ -7569,7 +7569,7 @@ struct Stage
 struct Object2
 {
     uint8_t pad0[0x80];
-    Object3* m80; // +0x80
+    Object3* pVM; // +0x80
 };
 
 struct Object3
@@ -7587,8 +7587,8 @@ struct Object4
 
 void* Stage::invalidate(const Scaleform::GFx::AS3::Value& result)
 {
-    void* value = m28->m80->m2d0;
-    m28->m80->m2d0->m460 = 1;
+    void* value = m28->pVM->m2d0;
+    m28->pVM->m2d0->m460 = 1;
     return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate
@@ -11120,7 +11120,7 @@ struct AvmDisplayObjBase {
     virtual void ToAvmSpriteBase() = 0;
     virtual void ToAvmButttonBase() = 0;
     virtual void ToAvmTextFieldBase() = 0;
-    virtual void* unk28() = 0;
+    virtual void* ToAvmDispContainerBase() = 0;
 };
 
 struct FlashUI {
@@ -11233,7 +11233,7 @@ void DisplayObjectContainer::removeChildren(void* result, long beginIndex, long 
 
     if (beginIndex >= 0 && beginIndex < count && endIndex >= 0) {
         AvmDisplayObjBase* provider = (AvmDisplayObjBase*)&table->slots[table->AvmObjOffset];
-        void* allocated = provider->unk28();
+        void* allocated = provider->ToAvmDispContainerBase();
         AllocatedItem* item = (AllocatedItem*)allocated;
         void* handler = allocated ? (void*)(item - 1) : 0;
 
@@ -11425,7 +11425,7 @@ struct DisplayObjectBase {
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void GetBlendMode();
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
@@ -11694,7 +11694,7 @@ struct DisplayObjectBase {
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual void unk78();
+    virtual void GetBlendMode();
     virtual void unk80();
     virtual void unk88();
     virtual void unk90();
@@ -11846,7 +11846,7 @@ struct Scaleform_GFx_ASStringNode {
 
 struct MovieImpl {
     virtual void unk00();
-    virtual void unk08();
+    virtual void GetMovieDef();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -11860,7 +11860,7 @@ struct MovieImpl {
     virtual void unk60();
     virtual void unk68();
     virtual void unk70();
-    virtual int unk78();
+    virtual int GetViewScaleMode();
 };
 
 struct LinkedObject {
@@ -12074,7 +12074,7 @@ static inline void ReleaseIfUnused(Scaleform_GFx_ASStringNode* object)
 
 void Stage::scaleModeGet(void* result)
 {
-    int mode = pTraits->pVM->linked->interface->unk78();
+    int mode = pTraits->pVM->linked->interface->GetViewScaleMode();
     const char* name;
     switch (mode) {
     case 0:
@@ -12163,7 +12163,7 @@ struct MovieImpl
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14(int);
+    virtual void SetViewScaleMode(int);
 };
 
 int Scaleform_String_CompareNoCase_SF_String(void*, const char*);
@@ -12200,7 +12200,7 @@ void Stage::scaleModeSet(void* apArg2, Scaleform_GFx_ASString* apArg3)
     }
     if (value2 != 0)
     {
-        value2->vf14(value9);
+        value2->SetViewScaleMode(value9);
     }
     if (--value->RefCount == 0)
     {
@@ -14588,7 +14588,7 @@ struct Traits
 struct AvmDisplayObjBase
 {
     virtual void unk00();
-    virtual void unk08();
+    virtual void ToAvmInteractiveObjBase();
     virtual void unk10();
     virtual void unk18();
     virtual void unk20();
@@ -16044,7 +16044,7 @@ struct DisplayObjectBase
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void vf14();
+    virtual void Has3D();
     virtual void vf15();
     virtual void vf16();
     virtual void vf17();

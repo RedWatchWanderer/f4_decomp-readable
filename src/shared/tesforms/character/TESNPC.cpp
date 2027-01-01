@@ -4372,7 +4372,7 @@ struct TESNPC
 
 struct HeadRelatedData
 {
-	unsigned __int64 u0;
+	unsigned __int64 pHairColor;
 };
 
 struct Result1
@@ -4415,7 +4415,7 @@ HeadRelatedData* TESNPC::SetHairColor(unsigned __int64 apCol)
 	HeadRelatedData* p2482 = pHeadRelatedData;
 	if (p2482)
 	{
-	p2482->u0 = apCol;
+	p2482->pHairColor = apCol;
 	}
 	return p2482;
 }
@@ -10600,17 +10600,16 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
             {
                 tmp4 = 0;
                 result4 = BSGraphics_Utility_ApplyExtraDataRemapBones(pcustomTriShape, &tmp4);
-                if (result4 == 0)
+                if (result4 != 0)
                 {
-                    goto L_116;
+                    if (tmp4 != 0)
+                    {
+                        auto t1 = pcustomTriShape->spSkinInstance;
+                        result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
+                    }
+                    result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
+                    value15 = result3;
                 }
-                if (tmp4 != 0)
-                {
-                    auto t1 = pcustomTriShape->spSkinInstance;
-                    result5 = TESNPC_ScaleSkinBones_BSSkin(t1, this->apBoneScaleMap->m0, 0, 0);
-                }
-                result6 = BSGraphics_Utility_BakeSkinningToSkinnedGeometry(ptriShape, pcustomTriShape, result3);
-                value15 = result3;
             }
             else
             {
@@ -10624,7 +10623,6 @@ int Object3::TESNPC_lambda_eff6b177_operator_call(NiObject* apArg2)
                 result10 = MemoryManager_AutoScrapBuffer_dtor(&tmp4);
                 value15 = value10;
             }
-            L_116: ;
         }
         if (ptriShape)
         {
@@ -12321,8 +12319,7 @@ struct BSStreamer_BaseT_BSStreamer_ScrapAllocator
 extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3(BSStreamer_BaseT_BSStreamer_ScrapAllocator* self, const uint8_t* aValue)
 {
     const uint8_t* p = aValue + 2;
-    uint64_t count = 2;
-    do
+    for (uint64_t count = 2; count != 0; --count)
     {
         self->pLoc[0] = p[-2];
         ++self->pLoc;
@@ -12337,8 +12334,7 @@ extern "C" BSStreamer_BaseT_BSStreamer_ScrapAllocator* BSStreamer_BaseT_BSStream
         self->pLoc[0] = p[3];
         ++self->pLoc;
         p += 6;
-        --count;
-    } while (count != 0);
+    }
     return self;
 }
 }   // namespace ns_BSStreamer_BaseT_BSStreamer_ScrapAllocator_operator_cast_NiPoint3
@@ -12363,7 +12359,7 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x38];
-    int m38; // +0x38
+    unsigned int Size; // +0x38
 };
 
 struct NiRefObject
@@ -12383,10 +12379,10 @@ int BSTObjectArena_Add_NiAVObject_6(Object3* aP0, Object* apArg1)
     {
         result->m0 = apArg1->m0;
     }
-    int value5 = aP0->m38 - 1;
+    int value5 = aP0->Size - 1;
     if (apArg1->m0 != 0)
     {
-        int value2 = aP0->m38 - 1;
+        int value2 = aP0->Size - 1;
         NiRefObject* value3 = apArg1->m0;
         long count0 = _InterlockedDecrement((long*)&apArg1->m0->m_uiRefCount);
         if (count0 == 0)
@@ -17634,8 +17630,7 @@ void BSTScatterTableBase_KillTable_TESNPC_BGSHeadPart(BSTScatterTableBase* self,
 {
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry) {
-        uint32_t uisize = self->uiSize;
-        while (uisize--) {
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
             if (pentry->pNext) {
                 aFunctor(pentry, &pentry->Value);
                 pentry->pNext = nullptr;
@@ -17727,17 +17722,13 @@ void BSTScatterTableBase_KillTable_BODY_MORPH_REGION(BSTScatterTableBase* contai
 {
     Slot* pentry = container->pTable;
     if (pentry) {
-        uint32_t uisize = container->uiSize;
-        if (uisize != 0) {
-            do {
-                --uisize;
-                if (pentry->field_10) {
-                    aFunctor(pentry, &pentry->field_08);
-                    pentry->field_10 = 0;
-                    BSFixedString_dtor(pentry);
-                }
-                ++pentry;
-            } while (uisize != 0);
+        for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
+            if (pentry->field_10) {
+                aFunctor(pentry, &pentry->field_08);
+                pentry->field_10 = 0;
+                BSFixedString_dtor(pentry);
+            }
+            ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
@@ -19729,8 +19720,7 @@ void BSTScatterTableBase_dtor_TESNPC_BGSHeadPart(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESNPC_BGSHeadPart(entry, &entry->owner);
                 entry->data = 0;
@@ -19860,8 +19850,7 @@ void BSTScatterTableBase_dtor_BODY_MORPH_REGION(BSTScatterTableBase* table)
     TableEntry* entry = table->pTable;
     if (entry != NULL)
     {
-        uint32_t remaining = table->uiSize;
-        while (remaining-- > 0)
+        for (uint32_t remaining = table->uiSize; remaining-- > 0;)
         {
             if (entry->next != NULL)
             {

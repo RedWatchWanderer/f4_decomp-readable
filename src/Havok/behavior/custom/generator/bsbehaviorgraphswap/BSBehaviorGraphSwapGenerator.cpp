@@ -323,7 +323,7 @@ struct Generator
     void* unk78;
     void* unk80;
     void* unk88;
-    void* unk90;
+    void* m_pDefaultGenerator;
 };
 
 struct GraphState
@@ -351,7 +351,7 @@ void BSBehaviorGraphSwapGenerator_generate(Generator* generator, void* unused, v
 {
     profilePush("TtBSBehaviorGraphSwapGenerator::generate");
 
-    if (generator->unk90 != 0)
+    if (generator->m_pDefaultGenerator != 0)
     {
         void* existing = *sourceSlot;
         if (graphSlot != existing && existing != 0)

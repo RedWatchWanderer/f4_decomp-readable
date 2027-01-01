@@ -643,7 +643,7 @@ struct Object3
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -679,7 +679,7 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BS
                     long count0 = _InterlockedDecrement((long*)&cur->m8->m8);
                     if (count0 == 0)
                     {
-                        value5->vf1();
+                        value5->DeleteThis();
                     }
                 }
                 if (cur->m0 != 0)

@@ -1429,8 +1429,8 @@ struct IntArray;
 struct IntVariableInfo
 {
     uint64_t unk00;
-    uint32_t unk08;
-    uint8_t unk0c;
+    int m_value;
+    uint8_t m_tweakOn;
     uint8_t unk0d;
     uint16_t unk0e;
 };
@@ -1453,8 +1453,8 @@ void hkArrayBase_hkVariableTweakingHelper_IntVariableInfo_pushBack(hkArrayBase_h
     if (slot != 0)
     {
         hkStringPtr_ctor_2(slot, t);
-        slot->unk08 = t->unk08;
-        slot->unk0c = t->unk0c;
+        slot->m_value = t->m_value;
+        slot->m_tweakOn = t->m_tweakOn;
     }
 
     ++array->m_size;

@@ -121,7 +121,7 @@ struct hkMeshShape;
 struct hkSkinBinding
 {
     uint8_t pad0[0x10];
-    hkMeshShape* m10; // +0x10
+    hkMeshShape* m_skin; // +0x10
 };
 
 struct hkMeshShape
@@ -140,7 +140,7 @@ struct hkMeshShape
 
 void hkSkinBinding_setName(hkSkinBinding* apArg1)
 {
-    apArg1->m10->setName();
+    apArg1->m_skin->setName();
 }
 }   // namespace ns_hkSkinBinding_setName
 

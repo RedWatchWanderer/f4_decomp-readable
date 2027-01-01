@@ -1472,7 +1472,7 @@ struct Arg2;
 struct Object
 {
 	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 pmodelName;
 };
 
 struct Arg2
@@ -1483,7 +1483,7 @@ struct Arg2
 Object* TESObjectARMA_lambda_5bbfc2ca_ctor(Object* apThis, unsigned __int64 auiArg1, Arg2* apArg2)
 {
 	apThis->u0 = auiArg1;
-	apThis->u8 = apArg2->u0;
+	apThis->pmodelName = apArg2->u0;
 	return apThis;
 }
 

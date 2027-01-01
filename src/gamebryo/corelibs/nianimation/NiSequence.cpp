@@ -31,6 +31,12 @@ struct NiBinaryStream
     virtual unsigned __int64 DoWrite(const void* pvBuffer, unsigned __int64 uiBytes);
 
     unsigned __int64 m_uiAbsoluteCurrentPos; // 0x08
+    unsigned __int64 Read(void* apBuffer, unsigned __int64 auiBytes)
+    {
+        const unsigned __int64 uiBytes = DoRead(apBuffer, auiBytes);
+        m_uiAbsoluteCurrentPos += uiBytes;
+        return uiBytes;
+    }
 };
 
 struct NiTPrimitiveArrayCharPtr
@@ -75,13 +81,13 @@ void NiSequence::LoadBinary(NiStream& kStream)
     NiStream_LoadCString(&kStream, &m_pcName);
 
     NiBinaryStream* pIstr = kStream.m_pkIstr;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&m_uiTextKeyReference, 4);
+    pIstr->Read(&m_uiTextKeyReference, 4);
 
     NiStream_ReadLinkID(&kStream);
 
     unsigned int uiNumKeys;
     pIstr = kStream.m_pkIstr;
-    pIstr->m_uiAbsoluteCurrentPos += pIstr->DoRead(&uiNumKeys, 4);
+    pIstr->Read(&uiNumKeys, 4);
 
     NiTPrimitiveArrayCharPtr* pArray = &m_kObjectName;
     NiTArray_char_NiTMallocInterface_char_SetSize(pArray, uiNumKeys);

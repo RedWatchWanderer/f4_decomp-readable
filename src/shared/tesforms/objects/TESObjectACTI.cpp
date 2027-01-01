@@ -4009,8 +4009,7 @@ void BSTScatterTableBase_dtor_TESObjectACTIDefs(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESObjectACTIDefs(entry, &entry->owner);
                 entry->data = 0;
@@ -4062,8 +4061,7 @@ void BSTScatterTableBase_dtor_uint_BGSKeyword(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_uint_BGSKeyword(entry, &entry->owner);
                 entry->data = 0;
@@ -4115,8 +4113,7 @@ void BSTScatterTableBase_dtor_TESCondition(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_TESCondition(entry, &entry->owner);
                 entry->data = 0;

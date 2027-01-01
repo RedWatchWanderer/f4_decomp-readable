@@ -5684,8 +5684,7 @@ BSD3DResourceCreator::BufferAllocator::BufferAllocator()
     CurrAllocHeap = 0;
     HeapsInUse = 1;
 
-    D3DBufferHeap* heap = HeapA;
-    while (heap != HeapA + sizeof(HeapA) / sizeof(HeapA[0])) {
+    for (D3DBufferHeap* heap = HeapA; heap != HeapA + sizeof(HeapA) / sizeof(HeapA[0]); ++heap) {
         heap->pStoreBlockAllocator = pool;
         StoreBlock* newBlock = static_cast<StoreBlock*>(pool->BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_88_BSGraphics());
         heap->pLastBlock = newBlock;
@@ -5698,7 +5697,6 @@ BSD3DResourceCreator::BufferAllocator::BufferAllocator()
         if (block->Address > lastBlock->Address)
             heap->pLastBlock = block;
         heap->InsertFreeBlock(heap->pLastBlock);
-        ++heap;
     }
 
     pDeviceProxy = BSGraphics_pDevice;

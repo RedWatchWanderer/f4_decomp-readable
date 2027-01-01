@@ -131,6 +131,7 @@
 #include "layout/NiTFlags_unsigned_int.h"
 #include "layout/NonMorphFaceManagement_InstanceData.h"
 #include "layout/TESRace.h"
+#include "IAnimationGraphManagerHolder.h"
 
 // @f4 0x140e5ca00  game/ai/AIProcess_High.cpp:11139
 extern "C" void  AIProcess_ProcessGuardStartTravelToLocation(void* self, void* arg2);
@@ -2365,7 +2366,6 @@ void NonMorphFaceManagement_RequestInstanceHandle(__int64, int, __int64, __int64
 
 void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData, Actor* arActor)
 {
-    ;
     layout::TESRace* v1002;
     unsigned int uichannelCount;
     unsigned int v1004;
@@ -2373,7 +2373,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
     __int64 v1006;
     __int64 v1007;
     unsigned char t3;
-    ;
     if ((__int64)arData->NonMorphChannelsInstance.pInstanceData == (__int64)0) {
         v1002 = reinterpret_cast<layout::TESRace*>(arActor->pRace);
         uichannelCount = (unsigned int)(static_cast<int>((reinterpret_cast<layout::TESRace*>(arActor->pRace))->pPhonemeTargetsA.iSize));
@@ -2384,7 +2383,7 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             if (t3 != (unsigned char)0) {
                 std::atomic_signal_fence(std::memory_order_seq_cst); uichannelCount = (unsigned int)((int)43);
             }
-            std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) goto LocalL;
+            std::atomic_signal_fence(std::memory_order_seq_cst); if (uichannelCount == (unsigned int)0) return;
         }
         if ((int)v1002->pPhonemeTargetsA.iSize != (int)0) {
             v1006 = (__int64)(v1002->pPhonemeTargetsA.pBuffer);
@@ -2393,7 +2392,6 @@ void GetNonMorphFaceManagementHandleIfNecessary(layout::HighProcessData* arData,
             return;
         }
     }
-    LocalL:;
     return;
 }
 }   // namespace ns_GetNonMorphFaceManagementHandleIfNecessary
@@ -2780,7 +2778,7 @@ bool RequestDefaultSubGraph_AIProcess_High(int64_t arActorC,uint64_t arePriority
     uint64_t *spmanager;
 
     spmanager = (uint64_t *)0x0;
-    v2 = (*(char (**)(int64_t, uint64_t * *))(*(int64_t *)(arActorC + 0x48) + 0x20))(arActorC + 0x48,&spmanager);
+    v2 = reinterpret_cast<IAnimationGraphManagerHolder*>(arActorC + 0x48)->GetAnimationGraphManagerImpl(*reinterpret_cast<BSTSmartPointer<BSAnimationGraphManager, BSTSmartPointerIntrusiveRefCount>*>(&spmanager));
     if (v2 != '\0') {
         v2 = RequestDefaultSubGraph_BSAnimationGraphManager(arActorC,spmanager,arePriorityC,arSubGraphHandle,arSubGraphID);
         if (v2 != '\0') {
@@ -8547,8 +8545,7 @@ void BSTScatterTableBase_dtor_BGSKeyword_AITimeStamp(Collection* object)
 {
     Entry* entry = object->entries;
     if (entry) {
-        uint32_t count = object->size;
-        while (count-- != 0) {
+        for (uint32_t count = object->size; count-- != 0;) {
             if (entry->data) {
                 BSTScatterTableKernel_NoOpFunctor_BGSKeyword_AITimeStamp(entry, &entry->owner);
                 entry->data = 0;

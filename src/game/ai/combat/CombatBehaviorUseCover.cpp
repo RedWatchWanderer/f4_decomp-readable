@@ -7616,7 +7616,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m8; // +0x8
 };
 
@@ -7636,7 +7636,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m8->m8);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m0 != 0)
@@ -7764,7 +7764,7 @@ inline long AtomicDecrement(volatile long* value)
 struct NiRefObject
 {
     virtual void v0();
-    virtual void Destroy();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -7786,7 +7786,7 @@ struct CombatBehaviorStack
 static inline void Release(NiRefObject* o)
 {
     if (o && AtomicDecrement((long*)&o->m_uiRefCount) == 0)
-        o->Destroy();
+        o->DeleteThis();
 }
 
 void CombatBehaviorStack::CombatBehaviorStack_Deallocate_CombatBehaviorCoverRush()
@@ -8586,37 +8586,32 @@ static inline Object2* GetSmartPointer(int handle)
 
 int CombatGroup_ForEachActiveMemberT_lambda_8843e561(CombatGroup* arFunctor, Actor* apIgnoreMember, void* apArg1)
 {
-    unsigned int i = 0;
-    if (arFunctor->MemberArray_iSize > i)
+    for (unsigned int i = 0; i < arFunctor->MemberArray_iSize; ++i)
     {
-        do
+        Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
+        if (spmember != 0)
         {
-            Object2* spmember = GetSmartPointer(*(int*)((uint8_t*)arFunctor->MemberArray_pBuffer + (((unsigned __int64)i) * 3) * 8));
-            if (spmember != 0)
+            unsigned char result2 = Actor_IsInActiveCombat(spmember);
+            if (result2 != 0)
             {
-                unsigned char result2 = Actor_IsInActiveCombat(spmember);
-                if (result2 != 0)
+                unsigned char result3 = spmember->IsDead(0);
+                if (result3 == 0 && spmember != apArg1)
                 {
-                    unsigned char result3 = spmember->IsDead(0);
-                    if (result3 == 0 && spmember != apArg1)
+                    void* hoist0 = apIgnoreMember->m0[1];
+                    unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
+                    if (result4 != 0)
                     {
-                        void* hoist0 = apIgnoreMember->m0[1];
-                        unsigned char result4 = Actor_IsPointInAimCone(hoist0, &spmember->md0, DEG_1_CombatBehaviorUseCover * fCombatCoverFlankTargetAimCone_uValue_str);
-                        if (result4 != 0)
-                        {
-                            ++apIgnoreMember->SourceFiles_pArray[0];
-                        }
+                        ++apIgnoreMember->SourceFiles_pArray[0];
                     }
                 }
-                NiRefObject* sub = (NiRefObject*)&spmember->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
-                {
-                    sub->DeleteThis();
-                }
             }
-            ++i;
-        } while (i < arFunctor->MemberArray_iSize);
+            NiRefObject* sub = (NiRefObject*)&spmember->m20;
+            long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((result5 - 1) & 0x3ff) == 0)
+            {
+                sub->DeleteThis();
+            }
+        }
     }
     return BSContainer::Continue;
 }

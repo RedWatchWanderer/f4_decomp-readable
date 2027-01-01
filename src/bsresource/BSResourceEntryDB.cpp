@@ -70,18 +70,18 @@ struct AtomicValue {
 };
 
 struct Record {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
+    uint32_t NameID_uiFile;
+    uint32_t NameID_uiExt;
+    uint32_t NameID_uiDir;
     AtomicValue index;
     uint64_t data;
 };
 
 Record* BSResource_EntryBase_ctor_uint(Record* dest, const Record* arID, uint32_t auiInitialCtrl)
 {
-    dest->unk00 = arID->unk00;
-    dest->unk04 = arID->unk04;
-    dest->unk08 = arID->unk08;
+    dest->NameID_uiFile = arID->NameID_uiFile;
+    dest->NameID_uiExt = arID->NameID_uiExt;
+    dest->NameID_uiDir = arID->NameID_uiDir;
     dest->index = AtomicValue(auiInitialCtrl + 1);
     dest->data = 0;
     return dest;

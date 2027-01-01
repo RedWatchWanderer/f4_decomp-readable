@@ -398,16 +398,10 @@ void BSTScatterTableBase_dtor_NiObjectNET(ResourceTable* table)
     BSTScatterTableEntry* entry = table->entries;
     if (entry)
     {
-        uint32_t remaining = table->capacity;
-        if (remaining)
+        for (uint32_t remaining = table->capacity; remaining-- != 0;)
         {
-            do
-            {
-                --remaining;
-                entry->Clear();
-                ++entry;
-            }
-            while (remaining);
+            entry->Clear();
+            ++entry;
         }
 
         BSTScatterTableEntry* storage = table->entries;
@@ -453,18 +447,14 @@ extern "C" void BSTScatterTableBase_dtor_BSFixedString_BSTSetKeyValuePolicy(BSTS
 {
     void* rbx = self->pTable;
     if (rbx != nullptr) {
-        uint32_t edi = self->uiSize;
-        if (edi != 0) {
-            do {
-                --edi;
-                Elem* elem = static_cast<Elem*>(rbx);
-                if (elem->unk08 != nullptr) {
-                    BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
-                    elem->unk08 = nullptr;
-                    BSFixedString_dtor(elem);
-                }
-                rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
-            } while (edi != 0);
+        for (uint32_t edi = self->uiSize; edi-- != 0;) {
+            Elem* elem = static_cast<Elem*>(rbx);
+            if (elem->unk08 != nullptr) {
+                BSTScatterTableKernel_NoOpFunctor_BSFixedString_BSTSetKeyValuePolicy(elem, elem);
+                elem->unk08 = nullptr;
+                BSFixedString_dtor(elem);
+            }
+            rbx = reinterpret_cast<uint8_t*>(rbx) + 0x10;
         }
         void* blk = self->pTable;
         if (MemoryManager_Instance_uiinitFence != 2U) {
@@ -4729,7 +4719,7 @@ void NiCamera::BSTArray_Clear_BSTTuple_float(bool abFreeMemory)
 namespace ns_BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor_HandleManager {
 struct NiRefObject {
     virtual void vslot_0();
-    virtual void vslot_1();
+    virtual void DeleteThis();
     uint32_t m_uiRefCount;
 };
 
@@ -4757,7 +4747,7 @@ void BSTArray_Clear_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_
                     NiRefObject* ref = &contained->ref;
                     uint32_t remainingReferences = static_cast<uint32_t>(_InterlockedExchangeAdd(reinterpret_cast<long*>(&ref->m_uiRefCount), -1)) - 1;
                     if ((remainingReferences & 0x3ff) == 0) {
-                        ref->vslot_1();
+                        ref->DeleteThis();
                     }
                 }
             }
@@ -5338,7 +5328,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::DestructItems(ui
 namespace ns_BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandleManagerInterface_Actor {
 struct NiRefObject {
     virtual void Vfn0();
-    virtual void Vfn8();
+    virtual void DeleteThis();
     long m_uiRefCount;
 };
 struct Elem {
@@ -5358,7 +5348,7 @@ void BSTArray::BSTArray_DestructItems_BSPointerHandleSmartPointer_BSPointerHandl
         if (obj) {
             NiRefObject* r = &obj->ref;
             if (((_InterlockedExchangeAdd(&r->m_uiRefCount, -1) - 1) & 0x3FF) == 0) {
-                r->Vfn8();
+                r->DeleteThis();
             }
         }
     }
@@ -5710,11 +5700,9 @@ extern "C" void BSResource_EntryDB_BSTextureDB_DBTraits_FlushReleases_bool(void*
     if (abFullQueue) {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         uint8_t* p = base + 0x22600;
-        uint64_t count = 0x40;
-        do {
+        for (uint64_t count = 0x40; count != 0; --count) {
             BSResource_EntryBucketQueue_Process_lambda_f0b46634(p, &base);
-            --count;
-        } while (count != 0);
+        }
     } else {
         uint8_t* base = reinterpret_cast<uint8_t*>(self) + 0x100;
         BSResource_EntryBucketQueue_Process_lambda_f0b46634(base + 0x22600, &base);

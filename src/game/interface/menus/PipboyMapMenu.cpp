@@ -1189,9 +1189,9 @@ struct Object4;
 struct Object3
 {
     uint8_t pad0[0xd0];
-    float md0;
-    float md4;
-    float md8;
+    float data_Location_x;
+    float data_Location_y;
+    float data_Location_z;
 };
 
 struct Object4
@@ -1271,9 +1271,9 @@ LocalMapRenderer* nsPipboy_LocalMap_InitRenderer(bool abIsCompanion)
         }
     }
     Object3* player = (Object3*)pPlayer;
-    playerLoc.x = player->md0;
-    playerLoc.y = player->md4;
-    playerLoc.z = player->md8;
+    playerLoc.x = player->data_Location_x;
+    playerLoc.y = player->data_Location_y;
+    playerLoc.z = player->data_Location_z;
     void* worldspace = TESObjectREFR_GetWorldSpace(pPlayer);
     if (worldspace != 0)
     {

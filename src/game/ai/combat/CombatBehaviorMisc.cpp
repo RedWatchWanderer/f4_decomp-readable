@@ -9736,7 +9736,7 @@ struct HashTable
     int unk00;
     uint32_t count;      // 0x04
     uint32_t limit;      // 0x08
-    uint32_t unk0C;      // 0x0C
+    uint32_t uiLastFree;      // 0x0C
     void* end;           // 0x10
     int m_version;
     BSTScatterTableEntry* buckets;   // 0x20
@@ -9776,13 +9776,13 @@ void BSTScatterTableBase_dtor_Actor_AITimeStamp(HashTable* table)
         table->count = 0;
         table->limit = 0;
         table->buckets = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
     else
     {
         table->count = 0;
         table->limit = 0;
-        table->unk0C = 0;
+        table->uiLastFree = 0;
     }
 }
 }   // namespace ns_BSTScatterTableBase_dtor_Actor_AITimeStamp
@@ -10732,18 +10732,18 @@ public:
 // pointer at +0x28 and three more 32-bit values.
 struct CopiedRecord
 {
-	uint64_t               unk00;     // 00
-	uint64_t               unk08;     // 08
-	uint16_t               unk10;     // 10
+	uint64_t               pSearch;     // 00
+	uint64_t               Goal_pNavMesh;     // 08
+	uint16_t               Goal_usTriangle;     // 10
 	uint16_t               unk12;     // 12 (not copied)
 	uint32_t               unk14;     // 14 (not copied)
-	uint32_t               unk18;     // 18
-	uint32_t               unk1C;     // 1C
-	uint32_t               unk20;     // 20
+	uint32_t               Goal_Location_x;     // 18
+	uint32_t               Goal_Location_y;     // 1C
+	uint32_t               Goal_Location_z;     // 20
 	NiPointer<NiRefObject> m_object;  // 28
-	uint32_t               unk30;     // 30
-	uint32_t               unk34;     // 34
-	uint32_t               unk38;     // 38
+	uint32_t               GoalLocation_x;     // 30
+	uint32_t               GoalLocation_y;     // 34
+	uint32_t               GoalLocation_z;     // 38
 
 	CopiedRecord& CombatPathingGoalPolicyReturnToCombatArea_operator_assign(const CopiedRecord& a_other);
 };
@@ -10752,12 +10752,12 @@ struct CopiedRecord
 // the new object, store it, drop the old one), and *this returned.
 CopiedRecord& CopiedRecord::CombatPathingGoalPolicyReturnToCombatArea_operator_assign(const CopiedRecord& a_other)
 {
-	unk00 = a_other.unk00;
-	unk08 = a_other.unk08;
-	unk10 = a_other.unk10;
-	unk18 = a_other.unk18;
-	unk1C = a_other.unk1C;
-	unk20 = a_other.unk20;
+	pSearch = a_other.pSearch;
+	Goal_pNavMesh = a_other.Goal_pNavMesh;
+	Goal_usTriangle = a_other.Goal_usTriangle;
+	Goal_Location_x = a_other.Goal_Location_x;
+	Goal_Location_y = a_other.Goal_Location_y;
+	Goal_Location_z = a_other.Goal_Location_z;
 	NiRefObject* old = m_object.m_object;
 	NiRefObject* object = a_other.m_object.m_object;
 	if (old != object) {
@@ -10769,9 +10769,9 @@ CopiedRecord& CopiedRecord::CombatPathingGoalPolicyReturnToCombatArea_operator_a
 			old->DecRefCount();
 		}
 	}
-	unk30 = a_other.unk30;
-	unk34 = a_other.unk34;
-	unk38 = a_other.unk38;
+	GoalLocation_x = a_other.GoalLocation_x;
+	GoalLocation_y = a_other.GoalLocation_y;
+	GoalLocation_z = a_other.GoalLocation_z;
 	return *this;
 }
 }   // namespace ns_CombatPathingGoalPolicyReturnToCombatArea_operator_assign
@@ -16383,14 +16383,14 @@ struct CombatPathingRequestGeneric
 struct Arg1
 {
 	char pad00[0x168];
-	unsigned __int64 u168;
-	unsigned int u170;
-	unsigned int u174;
-	unsigned int u178;
-	unsigned char u17c;
+	unsigned __int64 GoalData_pSearch;
+	unsigned int GoalData_GoalLocation_x;
+	unsigned int GoalData_GoalLocation_y;
+	unsigned int GoalData_GoalLocation_z;
+	unsigned char GoalData_ucTraversalFlags;
 	char pad17d[0x3];
-	unsigned __int64 u180;
-	unsigned __int64 u188;
+	unsigned __int64 SearchData_pSearch;
+	unsigned __int64 SearchData_pRequest;
 	unsigned __int64 u190;
 };
 
@@ -16399,13 +16399,13 @@ void CombatPathingRequest_CopyTo();
 void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyFindValidLocation(CombatPathingRequestGeneric* apThis, Arg1* apRequest)
 {
 	CombatPathingRequest_CopyTo();
-	apRequest->u168 = apThis->GoalData_pSearch;
-	apRequest->u170 = apThis->GoalData_GoalLocation_x;
-	apRequest->u174 = apThis->GoalData_GoalLocation_y;
-	apRequest->u178 = apThis->GoalData_GoalLocation_z;
-	apRequest->u17c = (unsigned char)apThis->GoalData_ucTraversalFlags;
-	apRequest->u180 = apThis->SearchData_pSearch;
-	apRequest->u188 = apThis->SearchData_pRequest;
+	apRequest->GoalData_pSearch = apThis->GoalData_pSearch;
+	apRequest->GoalData_GoalLocation_x = apThis->GoalData_GoalLocation_x;
+	apRequest->GoalData_GoalLocation_y = apThis->GoalData_GoalLocation_y;
+	apRequest->GoalData_GoalLocation_z = apThis->GoalData_GoalLocation_z;
+	apRequest->GoalData_ucTraversalFlags = (unsigned char)apThis->GoalData_ucTraversalFlags;
+	apRequest->SearchData_pSearch = apThis->SearchData_pSearch;
+	apRequest->SearchData_pRequest = apThis->SearchData_pRequest;
 	unsigned __int64 u1902 = apThis->u190;
 	apRequest->u190 = u1902;
 }
@@ -16435,8 +16435,8 @@ struct Arg1
 {
 	char pad00[0x168];
 	Member168_Arg1 k168;
-	unsigned __int64 u1a8;
-	unsigned __int64 u1b0;
+	unsigned __int64 SearchData_pSearch;
+	unsigned __int64 SearchData_pRequest;
 	unsigned __int64 u1b8;
 };
 
@@ -16447,8 +16447,8 @@ void CombatPathingRequestGeneric_CopyTo_CombatPathingGoalPolicyReturnToCombatAre
 {
 	CombatPathingRequest_CopyTo();
 	CombatPathingGoalPolicyReturnToCombatArea_operator_assign(&apRequest->k168, &apThis->k168);
-	apRequest->u1a8 = apThis->SearchData_pSearch;
-	apRequest->u1b0 = apThis->SearchData_pRequest;
+	apRequest->SearchData_pSearch = apThis->SearchData_pSearch;
+	apRequest->SearchData_pRequest = apThis->SearchData_pRequest;
 	unsigned __int64 u1b82 = apThis->u1b8;
 	apRequest->u1b8 = u1b82;
 }

@@ -677,7 +677,7 @@ public:
     virtual void VirtualSlot14();
     virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
     virtual void VirtualSlot16();
-    virtual CombatPathRequestData* VirtualSlot17();
+    virtual CombatPathRequestData* GetRequest();
 
     bool IsStateActive() const { return uiState >= 1 && uiState <= 4; }
 
@@ -779,7 +779,7 @@ void CombatBehaviorDistract::Update()
             const float fChance = fCombatFlankingDistractSwitchDirectionChance.uValue.f;
             if (!(BSRandom::Float0To1() > fChance)) {
                 spSearchData->uiSide = !spSearchData->uiSide;
-                CombatPathRequestData* pRequest = spPath->VirtualSlot17();
+                CombatPathRequestData* pRequest = spPath->GetRequest();
                 pRequest->ucFlags &= ~3;
                 pRequest->fUnknown40 = FLT_MAX;
             }
@@ -1679,12 +1679,12 @@ class BGSLoadGameBuffer;
 class NiRefObject {
 public:
     virtual void Unknown();
-    virtual void Destroy();
+    virtual void DeleteThis();
     void DecRefCount()
     {
         uint32_t count = _InterlockedDecrement(&m_uiRefCount);
         if (count == 0) {
-            Destroy();
+            DeleteThis();
         }
     }
 
@@ -3582,7 +3582,7 @@ struct Object2
 struct NiRefObject
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void DeleteThis();
     int m_uiRefCount; // +0x8
 };
 
@@ -3609,7 +3609,7 @@ void CombatBehaviorStack::Deallocate()
         long count0 = _InterlockedDecrement((long*)&sub->m10->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->vf1();
+            value2->DeleteThis();
         }
     }
     if (sub->m8 != 0)
@@ -8061,7 +8061,7 @@ struct Object
     uint8_t pad1cc[0x4];
     void* pSearch;
     uint8_t pad1d8[0x20];
-    void* m1f8;
+    void* spSearchData;
     unsigned char m200;
 };
 
@@ -8132,7 +8132,7 @@ void* CombatNavmeshSearchT_ctor_CombatPathingGoalPolicyDistract_CombatPathingSea
 {
     CombatNavmeshSearch_ctor(apArg1);
     apArg1->pSearch = 0;
-    apArg1->m1f8 = 0;
+    apArg1->spSearchData = 0;
     CombatPathingSearchPolicyFlank* sub = (CombatPathingSearchPolicyFlank*)&apArg1->m200;
     sub->pSearch = 0;
     sub->pRequest = 0;
@@ -9089,7 +9089,7 @@ struct CombatPathT
     unsigned int fHeight;
     uint8_t pad10c[0x4];
     void* spRequest;
-    void* m118;
+    void* GoalData_pSearch;
     uint8_t pad120[0x20];
     void* GoalData_spSearchData;
     void* __restrict SearchData_pSearch;
@@ -9120,7 +9120,7 @@ void* CombatPathT_ctor_CombatBehaviorFlankingMovement_2(CombatPathT* apArg1)
 {
     CombatSharedPathT_CombatCoveredPath_ctor_CombatBehaviorChargingMovement(apArg1);
     apArg1->spRequest = 0;
-    (&apArg1->m118)[0] = 0;
+    (&apArg1->GoalData_pSearch)[0] = 0;
     apArg1->GoalData_spSearchData = 0;
     apArg1->SearchData_pSearch = 0;
     (&apArg1->SearchData_pRequest)[0] = 0;
@@ -10691,7 +10691,7 @@ struct CombatPathT
     uint32_t fHeight;
     uint32_t unkb4;
     uint64_t spRequest;
-    uint64_t unkc0;
+    uint64_t GoalData_pSearch;
     uint64_t GoalData_Goal_pNavMesh;
     uint64_t unkd0;
     uint64_t unkd8;
@@ -10722,7 +10722,7 @@ CombatPathT* CombatPathT_ctor_CombatBehaviorFlankingMovement_16(CombatPathT* sta
     CombatCoveredPath_ctor(state);
 
     state->spRequest = 0;
-    (&state->unkc0)[0] = 0;
+    (&state->GoalData_pSearch)[0] = 0;
     state->GoalData_spTargetLocationSearch = 0;
     state->GoalData_spSearchData = 0;
     state->SearchData_pSearch = 0;

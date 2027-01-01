@@ -7312,8 +7312,8 @@ struct Object
 
 struct Object2
 {
-    unsigned int m0; // +0x0
-    unsigned int m4; // +0x4
+    unsigned int First; // +0x0
+    unsigned int Second; // +0x4
     Point3 m8; // +0x8
 };
 
@@ -7346,8 +7346,8 @@ int BSTArray_BSTTuple3_unsigned_int_float_NiPoint3_BSTArrayHeapAllocator_Add(Obj
         Object3* sub = (Object3*)((uint8_t*)aValue->m0 + index * 20);
         if (sub != 0)
         {
-            sub->m0 = apArg1->m0;
-            sub->m4 = apArg1->m4;
+            sub->m0 = apArg1->First;
+            sub->m4 = apArg1->Second;
             sub->m8 = apArg1->m8;
         }
     }

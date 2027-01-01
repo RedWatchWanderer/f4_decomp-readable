@@ -20,19 +20,19 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int m_kColorA_r;
+	unsigned int m_kColorA_g;
+	unsigned int m_kColorA_b;
 	unsigned int u24;
 };
 
 struct Arg1
 {
 	char pad00[0x18];
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
-	unsigned int u24;
+	unsigned int m_kColorA_r;
+	unsigned int m_kColorA_g;
+	unsigned int m_kColorA_b;
+	unsigned int m_kColorA_a;
 };
 
 void NiExtraData_CopyMembers();
@@ -40,11 +40,11 @@ void NiExtraData_CopyMembers();
 void NiColorExtraData_CopyMembers(Object* apThis, Arg1* pDest)
 {
 	NiExtraData_CopyMembers();
-	pDest->u18 = apThis->u18;
-	pDest->u1c = apThis->u1c;
-	pDest->u20 = apThis->u20;
+	pDest->m_kColorA_r = apThis->m_kColorA_r;
+	pDest->m_kColorA_g = apThis->m_kColorA_g;
+	pDest->m_kColorA_b = apThis->m_kColorA_b;
 	unsigned int u242 = apThis->u24;
-	pDest->u24 = u242;
+	pDest->m_kColorA_a = u242;
 }
 
 // @f4 0x141bd0ec0  gamebryo/corelibs/nimain/NiColorExtraData.cpp:67

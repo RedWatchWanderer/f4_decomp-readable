@@ -1524,10 +1524,10 @@ namespace ns_hkArrayBase_hkPackfileWriter_PendingWrite_pushBack {
 struct QwordArray;
 
 struct PendingWrite {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
+    uint64_t m_pointer;
+    uint64_t m_klass;
+    uint64_t m_origPointer;
+    uint64_t m_origClass;
     uint64_t unk20;
 };
 
@@ -1546,10 +1546,10 @@ void hkArrayBase_hkPackfileWriter_PendingWrite_pushBack(hkArrayBase_hkPackfileWr
     PendingWrite* slot = &array->m_data[array->m_size];
     if (slot != 0)
     {
-        slot->unk00 = t->unk00;
-        slot->unk08 = t->unk08;
-        slot->unk10 = t->unk10;
-        slot->unk18 = t->unk18;
+        slot->m_pointer = t->m_pointer;
+        slot->m_klass = t->m_klass;
+        slot->m_origPointer = t->m_origPointer;
+        slot->m_origClass = t->m_origClass;
         slot->unk20 = t->unk20;
     }
     ++array->m_size;

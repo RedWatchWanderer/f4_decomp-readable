@@ -11990,7 +11990,7 @@ struct NiAVObject {
     virtual void DeleteThis() = 0;
     virtual void GetRTTI() = 0;
     virtual void unk18() = 0;
-    virtual void unk20() = 0;
+    virtual void IsNode() = 0;
     virtual void IsSwitchNode() = 0;
     virtual void IsFadeNode() = 0;
     virtual void IsMultiBoundNode() = 0;
@@ -12213,8 +12213,7 @@ static bool HasNext(void* node, uint32_t index)
 
 int NiNode_ForEachChild_lambda_d3abe230(void* node)
 {
-    uint32_t uicurChild = 0;
-    while (HasNext(node, uicurChild))
+    for (uint32_t uicurChild = 0; HasNext(node, uicurChild); ++uicurChild)
     {
         void** children = *(void** *)&((fields::NiNode *)node)->m_kChildren_m_pBase;
         void* pchild = children[uicurChild];
@@ -12230,7 +12229,6 @@ int NiNode_ForEachChild_lambda_d3abe230(void* node)
                 }
             }
         }
-        ++uicurChild;
     }
     return BSContainer::Continue;
 }
@@ -17605,10 +17603,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambda_e49b2a42<FindRefStackE49b2a42>(FindRefStackE49b2a42& functor)
 {
     BSContainer::ForEachResult eresult = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (eresult == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; eresult == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         eresult = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return eresult;
 }
@@ -17711,10 +17707,8 @@ template <>
 BSContainer::ForEachResult BGSInventoryItem::ForEachStack<CountInventoryFunctor>(CountInventoryFunctor& functor)
 {
     BSContainer::ForEachResult result = BSContainer::Continue;
-    Stack* pstack = spStackData;
-    while (result == BSContainer::Continue && pstack) {
+    for (Stack* pstack = spStackData; result == BSContainer::Continue && pstack; pstack = pstack->spNextStack) {
         result = functor(*pstack);
-        pstack = pstack->spNextStack;
     }
     return result;
 }
@@ -18418,8 +18412,7 @@ int BSTScatterTableBase_KillTable_RefrAudioUtils_RefrLoopingSoundEntry(BSTScatte
     BSTScatterTableEntry* pentry = self->pTable;
     if (pentry != nullptr)
     {
-        uint32_t uisize = self->uiSize;
-        while (uisize--)
+        for (uint32_t uisize = self->uiSize; uisize-- != 0;)
         {
             if (pentry->pNext != 0)
             {
@@ -19685,7 +19678,7 @@ struct NiAVObject
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void unk18();
-    virtual Node* unk20();
+    virtual Node* IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();
@@ -19739,7 +19732,7 @@ BSVisitControl BSVisit_TraverseScenegraphGeometries_lambda_428baf66(NiAVObject* 
         }
         else
         {
-            Node* pnode = apAVObject->unk20();
+            Node* pnode = apAVObject->IsNode();
             if (pnode)
             {
                 const unsigned int icount = pnode->mChildren.musSize;

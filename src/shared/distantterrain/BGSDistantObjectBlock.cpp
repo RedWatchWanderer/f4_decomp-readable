@@ -4651,7 +4651,7 @@ struct BSSubIndexTriShape
     virtual void DeleteThis();
     virtual void GetRTTI();
     virtual void vf3();
-    virtual void vf4();
+    virtual void IsNode();
     virtual void IsSwitchNode();
     virtual void IsFadeNode();
     virtual void IsMultiBoundNode();

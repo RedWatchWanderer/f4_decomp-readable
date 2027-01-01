@@ -1549,8 +1549,7 @@ struct BSScrapArray_BGSPerk_ptr {
 };
 
 void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecipe, BSScrapArray_BGSPerk_ptr* arOutA) {
-    TESConditionItem* pitem = arRecipe.Conditions;
-    while (pitem) {
+    for (TESConditionItem* pitem = arRecipe.Conditions; pitem; pitem = pitem->pNext) {
         if (static_cast<uint32_t>(pitem->Data_FunctionData_iFunction) + 0x1000u == 0x11C0u) {
             void* pperk = pitem->m_o20;
             if (pperk) {
@@ -1567,7 +1566,6 @@ void nsWorkshopMenu_CollectPerksFromRecipe(const BGSConstructibleObject& arRecip
                 }
             }
         }
-        pitem = pitem->pNext;
     }
 }
 }   // namespace ns_nsWorkshopMenu_CollectPerksFromRecipe

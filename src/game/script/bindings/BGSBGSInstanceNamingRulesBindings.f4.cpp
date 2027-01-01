@@ -226,13 +226,13 @@ public:
 class IVirtualMachine : public BSIntrusiveRefCounted {
 public:
     virtual ~IVirtualMachine();
-    virtual void VSlot01();
-    virtual void VSlot02();
-    virtual void VSlot03();
-    virtual void VSlot04();
-    virtual void VSlot05();
-    virtual void VSlot06();
-    virtual void VSlot07();
+    virtual void SetLoader();
+    virtual void SetLinkedCallback();
+    virtual void Update();
+    virtual void UpdateTasklets();
+    virtual void SetOverstressed();
+    virtual void IsCompletelyFrozen();
+    virtual void RegisterObjectType();
     virtual void VSlot08();
     virtual bool GetScriptObjectType(uint32_t formType, BSTSmartPointer<ObjectTypeInfo>& outType) = 0;
 };
@@ -399,7 +399,7 @@ struct IVirtualMachine {
     virtual void IsCompletelyFrozen();
     virtual void RegisterObjectType();
     virtual void v8();
-    virtual bool ResolveType(uint32_t kind, ObjectTypeInfo** out);
+    virtual bool GetScriptObjectType(uint32_t kind, ObjectTypeInfo** out);
 };
 
 
@@ -412,7 +412,7 @@ VarType* ResolveScriptVarType(VarType* out, IVirtualMachine* vm) {
     VarType tmp;
     VarType def;
     VarType* p;
-    if (vm->ResolveType(0x93, &tp.pPtr)) {
+    if (vm->GetScriptObjectType(0x93, &tp.pPtr)) {
         p = BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(&tmp, &tp, false);
     } else {
         *(uint64_t*)&def = 0;

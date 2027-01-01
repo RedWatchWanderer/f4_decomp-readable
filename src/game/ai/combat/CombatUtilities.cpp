@@ -350,6 +350,12 @@ float TESObjectREFR::CombatUtilities_GetForwardExtent()
 
 // @f4 0x1410ae890  game/ai/combat/CombatUtilities.cpp:256
 namespace ns_CombatUtilities_GetForwardCollisionExtent {
+struct bhkCharacterController
+{
+    char pad0[0x440];
+    bool bUseBumper; // +0x440
+};
+
 struct Vec { float x, y, z, w; };
 struct Vec2 { float pad; float value; };
 
@@ -544,7 +550,7 @@ float TESObjectREFR::CombatUtilities_GetForwardCollisionExtent()
         char* mover = Actor_GetCharController(actor);
         if (mover) {
             Data* d;
-            if (*(uint8_t*)(mover + 0x440))
+            if (((bhkCharacterController*)mover)->bUseBumper)
                 d = (Data*)(mover + 0x220);
             else
                 d = (Data*)(mover + 0x1f0);

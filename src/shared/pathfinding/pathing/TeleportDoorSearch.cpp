@@ -594,7 +594,7 @@ struct Object5
 
 struct Object6
 {
-    void* m0;
+    void* rHeap;
 };
 
 struct Object7
@@ -639,7 +639,7 @@ int AStarSearch_GetOrCreateAStarNode_ParentSpaceNode_TeleportLink_1_DefaultConst
     }
     else
     {
-        Object7* newNode = BSTObjectArena_Reserve_ParentSpaceNode(arpRetNode->m0);
+        Object7* newNode = BSTObjectArena_Reserve_ParentSpaceNode(arpRetNode->rHeap);
         result = 0;
         if (newNode != 0)
         {

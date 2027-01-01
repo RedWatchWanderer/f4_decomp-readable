@@ -71,15 +71,11 @@ void NiProperty_IsEqual(void)
 
 extern "C" void NiProperty_Update(NiProperty* self, void* UpdateData)
 {
-    NiTimeController* pkControl = self->m_spControllers;
-    if (pkControl != nullptr) {
-        do {
-            void** vtable = *reinterpret_cast<void***>(pkControl);
-            typedef void (*Func)(NiTimeController*, void*);
-            Func func = reinterpret_cast<Func>(vtable[0x150 / 8]);
-            func(pkControl, UpdateData);
-            pkControl = pkControl->m_spNext;
-        } while (pkControl != nullptr);
+    for (NiTimeController* pkControl = self->m_spControllers; pkControl != nullptr; pkControl = pkControl->m_spNext) {
+        void** vtable = *reinterpret_cast<void***>(pkControl);
+        typedef void (*Func)(NiTimeController*, void*);
+        Func func = reinterpret_cast<Func>(vtable[0x150 / 8]);
+        func(pkControl, UpdateData);
     }
 }
 

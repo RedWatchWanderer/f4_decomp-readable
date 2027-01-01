@@ -706,6 +706,14 @@ __int64 ImageSpaceModifierInstanceForm_TriggerCrossFade(__int64 apMod, float afF
 // @f4 0x1403971f0  shared/tesforms/world/ImageSpaceModifierInstance.cpp:365
 namespace ns_ImageSpaceModifierInstanceForm_StopCrossFade {
 // src: PC_PDB_2019 0x1403971f0 (declaration types; members are read and written at byte offsets)
+struct ImageSpaceModifierInstanceForm
+{
+    char pad0[0x8];
+    long m_uiRefCount; // +0x8
+    char padC[0x18];
+    uint32_t uiFlags; // +0x24
+};
+
 
 extern float ImageSpaceModifierInstanceForm_fCrossFadeDuration;
 extern float ImageSpaceModifierInstanceForm_fCrossFadeAge;
@@ -733,10 +741,10 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
     ImageSpaceModifierInstanceForm_fCrossFadeAge = 0.0f;
     if ((t0 != (uint64_t)0)) {
         h10 = t0;
-        _InterlockedIncrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+        _InterlockedIncrement(&((ImageSpaceModifierInstanceForm*)t0)->m_uiRefCount);
         BSSimpleList_NiPointer_ImageSpaceModifierInstance_Remove((tes + (uint64_t)0xa0), (uint8_t*)&h10, 0, 0);
         if ((h10 != (uint64_t)0)) {
-            interlockedDecrement = _InterlockedDecrement((long*)((uint8_t*)(uint8_t*)t0 + 0x8));
+            interlockedDecrement = _InterlockedDecrement(&((ImageSpaceModifierInstanceForm*)t0)->m_uiRefCount);
             if ((interlockedDecrement == 0)) {
                 ((void (*)(uint64_t))*(uint8_t**)((uint8_t*)(uint8_t*)*(uint64_t*)((uint8_t*)(uint8_t*)h10) + 0x8))(h10);
             }
@@ -748,9 +756,9 @@ void ImageSpaceModifierInstanceForm_StopCrossFade(float afDuration)
     t2 = ImageSpaceModifierInstanceForm_pCurrentCrossFadeInstance;
     if ((t2 != (uint64_t)0)) {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = t2;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x24) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x24) & 0xfffffffdu);
+        ((ImageSpaceModifierInstanceForm*)t2)->uiFlags = (((ImageSpaceModifierInstanceForm*)t2)->uiFlags & 0xfffffffdu);
         t3 = ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance;
-        *(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x24) = (*(uint32_t*)((uint8_t*)(uint8_t*)t3 + 0x24) | 4);
+        ((ImageSpaceModifierInstanceForm*)t3)->uiFlags = (((ImageSpaceModifierInstanceForm*)t3)->uiFlags | 4);
         v1 = t3;
     } else {
         ImageSpaceModifierInstanceForm_pPreviousCrossFadeInstance = (uint64_t)0;

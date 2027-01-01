@@ -96227,7 +96227,7 @@
 },
 {
 "address":"0x1400b8810",
-"symbol":"?ExtraHealth_CompareImpl@@YA_NPEBUExtraCmp8810@@0@Z",
+"symbol":"?ExtraHealth_CompareImpl@@YA_NPEBUExtraHealth@@0@Z",
 "size":17
 },
 {
@@ -96252,12 +96252,12 @@
 },
 {
 "address":"0x1400c08d0",
-"symbol":"?ExtraHeadTrackingWeight_CompareImpl@@YA_NPEAUFloatCmp_08d0@@0@Z",
+"symbol":"?ExtraHeadTrackingWeight_CompareImpl@@YA_NPEAUExtraHeadTrackingWeight@@0@Z",
 "size":17
 },
 {
 "address":"0x1400c08f0",
-"symbol":"?ExtraFavorCost_CompareImpl@@YA_NPEAUFloatCmp_08f0@@0@Z",
+"symbol":"?ExtraFavorCost_CompareImpl@@YA_NPEAUExtraFavorCost@@0@Z",
 "size":17
 },
 {
