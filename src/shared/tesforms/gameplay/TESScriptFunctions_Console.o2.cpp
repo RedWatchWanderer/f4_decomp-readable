@@ -1,4 +1,5 @@
 // Functions of shared/tesforms/gameplay/TESScriptFunctions_Console in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "shared/loaded_cells.h"
@@ -24,9 +25,6 @@
 #include <atomic>
 #include <xutility>
 #include "shared/BSBitReader.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/CallbackCapture.h"
 #include "shared/CallbackImpl.h"
 #include "shared/CallbackOwner.h"
@@ -58,7 +56,6 @@
 #include "shared/NiColor.h"
 #include "Actor.h"
 #include "BSTEventSink.h"
-#include "shared/BSTScatterTableEntry.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "shared/NiColorA.h"
 #include "ENUM_FORM_ID.h"
@@ -107,6 +104,8 @@
 #include "layout/BSResource_RHandleType_Entry_StorageType.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "layout/BSTSmartPointer_Stack.h"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -12261,6 +12260,8 @@ template void BGSListForm::ForEachIDAndItemInList<lambda_b95d244fdf0a456e475bd4f
 
 // @f4 0x14053fa00  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BSFaceGenModelMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSContainer
 {
 // src: PC_PDB_2019 (BSContainer::ForEachResult)
@@ -13838,72 +13839,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiObjectNET(Callback aFu
 }   // namespace ns_BSTScatterTableBase_KillTable_NiObjectNET
 
 // @f4 0x140541080  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* pData;
-};
-
-struct BSTScatterTableEntry
-{
-    BSFixedString Item;          // 0x00
-    void* pNext;                // 0x08
-};
-
-typedef void (*Callback)(BSTScatterTableEntry* a, BSTScatterTableEntry* b);
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;             // 0x04
-    uint32_t uiFree;              // 0x08
-    uint32_t uiLastFree;         // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry* pTable;   // 0x20
-
-    void BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Callback callback, bool freeMemory);
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy(Callback aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = pTable;
-    if (pentry)
-    {
-        uint32_t uisize = uiSize;
-        while (uisize)
-        {
-            --uisize;
-            if (pentry->pNext)
-            {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-                pentry->Item.~BSFixedString();
-            }
-            ++pentry;
-        }
-        if (abFreeMemory)
-        {
-            BSTScatterTableEntry* memory = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-            uiSize = 0;
-            pTable = 0;
-        }
-    }
-    else
-    {
-        uiSize = 0;
-    }
-    uiFree = uiSize;
-    uiLastFree = uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_BSTSetKeyValuePolicy
+template void BSTSet<BSFixedString>::TableBase::KillTable(void (&)(const BSFixedString&, const BSFixedString&), bool);
 
 // @f4 0x140541140  gamebryo/corelibs/nisystem/nibinaryloadsave.h:92
 
@@ -15108,6 +15044,14 @@ void SortedScrapList::QuickSort_BSFixedString_int(ScrapListCompare& arFunctor)
 
 // @f4 0x140545c50  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor {
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -15247,42 +15191,7 @@ template bool StringSetKernel_t::SetAt<StringSetKernel_t::NoOpPreviousValueFunct
 }   // namespace ns_BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140545da0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-struct KeyObject;
-struct TableValue;
-struct Entry;
-
-struct ObjectTable
-{
-    uint32_t growthPolicy;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    Entry* chainEnd;
-    void* allocator;
-    Entry* entries;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const KeyObject* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ObjectTable* table, Entry* entries, uint32_t hash, const KeyObject* const& key,
-                   const TableValue& value, void* insertionResult);
-void BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(ObjectTable* table);
-
-inline uint32_t HashObjectKey(const KeyObject* key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel(ObjectTable* table, const KeyObject* const& aKey,
-                   const TableValue& aValue, void* arPreviousValue)
-{
-    const uint32_t hash = HashObjectKey(aKey);
-    while (!BSTScatterTableKernel_SetAt_BSFixedString_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BSFixedString_BSTSetKeyValuePolicy(table);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableKernel
+template bool BSTSet<BSFixedString>::TableBase::SetAtImpl(const BSFixedString&, const BSFixedString&, BSTSet<BSFixedString>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140545ee0  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_3b1c5883 {
@@ -16835,125 +16744,22 @@ void* BSTObjectArena_ctor_BSInputEnableManager(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_BSInputEnableManager
 
 // @f4 0x140548590  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy(void* apThis)
-{
-	BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_BSFixedString_BSTSetKeyValuePolicy
+template BSTScatterTable<BSFixedString, BSFixedString, BSTSetKeyValuePolicy, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x1405485b0  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-extern char BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* heap, int* state);
-extern void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
-// Initializes an empty scatter table with its capacity rounded up to a power of two and every entry marked free.
-BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        int bits = 31;
-        while (capacity < auiSize) {
-            if (bits-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = reinterpret_cast<BSTScatterTableEntry*>(&BSTScatterTableKernel_deadbeef_BSFixedString_BSTSetKeyValuePolicy);
-    BSTScatterTableEntry* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size_t(capacity) << 4, 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries && table->uiSize) {
-        uint32_t remaining = table->uiSize;
-        for (BSTScatterTableEntry* entry = entries; remaining; --remaining, ++entry)
-            entry->pNext = 0;
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template BSTScatterTableBase<BSTSet<BSFixedString>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140548690  bscore/BSTScatterTable.h:70
-namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy {
-// src: reasoned — constructs a copied fixed-string name and associated pointer.
-struct NamedPointerRecord {
-  BSFixedString name;
-  void *pointer;
-  NamedPointerRecord(void *initialPointer, const BSFixedString &source);
-};
-NamedPointerRecord::NamedPointerRecord(void *apNext,
-                                       const BSFixedString &aKey)
-    : name(aKey), pointer(apNext) {}
-}   // namespace ns_BSTScatterTableEntry_ctor_BSFixedString_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<BSFixedString, BSFixedString, BSTSetKeyValuePolicy>::BSTScatterTableEntry(BSTScatterTableEntry*, const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140548720  bscore/bstset.h:192
-namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
-
-void* BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTSet_BSFixedString_BSTScatterTableDefaultHashPolicy_ctor
+template BSTSet<BSFixedString>::BSTSet(unsigned int);
 
 // @f4 0x140548740  bscore/bstset.h:60
-namespace ns_BSTSetBase_ctor_BSFixedString {
-void BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void*);
-
-void* BSTSetBase_ctor_BSFixedString(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTSetBase_ctor_BSFixedString
+template BSTSetBase<BSTSetTraits<BSFixedString, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator>>::BSTSetBase(unsigned int);
 
 // @f4 0x140548760  bscore/bstset.h:29
-namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor {
-void BSFixedString_ctor_2(void* apThis);
-
-void* BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor(void* apThis)
-{
-	BSFixedString_ctor_2(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTSetKeyValuePolicy_BSFixedString_BSFixedString_ctor
+template BSTSetKeyValuePolicy<BSFixedString, BSFixedString>::BSTSetKeyValuePolicy(const BSFixedString&, const BSFixedString&);
 
 // @f4 0x140548870  bssystem/BSTSmartPointer.h:116
 struct LockedRefObject;

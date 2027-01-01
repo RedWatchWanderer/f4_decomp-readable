@@ -1,4 +1,6 @@
 // Functions of shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
+#define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <string.h>
 #include "BSTArray.h"
@@ -20,6 +22,7 @@
 #include "types/BGSGamebryoSequenceGeneratorHolderSingleton.h"
 #include "types/NiControllerSequence.h"
 #include "BSFixedString.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x14080ae50  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:28
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -298,39 +301,7 @@ bool BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl(
 }   // namespace ns_BGSGamebryoSequenceGeneratorHolderSingle_lambda_b7de11aa_helper_func_cdecl
 
 // @f4 0x14080b700  bscore/BSTScatterTable.h:342
-struct Entry {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    Entry* pNext;
-};
-struct Table {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    Entry* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle(Table* t, Entry* entries, uint32_t hash, uint64_t* keyPtr, uint32_t* outVal) {
-    Entry* found = 0;
-    if (entries) {
-        Entry* e = &entries[hash & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *keyPtr;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *outVal = found->Value;
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BSFixedString, int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, int>::TableEntry*, unsigned int, const BSFixedString&, int&) const;
 
 // @f4 0x14080b770  bsmain/bsnodevisitation.h:431
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76 {
@@ -539,83 +510,10 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 }   // namespace ns_IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor
 
 // @f4 0x14080bb00  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_int_BGSGamebryoSequenceGeneratorHolderSingle_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BSFixedString, int>::TableEntry* BSTDefaultScatterTable<BSFixedString, int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, int>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x14080bb60  bscore/BSTScatterTable.h:1133
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the CRC32 of an eight-byte key
-
-// src: modding community (BSTScatterTable entry: key, value, next link).
-struct ScatterEntryU64V32 {
-    uint64_t Key;            // 00
-    uint32_t Value;          // 08
-    uint32_t pad0C;          // 0C
-    ScatterEntryU64V32* pNext;   // 10  null for an empty slot
-};
-
-// src: modding community (BSTScatterTable / BSTHashMap with eight-byte keys and four-byte values).
-struct ScatterTableU64V32 {
-    uint32_t unk00;              // 00
-    uint32_t uiSize;           // 04  a power of two
-    uint32_t uiFree;               // 08
-    uint32_t uiLastFree;              // 0C
-    ScatterEntryU64V32* pTerminator;   // 10  ends every chain
-    void* unk18;                 // 18
-    ScatterEntryU64V32* pTable;    // 20
-};
-
-// src: modding community (BSTScatterTable::find with the value copied out, one instance of the template). Looks
-// the key up; when it is there, copies its value out and returns true.
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_int(ScatterTableU64V32* table, const BSFixedString* key, uint32_t* value)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(key->pData), 0);
-    ScatterEntryU64V32* found = 0;
-    if (table->pTable) {
-        ScatterEntryU64V32* entry = &table->pTable[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<uint64_t>(key->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry) {
-                    break;
-                }
-            } while (entry != table->pTerminator);
-        }
-    }
-    bool ok = found != 0;
-    if (ok) {
-        *value = found->Value;
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BSFixedString, int>::TableBase::GetAtImpl(const BSFixedString&, int&) const;
 
 // @f4 0x14080bd20  Havok/common/base/container/array/hkarray.h:345
 namespace ns_hkArray_BGSGamebryoSequenceTrigger_hkContainerHeapAllocator_pushBack {

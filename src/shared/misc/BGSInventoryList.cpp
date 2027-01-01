@@ -59,6 +59,7 @@
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
 #include "BSScrapArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1401aafd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -4217,31 +4218,7 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_ed0f6f7e
 
 // @f4 0x1401aff50  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry*, unsigned int, const BGSRefAlias* const&, BGSMessage*&) const;
 
 // @f4 0x1401affc0  bscore/bstarrayalg.h:305
 namespace ns_IsInArray_BGSInventoryListEvent_Event_ArrayEqualFunctor {
@@ -4670,32 +4647,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems(BSTArray_BGSI
 }   // namespace ns_BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_DestructItems
 
 // @f4 0x1401b0a30  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSRefAlias_BGSMessage_BGSInventoryList_2(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry* BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSRefAlias const*, BGSMessage*>::TableEntry*, unsigned int, const BGSRefAlias* const&) const;
 
 // @f4 0x1401b0b50  bscore/BSTArray.inl:1478
 namespace BGSInventoryListEvent { struct Event; }
@@ -4800,15 +4752,10 @@ AlchemyItem* ProcessWeaponStrikeMagicFunctor::QFoundPoison() {
 }   // namespace ns_ProcessWeaponStrikeMagicFunctor_QFoundPoison
 
 // @f4 0x1401b0f40  bscore/BSTScatterTable.h:1615
-// Returns the object it is given, unchanged.
-void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QKey(void* object)
-{
-    return object;
-}
+template const BGSRefAlias* const& BSTScatterTableDefaultKVStorage<BGSRefAlias const*, BGSMessage*>::QKey() const;
 
 // @f4 0x1401b0f50  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSMessage(void* self) { return self; }
+template const BGSRefAlias* const& BSTScatterTableEntry<BGSRefAlias const*, BGSMessage*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1401b0f60  shared/misc/BGSInventoryList.cpp:610
 // The object this accessor reads from; the float it returns sits at 0x10.
@@ -4824,28 +4771,10 @@ float SetTimeLeftFunctor_QTime(Rec* self)
 }
 
 // @f4 0x1401b0f70  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BGSRefAlias_BGSMessage_QValue
+template BGSMessage* const& BSTScatterTableDefaultKVStorage<BGSRefAlias const*, BGSMessage*>::QValue() const;
 
 // @f4 0x1401b0f80  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSMessage {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_BGSMessage(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSMessage
+template BGSMessage* const& BSTScatterTableEntry<BGSRefAlias const*, BGSMessage*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1401b0f90  shared/misc/BGSInventoryList.h:79
 // Returns the float stored at offset 0x08 of the object.

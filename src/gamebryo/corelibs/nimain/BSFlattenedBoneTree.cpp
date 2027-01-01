@@ -1,4 +1,5 @@
 // Functions of gamebryo/corelibs/nimain/BSFlattenedBoneTree in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiBound.h"
@@ -38,6 +39,8 @@
 #include "types/NiUpdateData.h"
 #include "types/NiTimeController.h"
 #include "enums/BSContainer.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x141ba13a0  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:621
 namespace ns_BSFlattenedBoneTree_GetBoneByTransform {
@@ -1442,67 +1445,7 @@ void Owner::BSFlattenedBoneTree_lambda_d2f6edba_operator_call(BSFlattenedBoneTre
 }   // namespace ns_BSFlattenedBoneTree_lambda_d2f6edba_operator_call
 
 // @f4 0x141ba29f0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int {
-// BSFixedString: one pooled string pointer; equality compares the pointers.  src: symbol map (dtor name)
-class BSFixedString {
-public:
-    BSFixedString(const char* string);
-    ~BSFixedString();
-    bool operator==(const BSFixedString& other) const { return pData == other.pData; }
-    const char* pData;
-};
-
-struct BSTScatterTableEntry_BSFixedString_int
-{
-    BSFixedString Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSFixedString_int* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSFixedString_int* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks and destroys the entry)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_int* apTable, uint32_t auiHashValue, const BSFixedString* arKey, uint32_t** arFunctor)
-{
-    bool bresult = false;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_int* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BSFixedString_int* previous = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    bresult = true;
-                    **arFunctor = pentry->Value;
-                    BSTScatterTableEntry_BSFixedString_int* pfree = pentry->pNext;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->pNext = table->pTerminator;
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                    } else {
-                        pentry->pNext = 0;
-                        pentry->Key.~BSFixedString();
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!bresult && pentry != table->pTerminator);
-        }
-    }
-    return bresult;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int
+template bool BSTDefaultScatterTable<BSFixedString, int>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BSFixedString, int>::TableEntry*, unsigned int, const BSFixedString&, BSTDefaultScatterTable<BSFixedString, int>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x141ba2af0  bscore/bsthashmap.inl:35
 namespace ns_BSTHashMapBase_CopyTo_int {
@@ -2205,88 +2148,13 @@ bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const N
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
 // @f4 0x141ba35d0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int {
-// BSTHashMapBase_RemoveAt_BSFixedString_int: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_141ba35d0
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner_141ba35d0
-{
-	void*           vtbl;   // 00
-	Table_141ba35d0 table;  // 08
-
-	void BSTHashMapBase_RemoveAt_BSFixedString_int(void* const& a_key, void* a_value);
-};
-void Owner_141ba35d0::BSTHashMapBase_RemoveAt_BSFixedString_int(void* const& aKey, void* a_value)
-{
-	Table_141ba35d0* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_BSFixedString_int
+template bool BSTHashMap<BSFixedString, int>::MapBase::RemoveAt(const BSFixedString&, int&);
 
 // @f4 0x141ba3630  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_BSFixedString_int(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_BSFixedString_int
+template bool BSTDefaultScatterTable<BSFixedString, int>::TableKernel::RemoveAt(BSTDefaultScatterTable<BSFixedString, int>::TableEntry*, unsigned int, const BSFixedString&, int&);
 
 // @f4 0x141ba3660  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int {
-// BSTScatterTableBase_RemoveAtImpl_BSFixedString_int: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table_141ba3660
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* const& a_key, void* a_value);
-};
-
-void Table_141ba3660::BSTScatterTableBase_RemoveAtImpl_BSFixedString_int(void* const& aKey, void* a_value)
-{
-	Table_141ba3660* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_BSFixedString_int(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_BSFixedString_int
+template bool BSTDefaultScatterTable<BSFixedString, int>::TableBase::RemoveAtImpl(const BSFixedString&, int&);
 
 // @f4 0x142aeeb50  gamebryo/corelibs/nimain/BSFlattenedBoneTree.cpp:40
 struct TypeRegistration;

@@ -18,9 +18,6 @@
 #include "BSTArray.h"
 #include <atomic>
 #include "shared/BSTAtomicValue.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/BlockPool.h"
 #include "shared/Container.h"
 #include "shared/Cursor.h"
@@ -61,6 +58,8 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_ID.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x1402fc770  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSStaticCollection_lambda_3917b636_operator_call {
@@ -677,6 +676,8 @@ void BGSStaticCollection::BGSStaticCollection_ClearDataMap() {
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
 namespace ns_BGSStaticCollection_AddRefToDataMap {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 class __declspec(align(16)) NiPoint3A : public NiPoint3
@@ -1333,6 +1334,14 @@ format:
 
 // @f4 0x1402fe8f0  shared/tesforms/objects/BGSStaticCollection.cpp:278
 namespace ns_BGSStaticCollection_lambda_ecc785d9_operator_call {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // Files one loaded static-collection entry list under its resolved base object;
 // lists whose base object no longer exists are destroyed and freed.
 
@@ -2757,43 +2766,8 @@ void TraverseEntries(BSTScatterTableBase* table, void* aFunctor) {
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_f59c794c
 
 // @f4 0x140301050  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection {
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(BSTScatterTableEntry* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template bool BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection::REF_COL_DATA>*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection::REF_COL_DATA>*>::TableEntry*, unsigned int, TESBoundObject* const&, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection::REF_COL_DATA>*&) const;
 
 // @f4 0x1403010d0  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_9ad1a97a {
@@ -2945,46 +2919,9 @@ void NiObjectNET::Dispatch(void* arKey, void* arFunc) {
 
 // @f4 0x1403012d0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+namespace ns_BSTScatterTableBase_1403012d0 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template void BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableBase_1403012d0::REF_COL_DATA>*>::TableBase::KillTable(void (&)(TESBoundObject* const&, BSSimpleList<ns_BSTScatterTableBase_1403012d0::REF_COL_DATA>* const&), bool);
 
 // @f4 0x140301390  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 {
@@ -4011,76 +3948,8 @@ void BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_dtor(BSTObjectArena_CO
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_dtor
 
 // @f4 0x140302740  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSStaticCollection {
-struct CacheKey;
-struct CacheValue;
-struct MemoryManager;
-
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection(CacheKey** key, CacheValue** value);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-struct BSTScatterTableEntry
-{
-    CacheKey* key;
-    CacheValue* Value;
-    BSTScatterTableEntry* pNext;
-
-    void Clear()
-    {
-        if (pNext)
-        {
-            BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection(&key, &Value);
-            pNext = 0;
-        }
-    }
-};
-
-struct CacheTable
-{
-    uint32_t allocationFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* chainEnd;
-    void* allocator;
-    BSTScatterTableEntry* entries;
-};
-
-inline void ReleaseEntries(BSTScatterTableEntry* entries)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
-}
-
-void BSTScatterTableBase_dtor_BGSStaticCollection(CacheTable* table)
-{
-    BSTScatterTableEntry* entry = table->entries;
-    if (entry)
-    {
-        for (uint32_t remaining = table->capacity; remaining-- != 0;)
-        {
-            entry->Clear();
-            ++entry;
-        }
-        ReleaseEntries(table->entries);
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->entries = 0;
-        table->lastFreeIndex = 0;
-    }
-    else
-    {
-        table->capacity = 0;
-        table->freeCount = 0;
-        table->lastFreeIndex = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSStaticCollection
+namespace ns_BSTScatterTableBase_dtor_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableBase_dtor_BGSStaticCollection::REF_COL_DATA>*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140302870  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSStaticCollection_37_dtor {
@@ -5587,46 +5456,8 @@ uint32_t BSResource_RHandleTypeBSResource_EntryNiPointerNiNodeBSResource_EntryDB
 }   // namespace ns_BSTArray_AddUninitialized_NiNode
 
 // @f4 0x140304000  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<TESBoundObject*, BSSimpleList<BGSStaticCollection::REF_COL_DATA>*>: one slot of the hash table.
-struct TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry {
-    void* key;
-    void* value;
-    TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject*, BSSimpleList<BGSStaticCollection::REF_COL_DATA>*>>
-struct TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESBoundObjectBSSimpleListBGSStaticCollection_REF_COL_DATAEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableHeapAllocator_Allocate_BGSStaticCollection::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140304050  bscore/BSTObjectArena.h:554
 namespace ns_BSTObjectArena_NiPointer_NiNode_BSTObjectArenaScrapAlloc_32_Begin {
@@ -6390,23 +6221,8 @@ RootFacade* RootFacade_Clone(RootFacade* self, void* arCloning)
 }   // namespace ns_BGSStaticCollection_RootFacade_CreateClone
 
 // @f4 0x140304a70  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableHeapAllocator_Deallocate_BGSStaticCollection::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140304ac0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BSMeshCombiner_DescEntry_BSTArrayHeapAllocator_DestructItems {
@@ -6566,87 +6382,12 @@ void BSTArray<ModelHandle, BSTArrayHeapAllocator>::DestructItems(unsigned aiStar
 }   // namespace ns_BSTArray_DestructItems_NiNode
 
 // @f4 0x140304cc0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template const BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2::REF_COL_DATA>*>::TableEntry* BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2::REF_COL_DATA>*>::TableKernel::GetAt(const BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESBoundObject_BSSimpleList_BGSStaticCollection_2::REF_COL_DATA>*>::TableEntry*, unsigned int, TESBoundObject* const&) const;
 
 // @f4 0x140304d20  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSStaticCollection {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSStaticCollection(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry *found = 0;
-    BSTScatterTableEntry *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSStaticCollection
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template bool BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableBase_GetAtImpl_BGSStaticCollection::REF_COL_DATA>*>::TableBase::GetAtImpl(TESBoundObject* const&, BSSimpleList<ns_BSTScatterTableBase_GetAtImpl_BGSStaticCollection::REF_COL_DATA>*&) const;
 
 // @f4 0x140304dc0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSStaticCollection_37_GetFormID {
@@ -6680,42 +6421,8 @@ uint64_t ConcreteFormFactory_BGSStaticCollection_37_GetFormName(const Object* ob
 void* BSSimpleList_BGSStaticCollection_REF_COL_DATA_GetItem(void* self) { return self; }
 
 // @f4 0x140304df0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection {
-// BSTScatterTableEntry<TESBoundObject*, BSSimpleList<BGSStaticCollection::REF_COL_DATA>*>: one slot of the hash table.
-struct BSTScatterTableEntry {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry* pNext;
-};
-
-// BSTScatterTableKernel for keys TESBoundObject* and values BSSimpleList<BGSStaticCollection::REF_COL_DATA>*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(BSTScatterTableEntry* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_BGSStaticCollection(BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection::REF_COL_DATA>*>::TableEntry* BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection::REF_COL_DATA>*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetNewEntry_BGSStaticCollection::REF_COL_DATA>*>::TableEntry*);
 
 // @f4 0x140304e60  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_GetObjectCategory {
@@ -6757,25 +6464,8 @@ OBJECT_TYPE GetBGSStaticCollectionFactoryObjectType(const IFormFactory*)
 }   // namespace ns_ConcreteObjectFormFactory_BGSStaticCollection_37_69_9_GetObjectType
 
 // @f4 0x140304e90  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_TESBoundObject {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_TESBoundObject(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry* c, BSTScatterTableEntry* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_TESBoundObject
+namespace ns_BSTScatterTableKernel_GetOccupied_TESBoundObject { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetOccupied_TESBoundObject::REF_COL_DATA>*>::TableEntry* BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetOccupied_TESBoundObject::REF_COL_DATA>*>::TableKernel::GetOccupied(BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetOccupied_TESBoundObject::REF_COL_DATA>*>::TableEntry*, const BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_GetOccupied_TESBoundObject::REF_COL_DATA>*>::TableEntry*);
 
 // @f4 0x140304eb0  shared/tesforms/objects/BGSStaticCollection.cpp:68
 namespace ns_BGSStaticCollection_RootFacade_GetRTTI {
@@ -6801,25 +6491,7 @@ float NiAVObject::GetWorldScale() { return m_kWorld_m_fScale; }
 }   // namespace ns_NiAVObject_GetWorldScale
 
 // @f4 0x140304ed0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_BGSStaticCollection {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_BGSStaticCollection(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESBoundObject_Hash_BGSStaticCollection
+template unsigned int BSTScatterTableDefaultHashPolicy<TESBoundObject*>::Hash(TESBoundObject* const&) const;
 
 // @f4 0x140304f40  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_InitialReserve_RHandleType {
@@ -6873,11 +6545,8 @@ int BSFadeNode_IsTreeNode(const BGSStaticCollection::RootFacade*)
 }   // namespace ns_BSFadeNode_IsTreeNode
 
 // @f4 0x140304fe0  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection {
-void BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection
+namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template void BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection::REF_COL_DATA>*>::TableKernel::NoOpFunctor(TESBoundObject* const&, BSSimpleList<ns_BSTScatterTableKernel_NoOpFunctor_BGSStaticCollection::REF_COL_DATA>* const&);
 
 // @f4 0x140304ff0  bscore/BSTObjectArena.h:66
 void* BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_PageEnd(void* apPage)
@@ -6976,12 +6645,12 @@ uint32_t Flags::NiAVObject_QIsMeshLOD() const
 }
 
 // @f4 0x140305080  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_QKey_TESBoundObject(void* self) { return self; }
+namespace ns_BSTScatterTableDefaultKVStorage_140305080 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template TESBoundObject* const& BSTScatterTableDefaultKVStorage<TESBoundObject*, BSSimpleList<ns_BSTScatterTableDefaultKVStorage_140305080::REF_COL_DATA>*>::QKey() const;
 
 // @f4 0x140305090  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_TESBoundObject(void* self) { return self; }
+namespace ns_BSTScatterTableEntry_140305090 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template TESBoundObject* const& BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableEntry_140305090::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1403050a0  bshavok/bhkNPCollisionObject.h:192
 struct bhkNPCollisionObject
@@ -7036,11 +6705,8 @@ float NiCloningProcess_QScaleU(ScaledRecord* record)
 }
 
 // @f4 0x1403050c0  bscore/bsthashmap.h:309
-// Answers the span between the two boundary fields (+0x0C raised, +0x10 lowered).
-int BSTHashMapBase_QSize_BGSStaticCollection(const int* bounds)
-{
-    return bounds[3] - bounds[4];
-}
+namespace ns_BSTHashMapBase_1403050c0 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template unsigned int BSTHashMap<TESBoundObject*, BSSimpleList<ns_BSTHashMapBase_1403050c0::REF_COL_DATA>*>::MapBase::QSize() const;
 
 // @f4 0x1403050d0  bscore/BSTObjectArena.h:154
 namespace ns_BSTObjectArena_NiPointer_NiAVObject_BSTObjectArenaScrapAlloc_32_QSize {
@@ -7079,16 +6745,8 @@ int BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_QSize(BSTObjectArena_CO
 }   // namespace ns_BSTObjectArena_COL_LAYER_BSTObjectArenaScrapAlloc_32_QSize
 
 // @f4 0x140305100  bscore/BSTScatterTable.h:1243
-struct Record
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_BGSStaticCollection(const Record* record)
-{
-    return record->uiSize - record->uiFree;
-}
+namespace ns_BSTScatterTableBase_140305100 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template unsigned int BSTDefaultScatterTable<TESBoundObject*, BSSimpleList<ns_BSTScatterTableBase_140305100::REF_COL_DATA>*>::TableBase::QSizeImpl() const;
 
 // @f4 0x140305110  bscore/BSTScatterTable.h:163
 namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESBoundObject {
@@ -7103,29 +6761,12 @@ void* BSTScatterTableKernel_QTerminatorAddr_TESBoundObject()
 }   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESBoundObject
 
 // @f4 0x140305120  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESBoundObject {
-struct Object
-{
-    uint8_t unk00[0x8];
-    uint8_t value; // 0x08
-};
-
-// Returns the address of the member at offset 0x8.
-uint8_t* BSTScatterTableDefaultKVStorage_QValue_TESBoundObject(Object* object)
-{
-    return &object->value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESBoundObject
+namespace ns_BSTScatterTableDefaultKVStorage_QValue_TESBoundObject { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSSimpleList<ns_BSTScatterTableDefaultKVStorage_QValue_TESBoundObject::REF_COL_DATA>* const& BSTScatterTableDefaultKVStorage<TESBoundObject*, BSSimpleList<ns_BSTScatterTableDefaultKVStorage_QValue_TESBoundObject::REF_COL_DATA>*>::QValue() const;
 
 // @f4 0x140305130  bscore/BSTScatterTable.h:78
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_TESBoundObject(UnkObject* self) {
-    return &self->Value;
-}
+namespace ns_BSTScatterTableEntry_140305130 { struct REF_COL_DATA; }   // BGSStaticCollection::REF_COL_DATA
+template BSSimpleList<ns_BSTScatterTableEntry_140305130::REF_COL_DATA>* const& BSTScatterTableEntry<TESBoundObject*, BSSimpleList<ns_BSTScatterTableEntry_140305130::REF_COL_DATA>*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140305140  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")

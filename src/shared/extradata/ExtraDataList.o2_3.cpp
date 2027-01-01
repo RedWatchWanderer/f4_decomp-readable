@@ -24,58 +24,11 @@
 #include "types/CollisionData.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "BSTSet.h"
 
 // @f4 0x1400b5a30  bscore/BSTScatterTable.h:370
 extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t hash, const SetEntry* value)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(hash) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), value, sizeof(*value));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), value, sizeof(*value));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
+template bool BSTSet<unsigned int>::TableKernel::SetAt(BSTSet<unsigned int>::TableEntry*, unsigned int, BSTSet<unsigned int>::TableEntry*);
 
 // @f4 0x1400b5bd0  bscore/bstbtree.h:291
 struct BTreeNode
@@ -166,43 +119,7 @@ bool BTree::BSTBTreePolicy_SetAtIfNotPresentImpl_ExtraDataList_2(void* key, void
 }
 
 // @f4 0x1400b5d00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct FormIdEntry
-{
-    uint32_t Item;
-    FormIdEntry* pNext;
-};
-
-struct FormIdSet;
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t id, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(FormIdSet* set, FormIdEntry* buckets, uint32_t hash,
-                   const uint32_t& id, void* insertionContext, bool* inserted);
-void BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(FormIdSet* set);
-
-struct FormIdSet
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t nextFree;
-    FormIdEntry* chainEnd;
-    void* allocator;
-    FormIdEntry* buckets;
-
-    void BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& id, void* insertionContext);
-};
-
-void FormIdSet::BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(const uint32_t& aKey, void* aValue)
-{
-    uint32_t hashOutput;
-    BSCRC32_GenerateCRC_2(&hashOutput, aKey, 0);
-    uint32_t hash = hashOutput;
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(this, buckets, hash, aKey, aValue, &functor))
-        BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(this);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<unsigned int>::TableBase::SetAtImpl(const unsigned int&, const unsigned int&);
 
 // @f4 0x1400b5df0  game/magic/MagicCaster.h:189
 class MagicCaster;
@@ -1105,19 +1022,7 @@ struct ExtraSayToTopicInfo {
 void ExtraSayToTopicInfo::SetSoundID(unsigned int aiId) { SoundID = aiId; }
 
 // @f4 0x1400b6820  bscore/BSTScatterTable.h:221
-struct ThreeInts {
-    int first;
-    int second;
-    int third;
-    int fourth;
-};
-
-void BSTScatterTableKernel_SetTableCounters_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(ThreeInts* ptr, int value)
-{
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
-}
+template void BSTSet<unsigned int>::TableKernel::SetTableCounters(unsigned int);
 
 // @f4 0x1400b6830  shared/extradata/ExtraDataObjects.h:1839
 // ExtraHeadingTarget_SetTarget: copy int from source pointer into field at 0x18.

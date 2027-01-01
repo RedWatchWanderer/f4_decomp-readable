@@ -22,6 +22,7 @@
 #include "layout/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "NiPointer.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140266160  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -1255,13 +1256,7 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_D
 
 // @f4 0x1402677d0  bscore/BSTScatterTable.h:1634
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_TESObjectCELL_Hash_DebrisRenderer(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<TESObjectCELL*>::Hash(TESObjectCELL* const&) const;
 
 // @f4 0x140267860  bscore/BSTScatterTable.h:148
 namespace ns_BSTScatterTableKernel_NoOpFunctor_DebrisNode {

@@ -36,6 +36,8 @@
 #include "layout/BSTArray_unsigned_short.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "BSTArray_inst.h"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -773,44 +775,7 @@ void EntryTable::BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2()
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_fef6a1d2
 
 // @f4 0x14074af10  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BSTArray_ushort(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSTArray_ushort
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableBase::KillTable(void (&)(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x14074afd0  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_ushort {
@@ -990,10 +955,7 @@ struct NavMeshWarningData {
 template void BSTArray<ns_BSTArray_NavMeshWarningData_BSTArrayHeapAllocator_Clear::NavMeshWarningData, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x14074b430  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSTArray_ushort()
-{
-}
+template void BSTDefaultScatterTable<unsigned int, BSTArray<unsigned short, BSTArrayHeapAllocator>*>::TableKernel::NoOpFunctor(const unsigned int&, BSTArray<unsigned short, BSTArrayHeapAllocator>* const&);
 
 // @f4 0x14074b440  bspathfinding/BSNavmeshCoverEdge.h:79
 namespace ns_BSNavmeshCoverEdge_QContinuous_uint {

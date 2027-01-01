@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/TESForm in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -38,6 +39,9 @@
 #include "enums/OBJECT_CATEGORY_TYPE.h"
 #include "types/BGSBipedObjectForm.h"
 #include "types/BIPED_MODEL.h"
+#include "BSTScatterTable.h"
+#include "BSTSet.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140151af0  shared/formcomponents/TESForm.cpp:386
 namespace ns_IFormFactory_dtor {
@@ -4633,106 +4637,10 @@ uint32_t BSCRC32_CRC_TESForm_BSIntToType(uint64_t* aData, uint32_t aInitialValue
 }   // namespace ns_BSCRC32_CRC_TESForm_BSIntToType
 
 // @f4 0x140156210  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_TESForm_ptr
-{
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pTerminator;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, hands the value out, unlinks it)
-bool ScatterTable_Remove(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESForm_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey, uint64_t** arFunctor)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_TESForm_ptr* pentry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_unsigned_int_TESForm_ptr* previous = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    **arFunctor = pentry->Value;
-                    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pfree = pentry->pNext;
-                    if (pfree == table->pTerminator) {
-                        if (previous)
-                            previous->pNext = table->pTerminator;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->uiFree;
-                } else {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->pTerminator);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x1401562e0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor {
-struct BSTScatterTableEntry
-{
-    uint32_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Item == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor
+template bool BSTSet<unsigned int>::TableKernel::ConditionalRemoveAt(BSTSet<unsigned int>::TableEntry*, unsigned int, const unsigned int&, BSTSet<unsigned int>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x1401563d0  bscore/BSTArray.inl:166
 namespace ns_BSTArray_CopyTo_TESForm {
@@ -5189,41 +5097,7 @@ void BSTScatterTableBase::ForEachImpl(const FormIDSetForEachShim& aFunctor) cons
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_e94a1810
 
 // @f4 0x140156840  bscore/BSTScatterTable.h:342
-struct Node {
-    uint64_t Key;
-    uint64_t Value;
-    Node* pNext;
-};
-
-struct Map {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    Node* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal);
-};
-
-bool Map::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm(Node* buckets, uint32_t hash, const BSFixedString* key, uint64_t* outVal) {
-    Node* found = 0;
-    if (buckets) {
-        Node* nd = &buckets[(uiSize - 1) & hash];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == reinterpret_cast<uint64_t>(key->pData)) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *outVal = found->Value;
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BSFixedString, TESForm*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, TESForm*>::TableEntry*, unsigned int, const BSFixedString&, TESForm*&) const;
 
 // @f4 0x140156910  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm {
@@ -5279,213 +5153,16 @@ void BSTScatterTableBase_KillTable_BSFixedString_TESForm(BSTScatterTableBase* co
 }   // namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm
 
 // @f4 0x1401569d0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TESForm {
-struct BSTScatterTableEntry_unsigned_int_TESForm_ptr
-{
-    uint32_t Key;
-    uintptr_t Value;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_uint_TESForm(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESForm_ptr* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_TESForm_ptr* entry, BSTScatterTableEntry_unsigned_int_TESForm_ptr* next, const uint32_t* key, const uintptr_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_TESForm_ptr* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESForm_ptr* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_TESForm(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_TESForm_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uintptr_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_TESForm_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_TESForm_ptr* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_TESForm_ptr* pentry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(pentry, phead->pNext, aKey, aValue);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int, const unsigned int&, TESForm* const&, BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140156b40  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_TESForm_2 {
-
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_TESForm_2(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_TESForm_2(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_2
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::SetAt(BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*, unsigned int, TESForm* const&, TESForm* const&, BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140156cb0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_TESForm(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_uint_TESForm(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_TESForm(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_uint_TESForm(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::SetAtImpl(const unsigned int&, TESForm* const&, BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140156d40  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel {
-struct ScatterTable {
-    uint64_t state;
-    uint64_t count;
-    uint64_t capacity;
-    uint64_t flags;
-    void* entries;
-};
-
-void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_TESForm_2(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESForm_2(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableBase::SetAtImpl(TESForm* const&, TESForm* const&, BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140156dd0  bscore/bsstring.h:649
 namespace ns_BSStringT_char_1_DynamicMemoryManagementPol_ctor_TESForm {
@@ -5523,230 +5200,34 @@ Obj* BSTArray_ctor_TESForm(Obj* self)
 }   // namespace ns_BSTArray_ctor_TESForm
 
 // @f4 0x140156e50  bscore/BSTScatterTable.h:1679
-namespace ns_BSTDefaultScatterTable_unsigned_int_TESForm_ctor {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTDefaultScatterTable_unsigned_int_TESForm_ctor(void* apThis)
-{
-	BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTDefaultScatterTable_unsigned_int_TESForm_ctor
+template BSTDefaultScatterTable<unsigned int, TESForm*>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x140156e70  bscore/BSTScatterTable.h:1679
-namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTDefaultScatterTable_BSFixedString_TESForm_ctor(void* apThis)
-{
-	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTDefaultScatterTable_BSFixedString_TESForm_ctor
+template BSTDefaultScatterTable<BSFixedString, TESForm*>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x140156e90  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_unsigned_int_TESForm_BSTDefaultScatterTable_ctor
+template BSTHashMap<unsigned int, TESForm*>::BSTHashMap(unsigned int);
 
 // @f4 0x140156eb0  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_BSFixedString_TESForm_BSTDefaultScatterTable_ctor
+template BSTHashMap<BSFixedString, TESForm*>::BSTHashMap(unsigned int);
 
 // @f4 0x140156ed0  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_uint_TESForm_BSTDefaultScatterTable
+template BSTHashMapBase<BSTHashMapTraits<unsigned int, TESForm*, BSTDefaultScatterTable<unsigned int, TESForm*>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x140156ef0  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void*);
-
-void* BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_BSFixedString_TESForm_BSTDefaultScatterTable
+template BSTHashMapBase<BSTHashMapTraits<BSFixedString, TESForm*, BSTDefaultScatterTable<BSFixedString, TESForm*>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x140156f30  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage {
-void BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage(void* apThis)
-{
-	BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_TESForm_BSTScatterTableDefaultKVStorage
+template BSTScatterTable<unsigned int, TESForm*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x140156f50  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm {
-void BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(void* apThis);
-
-void* BSTScatterTable_ctor_BSFixedString_TESForm(void* apThis)
-{
-	BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_BSFixedString_TESForm
+template BSTScatterTable<BSFixedString, TESForm*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x140156f90  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator {
-extern char BSTScatterTableKernel_deadbeef_uint_TESForm;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct BSTScatterTableEntry_unsigned_int_TESForm_ptr {
-    uint64_t field_00;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pTable;
-};
-
-// Constructs a table with a power-of-two capacity and an entry array.
-BSTScatterTableBase* BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        uint32_t steps = 31;
-        while (capacity < auiSize) {
-            if (steps-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = &BSTScatterTableKernel_deadbeef_uint_TESForm;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry_unsigned_int_TESForm_ptr*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry_unsigned_int_TESForm_ptr), 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            BSTScatterTableEntry_unsigned_int_TESForm_ptr* entry = entries;
-            do {
-                entry->pNext = 0;
-                --remaining;
-                ++entry;
-            } while (remaining != 0);
-        }
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_uint_TESForm_BSTScatterTableHeapAllocator
+template BSTScatterTableBase<BSTDefaultScatterTable<unsigned int, TESForm*>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140157070  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator {
-extern char BSTScatterTableKernel_deadbeef_BSFixedString_TESForm;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct BSTScatterTableEntry_BSFixedString_TESForm_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry_BSFixedString_TESForm_ptr* pTable;
-};
-
-// Constructs a table with a power-of-two capacity and an entry array.
-BSTScatterTableBase* BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        uint32_t steps = 31;
-        while (capacity < auiSize) {
-            if (steps-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = &BSTScatterTableKernel_deadbeef_BSFixedString_TESForm;
-    BSTScatterTableEntry_BSFixedString_TESForm_ptr* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry_BSFixedString_TESForm_ptr*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry_BSFixedString_TESForm_ptr), 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            BSTScatterTableEntry_BSFixedString_TESForm_ptr* entry = entries;
-            do {
-                entry->pNext = 0;
-                --remaining;
-                ++entry;
-            } while (remaining != 0);
-        }
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_BSFixedString_TESForm_BSTScatterTableHeapAllocator
+template BSTScatterTableBase<BSTDefaultScatterTable<BSFixedString, TESForm*>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140157340  shared/formcomponents/TESForm.h:1000
 namespace ns_TESForm_AllFormsByEditorID_ctor {
@@ -5806,56 +5287,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_dtor_TESForm(
 }   // namespace ns_BSTArray_dtor_TESForm
 
 // @f4 0x140157570  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_uint_TESForm {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_uint_TESForm(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_uint_TESForm(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_uint_TESForm(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_uint_TESForm
+template BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140157630  bscore/BSTScatterTable.h:1024
 namespace ns_BSTScatterTableBase_dtor_BSFixedString_TESForm {
@@ -6540,88 +5972,10 @@ uint32_t Array::BSTArray_AddUninitialized_TESForm()
 }   // namespace ns_BSTArray_AddUninitialized_BGSTypedFormValuePair
 
 // @f4 0x140157f80  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<uint, TESForm*>: one slot of the hash table.
-struct UintTESFormEntry {
-    uint32_t key;
-    void* value;
-    UintTESFormEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<uint, TESForm*>>
-struct UintTESFormEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* UintTESFormEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(UintTESFormEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm
+template BSTScatterTableEntry<unsigned int, TESForm*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, TESForm*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140157fd0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2 {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<TESForm*, TESForm*>: one slot of the hash table.
-struct TESFormTESFormEntry {
-    void* key;
-    void* value;
-    TESFormTESFormEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, TESForm*>>
-struct TESFormTESFormEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* TESFormTESFormEntryAllocator::BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(TESFormTESFormEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_TESForm_BSTScatterTableDefaultKVStorage_TESForm_2
+template BSTScatterTableEntry<TESForm*, TESForm*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, TESForm*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140158070  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_TESForm {
@@ -6645,24 +5999,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Clear(bool abFreeMemor
 }   // namespace ns_BSTArray_Clear_TESForm
 
 // @f4 0x140158120  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
-void BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_TESForm_BSTScatterTableDefaultKVStorage
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, TESForm*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESForm*, TESForm*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1401581b0  shared/formcomponents/TESForm.cpp:1995
 class IOManager;
@@ -6710,94 +6047,13 @@ Item* BSTArray_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal::BSTArray_GetAt_
 }   // namespace ns_BSTArray_GetAt_BSTTuple
 
 // @f4 0x1401581e0  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(void*);
-
-void BSTHashMapBase_GetAt_BSFixedString_TESForm(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_TESForm
+template bool BSTHashMap<BSFixedString, TESForm*>::MapBase::GetAt(const BSFixedString&, TESForm*&) const;
 
 // @f4 0x1401581f0  bscore/BSTScatterTable.h:301
-struct HashEntry1581f0 {
-    uint32_t Item;
-    uint32_t unk04;
-    HashEntry1581f0* pNext;
-};
-
-struct HashTable1581f0 {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry1581f0* pTerminator;
-};
-
-HashEntry1581f0* BSTScatterTableKernel_GetAt_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashTable1581f0* table, HashEntry1581f0* buckets, uint32_t hash, uint32_t* key)
-{
-    HashEntry1581f0* found = 0;
-    if (buckets != 0) {
-        HashEntry1581f0* pentry = &buckets[(table->uiSize - 1) & hash];
-        if (pentry != 0 && pentry->pNext != 0) {
-            uint32_t wanted = *key;
-            do {
-                if (pentry->Item == wanted) {
-                    found = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry != 0 && pentry != table->pTerminator);
-        }
-    }
-    return found;
-}
+template const BSTSet<unsigned int>::TableEntry* BSTSet<unsigned int>::TableKernel::GetAt(const BSTSet<unsigned int>::TableEntry*, unsigned int, const unsigned int&) const;
 
 // @f4 0x140158240  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t reserved00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2(TableEntry* entries, uint32_t hash, const uint64_t& key);
-};
-
-// Returns the entry holding key in the chain that starts at the hash's slot, or null.
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey)
-{
-    TableEntry* presult = 0;
-    if (apTable)
-    {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next)
-        {
-            do
-            {
-                if (pentry->key == aKey)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BSFixedString_TESForm_TESForm_2
+template const BSTDefaultScatterTable<BSFixedString, TESForm*>::TableEntry* BSTDefaultScatterTable<BSFixedString, TESForm*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, TESForm*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1401582a0  shared/formcomponents/TESForm.h:1003
 namespace ns_TESForm_AllFormsByEditorID_GetAt {
@@ -6816,80 +6072,10 @@ extern "C" bool TESForm_AllFormsByEditorID_GetAt(void* self, const char* apStr, 
 }   // namespace ns_TESForm_AllFormsByEditorID_GetAt
 
 // @f4 0x1401582f0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy {
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy(const void* table, const uint32_t* aKey, uint32_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
-    const uint8_t* found = nullptr;
-
-    if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
-        if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
-            do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
-        }
-    }
-
-    bool ok = (found != nullptr);
-    if (ok) {
-        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x0);
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_uint_BSTSetKeyValuePolicy
+template bool BSTSet<unsigned int>::TableBase::GetAtImpl(const unsigned int&, unsigned int&) const;
 
 // @f4 0x140158380  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    HashEntry* pTerminator;
-    uint64_t unk18;
-    HashEntry* pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm(BSTScatterTableBase* map, const BSFixedString* aKey, uint64_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, reinterpret_cast<uint64_t>(aKey->pData), 0);
-    HashEntry* found = nullptr;
-    if (map->pTable) {
-        HashEntry* entry = &map->pTable[hash & (map->uiSize - 1)];
-        if (entry && entry->next) {
-            do {
-                if (entry->key == reinterpret_cast<uint64_t>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->next;
-            } while (entry && entry != map->pTerminator);
-        }
-    }
-    bool result = found != nullptr;
-    if (result) {
-        *aValue = found->value;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_TESForm
+template bool BSTDefaultScatterTable<BSFixedString, TESForm*>::TableBase::GetAtImpl(const BSFixedString&, TESForm*&) const;
 
 // @f4 0x140158420  shared/formcomponents/TESForm.cpp:1973
 namespace ns_BSVMLoadTask_GetDescription {
@@ -6915,136 +6101,16 @@ bool BSVMLoadTask::GetDescription(char* apDescription, uint32_t aiSize) const
 }   // namespace ns_BSVMLoadTask_GetDescription
 
 // @f4 0x1401584b0  bscore/bstset.h:68
-namespace ns_BSTSetBase_GetIsElement_uint {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTableEntry { uint32_t Item; BSTScatterTableEntry* pNext; };
-
-struct BSTScatterTable {
-    uint8_t pad0[0x4];
-    uint32_t uiSize;
-    uint8_t pad8[0x8];
-    BSTScatterTableEntry* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry* pTable;
-
-    __forceinline BSTScatterTableEntry* find(const uint32_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        BSTScatterTableEntry* result = 0;
-        if (pTable) {
-            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->pNext) {
-                do {
-                    if (e->Item == key) { result = e; break; }
-                    e = e->pNext;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner {
-    uint8_t pad0[0x8];
-    BSTScatterTable table;
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Owner* table, const uint32_t& arElem)
-{
-    return table->table.find(arElem) ? true : false;
-}
-}   // namespace ns_BSTSetBase_GetIsElement_uint
+template bool BSTSet<unsigned int>::SetBase::GetIsElement(const unsigned int&) const;
 
 // @f4 0x140158530  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESForm {
-// BSTScatterTableEntry<uint, TESForm*>: one slot of the hash table.
-struct BSTScatterTableEntry_unsigned_int_TESForm_ptr {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys uint and values TESForm*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_uint_TESForm(BSTScatterTableEntry_unsigned_int_TESForm_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_unsigned_int_TESForm_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_uint_TESForm(BSTScatterTableEntry_unsigned_int_TESForm_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned_int_TESForm_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_uint_TESForm
+template BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry* BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*);
 
 // @f4 0x140158590  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator {
-// BSTScatterTableEntry<TESForm*, TESForm*>: one slot of the hash table.
-struct BSTScatterTableEntry_TESForm_ptr_TESForm_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys TESForm* and values TESForm*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* apTable)
-{
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator
+template BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry* BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*);
 
 // @f4 0x140158650  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_TESForm_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESForm_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<TESForm*>::Hash(TESForm* const&) const;
 
 // @f4 0x1401586e0  shared/formcomponents/TESForm.cpp:322
 namespace ns_InitializeFactories_TESForm {
@@ -7090,12 +6156,7 @@ template class BSTArray<Item16>;
 }   // namespace ns_BSTArray_MoveItems_TESForm
 
 // @f4 0x140158780  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSFixedString_TESForm
+template void BSTDefaultScatterTable<BSFixedString, TESForm*>::TableKernel::NoOpFunctor(const BSFixedString&, TESForm* const&);
 
 // @f4 0x140158790  shared/formcomponents/TESForm.cpp:2001
 namespace ns_BSVMLoadTask_PostProcess {
@@ -7139,124 +6200,16 @@ void* BSFixedString_QEmptyString()
 // @f4 0x140158960  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_uint_TESForm {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_TESForm_3(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_uint_TESForm(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint32_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_2(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_TESForm_3(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_uint_TESForm
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::Rehash();
 
 // @f4 0x140158a70  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_TESForm_4(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_TESForm_4(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<TESForm*, TESForm*>::TableBase::Rehash();
 
 // @f4 0x140158b80  bscore/BSTArray.inl:1040
 void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
@@ -7278,15 +6231,7 @@ void BSTArray_Remove_TESForm(void* storage, uint32_t first, uint32_t count)
 }
 
 // @f4 0x140158be0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<unsigned int>::TableKernel::Remove(BSTSet<unsigned int>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x140158c00  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_RemoveAt_TESForm {
@@ -7362,122 +6307,16 @@ template BSTArrayIterator<FormValuePair> BSTArray<FormValuePair, BSTArrayHeapAll
 }   // namespace ns_BSTArray_RemoveAt_TESForm
 
 // @f4 0x140158ca0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_uint_TESForm {
-struct Entry
-{
-    uint32_t Key;
-    void* Value;
-    Entry* pNext;
-};
-
-struct EntryTable
-{
-    uint32_t freeCount;
-    uint32_t capacity;
-    uint32_t freeSearchIndex;
-    Entry* chainEnd;
-    void* allocator;
-    Entry* entries;
-};
-
-struct RemovedValue
-{
-    void** pValueStore;
-};
-
-struct EntryMap
-{
-    void* owner;
-    EntryTable table;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(EntryTable* table, Entry* entries, uint32_t hash,
-    const uint32_t* key, RemovedValue* removed);
-
-bool BSTHashMapBase_RemoveAt_uint_TESForm(EntryMap* map, const uint32_t* aKey, void** value)
-{
-    EntryTable* table = &map->table;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    RemovedValue removed = { value };
-    return BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(table, table->entries, hash, aKey, &removed);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_uint_TESForm
+template bool BSTHashMap<unsigned int, TESForm*>::MapBase::RemoveAt(const unsigned int&, TESForm*&);
 
 // @f4 0x140158d00  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_TESForm_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::RemoveAt(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int, const unsigned int&, TESForm*&);
 
 // @f4 0x140158d30  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_TESForm_BSTScatterTableHeapAllocator {
-struct Result {
-    unsigned int value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Result* out, unsigned int key, int flag);
-void BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(BSTScatterTableBase* owner, void* table, unsigned int hash, unsigned int* key, void** value);
-
-// Hashes the key, then forwards the owner's table, key and value to a lookup.
-void BSTScatterTableBase_RemoveAtImpl_uint_TESForm(BSTScatterTableBase* owner, unsigned int* aKey, void* value) {
-    Result hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    void* argument = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_TESForm_AlwaysMatchExtractValueFunctor(owner, owner->pTable, hash.value, aKey, &argument);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_uint_TESForm_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::RemoveAtImpl(const unsigned int&, TESForm*&);
 
 // @f4 0x140158d90  bscore/bstset.h:84
-namespace ns_BSTSetBase_RemoveElement_uint {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTSetBase_RemoveElement_uint(UnkOwner* a_this, const uint32_t* arElem)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *arElem, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(map, map->entries, hash, arElem, &result);
-}
-}   // namespace ns_BSTSetBase_RemoveElement_uint
+template bool BSTSet<unsigned int>::SetBase::RemoveElement(const unsigned int&);
 
 // @f4 0x140158de0  bscore/BSTArray.inl:1121
 namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_BSTArrayIterator {
@@ -7546,38 +6385,7 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_RemoveFast_TE
 }   // namespace ns_BSTArray_RemoveFast_BSTTuple_TESForm_BGSTypedFormValuePair_SharedVal_uint
 
 // @f4 0x140158ed0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy {
-struct HashEntry
-{
-    uint32_t key;
-    uint32_t value;
-    HashEntry* next;
-};
-
-struct HashTable
-{
-    uint32_t flags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeIndex;
-    HashEntry* chainEnd;
-    void* allocator;
-    HashEntry* entries;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(HashTable* table, HashEntry* entries, uint32_t hash,
-                   const uint32_t* key, bool* removal);
-
-bool BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy(HashTable* table, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    bool removal;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSTSetKeyValuePolicy_AlwaysMatchFunctor(table, table->entries, hash, aKey, &removal);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_uint_BSTSetKeyValuePolicy
+template bool BSTSet<unsigned int>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140158f20  shared/formcomponents/TESFileContainer.h:135
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
@@ -7673,172 +6481,16 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::SetAllocSize(uint32_t 
 }   // namespace ns_BSTArray_SetAllocSize_TESForm
 
 // @f4 0x1401590e0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_TESForm_3 {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_uint_TESForm(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_TESForm_3(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_uint_TESForm(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_3
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*);
 
 // @f4 0x140159230  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_TESForm_4 {
-struct BSTScatterTableEntry_TESForm_ptr_TESForm_ptr
-{
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pTerminator;
-};
-
-extern BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_TESForm_4(BSTScatterTableKernel* table, BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* entries, uint32_t auiHashValue, const BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->pNext = table->pTerminator;
-            --table->uiFree;
-        } else {
-            BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pentry = BSTScatterTableKernel_GetNewEntry_TESForm_BSTScatterTableHeapAllocator(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-            BSTScatterTableEntry_TESForm_ptr_TESForm_ptr* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead)
-                    pcoll = pcoll->pNext;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->pNext = table->pTerminator;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_TESForm_4
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableKernel::SetAt(BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*, unsigned int, BSTDefaultScatterTable<TESForm*, TESForm*>::TableEntry*);
 
 // @f4 0x140159380  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
-
-
-struct InsertHint
-{
-};
-
-// Hash map keyed by a 32-bit id.
-struct BSTScatterTableBase
-{
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    const MapEntry* pTerminator;
-    void* unk18;
-    MapEntry* pTable;
-
-    bool BSTScatterTableKernel_SetAt_TESForm(MapEntry* table, uint32_t hash, const uint32_t& key, void* const& value, InsertHint& hint);
-    void BSTScatterTableBase_Rehash_uint_TESForm();
-    void BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator(const uint32_t& key, void* const& value);
-};
-
-// Inserts the pair, growing the table until the insert succeeds.
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator(const uint32_t& aKey, void* const& aValue)
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC_2(crc, aKey, 0);
-    uint32_t hash = crc;
-    InsertHint functor;
-    while (!BSTScatterTableKernel_SetAt_TESForm(pTable, hash, aKey, aValue, functor))
-        BSTScatterTableBase_Rehash_uint_TESForm();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_TESForm_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<unsigned int, TESForm*>::TableBase::SetAtImpl(const unsigned int&, TESForm* const&);
 
 // @f4 0x140159410  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;  // 20
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_TESForm_2(BSTScatterTableBase* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableBase* map);
-
-void BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator(BSTScatterTableBase* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_TESForm_2(map, map->pTable, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_TESForm_BSTScatterTableHeapAllocator(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_TESForm_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<TESForm*, TESForm*>::TableBase::SetAtImpl(TESForm* const&, TESForm* const&);
 
 // @f4 0x1401594c0  bscore/BSTArray.inl:380
 namespace ns_BSTArray_SetSize_TESForm {

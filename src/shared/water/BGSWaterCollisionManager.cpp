@@ -47,6 +47,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTSet.h"
 
 // @f4 0x1407d66c0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSWaterCollisionManager_lambda_3917b636_operator_call {
@@ -1641,52 +1642,7 @@ bool BGSWaterCollisionManager_lambda_32451c1f_helper_func_cdecl(void* const& ite
 }
 
 // @f4 0x1407d9830  bscore/BSTScatterTable.h:606
-struct ScatterTableEntry
-{
-    uint32_t key;
-    ScatterTableEntry* next;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    ScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, ScatterTableEntry* entries, uint32_t hash, const uint32_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    removed = true;
-                    ScatterTableEntry* pfree = pentry->next;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->next = table->sentinel;
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->next = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTSet<hknpBodyId>::TableKernel::ConditionalRemoveAt(BSTSet<hknpBodyId>::TableEntry*, unsigned int, const hknpBodyId&, BSTSet<hknpBodyId>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x1407d9920  bscore/bstarrayalg.h:197
 namespace ns_Find_BGSWaterCollisionManager_RefInWater_hknpBodyId {
@@ -2946,83 +2902,10 @@ bool BGSWaterCollisionManager::RefInWater::ContainsBody(hknpBodyId aBodyId) cons
 }   // namespace ns_BGSWaterCollisionManager_RefInWater_ContainsBody
 
 // @f4 0x1407da990  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy {
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-bool BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy(const void* table, const uint32_t* aKey, uint32_t* aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-
-    const uint8_t* base = static_cast<const uint8_t*>(table);
-    const uint8_t* entries = *reinterpret_cast<const uint8_t* const*>(base + 0x20);
-    const uint8_t* found = nullptr;
-
-    if (entries != nullptr) {
-        uint32_t capacity = *reinterpret_cast<const uint32_t*>(base + 0x4);
-        const uint8_t* entry = entries + (static_cast<size_t>(hash & (capacity - 1)) << 4);
-        if (entry != nullptr && *reinterpret_cast<const uint8_t* const*>(entry + 0x8) != nullptr) {
-            do {
-                if (*reinterpret_cast<const uint32_t*>(entry) == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = *reinterpret_cast<const uint8_t* const*>(entry + 0x8);
-            } while (entry != nullptr && entry != *reinterpret_cast<const uint8_t* const*>(base + 0x10));
-        }
-    }
-
-    bool ok = (found != nullptr);
-    if (ok) {
-        *aValue = *reinterpret_cast<const uint32_t*>(found + 0x0);
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_hknpBodyId_BSTSetKeyValuePolicy
+template bool BSTSet<hknpBodyId>::TableBase::GetAtImpl(const hknpBodyId&, hknpBodyId&) const;
 
 // @f4 0x1407daa20  bscore/bstset.h:68
-namespace ns_BSTSetBase_GetIsElement_hknpBodyId {
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-struct BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy { uint32_t Item; BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pNext; };
-
-struct BSTScatterTable {
-    uint8_t pad0[0x4];
-    uint32_t uiSize;
-    uint8_t pad8[0x8];
-    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* pTable;
-
-    __forceinline BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* find(const uint32_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_2(&hash, key, 0);
-        BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* result = 0;
-        if (pTable) {
-            BSTScatterTableEntry_hknpBodyId_hknpBodyId_BSTSetKeyValuePolicy* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->pNext) {
-                do {
-                    if (e->Item == key) { result = e; break; }
-                    e = e->pNext;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner {
-    uint8_t pad0[0x8];
-    BSTScatterTable table;
-};
-
-// src: reasoned name (hash-table membership test)
-bool ScatterSetContains(Owner* table, const uint32_t& arElem)
-{
-    return table->table.find(arElem) ? true : false;
-}
-}   // namespace ns_BSTSetBase_GetIsElement_hknpBodyId
+template bool BSTSet<hknpBodyId>::SetBase::GetIsElement(const hknpBodyId&) const;
 
 // @f4 0x1407daae0  bscore/BSTArray.inl:1478
 namespace ns_BSTArray_MoveItems_BGSWaterCollisionManager { class RefInWater; }   // BGSWaterCollisionManager::RefInWater
@@ -3031,15 +2914,8 @@ template void BSTArray<ns_BSTArray_MoveItems_BGSWaterCollisionManager::RefInWate
 // @f4 0x1407dabb0  bscore/BSTScatterTable.h:691
 struct ScatterTable64;
 struct ScatterTableEntry64;
-
 bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_hknpBodyId(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(table, apTable, auiHashValue, aKey, &functor);
-}
+template bool BSTSet<hknpBodyId>::TableKernel::Remove(BSTSet<hknpBodyId>::TableEntry*, unsigned int, const hknpBodyId&);
 
 // @f4 0x1407dabd0  shared/water/BGSWaterCollisionManager.cpp:635
 namespace ns_BGSWaterCollisionManager_RefInWater_Remove {
@@ -3124,61 +3000,14 @@ unsigned int BGSWaterCollisionManager::RefInWater::Remove(hknpBodyId aBodyId) {
 }   // namespace ns_BGSWaterCollisionManager_RefInWater_Remove
 
 // @f4 0x1407daca0  bscore/bstset.h:84
-namespace ns_BSTSetBase_RemoveElement_hknpBodyId {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTSetBase_RemoveElement_hknpBodyId(UnkOwner* a_this, const uint32_t* arElem)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *arElem, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->entries, hash, arElem, &result);
-}
-}   // namespace ns_BSTSetBase_RemoveElement_hknpBodyId
+template bool BSTSet<hknpBodyId>::SetBase::RemoveElement(const hknpBodyId&);
 
 // @f4 0x1407dacf0  bscore/BSTArray.inl:1146
 namespace BGSWaterCollisionManager { class RefInWater; }
 template void BSTArray<BGSWaterCollisionManager::RefInWater*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x1407dad50  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_hknpBodyId {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_hknpBodyId(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_hknpBodyId(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_hknpBodyId
+template bool BSTSet<hknpBodyId>::TableBase::RemoveImpl(const hknpBodyId&);
 
 // @f4 0x1407db0e0  shared/water/BGSWaterCollisionManager.cpp:723
 namespace ns_BGSWaterCollisionManager_RefInWater_UpdateCurrents {

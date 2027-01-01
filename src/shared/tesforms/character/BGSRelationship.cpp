@@ -30,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTScatterTableKernel_unsigned_int64_BGSRelationship.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140588120  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSRelationship_lambda_3917b636_operator_call {
@@ -1290,83 +1292,12 @@ bool BGSRelationship_lambda_bc5d60b4_helper_func_cdecl(ManagedObject* const& aHa
 }   // namespace ns_BGSRelationship_lambda_bc5d60b4_helper_func_cdecl
 
 // @f4 0x1405894d0  bscore/BSTScatterTable.h:606
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry64* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    ScatterTableEntry64* pfree = pentry->next;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->next = table->sentinel;
-                        }
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
-                        pfree->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, const unsigned __int64&, BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x1405895a0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
-                   const unsigned long long* aKey, unsigned long long* aValue)
-{
-    BucketNode* hit = NULL;
-    if (apTable != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & auiHashValue);
-        BucketNode* nd = (BucketNode*)((unsigned char*)apTable + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *aKey;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *aValue = hit->value;
-    }
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, const unsigned __int64&, BGSRelationship*&) const;
 
 // @f4 0x140589620  game/savegame/buffers/BGSLoadGameBuffer.h:123
 namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType {
@@ -1386,95 +1317,15 @@ bool BGSLoadGameBuffer_LoadFormID_BGSAssociationType(Reader* reader, BGSAssociat
 }   // namespace ns_BGSLoadGameBuffer_LoadFormID_BGSAssociationType
 
 // @f4 0x140589680  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSRelationship(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_BGSRelationship(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, const unsigned __int64&, BGSRelationship* const&, BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405897f0  bscore/BSTScatterTable.h:1058
 void BSTScatterTableBase_Rehash_BGSRelationship(ScatterTable* table);
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
 bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableKernel(ScatterTable* table, const uint64_t* key, uint64_t value, uint64_t extra)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *key, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(table, table->entries, keyHash, key, value, extra)) {
-        BSTScatterTableBase_Rehash_BGSRelationship(table);
-    }
-}
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::SetAtImpl(const unsigned __int64&, BGSRelationship* const&, BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140589990  shared/formcomponents/TESForm.h:206
 namespace ns_ConcreteFormFactory_BGSRelationship_125_ctor {
@@ -1502,56 +1353,8 @@ ConcreteFormFactory<BGSRelationship, 125>::ConcreteFormFactory(const char* name)
 }   // namespace ns_ConcreteFormFactory_BGSRelationship_125_ctor
 
 // @f4 0x140589a40  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSRelationship {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSRelationship(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSRelationship(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSRelationship(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSRelationship
+class BGSRelationship;
+template BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140589b20  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_BGSRelationship_125_dtor {
@@ -1654,22 +1457,12 @@ void* BGSRelationship_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140589ce0  bscore/BSTScatterTable.h:1665
 class MemoryManager;
-class ArrayAllocator;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSRelationship(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
+class BGSRelationship;
+template BSTScatterTableEntry<unsigned __int64, BGSRelationship*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, BGSRelationship*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140589d50  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSRelationship_125_Create {
@@ -1716,101 +1509,12 @@ Result1* ConcreteFormFactory_BGSRelationship_125_Create()
 }   // namespace ns_ConcreteFormFactory_BGSRelationship_125_Create
 
 // @f4 0x140589de0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2 {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* SlotFor(const BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* apTable, uint32_t aHashValue, const uint64_t* aKey)
-{
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* presult = NULL;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pentry = SlotFor(table, apTable, aHashValue);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *aKey) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2
+class BGSRelationship;
+template const BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x140589e40  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSRelationship {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSRelationship(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *found = 0;
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSRelationship
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::GetAtImpl(const unsigned __int64&, BGSRelationship*&) const;
 
 // @f4 0x140589ee0  shared/formcomponents/TESForm.h:219
 namespace ns_ConcreteFormFactory_BGSRelationship_125_GetFormID {
@@ -1841,42 +1545,8 @@ void* ConcreteFormFactory_BGSRelationship_125_GetFormName(ConcreteFormFactory_BG
 }   // namespace ns_ConcreteFormFactory_BGSRelationship_125_GetFormName
 
 // @f4 0x140589f00  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRelationship {
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr {
-    uint64_t Key;          // 00
-    uint64_t Value;        // 08
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct BSTScatterTableKernel {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pTerminator;  // 10  end-of-chain marker
-};
-
-// src: reasoned name. Finds a free slot by walking down from the last one handed out, and counts it as used.
-BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* BSTScatterTableKernel_GetNewEntry_BGSRelationship(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* presult = NULL;
-    const uint32_t freeCount = table->uiFree;
-    if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry_unsigned___int64_BGSRelationship_ptr* pentry = &apTable[table->uiLastFree];
-            if (!pentry->pNext) {
-                presult = pentry;
-            }
-        } while (!presult);
-        table->uiFree = freeCount - 1;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSRelationship
+class BGSRelationship;
+template BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*);
 
 // @f4 0x140589f60  shared/formcomponents/TESForm.h:235
 namespace ns_ConcreteObjectFormFactory_BGSRelationship_125_80_5_GetObjectCategory {
@@ -1946,62 +1616,20 @@ uint64_t BGSRelationship_GetRelationshipKey(uint32_t auiNPCID1, uint32_t auiNPCI
 }
 
 // @f4 0x140589fb0  bscore/BSTScatterTable.h:217
-namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship {
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
-}   // namespace ns_BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship
+class BGSRelationship;
+template BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int);
 
 // @f4 0x140589fd0  bscore/BSTScatterTable.h:215
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSTScatterTableTraits_uint64_BGSRelationship_BGSRelationship_2(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* rcx, uint64_t apTable, uint32_t auiHashValue) {
-    uint32_t val = rcx->uiSize;
-
-    uint64_t mask = static_cast<uint64_t>(auiHashValue);
-    uint64_t intermediate = static_cast<uint64_t>(val - 1) & mask;
-
-    uint64_t offset = intermediate + (intermediate * 2);
-
-    return apTable + (offset * 8);
-}
+class BGSRelationship;
+template const BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::HashToEntry(const BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int) const;
 
 // @f4 0x140589ff0  bscore/BSTScatterTable.h:213
-namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship {
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSRelationship(layout::BSTScatterTableKernel_unsigned_int64_BGSRelationship* ring, unsigned int auiHashValue)
-{
-    return (ring->uiSize - 1) & auiHashValue;
-}
-}   // namespace ns_BSTScatterTableKernel_HashToIndex_BGSRelationship
+class BGSRelationship;
+template unsigned int BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x14058a000  bscore/BSTScatterTable.h:701
-struct ArrayObject
-{
-    int32_t unk0;
-    int32_t uiSize;
-};
-
-void BSTScatterTableKernel_InitializeTable_BGSRelationship(ArrayObject* obj, void** apTable)
-{
-    if (!apTable)
-        return;
-    if (obj->uiSize == 0)
-        return;
-
-    void** p = (void**)((uint8_t*)apTable + 0x10);
-    unsigned int uisize = obj->uiSize;
-    while (uisize--)
-    {
-        *p = nullptr;
-        p = (void**)((uint8_t*)p + 0x18);
-    }
-}
+class BGSRelationship;
+template void BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::InitializeTable(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*);
 
 // @f4 0x14058a020  shared/tesforms/character/BGSAssociationType.h:62
 namespace ns_BGSAssociationType_QFamilyAssociation {
@@ -2033,188 +1661,28 @@ unsigned int BGSAssociationType::QFamilyAssociation() const
 }   // namespace ns_BGSAssociationType_QFamilyAssociation
 
 // @f4 0x14058a030  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRelationship {
-extern void* BSTScatterTableKernel_deadbeef_BGSRelationship;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714560.
-void* BSTScatterTableKernel_QTerminatorAddr_BGSRelationship()
-{
-    return &BSTScatterTableKernel_deadbeef_BGSRelationship;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_BGSRelationship
+class BGSRelationship;
+template BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14058a040  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSRelationship {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: reasoned
-struct RegionLocationHandleMapTag;
-
-// BSTScatterTable  // src: modding community
-template <typename Key, typename Value, typename Tag>
-struct BSTScatterTable {
-    // src: reasoned
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const Entry* sentinel;
-    uint64_t allocatorTag;
-    Entry* entries;
-
-    // src: reasoned
-    void Grow();
-};
-
-// src: reasoned
-typedef BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag> RegionLocationScatterTable;
-
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(
-    RegionLocationScatterTable* table,
-    RegionLocationScatterTable::Entry* entries,
-    uint32_t hash,
-    RegionLocationScatterTable::Entry* sourceEntry);
-
-// BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow  // src: reasoned
-template <>
-void BSTScatterTable<uint64_t, uint64_t, RegionLocationHandleMapTag>::Grow() {
-    uint32_t oldCapacity = capacity;
-    Entry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        Entry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->pNext = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        Entry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSRelationship
+class BGSRelationship;
+template void BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::Rehash();
 
 // @f4 0x14058a150  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSRelationship {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSRelationship(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSRelationship
+class BGSRelationship;
+template bool BSTHashMap<unsigned __int64, BGSRelationship*>::MapBase::Remove(const unsigned __int64&);
 
 // @f4 0x14058a1a0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSRelationship {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_BGSRelationship(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSRelationship
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::Remove(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, const unsigned __int64&);
 
 // @f4 0x14058a1c0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship {
-struct BSTScatterTableBase
-{
-    void* header[4];
-    void* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(unsigned* hashOut, const char* name, int flags);
-extern void BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(BSTScatterTableBase* table, void* buckets, unsigned hash, const char** name, bool* inserted);
-
-// src: reasoned name, twin of 0x140610a00 (hashes the string, then inserts it into the table's buckets)
-void InsertHashedName(BSTScatterTableBase* table, const char** aKey)
-{
-    unsigned hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    bool inserted;
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSRelationship(table, table->pTable, hash, aKey, &inserted);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSRelationship
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::RemoveImpl(const unsigned __int64&);
 
 // @f4 0x14058a220  bscore/BSTScatterTable.h:370
 extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSRelationship(HashTable* table, HashEntry* entries);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
 bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t hash, const HashEntry* entry)
 {
     bool inserted = false;
@@ -2246,23 +1714,12 @@ bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_BSTScatterTableHeapAlloc
     }
     return inserted;
 }
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableEntry*);
 
 // @f4 0x14058a370  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSRelationship(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_BGSRelationship_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSRelationship(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_BGSRelationship_BSTScatterTableHeapAllocator
+class BGSRelationship;
+template bool BSTDefaultScatterTable<unsigned __int64, BGSRelationship*>::TableBase::SetAtImpl(const unsigned __int64&, BGSRelationship* const&);
 
 // @f4 0x1429d4980  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSRelationship {

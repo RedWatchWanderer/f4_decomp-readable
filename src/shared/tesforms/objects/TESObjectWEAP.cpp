@@ -33,9 +33,6 @@
 #include "shared/BGSAimModel.h"
 #include "shared/BGSAimModelData.h"
 #include "shared/BGSModPropertyValue.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/Form.h"
@@ -105,6 +102,7 @@
 #include "layout/TESObjectWEAP_Data.h"
 #include "layout/TESObjectWEAP_InstanceData.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x140347f60  bsmain/BSModelDB.h:365
 namespace ns_TESObjectWEAP_lambda_3763db3e_ctor {
@@ -3828,6 +3826,14 @@ float TESObjectWEAP::GetShotsPerSecond(const InstanceData* apInstanceData) const
 
 // @f4 0x14034d280  shared/tesforms/objects/TESObjectWEAP.cpp:3742
 namespace ns_TESObjectWEAP_GetMeleeAttackSpeed {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x14034d280
 // Shared/TESForms/Objects/TESObjectWEAP.cpp
 
@@ -3989,6 +3995,8 @@ MELEE_ATTACK_SPEED TESObjectWEAP::GetMeleeAttackSpeed() const
 
 // @f4 0x14034d310  shared/tesforms/objects/TESObjectWEAP.cpp:3754
 namespace ns_TESObjectWEAP_SetMeleeAttackSpeed {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiKey, uint32_t auiSeed);
@@ -14787,60 +14795,7 @@ void BGSMod_Property_Mod_Apply_unsigned_char(void* context, uint8_t* arData, con
 }   // namespace ns_BGSMod_Property_Mod_Apply_unsigned_char
 
 // @f4 0x140354dc0  bscore/BSTScatterTable.h:606
-struct ScatterEntry {
-    uint32_t Key;
-    uint32_t Value;
-    ScatterEntry* pNext;
-};
-
-struct OutFunctor {
-    uint32_t* pValueStore;
-};
-
-struct ScatterTable {
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t pad0C;
-    ScatterEntry* pTerminator;
-
-    bool ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out);
-};
-
-// Removes a matching key from a scatter table bucket chain.
-// src: PC_PDB_2019 0x140354dc0
-bool ScatterTable::ConditionalRemoveAt(ScatterEntry* entries, uint32_t hash, const uint32_t& key, OutFunctor& out) {
-    bool removed = false;
-    if (entries) {
-        ScatterEntry* pentry = &entries[hash & (uiSize - 1)];
-        if (pentry->pNext) {
-            uint32_t k = key;
-            ScatterEntry* prev = 0;
-            do {
-                if (pentry->Key == k) {
-                    removed = true;
-                    *out.pValueStore = pentry->Value;
-                    ScatterEntry* pfree = pentry->pNext;
-                    if (pfree == pTerminator) {
-                        if (prev) {
-                            prev->pNext = pTerminator;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(ScatterEntry), pfree, sizeof(ScatterEntry));
-                        pfree->pNext = 0;
-                    }
-                    ++uiFree;
-                } else {
-                    prev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != pTerminator);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x140354ff0  bscore/bstarrayalg.h:197
 namespace ns_Find_WeaponFiredEvent_ArrayEqualFunctor {
@@ -16726,127 +16681,11 @@ bool IsInArray_BSTEventSink_WeaponFiredEvent(BSTEventSinkWeaponFiredEventPtrArra
 
 // @f4 0x140356e70  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(reinterpret_cast<unsigned char*>(table) + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(&table->pTable);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 16) {
-            void*& next = *reinterpret_cast<void**>(entry + 8);
-            if (next) {
-                aFunctor(entry, entry + 4);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_MELEE_ATTACK_SPEED
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::KillTable(void (&)(const unsigned int&, const MELEE_ATTACK_SPEED&), bool);
 
 // @f4 0x140356f30  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED
-{
-    uint32_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pTerminator;
-};
-
-extern BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline void Fill(BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entry, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* next, const uint32_t* key, const uint32_t* value)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* start, const uint32_t* key)
-{
-    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Fill(phead, table->pTerminator, aKey, aValue);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* freeEntry = BSTScatterTableKernel_GetNewEntry_MELEE_ATTACK_SPEED(table, entries);
-                if (freeEntry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_2(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_unsigned_int_MELEE_ATTACK_SPEED* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Fill(freeEntry, phead->pNext, aKey, aValue);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-                        pcoll->pNext = freeEntry;
-                        Fill(phead, table->pTerminator, aKey, aValue);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableEntry*, unsigned int, const unsigned int&, const MELEE_ATTACK_SPEED&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1403570a0  bscore/bstbtree.h:280
 namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor {
@@ -16859,30 +16698,7 @@ void BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor(void* f
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_NoOpFunctor
 
 // @f4 0x1403570c0  bscore/BSTScatterTable.h:1058
-extern "C" {
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t value, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(void* map, void* table, uint32_t hash, uint32_t* key, uint64_t a3, uint64_t a4);
-void BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(void* map);
-}
-
-struct Map {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-// BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel: insert with retry after growing.
-void BSTScatterTableBase_SetAtImpl_uint_MELEE_ATTACK_SPEED_BSTScatterTableKernel(Map* map, uint32_t* key, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *key, 0);
-    uint32_t h = hash;
-    while (!BSTScatterTableKernel_SetAt_MELEE_ATTACK_SPEED_NoOpPreviousValueFunctor(map, map->pTable, h, key, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_MELEE_ATTACK_SPEED(map);
-    }
-}
+template bool BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::SetAtImpl(const unsigned int&, const MELEE_ATTACK_SPEED&, BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140357260  shared/tesforms/objects/TESObjectWEAP.cpp:2117
 namespace ns_SetRangedData_lambda_37800fb6_unsigned_int {
@@ -17876,46 +17692,7 @@ void BSTEventSource_WeaponFiredEvent::BSTEventSource_WeaponFiredEvent_dtor()
 }   // namespace ns_BSTEventSource_WeaponFiredEvent_dtor
 
 // @f4 0x140358590  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED(void* key, void* val);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED(layout::BSTScatterTableBase_unsigned_int_MELEE_ATTACK_SPEED* self) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_MELEE_ATTACK_SPEED(table, table + 4);
-                *reinterpret_cast<void**>(table + 8) = nullptr;
-            }
-            table += 0x10;
-        }
-        HeapFree(self->pTable);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-        return;
-    }
-    self->uiSize = 0;
-    self->uiFree = 0;
-    self->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_MELEE_ATTACK_SPEED
+template BSTDefaultScatterTable<unsigned int, MELEE_ATTACK_SPEED>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1403586b0  shared/formcomponents/TESForm.h:207
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_dtor {
@@ -18458,20 +18235,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier(Output* output,
 }   // namespace ns_BSTBTreePolicy_EntryAccum_AdoptNodeEntry_SubgraphIdentifier
 
 // @f4 0x140359150  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED(void*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, static_cast<uint64_t>(auiCount) * 16, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_MELEE_ATTACK_SPEED
+template BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, MELEE_ATTACK_SPEED, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1403591a0  shared/tesforms/objects/BGSMod_Bridge.h:105
 namespace ns_BGSMod_Property_Bridge_TESObjectWEAP_InstanceData_ApplyMods_BGSObjectInstanceExtra {

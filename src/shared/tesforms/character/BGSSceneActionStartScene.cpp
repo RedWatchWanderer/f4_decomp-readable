@@ -22,6 +22,7 @@
 #include "enums/BSContainer.h"
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -814,81 +815,10 @@ template unsigned int BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Ad
 template void BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1402c97e0  bscore/BSTScatterTable.h:301
-struct HashTable {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* HashTable::BSTScatterTableKernel_GetAt_BGSScene_float_BSTScatterTableHeapAllocator(TableEntry* table, uint32_t hash, const uint64_t& key) const {
-    TableEntry* presult = 0;
-    if (table) {
-        TableEntry* pentry = &table[hash & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = key;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSScene*, float>::TableEntry* BSTDefaultScatterTable<BGSScene*, float>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSScene*, float>::TableEntry*, unsigned int, BGSScene* const&) const;
 
 // @f4 0x1402c9840  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator {
-struct BGSScene;
-
-struct BSTScatterTableEntry_BGSScene_ptr_float
-{
-    BGSScene* Key;
-    float Value;
-    BSTScatterTableEntry_BGSScene_ptr_float* pNext;
-};
-
-struct BSTScatterTableBase
-{
-    uint32_t pad00;
-    uint32_t uiSize;
-    uint8_t pad08[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTerminator;
-    uint8_t pad18[0x8];
-    BSTScatterTableEntry_BGSScene_ptr_float* pTable;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-// src: PC_PDB_2019 0x1402c9840
-bool BSTScatterTableBase_GetAtImpl_BGSScene_float(const BSTScatterTableBase* table, BGSScene* const& aKey, float& aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, (uint64_t)aKey, 0);
-    BSTScatterTableEntry_BGSScene_ptr_float* result = 0;
-    BSTScatterTableEntry_BGSScene_ptr_float* buckets = table->pTable;
-    if (buckets) {
-        BSTScatterTableEntry_BGSScene_ptr_float* entry = &buckets[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == aKey) {
-                    result = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    bool found = result != 0;
-    if (found)
-        aValue = result->Value;
-    return found;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSScene_float_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSScene*, float>::TableBase::GetAtImpl(BGSScene* const&, float&) const;
 
 // @f4 0x1402c9910  shared/tesforms/character/BGSScene.h:475
 namespace ns_BGSScene_GetMaxDialogueDistanceRaw {
@@ -964,16 +894,8 @@ float BGSScene::GetMaxDialogueDistanceRaw() const
 }   // namespace ns_BGSScene_GetMaxDialogueDistanceRaw
 
 // @f4 0x1402c9990  bscore/BSTScatterTable.h:1634
-// Hashes one 64-bit value and stores the result through the first pointer.
 void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSScene_Hash_BGSSceneActionStartScene(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSScene*>::Hash(BGSScene* const&) const;
 
 // @f4 0x1429c0630  bsmain/bspointerhandlemanager.h:615
 namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSceneActionStartScene {

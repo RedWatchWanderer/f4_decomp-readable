@@ -10,7 +10,6 @@
 #include "BSFixedString.h"
 #include <windows.h>
 #include <new>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/ConstructedObject.h"
 #include "shared/OwnedRef.h"
 #include "shared/ScatterEntry.h"
@@ -40,6 +39,7 @@
 #include "types/NiCloningProcess.h"
 #include "types/NiStream.h"
 #include "NiRefObject.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x141b94990  gamebryo/corelibs/nimain/NiObject.cpp:150
 namespace ns_NiObject_CreateClone {
@@ -1048,47 +1048,10 @@ NiObject* NiObject::NiObject_scalar_deleting_dtor(int flags)
 }   // namespace ns_NiObject_scalar_deleting_dtor
 
 // @f4 0x141b956d0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage {
-struct EntryAllocator
-{
-    void* BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage(uint32_t count);
-};
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-void* EntryAllocator::BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage(uint32_t auiCount)
-{
-    const uint32_t entrySize = 24;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, static_cast<size_t>(auiCount) * entrySize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_BSTScatterTableDefaultKVStorage
+template BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141b95720  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_bool {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiObject_bool(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiObject_bool
+template BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x141b95850  gamebryo/corelibs/nimain/NiTCollection.h:42
 namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate {
@@ -1161,57 +1124,7 @@ TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_NiObject_2(TableE
 }   // namespace ns_BSTScatterTableKernel_GetAt_NiObject_2
 
 // @f4 0x141b95960  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_NiObject {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_NiObject_ptr_NiObject_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_NiObject(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *found = 0;
-    BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_NiObject_ptr_NiObject_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_NiObject
+template bool BSTScatterTable<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::GetAtImpl(NiObject* const&, NiObject*&) const;
 
 // @f4 0x141b95a00  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_BSTScatterTableHeapAllocator_256 {
@@ -1290,25 +1203,7 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableKernel::GetNewEntry(BSTSc
 }   // namespace ns_BSTScatterTableKernel_GetNewEntry_NiObject_bool_256
 
 // @f4 0x141b95ac0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_NiObject_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_NiObject_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_NiObject_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<NiObject*>::Hash(NiObject* const&) const;
 
 // @f4 0x141b95ba0  gamebryo/corelibs/nimain/NiObject.cpp:194
 namespace ns_DeepCopyStream_LoadHeader {
@@ -1334,6 +1229,7 @@ extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 
 // @f4 0x141b95bf0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256 {
+struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
 // The engine heap.  src: PC_PDB_2019
@@ -1484,85 +1380,7 @@ template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256
 
 // @f4 0x141b95d00  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256 {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
-
-static inline void* HeapAlloc(uint64_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-}
-
-static inline void HeapFree(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-}
-
-struct BSTScatterTableEntry_NiObject_ptr_bool {
-    uint64_t Key;
-    uint64_t unk08;
-    void* pNext;
-};
-
-class BSTScatterTableBase {
-public:
-    void Grow();
-
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    BSTScatterTableEntry_NiObject_ptr_bool* pTable;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(BSTScatterTableBase* table, BSTScatterTableEntry_NiObject_ptr_bool* entries, uint32_t hash, BSTScatterTableEntry_NiObject_ptr_bool* entry);
-
-void BSTScatterTableBase::Grow()
-{
-    uint32_t uioldsize = uiSize;
-    BSTScatterTableEntry_NiObject_ptr_bool* poldTable = pTable;
-    uint32_t uinewsize;
-    if (uioldsize)
-        uinewsize = uioldsize * 2;
-    else
-        uinewsize = 0x100;
-    BSTScatterTableEntry_NiObject_ptr_bool* fresh = (BSTScatterTableEntry_NiObject_ptr_bool*)HeapAlloc((uint64_t)uinewsize * sizeof(BSTScatterTableEntry_NiObject_ptr_bool));
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = fresh;
-    uiLastFree = uinewsize;
-    if (fresh && uinewsize) {
-        BSTScatterTableEntry_NiObject_ptr_bool* e = fresh;
-        for (uint32_t n = uinewsize; n; --n) {
-            e->pNext = 0;
-            ++e;
-        }
-    }
-    if (poldTable) {
-        BSTScatterTableEntry_NiObject_ptr_bool* pentry = poldTable;
-        if (uioldsize) {
-            do {
-                --uioldsize;
-                if (pentry->pNext) {
-                    uint32_t hash;
-                    BSCRC32_GenerateCRC_uint64(&hash, pentry->Key, 0);
-                    BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(this, pTable, hash, pentry);
-                }
-                ++pentry;
-            } while (uioldsize);
-        }
-        HeapFree(poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_NiObject_bool_256
+template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::Rehash();
 
 // @f4 0x141b95e10  gamebryo/corelibs/nimain/NiObject.cpp:189
 
@@ -1676,56 +1494,10 @@ bool BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256(
 }   // namespace ns_BSTScatterTableKernel_SetAt_NiObject_bool_BSTScatterTableHeapAllocator_256
 
 // @f4 0x141b96110  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256 {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;  // 20
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableBase* map);
-
-void BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256(BSTScatterTableBase* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiObject_256_NoOpPreviousValueFunctor(map, map->pTable, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_BSTScatterTableHeapAllocator_256
+template bool BSTScatterTable<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::SetAtImpl(NiObject* const&, NiObject* const&);
 
 // @f4 0x141b961a0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_256 {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;  // 20
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_NiObject_bool_256(BSTScatterTableBase* map);
-
-void BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_256(BSTScatterTableBase* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_NiObject_bool_256_NoOpPreviousValueFunctor(map, map->pTable, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_NiObject_bool_256(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_NiObject_bool_BSTScatterTableHeapAllocator_256
+template bool BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::SetAtImpl(NiObject* const&, const bool&);
 
 // @f4 0x141b96230  gamebryo/corelibs/nimain/NiTLargeArray.inl:75
 namespace ns_NiTLargeArray_SetSize {

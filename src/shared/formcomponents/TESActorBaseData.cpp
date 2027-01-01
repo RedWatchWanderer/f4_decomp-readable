@@ -39,6 +39,8 @@
 #include "types/TESActorBase.h"
 #include "layout/TESActorBaseData.h"
 #include "BSTArray.inl"
+#include "BSTScrapHashMap.h"
+#include "BSTScatterTable.h"
 
 class TESLevCharacter;
 
@@ -2587,43 +2589,7 @@ int Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(const BSTArray_TE
 }   // namespace ns_Find_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction
 
 // @f4 0x14014abc0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t unk08;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTerminator;
-
-    bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* buckets, uint32_t hash, const uint64_t* key, uint64_t* outVal);
-};
-
-bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* apTable, uint32_t auiHashValue, const uint64_t* aKey, uint64_t* aValue) {
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* nd = &apTable[(uiSize - 1) & auiHashValue];
-        if (nd && nd->pNext) {
-            do {
-                if (nd->Key == *aKey) {
-                    found = nd;
-                    break;
-                }
-                nd = nd->pNext;
-            } while (nd && nd != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, unsigned int, TESLevCharacter* const&, TESForm*&) const;
 
 // @f4 0x14014ac40  shared/formcomponents/TESForm.h:1165
 #pragma push_macro("F4_FORM_REFERENCE_BASE_DEFINED")
@@ -2697,140 +2663,13 @@ bool IsInArray_TESFaction_BSTSmallArrayHeapAllocator_1024_TESFaction(uint8_t* ar
 }
 
 // @f4 0x14014ada0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_TESLevCharacter {
-extern "C" void ScrapHeap_Deallocate(void* alloc, void* ptr);
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    uint64_t key;
-    uint64_t Value;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
-};
-struct BSTScatterTableBase {
-    uint32_t u0;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    uint64_t pTerminator;
-    void* pThreadScrapHeap;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;
-};
-typedef void (*DestroyFn)(void*, void*);
-void BSTScatterTableBase_KillTable_TESLevCharacter(BSTScatterTableBase* m, DestroyFn aFunctor, bool abFreeMemory) {
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pentry = m->pTable;
-    if (pentry) {
-        uint32_t uisize = m->uiSize;
-        while (uisize) {
-            --uisize;
-            if (pentry->pNext) {
-                aFunctor(&pentry->key, &pentry->Value);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            ScrapHeap_Deallocate(m->pThreadScrapHeap, m->pTable);
-            m->uiSize = 0;
-            m->pTable = 0;
-        }
-    } else {
-        m->uiSize = 0;
-    }
-    m->uiFree = m->uiSize;
-    m->uiLastFree = m->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_TESLevCharacter
+template void BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::KillTable(void (&)(TESLevCharacter* const&, TESForm* const&), bool);
 
 // @f4 0x14014ae40  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_TESLevCharacter(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, unsigned int, TESLevCharacter* const&, TESForm* const&, BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14014afb0  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData {
-void BSTScatterTableBase_Rehash_TESLevCharacter(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_TESLevCharacter(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::SetAtImpl(TESLevCharacter* const&, TESForm* const&, BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14014b040  bscore/BSScrapArray.inl:35
 #pragma push_macro("F4_ARRAY_STORAGE_DECLARED")
@@ -2922,117 +2761,16 @@ void* BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor(void* apThis)
 }   // namespace ns_BSTDefaultScrapScatterTable_TESLevCharacter_TESForm_ctor
 
 // @f4 0x14014b160  bscore/bsthashmap.h:153
-namespace ns_BSTHashMapBase_ctor_TESLevCharacter {
-void BSTScatterTableBase_ctor_TESLevCharacter(void*);
-
-void* BSTHashMapBase_ctor_TESLevCharacter(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESLevCharacter(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMapBase_ctor_TESLevCharacter
+template BSTHashMapBase<BSTHashMapTraits<TESLevCharacter*, TESForm*, BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x14014b180  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_TESLevCharacter {
-struct MemoryManager {
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t BSTScatterTableKernel_deadbeef_TESLevCharacter;
-extern void MemoryManager_UpdateInitState(MemoryManager* mgr, int32_t* initFlag);
-extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t align);
-
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    uint64_t payload[2];
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
-};
-
-struct ScrapStorage {
-    ScrapHeap* pThreadScrapHeap;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;
-
-    ScrapStorage() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        pThreadScrapHeap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-    }
-};
-
-struct ScrapTable {
-    uint32_t headerFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    void* sentinel;
-    ScrapStorage storage;
-
-    void ClearEntries() {
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* e = storage.pTable;
-        if (e != 0) {
-            for (uint32_t n = capacity; n != 0; --n, ++e) {
-                e->pNext = 0;
-            }
-        }
-    }
-
-    // src: reasoned name (construct BSTScrapHashMap on thread scrap heap, entry stride 0x18)
-    ScrapTable(uint32_t initialSize);
-};
-
-static inline uint32_t CalcPow2Cap(uint32_t initialSize) {
-    uint32_t cap;
-    if (initialSize != 0) {
-        cap = 1;
-        uint32_t shifts = 0x1f;
-        while (cap < initialSize && shifts-- != 0) {
-            cap += cap;
-        }
-    } else {
-        cap = 0;
-    }
-    return cap;
-}
-
-ScrapTable::ScrapTable(uint32_t auiSize)
-    : capacity(CalcPow2Cap(auiSize)),
-      freeCount(capacity),
-      sentinel(&BSTScatterTableKernel_deadbeef_TESLevCharacter),
-      lastFreeIndex(capacity)
-{
-    storage.pTable = auiSize != 0
-        ? static_cast<BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*>(ScrapHeap_Allocate(storage.pThreadScrapHeap, static_cast<size_t>(capacity) * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 0x10))
-        : 0;
-    if (auiSize != 0) {
-        ClearEntries();
-    }
-}
-}   // namespace ns_BSTScatterTableBase_ctor_TESLevCharacter
+template BSTScatterTableBase<BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x14014b310  bscore/bstscraphashmap.h:32
-namespace ns_BSTScatterTableScrapAllocator_ctor_TESLevCharacter {
-struct BSTScatterTableScrapAllocator { ScrapHeap* pThreadScrapHeap; };   // the members used here
-
-void* BSTScatterTableScrapAllocator_ctor_TESLevCharacter(BSTScatterTableScrapAllocator* apArg1)
-{
-    apArg1->pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
-    return apArg1;
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_ctor_TESLevCharacter
+template BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>>::BSTScatterTableScrapAllocator();
 
 // @f4 0x14014b350  bscore/bstscraphashmap.h:83
-namespace ns_BSTScrapHashMap_TESLevCharacter_TESForm_ctor {
-void BSTScatterTableBase_ctor_TESLevCharacter(void*);
-
-void* BSTScrapHashMap_TESLevCharacter_TESForm_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_TESLevCharacter(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTScrapHashMap_TESLevCharacter_TESForm_ctor
+template BSTScrapHashMap<TESLevCharacter*, TESForm*>::BSTScrapHashMap(unsigned int);
 
 // @f4 0x14014b370  gamebryo/corelibs/nimain/nitmap.h:66
 namespace ns_NiTMap_TESForm_bool_ctor {
@@ -3203,50 +2941,7 @@ void ElementArray::BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor()
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_dtor
 
 // @f4 0x14014b4f0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_TESLevCharacter {
-struct Entry {
-    void* field_00;
-    void* field_08;
-    void* field_10;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    void* pThreadScrapHeap;
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(void* entry, void* field);
-void ScrapHeap_Deallocate(void* allocator, void* memory);
-
-// Generic: releases the entries of a table and its storage, then clears the table.
-void BSTScatterTableBase_dtor_TESLevCharacter(BSTScatterTableBase* table)
-{
-    Entry* entry = table->pTable;
-    if (entry) {
-        for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(entry, &entry->field_08);
-                entry->field_10 = 0;
-            }
-            ++entry;
-        }
-        ScrapHeap_Deallocate(table->pThreadScrapHeap, table->pTable);
-        table->uiSize = 0;
-        table->uiFree = 0;
-        table->pTable = 0;
-        table->uiLastFree = 0;
-        return;
-    }
-    table->uiSize = 0;
-    table->uiFree = 0;
-    table->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_TESLevCharacter
+template BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x14014b5e0  gamebryo/corelibs/nimain/nitmap.inl:17
 namespace ns_NiTMap_TESForm_bool_dtor {
@@ -3610,22 +3305,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate(BSTArrayA
 }   // namespace ns_BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Allocate
 
 // @f4 0x14014baa0  bscore/bstscraphashmap.h:38
-extern "C" {
-    void ScrapHeap_Allocate(void* rcx, uint64_t rdx, uint32_t r8);
-}
-
-struct TargetObject {
-    void* pThreadScrapHeap;
-};
-
-void BSTScatterTableScrapAllocator_Allocate(TargetObject* rcx, uint32_t auiCount) {
-    void* rcx_val = rcx->pThreadScrapHeap;
-    uint64_t rdx = (uint64_t)auiCount;
-    rdx = (rdx + rdx * 2) << 3;
-    uint32_t r8 = 0x10;
-
-    ScrapHeap_Allocate(rcx_val, rdx, r8);
-}
+template BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>* BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14014bac0  bscore/BSTSmallArray.inl:36
 namespace ns_BSTSmallArrayHeapAllocator_1024_Allocate {
@@ -3756,18 +3436,7 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_ClearValue()
 }
 
 // @f4 0x14014bbb0  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_TESLevCharacter(void* apEntry, void* apNext, void* aKey, void* aValue)
-{
-    if (apEntry != nullptr)
-    {
-        void* ptr = *(void**)aKey;
-        *(void**)apEntry = ptr;
-
-        void* ptr1 = *(void**)aValue;
-        *(void**)((uint8_t*)apEntry + 8) = ptr1;
-        *(void**)((uint8_t*)apEntry + 0x10) = apNext;
-    }
-}
+template void BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::ConstructEntry(BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, TESLevCharacter* const&, TESForm* const&);
 
 // @f4 0x14014bbd0  shared/formcomponents/TESActorBaseData.h:184
 // Does nothing (an empty override or callback).
@@ -3790,14 +3459,7 @@ void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_1024_Deallocate(Self* s
 }
 
 // @f4 0x14014bbf0  bscore/bstscraphashmap.h:43
-namespace ns_BSTScatterTableScrapAllocator_Deallocate_TESLevCharacter {
-void ScrapHeap_Deallocate(void*);
-
-void BSTScatterTableScrapAllocator_Deallocate_TESLevCharacter(void* apArg1)
-{
-    ScrapHeap_Deallocate(*(void**)apArg1);
-}
-}   // namespace ns_BSTScatterTableScrapAllocator_Deallocate_TESLevCharacter
+template void BSTScatterTableScrapAllocator<BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14014bc10  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_TESForm_bool_Deallocate {
@@ -3922,34 +3584,7 @@ void BSTArray<CALCED_OBJECT, BSScrapArrayAllocator>::DestructItems(
 }   // namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_DestructItems
 
 // @f4 0x14014bd30  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
+template const BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry* BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::GetAt(const BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, unsigned int, TESLevCharacter* const&) const;
 
 // @f4 0x14014bd90  gamebryo/corelibs/nimain/nitmapbase.inl:148
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt {
@@ -3978,57 +3613,7 @@ extern "C" bool NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt(NiTM
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_GetAt
 
 // @f4 0x14014be10  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_TESLevCharacter {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pTerminator;       // +0x10
-    uint64_t pThreadScrapHeap;      // +0x18
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_TESLevCharacter(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *found = 0;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_TESLevCharacter
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::GetAtImpl(TESLevCharacter* const&, TESForm*&) const;
 
 // @f4 0x14014bf00  shared/formcomponents/TESActorBaseData.h:305
 // Reasoned: the top bit of the word at 0x08.
@@ -4090,63 +3675,10 @@ unsigned int TESActorBaseData::GetLevelExact() {
 }   // namespace ns_TESActorBaseData_GetLevelExact
 
 // @f4 0x14014bf30  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_TESLevCharacter {
-// BSTScatterTableEntry<TESLevCharacter*, TESForm*>: one slot of the hash table.
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys TESLevCharacter* and values TESForm*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_TESLevCharacter(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* apTable)
-{
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_TESLevCharacter
+template BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry* BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::GetNewEntry(BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*);
 
 // @f4 0x14014bfc0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_TESLevCharacter_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<TESLevCharacter*>::Hash(TESLevCharacter* const&) const;
 
 // @f4 0x14014c030  bscore/BSTArray.inl:1486
 namespace ns_BSTArray_CALCED_OBJECT_BSScrapArrayAllocator_InitialReserve {
@@ -4229,11 +3761,7 @@ NiTMapItem<TESForm*, bool>* NiTMap_TESForm_bool_NewItem(NiTMap<TESForm*, bool>*)
 }   // namespace ns_NiTMap_TESForm_bool_NewItem
 
 // @f4 0x14014c140  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevCharacter {
-void BSTScatterTableKernel_NoOpFunctor_TESLevCharacter(TESLevCharacter* const&, TESForm* const&)
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_TESLevCharacter
+template void BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::NoOpFunctor(TESLevCharacter* const&, TESForm* const&);
 
 // @f4 0x14014c150  bscore/BSTArray.inl:367
 int BSTArray_FACTION_RANK_BSTArrayHeapAllocator_QAllocSize(int* record)
@@ -4301,53 +3829,19 @@ unsigned char TESActorBaseData_QCalcForAllTemplates(const Record* record)
 }
 
 // @f4 0x14014c1c0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QKey(void* owner)
-{
-    return owner;
-}
+template TESLevCharacter* const& BSTScatterTableDefaultKVStorage<TESLevCharacter*, TESForm*>::QKey() const;
 
 // @f4 0x14014c1d0  bscore/BSTScatterTable.h:77
-// Returns its argument unchanged.
-void* BSTScatterTableEntry_QKey_TESLevCharacter(void* value)
-{
-    return value;
-}
+template TESLevCharacter* const& BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14014c1e0  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLevCharacter {
-// src: reasoned name
-
-extern unsigned char BSTScatterTableKernel_deadbeef_TESLevCharacter[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_TESLevCharacter()
-{
-    return BSTScatterTableKernel_deadbeef_TESLevCharacter;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_TESLevCharacter
+template BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry* BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14014c1f0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_TESLevCharacter_TESForm_QValue
+template TESForm* const& BSTScatterTableDefaultKVStorage<TESLevCharacter*, TESForm*>::QValue() const;
 
 // @f4 0x14014c200  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_TESLevCharacter {
-struct UnkObject {
-    uint64_t Key;
-    void* Value;
-};
-
-void* BSTScatterTableEntry_QValue_TESLevCharacter(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_TESLevCharacter
+template TESForm* const& BSTScatterTableEntry<TESLevCharacter*, TESForm*, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14014c210  shared/formcomponents/TESActorBaseData.h:353
 struct TESActorBaseData {
@@ -4362,67 +3856,7 @@ unsigned int TESActorBaseData::QXPValueOffset() {
 }
 
 // @f4 0x14014c280  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter {
-// Element of the hashed array (0x18 bytes).
-struct BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr {
-    void* Key;
-    void* Value;
-    void* pNext;
-};
-
-// Stand-in (Q5 flagged until include/ has the class).
-class BSTScatterTableBase {
-public:
-    uint32_t unk00;         // +0x00
-    uint32_t uiSize;           // +0x04 count
-    uint32_t uiFree;           // +0x08
-    uint32_t uiLastFree;           // +0x0c
-    uint32_t unk10;         // +0x10
-    uint32_t unk14;         // +0x14
-    void* pThreadScrapHeap;              // +0x18 allocator context
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pTable;     // +0x20 data
-
-    void BSTScatterTableBase_Rehash_TESLevCharacter();
-};
-
-extern void* ScrapHeap_Allocate(void*, uint64_t, int);
-extern void BSCRC32_GenerateCRC_uint64(int*, void*, int);
-extern void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(BSTScatterTableBase*, BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*, int, BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*);
-extern void ScrapHeap_Deallocate(void*, void*);
-
-void BSTScatterTableBase::BSTScatterTableBase_Rehash_TESLevCharacter()
-{
-    uint32_t count = uiSize;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* poldTable = pTable;
-    uint32_t uinewsize = count ? count * 2 : 8;
-    BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* data = (BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr*)ScrapHeap_Allocate(pThreadScrapHeap, (uint64_t)uinewsize * sizeof(BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr), 16);
-    uiSize = uinewsize;
-    uiFree = uinewsize;
-    pTable = data;
-    uiLastFree = uinewsize;
-    if (data) {
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* q = data;
-        for (uint32_t i = uinewsize; i != 0; --i) {
-            q->pNext = 0;
-            ++q;
-        }
-    }
-    if (poldTable) {
-        BSTScatterTableEntry_TESLevCharacter_ptr_TESForm_ptr* pentry = poldTable;
-        uint32_t uioldsize = count;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext) {
-                int h;
-                BSCRC32_GenerateCRC_uint64(&h, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(this, pTable, h, pentry);
-            }
-            ++pentry;
-        }
-        ScrapHeap_Deallocate(pThreadScrapHeap, poldTable);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_TESLevCharacter
+template void BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::Rehash();
 
 // @f4 0x14014c350  gamebryo/corelibs/nimain/nitmapbase.inl:130
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_RemoveAll {
@@ -4484,42 +3918,7 @@ void EraseInlineRangeByMovingTailOfItemSize8(uint8_t* fields, uint32_t first, ui
 template bool BSTArray<FACTION_RANK, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x14014c4f0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_TESLevCharacter(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_TESLevCharacter(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableKernel::SetAt(BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*, unsigned int, BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableEntry*);
 
 // @f4 0x14014c640  gamebryo/corelibs/nimain/nitmapbase.inl:53
 namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt {
@@ -4530,21 +3929,7 @@ void NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_ptr_bool::NiTMapBase_DFALL
 }   // namespace ns_NiTMapBase_DFALL_NiTMapItem_TESForm_bool_TESForm_bool_SetAt
 
 // @f4 0x14014c710  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2 {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_TESLevCharacter(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_TESLevCharacter(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_TESLevCharacter_TESForm_TESActorBaseData_2
+template bool BSTDefaultScrapScatterTable<TESLevCharacter*, TESForm*>::TableBase::SetAtImpl(TESLevCharacter* const&, TESForm* const&);
 
 // @f4 0x14014c800  gamebryo/corelibs/nimain/nitmapbase.inl:189
 // src: RTTI vtable NiTMapBase_VDFALL_VNiTMapItem_PEAVTESForm slot 3

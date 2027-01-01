@@ -9,8 +9,6 @@
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
 #include "BSTArray.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DispatchSink.h"
 #include "shared/Dispatcher.h"
 #include "shared/HashEntry.h"
@@ -33,6 +31,9 @@
 #include "types/BGSNumericIDIndex.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "types/SCENE_QUESTSTAGEDATA.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x14059ec90  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSScenePhase_lambda_3917b636_operator_call {
@@ -463,6 +464,8 @@ int BGSScenePhase_GetQuestStages(__int64 form, unsigned short* outLow, unsigned 
 
 // @f4 0x14059f280  shared/tesforms/character/BGSScenePhase.cpp:248
 namespace ns_BGSScenePhase_SetQuestStages {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace BSCRC32
 {
     void GenerateCRC(uint32_t& arCRC, uint64_t auiKey, uint32_t auiSeed);
@@ -1018,230 +1021,19 @@ uint32_t BSCRC32_CRC_BGSScenePhase_BSIntToType(Key** aData, int aInitialValue, C
 }   // namespace ns_BSCRC32_CRC_BGSScenePhase_BSIntToType
 
 // @f4 0x14059fba0  bscore/BSTScatterTable.h:606
-// Bucket of a scatter table keyed by an 8-byte value.
-struct ScatterTableEntry64 {
-    uint64_t key;
-    uint64_t value;
-    ScatterTableEntry64* next;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    ScatterTableEntry64* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t hash, const uint64_t* key)
-{
-    bool removed = false;
-    if (entries) {
-        ScatterTableEntry64* pentry = &entries[hash & (table->capacity - 1)];
-        if (pentry->next) {
-            ScatterTableEntry64* pprev = 0;
-            do {
-                if (pentry->key == *key) {
-                    ScatterTableEntry64* pfree = pentry->next;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->next = table->sentinel;
-                        }
-                        pentry->next = 0;
-                    } else {
-                        pentry->next = 0;
-                        memcpy_s(pentry, sizeof(ScatterTableEntry64), pfree, sizeof(ScatterTableEntry64));
-                        pfree->next = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->next;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, const BGSScenePhase* const&, BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x14059fc70  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSScenePhase {
-struct BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA {
-    uint64_t Key;
-    uint32_t Value;
-    uint32_t pad;
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pNext;
-};
-struct BSTScatterTableKernel {
-    uint32_t pad0;
-    uint32_t uiSize;
-    void* pad8;
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pTerminator;
-};
-bool BSTScatterTableKernel_GetAt_BGSScenePhase(BSTScatterTableKernel* t, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* apTable, uint32_t auiHashValue, uint64_t* aKey, uint32_t* aValue) {
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* e = &apTable[auiHashValue & (t->uiSize - 1)];
-        if (e && e->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (e->Key == k) {
-                    found = e;
-                    break;
-                }
-                e = e->pNext;
-            } while (e && e != t->pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Value;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSScenePhase
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, const BGSScenePhase* const&, SCENE_QUESTSTAGEDATA&) const;
 
 // @f4 0x14059fce0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSScenePhase {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_BGSScenePhase(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSScenePhase
+template void BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::KillTable(void (&)(const BGSScenePhase* const&, const SCENE_QUESTSTAGEDATA&), bool);
 
 // @f4 0x14059fda0  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA
-{
-    uint64_t Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pTerminator;
-};
-
-extern BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline void Construct(BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entry, const uint64_t* key, const uint32_t* value, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* next)
-{
-    entry->Key = *key;
-    entry->Value = *value;
-    entry->pNext = next;
-}
-
-inline BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* Find(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* start, const uint64_t* key)
-{
-    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entry = start;
-    do {
-        if (entry->Key == *key) {
-            return entry;
-        }
-        entry = entry->pNext;
-    } while (entry != table->pTerminator);
-    return 0;
-}
-
-// Inserts a key and value into a chained scatter table, or updates the value of an existing key.
-bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(BSTScatterTableKernel* table, BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* entries, uint32_t auiHashValue, const uint64_t* aKey, const uint32_t* aValue)
-{
-    bool inserted = false;
-    if (entries) {
-        BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->pNext) {
-            Construct(phead, aKey, aValue, table->pTerminator);
-            --table->uiFree;
-            inserted = true;
-        } else {
-            BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* found = Find(table, phead, aKey);
-            if (found) {
-                found->Value = *aValue;
-                inserted = true;
-            } else {
-                BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
-                if (pentry) {
-                    uint32_t residentHash;
-                    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Key, 0);
-                    BSTScatterTableEntry_BGSScenePhase_ptr_SCENE_QUESTSTAGEDATA* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-                    if (phead == pcoll) {
-                        Construct(pentry, aKey, aValue, phead->pNext);
-                        phead->pNext = pentry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                        pcoll->pNext = pentry;
-                        Construct(phead, aKey, aValue, table->pTerminator);
-                    }
-                    inserted = true;
-                }
-            }
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::SetAt(BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, const BGSScenePhase* const&, const SCENE_QUESTSTAGEDATA&, BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x14059ff10  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSScenePhase(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSScenePhase(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableKernel
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::SetAtImpl(const BGSScenePhase* const&, const SCENE_QUESTSTAGEDATA&, BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1405a00b0  shared/tesforms/world/TESObjectREFR_Events.h:92
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseResultsCallBack {
@@ -1265,56 +1057,7 @@ extern "C" Cls* REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseR
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_ctor_ScenePhaseResultsCallBack
 
 // @f4 0x1405a0180  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSScenePhase {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_BGSScenePhase(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_BGSScenePhase(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSScenePhase
+template BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1405a0280  shared/tesforms/world/TESObjectREFR_Events.h:96
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_dtor_ScenePhaseResultsCallBack {
@@ -1440,25 +1183,8 @@ void* ScenePhaseResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flag
 }   // namespace ns_ScenePhaseResultsCallBack_scalar_deleting_dtor
 
 // @f4 0x1405a0450  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScenePhase {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSScenePhase(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSScenePhase
+struct SCENE_QUESTSTAGEDATA;
+template BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1405a04c0  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_ScenePhaseResultsCallBack {
@@ -1566,96 +1292,13 @@ template class REFREventCallbacks::ConcreteEventCallbackFactory<ScenePhaseResult
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_ScenePhaseResultsCallBack
 
 // @f4 0x1405a0560  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSScenePhase
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x1405a05c0  bscore/BSTScatterTable.h:301
-// One slot of a scatter (open hash) table holding 16-byte key/value pairs; next is the chain link.
-struct ScatterEntry24 {
-    uint64_t Key;          // 00
-    uint64_t value;        // 08
-    ScatterEntry24* pNext;  // 10  NULL = free slot; the table's sentinel ends a chain
-};
-
-// Header of the table (only the members these functions touch).
-struct ScatterTable24 {
-    uint32_t pad00;            // 00
-    uint32_t uiSize;         // 04  power of two
-    uint32_t uiFree;        // 08
-    uint32_t uiLastFree;        // 0C  where the search for a free slot resumes
-    ScatterEntry24* pTerminator;  // 10  end-of-chain marker
-};
-
-// The slot a hash maps to.
-inline ScatterEntry24* SlotFor(const ScatterTable24* table, ScatterEntry24* entries, uint32_t hash)
-{
-    return &entries[hash & (table->uiSize - 1)];
-}
-
-// src: reasoned name. Looks up key in the chain for hash; returns its entry, or NULL.
-ScatterEntry24* BSTScatterTableKernel_GetAt_BGSScenePhase_2(ScatterTable24* table, ScatterEntry24* entries, uint32_t hash, const uint64_t* key)
-{
-    ScatterEntry24* presult = NULL;
-    if (entries) {
-        ScatterEntry24* pentry = SlotFor(table, entries, hash);
-        if (pentry && pentry->pNext) {
-            do {
-                if (pentry->Key == *key) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
+template const BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry* BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, const BGSScenePhase* const&) const;
 
 // @f4 0x1405a0620  bscore/BSTScatterTable.h:1133
-extern "C" {
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTableBase_GetAtImpl_BGSScenePhase(uint8_t* self, const uint64_t* keyPtr, uint32_t* outVal) {
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *keyPtr, 0);
-    uint8_t* table = *reinterpret_cast<uint8_t**>(self + 0x20);
-    uint8_t* found = nullptr;
-    if (table != nullptr) {
-        uint32_t cap = *reinterpret_cast<const uint32_t*>(self + 4);
-        uint8_t* cur = table + static_cast<uint64_t>(hash & (cap - 1)) * 0x18;
-        if (cur != nullptr && *reinterpret_cast<void* const*>(cur + 0x10) != nullptr) {
-            uint64_t key = *keyPtr;
-            do {
-                if (*reinterpret_cast<const uint64_t*>(cur) == key) {
-                    found = cur;
-                    break;
-                }
-                cur = *reinterpret_cast<uint8_t* const*>(cur + 0x10);
-            } while (cur != nullptr && cur != *reinterpret_cast<uint8_t* const*>(self + 0x10));
-        }
-    }
-    bool ok = (found != nullptr);
-    if (ok) {
-        *outVal = *reinterpret_cast<const uint32_t*>(found + 8);
-    }
-    return ok;
-}
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::GetAtImpl(const BGSScenePhase* const&, SCENE_QUESTSTAGEDATA&) const;
 
 // @f4 0x1405a06c0  shared/tesforms/world/TESObjectREFR_Events.h:104
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack {
@@ -1670,39 +1313,7 @@ void* REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhase
 }   // namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_GetCallbackType_ScenePhaseResultsCallBack
 
 // @f4 0x1405a06d0  bscore/BSTScatterTable.h:236
-struct ScatterSlot {
-    void* Key;
-    void* value;
-    void* pNext;
-};
-
-struct ScatterState {
-    uint32_t reserved;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-
-// src: reasoned name; masked probe of scatter-table slots beside BSTScatterTable::Grow at 0x1405a0900.
-ScatterSlot* FindFreeScatterSlot(ScatterState* state, ScatterSlot* apTable) {
-    ScatterSlot* result = nullptr;
-    if (state->uiFree == 0) {
-        return result;
-    }
-    uint32_t mask = state->uiSize - 1;
-    size_t hint = state->uiLastFree;
-    do {
-        uint32_t index = uint32_t(hint - 1) & mask;
-        hint = index;
-        ScatterSlot* pentry = &apTable[index];
-        state->uiLastFree = uint32_t(hint);
-        if (pentry->pNext == nullptr) {
-            result = pentry;
-        }
-    } while (result == nullptr);
-    --state->uiFree;
-    return result;
-}
+template BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry* BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*);
 
 // @f4 0x1405a0730  shared/tesforms/world/TESObjectREFR_Events.h:108
 struct ObjectWithPointer58 {
@@ -1734,16 +1345,7 @@ void* ScenePhaseResultsCallBack_GetType()
 }   // namespace ns_ScenePhaseResultsCallBack_GetType
 
 // @f4 0x1405a0750  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash {
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-uint32_t BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSScenePhase_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSScenePhase const*>::Hash(const BGSScenePhase* const&) const;
 
 // @f4 0x1405a07e0  shared/tesforms/character/BGSScenePhase.cpp:66
 namespace ns_ScenePhaseResultsCallBack_Load {
@@ -1785,12 +1387,7 @@ char ScenePhaseResultsCallBack::Load(BSStorage* akStorage)
 }   // namespace ns_ScenePhaseResultsCallBack_Load
 
 // @f4 0x1405a0880  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScenePhase {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BGSScenePhase()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BGSScenePhase
+template void BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::NoOpFunctor(const BGSScenePhase* const&, const SCENE_QUESTSTAGEDATA&);
 
 // @f4 0x1405a0890  shared/tesforms/character/BGSScenePhase.h:109
 namespace ns_BGSScenePhase_QCompletionConditions {
@@ -1806,210 +1403,35 @@ void* BGSScenePhase::QCompletionConditions() {
 }   // namespace ns_BGSScenePhase_QCompletionConditions
 
 // @f4 0x1405a08a0  bscore/BSTScatterTable.h:1615
-// Returns the object itself.
-void* BSTScatterTableDefaultKVStorage_BGSScenePhase_SCENE_QUESTSTAGEDATA_QKey(void* self) { return self; }
+template const BGSScenePhase* const& BSTScatterTableDefaultKVStorage<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::QKey() const;
 
 // @f4 0x1405a08b0  bscore/BSTScatterTable.h:77
-// Returns the object itself.
-void* BSTScatterTableEntry_QKey_BGSScenePhase(void* self) { return self; }
+template const BGSScenePhase* const& BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x1405a08c0  shared/tesforms/character/BGSScenePhase.h:108
 // Returns the object itself.
 void* BGSScenePhase_QStartConditions(void* self) { return self; }
 
 // @f4 0x1405a08d0  bscore/BSTScatterTable.h:163
-extern void* BSTScatterTableKernel_deadbeef_BGSScenePhase;
-
-// src: reasoned name (a global accessor; its real name is not known yet). Returns the address of global 0x143714c38.
-void* BSTScatterTableKernel_QTerminatorAddr_BGSScenePhase()
-{
-    return &BSTScatterTableKernel_deadbeef_BGSScenePhase;
-}
+template BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry* BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::QTerminatorAddr();
 
 // @f4 0x1405a08e0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x4];
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BGSScenePhase
+template const SCENE_QUESTSTAGEDATA& BSTScatterTableDefaultKVStorage<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::QValue() const;
 
 // @f4 0x1405a08f0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase {
-struct UnkObject {
-    uint64_t Key;
-    unsigned char Value[0x4];
-};
-
-void* BSTScatterTableEntry_QValue_BGSScenePhase(UnkObject* self) {
-    return self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BGSScenePhase
+template const SCENE_QUESTSTAGEDATA& BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x1405a0900  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSScenePhase {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: reasoned
-struct ActorCombatTargetMapTag;
-
-// BSTScatterTable  // src: modding community
-template <typename Key, typename Value, typename Tag>
-struct BSTScatterTable {
-    // src: reasoned
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const Entry* sentinel;
-    uint64_t allocatorTag;
-    Entry* entries;
-
-    // src: reasoned
-    void Grow();
-};
-
-// src: reasoned
-typedef BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag> ActorCombatTargetScatterTable;
-
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(
-    ActorCombatTargetScatterTable* table,
-    ActorCombatTargetScatterTable::Entry* entries,
-    uint32_t hash,
-    ActorCombatTargetScatterTable::Entry* sourceEntry);
-
-// BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag>::Grow  // src: reasoned
-template <>
-void BSTScatterTable<uint64_t, uint64_t, ActorCombatTargetMapTag>::Grow() {
-    uint32_t oldCapacity = capacity;
-    Entry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    Entry* newEntries = static_cast<Entry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(Entry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        Entry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->pNext = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        Entry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->pNext != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSScenePhase
+template void BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::Rehash();
 
 // @f4 0x1405a0a10  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSScenePhase {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSScenePhase(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSScenePhase
+template bool BSTHashMap<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::MapBase::Remove(const BGSScenePhase* const&);
 
 // @f4 0x1405a0a60  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase {
-uintptr_t BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(void* self, void* a, void* b, void* c, void* scratch);
-
-uintptr_t BSTScatterTableKernel_Remove_BGSScenePhase(void* self, void* apTable, void* auiHashValue, void* aKey)
-{
-    uintptr_t functor[1];
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(self, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSScenePhase
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::Remove(BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, const BGSScenePhase* const&);
 
 // @f4 0x1405a0a80  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_BGSScenePhase(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSScenePhase(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSScenePhase
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::RemoveImpl(const BGSScenePhase* const&);
 
 // @f4 0x1405a0ad0  shared/tesforms/character/BGSScenePhase.cpp:48
 namespace ns_ScenePhaseResultsCallBack_Save {
@@ -2095,59 +1517,10 @@ bool ScenePhaseResultsCallBack::ScenePhaseResultsCallBack_Save(BSStorage& arkSto
 }   // namespace ns_ScenePhaseResultsCallBack_Save
 
 // @f4 0x1405a0be0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_BGSScenePhase(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_BGSScenePhase(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableKernel::SetAt(BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableEntry*);
 
 // @f4 0x1405a0d30  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_BGSScenePhase(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSScenePhase_SCENE_QUESTSTAGEDATA_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_BGSScenePhase(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSScenePhase_SCENE_QUESTSTAGEDATA_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSScenePhase const*, SCENE_QUESTSTAGEDATA>::TableBase::SetAtImpl(const BGSScenePhase* const&, const SCENE_QUESTSTAGEDATA&);
 
 // @f4 0x1405a0de0  shared/tesforms/world/TESObjectREFR_Events.h:115
 // Replaces the handler stored at +0x58, handing the previous one to the new handler first.

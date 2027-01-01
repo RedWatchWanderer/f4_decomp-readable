@@ -1,4 +1,6 @@
 // Functions of game/savegame/BGSSaveLoadGame in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <type_traits>
@@ -38,7 +40,6 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/CombatTarget.h"
 #include "BSTArray_inst.h"
 #include "fields/BGSSaveLoadGame.h"
@@ -63,6 +64,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140cdb8f0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSaveLoadGame_lambda_3917b636_operator_call {
@@ -2727,105 +2730,10 @@ void Tree::BSTBTreePolicy_ClearNode_int64(Node*& appNode, void* arFunctor, bool 
 }   // namespace ns_BSTBTreePolicy_ClearNode_int64
 
 // @f4 0x140ce0ba0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor {
-struct BSTScatterTableEntry
-{
-    uint32_t Key;
-    BSTScatterTableEntry* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140ce0c60  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor {
-struct BSTScatterTableEntry_unsigned_int_BGSFormChanges
-{
-    uint32_t Key;
-    uint64_t Value[2];
-    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry_unsigned_int_BGSFormChanges* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain, unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_unsigned_int_BGSFormChanges* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_unsigned_int_BGSFormChanges* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_unsigned_int_BGSFormChanges* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry_unsigned_int_BGSFormChanges* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor
+template bool BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableEntry*, unsigned int, const unsigned int&, BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140ce0d20  bscore/bsthashmap.h:244
 namespace ns_BSTHashMapBase_ConditionalRemoveAt_uint {
@@ -2863,6 +2771,7 @@ void Owner::BSTHashMapBase_ConditionalRemoveAt_uint(const uint32_t& arKey, void*
 
 // @f4 0x140ce0d80  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ShouldRemoveFormFunctor {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // The change record of one form in a save game.
 class BGSFormChanges {
 public:
@@ -3524,65 +3433,7 @@ void AcquireSlotAndDispatch(SlotPool *pool, unsigned long long arKey,
 }   // namespace ns_BSTBTreePolicy_InsertEntryAtRoot_int64
 
 // @f4 0x140ce1770  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_Actor {
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *block, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
-
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int field4;
-    void *pNext;
-};
-
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    void *pTerminator;
-    void *unk18;
-    BSTScatterTableEntry *pTable;
-
-    void BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*callback)(BSTScatterTableEntry *, unsigned int *), unsigned char freeFlag);
-};
-
-// src: reasoned name - runs a callback over each list node, optionally frees the block, and resets the counts.
-void BSTScatterTableBase::BSTScatterTableBase_KillTable_BSPointerHandle_Actor(void (*aFunctor)(BSTScatterTableEntry *, unsigned int *), unsigned char abFreeMemory)
-{
-    BSTScatterTableEntry *pentry = this->pTable;
-
-    if (pentry != 0) {
-        unsigned int uisize = this->uiSize;
-        while (uisize != 0) {
-            --uisize;
-            if (pentry->pNext != 0) {
-                aFunctor(pentry, &pentry->field4);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-
-        if (abFreeMemory) {
-            void *block = this->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            this->uiSize = 0;
-            this->pTable = 0;
-        }
-    } else {
-        this->uiSize = 0;
-    }
-
-    unsigned int c = this->uiSize;
-    this->uiFree = c;
-    this->uiLastFree = c;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BSPointerHandle_Actor
+template void BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::KillTable(void (&)(const unsigned int&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&), bool);
 
 // @f4 0x140ce1830  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSSaveLoadGameUtil {
@@ -3749,30 +3600,7 @@ void BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_NoOpFunctor(Arg* a, 
 }
 
 // @f4 0x140ce1c30  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame {
-struct Key {
-    uint32_t value;
-};
-
-struct BSTScatterTableBase {
-    char field_00[0x20];
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(Key* key, uint32_t id, uint32_t flag);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(BSTScatterTableBase* object, void* first, uint32_t key, uint32_t* id, void* arg, void* extra);
-void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(BSTScatterTableBase* object);
-
-// Retries an operation until it succeeds.
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame(BSTScatterTableBase* object, uint32_t* aKey, void* aValue, void* arPreviousValue)
-{
-    Key key;
-    BSCRC32_GenerateCRC_2(&key, *aKey, 0);
-    uint32_t value = key.value;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(object, object->pTable, value, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(object);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::SetAtImpl(const unsigned int&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140ce1cd0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSTTuple_unsigned_int_unsigned_int_ctor_BGSSaveLoadGame {
@@ -4366,57 +4194,7 @@ void Tree::BSTBTreePolicy_dtor_int64() {
 }   // namespace ns_BSTBTreePolicy_dtor_int64
 
 // @f4 0x140ce25a0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
-struct BSTScatterTableEntry_unsigned_int;
-struct BSTScatterTableBase   // the members used here
-{
-    char pad00[0x4];
-    unsigned int uiSize;   // 0x04
-    unsigned int uiFree;   // 0x08
-    unsigned int uiLastFree;   // 0x0c
-    char pad10[0x10];
-    BSTScatterTableEntry_unsigned_int* pTable;   // 0x20
-};
-
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(void* key, void* val);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
-static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
-}
-
-void BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(BSTScatterTableBase* self) {
-    uint8_t* table = reinterpret_cast<uint8_t*>(self->pTable);
-    if (table != nullptr) {
-        uint32_t i = self->uiSize;
-        while (i != 0) {
-            --i;
-            if (*reinterpret_cast<void* const*>(table + 8) != nullptr) {
-                BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor(table, table + 4);
-                *reinterpret_cast<void**>(table + 8) = nullptr;
-            }
-            table += 0x10;
-        }
-        HeapFree(self->pTable);
-        self->uiSize = 0;
-        self->uiFree = 0;
-        self->pTable = nullptr;
-        self->uiLastFree = 0;
-        return;
-    }
-    self->uiSize = 0;
-    self->uiFree = 0;
-    self->uiLastFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BSTScatterTableTraits_uint_BSPointerHandle_Actor
+template BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140ce2690  game/savegame/BGSSaveLoadStructs.h:149
 namespace ns_BGSSaveLoadUtilities_ScrapBuffer_4096_dtor {
@@ -4804,22 +4582,11 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_int64(Output* output, SourceTable*
 
 // @f4 0x140ce2eb0  bscore/BSTScatterTable.h:1665
 class MemoryManager;
-class ArrayAllocator;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_BSTScatterTableDefaultKVStorage(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
+template BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140ce2fd0  bscore/BSTArray.inl:1188
 template void BSTArray<BGSLoadFormData*, BSTArrayHeapAllocator>::Clear(bool);
@@ -4928,23 +4695,7 @@ Object* BGSLoadFormData::CreateDataCopy()
 }   // namespace ns_BGSLoadFormData_CreateDataCopy
 
 // @f4 0x140ce3160  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_uint_BSPointerHandle_Actor
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140ce31a0  bscore/bstbtree.h:1122
 namespace ns_BSTBTreePolicy_DeleteNode_int64 {
@@ -5053,57 +4804,10 @@ bool ExpiredCellTree::BSTBTreePolicy_GetAtImpl_int64(const __int64& arKey, int& 
 }   // namespace ns_BSTBTreePolicy_GetAtImpl_int64
 
 // @f4 0x140ce35d0  bscore/BSTScatterTable.h:236
-struct HashEntry
-{
-    uint64_t value;     // 00
-    HashEntry* pNext;    // 08
-};
-
-struct HashTable
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-HashEntry* BSTScatterTableKernel_GetNewEntry_BSTScatterTableTraits_uint_BSPointerHandle_Actor(HashTable* table, HashEntry* apTable)
-{
-    HashEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            HashEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
+template BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*);
 
 // @f4 0x140ce3620  bscore/BSTScatterTable.h:171
-// A 32-byte element; +0x18 is an optional pointer.  src: reasoned name
-struct Element {
-    uint8_t m_pad00[0x18];
-    void* pNext;  // +0x18
-};
-
-// Returns the first element in [begin, end) whose +0x18 pointer is null, or
-// end when none is.  src: reasoned name
-Element* FindEmptyElement(Element* apStart, Element* apEnd)
-{
-    for (;;) {
-        bool stop = apStart >= apEnd || apStart->pNext != NULL;
-        if (stop)
-            break;
-        ++apStart;
-    }
-    return apStart;
-}
+template BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableEntry* BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableKernel::GetOccupied(BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableEntry*, const BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableEntry*);
 
 // @f4 0x140ce3640  game/savegame/BGSSaveLoadFile.h:48
 // Identity accessor: hands the object pointer back unchanged.
@@ -5203,23 +4907,10 @@ unsigned char DataEntry::BGSUnloadedFormBuffer_GetVersion() const
 }
 
 // @f4 0x140ce3690  bscore/BSTScatterTable.h:217
-extern "C" uint64_t BSTScatterTableKernel_HashToEntry_BSPointerHandle_Actor(void* rcx, uint64_t apTable, uint32_t auiHashValue)
-{
-    uint32_t val = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rcx) + 4);
-    uint64_t result = static_cast<uint64_t>(val - 1);
-    result &= auiHashValue;
-    result <<= 4;
-    result += apTable;
-
-    return result;
-}
+template BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*, unsigned int);
 
 // @f4 0x140ce36b0  bscore/BSTScatterTable.h:213
-// Maps an index onto this ring's live slot range (wrap size stored at +0x04).
-unsigned int BSTScatterTableKernel_HashToIndex_BGSSaveLoadGame(unsigned int* ring, unsigned int auiHashValue)
-{
-    return (ring[1] - 1) & auiHashValue;
-}
+template unsigned int BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::HashToIndex(unsigned int) const;
 
 // @f4 0x140ce36c0  game/savegame/BGSSaveLoadGlobalData.h:97
 namespace ns_BGSSaveLoadGlobalData_InitInitialGlobalData {
@@ -5321,30 +5012,13 @@ void* BSTBTreePolicy_NewNode_int64(void* pool)
 }
 
 // @f4 0x140ce3870  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_BSTScatterTableTraits_uint_BSPointerHandle_Actor
+template void BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::NoOpFunctor(const unsigned int&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x140ce3880  bscore/BSTScatterTable.h:1615
-// Identity accessor: hands the object pointer back unchanged.
-void* BSTScatterTableDefaultKVStorage_QKey_Actor(void* object)
-{
-    return object;
-}
+template const unsigned int& BSTScatterTableDefaultKVStorage<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::QKey() const;
 
 // @f4 0x140ce3890  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_BSPointerHandle_Actor {
-struct UnkObject;
-
-// Returns the object it was given (identity accessor).
-UnkObject* BSTScatterTableEntry_QKey_BSPointerHandle_Actor(UnkObject* self)
-{
-    return self;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_BSPointerHandle_Actor
+template const unsigned int& BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x140ce38a0  game/savegame/BGSSaveLoadGame.cpp:1916
 namespace ns_ExpiredCellMapEntry_QKey {
@@ -5396,64 +5070,19 @@ void* Object::BSTBTreePolicy_Node_QRightEntryNode_int64(uint32_t auiIndex) const
 }   // namespace ns_BSTBTreePolicy_Node_QRightEntryNode_int64
 
 // @f4 0x140ce38d0  bscore/bsthashmap.h:309
-namespace ns_BSTHashMapBase_QSize_BGSFormChanges {
-struct BSTHashMapBase {
-    char m_pad_0x0[0xc];
-    int uiSize;
-    int uiFree;
-};
-int BSTHashMapBase_QSize_BGSFormChanges(BSTHashMapBase* self) { return self->uiSize - self->uiFree; }
-}   // namespace ns_BSTHashMapBase_QSize_BGSFormChanges
+template unsigned int BSTHashMap<unsigned int, BGSFormChanges>::MapBase::QSize() const;
 
 // @f4 0x140ce38e0  bscore/BSTScatterTable.h:1243
-struct Record
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-};
-unsigned int BSTScatterTableBase_QSizeImpl_BGSFormChanges(const Record* record)
-{
-    return record->uiSize - record->uiFree;
-}
+template unsigned int BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableBase::QSizeImpl() const;
 
 // @f4 0x140ce38f0  bscore/BSTScatterTable.h:163
-extern char BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_Actor() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_BSPointerHandle_Actor() const
-{
-    return &BSTScatterTableKernel_deadbeef_BSTScatterTableTraits_uint_BSPointerHandle_Actor;
-}
+template BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry* BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140ce3900  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSPointerHandle_Actor {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-};
-
-void* BSTScatterTableDefaultKVStorage_QValue_BSPointerHandle_Actor(UnkObject* self) {
-    return &self->unk04;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_BSPointerHandle_Actor
+template const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>& BSTScatterTableDefaultKVStorage<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::QValue() const;
 
 // @f4 0x140ce3910  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSPointerHandle_Actor {
-struct UnkObject {
-    uint32_t unk00;
-    uint8_t unk04;
-};
-
-void* BSTScatterTableEntry_QValue_BSPointerHandle_Actor(UnkObject* self) {
-    return &self->unk04;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSPointerHandle_Actor
+template const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>& BSTScatterTableEntry<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x140ce3920  game/savegame/BGSSaveLoadGame.cpp:1917
 namespace ns_ExpiredCellMapEntry_QValue {
@@ -5472,219 +5101,25 @@ int ExpiredCellMapEntry::QValue()
 }   // namespace ns_ExpiredCellMapEntry_QValue
 
 // @f4 0x140ce3930  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned int Key;
-    unsigned int pad04;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(Table_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(Table_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor
+template void BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::Rehash();
 
 // @f4 0x140ce3a40  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BSPointerHandle_Actor {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove_BSPointerHandle_Actor(UnkOwner* a_this, const uint32_t* aKey)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BSPointerHandle_Actor
+template bool BSTHashMap<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x140ce3a90  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_uint_BGSFormChanges {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove_uint_BGSFormChanges(UnkOwner* a_this, const uint32_t* aKey)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_uint_BGSFormChanges
+template bool BSTHashMap<unsigned int, BGSFormChanges>::MapBase::Remove(const unsigned int&);
 
 // @f4 0x140ce3ae0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BSPointerHandle_Actor {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BSPointerHandle_Actor(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BSPointerHandle_Actor
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x140ce3b00  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage {
-// src: PDB 1.10.155 - BSTScatterTableKernel<...>::ConditionalRemoveAt, invoked with the
-// always-matching predicate.
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(void *apThis, void *apTable, unsigned int auiHashValue,
-    const unsigned int *aKey, const AlwaysMatchFunctor *apFunctor);
-
-// src: PDB 1.10.155 - BSTScatterTableKernel<...>::Remove: erases the entry for aKey.
-bool BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage(void *apThis, void *apTable, unsigned int auiHashValue,
-    const unsigned int *aKey)
-{
-    AlwaysMatchFunctor functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(apThis, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSFormChanges_BSTScatterTableDefaultKVStorage
+template bool BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableKernel::Remove(BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableEntry*, unsigned int, const unsigned int&);
 
 // @f4 0x140ce3b20  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BSPointerHandle_Actor(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BSPointerHandle_Actor
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140ce3b70  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSFormChanges_AlwaysMatchFunctor(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_uint_BGSFormChanges
+template bool BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140ce3cb0  game/savegame/BGSSaveLoadReferencesMap.h:56
 namespace ns_BGSSaveLoadReferencesMap_RemoveReference_BGSSaveLoadGame {
@@ -5719,58 +5154,7 @@ void BGSSaveLoadReferencesMap::RemoveReference(uint32_t aiCellID, uint32_t aiRef
 template bool BSTArray<BGSLoadFormData*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x140ce3dd0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2 {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame_2
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableEntry*);
 
 // @f4 0x140ce3f60  bscore/bstbtree.h:259
 namespace ns_BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc {
@@ -5880,28 +5264,7 @@ bool BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapA
 }   // namespace ns_BSTBTreePolicy_SetAtImpl_int64_int_ExpiredCellMapEntry_BSTObjectArenaScrapAlloc
 
 // @f4 0x140ce4090  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2 {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSPointerHandle_Actor_BGSSaveLoadGame(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_BSTScatterTableTraits_uint_BSPointerHandle_Actor(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_uint_BSPointerHandle_BGSSaveLoadGame_2
+template bool BSTDefaultScatterTable<unsigned int, BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>>::TableBase::SetAtImpl(const unsigned int&, const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&);
 
 // @f4 0x140ce4310  bscore/bstbtree.h:883
 extern "C" __declspec(dllimport) int __cdecl memmove_s(void* dest, size_t destSize, const void* src, size_t count);

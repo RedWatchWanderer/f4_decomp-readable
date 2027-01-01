@@ -59,6 +59,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSTSmartPointer_VatsEffectTarget.h"
 #include "layout/NiPointer_NiNode.h"
+#include "BSTSet.h"
 
 // @f4 0x140d57f00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TaskQueueInterface_lambda_3917b636_operator_call {
@@ -7811,33 +7812,7 @@ void BSTSetBase_dtor_NiPointer(Object* apArg1)
 }   // namespace ns_BSTSetBase_dtor_NiPointer
 
 // @f4 0x140d64f70  bscore/bstset.h:31
-namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor {
-// Reference-counted engine object (NiRefObject layout): slot 1 deletes the object.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    volatile long m_uiRefCount;  // 0x08
-};
-
-// Counted pointer (NiPointer).
-struct BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode
-{
-    NiRefObject* Item;
-
-    void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor();
-};
-
-// Destructor: drops the reference, deleting the object on the last release.
-void BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode::BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor()
-{
-    NiRefObject* held = Item;
-    if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
-        held->DeleteThis();
-}
-}   // namespace ns_BSTSetKeyValuePolicy_NiPointer_NiNode_NiPointer_NiNode_dtor
+template BSTSetKeyValuePolicy<NiPointer<NiNode>, NiPointer<NiNode>>::~BSTSetKeyValuePolicy();
 
 // @f4 0x140d64f90  bscore/BSTScatterTable.h:807
 // Does nothing (an empty override or callback).
@@ -8001,44 +7976,10 @@ void* TaskQueueInterface_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 }   // namespace ns_TaskQueueInterface_scalar_deleting_dtor
 
 // @f4 0x140d651e0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140d652d0  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiPointer_NiNode_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<NiPointer<NiNode>, NiPointer<NiNode>, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140d653d0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_NiNodeSetHashPolicy {

@@ -1,4 +1,6 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
+#define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
@@ -65,6 +67,8 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "shared/BSTTuple.h"
+#include "BSPointerHandle.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140d4aed0  bscore/BSTArray.inl:731
 namespace MainStatus { struct StageEvent; }
@@ -7001,20 +7005,10 @@ namespace MainStatus { struct StageEvent; }
 template void BSTArray<BSTEventSink<MainStatus::StageEvent>*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140d50920  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeFollowerInfo
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeFollowerInfo*>::TableKernel::NoOpFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeFollowerInfo* const&);
 
 // @f4 0x140d50930  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_RangeLeaderInfo
+template void BSTDefaultScatterTable<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>, RangeLeaderInfo*>::TableKernel::NoOpFunctor(const BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>>&, RangeLeaderInfo* const&);
 
 // @f4 0x140d50940  bscore/bstevent.h:207
 namespace ns_BSTEventSource_DoBeforeNewOrLoadCompletedEvent_Notify {

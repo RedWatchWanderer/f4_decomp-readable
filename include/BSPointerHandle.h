@@ -12,4 +12,10 @@ template<class T0, class T1> class BSPointerHandle;
 template<class T0, class T1> class BSPointerHandle : public T1
 {
 public:
+#if defined(BSPOINTERHANDLE_SPECIAL_MEMBERS)
+    // opt-in: the copying members that the original type records name. With them the type is no aggregate any more.
+    BSPointerHandle() {}
+    BSPointerHandle(const BSPointerHandle& arOther) : T1(arOther) {}
+    const BSPointerHandle& operator=(const BSPointerHandle& arOther) { T1::operator=(arOther); return *this; }
+#endif
 };

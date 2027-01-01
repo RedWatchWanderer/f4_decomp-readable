@@ -1,4 +1,5 @@
 // Functions of shared/formcomponents/BGSDestructibleObjectForm in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -43,6 +44,8 @@
 #include "layout/BSPointerHandle_TESObjectREFR.h"
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140139240  shared/formcomponents/BGSDestructibleObjectForm.cpp:161
 namespace ns_DestructibleObjectStage_dtor {
@@ -2206,33 +2209,8 @@ void BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3(const ApplyDamageResistan
 }   // namespace ns_BGSTypedFormValuePair_ForEachPair_lambda_e2f88da3
 
 // @f4 0x14013def0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm {
-bool BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm(HashMapCtl* map, BucketNode** apTable, unsigned int auiHashValue,
-                   const unsigned long long* aKey, unsigned long long* aValue)
-{
-    BucketNode* hit = NULL;
-    if (apTable != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & auiHashValue);
-        BucketNode* nd = (BucketNode*)((unsigned char*)apTable + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *aKey;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *aValue = hit->value;
-    }
-    return found;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm
+class NiControllerSequence;
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, unsigned int, const BSFixedString&, NiControllerSequence*&) const;
 
 // @f4 0x14013df60  bsmain/bsnodevisitation.h:241
 namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f9d1a160 {
@@ -2860,105 +2838,16 @@ void NiTMap_DeleteItem_uint(AllocationOwner*, NiTMapItem* pkItem)
 template NiNode* const& BSTArray<NiNode*, BSTArrayHeapAllocator>::GetAt(unsigned int) const;
 
 // @f4 0x14013e970  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence {
-struct Object;
-
-struct Object
-{
-    uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
-};
-
-void BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(void*);
-
-void BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence(Object* apArg1)
-{
-    BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(&apArg1->m8);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_BSFixedString_NiControllerSequence
+class NiControllerSequence;
+template bool BSTHashMap<BSFixedString, NiControllerSequence*>::MapBase::GetAt(const BSFixedString&, NiControllerSequence*&) const;
 
 // @f4 0x14013e980  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSDestructibleObjectForm_2
+class NiControllerSequence;
+template const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry* BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x14013e9e0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence(BSTScatterTableBase *table, const BSFixedString* aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *found = 0;
-    BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSFixedString_NiControllerSequence_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_NiControllerSequence
+class NiControllerSequence;
+template bool BSTDefaultScatterTable<BSFixedString, NiControllerSequence*>::TableBase::GetAtImpl(const BSFixedString&, NiControllerSequence*&) const;
 
 // @f4 0x14013eb60  gamebryo/corelibs/nimain/nitmapbase.inl:214
 namespace ns_NiTMapBase_GetNext_TESObjectREFR {

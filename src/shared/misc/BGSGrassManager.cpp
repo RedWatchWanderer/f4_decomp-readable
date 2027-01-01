@@ -58,6 +58,8 @@
 #include "types/BSSafeSleep.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x14018f7d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSGrassManager_lambda_3917b636_operator_call {
@@ -1264,253 +1266,26 @@ extern "C" void AllocateSufficient_CellGrassData_BSTArrayHeapAllocator(BSTArray_
 }   // namespace ns_AllocateSufficient_CellGrassData_BSTArrayHeapAllocator
 
 // @f4 0x140193ef0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_GrassType {
-struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr
-{
-    const void* Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pNext;
-};
-
-struct PointerMap
-{
-    uint32_t growthLimit;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeSearchIndex;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* chainEnd;
-};
-
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor
-{
-    void** pValueStore;
-
-    void Store(void* value) const { *pValueStore = value; }
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_GrassType(PointerMap* map, BSTScatterTableEntry_unsigned___int64_GrassType_ptr* apTable, uint32_t auiHashValue, const void* const& arKey, const BSTScatterTableKernel_AlwaysMatchExtractValueFunctor& arFunctor)
-{
-    bool removed = false;
-    if (apTable)
-    {
-        BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pentry = apTable + ((map->capacity - 1) & auiHashValue);
-        if (pentry->pNext)
-        {
-            BSTScatterTableEntry_unsigned___int64_GrassType_ptr* previous = 0;
-            do
-            {
-                if (pentry->Key == arKey)
-                {
-                    removed = true;
-                    arFunctor.Store(pentry->Value);
-                    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pfree = pentry->pNext;
-                    if (pfree == map->chainEnd)
-                    {
-                        if (previous)
-                        {
-                            previous->pNext = map->chainEnd;
-                        }
-                        pentry->pNext = 0;
-                    }
-                    else
-                    {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pfree));
-                        pfree->pNext = 0;
-                    }
-                    ++map->freeCount;
-                }
-                else
-                {
-                    previous = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != map->chainEnd);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_GrassType
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, const unsigned __int64&, BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::AlwaysMatchExtractValueFunctor&);
 
 // @f4 0x140194040  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, const unsigned __int64&, GrassType*&) const;
 
 // @f4 0x1401940b0  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_BGSGrassManager(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+template void BSTScatterTable<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::KillTable(void (&)(NiObject* const&, NiObject* const&), bool);
 
 // @f4 0x140194170  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager_2 {
-// BSTScatterTableBase_KillTable_BGSGrassManager_2: clears a hash map. Every occupied entry is passed to a_visitor and unlinked.
-// When a_release is set the entry block goes back to the pool. The free and good counts are
-// reset to the remaining capacity.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-struct NameKey
-{
-    void* data;
-};
-
-struct BSTScatterTableEntry_NiObject_ptr_bool
-{
-    void* Key;
-    NameKey key;
-    BSTScatterTableEntry_NiObject_ptr_bool* pNext;
-};
-
-typedef void (*EntryVisitor)(BSTScatterTableEntry_NiObject_ptr_bool* a_entry, NameKey* a_key);
-
-struct BSTScatterTableBase
-{
-    unsigned int unk00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int uiLastFree;
-    void* pTerminator;
-    void* unk18;
-    BSTScatterTableEntry_NiObject_ptr_bool* pTable;
-};
-
-void BSTScatterTableBase_KillTable_BGSGrassManager_2(BSTScatterTableBase* a_map, EntryVisitor aFunctor, bool abFreeMemory)
-{
-    BSTScatterTableEntry_NiObject_ptr_bool* pentry = a_map->pTable;
-    if (pentry) {
-        unsigned int uisize = a_map->uiSize;
-        while (uisize) {
-            --uisize;
-            if (pentry->pNext) {
-                aFunctor(pentry, &pentry->key);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            BSTScatterTableEntry_NiObject_ptr_bool* block = a_map->pTable;
-            if (MemoryManager_Instance_uiinitFence.state != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            a_map->uiSize = 0;
-            a_map->pTable = 0;
-        }
-    } else {
-        a_map->uiSize = 0;
-    }
-    a_map->uiFree = a_map->uiSize;
-    a_map->uiLastFree = a_map->uiSize;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSGrassManager_2
+template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::KillTable(void (&)(NiObject* const&, const bool&), bool);
 
 // @f4 0x140194230  bscore/BSTScatterTable.h:962
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-void BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator(unsigned char* table, void (*aFunctor)(void* key, void* value), bool abFreeMemory)
-{
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    unsigned char*& entries = *reinterpret_cast<unsigned char**>(table + 32);
-    if (entries) {
-        unsigned char* entry = entries;
-        for (uint32_t uisize = counts.capacity; uisize--; entry += 24) {
-            void*& next = *reinterpret_cast<void**>(entry + 16);
-            if (next) {
-                aFunctor(entry, entry + 8);
-                next = nullptr;
-            }
-        }
-        if (abFreeMemory) {
-            unsigned char* storage = entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, storage, false);
-            counts.capacity = 0;
-            entries = nullptr;
-        }
-    } else {
-        counts.capacity = 0;
-    }
-    counts.freeCount = counts.capacity;
-    counts.freeOffset = counts.capacity;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSTScatterTableHeapAllocator
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+struct GrassType;
+template void BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::KillTable(void (&)(const unsigned __int64&, GrassType* const&), bool);
 
 // @f4 0x1401942f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer {
@@ -1580,130 +1355,25 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer
 
 // @f4 0x140194400  bscore/BSTScatterTable.h:438
-namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor {
-struct BSTScatterTable;
-
-extern "C" ScatterTableEntry* BSTScatterTableKernel_GetNewEntry_GrassType(BSTScatterTable* table, ScatterTableEntry* entries);
-extern "C" void               BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTable {
-    uint32_t           flagsOrReserved;
-    uint32_t           capacity;
-    uint32_t           freeCount;
-    uint32_t           lastFreeIndex;
-    ScatterTableEntry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertEntry instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(
-        ScatterTableEntry* entries,
-        uint32_t           hash,
-        const uint64_t*    key,
-        const uint64_t*    value);
-};
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(
-    ScatterTableEntry* entries,
-    uint32_t           auiHashValue,
-    const uint64_t*    aKey,
-    const uint64_t*    aValue) {
-    bool result = false;
-    if (entries) {
-        ScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            phead->Set(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = true;
-        } else {
-            ScatterTableEntry* cur = phead;
-            do {
-                if (cur->key == *aKey) {
-                    cur->value = *aValue;
-                    result     = true;
-                    break;
-                }
-                cur = cur->next;
-            } while (cur != sentinel);
-
-            if (!result) {
-                ScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_GrassType(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-                    ScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        freeEntry->Set(*aKey, *aValue, phead->next);
-                        phead->next = freeEntry;
-                    } else {
-                        while (pcoll->next != phead) {
-                            pcoll = pcoll->next;
-                        }
-                        memcpy_s(
-                            freeEntry,
-                            sizeof(ScatterTableEntry),
-                            phead,
-                            sizeof(ScatterTableEntry));
-                        pcoll->next = freeEntry;
-                        phead->Set(*aKey, *aValue, sentinel);
-                    }
-                    result = true;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, const unsigned __int64&, GrassType* const&, BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140194570  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_GrassType(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_GrassType(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableKernel
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::SetAtImpl(const unsigned __int64&, GrassType* const&, BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x1401946c0  bscore/BSTScatterTable.h:1679
-namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor {
-void BSTScatterTableBase_ctor_GrassType(void* apThis);
-
-void* BSTDefaultScatterTable_unsigned_int64_GrassType_ctor(void* apThis)
-{
-	BSTScatterTableBase_ctor_GrassType(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTDefaultScatterTable_unsigned_int64_GrassType_ctor
+struct GrassType;
+template BSTDefaultScatterTable<unsigned __int64, GrassType*>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x140194720  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor {
-void BSTScatterTableBase_ctor_GrassType(void*);
-
-void* BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_GrassType(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_unsigned_int64_GrassType_BSTDefaultScatterTable_ctor
+struct GrassType;
+template BSTHashMap<unsigned __int64, GrassType*>::BSTHashMap(unsigned int);
 
 // @f4 0x140194780  bscore/bsthashmap.h:153
 void BSTScatterTableBase_ctor_GrassType(void*);
-
-void* BSTHashMapBase_ctor_GrassType(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_GrassType(ptr);
-    return apArg1;
-}
+struct GrassType;
+template BSTHashMapBase<BSTHashMapTraits<unsigned __int64, GrassType*, BSTDefaultScatterTable<unsigned __int64, GrassType*>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x1401947a0  bscore/BSTObjectArena.h:145
 namespace ns_BSTObjectArena_ctor_NiNode {
@@ -1737,82 +1407,12 @@ void* BSTObjectArena_ctor_NiNode(void* apArg1)
 }   // namespace ns_BSTObjectArena_ctor_NiNode
 
 // @f4 0x140194820  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_GrassType {
-void BSTScatterTableBase_ctor_GrassType(void* apThis);
-
-void* BSTScatterTable_ctor_GrassType(void* apThis)
-{
-	BSTScatterTableBase_ctor_GrassType(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_GrassType
+struct GrassType;
+template BSTScatterTable<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x140194880  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_GrassType {
-extern char BSTScatterTableKernel_deadbeef_GrassType;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pTable;
-};
-
-// Constructs a table with a power-of-two capacity and an entry array.
-BSTScatterTableBase* BSTScatterTableBase_ctor_GrassType(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        uint32_t steps = 31;
-        while (capacity < auiSize) {
-            if (steps-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = &BSTScatterTableKernel_deadbeef_GrassType;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry_unsigned___int64_GrassType_ptr*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry_unsigned___int64_GrassType_ptr), 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            BSTScatterTableEntry_unsigned___int64_GrassType_ptr* entry = entries;
-            do {
-                entry->pNext = 0;
-                --remaining;
-                ++entry;
-            } while (remaining != 0);
-        }
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_GrassType
+struct GrassType;
+template BSTScatterTableBase<BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x140194ab0  bsresource/bsresourceentry.h:140
 namespace ns_BSResource_Entry_ctor_NiPointer_NiNode_BSModelDB {
@@ -2265,160 +1865,14 @@ void BSTObjectArena_dtor_NiNode(BSTObjectArena* arena)
 }   // namespace ns_BSTObjectArena_dtor_NiNode
 
 // @f4 0x140195230  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256 {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiObject_BSTScatterTableHeapAllocator_256
+template BSTScatterTable<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1401952f0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_NiObject_bool_256 {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_NiObject_bool_256(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_NiObject_bool_256
+template BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1401953b0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_GrassType {
-struct Entry {
-    void* value;
-    void* owner;
-    void* data;
-};
-
-struct Collection {
-    uint32_t type;
-    uint32_t size;
-    uint32_t capacity;
-    uint32_t flags;
-    void* first;
-    void* second;
-    Entry* entries;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_GrassType(Entry* entry, void** owner);
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, uint32_t* flags);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
-
-// Releases every entry that still holds data, frees the entry storage and resets the collection.
-void BSTScatterTableBase_dtor_GrassType(Collection* object)
-{
-    Entry* entry = object->entries;
-    if (entry) {
-        for (uint32_t count = object->size; count-- != 0;) {
-            if (entry->data) {
-                BSTScatterTableKernel_NoOpFunctor_GrassType(entry, &entry->owner);
-                entry->data = 0;
-            }
-            ++entry;
-        }
-        Entry* memory = object->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-        object->size = 0;
-        object->capacity = 0;
-        object->entries = 0;
-        object->flags = 0;
-        return;
-    }
-    object->size = 0;
-    object->capacity = 0;
-    object->flags = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_GrassType
+struct GrassType;
+template BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1401955a0
 namespace ns_BGSQueuedGrassModelHandles_dtor {
@@ -3696,46 +3150,8 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Allocate(void*, int, int, int);
 void BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_48_Allocate(Obj* self, int auiSize, int auiElemSize) { BSTSmallArrayHeapAllocatorCore_Allocate(self->pAllocator, auiSize, auiElemSize, 48); }
 
 // @f4 0x140196530  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-// BSTScatterTableEntry<unsigned___int64, GrassType*>: one slot of the hash table.
-struct Unsigned___int64GrassTypeEntry {
-    uint64_t key;
-    void* value;
-    Unsigned___int64GrassTypeEntry* next;
-};
-
-// BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned___int64, GrassType*>>
-struct Unsigned___int64GrassTypeEntryAllocator {
-    // BSTScatterTableHeapAllocator::Allocate  // src: modding community (Buffout 4 PDB)
-    void* BSTScatterTableHeapAllocator_Allocate_GrassType(uint32_t count);
-};
-
-// Allocates the entry block for count entries.
-void* Unsigned___int64GrassTypeEntryAllocator::BSTScatterTableHeapAllocator_Allocate_GrassType(uint32_t auiCount)
-{
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(Unsigned___int64GrassTypeEntry), 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_GrassType
+struct GrassType;
+template BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140196590  gamebryo/corelibs/nimain/BSGeometry.h:121
 
@@ -3985,58 +3401,18 @@ void PinnedArrayAllocatorFunctor::BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllo
 
 // @f4 0x1401969e0  bscore/BSTScatterTable.h:1666
 class MemoryManager;
-
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
-
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
 extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiObject_BSTScatterTableDefaultKVStorage(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140196a20  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_bool {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_NiObject_bool(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_NiObject_bool
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<NiObject*, bool, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140196a60  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_GrassType {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_GrassType(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_GrassType
+struct GrassType;
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140196ab0  bsresource/BSResourceEntryDB.h:1604
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_Demand_ID {
@@ -4359,87 +3735,12 @@ uintptr_t* GetCurrentChunkIteratorAtBoundary400(const uintptr_t* fields, uintptr
 }
 
 // @f4 0x140196f50  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_GrassType_BGSGrassManager_2
+struct GrassType;
+template const BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::GetAt(const BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, const unsigned __int64&) const;
 
 // @f4 0x140196fb0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_GrassType {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_GrassType(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr *found = 0;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_unsigned___int64_GrassType_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_GrassType
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::GetAtImpl(const unsigned __int64&, GrassType*&) const;
 
 // @f4 0x140197070  bsresource/BSResourceEntryDB.h:795
 namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB {
@@ -4484,42 +3785,8 @@ bool BSResource_EntryDBBase_GetEntry_BSModelDB(Owner* owner, void* arNameID, voi
 }   // namespace ns_BSResource_EntryDBBase_GetEntry_BSModelDB
 
 // @f4 0x140197160  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_GrassType {
-// BSTScatterTableEntry<unsigned___int64, GrassType*>: one slot of the hash table.
-struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr {
-    uint64_t Key;
-    void* Value;
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys unsigned___int64 and values GrassType*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* BSTScatterTableKernel_GetNewEntry_GrassType(BSTScatterTableEntry_unsigned___int64_GrassType_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_unsigned___int64_GrassType_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_GrassType(BSTScatterTableEntry_unsigned___int64_GrassType_ptr* apTable)
-{
-    BSTScatterTableEntry_unsigned___int64_GrassType_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_GrassType
+struct GrassType;
+template BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry* BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*);
 
 // @f4 0x140197270  bscore/BSTArray.inl:1486
 template bool BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::InitialReserve(unsigned int);
@@ -4528,26 +3795,17 @@ template bool BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::In
 template void BSTArray<NiPointer<BSInstanceTriShape>, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140197350  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_NiObject_BSTScatterTableHeapAllocator_256()
 {
 }
+template void BSTScatterTable<NiObject*, NiObject*, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableKernel::NoOpFunctor(NiObject* const&, NiObject* const&);
 
 // @f4 0x140197360  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256 {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_NiObject_bool_256
+template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 256>::TableKernel::NoOpFunctor(NiObject* const&, const bool&);
 
 // @f4 0x140197370  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_GrassType {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_GrassType()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_GrassType
+struct GrassType;
+template void BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::NoOpFunctor(const unsigned __int64&, GrassType* const&);
 
 // @f4 0x140197380  bsresource/bsresourceentrycache.h:69
 namespace ns_BSResource_REntryCache_NoOpFunctor_NiNode {
@@ -4904,147 +4162,22 @@ BSResource_StreamerTraits_StreamRequest* PruneExpiredTreeNodes(BSResource_Stream
 // @f4 0x140197c90  bscore/BSTScatterTable.h:916
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
-namespace ns_BSTScatterTableBase_Rehash_GrassType {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-extern bool BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
-
-#ifndef SCATTER_TABLE_COUNTS_DECLARED
-#define SCATTER_TABLE_COUNTS_DECLARED
-#endif
-
-#ifndef F4_SCATTER_GROW_SLOT_DEFINED
-#define F4_SCATTER_GROW_SLOT_DEFINED
-#endif
-
-void BSTScatterTableBase_Rehash_GrassType(unsigned char* table)
-{
-    typedef ScatterGrowSlot<uint64_t, 16> Slot;
-    ScatterTableCounts& counts = *reinterpret_cast<ScatterTableCounts*>(table + 4);
-    Slot*& entries = *reinterpret_cast<Slot**>(table + 0x20);
-    Slot* poldTable = entries;
-    uint32_t oldCapacity = counts.capacity;
-    uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
-    counts.capacity = uinewsize;
-    counts.freeCount = uinewsize;
-    entries = allocated;
-    counts.freeOffset = uinewsize;
-    if (allocated) {
-        Slot* slot = allocated;
-        for (uint32_t remaining = uinewsize; remaining--; ++slot) {
-            slot->next = 0;
-        }
-    }
-    if (poldTable) {
-        Slot* slot = poldTable;
-        for (uint32_t uioldsize = oldCapacity; uioldsize--; ++slot) {
-            if (slot->next) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, slot->key, 0);
-                BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
-            }
-        }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_GrassType
 #pragma pop_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma pop_macro("SCATTER_TABLE_COUNTS_DECLARED")
+struct GrassType;
+template void BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::Rehash();
 
 // @f4 0x140197e10  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_GrassType {
-// BSTHashMapBase_RemoveAt_GrassType: hashes a pointer key and inserts (key, value) into the hash table at +0x08.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-};
-
-struct Owner
-{
-	void*           vtbl;   // 00
-	Table table;  // 08
-
-	void BSTHashMapBase_RemoveAt_GrassType(void* const& a_key, void* a_value);
-};
-void Owner::BSTHashMapBase_RemoveAt_GrassType(void* const& aKey, void* a_value)
-{
-	Table* t = &table;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_GrassType(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_GrassType
+struct GrassType;
+template bool BSTHashMap<unsigned __int64, GrassType*>::MapBase::RemoveAt(const unsigned __int64&, GrassType*&);
 
 // @f4 0x140197e70  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_GrassType {
-struct Arg;
-
-// An 8-byte value passed by copy.  src: reasoned name
-struct BSTScatterTableKernel_AlwaysMatchExtractValueFunctor {
-    void* pValueStore;
-};
-
-void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(Arg* a, Arg* b, Arg* c, Arg* d, BSTScatterTableKernel_AlwaysMatchExtractValueFunctor* value);
-
-// Forwards the call, passing the fifth argument wrapped in a value by address.
-void BSTScatterTableKernel_RemoveAt_GrassType(Arg* a, Arg* apTable, Arg* auiHashValue, Arg* aKey, void* aValue)
-{
-    BSTScatterTableKernel_AlwaysMatchExtractValueFunctor functor;
-    functor.pValueStore = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_GrassType(a, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_GrassType
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::RemoveAt(BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, const unsigned __int64&, GrassType*&);
 
 // @f4 0x140197ea0  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_GrassType {
-// BSTScatterTableBase_RemoveAtImpl_GrassType: hashes a pointer key and inserts (key, value) into this hash table.
-// src: reasoned (shape of a BSTHashMap insert; name unknown)
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_out, void* a_data, uint32_t a_seed);  // hashes a pointer-sized key
-
-struct Table
-{
-	uint64_t unk00;
-	uint64_t unk08;
-	uint64_t unk10;
-	uint64_t unk18;
-	void*    entries;  // 20
-
-	void BSTScatterTableKernel_ConditionalRemoveAt_GrassType(void* a_entries, uint32_t a_hash, void* const& a_key, void* const& a_value);
-	void BSTScatterTableBase_RemoveAtImpl_GrassType(void* const& a_key, void* a_value);
-};
-
-void Table::BSTScatterTableBase_RemoveAtImpl_GrassType(void* const& aKey, void* a_value)
-{
-	Table* t = this;
-	uint32_t hash;
-	BSCRC32_GenerateCRC_uint64(&hash, aKey, 0);
-	void* value = a_value;
-	t->BSTScatterTableKernel_ConditionalRemoveAt_GrassType(t->entries, hash, aKey, value);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_GrassType
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::RemoveAtImpl(const unsigned __int64&, GrassType*&);
 
 // @f4 0x140197f00  bscore/BSTArray.inl:1146
 namespace ns_BSTArray_NiPointer_BSInstanceTriShape_BSTArrayHeapAllocator_RemoveFast {
@@ -5526,59 +4659,12 @@ EntryKey** BSResource_REntryCache::BSResource_REntryCache_Search_NiNode(const En
 template bool BSTArray<CellGrassData*, BSTArrayHeapAllocator>::SetAllocSize(unsigned int);
 
 // @f4 0x1401987a0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator {
-extern HashEntry* BSTScatterTableKernel_GetNewEntry_GrassType(HashTable* table, HashEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-bool BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator(HashTable* table, HashEntry* entries, uint32_t auiHashValue, const HashEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        HashEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->chainEnd;
-            --table->freeCount;
-        } else {
-            HashEntry* pentry = BSTScatterTableKernel_GetNewEntry_GrassType(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_uint64(&residentHash, phead->key, 0);
-            HashEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead)
-                    pcoll = pcoll->next;
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->chainEnd;
-            }
-        }
-        inserted = true;
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_uint64_GrassType_BSTScatterTableHeapAllocator
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::SetAt(BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*, unsigned int, BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableEntry*);
 
 // @f4 0x1401988f0  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, void** key, void** value, bool* result);
-void BSTScatterTableBase_Rehash_GrassType(HashMap* map);
-
-void BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator(HashMap* map, void** aKey, void** aValue)
-{
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_uint64_GrassType_NoOpPreviousValueFunctor(map, map->entries, keyHash, aKey, aValue, &result))
-        BSTScatterTableBase_Rehash_GrassType(map);
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_GrassType_BSTScatterTableHeapAllocator
+struct GrassType;
+template bool BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableBase::SetAtImpl(const unsigned __int64&, GrassType* const&);
 
 // @f4 0x140198980  bsshader/shaders/BSLightingShaderProperty.h:319
 namespace ns_BSLightingShaderProperty_SetDiffuseTexture {
@@ -5688,19 +4774,8 @@ void NiMatrix3_SetRow_Points::NiMatrix3_SetRow(uint32_t index, float px, float p
 }
 
 // @f4 0x140198a50  bscore/BSTScatterTable.h:221
-struct ThreeInts {
-    int first;
-    int second;
-    int third;
-    int fourth;
-};
-
-void BSTScatterTableKernel_SetTableCounters_uint64(ThreeInts* ptr, int value)
-{
-    ptr->second = value;
-    ptr->third = value;
-    ptr->fourth = value;
-}
+struct GrassType;
+template void BSTDefaultScatterTable<unsigned __int64, GrassType*>::TableKernel::SetTableCounters(unsigned int);
 
 // @f4 0x140198a60  gamebryo/corelibs/nimain/NiAVObject.inl:234
 // An object with a position vector at 0x60.
@@ -5722,30 +4797,12 @@ void PositionedObject_SetPosition(PositionedObject* self, float x, float y, floa
 }
 
 // @f4 0x140198a70  bscore/BSTScatterTable.h:1617
-namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_GrassType_SetValue {
-struct BSTScatterTableDefaultKVStorage_unsigned___int64_GrassType_ptr {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableDefaultKVStorage_unsigned_int64_GrassType_SetValue(BSTScatterTableDefaultKVStorage_unsigned___int64_GrassType_ptr* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_unsigned_int64_GrassType_SetValue
+struct GrassType;
+template void BSTScatterTableDefaultKVStorage<unsigned __int64, GrassType*>::SetValue(GrassType* const&);
 
 // @f4 0x140198a80  bscore/BSTScatterTable.h:79
-namespace ns_BSTScatterTableEntry_SetValue_GrassType {
-struct BSTScatterTableEntry_unsigned___int64_GrassType_ptr {
-    uint8_t pad0[0x8];
-    void* Value;
-};
-
-void BSTScatterTableEntry_SetValue_GrassType(BSTScatterTableEntry_unsigned___int64_GrassType_ptr* obj, void** aValue)
-{
-    obj->Value = *aValue;
-}
-}   // namespace ns_BSTScatterTableEntry_SetValue_GrassType
+struct GrassType;
+template void BSTScatterTableEntry<unsigned __int64, GrassType*, BSTScatterTableDefaultKVStorage>::SetValue(GrassType* const&);
 
 // @f4 0x140198a90  bsshader/shaders/BSGrassShaderProperty.h:58
 void BSGrassShaderProperty_SetWavePeriod(BSGrassShaderProperty* self, float afWavePeriod)

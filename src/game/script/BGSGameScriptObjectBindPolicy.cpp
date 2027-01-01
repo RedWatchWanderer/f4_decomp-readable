@@ -1,4 +1,5 @@
 // Functions of game/script/BGSGameScriptObjectBindPolicy in the original source (src: PDB 1.10.155).
+#define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
@@ -14,10 +15,6 @@
 #include "BSScrapArray.h"
 #include "NiObject.h"
 #include <atomic>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTScatterTableScrapAllocator.h"
 #include "shared/DatabaseHandles.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -54,6 +51,7 @@
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "layout/BoundScript_SimpleValue.h"
 #include "BSTArray.inl"
+#include "BSTScatterTable.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -2161,6 +2159,7 @@ void BSTSmallSharedArray_Add_GameScript(BSTSmallSharedArray_GameScript_ObjectBin
 
 // @f4 0x141321510  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_ObjectBindPolicy {
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141321510
 
 namespace GameScript {
@@ -2995,43 +2994,7 @@ int List::BSScript_BoundScript_ForEachProperty_GameScript_ConvertPropertyFunctor
 }   // namespace ns_BSScript_BoundScript_ForEachProperty_GameScript_ConvertPropertyFunctor
 
 // @f4 0x141321da0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy {
-struct BSTScatterTableEntry_BSFixedString_unsigned_int {
-    void* Key;
-    uint32_t Value;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pNext;
-};
-
-struct BSTScatterTableKernel {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint64_t field_08;
-    BSTScatterTableEntry_BSFixedString_unsigned_int* pTerminator;
-};
-
-// Looks up a key in a chained table and copies the found value out.
-bool BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy(BSTScatterTableKernel* table, BSTScatterTableEntry_BSFixedString_unsigned_int* apTable, uint32_t auiHashValue, BSFixedString* aKey, uint32_t* aValue)
-{
-    BSTScatterTableEntry_BSFixedString_unsigned_int* found = 0;
-    if (apTable) {
-        BSTScatterTableEntry_BSFixedString_unsigned_int* node = &apTable[(table->uiSize - 1) & auiHashValue];
-        if (node && node->pNext) {
-            do {
-                if (node->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = node;
-                    break;
-                }
-                node = node->pNext;
-            } while (node && node != table->pTerminator);
-        }
-    }
-    bool hit = found != 0;
-    if (hit) {
-        *aValue = found->Value;
-    }
-    return hit;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int, const BSFixedString&, unsigned int&) const;
 
 // @f4 0x141321e10  bscore/BSTScatterTable.h:342
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy {
@@ -4267,6 +4230,8 @@ void IVirtualMachine::BSScript_IVirtualMachine_PostErrorToLogger_lambda_ed07b502
 
 // @f4 0x1413226d0  bscore/BSTScatterTable.h:438
 namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_BSFixedString_BSScript_BGSGameScriptObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> class BSTScatterTableScrapAllocator {};
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& auiCRC, unsigned __int64 auiData, unsigned int auiSeed);
@@ -6254,6 +6219,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_Variable(BSTScatterTableEntry_BS
 
 // @f4 0x141324400
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
 // src: PC_PDB_2019 0x141324400
 // Game/Script/BGSGameScriptObjectBindPolicy.cpp
 // BSTScatterTableEntry<unsigned __int64, BSTSmallSharedArray<GameScript::ObjectBindPolicy::QueuedObject>,
@@ -7117,39 +7083,7 @@ void BSScript_BoundScript_SimpleValueArrayScrap::DestructItems(uint32_t aiStartI
 }   // namespace ns_BSTArray_DestructItems_SimpleValue
 
 // @f4 0x141325260  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BGSGameScriptObjectBindPolicy_2
+template const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry* BSTDefaultScatterTable<BSFixedString, unsigned int>::TableKernel::GetAt(const BSTDefaultScatterTable<BSFixedString, unsigned int>::TableEntry*, unsigned int, const BSFixedString&) const;
 
 // @f4 0x1413252c0  bscore/BSTScatterTable.h:301
 namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy_2 {
@@ -7195,55 +7129,7 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_B
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_uint64_BSTSmallSharedArray_BGSGameScriptObjectBindPolicy_2
 
 // @f4 0x141325320  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-struct BSTScatterTableEntry_BSFixedString_unsigned_int {
-    const void *Key;
-    uint64_t value;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk000;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pTerminator;
-    uint64_t unk018;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *pTable;
-};
-
-bool BSTScatterTableBase_GetAtImpl_BSFixedString_uint(BSTScatterTableBase *table, const BSFixedString* aKey, uint32_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, aKey->pData, 0);
-
-    BSTScatterTableEntry_BSFixedString_unsigned_int *found = 0;
-    BSTScatterTableEntry_BSFixedString_unsigned_int *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BSFixedString_unsigned_int *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == reinterpret_cast<void*>(aKey->pData)) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = *(uint32_t *)((uint8_t *)found + 8);
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BSFixedString_uint
+template bool BSTDefaultScatterTable<BSFixedString, unsigned int>::TableBase::GetAtImpl(const BSFixedString&, unsigned int&) const;
 
 // @f4 0x1413253c0  bscore/BSTScatterTable.h:1133
 namespace ns_BSTScatterTableBase_GetAtImpl_ObjectBindPolicy {
@@ -7598,6 +7484,14 @@ BSTScatterTableEntry_BSFixedString_BSScript_Variable* BSTScatterTableKernel_GetN
 
 // @f4 0x1413258b0  bscore/BSTScatterTable.h:236
 namespace ns_BSTScatterTableKernel_GetNewEntry_ObjectBindPolicy {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 namespace GameScript {
 namespace ObjectBindPolicy {
 // src: PC_PDB_2019 (GameScript::ObjectBindPolicy::QueuedObject)
@@ -7727,6 +7621,14 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_GameScript(BSTScatterTab
 
 // @f4 0x141325950  bsscript/BSScriptStructTypeInfo.h:118
 namespace ns_BSScript_StructTypeInfo_GetVariableIndex {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x141325950
 // Game/Script/BGSGameScriptObjectBindPolicy.cpp
 
@@ -7988,10 +7890,7 @@ bool MergedBoundScript::QHasData()
 }   // namespace ns_BSScript_MergedBoundScript_QHasData
 
 // @f4 0x141325ba0  bscore/BSTScatterTable.h:1615
-void* BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QKey(void* value)
-{
-    return value;
-}
+template const BSFixedString& BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QKey() const;
 
 // @f4 0x141325bb0  bscore/BSTScatterTable.h:1615
 void* BSTScatterTableDefaultKVStorage_QKey_SimpleValue(void* value)
@@ -8012,10 +7911,7 @@ void* BSTScatterTableDefaultKVStorage_QKey_ObjectBindPolicy(void* value)
 }
 
 // @f4 0x141325be0  bscore/BSTScatterTable.h:77
-void* BSTScatterTableEntry_QKey_BSFixedString_uint(void* value)
-{
-    return value;
-}
+template const BSFixedString& BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x141325bf0  bscore/BSTScatterTable.h:77
 void* BSTScatterTableEntry_QKey_SimpleValue(void* value)
@@ -8200,16 +8096,7 @@ char* BSScript_TypeTraits_QTypeInfo_BSTSmartPointer(char* p0)
 }
 
 // @f4 0x141325d10  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_BSFixedString_unsigned_int_QValue
+template const unsigned int& BSTScatterTableDefaultKVStorage<BSFixedString, unsigned int>::QValue() const;
 
 // @f4 0x141325d20  bscore/BSTScatterTable.h:1616
 namespace ns_BSTScatterTableDefaultKVStorage_QValue_SimpleValue {
@@ -8248,16 +8135,7 @@ void* BSTScatterTableDefaultKVStorage_QValue_ObjectBindPolicy(UnkObject* self) {
 }   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_ObjectBindPolicy
 
 // @f4 0x141325d50  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_BSFixedString_uint {
-struct UnkObject {
-    uint64_t Key;
-    uint32_t Value;
-};
-
-void* BSTScatterTableEntry_QValue_BSFixedString_uint(UnkObject* self) {
-    return &self->Value;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_BSFixedString_uint
+template const unsigned int& BSTScatterTableEntry<BSFixedString, unsigned int, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x141325d60  bscore/BSTScatterTable.h:78
 namespace ns_BSTScatterTableEntry_QValue_SimpleValue {

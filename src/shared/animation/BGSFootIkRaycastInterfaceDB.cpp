@@ -1,4 +1,5 @@
 // Functions of shared/animation/BGSFootIkRaycastInterfaceDB in the original source (src: PDB 1.10.155).
+#define BSPOINTERHANDLE_SPECIAL_MEMBERS
 #define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYNOTHROW_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -20,9 +21,6 @@
 #include "MemoryManager.h"
 #include <windows.h>
 #include <stdint.h>
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/HashNode.h"
 #include "shared/KeyReference.h"
 #include "shared/ManagedObject.h"
@@ -49,6 +47,9 @@
 #include "layout/BSTSmartPointer_BSAnimationGraphManager.h"
 #include "layout/BSTSmartPointer_BShkbAnimationGraph.h"
 #include "BSTArray.inl"
+#include "shared/BSTTuple.h"
+#include "BSTScatterTable.h"
+#include "BSTHashMap.h"
 
 // @f4 0x140807640  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSFootIkRaycastInterfaceDB_lambda_3917b636_operator_call {
@@ -1289,193 +1290,29 @@ bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGS
 }   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x140808d00  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_hkbCharacter {
-struct PoolAllocator;
-
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
-
-void BSTScatterTableBase_KillTable_hkbCharacter(PoolOwner* owner, void (*aFunctor)(PoolEntry*, void*), bool abFreeMemory)
-{
-    PoolEntry* pentry = owner->entries;
-    if (pentry != 0) {
-        uint32_t uisize = owner->count;
-        while (uisize != 0) {
-            uisize--;
-            if (pentry->handle != 0) {
-                aFunctor(pentry, pentry->payload);
-                pentry->handle = 0;
-            }
-            pentry++;
-        }
-        if (abFreeMemory) {
-            PoolEntry* block = owner->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
-            owner->count = 0;
-            owner->entries = 0;
-        }
-    } else {
-        owner->count = 0;
-    }
-    owner->field_08 = owner->count;
-    owner->field_0C = owner->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_hkbCharacter
+template void BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::KillTable(void (&)(const hkbCharacter* const&, const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&), bool);
 
 // @f4 0x140808f50  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB {
-void BSCRC32_GenerateCRC_uint64(uint32_t& crc, uint64_t data, uint32_t seed);    // CRC32 of a 64-bit value
-
-inline uint32_t CalculateCRC(uint64_t data)
-{
-    uint32_t crc;
-    BSCRC32_GenerateCRC_uint64(crc, data, 0);
-    return crc;
-}
-
-struct Entry;
-
-// BSTScatterTable keyed by a 64-bit value.
-class BSTScatterTableBase
-{
-public:
-    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(const uint64_t* key, void* first, void* second);
-
-    bool BSTScatterTableKernel_SetAt_hkbCharacter(Entry* entries, uint32_t hash, const uint64_t* key, void* first, void* second);
-    void BSTScatterTableBase_Rehash_hkbCharacter();       // grows the table
-
-    char pad00[0x20];
-    Entry* pTable;   // 0x20
-};
-
-// Inserts the key, growing the table until the insert succeeds.
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(const uint64_t* aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t hash = CalculateCRC(*aKey);
-    while (!BSTScatterTableKernel_SetAt_hkbCharacter(pTable, hash, aKey, aValue, arPreviousValue))
-        BSTScatterTableBase_Rehash_hkbCharacter();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::SetAtImpl(const hkbCharacter* const&, const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&, BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140808fe0  bscore/BSTArray.inl:43
 template BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::BSTArray();
 
 // @f4 0x140809020  bscore/BSTScatterTable.h:1679
-namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
-
-void* BSTDefaultScatterTable_ctor_hkbCharacter(void* apThis)
-{
-	BSTScatterTableBase_ctor_hkbCharacter(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTDefaultScatterTable_ctor_hkbCharacter
+template BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::BSTDefaultScatterTable(unsigned int);
 
 // @f4 0x140809040  bscore/bsthashmap.h:455
-namespace ns_BSTHashMap_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void*);
-
-void* BSTHashMap_ctor_hkbCharacter(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_hkbCharacter(ptr);
-    return apArg1;
-}
-}   // namespace ns_BSTHashMap_ctor_hkbCharacter
+template BSTHashMap<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::BSTHashMap(unsigned int);
 
 // @f4 0x140809060  bscore/bsthashmap.h:153
 void BSTScatterTableBase_ctor_hkbCharacter(void*);
-
-void* BSTHashMapBase_ctor_hkbCharacter(void* apArg1)
-{
-    void* ptr = reinterpret_cast<uint8_t*>(apArg1) + 8;
-    BSTScatterTableBase_ctor_hkbCharacter(ptr);
-    return apArg1;
-}
+template BSTHashMapBase<BSTHashMapTraits<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>>>::BSTHashMapBase(unsigned int);
 
 // @f4 0x140809080  bscore/BSTScatterTable.h:1593
-namespace ns_BSTScatterTable_ctor_hkbCharacter {
-void BSTScatterTableBase_ctor_hkbCharacter(void* apThis);
-
-void* BSTScatterTable_ctor_hkbCharacter(void* apThis)
-{
-	BSTScatterTableBase_ctor_hkbCharacter(apThis);
-	return apThis;
-}
-}   // namespace ns_BSTScatterTable_ctor_hkbCharacter
+template BSTScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage, BSTScatterTableDefaultHashPolicy, BSTScatterTableHeapAllocator, 8>::BSTScatterTable(unsigned int);
 
 // @f4 0x1408090a0  bscore/BSTScatterTable.h:1012
-namespace ns_BSTScatterTableBase_ctor_hkbCharacter {
-extern char BSTScatterTableKernel_deadbeef_hkbCharacter;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-struct BSTScatterTableEntry {
-    uint64_t Key;
-    uint64_t Value;
-    void* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    void* pTerminator;
-    uint64_t field_18;
-    BSTScatterTableEntry* pTable;
-};
-
-// Constructs a table with a power-of-two capacity and an entry array.
-BSTScatterTableBase* BSTScatterTableBase_ctor_hkbCharacter(BSTScatterTableBase* table, uint32_t auiSize)
-{
-    uint32_t capacity;
-    if (auiSize != 0) {
-        capacity = 1;
-        uint32_t steps = 31;
-        while (capacity < auiSize) {
-            if (steps-- == 0)
-                break;
-            capacity += capacity;
-        }
-    } else {
-        capacity = 0;
-    }
-    table->uiSize = capacity;
-    table->uiFree = capacity;
-    table->uiLastFree = capacity;
-    table->pTerminator = &BSTScatterTableKernel_deadbeef_hkbCharacter;
-    BSTScatterTableEntry* entries;
-    if (auiSize != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        entries = static_cast<BSTScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, capacity * sizeof(BSTScatterTableEntry), 0, false));
-    } else {
-        entries = 0;
-    }
-    table->pTable = entries;
-    if (auiSize != 0 && entries != 0) {
-        uint32_t remaining = table->uiSize;
-        if (remaining != 0) {
-            BSTScatterTableEntry* entry = entries;
-            do {
-                entry->pNext = 0;
-                --remaining;
-                ++entry;
-            } while (remaining != 0);
-        }
-    }
-    return table;
-}
-}   // namespace ns_BSTScatterTableBase_ctor_hkbCharacter
+template BSTScatterTableBase<BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableTraits>::BSTScatterTableBase(unsigned int);
 
 // @f4 0x1408093b0  bshavok/bhkWorld.h:694
 #pragma push_macro("g_vectorfConstants")
@@ -1613,72 +1450,7 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(InPlaceItemArray28* a
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor
 
 // @f4 0x1408096e0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_hkbCharacter {
-struct BSTScatterTableEntry
-{
-    void* key;
-    void* value;
-    BSTScatterTableEntry* pNext;
-};
-
-struct TableSize
-{
-    uint32_t uiSize;
-    uint32_t uiFree;
-};
-
-struct ScatterTable
-{
-    uint32_t allocatorFlags;
-    TableSize size;
-    uint32_t nextFree;
-    BSTScatterTableEntry* chainEnd;
-    void* allocator;
-    BSTScatterTableEntry* entries;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void BSTScatterTableKernel_NoOpFunctor_hkbCharacter(void** key, void** value);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-inline void FreeEntries(BSTScatterTableEntry* entries)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
-}
-
-void BSTScatterTableBase_dtor_hkbCharacter(ScatterTable* table)
-{
-    BSTScatterTableEntry* entry = table->entries;
-    const uint64_t emptySize = 0;
-    if (entry)
-    {
-        uint32_t remaining = table->size.uiSize;
-        while (remaining)
-        {
-            --remaining;
-            if (entry->pNext)
-            {
-                BSTScatterTableKernel_NoOpFunctor_hkbCharacter(&entry->key, &entry->value);
-                entry->pNext = 0;
-            }
-            ++entry;
-        }
-        FreeEntries(table->entries);
-        memcpy(&table->size, &emptySize, sizeof(table->size));
-        table->entries = 0;
-    }
-    else
-    {
-        memcpy(&table->size, &emptySize, sizeof(table->size));
-    }
-    table->nextFree = 0;
-}
-}   // namespace ns_BSTScatterTableBase_dtor_hkbCharacter
+template BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140809810
 namespace ns_BGSFootIkRaycastInterfaceDB_dtor {
@@ -1915,6 +1687,14 @@ int AnimationSystemUtils_VisithkbGraphFunctor_operator_call_ReleaseFootIKDataFun
 
 // @f4 0x140809b90  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:536
 namespace ns_ExtractFootIKGraphVarFunctor_operator_call {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // (anonymous namespace)::ExtractFootIKGraphVarFunctor::operator() (0x140809b90): copies a graph's foot IK variables
 // into the cast interface slot filed for its character.
 
@@ -2419,6 +2199,14 @@ int QueryFootIKGraphVarFunctor::operator()(BShkbAnimationGraph& graph)
 
 // @f4 0x140809dc0  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:173
 namespace ns_RegisterFootIKDataFunctor_operator_call {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // (anonymous namespace)::RegisterFootIKDataFunctor::operator() (0x140809dc0): files a graph's character under the
 // reference that owns it, unless it is filed already.
 
@@ -3108,21 +2896,7 @@ uint64_t * hknpBSFootIKCollector_scalar_deleting_dtor(uint64_t *argument1,uint64
 }   // namespace ns_hknpBSFootIKCollector_scalar_deleting_dtor
 
 // @f4 0x14080a230  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
-
-void BSTScatterTableHeapAllocator_Allocate_hkbCharacter(uint64_t self,uint32_t auiCount)
-{
-  if (MemoryManager_Instance_uiinitFence != 2) {
-    MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
-  }
-  MemoryManager_Allocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)((uint64_t)auiCount * 0x18), (uint64_t)(0), (uint64_t)(0));
-  return;
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_hkbCharacter
+template BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x14080a280  bscore/BSTArray.inl:1188
 template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::Clear(bool);
@@ -3160,16 +2934,7 @@ void BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems(BSTA
 }   // namespace ns_BSTArray_CachedRaycastData_BSTArrayHeapAllocator_ConstructDefaultItems
 
 // @f4 0x14080a340  bscore/BSTScatterTable.h:209
-void BSTScatterTableKernel_ConstructEntry_hkbCharacter(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
-{
-  if (apEntry != (uint64_t *)0x0) {
-    *apEntry = *aKey;
-    *(uint32_t *)(apEntry + 1) = *aValue;
-    *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
-    apEntry[2] = apNext;
-  }
-  return;
-}
+template void BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::ConstructEntry(BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*, BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*, const hkbCharacter* const&, const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080a360  bscore/bstsingleton.h:217
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create {
@@ -3183,163 +2948,27 @@ void BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create()
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_Create
 
 // @f4 0x14080a370  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
-void BSTScatterTableHeapAllocator_Deallocate_hkbCharacter(void* apArg1, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apBlock, 0);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_hkbCharacter
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x14080a3d0  bscore/BSTArray.inl:1452
 template void BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::DestructItems(unsigned int, unsigned int);
 
 // @f4 0x14080a410  bscore/bsthashmap.h:211
-namespace ns_BSTHashMapBase_GetAt_hkbCharacter {
-struct HashTable;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t& hash, void* key, uint32_t seed);  // CalculateCRC32_64 (src: F4SE 0.6.23 GameUtilities.cpp)
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(HashTable* table, void* entries, uint32_t hash, void* const& key, void*& value);
-
-struct HashTable
-{
-    bool Lookup(void* const& key, void*& value)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(hash, key, 0);
-        return BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(this, entries, hash, key, value);
-    }
-
-    uint8_t unknown000[0x20];
-    void* entries;
-};
-
-struct TableOwner
-{
-    uint8_t unknown000[0x8];
-    HashTable table;
-};
-
-// Looks a key up in the owner's table and returns whether it was found.
-bool BSTHashMapBase_GetAt_hkbCharacter(TableOwner* owner, void* const& aKey, void*& aValue)
-{
-    return owner->table.Lookup(aKey, aValue);
-}
-}   // namespace ns_BSTHashMapBase_GetAt_hkbCharacter
+template bool BSTHashMap<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::MapBase::GetAt(const hkbCharacter* const&, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&) const;
 
 // @f4 0x14080a470  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
-struct BSTScatterTableKernel
-{
-    uint8_t unknown000[4];
-    uint32_t uiSize;
-    uint8_t unknown008[8];
-    HashNode* pTerminator;
-};
-
-HashNode* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(BSTScatterTableKernel* table, HashNode* apTable, uint32_t aHashValue, KeyReference* aKey)
-{
-    HashNode* presult = NULL;
-    if (apTable != NULL)
-    {
-        uint32_t bucket = (table->uiSize - 1) & aHashValue;
-        HashNode* pentry = &apTable[bucket];
-        if (pentry != NULL && pentry->next != NULL)
-        {
-            void* target = aKey->pointer;
-            do
-            {
-                if (pentry->key == target)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry != NULL && pentry != table->pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
+template const BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry* BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::GetAt(const BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*, unsigned int, const hkbCharacter* const&) const;
 
 // @f4 0x14080a4d0  bscore/BSTScatterTable.h:1133
 extern void BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
-
-void BSTScatterTableBase_GetAtImpl_hkbCharacter(int64_t self,uint64_t *aKey,uint64_t aValue)
-{
-  uint32_t buffer8 [2];
-
-  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
-  BSTScatterTableKernel_GetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(aValue));
-  return;
-}
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::GetAtImpl(const hkbCharacter* const&, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&) const;
 
 // @f4 0x14080a540  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter {
-// Takes a free entry from a scatter table: walks the free index down through the entry array until it reaches
-// an entry with no chain link, and counts it as used. Returns null when no entry is free.
-
-typedef unsigned int uint32_t;
-
-// BSTScatterTable's bookkeeping (field names after CommonLibF4); a private stand-in until include/ has the type.
-class BSTScatterTableKernel
-{
-public:
-    struct Entry
-    {
-        unsigned char unknown000[0x10];
-        Entry* pNext;
-    };
-
-    Entry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(Entry* entries);
-
-    unsigned char unknown000[4];
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-};
-
-BSTScatterTableKernel::Entry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_hkbCharacter(Entry* apTable)
-{
-    Entry* presult = 0;
-    if (uiFree != 0)
-    {
-        uint32_t mask = uiSize - 1;
-        do
-        {
-            uiLastFree = (uiLastFree - 1) & mask;
-            Entry* pentry = &apTable[uiLastFree];
-            if (pentry->pNext == 0)
-                presult = pentry;
-        } while (presult == 0);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_hkbCharacter
+template BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry* BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::GetNewEntry(BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*);
 
 // @f4 0x14080a5b0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash {
-// Hashes one 64-bit value and stores the result through the first pointer.
-void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t value, uint32_t seed);
-
-// Hashes the value the caller points at, starting from a zero seed.
-uint32_t BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash(void* unused, const uint64_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    return hash;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_hkbCharacter_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<hkbCharacter const*>::Hash(const hkbCharacter* const&) const;
 
 // @f4 0x14080a620  bscore/bstsingleton.h:184
 namespace ns_BSTSingletonSDM_InitSDM_BGSFootIkRaycastInterfaceDB {
@@ -3414,18 +3043,7 @@ void BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB()
 }   // namespace ns_BSTSingletonSDMBase_KillSDM_BGSFootIkRaycastInterfaceDB
 
 // @f4 0x14080a700  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter {
-class hkbCharacter;
-
-struct hkbCharacter
-{
-    static void BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const& __formal, const void* __formal2);
-};
-
-void hkbCharacter::BSTScatterTableKernel_NoOpFunctor_hkbCharacter(const hkbCharacter* const&, const void*)
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_hkbCharacter
+template void BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::NoOpFunctor(const hkbCharacter* const&, const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080a710  bscore/bstsingleton.h:212
 namespace ns_BSTSingletonSDMOpStaticBuffer_BGSFootIkRaycastInterfaceDB_QBuffer {
@@ -3487,36 +3105,10 @@ bool CachedRaycastData::QGraphCastResults() const
 }
 
 // @f4 0x14080a760  bscore/BSTScatterTable.h:1615
-namespace ns_BSTScatterTableDefaultKVStorage_QKey_hkbCharacter {
-// src: PC_PDB_2019 0x14080a760  BSTScatterTableEntry::QKey
-struct hkbCharacter;
-
-struct BSTScatterTableEntry
-{
-    virtual const hkbCharacter* const& QKey() const;
-};
-
-const hkbCharacter* const& BSTScatterTableEntry::QKey() const
-{
-    return *(const hkbCharacter* const*)this;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QKey_hkbCharacter
+template const hkbCharacter* const& BSTScatterTableDefaultKVStorage<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::QKey() const;
 
 // @f4 0x14080a770  bscore/BSTScatterTable.h:77
-namespace ns_BSTScatterTableEntry_QKey_hkbCharacter {
-// src: PC_PDB_2019 0x14080a770  BSTScatterTableEntry::QKey
-struct hkbCharacter;
-
-struct BSTScatterTableEntry
-{
-    virtual hkbCharacter* const& QKey() const;
-};
-
-hkbCharacter* const& BSTScatterTableEntry::QKey() const
-{
-    return *(hkbCharacter* const*)this;
-}
-}   // namespace ns_BSTScatterTableEntry_QKey_hkbCharacter
+template const hkbCharacter* const& BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>::QKey() const;
 
 // @f4 0x14080a780  shared/animation/BGSFootIkRaycastInterfaceDB.cpp:90
 namespace ns_CachedRaycastData_QRefr {
@@ -3555,49 +3147,17 @@ BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > CachedRaycastData
 }   // namespace ns_CachedRaycastData_QRefr
 
 // @f4 0x14080a790  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkbCharacter {
-extern unsigned char BSTScatterTableKernel_deadbeef_hkbCharacter[];
-
-void* BSTScatterTableKernel_QTerminatorAddr_hkbCharacter()
-{
-    return BSTScatterTableKernel_deadbeef_hkbCharacter;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_hkbCharacter
+template BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry* BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::QTerminatorAddr();
 
 // @f4 0x14080a7a0  bscore/BSTScatterTable.h:1616
-namespace ns_BSTScatterTableDefaultKVStorage_QValue_hkbCharacter {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t Key; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* BSTScatterTableDefaultKVStorage_QValue_hkbCharacter(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace ns_BSTScatterTableDefaultKVStorage_QValue_hkbCharacter
+template const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>& BSTScatterTableDefaultKVStorage<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::QValue() const;
 
 // @f4 0x14080a7b0  bscore/BSTScatterTable.h:78
-namespace ns_BSTScatterTableEntry_QValue_hkbCharacter {
-// An object whose second word is handed out by address.
-struct Object
-{
-    uint64_t Key; // 000
-    uint64_t unk08; // 008
-};
-
-// Returns the address of the object's field at 0x08.
-uint64_t* BSTScatterTableEntry_QValue_hkbCharacter(Object* object)
-{
-    return &object->unk08;
-}
-}   // namespace ns_BSTScatterTableEntry_QValue_hkbCharacter
+template const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>& BSTScatterTableEntry<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>, BSTScatterTableDefaultKVStorage>::QValue() const;
 
 // @f4 0x14080a7c0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_hkbCharacter {
+struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
 // The engine heap.  src: PC_PDB_2019
@@ -3766,164 +3326,19 @@ template void BSTScatterTableBase<TableTraits>::Rehash();
 }   // namespace ns_BSTScatterTableBase_Rehash_hkbCharacter
 
 // @f4 0x14080a8d0  bscore/bsthashmap.h:228
-namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter {
-// addr: 0x14080a8d0
-// src: PC_PDB_2019 0x14080a8d0
-// src: public symbol name, PC_PDB_2019 0x14080a8d0
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, void* key, uint32_t seed);
-
-
-struct ExtractValueFunctor {
-    void* pValueStore;
-};
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(ScatterTable* table, void* entries, uint32_t hash, void** key, ExtractValueFunctor* functor);
-
-struct HashMap {
-    void** vtable;
-    ScatterTable table;
-};
-
-// Removes the entry for the given key from the map.
-void BSTHashMapBase_RemoveAt_hkbCharacter(HashMap* map, void** aKey, void* value)
-{
-    ScatterTable* table = &map->table;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    ExtractValueFunctor functor;
-    functor.pValueStore = value;
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(table, table->entries, hash, aKey, &functor);
-}
-}   // namespace ns_BSTHashMapBase_RemoveAt_hkbCharacter
+template bool BSTHashMap<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::MapBase::RemoveAt(const hkbCharacter* const&, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080a930  bscore/BSTScatterTable.h:681
-namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter {
-void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(void* object, void* source, void* count, void* context, void*& value);
-
-void BSTScatterTableKernel_RemoveAt_hkbCharacter(void* object, void* apTable, void* auiHashValue, void* aKey, void* aValue)
-{
-    void* functor = aValue;
-    BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(object, apTable, auiHashValue, aKey, functor);
-}
-}   // namespace ns_BSTScatterTableKernel_RemoveAt_hkbCharacter
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::RemoveAt(BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*, unsigned int, const hkbCharacter* const&, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080a960  bscore/BSTScatterTable.h:1150
-namespace ns_BSTScatterTableBase_RemoveAtImpl_hkbCharacter {
-extern void BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
-extern void BSCRC32_GenerateCRC_uint64(uint64_t, uint64_t, uint64_t);
-
-void BSTScatterTableBase_RemoveAtImpl_hkbCharacter(int64_t self,uint64_t *aKey,uint64_t aValue)
-{
-  uint32_t buffer8 [2];
-  uint64_t home18;
-
-  BSCRC32_GenerateCRC_uint64((uint64_t)(buffer8), (uint64_t)(*aKey), (uint64_t)(0));
-  home18 = aValue;
-  BSTScatterTableKernel_ConditionalRemoveAt_hkbCharacter((uint64_t)(self), (uint64_t)(*(uint64_t *)(self + 0x20)), (uint64_t)(buffer8[0]), (uint64_t)(aKey), (uint64_t)(&home18));
-  return;
-}
-}   // namespace ns_BSTScatterTableBase_RemoveAtImpl_hkbCharacter
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::RemoveAtImpl(const hkbCharacter* const&, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080aa10  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
-
-struct ScatterTable;
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_hkbCharacter(ScatterTable* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    ScatterEntry* sentinel;
-
-    bool SetAt(ScatterEntry* entries, uint32_t hash, ScatterEntry* srcEntry);
-};
-
-// src: PC_PDB_2019 0x14080aa10
-bool ScatterTable::SetAt(ScatterEntry* entries, uint32_t auiHashValue, ScatterEntry* apEntry) {
-    bool result = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-            phead->next = sentinel;
-            --freeCount;
-            result = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_hkbCharacter(this, entries);
-            uint32_t existingHash;
-                    BSCRC32_GenerateCRC_uint64(&existingHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(ScatterEntry), phead, sizeof(ScatterEntry));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(ScatterEntry), apEntry, sizeof(ScatterEntry));
-                phead->next = sentinel;
-            }
-            result = true;
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableKernel::SetAt(BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*, unsigned int, BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableEntry*);
 
 // @f4 0x14080ab60  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2 {
-// Inserts a key and its value into a scatter table keyed by 64-bit values, growing the table until the
-// insertion succeeds.
-
-typedef unsigned int uint32_t;
-typedef unsigned long long uint64_t;
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);  // the engine's hash of a 64-bit key
-
-inline uint32_t HashKey(const uint64_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-    return hash;
-}
-
-// BSTScatterTable<uint64_t, uint64_t, ...> (src: the symbol map's name of the grow function); a private stand-in
-// until include/ has the type.
-class BSTScatterTableBase
-{
-public:
-    struct Entry
-    {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    // Inserts into a table with room; false when it has none. The last argument is a one-byte out flag that
-    // this callee leaves unset.
-    bool BSTScatterTableKernel_SetAt_hkbCharacter(Entry* table, uint32_t hash, const uint64_t& key, const uint64_t& value, bool& flag);
-    void BSTScatterTableBase_Rehash_hkbCharacter();  // grows the table
-    void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(const uint64_t& key, const uint64_t& value);
-
-    unsigned char unknown000[0x20];
-    Entry* pTable;
-};
-
-void BSTScatterTableBase::BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2(const uint64_t& aKey, const uint64_t& aValue)
-{
-    uint32_t hash = HashKey(aKey);
-    bool functor;
-    while (!BSTScatterTableKernel_SetAt_hkbCharacter(pTable, hash, aKey, aValue, functor))
-        BSTScatterTableBase_Rehash_hkbCharacter();
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_hkbCharacter_BSTTuple_BGSFootIkRaycastInterfaceDB_2
+template bool BSTDefaultScatterTable<hkbCharacter const*, BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>>::TableBase::SetAtImpl(const hkbCharacter* const&, const BSTTuple<BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>, int>&);
 
 // @f4 0x14080ac10  bscore/BSTArray.inl:380
 template bool BSTArray<CachedRaycastData, BSTArrayHeapAllocator>::SetSize(unsigned int);

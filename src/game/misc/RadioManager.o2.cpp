@@ -18,60 +18,11 @@
 #include "shared/NoOpFunctor.h"
 #include "Setting.h"
 #include "BSTEventSource.inl"
+#include "BSTSet.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140cd52e0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableKernel::SetAt(BSTSet<float>::TableEntry*, unsigned int, BSTSet<float>::TableEntry*);
 
 // @f4 0x140cd5470  bscore/BSTScatterTable.h:370
 namespace ns_BSTScatterTableKernel_SetAt_RadioManager_6 {
@@ -348,29 +299,7 @@ bool BSTScatterTableKernel_SetAt_RadioManager_10(SetTable* table, SetEntry* entr
 }   // namespace ns_BSTScatterTableKernel_SetAt_RadioManager_10
 
 // @f4 0x140cd5b40  bscore/BSTScatterTable.h:1120
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-// src: PC_PDB_2019 0x140cd5b40
-
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
-extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_float(void* self, void* table, uint32_t crc, const float& key, const float& value, void* functor);
-extern "C" void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(void* self);
-
-struct BSTScatterTableBase { uint8_t pad[0x20]; void* pTable; };
-
-bool SetAtIfNotPresent(BSTScatterTableBase* self, const float& aKey, const float& aValue)
-{
-    uint32_t crcRaw;
-    BSCRC32_GenerateCRC_2(crcRaw, *(const uint32_t*)&aKey, 0);
-    uint32_t crc = crcRaw;
-    NoOpFunctor functor;
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_float(self, self->pTable, crc, aKey, aValue, &functor);
-    while (result == 0) {
-        BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(self);
-        result = BSTScatterTableKernel_SetAtIfNotPresent_float(self, self->pTable, crc, aKey, aValue, &functor);
-    }
-    return result == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableBase::SetAtIfNotPresentImpl(const float&, const float&);
 
 // @f4 0x140cd5be0  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator {
@@ -397,52 +326,10 @@ void BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocato
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint_SceneChannel_BSTScatterTableHeapAllocator
 
 // @f4 0x140cd5c70  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_float_int(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_float_int_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_float_int(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_float_int_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<float, int>::TableBase::SetAtImpl(const float&, const int&);
 
 // @f4 0x140cd5d00  bscore/BSTScatterTable.h:1077
-namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-bool BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(HashMap* map, void* entries, uint32_t hash, const uint32_t* key, void* value, bool* existed);
-void BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(HashMap* map);
-
-inline uint32_t CalcHash(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-void BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(HashMap* map, const uint32_t* aKey, void* aValue)
-{
-    uint32_t hash = CalcHash(*aKey);
-    bool existed;
-    while (!BSTScatterTableKernel_SetAt_float_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(map, map->entries, hash, aKey, aValue, &existed))
-    {
-        BSTScatterTableBase_Rehash_float_BSTSetKeyValuePolicy(map);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_float_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+template bool BSTSet<float>::TableBase::SetAtImpl(const float&, const float&);
 
 // @f4 0x140cd5d90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_RadioManager_6 {

@@ -60,8 +60,6 @@
 #include "shared/NoOpFunctor.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSink.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "fields/EffectItem.h"
 #include "types/BSFixedStringCS.h"
@@ -86,6 +84,9 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSScrapArray.inl"
+#include "BSTScatterTable.h"
+#include "BSTSet.h"
+#include "BSTHashMap.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace FavoriteMgr_Events { struct ComponentFavoriteEvent; }
@@ -3490,6 +3491,8 @@ void PipboyInventoryData::RemoveObjectFromSortData(PipboyObject* apObjectToRemov
 
 // @f4 0x140c11880  game/interface/PipboyInventoryData.cpp:2708
 namespace ns_PipboyInventoryData_ClearAllItems {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 class BGSComponent;
 class PipboyObject;
 struct TableId;
@@ -5520,107 +5523,11 @@ int BSCRC32_CRC_ENUM_FORM_ID_BSIntToType(int* aData, int aInitialValue, void* ap
 }   // namespace ns_BSCRC32_CRC_ENUM_FORM_ID_BSIntToType
 
 // @f4 0x140c14fd0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData {
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct ScatterTable
-{
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t free;
-    uint32_t good;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* sentinel;
-};
-
-// src: reasoned name (BSTScatterTable remove: finds the key in its bucket chain and unlinks it)
-bool ScatterTable_Remove(ScatterTable* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, uint32_t auiHashValue, const uint32_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    removed = true;
-                    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pfree = pentry->pNext;
-                    if (pfree == table->sentinel) {
-                        if (pprev)
-                            pprev->pNext = table->sentinel;
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(*pentry), pfree, sizeof(*pentry));
-                        pfree->pNext = 0;
-                    }
-                    ++table->free;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData::ItemEntry*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData::ItemEntry*>::TableEntry*, unsigned int, const int&, BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData::ItemEntry*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140c150a0  bscore/BSTScatterTable.h:606
-namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent {
-// Bucket of a scatter table keyed by an 8-byte value.
-struct BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr {
-    uint64_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* pNext;
-};
-
-// Scatter table header; the entry storage is passed separately.
-struct ScatterTable64 {
-    uint32_t pad00;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t pad0C;
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* sentinel;
-};
-
-// src: reasoned name; BSTScatterTable-style remove: unlinks the entry with the key from its chain.
-bool ScatterTable64_Remove(ScatterTable64* table, BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* apTable, uint32_t auiHashValue, const uint64_t* arKey)
-{
-    bool removed = false;
-    if (apTable) {
-        BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* pentry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (pentry->pNext) {
-            BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* pprev = 0;
-            do {
-                if (pentry->Key == *arKey) {
-                    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* pfree = pentry->pNext;
-                    removed = true;
-                    if (pfree == table->sentinel) {
-                        if (pprev) {
-                            pprev->pNext = table->sentinel;
-                        }
-                        pentry->pNext = 0;
-                    } else {
-                        pentry->pNext = 0;
-                        memcpy_s(pentry, sizeof(BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr), pfree, sizeof(BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr));
-                        pfree->pNext = 0;
-                    }
-                    ++table->freeCount;
-                } else {
-                    pprev = pentry;
-                    pentry = pentry->pNext;
-                }
-            } while (!removed && pentry != table->sentinel);
-        }
-    }
-    return removed;
-}
-}   // namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::ConditionalRemoveAt(BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*, unsigned int, const BGSComponent* const&, BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::AlwaysMatchFunctor&);
 
 // @f4 0x140c15260  game/interface/PipboyArray.h:158
 namespace ns_PipboyArray_CreateElement_unsigned_int {
@@ -7896,114 +7803,15 @@ BSContainer::ForEachResult BGSInventoryItem::BGSInventoryItem_ForEachStack_lambd
 }   // namespace ns_BGSInventoryItem_ForEachStack_lambda_f61abdd6
 
 // @f4 0x140c16e80  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData {
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-	uint32_t Key;
-	void* Value;
-	BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-	uint32_t unk00;
-	uint32_t uiSize;
-	uint64_t unk08;
-	BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pTerminator;
-};
-
-// Finds the entry for key in the bucket chain and copies its value out.
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData(BSTScatterTableKernel* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, uint32_t auiHashValue, const uint32_t* aKey, void** aValue)
-{
-	BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* found = NULL;
-	if (apTable)
-	{
-		BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entry = &apTable[auiHashValue & (table->uiSize - 1)];
-		if (entry && entry->pNext)
-		{
-			do
-			{
-				if (entry->Key == *aKey)
-				{
-					found = entry;
-					break;
-				}
-				entry = entry->pNext;
-			} while (entry && entry != table->pTerminator);
-		}
-	}
-	bool ok = found != NULL;
-	if (ok)
-		*aValue = found->Value;
-	return ok;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData::ItemEntry*>::TableKernel::GetAt(const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData::ItemEntry*>::TableEntry*, unsigned int, const int&, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData::ItemEntry*&) const;
 
 // @f4 0x140c16ef0  bscore/BSTScatterTable.h:342
-bool BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData(HashMapCtl* map, BucketNode** table, unsigned int want,
-                   const unsigned long long* keyp, unsigned long long* outValue)
-{
-    BucketNode* hit = NULL;
-    if (table != NULL) {
-        unsigned int m = map->bucketCount - 1;
-        unsigned long long idx = (unsigned long long)(m & want);
-        BucketNode* nd = (BucketNode*)((unsigned char*)table + idx * 3ULL * 8ULL);
-        if (nd != NULL && nd->next != NULL) {
-            unsigned long long key = *keyp;
-            do {
-                if (nd->key == key) {
-                    hit = nd;
-                    break;
-                }
-                nd = nd->next;
-            } while (nd != NULL && nd != map->end);
-        }
-    }
-    bool found = (hit != NULL);
-    if (found) {
-        *outValue = hit->value;
-    }
-    return found;
-}
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*, unsigned int, const BGSComponent* const&, PipboyObject*&) const;
 
 // @f4 0x140c16fc0  bscore/BSTScatterTable.h:342
-namespace ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor {
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct HashTable
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int free;
-    unsigned int pad0C;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* sentinel;
-};
-
-bool BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor(HashTable* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, unsigned int auiHashValue, const unsigned int* aKey)
-{
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* found = 0;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->capacity - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->sentinel);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor
+namespace ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor::ItemEntry*>::TableKernel::GetAt(const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor::ItemEntry*>::TableEntry*, unsigned int, const int&, BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_int_PipboyInventoryData_ItemEntry_NoOpPreviousValueFunctor::ItemEntry*>::TableKernel::NoOpPreviousValueFunctor&) const;
 
 // @f4 0x140c17030  game/interface/PipboyObject.h:102
 namespace ns_PipboyObject_GetMember_PipboyPrimitiveValue_int {
@@ -8345,54 +8153,8 @@ bool IsInArray(BSTEventSinkPerkValueEvents_PerkValueChangedEventPtrArray& arArra
 }   // namespace ns_IsInArray_BSTEventSink_PerkValueEvents_PerkValueChangedEvent
 
 // @f4 0x140c174b0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_BGSInventoryItem {
-struct BSTScatterTableEntry {
-    void* Item;
-    void* pNext;
-};
-
-struct EntryTable {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t EntryPages_Root_pVoidPrev;
-    uint64_t EntryPages_Root_pVoidNext;
-    BSTScatterTableEntry* entries;
-};
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_BGSInventoryItem(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry*, BSTScatterTableEntry*), bool abFreeMemory)
-{
-    BSTScatterTableEntry* pentry = table->entries;
-    if (pentry) {
-        for (uint32_t uisize = table->count; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
-    }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_BGSInventoryItem
+namespace ns_BSTScatterTableBase_KillTable_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template void BSTSet<ns_BSTScatterTableBase_KillTable_BGSInventoryItem::Stack const*>::TableBase::KillTable(void (&)(const ns_BSTScatterTableBase_KillTable_BGSInventoryItem::Stack* const&, const ns_BSTScatterTableBase_KillTable_BGSInventoryItem::Stack* const&), bool);
 
 // @f4 0x140c17580  bscore/bstarrayalg.inl:99
 namespace ns_QuickSort_PipboyObject_ItemEntrySorter_BSTArrayHeapAllocator {
@@ -8676,112 +8438,10 @@ bool ScatterTable::InsertEntry(BSTScatterTableEntry* entries, uint32_t auiHashVa
 }   // namespace ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor
 
 // @f4 0x140c17a70  bscore/BSTScatterTable.h:527
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID {
-struct BSTScatterTableEntry {
-    uint32_t Item;
-    BSTScatterTableEntry* pNext;
-    BSTScatterTableEntry(const uint32_t& newKey, BSTScatterTableEntry* nextEntry)
-        : Item(newKey), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy(ScatterTable* table, BSTScatterTableEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry* sentinel;
-    int SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t hash, const uint32_t* key);
-};
-
-// src: PC_PDB_2019 0x140c17a70
-int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry* entries, uint32_t auiHashValue, const uint32_t* aKey) {
-    int result = 0;
-    if (entries) {
-        BSTScatterTableEntry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry(*aKey, sentinel);
-            --freeCount;
-            result = 1;
-        } else {
-            BSTScatterTableEntry* cur = phead;
-            do {
-                if (cur->Item == *aKey) {
-                    result = -1;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry* freeEntry = BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Item, 0);
-                    BSTScatterTableEntry* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry(*aKey, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry), phead, sizeof(BSTScatterTableEntry));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry(*aKey, sentinel);
-                    }
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID
+template int BSTSet<ENUM_FORM_ID>::TableKernel::SetAtIfNotPresent(BSTSet<ENUM_FORM_ID>::TableEntry*, unsigned int, const ENUM_FORM_ID&, const ENUM_FORM_ID&, BSTSet<ENUM_FORM_ID>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140c17bc0  bscore/BSTScatterTable.h:1098
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-// BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel: inserts a 32-bit key into a scatter table: the key is hashed (BSCRC32_GenerateCRC_2), then the insert at that
-// hash (BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID, with the two given values) is tried; while it reports the table full (0), the table grows
-// (BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy) and the insert is tried again. The answer is whether the insert answered 1. The table is a private
-// stand-in of BSTScatterTable (CommonLibF4 BSTHashMap.h) with field names in own words until include/ has it.
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);  // the engine's hash of a 32-bit key
-
-inline uint32_t HashKey(const uint32_t& key)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, key, 0);
-    return hash;
-}
-
-class BSTScatterTableBase
-{
-public:
-    struct Entry;
-
-    bool BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint32_t& key, void* first, void* second);
-    uint32_t BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(Entry* entries, uint32_t hash, const uint32_t& key, void* first, void* second);
-    void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy();   // grows the table
-
-    uint8_t unknown000[0x20];
-    Entry* pTable;
-};
-
-bool BSTScatterTableBase::BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel(const uint32_t& aKey, void* aValue, void* arPreviousValue)
-{
-    uint32_t hash = HashKey(aKey);
-    int iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(pTable, hash, aKey, aValue, arPreviousValue);
-    while (iresult == 0)
-    {
-        BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy();
-        iresult = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(pTable, hash, aKey, aValue, arPreviousValue);
-    }
-    return iresult == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID_BSTSetKeyValuePolicy_BSTScatterTableKernel
+template bool BSTSet<ENUM_FORM_ID>::TableBase::SetAtIfNotPresentImpl(const ENUM_FORM_ID&, const ENUM_FORM_ID&, BSTSet<ENUM_FORM_ID>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140c17c60  bscore/BSTScatterTable.h:1058
 namespace ns_BSTScatterTableBase_SetAtImpl_int_PipboyInventoryData_ItemEntry_BSTScatterTableKernel {
@@ -8828,22 +8488,8 @@ void BSTScatterTableBase_SetAtImpl_BGSComponent_PipboyObject_BSTScatterTableKern
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSComponent_PipboyObject_BSTScatterTableKernel
 
 // @f4 0x140c17d80  bscore/BSTScatterTable.h:1058
-namespace ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel {
-void BSTScatterTableBase_Rehash_BGSInventoryItem(ScatterTable* table);
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t mode);
-bool BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(ScatterTable* table, void* entries, uint32_t hash, const uint64_t* key, uint64_t value, uint64_t extra);
-
-// Inserts a key and value into the table, growing it until the insert succeeds.
-void BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel(ScatterTable* table, const uint64_t* aKey, uint64_t aValue, uint64_t arPreviousValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    const uint32_t keyHash = hash;
-    while (!BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(table, table->entries, keyHash, aKey, aValue, arPreviousValue)) {
-        BSTScatterTableBase_Rehash_BGSInventoryItem(table);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel
+namespace ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel { class Stack; }   // BGSInventoryItem::Stack
+template bool BSTSet<ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel::Stack const*>::TableBase::SetAtImpl(const ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel::Stack* const&, const ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel::Stack* const&, BSTSet<ns_BSTScatterTableBase_SetAtImpl_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableKernel::Stack const*>::TableKernel::NoOpPreviousValueFunctor&);
 
 // @f4 0x140c18010  bscore/bstarrayalg.inl:336
 namespace ns_SortedInsert_PipboyObject_ItemEntrySorter_BSTArrayHeapAllocator {
@@ -9041,54 +8687,8 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor(layout::BS
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_dtor
 
 // @f4 0x140c188d0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_BGSInventoryItem {
-struct Entry {
-    uint64_t field_00;
-    void* resource;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    Counts counts;
-    uint32_t uiLastFree;
-    uint8_t field_10[16];
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem(Entry* entry, Entry* source);
-void MemoryManager_UpdateInitState(void* heap, void* guard);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_BGSInventoryItem(BSTScatterTableBase* container)
-{
-    Entry* entries = container->pTable;
-    if (entries) {
-        Entry* entry = entries;
-        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
-            if (entry->resource) {
-                BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem(entry, entry);
-                entry->resource = 0;
-            }
-            ++entry;
-        }
-        void* block = container->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->pTable = 0;
-        container->uiLastFree = 0;
-    } else {
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_BGSInventoryItem
+namespace ns_BSTScatterTableBase_dtor_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template BSTSet<ns_BSTScatterTableBase_dtor_BGSInventoryItem::Stack const*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c18a30  game/interface/PipboyPrimitiveValue.h:78
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_dtor {
@@ -9631,88 +9231,18 @@ void* BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate()
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Allocate
 
 // @f4 0x140c199b0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData
+namespace ns_BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template BSTScatterTableEntry<int, ns_BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData::ItemEntry*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<int, ns_BSTScatterTableHeapAllocator_Allocate_PipboyInventoryData::ItemEntry*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140c19a00  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSComponent {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSComponent(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSComponent
+template BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<BGSComponent const*, PipboyObject*, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140c19a50  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem
+namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template BSTScatterTableEntry<ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem::Stack const*, ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem::Stack const*, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem::Stack const*, ns_BSTScatterTableHeapAllocator_Allocate_BGSInventoryItem::Stack const*, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140c19aa0  bscore/BSTScatterTable.h:1665
-namespace ns_BSTScatterTableHeapAllocator_Allocate_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-class MemoryManager;
-class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-void* BSTScatterTableHeapAllocator_Allocate_ENUM_FORM_ID_BSTSetKeyValuePolicy(ArrayAllocator*, uint32_t auiCount)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Allocate_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<ENUM_FORM_ID, ENUM_FORM_ID, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140c19c20  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_PipboyInventoryData_StackEntry_BSScrapArrayAllocator_Clear { struct StackEntry; }   // PipboyInventoryData::StackEntry
@@ -9849,23 +9379,8 @@ void BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate(void*, void*
 }   // namespace ns_BSTListHeapAllocator_PipboyInventoryData_StackEntry_Deallocate
 
 // @f4 0x140c19f00  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem
+namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem::Stack const*, ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem::Stack const*, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem::Stack const*, ns_BSTScatterTableHeapAllocator_Deallocate_BGSInventoryItem::Stack const*, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140c19f40  bscore/bstlist.inl:1077
 namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList {
@@ -9887,458 +9402,47 @@ void BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList(lay
 }   // namespace ns_BSTList_PipboyInventoryData_StackEntry_BSTListHeapAllocator_DestroyList
 
 // @f4 0x140c1a0c0  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2 {
-// One entry of the hash map: key, value, chain link.
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr {
-    uint32_t Key;            // 00
-    void* Value;             // 08
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;    // 10 (null when the slot is empty)
-};
-
-// A BSTScatterTable keyed by uint32_t.
-struct BSTScatterTableKernel {
-    char pad00[4];
-    uint32_t uiSize;          // 04
-    char pad08[8];
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pTerminator;   // 10 (end of chain)
-
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries, uint32_t hash, const uint32_t& key);
-};
-
-// BSTScatterTable::find: the entry for `key` in the chain of its bucket, or null.
-BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, uint32_t aHashValue, const uint32_t& aKey)
-{
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* presult = NULL;
-    if (apTable != NULL)
-    {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry != NULL && pentry->pNext != NULL)
-        {
-            do
-            {
-                if (pentry->Key == aKey)
-                {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->pNext;
-            } while (pentry != NULL && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2
+namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2 { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2::ItemEntry*>::TableEntry* BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2::ItemEntry*>::TableKernel::GetAt(const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_int_PipboyInventoryData_PipboyInventoryData_2::ItemEntry*>::TableEntry*, unsigned int, const int&) const;
 
 // @f4 0x140c1a120  bscore/BSTScatterTable.h:301
-namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData_2 {
-struct BSTScatterTableKernel {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint64_t m_next;
-    TableEntry* pTerminator;
-
-    TableEntry* BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData_2(TableEntry* table, uint32_t hash, const uint64_t& key) const; // src: reasoned name (BSTScatterTable find)
-};
-
-TableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData_2(TableEntry* apTable, uint32_t aHashValue, const uint64_t& aKey) const {
-    TableEntry* presult = 0;
-    if (apTable) {
-        TableEntry* pentry = &apTable[aHashValue & (uiSize - 1)];
-        if (pentry && pentry->next) {
-            uint64_t k = aKey;
-            do {
-                if (pentry->key == k) {
-                    presult = pentry;
-                    break;
-                }
-                pentry = pentry->next;
-            } while (pentry && pentry != pTerminator);
-        }
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetAt_BSTScatterTableTraits_BGSComponent_PipboyObject_PipboyInventoryData_2
+template const BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry* BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::GetAt(const BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*, unsigned int, const BGSComponent* const&) const;
 
 // @f4 0x140c1a1d0  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_PipboyInventoryData {
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr {
-    uint32_t Key;
-    uint32_t unk04;
-    void* Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t unk00;
-    uint32_t uiSize;
-    uint8_t unk08[0x8];
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pTerminator;
-    uint8_t unk18[0x8];
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
-
-// Looks the key up in the table and copies its value out when present.
-bool BSTScatterTableBase_GetAtImpl_PipboyInventoryData(BSTScatterTableBase* table, const uint32_t* aKey, void** aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* found = nullptr;
-    if (table->pTable) {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entry = &table->pTable[hash & (table->uiSize - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    bool present = found != nullptr;
-    if (present)
-        *aValue = found->Value;
-    return present;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_PipboyInventoryData
+namespace ns_BSTScatterTableBase_GetAtImpl_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableBase_GetAtImpl_PipboyInventoryData::ItemEntry*>::TableBase::GetAtImpl(const int&, ns_BSTScatterTableBase_GetAtImpl_PipboyInventoryData::ItemEntry*&) const;
 
 // @f4 0x140c1a260  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSComponent {
-void BSCRC32_GenerateCRC_uint64(uint32_t *hash, const void *key, uint32_t unk);
-
-// One chained entry of the map: the key, the value and the next entry.
-struct BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr {
-    const void *Key;    // +0x00
-    uint64_t Value;     // +0x08
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *pNext;    // +0x10
-};
-
-// The map: a bucket array of chained entries plus the end marker it stops at.
-struct BSTScatterTableBase {
-    uint32_t unk000;      // +0x00
-    uint32_t uiSize;        // +0x04
-    uint32_t uiFree;      // +0x08
-    uint32_t uiLastFree;      // +0x0c
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *pTerminator;       // +0x10
-    uint64_t unk018;      // +0x18
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *pTable;   // +0x20
-};
-
-bool BSTScatterTableBase_GetAtImpl_BGSComponent(BSTScatterTableBase *table, const void **aKey, uint64_t *aValue)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *found = 0;
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *buckets = table->pTable;
-    if (buckets) {
-        uint64_t index = (table->uiSize - 1) & (uint64_t)hash;
-        BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr *entry = &buckets[index];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->pTerminator);
-        }
-    }
-
-    bool result = found != 0;
-    if (result)
-        *aValue = found->Value;
-
-    return result;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSComponent
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableBase::GetAtImpl(const BGSComponent* const&, PipboyObject*&) const;
 
 // @f4 0x140c1a300  bscore/BSTScatterTable.h:1133
-namespace ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableEntry {
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableBase {
-    uint32_t f00;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-    uint64_t f18;
-    BSTScatterTableEntry* pTable;
-
-    // Looks up a 64-bit key in the scatter table and stores it on hit.
-    // src: reasoned name
-    bool Find(const uint64_t* key, uint64_t* out);
-};
-
-bool BSTScatterTableBase::Find(const uint64_t* aKey, uint64_t* aValue) {
-    uint32_t h;
-    BSCRC32_GenerateCRC_uint64(&h, *aKey, 0);
-    BSTScatterTableEntry* found = 0;
-    if (pTable) {
-        BSTScatterTableEntry* cur = &pTable[h & (uiSize - 1)];
-        if (cur && cur->pNext) {
-            uint64_t k = *aKey;
-            do {
-                if (cur->Item == k) {
-                    found = cur;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur && cur != pTerminator);
-        }
-    }
-    bool ok = (found != 0);
-    if (ok) {
-        *aValue = found->Item;
-    }
-    return ok;
-}
-}   // namespace ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem
+namespace ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template bool BSTSet<ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem::Stack const*>::TableBase::GetAtImpl(const ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem::Stack* const&, const ns_BSTScatterTableBase_GetAtImpl_BGSInventoryItem::Stack*&) const;
 
 // @f4 0x140c1a3a0  bscore/bstset.h:68
-namespace ns_BSTSetBase_GetIsElement_BGSInventoryItem {
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-
-struct BSTScatterTableEntry { uint64_t Item; BSTScatterTableEntry* pNext; };
-
-struct BSTScatterTable {
-    uint32_t pad0;
-    uint32_t uiSize;
-    uint8_t pad8[8];
-    BSTScatterTableEntry* pTerminator;
-    uint8_t pad18[8];
-    BSTScatterTableEntry* pTable;
-
-    __forceinline BSTScatterTableEntry* find(const uint64_t& key)
-    {
-        uint32_t hash;
-        BSCRC32_GenerateCRC_uint64(&hash, key, 0);
-        BSTScatterTableEntry* result = 0;
-        if (pTable) {
-            BSTScatterTableEntry* e = &pTable[hash & (uiSize - 1)];
-            if (e && e->pNext) {
-                do {
-                    if (e->Item == key) { result = e; break; }
-                    e = e->pNext;
-                } while (e && e != pTerminator);
-            }
-        }
-        return result;
-    }
-};
-
-struct Owner {
-    uint8_t pad0[0x8];
-    BSTScatterTable table;
-};
-
-// src: reasoned name (hash-set membership test)
-bool ScatterSetContains(Owner* owner, const uint64_t& arElem)
-{
-    return owner->table.find(arElem) ? true : false;
-}
-}   // namespace ns_BSTSetBase_GetIsElement_BGSInventoryItem
+namespace ns_BSTSetBase_GetIsElement_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template bool BSTSet<ns_BSTSetBase_GetIsElement_BGSInventoryItem::Stack const*>::SetBase::GetIsElement(const ns_BSTSetBase_GetIsElement_BGSInventoryItem::Stack* const&) const;
 
 // @f4 0x140c1a430  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData {
-// BSTScatterTableEntry<int, PipboyInventoryData::ItemEntry*>: one slot of the hash table.
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr {
-    uint32_t Key;
-    void* Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys int and values PipboyInventoryData::ItemEntry*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* GetNewEntry(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable)
-{
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData::ItemEntry*>::TableEntry* BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData::ItemEntry*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetNewEntry_PipboyInventoryData::ItemEntry*>::TableEntry*);
 
 // @f4 0x140c1a490  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSComponent {
-// BSTScatterTableEntry<BGSComponent*, PipboyObject*>: one slot of the hash table.
-struct BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr {
-    void* Key;
-    void* Value;
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* pNext;
-};
-
-// BSTScatterTableKernel for keys BGSComponent* and values PipboyObject*: the counts of a hash table.
-struct BSTScatterTableKernel {
-    uint32_t pad00;
-    uint32_t uiSize;   // a power of two
-    uint32_t uiFree;
-    uint32_t uiLastFree;  // where the search for a free entry goes on
-
-    // BSTScatterTableKernel::GetNewEntry  // src: modding community (Buffout 4 PDB)
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* GetNewEntry(BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* entries);
-};
-
-// Takes a free entry: walks down from freeIndex (wrapping) to the next entry that is not in use.
-BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* apTable)
-{
-    BSTScatterTableEntry_BGSComponent_ptr_PipboyObject_ptr* presult = nullptr;
-    if (uiFree) {
-        uint32_t mask = uiSize - 1;
-        do {
-            uiLastFree = (uiLastFree - 1) & mask;
-            if (!apTable[uiLastFree].pNext) {
-                presult = &apTable[uiLastFree];
-            }
-        } while (!presult);
-        --uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSComponent
+template BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry* BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::GetNewEntry(BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*);
 
 // @f4 0x140c1a4f0  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;     // 00
-    BSTScatterTableEntry* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BGSInventoryItem(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem
+namespace ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template BSTSet<ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem::Stack const*>::TableEntry* BSTSet<ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem::Stack const*>::TableKernel::GetNewEntry(BSTSet<ns_BSTScatterTableKernel_GetNewEntry_BGSInventoryItem::Stack const*>::TableEntry*);
 
 // @f4 0x140c1a540  bscore/BSTScatterTable.h:236
-namespace ns_BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry
-{
-    uint64_t value;     // 00
-    BSTScatterTableEntry* pNext;    // 08
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unk00;       // 00
-    uint32_t uiSize;    // 04
-    uint32_t uiFree;   // 08
-    uint32_t uiLastFree;  // 0C
-};
-
-// Finds an unused entry in the table's storage, scanning down from the last free slot.
-BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy(BSTScatterTableKernel* table, BSTScatterTableEntry* apTable)
-{
-    BSTScatterTableEntry* presult = 0;
-    if (table->uiFree != 0) {
-        uint32_t mask = table->uiSize - 1;
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
-            BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
-            if (pentry->pNext == 0) {
-                presult = pentry;
-            }
-        } while (presult == 0);
-        --table->uiFree;
-    }
-    return presult;
-}
-}   // namespace ns_BSTScatterTableKernel_GetNewEntry_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template BSTSet<ENUM_FORM_ID>::TableEntry* BSTSet<ENUM_FORM_ID>::TableKernel::GetNewEntry(BSTSet<ENUM_FORM_ID>::TableEntry*);
 
 // @f4 0x140c1a590  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData {
-// addr: 0x140cd2190
-// src: reasoned name
-
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr {
-    char pad[0x10];
-    void* pNext;
-};
-
-BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* BSTScatterTableKernel_GetOccupied_PipboyInventoryData(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apStart, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apEnd)
-{
-    auto keepGoing = [](BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* c, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* e) {
-        return c < e && c->pNext == nullptr;
-    };
-    while (keepGoing(apStart, apEnd))
-        apStart = (BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr*)((char*)apStart + 0x18);
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData::ItemEntry*>::TableEntry* BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData::ItemEntry*>::TableKernel::GetOccupied(BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData::ItemEntry*>::TableEntry*, const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_GetOccupied_PipboyInventoryData::ItemEntry*>::TableEntry*);
 
 // @f4 0x140c1a5b0  bscore/BSTScatterTable.h:171
-namespace ns_BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID {
-// BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID: the first entry in [a_begin, a_end) whose pointer at +0x08 is set (a_end when none is).
-// src: reasoned (name unknown); the skip test as a call keeps the loop top-tested (chaosen3)
-struct BSTScatterTableEntry {
-    uint64_t unk00;  // 00
-    void*    pNext;  // 08
-};
-
-// An entry is skipped while it is inside the range and its pointer is empty.
-static bool IsEmpty(const BSTScatterTableEntry* a_it, const BSTScatterTableEntry* a_end)
-{
-    return a_it < a_end && a_it->pNext == 0;
-}
-
-BSTScatterTableEntry* BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID(BSTScatterTableEntry* apStart, BSTScatterTableEntry* apEnd)
-{
-    while (IsEmpty(apStart, apEnd)) {
-        ++apStart;
-    }
-    return apStart;
-}
-}   // namespace ns_BSTScatterTableKernel_GetOccupied_ENUM_FORM_ID
+template BSTSet<ENUM_FORM_ID>::TableEntry* BSTSet<ENUM_FORM_ID>::TableKernel::GetOccupied(BSTSet<ENUM_FORM_ID>::TableEntry*, const BSTSet<ENUM_FORM_ID>::TableEntry*);
 
 // @f4 0x140c1a5d0  game/interface/PipboyPrimitiveValue.h:234
 unsigned char PipboyPrimitiveValue_int_GetType(void* self)
@@ -10386,92 +9490,22 @@ bool PipboyPrimitiveValue<bool>::GetType() const
 }   // namespace ns_PipboyPrimitiveValue_bool_GetType
 
 // @f4 0x140c1a620  bscore/bsthashmap.h:394
-namespace ns_BSTHashMapBase_GetValue_int {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTHashMapBase_GetValue_int(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTHashMapBase_GetValue_int
+namespace ns_BSTHashMapBase_GetValue_int { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTHashMap<int, ns_BSTHashMapBase_GetValue_int::ItemEntry*>::MapBase::GetValue(const BSTDefaultScatterTable<int, ns_BSTHashMapBase_GetValue_int::ItemEntry*>::TableBase::ConstIterator&, ns_BSTHashMapBase_GetValue_int::ItemEntry*&) const;
 
 // @f4 0x140c1a640  bscore/BSTScatterTable.h:1369
-namespace ns_BSTScatterTableBase_GetValueImpl_int {
-struct StandInStruct {
-    uint64_t pCurr;
-    uint64_t pEnd;
-};
-
-void BSTScatterTableBase_GetValueImpl_int(uint64_t* a, StandInStruct* aWhere, uint64_t* aValue)
-{
-    uint64_t* ptr = (uint64_t*)aWhere->pCurr;
-    if (ptr != 0)
-    {
-        *aValue = ptr[1];
-    }
-}
-}   // namespace ns_BSTScatterTableBase_GetValueImpl_int
+namespace ns_BSTScatterTableBase_GetValueImpl_int { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTDefaultScatterTable<int, ns_BSTScatterTableBase_GetValueImpl_int::ItemEntry*>::TableBase::GetValueImpl(const BSTDefaultScatterTable<int, ns_BSTScatterTableBase_GetValueImpl_int::ItemEntry*>::TableBase::ConstIterator&, ns_BSTScatterTableBase_GetValueImpl_int::ItemEntry*&) const;
 
 // @f4 0x140c1a660  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSComponent_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSComponent_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSComponent_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<BGSComponent const*>::Hash(const BGSComponent* const&) const;
 
 // @f4 0x140c1a680  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash {
-struct Key;
-struct Context;
-
-// A 32-bit handle.  src: reasoned name
-struct Handle {
-    uint32_t value;
-};
-
-void BSCRC32_GenerateCRC_uint64(Handle* handle, Key* key, int flags);
-
-// Returns the handle for the key.
-uint32_t BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash(Context* context, Key** aKey)
-{
-    Handle handle;
-    BSCRC32_GenerateCRC_uint64(&handle, *aKey, 0);
-    return handle.value;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash
+namespace ns_BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash { class Stack; }   // BGSInventoryItem::Stack
+template unsigned int BSTScatterTableDefaultHashPolicy<ns_BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash::Stack const*>::Hash(const ns_BSTScatterTableDefaultHashPolicy_BGSInventoryItem_Stack_Hash::Stack* const&) const;
 
 // @f4 0x140c1a6a0  bscore/BSTScatterTable.h:1634
-namespace ns_BSTScatterTableDefaultHashPolicy_ENUM_FORM_ID_Hash {
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t flag);
-
-uint32_t BSTScatterTableDefaultHashPolicy_ENUM_FORM_ID_Hash(void* self, const uint32_t* aKey)
-{
-    uint32_t result;
-    BSCRC32_GenerateCRC_2(&result, *aKey, 0);
-    return result;
-}
-}   // namespace ns_BSTScatterTableDefaultHashPolicy_ENUM_FORM_ID_Hash
+template unsigned int BSTScatterTableDefaultHashPolicy<ENUM_FORM_ID>::Hash(const ENUM_FORM_ID&) const;
 
 // @f4 0x140c1a7e0  game/interface/PipboyInventoryData.cpp:1153
 namespace ns_ItemEntrySorter_HealthSorter {
@@ -10533,10 +9567,11 @@ template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*, BS
 template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::MoveItems(unsigned int, unsigned int, unsigned int);
 
 // @f4 0x140c1ac10  bscore/BSTScatterTable.h:148
-// Does nothing (an empty override or callback).
 void BSTScatterTableKernel_NoOpFunctor_BGSInventoryItem()
 {
 }
+namespace ns_BSTScatterTableKernel_140c1ac10 { class Stack; }   // BGSInventoryItem::Stack
+template void BSTSet<ns_BSTScatterTableKernel_140c1ac10::Stack const*>::TableKernel::NoOpFunctor(const ns_BSTScatterTableKernel_140c1ac10::Stack* const&, const ns_BSTScatterTableKernel_140c1ac10::Stack* const&);
 
 // @f4 0x140c1ac20  game/interface/PipboyPrimitiveValue.h:102
 namespace ns_PipboyPrimitiveValue_int_OnValueChanged {
@@ -10617,88 +9652,12 @@ void* ActorValue_QARMOR_PERKS()
 }   // namespace ns_ActorValue_QARMOR_PERKS
 
 // @f4 0x140c1aca0  bscore/BSTScatterTable.h:360
-namespace ns_BSTScatterTableKernel_QContainsKey_int {
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    unsigned int pad00;
-    unsigned int uiSize;
-    unsigned int uiFree;
-    unsigned int pad0C;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pTerminator;
-};
-
-bool BSTScatterTableKernel_QContainsKey_int(BSTScatterTableKernel* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* apTable, unsigned int auiHashValue, const unsigned int* aKey)
-{
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* found = 0;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entry;
-    if (apTable) {
-        entry = &apTable[auiHashValue & (table->uiSize - 1)];
-        if (entry && entry->pNext != 0) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-            } while (entry && entry != table->pTerminator);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableKernel_QContainsKey_int
+namespace ns_BSTScatterTableKernel_QContainsKey_int { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_QContainsKey_int::ItemEntry*>::TableKernel::QContainsKey(const BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_QContainsKey_int::ItemEntry*>::TableEntry*, unsigned int, const int&) const;
 
 // @f4 0x140c1ad00  bscore/BSTScatterTable.h:1138
-namespace ns_BSTScatterTableBase_QContainsKeyImpl_int {
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, int unused);
-
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-    unsigned int Key;     // 0x00
-    void* Value;          // 0x08
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;      // 0x10
-};
-
-struct HashTable
-{
-    unsigned int pad;     // 0x00
-    unsigned int capacity; // 0x04
-    unsigned int free;    // 0x08
-    unsigned int grow;    // 0x0C
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* eol;       // 0x10
-    void* allocator;      // 0x18
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries;   // 0x20
-};
-
-bool BSTScatterTableBase_QContainsKeyImpl_int(HashTable* table, const unsigned int* aKey)
-{
-    unsigned int hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* found = 0;
-    if (table->entries) {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entry = &table->entries[hash & (table->capacity - 1)];
-        if (entry && entry->pNext) {
-            do {
-                if (entry->Key == *aKey) {
-                    found = entry;
-                    break;
-                }
-                entry = entry->pNext;
-                if (!entry)
-                    break;
-            } while (entry != table->eol);
-        }
-    }
-    return found ? true : false;
-}
-}   // namespace ns_BSTScatterTableBase_QContainsKeyImpl_int
+namespace ns_BSTScatterTableBase_QContainsKeyImpl_int { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableBase_QContainsKeyImpl_int::ItemEntry*>::TableBase::QContainsKeyImpl(const int&) const;
 
 // @f4 0x140c1ae50  bscore/bstevent.h:131
 namespace ActorValueEvents { struct ActorValueChangedEvent; }
@@ -10725,423 +9684,35 @@ namespace PerkValueEvents { struct PerkValueChangedEvent; }
 template void BSTEventSource<PerkValueEvents::PerkValueChangedEvent>::RegisterSink(BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*);
 
 // @f4 0x140c1b870  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_PipboyInventoryData {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr
-{
-    unsigned int Key;
-    unsigned int pad04;
-    void* Value;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_PipboyInventoryData
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries;
-};
-
-void BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_PipboyInventoryData* table, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries, unsigned int hash, BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* source);
-
-void BSTScatterTableBase_Rehash_PipboyInventoryData(Table_BSTScatterTableBase_Rehash_PipboyInventoryData* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* entries = (BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry_int_PipboyInventoryData_ItemEntry_ptr* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Key, 0);
-                BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_PipboyInventoryData
+namespace ns_BSTScatterTableBase_Rehash_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template void BSTDefaultScatterTable<int, ns_BSTScatterTableBase_Rehash_PipboyInventoryData::ItemEntry*>::TableBase::Rehash();
 
 // @f4 0x140c1b980  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSComponent {
-// src: modding community
-struct MemoryManager;
-// src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-// src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-// src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
-// src: reasoned
-extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-
-// src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-// src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
-
-// src: modding community
-struct BSTScatterTable;
-// src: reasoned
-extern "C" void BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(
-    BSTScatterTable* table,
-    ScatterEntry* entries,
-    uint32_t hash,
-    ScatterEntry* sourceEntry);
-
-// BSTScatterTable  // src: modding community
-struct BSTScatterTable {
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFree;
-    const ScatterEntry* sentinel;
-    uint64_t allocatorTag;
-    ScatterEntry* entries;
-
-    // BSTScatterTable<uint64_t, uint64_t>::Grow instantiation; exact owner unverified
-    void BSTScatterTableBase_Rehash_BGSComponent();
-};
-
-void BSTScatterTable::BSTScatterTableBase_Rehash_BGSComponent() {
-    uint32_t oldCapacity = capacity;
-    ScatterEntry* poldTable = entries;
-    uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
-
-    ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
-    capacity = uinewsize;
-    freeCount = uinewsize;
-    entries = newEntries;
-    lastFree = uinewsize;
-
-    if (newEntries) {
-        ScatterEntry* cur = newEntries;
-        for (uint32_t count = uinewsize; count != 0; --count) {
-            cur->next = nullptr;
-            ++cur;
-        }
-    }
-
-    if (poldTable) {
-        ScatterEntry* pentry = poldTable;
-        uint32_t uioldsize = oldCapacity;
-        while (uioldsize != 0) {
-            --uioldsize;
-            if (pentry->next != nullptr) {
-                uint32_t hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->key, 0);
-                BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(this, entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSComponent
+template void BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableBase::Rehash();
 
 // @f4 0x140c1ba90  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_BGSInventoryItem {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_uint64(unsigned int* hash, unsigned __int64 key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned __int64 Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_BGSInventoryItem
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(Table_BSTScatterTableBase_Rehash_BGSInventoryItem* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_BGSInventoryItem(Table_BSTScatterTableBase_Rehash_BGSInventoryItem* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_uint64(&hash, pentry->Item, 0);
-                BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_BGSInventoryItem
+namespace ns_BSTScatterTableBase_Rehash_BGSInventoryItem { class Stack; }   // BGSInventoryItem::Stack
+template void BSTSet<ns_BSTScatterTableBase_Rehash_BGSInventoryItem::Stack const*>::TableBase::Rehash();
 
 // @f4 0x140c1bba0  bscore/BSTScatterTable.h:916
-namespace ns_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-// Hash table grow: doubles the slot count (8 when empty), makes a new slot
-// array, marks every slot empty, then re-inserts each used old slot and frees
-// the old array.
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, size_t size, unsigned int alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
-void BSCRC32_GenerateCRC_2(unsigned int* hash, unsigned int key, unsigned int seed);
-
-struct BSTScatterTableEntry
-{
-    unsigned int Item;
-    unsigned int pad04;
-    BSTScatterTableEntry* pNext;
-};
-
-struct Table_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy
-{
-    unsigned int pad00;
-    unsigned int capacity;
-    unsigned int freeCount;
-    unsigned int freeIndex;
-    void* pad10;
-    void* sentinel;
-    BSTScatterTableEntry* entries;
-};
-
-void BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* table, BSTScatterTableEntry* entries, unsigned int hash, BSTScatterTableEntry* source);
-
-void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(Table_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy* table)
-{
-    unsigned int uioldsize = table->capacity;
-    BSTScatterTableEntry* poldTable = table->entries;
-    unsigned int uinewsize = uioldsize ? uioldsize * 2 : 8;
-
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTScatterTableEntry* entries = (BSTScatterTableEntry*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (size_t)uinewsize * sizeof(BSTScatterTableEntry), 0, false);
-    table->capacity = uinewsize;
-    table->freeCount = uinewsize;
-    table->entries = entries;
-    table->freeIndex = uinewsize;
-
-    if (entries)
-    {
-        for (unsigned int n = uinewsize; n; --n)
-        {
-            entries->pNext = 0;
-            ++entries;
-        }
-    }
-
-    if (poldTable)
-    {
-        BSTScatterTableEntry* pentry = poldTable;
-        while (uioldsize)
-        {
-            --uioldsize;
-            if (pentry->pNext)
-            {
-                unsigned int hash;
-                BSCRC32_GenerateCRC_2(&hash, pentry->Item, 0);
-                BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(table, table->entries, hash, pentry);
-            }
-            ++pentry;
-        }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, poldTable, false);
-    }
-}
-}   // namespace ns_BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template void BSTSet<ENUM_FORM_ID>::TableBase::Rehash();
 
 // @f4 0x140c1bcb0  bscore/BSTArray.inl:1040
 template void BSTArray<PipboyObject*, BSTArrayHeapAllocator>::Remove(unsigned int, unsigned int);
 
 // @f4 0x140c1bd10  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_PipboyInventoryData {
-struct UnkMap
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* entries;  // 20
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkMap map;  // 08
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* a_hash, uint32_t a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(UnkMap* a_map, void* a_entries, uint32_t a_hash, const uint32_t* a_key, bool* a_result);
-
-bool BSTHashMapBase_Remove_PipboyInventoryData(UnkOwner* a_this, const uint32_t* aKey)
-{
-    UnkMap* map = &a_this->map;
-    bool result;
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(map, map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_PipboyInventoryData
+namespace ns_BSTHashMapBase_Remove_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTHashMap<int, ns_BSTHashMapBase_Remove_PipboyInventoryData::ItemEntry*>::MapBase::Remove(const int&);
 
 // @f4 0x140c1bd60  bscore/bsthashmap.h:238
-namespace ns_BSTHashMapBase_Remove_BGSComponent {
-struct UnkTable
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    void* pTable;
-};
-
-struct UnkOwner
-{
-    uint64_t unk00;
-    UnkTable table;
-};
-
-void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
-void BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(UnkTable* table, void* entries, uint32_t hash, uint64_t* key, bool* result);
-
-void BSTHashMapBase_Remove_BGSComponent(UnkOwner* owner, uint64_t* aKey)
-{
-    UnkTable* table = &owner->table;
-    uint32_t hash;
-    bool result;
-    BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-    BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(table, table->pTable, hash, aKey, &result);
-}
-}   // namespace ns_BSTHashMapBase_Remove_BGSComponent
+template bool BSTHashMap<BGSComponent const*, PipboyObject*>::MapBase::Remove(const BGSComponent* const&);
 
 // @f4 0x140c1bdb0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_PipboyInventoryData {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_PipboyInventoryData(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_PipboyInventoryData
+namespace ns_BSTScatterTableKernel_Remove_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_Remove_PipboyInventoryData::ItemEntry*>::TableKernel::Remove(BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_Remove_PipboyInventoryData::ItemEntry*>::TableEntry*, unsigned int, const int&);
 
 // @f4 0x140c1bdd0  bscore/BSTScatterTable.h:691
-namespace ns_BSTScatterTableKernel_Remove_BGSComponent {
-struct ScatterTable64;
-struct ScatterTableEntry64;
-
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(ScatterTable64* table, ScatterTableEntry64* entries, uint32_t count, const uint64_t* key, RemovedEntry* removed);
-
-// Removes the key, discarding the removed entry.
-bool BSTScatterTableKernel_Remove_BGSComponent(ScatterTable64* table, ScatterTableEntry64* apTable, uint32_t auiHashValue, const uint64_t* aKey)
-{
-    RemovedEntry functor;
-    return BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(table, apTable, auiHashValue, aKey, &functor);
-}
-}   // namespace ns_BSTScatterTableKernel_Remove_BGSComponent
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::Remove(BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*, unsigned int, const BGSComponent* const&);
 
 // @f4 0x140c1bdf0  bscore/BSTArray.inl:1076
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_RemoveAt {
@@ -11204,41 +9775,11 @@ namespace PerkValueEvents { struct PerkValueChangedEvent; }
 template void BSTArray<BSTEventSink<PerkValueEvents::PerkValueChangedEvent>*, BSTArrayHeapAllocator>::RemoveFast(unsigned int, unsigned int);
 
 // @f4 0x140c1bfb0  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_PipboyInventoryData {
-struct BSTScatterTableBase
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t pTerminator;
-    uint64_t unk18;
-    void* pTable;
-};
-
-void BSCRC32_GenerateCRC_2(uint32_t* out, uint32_t key, uint32_t seed);
-void* BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(BSTScatterTableBase* map, void* entries, uint32_t hash, const uint32_t* key, bool* found);
-
-void* BSTScatterTableBase_RemoveImpl_PipboyInventoryData(BSTScatterTableBase* map, const uint32_t* aKey)
-{
-    uint32_t hash;
-    BSCRC32_GenerateCRC_2(&hash, *aKey, 0);
-    bool found;
-    return BSTScatterTableKernel_ConditionalRemoveAt_PipboyInventoryData(map, map->pTable, hash, aKey, &found);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_PipboyInventoryData
+namespace ns_BSTScatterTableBase_RemoveImpl_PipboyInventoryData { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableBase_RemoveImpl_PipboyInventoryData::ItemEntry*>::TableBase::RemoveImpl(const int&);
 
 // @f4 0x140c1c000  bscore/BSTScatterTable.h:1159
-namespace ns_BSTScatterTableBase_RemoveImpl_BGSComponent {
-void BSCRC32_GenerateCRC_uint64(uint32_t* a_hash, void* a_key, uint32_t a_seed);
-bool BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(HashMap* a_map, void* a_entries, uint32_t a_hash, void** a_key, bool* a_result);
-
-bool BSTScatterTableBase_RemoveImpl_BGSComponent(HashMap* a_map, void** aKey)
-{
-	uint32_t hash;
-	bool result;
-	BSCRC32_GenerateCRC_uint64(&hash, *aKey, 0);
-	return BSTScatterTableKernel_ConditionalRemoveAt_BGSComponent(a_map, a_map->entries, hash, aKey, &result);
-}
-}   // namespace ns_BSTScatterTableBase_RemoveImpl_BGSComponent
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableBase::RemoveImpl(const BGSComponent* const&);
 
 // @f4 0x140c1c050  game/interface/PipboyPrimitiveValue.h:216
 namespace ns_PipboyPrimitiveValue_BSFixedStringCS_SerialiseString_BSBinarySerializer {
@@ -11560,265 +10101,21 @@ void PipboyPrimitiveValue_bool_SerializeChanges(char* self, char* arSerializer)
 }   // namespace ns_PipboyPrimitiveValue_bool_SerializeChanges
 
 // @f4 0x140c1c420  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator {
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    ScatterEntry* pTerminator;
-};
-
-extern ScatterEntry* BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(BSTScatterTableKernel* table, ScatterEntry* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-// Inserts a copy of an entry at its hash slot; an entry from another chain sitting there is moved to a free slot.
-bool BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, ScatterEntry* entries, uint32_t auiHashValue, const ScatterEntry* apEntry)
-{
-    bool inserted = false;
-    if (entries) {
-        ScatterEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-        if (!phead->next) {
-            memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-            phead->next = table->pTerminator;
-            --table->uiFree;
-            inserted = true;
-        } else {
-            ScatterEntry* pentry = BSTScatterTableKernel_GetNewEntry_PipboyInventoryData(table, entries);
-            uint32_t residentHash;
-            BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-            ScatterEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(*pentry), apEntry, sizeof(*apEntry));
-                pentry->next = phead->next;
-                phead->next = pentry;
-            } else {
-                while (pcoll->next != phead) {
-                    pcoll = pcoll->next;
-                }
-                memcpy_s(pentry, sizeof(*pentry), phead, sizeof(*phead));
-                pcoll->next = pentry;
-                memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-                phead->next = table->pTerminator;
-            }
-            inserted = true;
-        }
-    }
-    return inserted;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator
+namespace ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator { struct ItemEntry; }   // PipboyInventoryData::ItemEntry
+template bool BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator::ItemEntry*>::TableKernel::SetAt(BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator::ItemEntry*>::TableEntry*, unsigned int, BSTDefaultScatterTable<int, ns_BSTScatterTableKernel_SetAt_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator::ItemEntry*>::TableEntry*);
 
 // @f4 0x140c1c570  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator {
-// BSTScatterTable<uint64_t, uint64_t>  // src: modding community
-class BSTScatterTable {
-public:
-    // src: modding community
-    struct Entry {
-        uint64_t Key;
-        uint64_t Value;
-        Entry* pNext;
-    };
-
-    uint32_t tableFlags;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t freeOffset;
-    Entry* sentinel;
-
-    // BSTScatterTable<uint64_t, uint64_t>::InsertNoGrow instantiation; exact owner unverified
-    bool BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(Entry* entries, uint32_t hash, const Entry* entry);
-};
-
-extern "C" {
-// src: reasoned
-BSTScatterTable::Entry* BSTScatterTableKernel_GetNewEntry_BGSComponent(BSTScatterTable* table, BSTScatterTable::Entry* entries);
-// src: reasoned
-void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
-}
-
-bool BSTScatterTable::BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator(Entry* entries, uint32_t auiHashValue, const Entry* apEntry) {
-    bool result = false;
-    if (entries) {
-        Entry* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-            phead->pNext = sentinel;
-            --freeCount;
-        } else {
-            Entry* pentry = BSTScatterTableKernel_GetNewEntry_BGSComponent(this, entries);
-            uint32_t existingHash;
-            BSCRC32_GenerateCRC_uint64(&existingHash, phead->Key, 0);
-            Entry* pcoll = &entries[existingHash & (capacity - 1)];
-            if (phead == pcoll) {
-                memcpy_s(pentry, sizeof(Entry), apEntry, sizeof(Entry));
-                pentry->pNext = phead->pNext;
-                phead->pNext = pentry;
-            } else {
-                while (pcoll->pNext != phead) {
-                    pcoll = pcoll->pNext;
-                }
-                memcpy_s(pentry, sizeof(Entry), phead, sizeof(Entry));
-                pcoll->pNext = pentry;
-                memcpy_s(phead, sizeof(Entry), apEntry, sizeof(Entry));
-                phead->pNext = sentinel;
-            }
-        }
-        result = true;
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSComponent_PipboyObject_BSTScatterTableHeapAllocator
+template bool BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableKernel::SetAt(BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*, unsigned int, BSTDefaultScatterTable<BGSComponent const*, PipboyObject*>::TableEntry*);
 
 // @f4 0x140c1c6c0  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator {
-struct BSTScatterTableEntry
-{
-    uint64_t Item;
-    BSTScatterTableEntry* pNext;
-};
-
-struct BSTScatterTableKernel
-{
-    uint32_t unknown;
-    uint32_t uiSize;
-    uint32_t uiFree;
-    uint32_t uiLastFree;
-    BSTScatterTableEntry* pTerminator;
-};
-
-extern void BSCRC32_GenerateCRC_uint64(uint32_t* result, uint64_t key, uint32_t seed);
-
-inline BSTScatterTableEntry* GetFreeEntry(BSTScatterTableKernel* table, BSTScatterTableEntry* entries)
-{
-    BSTScatterTableEntry* result = 0;
-    if (table->uiFree) {
-        do {
-            table->uiLastFree = (table->uiLastFree - 1) & (table->uiSize - 1);
-            BSTScatterTableEntry* entry = &entries[table->uiLastFree];
-            if (!entry->pNext) {
-                result = entry;
-            }
-        } while (!result);
-        --table->uiFree;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator(BSTScatterTableKernel* table, BSTScatterTableEntry* entries, uint32_t auiHashValue, const BSTScatterTableEntry* apEntry)
-{
-    if (entries) {
-    BSTScatterTableEntry* phead = &entries[size_t(auiHashValue) & (table->uiSize - 1)];
-    if (!phead->pNext) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-        --table->uiFree;
-        return true;
-    }
-    BSTScatterTableEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_uint64(&residentHash, phead->Item, 0);
-    BSTScatterTableEntry* pcoll = &entries[size_t(residentHash) & (table->uiSize - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->pNext = phead->pNext;
-        phead->pNext = freeEntry;
-    } else {
-        while (pcoll->pNext != phead) {
-            pcoll = pcoll->pNext;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->pNext = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->pNext = table->pTerminator;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator
+namespace ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator { class Stack; }   // BGSInventoryItem::Stack
+template bool BSTSet<ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator::Stack const*>::TableKernel::SetAt(BSTSet<ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator::Stack const*>::TableEntry*, unsigned int, BSTSet<ns_BSTScatterTableKernel_SetAt_BGSInventoryItem_Stack_BSTSetKeyValuePolicy_BSTScatterTableHeapAllocator::Stack const*>::TableEntry*);
 
 // @f4 0x140c1c860  bscore/BSTScatterTable.h:370
-namespace ns_BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy {
-extern void BSCRC32_GenerateCRC_2(uint32_t* result, uint32_t key, uint32_t seed);
-
-inline SetEntry* GetFreeEntry(SetTable* table, SetEntry* entries)
-{
-    SetEntry* result = 0;
-    if (table->freeCount) {
-        do {
-            table->freeCursor = (table->freeCursor - 1) & (table->capacity - 1);
-            SetEntry* entry = &entries[table->freeCursor];
-            if (!entry->next) {
-                result = entry;
-            }
-        } while (!result);
-        --table->freeCount;
-    }
-    return result;
-}
-
-// Inserts a copy of value at its hash slot; a slot held by another chain's entry is moved to a free slot first.
-bool BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy(SetTable* table, SetEntry* entries, uint32_t auiHashValue, const SetEntry* apEntry)
-{
-    if (entries) {
-    SetEntry* phead = &entries[size_t(auiHashValue) & (table->capacity - 1)];
-    if (!phead->next) {
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-        --table->freeCount;
-        return true;
-    }
-    SetEntry* freeEntry = GetFreeEntry(table, entries);
-    uint32_t residentHash;
-    BSCRC32_GenerateCRC_2(&residentHash, phead->key, 0);
-    SetEntry* pcoll = &entries[size_t(residentHash) & (table->capacity - 1)];
-    if (phead == pcoll) {
-        memcpy_s(freeEntry, sizeof(*freeEntry), apEntry, sizeof(*apEntry));
-        freeEntry->next = phead->next;
-        phead->next = freeEntry;
-    } else {
-        while (pcoll->next != phead) {
-            pcoll = pcoll->next;
-        }
-        memcpy_s(freeEntry, sizeof(*freeEntry), phead, sizeof(*phead));
-        pcoll->next = freeEntry;
-        memcpy_s(phead, sizeof(*phead), apEntry, sizeof(*apEntry));
-        phead->next = table->chainEnd;
-    }
-    return true;
-    }
-    return false;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAt_ENUM_FORM_ID_BSTSetKeyValuePolicy
+template bool BSTSet<ENUM_FORM_ID>::TableKernel::SetAt(BSTSet<ENUM_FORM_ID>::TableEntry*, unsigned int, BSTSet<ENUM_FORM_ID>::TableEntry*);
 
 // @f4 0x140c1c9f0  bscore/BSTScatterTable.h:1120
-namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID {
-// src: PC_PDB_2019 0x140c1c9f0
-
-extern "C" void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
-extern "C" int BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(void* self, void* table, uint32_t crc, const uint32_t& key, const uint32_t& value, void* functor);
-extern "C" void BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(void* self);
-
-struct BSTScatterTableBase { uint8_t pad[0x20]; void* pTable; };
-
-bool BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID(BSTScatterTableBase* self, const uint32_t& aKey, const uint32_t& aValue)
-{
-    uint32_t crcRaw;
-    BSCRC32_GenerateCRC_2(crcRaw, aKey, 0);
-    uint32_t crc = crcRaw;
-    NoOpFunctor functor;
-    int result = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(self, self->pTable, crc, aKey, aValue, &functor);
-    while (result == 0) {
-        BSTScatterTableBase_Rehash_ENUM_FORM_ID_BSTSetKeyValuePolicy(self);
-        result = BSTScatterTableKernel_SetAtIfNotPresent_ENUM_FORM_ID(self, self->pTable, crc, aKey, aValue, &functor);
-    }
-    return result == 1;
-}
-}   // namespace ns_BSTScatterTableBase_SetAtIfNotPresentImpl_ENUM_FORM_ID
+template bool BSTSet<ENUM_FORM_ID>::TableBase::SetAtIfNotPresentImpl(const ENUM_FORM_ID&, const ENUM_FORM_ID&);
 
 // @f4 0x140c1ca90  bscore/BSTScatterTable.h:1077
 namespace ns_BSTScatterTableBase_SetAtImpl_int_PipboyInventoryData_ItemEntry_BSTScatterTableHeapAllocator {

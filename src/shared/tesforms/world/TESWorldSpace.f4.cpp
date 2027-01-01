@@ -29,9 +29,6 @@
 #include "BSHandleRefObject.h"
 #include "shared/HandleManager.h"
 #include "OBJ_REFR.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
@@ -47,6 +44,7 @@
 #include "types/BSMultiBound.h"
 #include "types/BSAnimationGraphEvent.h"
 #include "types/WORLD_MAP_DATA.h"
+#include "BSTScatterTable.h"
 
 // @f4 0x140490b10  shared/tesforms/world/TESWorldSpace.cpp:1577
 namespace ns_TESWorldSpace_CreateDuplicateForm {
@@ -2107,6 +2105,14 @@ void TESWorldSpace::RemoveFromPersistentRefData(TESObjectREFR* apRef)
 
 // @f4 0x1404956d0  shared/tesforms/world/TESWorldSpace.cpp:3325
 namespace ns_TESWorldSpace_ClearPersistentRefData {
+struct BSTScatterTableDefaultKVStorage {};
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
 // src: PC_PDB_2019 0x1404956d0
 
 extern "C" __declspec(thread) int etMemContextS;
@@ -2889,72 +2895,7 @@ extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(uns
 }   // namespace ns_TESWorldSpace_FreeOffsetData
 
 // @f4 0x14049a2a0  bscore/BSTScatterTable.h:527
-namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_int {
-struct BSTScatterTableEntry_int_TESObjectCELL_ptr {
-    uint32_t Key;
-    uint64_t Value;
-    BSTScatterTableEntry_int_TESObjectCELL_ptr* pNext;
-    BSTScatterTableEntry_int_TESObjectCELL_ptr(const uint32_t& newKey, const uint64_t& newValue, BSTScatterTableEntry_int_TESObjectCELL_ptr* nextEntry)
-        : Key(newKey), Value(newValue), pNext(nextEntry) {}
-};
-
-struct ScatterTable;
-extern BSTScatterTableEntry_int_TESObjectCELL_ptr* BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(ScatterTable* table, BSTScatterTableEntry_int_TESObjectCELL_ptr* entries);
-extern void BSCRC32_GenerateCRC_2(uint32_t* outHash, uint32_t key, uint32_t seed);
-
-struct ScatterTable {
-    uint32_t flagsOrReserved;
-    uint32_t capacity;
-    uint32_t freeCount;
-    uint32_t lastFreeIndex;
-    BSTScatterTableEntry_int_TESObjectCELL_ptr* sentinel;
-    int SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* entries, uint32_t hash, const uint32_t* key, const uint64_t* value, uint64_t* prevVal);
-};
-
-// src: PC_PDB_2019 0x14049a2a0
-int ScatterTable::SetAtIfNotPresent(BSTScatterTableEntry_int_TESObjectCELL_ptr* entries, uint32_t auiHashValue, const uint32_t* aKey, const uint64_t* aValue, uint64_t* arPreviousValueHandler) {
-    int result = 0;
-    if (entries) {
-        BSTScatterTableEntry_int_TESObjectCELL_ptr* phead = &entries[auiHashValue & (capacity - 1)];
-        if (!phead->pNext) {
-            new (phead) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
-            --freeCount;
-            result = 1;
-        } else {
-            BSTScatterTableEntry_int_TESObjectCELL_ptr* cur = phead;
-            do {
-                if (cur->Key == *aKey) {
-                    *arPreviousValueHandler = cur->Value;
-                    result = -1;
-                    break;
-                }
-                cur = cur->pNext;
-            } while (cur != sentinel);
-            if (!result) {
-                BSTScatterTableEntry_int_TESObjectCELL_ptr* freeEntry = BSTScatterTableKernel_GetNewEntry_int_TESObjectCELL(this, entries);
-                if (freeEntry) {
-                    uint32_t existingHash;
-                    BSCRC32_GenerateCRC_2(&existingHash, phead->Key, 0);
-                    BSTScatterTableEntry_int_TESObjectCELL_ptr* pcoll = &entries[existingHash & (capacity - 1)];
-                    if (phead == pcoll) {
-                        new (freeEntry) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, phead->pNext);
-                        phead->pNext = freeEntry;
-                    } else {
-                        while (pcoll->pNext != phead) {
-                            pcoll = pcoll->pNext;
-                        }
-                        memcpy_s(freeEntry, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr), phead, sizeof(BSTScatterTableEntry_int_TESObjectCELL_ptr));
-                        pcoll->pNext = freeEntry;
-                        new (phead) BSTScatterTableEntry_int_TESObjectCELL_ptr(*aKey, *aValue, sentinel);
-                    }
-                    result = 1;
-                }
-            }
-        }
-    }
-    return result;
-}
-}   // namespace ns_BSTScatterTableKernel_SetAtIfNotPresent_int
+template int BSTDefaultScatterTable<int, TESObjectCELL*>::TableKernel::SetAtIfNotPresent(BSTDefaultScatterTable<int, TESObjectCELL*>::TableEntry*, unsigned int, const int&, TESObjectCELL* const&, TESObjectCELL*&);
 
 // @f4 0x14049b6c0  shared/tesforms/world/TESWorldSpace.cpp:3342
 namespace ns_CallFunctorForEachDragonMarkerInRefPtrArray_operator_call {

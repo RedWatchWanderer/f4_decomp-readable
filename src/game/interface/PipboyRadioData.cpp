@@ -6,16 +6,13 @@
 #include <windows.h>
 #include <intrin.h>
 #include "MemoryManager.h"
-#include "shared/BSTScatterTableDefaultKVStorage.h"
-#include "shared/BSTScatterTableEntry.h"
-#include "shared/BSTScatterTableHeapAllocator.h"
-#include "shared/BSTSetKeyValuePolicy.h"
 #include "shared/Counts.h"
 #include "shared/PipboyDataGroup.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "BSTArray_inst.h"
 #include "enums/BSContainer.h"
+#include "BSTSet.h"
 
 // @f4 0x140c4b8a0  game/interface/PipboyRadioData.cpp:38
 namespace ns_PipboyRadioData_ctor {
@@ -213,6 +210,14 @@ int PipboyRadioData_lambda_321bd5c9_operator_call(Target** slot)
 
 // @f4 0x140c4c0a0  bscore/bstset.h:102
 namespace ns_BSTSetBase_ForEach_lambda_321bd5c9 {
+template <class Key, class Value, class Storage> struct BSTScatterTableEntry
+{
+    Key kKey;
+    Value kValue;
+    BSTScatterTableEntry* pNext;
+};
+template <class Entry> struct BSTScatterTableHeapAllocator {};
+struct BSTSetKeyValuePolicy {};
 struct AddStationFunctor;
 class PipboyRadioData
 {
@@ -565,104 +570,10 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_321bd5c9<SetWor
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_321bd5c9
 
 // @f4 0x140c4c1e0  bscore/BSTScatterTable.h:962
-namespace ns_BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy {
-struct BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy {
-    void* field_00;
-    void* pNext;
-};
-
-struct EntryTable {
-    uint32_t field_00;
-    uint32_t count;
-    uint32_t field_08;
-    uint32_t field_0c;
-    uint64_t EntryPages_Root_pVoidPrev;
-    uint64_t EntryPages_Root_pVoidNext;
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* entries;
-};
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
-// Runs a callback on every occupied entry, clears it, and optionally frees the storage.
-void BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy(EntryTable* table, void (*aFunctor)(BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*, BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy*), bool abFreeMemory)
-{
-    BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy* pentry = table->entries;
-    if (pentry) {
-        for (uint32_t uisize = table->count; uisize-- != 0;) {
-            if (pentry->pNext) {
-                aFunctor(pentry, pentry);
-                pentry->pNext = 0;
-            }
-            ++pentry;
-        }
-        if (abFreeMemory) {
-            void* memory = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
-            table->count = 0;
-            table->entries = 0;
-        }
-    } else {
-        table->count = 0;
-    }
-    table->field_08 = table->count;
-    table->field_0c = table->count;
-}
-}   // namespace ns_BSTScatterTableBase_KillTable_float_BSTSetKeyValuePolicy
+template void BSTSet<float>::TableBase::KillTable(void (&)(const float&, const float&), bool);
 
 // @f4 0x140c4c3b0  bscore/BSTScatterTable.h:1024
-namespace ns_BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy {
-struct Entry {
-    uint64_t field_00;
-    void* resource;
-};
-
-struct BSTScatterTableBase {
-    uint32_t field_00;
-    Counts counts;
-    uint32_t uiLastFree;
-    uint8_t field_10[16];
-    Entry* pTable;
-};
-
-void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(Entry* entry, Entry* source);
-void MemoryManager_UpdateInitState(void* heap, void* guard);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-// Releases every entry's resource, frees the entry block and clears the counts.
-void BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy(BSTScatterTableBase* container)
-{
-    Entry* entries = container->pTable;
-    if (entries) {
-        Entry* entry = entries;
-        for (uint32_t remaining = container->counts.count; remaining-- != 0;) {
-            if (entry->resource) {
-                BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy(entry, entry);
-                entry->resource = 0;
-            }
-            ++entry;
-        }
-        void* block = container->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->pTable = 0;
-        container->uiLastFree = 0;
-    } else {
-        container->counts.count = 0;
-        container->counts.field_08 = 0;
-        container->uiLastFree = 0;
-    }
-}
-}   // namespace ns_BSTScatterTableBase_dtor_float_BSTSetKeyValuePolicy
+template BSTSet<float>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x140c4c520  bscore/bstset.h:155
 namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_321bd5c9_operator_call {
@@ -746,72 +657,25 @@ PipboyRadioData* PipboyRadioData_scalar_deleting_dtor(PipboyRadioData* object, u
 }   // namespace ns_PipboyRadioData_scalar_deleting_dtor
 
 // @f4 0x140c4c680  bscore/BSTScatterTable.h:1666
-namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-void BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy(void*, void* apBlock)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
-}
-}   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_float_BSTSetKeyValuePolicy
+template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>>::Deallocate(BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>*) const;
 
 // @f4 0x140c4c720  bscore/BSTScatterTable.h:148
-namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy {
-// Does nothing (an empty override or callback).
-void BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy()
-{
-}
-}   // namespace ns_BSTScatterTableKernel_NoOpFunctor_float_BSTSetKeyValuePolicy
+template void BSTSet<float>::TableKernel::NoOpFunctor(const float&, const float&);
 
 // @f4 0x140c4c730  bscore/BSTScatterTable.h:77
-// src: reasoned name: pointer identity operation.
-void *PointerIdentity(void *value) { return value; }
+template const float& BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>::QKey() const;
 
 // @f4 0x140c4c740  bscore/bstset.h:32
-// Returns the object itself so callers can use the instance as the result.
-void *BSTSetKeyValuePolicy_float_float_QKey(void *object)
-{
-    return object;
-}
+template const float& BSTSetKeyValuePolicy<float, float>::QKey() const;
 
 // @f4 0x140c4c750  bscore/BSTScatterTable.h:163
-namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy {
-extern char BSTScatterTableKernel_deadbeef_float_BSTSetKeyValuePolicy;
-
-class BGSProcedureRangeExecState
-{
-public:
-    const void* BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy() const;
-};
-
-const void* BGSProcedureRangeExecState::BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy() const
-{
-    return &BSTScatterTableKernel_deadbeef_float_BSTSetKeyValuePolicy;
-}
-}   // namespace ns_BSTScatterTableKernel_QTerminatorAddr_float_BSTSetKeyValuePolicy
+template BSTSet<float>::TableEntry* BSTSet<float>::TableKernel::QTerminatorAddr();
 
 // @f4 0x140c4c760  bscore/BSTScatterTable.h:78
-// Returns the object itself so callers can use the instance as the result.
-void *BSTScatterTableEntry_float_float_BSTSetKeyValuePolicy_QValue(void *object)
-{
-    return object;
-}
+template const float& BSTScatterTableEntry<float, float, BSTSetKeyValuePolicy>::QValue() const;
 
 // @f4 0x140c4c770  bscore/bstset.h:33
-// Returns the object it was given; no other state is read.
-void* BSTSetKeyValuePolicy_float_float_QValue(void* object)
-{
-    return object;
-}
+template const float& BSTSetKeyValuePolicy<float, float>::QValue() const;
 
 // @f4 0x142a93e30  game/interface/PipboyRadioData.cpp:28
 namespace ns_init_PipboyRadioData_StationActiveKeySC {
