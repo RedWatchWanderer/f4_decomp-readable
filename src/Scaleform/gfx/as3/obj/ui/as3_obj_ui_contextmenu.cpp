@@ -19,6 +19,8 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/AS3_Traits.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x142402180  Scaleform/gfx/as3/obj/ui/as3_obj_ui_keylocation.cpp:68
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_ui_KeyLocation_MakeClassTraits {
 namespace Scaleform { namespace GFx { namespace AS3 {
@@ -634,7 +636,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -652,7 +655,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_1(void* owner, VM* vm, Animat
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_5(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_5(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_ContextMenu_5_at_8, apD);
 }
@@ -661,7 +664,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ContextMenu_5(void* apA, void* apB, char*
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_2_at_8, apD);
 }
@@ -670,7 +673,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_2(void* apA, void* apB, char*
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Mouse_3(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_ui_Mouse_3_at_8, apD);
 }
@@ -1020,7 +1023,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_ASString(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_ui_Multitouch_ASString(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;

@@ -13,6 +13,8 @@
 #include "shared/Resource.h"
 #include "enums/Scaleform_GFx_AS3_VM_ErrorID.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14229b970  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_1_ASString {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
@@ -340,7 +342,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_utils_ByteArray_3(
     const void*,
     VM_14229bae0& vm,
     const ThunkInfo_14229bae0& ti,
-    Value_14229bae0& result
+    Value_14229bae0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_14229bae0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_3.adj;
@@ -403,7 +405,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_5(
     const void*,
     VM_14229bbc0& vm,
     const ThunkInfo_14229bbc0& ti,
-    Value_14229bbc0& result
+    Value_14229bbc0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_14229bbc0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_utils_ByteArray_5.adj;
@@ -466,7 +468,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_7(
     const void*,
     VM_14229bca0& vm,
     const ThunkInfo_14229bca0& ti,
-    Value_14229bca0& result
+    Value_14229bca0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_14229bca0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_7.adj;
@@ -648,7 +650,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_ByteArray_14(
     const void*,
     VM_14229bf50& vm,
     const ThunkInfo_14229bf50& ti,
-    Value_14229bf50& result
+    Value_14229bf50& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_14229bf50 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_ByteArray_14.adj;

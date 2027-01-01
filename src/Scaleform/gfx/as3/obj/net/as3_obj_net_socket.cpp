@@ -17138,7 +17138,7 @@ template struct ConstructorMov<GFx::AS3::Instances::fl::Object*>;
 
 // @f4 0x1421c6ab0  Scaleform/kernel/sf_allocator.h:338
 // Empty stub: returns immediately without touching any state.
-void Scaleform_ConstructorMov_ConstructArray_AS3() {
+void Scaleform_ConstructorMov_ConstructArray_AS3(void* p, unsigned __int64 count) {
 }
 
 // @f4 0x1421c6ac0  Scaleform/gfx/as3/as3_vm.h:2411

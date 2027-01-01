@@ -15,6 +15,8 @@
 #include "types/Scaleform_MemoryHeap.h"
 #include "layout/AS3_DefArgs1_InteractiveObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x14220b850  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_PressAndTapGestureEvent_1 {
 namespace Scaleform {
@@ -1600,7 +1602,7 @@ struct Object
 extern int32_t Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2)(uint64_t, void*, Object*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent(int32_t first, void* vm, Object* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_TimerEvent(int32_t first, void* vm, Object* obj, void* result, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2(Scaleform_GFx_AS3_ThunkFunc0_Method_TimerEvent_2_at_8 + obj->unknown010, result, obj, result);
 }

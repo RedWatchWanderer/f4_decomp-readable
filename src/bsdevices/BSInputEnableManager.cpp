@@ -17,6 +17,12 @@
 #include "types/BSInputEnableLayer.h"
 #include "enums/UserEvents.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+template <class T0> class BSTEventSink;
+class InputEnableLayerDestroyedEvent;
+class OtherEventEnabledEvent;
+class UserEventEnabledEvent;
+
 // @f4 0x141b20510  bsdevices/BSInputEnableManager.cpp:70
 namespace ns_BSInputEnableManager_ctor {
 struct BSInputEnableManager;
@@ -1588,7 +1594,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_InputEnableLayerDestroyedEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<InputEnableLayerDestroyedEvent>*,BSTEventSink<InputEnableLayerDestroyedEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1626,7 +1633,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_OtherEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_OtherEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<OtherEventEnabledEvent>*,BSTEventSink<OtherEventEnabledEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1664,7 +1672,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_UserEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex) {
+int32_t Find_UserEventEnabledEvent_ArrayEqualFunctor(BSTPointerArray* arArray, void* const* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<BSTEventSink<UserEventEnabledEvent>*,BSTEventSink<UserEventEnabledEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->base.size && index == -1; ++i) {
         if (static_cast<void**>(arArray->allocator.data)[i] == *arValue) {
@@ -1703,11 +1712,13 @@ struct PointerArray
     uint8_t unk08[8];
     uint32_t count;
 
-    bool IsInArray_InputEnableLayerDestroyedEvent(void* const& value) const;
+    bool IsInArray_InputEnableLayerDestroyedEvent(void* const& value,
+    const ArrayEqualFunctor<BSTEventSink<InputEnableLayerDestroyedEvent>*,BSTEventSink<InputEnableLayerDestroyedEvent>*>& arFunctor) const;
 };
 
 // Returns whether the array holds the given pointer.
-bool PointerArray::IsInArray_InputEnableLayerDestroyedEvent(void* const& arValue) const
+bool PointerArray::IsInArray_InputEnableLayerDestroyedEvent(void* const& arValue,
+    const ArrayEqualFunctor<BSTEventSink<InputEnableLayerDestroyedEvent>*,BSTEventSink<InputEnableLayerDestroyedEvent>*>& arFunctor) const
 {
     int32_t foundIndex = -1;
     uint32_t index = 0;

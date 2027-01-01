@@ -7181,10 +7181,10 @@ namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag {
 // BGSActionData virtual slot 2: returns zero.
 class BGSActionData {
 public:
-    virtual int Scaleform_Render_ProfileViews_GetProfileFlag();
+    virtual int Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag);
 };
 
-int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag() {
+int BGSActionData::Scaleform_Render_ProfileViews_GetProfileFlag(unsigned int flag) {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_ProfileViews_GetProfileFlag

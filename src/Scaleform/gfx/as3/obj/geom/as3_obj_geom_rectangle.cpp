@@ -43,6 +43,8 @@
 #include "layout/fl_display_DisplayObject.h"
 #include "layout/fl_geom_Vector3D.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1423bd4b0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_11 {
 struct Scaleform_GFx_AS3_Object
@@ -225,7 +227,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Point_7(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -804,7 +807,7 @@ struct NumericInvocation {
 
 // src: reasoned name; invokes a numeric binding and stores its result when the context allows it.
 void InvokeBoundNumericValue(void* environment, NumericCallContext* vm,
-                            const NumericCallArguments* obj, NumericCallResult* output)
+                            const NumericCallArguments* obj, NumericCallResult* output, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     (void)environment;
     void* receiver = obj->receiver;
@@ -824,7 +827,7 @@ void InvokeBoundNumericValue(void* environment, NumericCallContext* vm,
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_24(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_24_at_8, apD);
 }
@@ -874,7 +877,7 @@ void Scaleform_GFx_AS3_ThunkFunc1_Func_Rectangle_11(void* first, VM* vm, Value* 
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_18(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_18_at_8, apD);
 }
@@ -1024,7 +1027,7 @@ void CallNumberMethodThunk(void* context, ScaleformVMState* vm, Scaleform_GFx_AS
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_20(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Vector3D_20_at_8, apD);
 }
@@ -1374,7 +1377,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Vector3D_23(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -2964,7 +2968,7 @@ void ThunkInfo::Func(const ThunkInfo& ti, Scaleform_GFx_AS3_VM& vm, const Value&
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_26(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Rectangle_26_at_8, apD);
 }
@@ -3182,7 +3186,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Rectangle_27(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -3455,7 +3460,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Transform_Rectangle(void* unused, VM* ctx
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_5_at_8, apD);
 }
@@ -3464,7 +3469,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_5(void* apA, void* apB, char* apC,
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_6(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix_6_at_8, apD);
 }
@@ -3808,7 +3813,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix_9(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -4475,7 +4481,7 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_GFx_AS3_Class
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_Matrix3D_12(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_Matrix3D_12_at_8, apD);
 }
@@ -4617,7 +4623,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_ColorTransform_3(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;

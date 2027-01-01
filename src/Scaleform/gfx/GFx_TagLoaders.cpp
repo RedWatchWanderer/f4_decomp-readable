@@ -26,11 +26,13 @@
 #include "layout/ResourceId.h"
 #include "layout/StringDH.h"
 
+namespace Scaleform { namespace GFx { class LoadProcess; } }
+
 namespace Scaleform { namespace GFx { struct TagInfo; } }
 
 // @f4 0x14212f990  Scaleform/gfx/GFx_TagLoaders.cpp:231
 // Empty stub: returns immediately without touching any state.
-void Scaleform_GFx_GFx_NullLoader() {
+void Scaleform_GFx_GFx_NullLoader(Scaleform::GFx::LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo) {
 }
 
 // @f4 0x14212f9a0  Scaleform/gfx/GFx_TagLoaders.cpp:249
@@ -1466,7 +1468,7 @@ __int64 Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(__int64);
 unsigned char Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(__int64);
 void Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(__int64);
 
-__int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
+__int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     __int64 v1006;
     __int64 v1007;
@@ -1579,7 +1581,7 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p)
 
 // @f4 0x1421310d0  Scaleform/gfx/GFx_TagLoaders.cpp:938
 // Empty stub: returns immediately without touching any state.
-void Scaleform_GFx_GFx_EndLoader() {
+void Scaleform_GFx_GFx_EndLoader(Scaleform::GFx::LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo) {
 }
 
 // @f4 0x1421310e0  Scaleform/gfx/GFx_TagLoaders.cpp:945
@@ -1672,7 +1674,7 @@ void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogError(void*, const char*
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void*, const char*, int, int);
 void* Scaleform_GFx_DataAllocator_OverflowAlloc(void*, int);
 
-void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p)
+void Scaleform_GFx_GFx_RemoveObjectLoader(LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     RemoveObjectTag* value9;
     if ((p->pLoadData->md0 & 8) == 0)
@@ -2027,7 +2029,7 @@ void Scaleform_StringDH_ctor_MemoryHeap_SF_String(Handle* out, void* source);
 void Scaleform_GFx_Stream_ReadString(void* target, Handle* handle);
 void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(void* out, void* name, void* value);
 
-void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p)
+void Scaleform_GFx_GFx_FrameLabelLoader(LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     Handle name;
     Scaleform_StringDH_ctor_MemoryHeap_SF_String(&name, p->unk38->unk38);
@@ -2123,7 +2125,7 @@ void Scaleform_GFx_GFx_DoInitActionLoader(LoadProcess* p, void* tagInfo, void* a
 extern void Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_LogParse(uint64_t, uint64_t);
 extern void Scaleform_GFx_Stream_PopulateBuffer(uint64_t, uint64_t);
 
-void Scaleform_GFx_GFx_SetTabIndexLoader(int64_t p)
+void Scaleform_GFx_GFx_SetTabIndexLoader(int64_t p, const Scaleform::GFx::TagInfo& tagInfo)
 {
   int64_t value1;
 
@@ -2347,7 +2349,7 @@ void GFx_FileAttributesLoader(LoadProcess* p, const TagInfo& tagInfo)
 
 // @f4 0x142131e00  Scaleform/gfx/GFx_TagLoaders.cpp:1212
 // Empty stub: returns immediately without touching any state.
-void Scaleform_GFx_GFx_ExporterInfoLoader() {
+void Scaleform_GFx_GFx_ExporterInfoLoader(Scaleform::GFx::LoadProcess* p, const Scaleform::GFx::TagInfo& tagInfo) {
 }
 
 // @f4 0x142132e80  Scaleform/gfx/GFx_TagLoaders.cpp:1700

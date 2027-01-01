@@ -3287,7 +3287,7 @@ void Scaleform_ConstructorPOD_float_ConstructArray(void*, unsigned __int64)
 
 // @f4 0x142433c80  Scaleform/kernel/sf_allocator.h:281
 // Does nothing (an empty override or callback).
-void Scaleform_ConstructorPOD_ConstructArray_Render()
+void Scaleform_ConstructorPOD_ConstructArray_Render(void*, unsigned __int64)
 {
 }
 

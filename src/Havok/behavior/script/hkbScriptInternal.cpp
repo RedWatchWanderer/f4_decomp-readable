@@ -1213,10 +1213,10 @@ void hkbInternal_hks_pushnamedcclosure(void)
 // @f4 0x141a03470  Havok/script/vm/virtualmachine/debug/vm-debug.cpp:1162
 struct Obj
 {
-    void hkbInternal_hks_profile();
+    void hkbInternal_hks_profile(int action);
 };
 
-void Obj::hkbInternal_hks_profile()
+void Obj::hkbInternal_hks_profile(int action)
 {
 }
 

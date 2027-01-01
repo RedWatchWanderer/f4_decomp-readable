@@ -29,6 +29,8 @@
 #include "shared/ScaleformHeap.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1423b8cf0  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_fl_media_SoundTransform_5 {
 struct VM {
@@ -876,7 +878,8 @@ struct CallArgs
     NativeTarget* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_3(void* self, CallState* state, CallArgs* args, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext context = { state, out, false };
     (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_3)(context.result);
@@ -985,7 +988,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -1003,7 +1007,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_5(void* owner, VM* vm, Ani
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_Sound_6(void* apA, void* apB, char* apC, void* apD, unsigned int, const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_Sound_6_at_8, apD);
 }
@@ -1695,7 +1699,8 @@ Scaleform_Pickable_Scaleform_GFx_AS3_ClassTraits_Traits* Scaleform_Pickable_Scal
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_media_SoundChannel(void* apA, void* apB, char* apC, void* apD, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_media_SoundChannel_5_at_8, apD);
 }

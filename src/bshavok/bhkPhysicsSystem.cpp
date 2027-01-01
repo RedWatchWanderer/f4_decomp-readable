@@ -31,6 +31,8 @@
 #include "layout/hkRefPtr_hknpPhysicsSystem.h"
 #include "layout/hknpMotionId.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x141d83730  bshavok/bhkPhysicsSystem.cpp:329
 namespace ns_bhkPhysicsSystem_LoadBinary {
 struct hknpPhysicsSystemData;
@@ -1059,7 +1061,8 @@ struct Prefix {
 
 struct Arr : Prefix, BSTArrayHeapAllocator, BSTArrayBase {};
 
-int Find_hknpMotionId(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex)
+int Find_hknpMotionId(const Arr* arArray, const uint32_t* arValue, uint32_t aiStartIndex,
+    const ArrayEqualFunctor<hknpMotionId,hknpMotionId>& arFunctor)
 {
     int index = -1;
     for (uint32_t i = aiStartIndex; i < arArray->size && index == -1; ++i) {

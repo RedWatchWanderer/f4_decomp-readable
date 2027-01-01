@@ -17,6 +17,9 @@
 #include "shared/CheckResult.h"
 #include "shared/ASStringNode.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
+
 // @f4 0x142400620  Scaleform/gfx/as3/obj/external/as3_obj_external_extensioncontext.cpp:305
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_external_ExtensionContext_MakeClassTraits {
 struct SubObject {
@@ -198,7 +201,8 @@ void Scaleform_GFx_AS3_ThunkFunc2_Func_ExtensionContext(uint64_t first, uint64_t
 extern int Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8;
 extern void (*Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3)(void*, void*);
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext(void* apA, void* apB, char* apC, void* apD)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExtensionContext(void* apA, void* apB, char* apC, void* apD, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
 	Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3(*reinterpret_cast<char**>(apC + 0x10) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_external_ExtensionContext_3_at_8, apD);
 }
@@ -319,7 +323,8 @@ struct CallArgs
     NativeTarget* target;  // 0x10
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, CallArgs* args, ResultSlot* out)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_0(void* self, CallState* state, CallArgs* args, ResultSlot* out, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     CallContext context = { state, out, false };
     (args->target->*Scaleform_GFx_AS3_ThunkFunc0_Method_Classes_fl_external_ExternalInterface)(context.result);
@@ -481,7 +486,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_external_ExternalInterface_3(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -601,7 +607,8 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value* entry
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext(Scaleform_GFx_AS3_Value* object) {
+Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExtensionContext(Scaleform_GFx_AS3_Value* object,
+    Scaleform::GFx::AS3::StringManager& sm) {
     const Scaleform_GFx_AS3_Value* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->Bonus;
     uint32_t flags = source->Flags;
@@ -636,7 +643,8 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value* entry
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface(Scaleform_GFx_AS3_Value* object) {
+Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_ExternalInterface(Scaleform_GFx_AS3_Value* object,
+    Scaleform::GFx::AS3::StringManager& sm) {
     const Scaleform_GFx_AS3_Value* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->Bonus;
     uint32_t flags = source->Flags;

@@ -38,6 +38,9 @@
 #include "layout/Text_DocView.h"
 #include "layout/fl_display_DisplayObject.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+namespace Scaleform { namespace GFx { namespace AS3 { class StringManager; } } }
+
 // @f4 0x142406380  Scaleform/gfx/as3/as3_marshalling.h:2636
 namespace ns_Scaleform_GFx_AS3_ThunkFunc1_Func_SystemEx_0 {
 struct Value {
@@ -83,7 +86,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     Scaleform_GFx_ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_GamePadAnalogEvent_9(void*, Scaleform_GFx_AS3_VM* vm, ContextNode* obj, void* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_GamePadAnalogEvent_9(void*, Scaleform_GFx_AS3_VM* vm, ContextNode* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*)
 {
     char* base = obj->base;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
@@ -541,7 +545,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_SystemEx(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_SystemEx(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -610,7 +615,8 @@ inline StringNode* EmptyString(Movie* movie)
     return reinterpret_cast<StringNode*>(reinterpret_cast<char*>(manager) + emptyStringOffset);
 }
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_SystemEx_4(CallbackContext*, CallbackArguments* arguments, CallbackTarget* obj, MovieValue* result)
+void Scaleform_GFx_AS3_ThunkFunc0_Func_SystemEx_4(CallbackContext*, CallbackArguments* arguments, CallbackTarget* obj, MovieValue* result,
+    unsigned int, const Scaleform::GFx::AS3::Value*)
 {
     struct Invocation
     {
@@ -3711,7 +3717,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_IMEEx(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_gfx_IMEEx(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -3849,7 +3856,8 @@ struct Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString {
     ASStringNode* r;
 };
 
-void Scaleform_GFx_AS3_ThunkFunc0_Func_IMEEx_4(void* owner, VM* vm, AnimationContext* obj, void* result) {
+void Scaleform_GFx_AS3_ThunkFunc0_Func_IMEEx_4(void* owner, VM* vm, AnimationContext* obj, void* result, unsigned int,
+    const Scaleform::GFx::AS3::Value*) {
     char* anchor = obj->anchor;
     Scaleform_GFx_AS3_UnboxArgV0_Scaleform_GFx_ASString args;
     args.Vm = vm;
@@ -4468,7 +4476,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value* entry
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_SystemEx(Scaleform_GFx_AS3_Value* object) {
+Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_SystemEx(Scaleform_GFx_AS3_Value* object, Scaleform::GFx::AS3::StringManager& sm) {
     const Scaleform_GFx_AS3_Value* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->Bonus;
     uint32_t flags = source->Flags;
@@ -4503,7 +4511,7 @@ void Scaleform_GFx_AS3_Value_AddRefInternal(const Scaleform_GFx_AS3_Value* entry
 void Scaleform_GFx_AS3_Value_AddRefWeakRef(const Scaleform_GFx_AS3_Value* entry);
 
 // Copies the shared entry into the object, then dispatches on its flags.
-Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFieldEx(Scaleform_GFx_AS3_Value* object) {
+Scaleform_GFx_AS3_Value* Scaleform_GFx_AS3_Impl_GetMethodDefArg_TextFieldEx(Scaleform_GFx_AS3_Value* object, Scaleform::GFx::AS3::StringManager& sm) {
     const Scaleform_GFx_AS3_Value* source = Scaleform_GFx_AS3_Value_GetUndefined();
     uint64_t field_08 = source->Bonus;
     uint32_t flags = source->Flags;

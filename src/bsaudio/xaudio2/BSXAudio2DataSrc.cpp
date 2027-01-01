@@ -31,6 +31,9 @@
 #include "enums/BSContainer.h"
 #include "enums/BSXAudio2LoopState.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+struct BSXAudio2StreamEvent;
+
 // @f4 0x141af5ab0  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:79
 namespace ns_BSXAudio2DataSrc_KillSDM {
 extern long TailReadMapLock;
@@ -1568,7 +1571,7 @@ void BSXAudio2StreamState::BSXAudio2StreamState_Seek(uint32_t auiDataOffset)
 // @f4 0x141af7960  bsaudio/xaudio2/BSXAudio2DataSrc.cpp:49
 namespace ns_TrackInstance {
 // Does nothing (an empty override or callback).
-void TrackInstance()
+void TrackInstance(bool abCreating)
 {
 }
 }   // namespace ns_TrackInstance
@@ -1685,7 +1688,8 @@ struct BSTPointerArray {
     BSTArrayBase base;
 };
 
-int32_t Find_BSXAudio2StreamEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex) {
+int32_t Find_BSXAudio2StreamEvent_ArrayEqualFunctor(BSTPointerArray* array, void* const* key, uint32_t startIndex,
+    const ArrayEqualFunctor<BSTEventSink<BSXAudio2StreamEvent>*,BSTEventSink<BSXAudio2StreamEvent>*>& arFunctor) {
     int32_t index = -1;
     for (uint32_t i = startIndex; i < array->base.size && index == -1; ++i) {
         if (static_cast<void**>(array->allocator.data)[i] == *key) {

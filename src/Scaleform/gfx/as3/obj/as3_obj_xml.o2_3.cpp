@@ -191,7 +191,7 @@ void Scaleform_DelegatedFile_Read(Object* apArg1)
 namespace ns_Scaleform_AllocatorBaseLH_328_Realloc {
 extern int64_t * Scaleform_Memory_pGlobalHeap;
 
-void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize)
+void Scaleform_AllocatorBaseLH_328_Realloc(uint64_t p,uint64_t newSize, const char*, unsigned int)
 {
                      ((Scaleform::MemoryHeap *)Scaleform_Memory_pGlobalHeap)->Realloc((void *)p, (uint64_t)(newSize));
   return;

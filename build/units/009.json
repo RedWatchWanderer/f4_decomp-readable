@@ -44596,7 +44596,7 @@
 },
 {
 "address":"0x1418d1c10",
-"symbol":"?hkbVariableBindingSetUtils_checkIsFinite_signed_char@@YA_NXZ",
+"symbol":"?hkbVariableBindingSetUtils_checkIsFinite_signed_char@@YA_NC@Z",
 "size":3
 },
 {
@@ -44616,7 +44616,7 @@
 },
 {
 "address":"0x1418d1c60",
-"symbol":"?hkbVariableBindingSetUtils_checkIsFinite_bool@@YA_NXZ",
+"symbol":"?hkbVariableBindingSetUtils_checkIsFinite_bool@@YA_N_N@Z",
 "size":3
 },
 {
@@ -71762,17 +71762,17 @@
 },
 {
 "address":"0x1418d8230",
-"symbol":"?hkSignal2_Slot_ctor_hkHandle@ns_hkSignal2_Slot_ctor_hkHandle@@YAPEAUObject@1@PEAU21@PEAX1@Z",
+"symbol":"?hkSignal2_Slot_ctor_hkHandle@ns_hkSignal2_Slot_ctor_hkHandle@@YAPEAUObject@1@PEAU21@PEAX1PEBD@Z",
 "size":50
 },
 {
 "address":"0x1418d8270",
-"symbol":"?hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface@ns_hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface@@YAPEAUObject@1@PEAU21@PEAX1@Z",
+"symbol":"?hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface@ns_hkSignal2_Slot_ctor_hknpBodyId_hkbnpPhysicsInterface@@YAPEAUObject@1@PEAU21@PEAX1PEBD@Z",
 "size":50
 },
 {
 "address":"0x1418d82b0",
-"symbol":"?hkSignal3_Slot_ctor@ns_hkSignal3_Slot_ctor@@YAPEAUObject@1@PEAU21@PEAX1@Z",
+"symbol":"?hkSignal3_Slot_ctor@ns_hkSignal3_Slot_ctor@@YAPEAUObject@1@PEAU21@PEAX1PEBD@Z",
 "size":50
 },
 {
@@ -74213,7 +74213,7 @@
 },
 {
 "address":"0x141a03470",
-"symbol":"?hkbInternal_hks_profile@Obj@@QEAAXXZ",
+"symbol":"?hkbInternal_hks_profile@Obj@@QEAAXH@Z",
 "size":3
 },
 {
@@ -89249,7 +89249,7 @@
 },
 {
 "address":"0x141a1c290",
-"symbol":"?hkbInternal_hks_HashTable_assertCanUseForReffing@HashTable@ns_hkbInternal_hks_HashTable_assertCanUseForReffing@@QEAAXXZ",
+"symbol":"?hkbInternal_hks_HashTable_assertCanUseForReffing@HashTable@ns_hkbInternal_hks_HashTable_assertCanUseForReffing@@QEAAXPEAUlua_State@hkbInternal@@@Z",
 "size":3
 },
 {

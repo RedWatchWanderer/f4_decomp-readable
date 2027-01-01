@@ -62,7 +62,7 @@ void    ConvertVertexData_XY16i_XY32f(const VertexElement* psourceElement, const
 // component zero.
 
 void ConvertVertexU16x2ToU16x3(const void* srcFormat, const void* dstFormat, const uint8_t* src, unsigned srcStride,
-                               unsigned srcOffset, uint8_t* dst, unsigned dstStride, unsigned dstOffset, unsigned count)
+                               unsigned srcOffset, uint8_t* dst, unsigned dstStride, unsigned dstOffset, unsigned count, const void*)
 {
     const uint8_t* end = src + srcStride * count;
     for (; src < end; dst += dstStride, src += srcStride) {

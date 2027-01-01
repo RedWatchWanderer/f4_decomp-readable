@@ -27,6 +27,8 @@
 #include "layout/ASString.h"
 #include "layout/fl_Domain.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x142156460  Scaleform/gfx/as3/obj/as3_obj_int.cpp:169
 namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_int_toStringProto {
 // src: PC_PDB_2019 0x142156460
@@ -1473,7 +1475,8 @@ void Scaleform_GFx_AS3_Instances_fl_Object_toLocaleStringProto(void)
 // @f4 0x14215a5b0  Scaleform/gfx/as3/obj/as3_obj_object.cpp:345
 void Scaleform_GFx_AS3_Value_Assign_AS3_All(void* a, void* b);
 
-void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* unused1, void* unused2, void* _this, void* result)
+void Scaleform_GFx_AS3_Instances_fl_Object_valueOfProto(void* unused1, void* unused2, void* _this, void* result, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_AS3_Value_Assign_AS3_All(result, _this);
 }
@@ -1546,7 +1549,8 @@ void* Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(void* first, Scalefo
 void Scaleform_GFx_AS3_Value_Assign_ASString(void* target, void* result);
 void Scaleform_GFx_ASStringNode_ReleaseNode(Scaleform_GFx_ASStringNode* object);
 
-void Scaleform_GFx_AS3_Instances_fl_Array_toStringProto(void* ti, Context* second, Context* _this, void* target)
+void Scaleform_GFx_AS3_Instances_fl_Array_toStringProto(void* ti, Context* second, Context* _this, void* target, unsigned int argc,
+    const Scaleform::GFx::AS3::Value* argv)
 {
     Scaleform_GFx_ASStringNode* object;
     void* result = Scaleform_GFx_AS3_Instances_fl_Array_ToStringInternal(_this->data, &object, second->data + 0x70);

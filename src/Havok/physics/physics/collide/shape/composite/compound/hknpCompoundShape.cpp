@@ -1527,7 +1527,7 @@ struct hknpScaledConvexShapeBase {
 
 hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_ctor_hknpConvexShape(void* first, void* second, void* third, uint32_t fourth);
 
-hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer)
+hknpScaledConvexShapeBase* hknpScaledConvexShapeBase_createInPlace(void* childShape, void* scale, uint32_t scaleMode, void* buffer, int bufferSize)
 {
     hknpScaledConvexShapeBase* obj;
     if (buffer != 0)

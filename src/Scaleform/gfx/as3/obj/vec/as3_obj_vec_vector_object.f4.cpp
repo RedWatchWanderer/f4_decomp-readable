@@ -8,6 +8,8 @@
 #include "shared/MemberFnPtr.h"
 #include "shared/ThunkInfo.h"
 
+namespace Scaleform { namespace GFx { namespace AS3 { class Value; } } }
+
 // @f4 0x1422ab9c0  Scaleform/gfx/as3/as3_marshalling.h:2626
 namespace ns_Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint_4 {
 // Scaleform GFx AS3 method thunk: calls a native method that returns a string through its out-parameter
@@ -208,7 +210,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_double(
     const void*,
     VM_1422aba30& vm,
     const ThunkInfo_1422aba30& ti,
-    Value_1422aba30& result
+    Value_1422aba30& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422aba30 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_double_ulong.adj;
@@ -865,7 +867,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_object(
     const void*,
     VM_1422abf60& vm,
     const ThunkInfo_1422abf60& ti,
-    Value_1422abf60& result
+    Value_1422abf60& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422abf60 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_object_ulong.adj;
@@ -1191,7 +1193,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_int(
     const void*,
     VM_1422ac300& vm,
     const ThunkInfo_1422ac300& ti,
-    Value_1422ac300& result
+    Value_1422ac300& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422ac300 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_int_ulong.adj;
@@ -1517,7 +1519,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_fl_vec_Vector_uint(
     const void*,
     VM_1422ac7f0& vm,
     const ThunkInfo_1422ac7f0& ti,
-    Value_1422ac7f0& result
+    Value_1422ac7f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422ac7f0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_fl_vec_Vector_uint_ulong.adj;

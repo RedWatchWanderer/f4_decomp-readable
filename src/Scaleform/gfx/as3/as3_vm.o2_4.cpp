@@ -10637,7 +10637,7 @@ struct Object2
 };
 
 
-void* Scaleform_GFx_Value_ObjectInterface_GetUserData(void* apArg1, Object* pdata)
+void* Scaleform_GFx_Value_ObjectInterface_GetUserData(void* apArg1, Object* pdata, bool isdobj)
 {
     if (pdata != 0)
     {

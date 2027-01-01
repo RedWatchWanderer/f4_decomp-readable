@@ -4939,11 +4939,11 @@ public:
     void* unk00;
     void* unk08;
 
-    void* Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage();
+    void* Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage(unsigned __int64 maskValue);
 };
 
 // Returns the pointer stored at 0x08.
-void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage()
+void* Unknown::Scaleform_HashsetCachedEntry_GetCachedHash_GradientImage(unsigned __int64 maskValue)
 {
     return unk08;
 }

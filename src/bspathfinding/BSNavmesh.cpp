@@ -66,6 +66,8 @@
 #include "layout/BSTScatterTableBase_unsigned_short_unsigned_short.h"
 #include "layout/BSTScatterTableKernel_unsigned_short_unsigned_int.h"
 
+template <class L, class R> struct ArrayEqualFunctor;
+
 // @f4 0x1424ac700  bspathfinding/BSNavmesh.cpp:4064
 namespace ns_BSNavmeshWaypoint_Write {
 struct BSNavmeshWaypoint {
@@ -7792,7 +7794,8 @@ struct BSTArray_unsigned_short_BSScrapArrayAllocator
     uint32_t iSize;
 };
 
-bool IsInArray_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint16_t* arValue)
+bool IsInArray_ushort(BSTArray_unsigned_short_BSScrapArrayAllocator* arArray, uint16_t* arValue,
+    const ArrayEqualFunctor<unsigned short,unsigned short>& arFunctor)
 {
     uint32_t count = arArray->iSize;
     int found = -1;

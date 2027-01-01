@@ -255,7 +255,7 @@ uint8_t hknpMaskedShape_commitChanges(Container* container)
 
 // @f4 0x141e14550  Havok/physics/physics/collide/shape/decorator/masked/hknpMaskedShape.cpp:73
 // Empty stub: returns immediately without touching any state.
-void hknpMaskedShape_postFinish() {
+void hknpMaskedShape_postFinish(void* data) {
 }
 
 // @f4 0x141e14560  Havok/physics/physics/collide/shape/decorator/masked/hknpMaskedShape.cpp:68

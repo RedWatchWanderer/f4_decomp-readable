@@ -15129,7 +15129,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_19(
     const void*,
     VM_1422342f0& vm,
     const ThunkInfo_1422342f0& ti,
-    Value_1422342f0& result
+    Value_1422342f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422342f0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_19.adj;
@@ -15754,7 +15754,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_11(
     const void*,
     VM_142234790& vm,
     const ThunkInfo_142234790& ti,
-    Value_142234790& result
+    Value_142234790& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142234790 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_11.adj;
@@ -23276,7 +23276,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_MovieClip_7(
     const void*,
     VM_1422383f0& vm,
     const ThunkInfo_1422383f0& ti,
-    Value_1422383f0& result
+    Value_1422383f0& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_1422383f0 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_MovieClip_7.adj;
@@ -23339,7 +23339,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_LoaderInfo_20(
     const void*,
     VM_142238460& vm,
     const ThunkInfo_142238460& ti,
-    Value_142238460& result
+    Value_142238460& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142238460 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_LoaderInfo_20.adj;
@@ -23599,7 +23599,7 @@ void Scaleform_GFx_AS3_ThunkFunc0_Func_Stage_29(
     const void*,
     VM_142238740& vm,
     const ThunkInfo_142238740& ti,
-    Value_142238740& result
+    Value_142238740& result, unsigned int, const Scaleform::GFx::AS3::Value*
 ) {
     UnboxResult_142238740 ur(vm, result);
     uint8_t* self = static_cast<uint8_t*>(ti.obj) + Scaleform_GFx_AS3_ThunkFunc0_Method_Stage_29.adj;

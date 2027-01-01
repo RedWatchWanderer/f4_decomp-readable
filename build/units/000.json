@@ -169815,7 +169815,7 @@
 },
 {
 "address":"0x14162a680",
-"symbol":"?Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@ns_Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@@YAHPEAUBSTArray@1@PEAUSearchValue@1@I@Z",
+"symbol":"?Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@ns_Find_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@@YAHPEAUBSTArray@1@PEAUSearchValue@1@IAEBU?$ArrayEqualFunctor@U?$BSTTuple@VBSFixedString@@V1@@@U1@@@@Z",
 "size":81
 },
 {
@@ -169990,7 +169990,7 @@
 },
 {
 "address":"0x14162c690",
-"symbol":"?RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@ns_RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@@YA_NPEAUBSTArray@1@PEBUPairEntry@1@@Z",
+"symbol":"?RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@ns_RemoveFirstEqual_BSTTuple_BSFixedString_ArrayEqualFunctor_BSScrapArrayAllocator@@YA_NPEAUBSTArray@1@PEBUPairEntry@1@AEBU?$ArrayEqualFunctor@U?$BSTTuple@VBSFixedString@@V1@@@U1@@@@Z",
 "size":114
 },
 {
@@ -178103,22 +178103,22 @@
 },
 {
 "address":"0x14172ca90",
-"symbol":"?BSTBTree_ctor_hkbNode_uint@ns_BSTBTree_ctor_hkbNode_uint@@YAPEAUBlockTree@@PEAU2@@Z",
+"symbol":"?BSTBTree_ctor_hkbNode_uint@ns_BSTBTree_ctor_hkbNode_uint@@YAPEAUBlockTree@@PEAU2@I@Z",
 "size":76
 },
 {
 "address":"0x14172cae0",
-"symbol":"?BSTBTreePolicy_ctor_hkbNode_uint@ns_BSTBTreePolicy_ctor_hkbNode_uint@@YAPEAUBlockTree@@PEAU2@@Z",
+"symbol":"?BSTBTreePolicy_ctor_hkbNode_uint@ns_BSTBTreePolicy_ctor_hkbNode_uint@@YAPEAUBlockTree@@PEAU2@I@Z",
 "size":76
 },
 {
 "address":"0x14172cb30",
-"symbol":"?BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint@ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint@@YAPEAUBlockTree@@PEAU2@@Z",
+"symbol":"?BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint@ns_BSTHashMapBase_ctor_hkbNode_BSTBTreePolicy_BSTScrapSet_Entry_BSTObjectArenaScrapAlloc_128_0_uint@@YAPEAUBlockTree@@PEAU2@I@Z",
 "size":76
 },
 {
 "address":"0x14172cb80",
-"symbol":"?BSTScrapSet_hkbNode_ctor_uint@ns_BSTScrapSet_hkbNode_ctor_uint@@YAPEAUBlockTree@@PEAU2@@Z",
+"symbol":"?BSTScrapSet_hkbNode_ctor_uint@ns_BSTScrapSet_hkbNode_ctor_uint@@YAPEAUBlockTree@@PEAU2@I@Z",
 "size":76
 },
 {
@@ -189837,7 +189837,7 @@
 },
 {
 "address":"0x141711f90",
-"symbol":"?IsInArray_hkStringPtr@ns_IsInArray_hkStringPtr@@YA_NPEAUBSTArray_BSFixedString@1@PEAPEAX@Z",
+"symbol":"?IsInArray_hkStringPtr@ns_IsInArray_hkStringPtr@@YA_NPEAUBSTArray_BSFixedString@1@PEAPEAXAEBU?$ArrayEqualFunctor@VBSFixedString@@VhkStringPtr@@@@@Z",
 "size":116
 },
 {
@@ -194650,7 +194650,7 @@
 },
 {
 "address":"0x141ad6f00",
-"symbol":"?Find_BSAudioUtil_MasterVolumeChangedEvent_ArrayEqualFunctor@ns_Find_BSAudioUtil_MasterVolumeChangedEvent_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@1@PEBQEAXI@Z",
+"symbol":"?Find_BSAudioUtil_MasterVolumeChangedEvent_ArrayEqualFunctor@ns_Find_BSAudioUtil_MasterVolumeChangedEvent_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@1@PEBQEAXIAEBU?$ArrayEqualFunctor@PEAV?$BSTEventSink@UMasterVolumeChangedEvent@BSAudioUtil@@@@PEAV1@@@@Z",
 "size":71
 },
 {
@@ -194660,7 +194660,7 @@
 },
 {
 "address":"0x141ad6fa0",
-"symbol":"?Find_BSTSmallArray_2_ArrayEqualFunctor@ns_Find_BSTSmallArray_2_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@1@PEBQEAXI@Z",
+"symbol":"?Find_BSTSmallArray_2_ArrayEqualFunctor@ns_Find_BSTSmallArray_2_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@1@PEBQEAXIAEBU?$ArrayEqualFunctor@PEAV?$BSTSmallArray@I$01@@PEAV1@@@@Z",
 "size":71
 },
 {
@@ -205444,7 +205444,7 @@
 },
 {
 "address":"0x141af42e0",
-"symbol":"?QSourceVoiceFlags@@YAHXZ",
+"symbol":"?QSourceVoiceFlags@@YAH_N@Z",
 "size":3
 },
 {
@@ -206958,7 +206958,7 @@
 },
 {
 "address":"0x141b03f40",
-"symbol":"?AutoRegisterBSCXAPOCreator_ctor@ns_AutoRegisterBSCXAPOCreator_ctor@@YAPEAXPEAXH0@Z",
+"symbol":"?AutoRegisterBSCXAPOCreator_ctor@ns_AutoRegisterBSCXAPOCreator_ctor@@YAPEAXPEAXH0AEBVBSFixedString@@@Z",
 "size":173
 },
 {
@@ -208085,7 +208085,7 @@
 },
 {
 "address":"0x141af7960",
-"symbol":"?TrackInstance@ns_TrackInstance@@YAXXZ",
+"symbol":"?TrackInstance@ns_TrackInstance@@YAX_N@Z",
 "size":3
 },
 {
@@ -208110,7 +208110,7 @@
 },
 {
 "address":"0x141af7c70",
-"symbol":"?Find_BSXAudio2StreamEvent_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@@PEBQEAXI@Z",
+"symbol":"?Find_BSXAudio2StreamEvent_ArrayEqualFunctor@@YAHPEAUBSTPointerArray@@PEBQEAXIAEBU?$ArrayEqualFunctor@PEAV?$BSTEventSink@UBSXAudio2StreamEvent@@@@PEAV1@@@@Z",
 "size":71
 },
 {
