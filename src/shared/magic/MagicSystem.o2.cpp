@@ -684,7 +684,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
     } else {
         v4 = (uint64_t)0;
     }
-    return (int32_t)BSContainer::Continue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_GetMagicItemDescriptionFunctor_operator_call
 

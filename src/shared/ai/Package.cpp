@@ -2324,7 +2324,7 @@ void TESPackage::InitializeData()
     schedule.PackageSchedule_ctor();
     packSched.Copy(&schedule);
     schedule.PackageSchedule_dtor();
-    ePROCEDURE_TYPE = (uint32_t)PACKAGE_PROCEDURE_NONE;
+    ePROCEDURE_TYPE = PACKAGE_PROCEDURE_NONE;
     PackData.cPackType = PTYPE_NONE;
     if (!TESDataHandler_bSaveLoad) {
         delete pPackData;

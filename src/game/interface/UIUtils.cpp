@@ -3834,7 +3834,7 @@ int32_t UpdateHPGainFunctor_operator_call(uint8_t* self, uint8_t* arspEffect)
     } else {
         v1 = (uint64_t)0;
     }
-    return (int32_t)BSContainer::Continue;
+    return BSContainer::Continue;
 }
 }   // namespace ns_UpdateHPGainFunctor_operator_call
 

@@ -42136,7 +42136,7 @@ struct hknpCollisionResult {
     m_fraction = 3.40282e+38f;
     m_queryBodyInfo.reset();
     m_hitBodyInfo.reset();
-    m_queryType = ::hknpCollisionQueryType::UNDEFINED;
+    m_queryType = hknpCollisionQueryType::UNDEFINED;
     m_hitResult = 0;
   }
 };

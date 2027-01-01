@@ -355,7 +355,7 @@ struct IdleSelectionMovementData {
   bool bRequestQuickTurn;
   IdleSelectionMovementData() throw();
   __forceinline void Clear() {
-    eType = ::IMovementSelectIdle::MOVEMENT_IDLE_INVALID;
+    eType = IMovementSelectIdle::MOVEMENT_IDLE_INVALID;
     static_cast<NiPoint3 &>(CurrentMovement.MovementSpeed) = NiPoint3_ZERO;
     static_cast<NiPoint3 &>(CurrentMovement.RotationSpeed) = NiPoint3_ZERO;
     static_cast<NiPoint3 &>(DesiredMovement.Position) = NiPoint3_ZERO;

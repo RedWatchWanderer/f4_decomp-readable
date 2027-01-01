@@ -287,7 +287,7 @@ extern void bnet_Logger_Log_bnet_EventLoggingLogT(int level, const char *message
 
 static inline void logEventError(const char *message) {
   if (bnet_Logger_s_logFct && bnet_Logger_s_minSeverity <= 5 && bnet_Logger_s_maxDetail >= 0)
-    bnet_Logger_Log_bnet_EventLoggingLogT(::bnet::Error, message);
+    bnet_Logger_Log_bnet_EventLoggingLogT(bnet::Error, message);
 }
 
 namespace bnet {

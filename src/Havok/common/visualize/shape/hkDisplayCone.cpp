@@ -107,7 +107,7 @@ public:
 hkDisplayCone::hkDisplayCone()
 {
     m_memSizeAndRefCount = (uint32_t)0xffff0001;
-    m_type = (uint32_t)HK_DISPLAY_CONE;
+    m_type = HK_DISPLAY_CONE;
     m_geometry = 0;
     ((void**)this)[0] = hkDisplayGeometry_vftable;
     unk20 = g_vectorfConstants_29_m128_f32_0;

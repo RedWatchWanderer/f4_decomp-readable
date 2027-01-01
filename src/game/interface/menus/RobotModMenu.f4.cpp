@@ -3194,7 +3194,7 @@ static __forceinline ResistValue* InsertDamagePosition(ResistArray& values, unsi
 
 class ActorValueInfo : public TESForm {
 public:
-    bool IsHidden() const { return (uFlags & ::ActorValue::DEPRECATED) != 0; }
+    bool IsHidden() const { return (uFlags & ActorValue::DEPRECATED) != 0; }
 
     unsigned char actorValueData[0x14c];
     unsigned uFlags;
