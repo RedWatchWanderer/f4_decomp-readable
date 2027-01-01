@@ -17,6 +17,7 @@
 #include <stdint.h>
 #include "BSPointerHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -4404,7 +4405,7 @@ void* BGSInventoryItem_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSInventoryItem_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

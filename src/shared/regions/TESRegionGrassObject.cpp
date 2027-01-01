@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
@@ -124,7 +124,7 @@ void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
 {
     if (existing)
         return existing;
-    GrassObject* obj = (GrassObject*)MemoryManager::Instance().Allocate(0x18, 0, false);
+    GrassObject* obj = (GrassObject*)operator new(0x18);
     if (obj) {
         void* second = source->GetParentTexture();
         void* first = source->GetObjectA();
@@ -201,7 +201,7 @@ void* TESRegionGrassObject_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -219,7 +219,7 @@ void* TESRegionObjectBase_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

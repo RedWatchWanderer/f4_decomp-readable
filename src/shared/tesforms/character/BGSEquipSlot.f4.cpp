@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -613,7 +614,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -674,7 +675,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140565db0
 TESForm* ConcreteFormFactory<BGSEquipSlot, 124>::Create() {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BGSEquipSlot), 0, false);
+    void* storage = operator new(sizeof(BGSEquipSlot));
     return new (storage) BGSEquipSlot;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_Create

@@ -2,7 +2,7 @@
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 
 // Names from the 2019 symbol set for what this constructor calls and reads.
@@ -77,7 +77,6 @@ namespace BSResource
 uint32_t BSResource_GetOrCreateStream(const char* apPath, BSResource::Stream** appStream, bool abWritable, BSResource::Location* apLocation);
 
 // The game's global array new, kept out of line at 0x140042ee0 (bound to ??_U@YAPEAX_K@Z).  src: PC_PDB_2019 0x140042ee0
-inline void* operator new[](size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
 namespace
 {

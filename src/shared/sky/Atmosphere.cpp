@@ -14,7 +14,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140644750  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -506,7 +506,7 @@ void* Atmosphere_scalar_deleting_dtor(void* object, uint32_t flags)
     Atmosphere_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

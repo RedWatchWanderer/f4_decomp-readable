@@ -27,7 +27,7 @@
 #include "shared/Vector3.h"
 #include "IMovementState.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/IMovementControllerRegisterInterface.h"
@@ -1185,7 +1185,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentAnimationDri
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1209,7 +1209,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandle
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1226,7 +1226,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1250,7 +1250,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentAnimationDrive
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1266,7 +1266,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_MovementAgent(void* apArg1, int 
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1288,7 +1288,7 @@ IBSTCreator<MovementAgent>* IBSTCreator_MovementAgent_scalar_deleting_dtor(IBSTC
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1328,7 +1328,7 @@ extern "C" MovementHandlerAgentAnimationDriven* MovementHandlerAgentAnimationDri
     }
     MovementHandlerAgent_dtor(self);
     if (f & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }

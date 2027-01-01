@@ -1,6 +1,6 @@
 // Functions of shared/tesforms/character/BGSAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "shared/IFormFactory.h"
@@ -107,7 +107,7 @@ BGSActionFormFactory* ConcreteObjectFormFactory_BGSAction_ScalarDeletingDestruct
     IFormFactory_UnregisterFormFactory(0x6);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -130,7 +130,7 @@ BGSAction* BGSAction_scalar_deleting_dtor(BGSAction* apThis, unsigned int auiFla
 	BGSKeyword_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -188,7 +188,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x14055af40
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

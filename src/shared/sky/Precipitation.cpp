@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -552,7 +553,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
     apThis->spCamera_m_pObject = 0;
     apThis->spAccumulator_m_pObject = 0;
-    void* result2 = MemoryManager::Instance().Allocate(0x1a0, 0, false);
+    void* result2 = operator new(0x1a0);
     void* value4;
     if (result2 != 0)
     {
@@ -592,7 +593,7 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    void* result9 = MemoryManager::Instance().Allocate(0x590, 0, false);
+    void* result9 = operator new(0x590);
     Object4* value15 = 0;
     if (result9 != 0)
     {
@@ -1628,7 +1629,7 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     BSCuller_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1643,7 +1644,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
     Precipitation_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1659,7 +1660,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
     CullingJob_SubGroup_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

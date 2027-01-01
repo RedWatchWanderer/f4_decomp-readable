@@ -12,6 +12,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSFixedString.h"
 #include "BaseFormComponent.h"
@@ -1065,7 +1066,7 @@ struct std_function {
 
 // src: PC_PDB_2019 0x14021e1f0
 std_function::std_function(const Lambda& _Func) {
-    Impl* p = (Impl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    Impl* p = (Impl*)operator new(0x20);
     if (!p) {
         imp_Xbad_alloc_std_YAXXZ_address();
     }
@@ -1106,7 +1107,7 @@ struct std_function_BSContainer_ForEachResult_PowerUtils_GridConnection
 
 std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* std_function_ctor_lambda_0fbe6c20(std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* holder, const SourcePair* _Func)
 {
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x20);
     if (!impl)
         imp_Xbad_alloc_std_YAXXZ();
 
@@ -1149,7 +1150,7 @@ struct std_function_BSContainer_ForEachResult_PowerUtils_GridConnection {
 
 std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* std_function_ctor_lambda_99b9e662(std_function_BSContainer_ForEachResult_PowerUtils_GridConnection* target, const Source* _Func)
 {
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x20, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x20);
     if (impl == 0) {
         imp_Xbad_alloc_std_YAXXZ_address();
         __assume(0);
@@ -1195,7 +1196,7 @@ struct std_function {
 
 std_function* std_function_ctor_lambda_ad2bacf6(std_function* holder, const Source* _Func)
 {
-    Impl* impl = (Impl*)MemoryManager::Instance().Allocate(0x30, 0, false);
+    Impl* impl = (Impl*)operator new(0x30);
     if (!impl)
         std::_Xbad_alloc();
 
@@ -1232,7 +1233,7 @@ struct std_function {
 
 std_function* std_function_ctor_lambda_c29ad068(std_function* self, Lambda* _Func)
 {
-    void* raw = MemoryManager::Instance().Allocate(32, 0, false);
+    void* raw = operator new(32);
     void* block = raw;
     if (!raw)
         std::_Xbad_alloc();
@@ -1860,7 +1861,7 @@ struct BlockArray
 void BlockArray::ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator(bool abFreeMemory)
 {
     for (void* block : *this)
-        MemoryManager::Instance().Deallocate(block, false);
+        operator delete(block);
     clear(abFreeMemory);
 }
 }   // namespace ns_ClearArray_Workshop_DeletedItemInfo_BSTArrayHeapAllocator
@@ -3689,7 +3690,7 @@ uint32_t BSTArray_ForEach_Workshop(const AllocationArray* allocations)
          entry != end; ++entry)
     {
         void* memory = *entry;
-        MemoryManager::Instance().Deallocate(memory, false);
+        operator delete(memory);
     }
     return BSContainer::Continue;
 }
@@ -3744,7 +3745,7 @@ __int64 BSTArray_ForEach_PowerUtils(BSTArray<PowerGrid*, BSTArrayHeapAllocator>*
         PowerGrid* element = *it;
         if (element != nullptr) {
             PowerUtils_PowerGrid_dtor(element);
-            MemoryManager::Instance().Deallocate(element, false);
+            operator delete(element);
         }
     }
     return ::BSContainer::Continue;
@@ -14585,7 +14586,7 @@ void* AllocateRecordBlock(size_t _Count)
     void* _Ptr = nullptr;
     if (_Count != 0) {
         if (_Count <= 0x7ffffffffffffffull) {
-            _Ptr = MemoryManager::Instance().Allocate(_Count * 32, 0, false);
+            _Ptr = operator new(_Count * 32);
         }
         if (_Ptr == nullptr) {
             std::_Xbad_alloc();
@@ -14611,7 +14612,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_0fbe6c20(size_t _Count)
@@ -14675,7 +14676,7 @@ struct GridAdjacencyFunctionImpl {  // std::_Func_impl<...>  // src: PDB 1.10.15
 // Allocates room for count stored callables from the game heap; throws bad_alloc on overflow or failure.
 static void* GameAllocate(unsigned __int64 size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 GridAdjacencyFunctionImpl* std_Allocate_lambda_8ecb0e8b(unsigned __int64 _Count, GridAdjacencyFunctionImpl*)
@@ -14707,7 +14708,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_929d9fe2(size_t _Count)
@@ -14733,7 +14734,7 @@ struct ArrayElement
 
 inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // Allocates raw storage for count elements; throws bad_alloc when the size overflows or allocation fails.
@@ -14758,7 +14759,7 @@ const size_t entrySize = 32;
 
 inline void* AllocateEntries(size_t count)
 {
-    return MemoryManager::Instance().Allocate(count * entrySize, 0, false);
+    return operator new(count * entrySize);
 }
 
 void* std_Allocate_lambda_99b9e662(size_t _Count)
@@ -14791,7 +14792,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_ad2bacf6(size_t _Count)
@@ -14822,7 +14823,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    return MemoryManager::Instance().Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_c29ad068(size_t _Count)
@@ -14856,7 +14857,7 @@ Element* std_Allocate_lambda_e0e04721(size_t _Count)
     {
         if (_Count <= 0xfffffffffffffffULL)
         {
-            _Ptr = (Element*)MemoryManager::Instance().Allocate(_Count * sizeof(Element), 0, false);
+            _Ptr = (Element*)operator new(_Count * sizeof(Element));
         }
         if (!_Ptr)
             std::_Xbad_alloc();
@@ -14969,7 +14970,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -14986,7 +14987,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15003,7 +15004,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15021,7 +15022,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Do_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
@@ -15039,7 +15040,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -15056,7 +15057,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* capture)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15073,7 +15074,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15091,7 +15092,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;
@@ -15109,7 +15110,7 @@ extern char std_Func_impl_vftable_lambda_054c0f92;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_054c0f92(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_054c0f92;
@@ -15127,7 +15128,7 @@ extern char std_Func_impl_vftable_lambda_0fbe6c20;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_0fbe6c20(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_0fbe6c20;
@@ -15145,7 +15146,7 @@ extern char std_Func_impl_vftable_lambda_99b9e662;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_99b9e662(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_99b9e662;
@@ -15163,7 +15164,7 @@ extern char std_Func_impl_vftable_lambda_c29ad068;
 // Stores a new callback implementation holding a copy of the capture.
 void std_Func_class_Reset_alloc_lambda_c29ad068(CallbackOwner* owner, const CallbackCapture* _Val)
 {
-    CallbackImpl* impl = static_cast<CallbackImpl*>(MemoryManager::Instance().Allocate(sizeof(CallbackImpl), 0, false));
+    CallbackImpl* impl = static_cast<CallbackImpl*>(operator new(sizeof(CallbackImpl)));
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_lambda_c29ad068;

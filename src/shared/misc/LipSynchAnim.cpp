@@ -4,6 +4,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
@@ -91,19 +92,19 @@ struct LipSynchAnim
 void LipSynchAnim_dtor(LipSynchAnim *self)
 {
     float *data = self->ppPhonemes ? *self->ppPhonemes : nullptr;
-    MemoryManager::Instance().Deallocate(data, false);
+    operator delete[](data);
 
     float *phonemes = self->pPhonemes;
-    MemoryManager::Instance().Deallocate(phonemes, false);
+    operator delete[](phonemes);
 
     float **pp = self->ppPhonemes;
-    MemoryManager::Instance().Deallocate(pp, false);
+    operator delete[](pp);
 
     float **ppMods = self->ppModifiers;
-    MemoryManager::Instance().Deallocate(ppMods, false);
+    operator delete[](ppMods);
 
     void *pBuffer = self->VoiceData.pBuffer;
-    MemoryManager::Instance().Deallocate(pBuffer, false);
+    operator delete(pBuffer);
 }
 }   // namespace ns_LipSynchAnim_dtor
 
@@ -474,7 +475,7 @@ void LipSynchAnimDB_DBTraits_Destroy(void* arpLipSynchAnim)
     if (obj != nullptr)
     {
         LipSynchAnim_dtor(obj);
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
         *(void**)arpLipSynchAnim = nullptr;
     }
     else
@@ -1081,7 +1082,7 @@ Entry* REntryCache::Acquire(const ID& arID, void (&arFunctor)(const Entry&)) {
                     InsertIntoTable(newTable, newCap, e);
                 }
             }
-            Entry* e = (Entry*)MemoryManager::Instance().Allocate(sizeof(Entry), 0, false);
+            Entry* e = (Entry*)operator new(sizeof(Entry));
             if (e) {
                 BSResource_EntryBase_ctor_BSResourceEntryDB(e, arID);
                 e->pData18 = 0;
@@ -1163,9 +1164,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2683,7 +2681,7 @@ void* BSResource_EntryDB_LipSynchAnimDB_DBTraits_scalar_deleting_dtor(void* obje
     BSResource_EntryDB_LipSynchAnimDB_DBTraits_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2698,7 +2696,7 @@ void* BSResource_EntryDBTraits_CArgs_scalar_deleting_dtor_LipSynchAnimDB(void* a
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2715,7 +2713,7 @@ void* BSExternalAudioIO_ExternalIOInterface_scalar_deleting_dtor(PolymorphicObje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2732,7 +2730,7 @@ void* LipSynchAnimDB_LipAudioInterface_scalar_deleting_dtor(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2748,7 +2746,7 @@ void* LipSynchAnim_scalar_deleting_dtor(void* object, uint32_t flags)
     LipSynchAnim_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3396,7 +3394,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_LipSynchAnim(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

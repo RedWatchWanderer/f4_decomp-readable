@@ -21,6 +21,7 @@
 #include <string.h>
 #include <functional>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "ActorValueOwner.h"
 #include <type_traits>
 #include "NiPoint3.h"
@@ -3336,7 +3337,7 @@ public:
 
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -3693,7 +3694,7 @@ void Workshop::ExtraData::Load(TESFile* apFile)
     case CHUNK_ID_XWPG:
         {
             PowerUtils::PowerGrid* pGrid = static_cast<PowerUtils::PowerGrid*>(
-                MemoryManager::Instance().Allocate(sizeof(PowerUtils::PowerGrid), 0, false));
+                operator new(sizeof(PowerUtils::PowerGrid)));
             if (pGrid)
                 pGrid = PowerUtils_PowerGrid_ctor(pGrid);
             pCurrentPowerGrid = pGrid;
@@ -4694,7 +4695,7 @@ void SetHightlightedItem(NiAVObject* apObject)
     VatsEffectControl_Enable(false, true);
 
     VatsEffectTarget* sptarget = static_cast<VatsEffectTarget*>(
-        MemoryManager::Instance().Allocate(0xA8u, 0, false));
+        operator new(0xA8u));
 
     if (sptarget)
         sptarget = VatsEffectTarget_ctor(sptarget, apObject);
@@ -6894,7 +6895,7 @@ struct GridAdjacencyVisitor {
 BSContainer::ForEachResult GridAdjacencyVisitor::Workshop_lambda_a3113fde_operator_call(PowerUtils::GridAdjacencyMapNode& arNode) const
 {
     GridConnectionCapture capture(arNode, arOutArray);
-    void* memory = MemoryManager::Instance().Allocate(32, 0, false);
+    void* memory = operator new(32);
     if (!memory)
         std::_Xbad_alloc();
 
@@ -7016,7 +7017,7 @@ ForEachResult CheckConsistencyLambda::Workshop_lambda_191f9eff_operator_call(Gri
     capture.state = (uint8_t*)this + 8;
     capture.arNode = &arNode;
 
-    FuncImpl* impl = (FuncImpl*)MemoryManager::Instance().Allocate(0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if ((&impl)[0] == nullptr)
         std::_Xbad_alloc();
 
@@ -9917,7 +9918,7 @@ void Workshop_StartWorkshop(TESObjectREFR* workbench) throw()
         hasWorkshopExtra = BaseExtraList_HasExtra(&list->ExtraData, kExtraType_Workshop);
     }
     if (!hasWorkshopExtra) {
-        void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+        void* memory = operator new(0x58);
         BSExtraData* extra = memory ? Workshop_ExtraData_ctor(memory) : 0;
         ExtraDataList* list = spworkshop->extraList;
         BSAutoWriteLock locker(&list->ExtraRWLock);
@@ -14150,7 +14151,6 @@ namespace PowerUtils
     {
     public:
         ~PowerGrid();
-        static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
         unsigned int QSize() const { return AdjacencyMap_uiSize - uiFree; }
 
         unsigned __int64 unk00;
@@ -14481,7 +14481,7 @@ struct GridNode
 
 inline void* AllocateImpl(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 // src: PC_PDB_2019 0x14021ba50

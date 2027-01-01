@@ -3,7 +3,7 @@
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Factory.h"
 #include "shared/PolymorphicObject.h"
 #include "shared/VtableObject.h"
@@ -270,7 +270,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestRotate(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -288,7 +288,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestRotate(PolymorphicO
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -306,7 +306,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -335,7 +335,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestRotate_ScalarDele
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -351,7 +351,7 @@ void* PathingRequestRotate_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

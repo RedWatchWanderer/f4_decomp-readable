@@ -32,7 +32,7 @@
 #include "shared/ScatterTableEntry.h"
 #include "shared/SlotBlock.h"
 #include "shared/TableEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/VolInt.h"
 #include "shared/Extra.h"
@@ -169,7 +169,7 @@ void BGSGrassManager_dtor(uint8_t *self)
     ((BGSGrassManager *)(self))->Clear();
     uint8_t *oldInstanceData = *(uint8_t * *)&((fields::BGSGrassManager *)self)->pInstanceData;
     if (oldInstanceData != nullptr) {
-        MemoryManager::Instance().Deallocate((void *)(oldInstanceData), false);
+        operator delete[]((void *)(oldInstanceData));
     }
     etMemContextS = w_v2.v;
     int64_t *grassNode = *(int64_t * *)&((fields::BGSGrassManager *)self)->spGrassNode_m_pObject;
@@ -349,7 +349,7 @@ bool BGSGrassManager::AddCellGrassFromFile(TESObjectCELL &arCell) throw() {
         CellGrassData *pcelldata = TESObjectCELL_GetGrassData(&arCell, shape);
         if (!pcelldata) {
           pcelldata = new (
-              MemoryManager::Instance().Allocate(sizeof(CellGrassData), 0, false)) CellGrassData;
+              operator new(sizeof(CellGrassData))) CellGrassData;
           pcelldata->pTriShape = shape;
           pcelldata->uiGrassTypeKey = uitypekey;
           pcelldata->GrassModelKey = grassName;
@@ -822,9 +822,6 @@ template <class Storage, class Args> struct Entry : EntryBase {
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1018,9 +1015,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1299,7 +1293,7 @@ void BSTScatterTableBase_KillTable_uint64_GrassType_BSContainer(HashTable* table
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned___int64_GrassType_ptr* block = table->buckets;
-            MemoryManager::Instance().Deallocate((OwnedObject*)block, false);
+            ourFree((OwnedObject*)block);
             table->count = 0;
             table->buckets = 0;
         }
@@ -2372,7 +2366,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_4
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2396,7 +2390,7 @@ BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* BSTScatterTableEntry_NiObject_pt
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2419,7 +2413,7 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableEntry_NiObject_ptr_bool::
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2442,7 +2436,7 @@ BSTScatterTableEntry_unsigned___int64_GrassType_ptr* BSTScatterTableEntry_unsign
 {
     pNext = nullptr;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2472,7 +2466,7 @@ NiPointer_BSInstanceTriShape* NiPointer_BSInstanceTriShape_scalar_deleting_dtor(
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(pointer, false);
+        operator delete(pointer);
     }
 
     return pointer;
@@ -2539,15 +2533,11 @@ struct BGSQueuedGrassModelHandles : QueuedFile, PostFlushNotify {
     uint32_t BusyList;
 };
 
-static inline void HeapFree(void* block) {
-    MemoryManager::Instance().Deallocate(block, false);
-}
-
 // Destroys the queued collection and, when asked, returns its memory to the heap.
 BGSQueuedGrassModelHandles* BGSQueuedGrassModelHandles_scalar_deleting_dtor(BGSQueuedGrassModelHandles* self, unsigned int flags) {
     self->~BGSQueuedGrassModelHandles();
     if (flags & 1)
-        HeapFree(self);
+        operator delete(self);
     return self;
 }
 }   // namespace ns_BGSQueuedGrassModelHandles_scalar_deleting_dtor
@@ -2562,7 +2552,7 @@ void* CellGrassData_scalar_deleting_dtor(void* object, uint32_t flags)
     CellGrassData_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2623,7 +2613,7 @@ void* GrassType_scalar_deleting_dtor(GrassType* self, unsigned int flags)
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2658,7 +2648,7 @@ BSResource::Location* BSResource_Location_scalar_deleting_dtor(BSResource::Locat
     location->BSResource::Location::~Location();
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(location, false);
+        operator delete(location);
     }
     return location;
 }
@@ -3212,7 +3202,7 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(BSResource_Entry* object, void*
 // Allocates a heap object, initialises its base and clears its trailing fields.
 BSResource_Entry* BSResource_REntryCache_Create_NiPointer_NiNode_BSModelDB(void* owner, void* arID)
 {
-    BSResource_Entry* object = static_cast<BSResource_Entry*>(MemoryManager::Instance().Allocate(sizeof(BSResource_Entry), 0, false));
+    BSResource_Entry* object = static_cast<BSResource_Entry*>(operator new(sizeof(BSResource_Entry)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->pNext = 0;

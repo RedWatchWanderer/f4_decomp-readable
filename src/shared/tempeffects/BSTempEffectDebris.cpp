@@ -17,7 +17,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14072f150  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSTempEffectDebris_lambda_3917b636_operator_call {
@@ -740,7 +740,7 @@ extern "C" BSList_BSTempEffectDebris_ptr* BSList_BSTempEffectDebris_scalar_delet
     self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -757,7 +757,7 @@ void* BSListBase_BSTempEffectDebris_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -799,7 +799,7 @@ extern "C" BSPointerListBase_BSTempEffectDebris_ptr* BSPointerListBase_BSTempEff
     self->m_pkTail = nullptr;
     self->vtable = &BSListBase_BSTempEffectDebris_vftable;
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -814,7 +814,7 @@ void* BSTempEffectDebris_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTempEffectDebris_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -867,7 +867,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void BSPointerListBase_BSTempEffectDebris_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_element = 0;
-    MemoryManager::Instance().Deallocate(pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_DeleteItem
 
@@ -946,7 +946,7 @@ bool BSListBase_BSTempEffectDebris_ptr::BSListBase_BSTempEffectDebris_IsEmpty()
 namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem {
 void* BSPointerListBase_BSTempEffectDebris_NewItem()
 {
-    return MemoryManager::Instance().Allocate(24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_BSPointerListBase_BSTempEffectDebris_NewItem
 

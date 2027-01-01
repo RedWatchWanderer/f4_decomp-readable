@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestHide in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -486,7 +486,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestHide_ScalarDele
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -503,7 +503,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestHide(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -521,7 +521,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -539,7 +539,7 @@ void* BSTDerivedCreator_scalar_deleting_dtor_PathingRequestHide(PolymorphicObjec
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -557,7 +557,7 @@ extern "C" void* PathingRequestHide_scalar_deleting_dtor(void* self, uint32_t fl
     BSPathingLocation_dtor(p + 0x140);
     PathingRequest_dtor(self);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -618,7 +618,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x140796bb0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/movement/MovementHandlerAgentPlayerControls in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "BSSpinLock.h"
@@ -1019,7 +1019,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentPlayerContro
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1043,7 +1043,7 @@ IBSTCreator<MovementAgent>* AutoRegisterFactory_BSTDerivedCreator_MovementHandle
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1060,7 +1060,7 @@ void* AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgent
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1084,7 +1084,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementHandlerAgentPlayerControls
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1100,7 +1100,7 @@ void* IMovementInterface_scalar_deleting_dtor(void* object, uint32_t flags)
     IMovementInterface_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1116,7 +1116,7 @@ void* IMovementQueryDesiredDeltas_scalar_deleting_dtor(void* object, uint32_t fl
     IMovementQueryDesiredDeltas_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1131,7 +1131,7 @@ void* IMovementSetPlayerControls_scalar_deleting_dtor(void* object, uint32_t fla
     IMovementInterface_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1147,7 +1147,7 @@ void* IMovementTweenerAgent_scalar_deleting_dtor(void* object, uint32_t flags)
     IPipelineStageInterface_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1163,7 +1163,7 @@ void* IPipelineStageInterface_scalar_deleting_dtor(void* object, uint32_t flags)
     IPipelineStageInterface_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1191,7 +1191,7 @@ MovementHandlerAgentPlayerControls* MovementHandlerAgentPlayerControls::Movement
 {
     MovementHandlerAgentPlayerControls_dtor(this);
     if ((flags & 1) != 0) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1213,7 +1213,7 @@ MovementAgent* PlayerControlsAgentCreator::BSTDerivedCreator_Create_MovementHand
 {
     const size_t playerControlsAgentSize = 0x90;
 
-    void* memory = MemoryManager::Instance().Allocate(playerControlsAgentSize, 0, false);
+    void* memory = operator new(playerControlsAgentSize);
     return memory ? MovementHandlerAgentPlayerControls_ctor(memory) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentPlayerControls

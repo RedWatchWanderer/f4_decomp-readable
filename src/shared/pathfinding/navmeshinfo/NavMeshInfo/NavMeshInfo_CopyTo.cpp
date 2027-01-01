@@ -2,14 +2,8 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
-inline void *operator new[](size_t size) {
-  return MemoryManager::Instance().Allocate(size, 0, false);
-}
-inline void operator delete[](void *p) {
-  MemoryManager::Instance().Deallocate(p, false);
-}
 
 struct BSIntrusiveRefCounted {
   volatile long refCount;
@@ -53,12 +47,6 @@ public:
   void BSCompressedNavmeshBounds_dtor();
   void CopyTo(BSCompressedNavmeshBounds *) const;
   ~BSCompressedNavmeshBounds() { BSCompressedNavmeshBounds_dtor(); }
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class BSNavmesh;
 template <class T>

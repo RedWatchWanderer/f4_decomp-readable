@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegionGrassObjectList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -63,7 +63,7 @@ class TESRegionGrassObject;
 
 struct BSSimpleList_TESRegionGrassObject_ptr {void* m_item;BSSimpleList_TESRegionGrassObject_ptr* m_pkNext;BSSimpleList_TESRegionGrassObject_ptr(void* value):m_item(value),m_pkNext(0){}};
 struct TESRegionGrassObjectList {void* field0;BSSimpleList_TESRegionGrassObject_ptr head;int field18;unsigned int iCount;void TESRegionGrassObjectList_AddTailSimple(void*);};
-void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* apObject){if(apObject){BSSimpleList_TESRegionGrassObject_ptr* tail=&head;while(tail->m_pkNext)tail=tail->m_pkNext;if(tail->m_item){void* storage=MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESRegionGrassObject_ptr),0,false);BSSimpleList_TESRegionGrassObject_ptr* node=storage?new(storage)BSSimpleList_TESRegionGrassObject_ptr(apObject):0;tail->m_pkNext=node;}else tail->m_item=apObject;}++iCount;}
+void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* apObject){if(apObject){BSSimpleList_TESRegionGrassObject_ptr* tail=&head;while(tail->m_pkNext)tail=tail->m_pkNext;if(tail->m_item){void* storage=operator new(sizeof(BSSimpleList_TESRegionGrassObject_ptr));BSSimpleList_TESRegionGrassObject_ptr* node=storage?new(storage)BSSimpleList_TESRegionGrassObject_ptr(apObject):0;tail->m_pkNext=node;}else tail->m_item=apObject;}++iCount;}
 }   // namespace ns_TESRegionGrassObjectList_AddTailSimple
 
 // @f4 0x1402916c0  shared/regions/TESRegionGrassObjectList.cpp:70
@@ -88,9 +88,6 @@ public:
   TESRegionGrassObject *m_item;
   BSSimpleList<TESRegionGrassObject *> *m_pkNext;
   ~BSSimpleList() throw() { RemoveAll(0, 0); }
-  static void operator delete(void *mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
-  }
   void RemoveAll(void (*apDeallocateFn)(BSSimpleList<TESRegionGrassObject *> *, void *),
                  void *apArg) throw();
   __forceinline void Remove(TESRegionGrassObject *const &item) {
@@ -171,7 +168,7 @@ namespace ns_TESRegionGrassObjectList_Clear {
 
 inline void FreeMemory(void* pointer)
 {
-    MemoryManager::Instance().Deallocate(pointer, false);
+    operator delete(pointer);
 }
 
 
@@ -254,11 +251,6 @@ public:
           iCount(0)
     {
         bOwnsTESRegionGrassObjectMemory = ownsObjectMemory;
-    }
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* memory);
@@ -402,7 +394,7 @@ void BSSimpleList_TESRegionGrassObject_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionGrassObject_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -425,7 +417,7 @@ Cls* Cls::BSSimpleList_TESRegionGrassObject_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionGrassObject_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -454,7 +446,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList_scalar_deleting_dtor(TESRegio
 	BSSimpleList_TESRegionGrassObject_dtor(&apThis->k8);
 	if (auiFlags & 1)
 	{
-		MemoryManager::Instance().Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -496,7 +488,7 @@ void BSSimpleList_TESRegionGrassObject_ptr::BSSimpleList_TESRegionGrassObject_Ad
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESRegionGrassObject_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESRegionGrassObject_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionGrassObject_ptr(item) : NULL;
         return;
     }
@@ -584,7 +576,7 @@ struct BSSimpleList_TESRegionGrassObject_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESRegionGrassObject_RemoveAll(BSSimpleList_TESRegionGrassObject_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -629,7 +621,7 @@ void BSSimpleList_TESRegionGrassObject_RemoveHead(List* list, void (*apDeallocat
             return;
         }
         BSSimpleList_TESRegionGrassObject_RemoveAll(pkNext, 0, 0);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        operator delete(pkNext);
     } else {
         list->m_item = 0;
     }

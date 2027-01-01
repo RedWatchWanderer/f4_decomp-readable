@@ -23,6 +23,7 @@
 #include "enums/NiPSysMeshEmitter_MeshEmissionType.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1401cc590  shared/misc/BSMagicShaderParticles.cpp:124
 struct BlockLinks {
@@ -1438,7 +1439,7 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_operator_call()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1457,7 +1458,7 @@ BSXFlags* BSMagicShaderParticles_lambda_13df97d2_helper_func_cdecl()
     const int initialized = 2;
 
     const size_t objectSize = 0x20;
-    void* storage = MemoryManager::Instance().Allocate(objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSXFlags_ctor(storage);
     }
@@ -1888,7 +1889,7 @@ NiRefObject** NiPointer_NiExtraData_scalar_deleting_dtor(NiRefObject** object, u
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

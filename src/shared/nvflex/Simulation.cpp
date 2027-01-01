@@ -21,7 +21,7 @@
 #include "layout/hknpBodyId.h"
 #include "BSTArray.inl"
 #include "NiPoint4.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14026b180  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Simulation_lambda_3917b636_operator_call {
@@ -1979,7 +1979,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_NVFlex(PolymorphicObject* ob
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -2008,7 +2008,7 @@ void* NVFlex_Simulation_Instance_scalar_deleting_dtor(Instance* object, unsigned
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

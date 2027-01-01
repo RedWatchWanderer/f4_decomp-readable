@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/ListNode.h"
 #include "shared/Member8_Object.h"
@@ -47,10 +47,6 @@ class TESRegionObject;
 struct BSSimpleList_TESRegionObject_ptr {
     BSSimpleList_TESRegionObject_ptr(void* item) : m_item(item), m_pkNext(0) {}
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     static void operator delete(void*) {}
 
     void* m_item;
@@ -160,7 +156,7 @@ void TESRegionObjectList::Clear()
                 m_item = next->m_item;
                 next->m_pkNext = nullptr;
                 BSSimpleList_TESRegionObject_RemoveAll(next, nullptr, nullptr);
-                MemoryManager::Instance().Deallocate(next, false);
+                operator delete(next);
             }
             else
             {
@@ -399,7 +395,7 @@ void BSSimpleList_TESRegionObject_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionObject_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -423,7 +419,7 @@ Cls* Cls::BSSimpleList_TESRegionObject_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionObject_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -444,10 +440,6 @@ public:
 class TESRegionObjectList
 {
 public:
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
     virtual ~TESRegionObjectList() throw()
     {
@@ -505,7 +497,7 @@ void BSSimpleList_TESRegionObject_ptr::BSSimpleList_TESRegionObject_AddTail(void
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESRegionObject_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESRegionObject_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionObject_ptr(item) : NULL;
         return;
     }
@@ -655,7 +647,7 @@ struct BSSimpleList_TESRegionObject_ptr   // the members used here
 };
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* self, void (*fn)(void*, void*), void* ctx) {
@@ -708,7 +700,7 @@ void BSSimpleList_TESRegionObject_RemoveHead(BSSimpleList_TESRegionObject_ptr* h
         }
 
         BSSimpleList_TESRegionObject_RemoveAll(pkNext, 0, 0);
-        return MemoryManager::Instance().Deallocate(pkNext, false);
+        return operator delete(pkNext);
     }
     head->m_item = 0;
 }

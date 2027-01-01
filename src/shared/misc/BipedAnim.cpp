@@ -21,6 +21,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Form.h"
 #include "shared/FormEntry.h"
 #include "shared/FormTypeCollector.h"
@@ -5405,7 +5406,7 @@ void* BSModelDB_HandleListHead_HandleList_scalar_deleting_dtor(HandleList* objec
     }
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5420,7 +5421,7 @@ void ReferenceEffectController_dtor(void* ptr);
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* OwnedController_scalar_deleting_dtor(OwnedController* self, uint32_t flags) {
@@ -5449,7 +5450,7 @@ void* ReferenceEffectController_scalar_deleting_dtor(void* object, uint32_t flag
     ReferenceEffectController_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5659,7 +5660,7 @@ void BSConnectPoint::Parents::Add(const Parents& arAddParents)
 namespace ns_BSModelDB_HandleListHead_HandleList_AddTo {
 inline void* Allocate(size_t size)
 {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct Item;
@@ -5806,8 +5807,6 @@ namespace BSModelDB
         // One link of the list: a model handle and the next link.
         struct HandleList
         {
-            void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
-
             ModelHandle hHandle;   // 0x00
             HandleList* pNext;    // 0x08
         };
@@ -5976,7 +5975,7 @@ void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        MemoryManager::Instance().Deallocate(header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiAVObject_Deallocate

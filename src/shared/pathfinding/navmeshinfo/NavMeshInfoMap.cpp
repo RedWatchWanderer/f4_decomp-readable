@@ -13,6 +13,7 @@
 #include "BSScrapArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/ArrayCount.h"
 #include "shared/DispatchView.h"
@@ -1166,7 +1167,7 @@ uint32_t BSTArray_ForEach_NavMeshInfoMap(ItemArray* items)
         if (item)
         {
             BSNavmeshInfo_dtor(item);
-            MemoryManager::Instance().Deallocate(item, false);
+            operator delete(item);
         }
     }
     return BSContainer::Continue;
@@ -1266,7 +1267,7 @@ int BSContainer_ArrayElementDeleter_BSNavmeshInfo_operator_call(void* apArg1, vo
     if (apThing != 0)
     {
         BSNavmeshInfo_dtor(apThing, apThing);
-        MemoryManager::Instance().Deallocate(apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1294,7 +1295,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1303,7 +1304,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_NavMeshI
 // @f4 0x140752e70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo {
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMeshInfo(void** self, uint32_t flags) {
@@ -1323,7 +1324,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_BSNavmeshInfo(OwnedObje
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1340,7 +1341,7 @@ BSNavmeshInfo* BSNavmeshInfo_scalar_deleting_dtor(BSNavmeshInfo* object, uint32_
     BSNavmeshInfo_dtor(object);
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1357,7 +1358,7 @@ void* ClearPrecomputedPathFlag_scalar_deleting_dtor(PolymorphicObject* object, u
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1375,7 +1376,7 @@ void* BSNavmeshInfoMap_IVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1391,7 +1392,7 @@ void* NavMeshInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMeshInfo_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1405,7 +1406,7 @@ void* NavMeshInfoMap_scalar_deleting_dtor(void* apArg1, int apArg2)
     NavMeshInfoMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }

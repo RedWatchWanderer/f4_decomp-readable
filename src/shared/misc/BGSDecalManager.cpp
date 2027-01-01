@@ -26,6 +26,7 @@
 #include <new>
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include <cstring>
 #include <DirectXMath.h>
@@ -1287,7 +1288,7 @@ void BGSDecalManager_InitializeSkinnedDecal(uint8_t *self,uint8_t *arDecalData,u
     uint8_t *dATA;
     uint8_t *this_01;
 
-    uint8_t *this_00 = ((uint8_t *)(MemoryManager::Instance().Allocate(0xd0, 0, false)));
+    uint8_t *this_00 = ((uint8_t *)(operator new(0xd0)));
     uint64_t v5 = 0;
     if (this_00 != nullptr) {
         dATA = (uint8_t *)BSTempEffectGeometryDecal_ctor_DECAL_CREATION_DATA(this_00,arDecalData,BGSDecalManager_fDecalLifetime_uValue_str,apGeom);
@@ -4707,7 +4708,7 @@ extern uint8_t BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_vftable[];
 }
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BGSDecalManager(void** self, uint32_t flags) {
@@ -4731,7 +4732,7 @@ void* BSTMessageQueue_BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(P
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4758,7 +4759,7 @@ void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectScreenSpaceDeca
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4784,7 +4785,7 @@ NiRefObject** NiPointer_BGSDecalNode_scalar_deleting_dtor(NiRefObject** object, 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4811,7 +4812,7 @@ NiRefObject** NiPointer_BSTempEffect_scalar_deleting_dtor(NiRefObject** object, 
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4863,7 +4864,7 @@ void* BGSDecalEmitter_scalar_deleting_dtor(BGSDecalEmitter* obj, unsigned int fl
     }
 
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(obj, false);
+        operator delete(obj);
     }
     return obj;
 }
@@ -4956,7 +4957,7 @@ void* BSTempEffectScreenSpaceDecal_scalar_deleting_dtor(BSTempEffectScreenSpaceD
 
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -4974,7 +4975,7 @@ void* ITempEffectFactory_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;
@@ -5029,7 +5030,7 @@ void* BGSDecalManager_PendingSkinnedDecal_scalar_deleting_dtor(PendingSkinnedDec
     }
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5195,7 +5196,7 @@ struct ScreenSpaceDecal {
 ScreenSpaceDecal* CreateScreenSpaceDecal()
 {
     ScreenSpaceDecal* decal =
-        static_cast<ScreenSpaceDecal*>(MemoryManager::Instance().Allocate(sizeof(ScreenSpaceDecal), false, false));
+        static_cast<ScreenSpaceDecal*>(operator new(sizeof(ScreenSpaceDecal)));
     if (decal != NULL) {
         BSTempEffect_ctor(decal);
         decal->flag30 = 0;

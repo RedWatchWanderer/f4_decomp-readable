@@ -5,7 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSFixedString.h"
 #include "shared/TESRegionData.h"
@@ -40,7 +40,7 @@ void* TESRegionDataLandscape_ctor(TESRegionDataLandscape* apArg1)
 {
     TESRegionData_ctor(apArg1);
     apArg1->m0 = TESRegionDataLandscape_vftable;
-    void* memory = MemoryManager::Instance().Allocate(0 + 0x10, 0, false);
+    void* memory = operator new(0 + 0x10);
     TESTexture* value6;
     if (memory != 0)
     {
@@ -186,7 +186,7 @@ void TESRegionDataLandscape_ctor_2(void*, void*);
 
 void TESRegionDataLandscape_Copy(void* object)
 {
-    void* result = MemoryManager::Instance().Allocate(24, 0, false);
+    void* result = operator new(24);
     if (result != 0) {
         TESRegionDataLandscape_ctor_2(result, object);
     }
@@ -335,7 +335,7 @@ TESRegionDataLandscape* TESRegionDataLandscape::TESRegionDataLandscape_scalar_de
         delete pCanopyShadowTexture;
     TESRegionData_dtor();
     if (flags & 1)
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     return this;
 }
 }   // namespace ns_TESRegionDataLandscape_scalar_deleting_dtor

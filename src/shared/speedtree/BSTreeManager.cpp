@@ -9,7 +9,7 @@
 #include <new>
 #include <stdexcept>
 #include <vector>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -171,9 +171,6 @@ class BaseTreeData {
 public:
   long uiRefCount;
   ~BaseTreeData() throw();
-  static void operator delete(void *apMem) throw() {
-    MemoryManager::Instance().Deallocate(apMem, false);
-  }
 };
 class TESBoundObject {
 public:
@@ -984,7 +981,7 @@ namespace ns_NiPointer_BSTreeNode_scalar_deleting_dtor {
 struct NiPointer_BSTreeNode { BSTreeNode* m_pObject; };   // the members used here
 
 static inline void HeapFree(void* ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSTreeNode_scalar_deleting_dtor(NiPointer_BSTreeNode* self, uint32_t flags) {
@@ -1009,7 +1006,7 @@ NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* proces
     NiCullingProcess_dtor(process);
     if (deletionFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(process, false);
+        operator delete(process);
     }
     return process;
 }

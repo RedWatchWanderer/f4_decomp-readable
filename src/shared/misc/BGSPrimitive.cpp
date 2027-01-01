@@ -6,6 +6,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -145,10 +146,6 @@ public:
     virtual ~BGSPrimitive();
     virtual void SetColor(const NiColorA& aColor);
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apMemory);
 
     static BGSPrimitivePlane* CreatePlane(const NiPoint2& aSize, const NiColorA& aColor);
@@ -690,7 +687,7 @@ BGSPrimitive* BGSPrimitive_scalar_deleting_dtor(BGSPrimitive* thisObj, int flags
 
     if ((flags & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(thisObj, false);
+        operator delete(thisObj);
     }
 
     return thisObj;
@@ -726,7 +723,7 @@ BGSPrimitiveBox* BGSPrimitiveBox_scalar_deleting_dtor(BGSPrimitiveBox* primitive
 
     if (deleteFlags & 1)
     {
-        MemoryManager::Instance().Deallocate(primitive, false);
+        operator delete(primitive);
     }
     return primitive;
 }
@@ -759,7 +756,7 @@ extern "C" BGSPrimitive* BGSPrimitiveEllipsoid_scalar_deleting_dtor(BGSPrimitive
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -792,7 +789,7 @@ extern "C" BGSPrimitive* BGSPrimitiveLine_scalar_deleting_dtor(BGSPrimitive* sel
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -825,7 +822,7 @@ extern "C" BGSPrimitive* BGSPrimitivePlane_scalar_deleting_dtor(BGSPrimitive* se
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -858,7 +855,7 @@ extern "C" BGSPrimitive* BGSPrimitiveSphere_scalar_deleting_dtor(BGSPrimitive* s
         }
     }
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -882,7 +879,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_scalar_deleting_dtor(
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -2,6 +2,7 @@
 #include <float.h>
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -138,7 +139,7 @@ void TESRegion_dtor(TESRegion* pThis) {
 
     if (pDataList != nullptr) {
         TESRegionDataList_dtor(pDataList);
-        MemoryManager::Instance().Deallocate(pDataList, false);
+        operator delete(pDataList);
     }
 
     BSSimpleList_TESRegionPointList_ptr* pPointLists = pThis->pPointLists;
@@ -152,14 +153,14 @@ void TESRegion_dtor(TESRegion* pThis) {
                     pPointLists->m_item = ((BSSimpleList_TESRegionPointList_ptr*)m_pkNext)->m_item;
                     ((BSSimpleList_TESRegionPointList_ptr*)m_pkNext)->m_pkNext = nullptr;
                     BSSimpleList_TESRegionPointList_dtor(m_pkNext);
-                    MemoryManager::Instance().Deallocate(m_pkNext, false);
+                    operator delete(m_pkNext);
                 } else {
                     pPointLists->m_item = nullptr;
                 }
 
                 if (pcurrentPointList != nullptr) {
                     TESRegionPointList_dtor(pcurrentPointList);
-                    MemoryManager::Instance().Deallocate(pcurrentPointList, false);
+                    operator delete(pcurrentPointList);
                 }
 
                 pPointLists = pThis->pPointLists;
@@ -170,7 +171,7 @@ void TESRegion_dtor(TESRegion* pThis) {
         pPointLists = pThis->pPointLists;
         if (pPointLists != nullptr) {
             BSSimpleList_TESRegionPointList_dtor(pPointLists);
-            MemoryManager::Instance().Deallocate(pPointLists, false);
+            operator delete(pPointLists);
         }
     }
 
@@ -343,7 +344,7 @@ bool TESRegion::Load(TESFile* apFile)
             {
                 uint32_t itemp = 0;
                 TESFile_GetChunkData_uint(apFile, &itemp, 4);
-                void* mem = MemoryManager::Instance().Allocate(0x38, 0, false);
+                void* mem = operator new(0x38);
                 current = mem ? TESRegionPointList_ctor(mem, true) : 0;
                 TESRegionPointList_SetDistanceInsideAtMax(current, itemp);
                 if (current) {
@@ -414,12 +415,12 @@ bool TESRegion::Load(TESFile* apFile)
                         prev->next = cur->next;
                         cur->next = 0;
                         BSSimpleList_TESRegionPointList_dtor(cur);
-                        MemoryManager::Instance().Deallocate(cur, false);
+                        operator delete(cur);
                     }
                 }
             }
             TESRegionPointList_dtor(data);
-            MemoryManager::Instance().Deallocate(data, false);
+            operator delete(data);
         }
         node = pPointLists;
         } else {
@@ -434,7 +435,7 @@ bool TESRegion::Load(TESFile* apFile)
 namespace ns_TESRegion_ClearData {
 inline void MemFree(void* memory)
 {
-    MemoryManager::Instance().Deallocate(memory, false);
+    operator delete(memory);
 }
 
 class TESRegionPointList
@@ -1477,7 +1478,7 @@ void BSSimpleList_TESRegionPointList_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionPointList_dtor(node);
-            MemoryManager::Instance().Deallocate(node, false);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -1538,7 +1539,7 @@ PooledObject* PooledObject::BSSimpleList_TESRegionPointList_scalar_deleting_dtor
 {
     BSSimpleList_TESRegionPointList_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1568,7 +1569,7 @@ ConcreteFormFactory<TESRegion, 61>* ConcreteFormFactory_TESRegion_61_scalar_dele
 {
     object->ConcreteFormFactory<TESRegion, 61>::~ConcreteFormFactory();
     if (flags & 1) {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1585,7 +1586,7 @@ void* TESRegion_scalar_deleting_dtor(void* object, uint32_t flags)
     TESRegion_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1606,7 +1607,7 @@ void* TESRegionDataList_scalar_deleting_dtor(void* object, uint32_t flags)
     TESRegionDataList_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1628,7 +1629,7 @@ TESRegionPointList* TESRegionPointList::TESRegionPointList_scalar_deleting_dtor(
 {
     TESRegionPointList_dtor();
     if (a_flags & 1) {
-        MemoryManager::Instance().Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1670,7 +1671,7 @@ void BSSimpleList_TESRegionPointList_ptr::BSSimpleList_TESRegionPointList_AddTai
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        void* memory = MemoryManager::Instance().Allocate(sizeof(BSSimpleList_TESRegionPointList_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESRegionPointList_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionPointList_ptr(item) : NULL;
         return;
     }
@@ -1686,7 +1687,7 @@ Region* TESRegion_ctor(void* memory);
 
 Region* ConcreteFormFactory_TESRegion_61_Create()
 {
-    void* memory = MemoryManager::Instance().Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     return memory ? TESRegion_ctor(memory) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_TESRegion_61_Create
@@ -1978,7 +1979,7 @@ extern "C" void BSSimpleList_TESRegionPointList_RemoveHead(BSSimpleList_TESRegio
             return;
         }
         BSSimpleList_TESRegionPointList_dtor(pkNext);
-        MemoryManager::Instance().Deallocate(pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;

@@ -1,11 +1,11 @@
 // Functions of shared/regions/TESRegionObject in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140294920  shared/regions/TESRegionObject.cpp:97
 struct Allocator{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
-inline void* Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
+inline void* Allocate(size_t n){return operator new(n);}
 struct Form{void* TESForm_GetFile(int);};struct TESRegionDataManager{virtual void Unknown();virtual Form* Current();};
 struct Handler{
 unsigned long long unk0000;

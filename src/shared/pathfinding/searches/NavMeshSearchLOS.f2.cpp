@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
@@ -136,9 +136,6 @@ public:
   char mapData[26];
   BSPathingLOSMap(NiPoint3, float) throw();
   static void operator delete(void *) throw();
-  static void *operator new(size_t n) throw() {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
 };
 class PathingRequestLOS {
 public:

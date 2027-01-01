@@ -13,6 +13,7 @@
 #include "types/NiRTTI.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140646eb0  shared/sky/Moon.cpp:453
 extern "C" uint32_t Calendar_GetDaysPassed(void* self);
@@ -681,7 +682,7 @@ void* Moon_scalar_deleting_dtor(void* object, uint32_t flags)
     Moon_dtor(object);
     if (flags & 1)
     {
-        MemoryManager::Instance().Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

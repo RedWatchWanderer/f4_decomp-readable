@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
@@ -405,7 +406,7 @@ void BSTScatterTableBase_KillTable_BGSKeywordFunc(BSTScatterTableBase* container
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            MemoryManager::Instance().Deallocate(memory, false);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1068,7 +1069,7 @@ void BSTScatterTableBase_dtor_BGSKeywordFunc(EntryTable* table)
             ++entry;
         }
         TableEntry* storage = table->entries;
-        MemoryManager::Instance().Deallocate(storage, false);
+        ourFree(storage);
         table->count = 0;
         table->capacity = 0;
         table->entries = 0;
@@ -1203,7 +1204,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSKeywordFunc(BSTScatterTableEn
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1218,7 +1219,7 @@ void* BSConnectPoint_Parent_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 8);
     if ((apArg2 & 1) != 0)
     {
-        MemoryManager::Instance().Deallocate(apArg1, false);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1241,7 +1242,7 @@ struct BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator 
 // Allocates the entry block for count entries.
 void* BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntryAllocator::BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc(uint32_t auiCount)
 {
-    return MemoryManager::Instance().Allocate(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringVoid_BGSKeywordFunc_KeywordFunctionParametersEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_BGSKeywordFunc
 
@@ -1279,7 +1280,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSKeywordFunc(BSTScatterTableEntry* a
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc {
 void BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc(void*, void* apBlock)
 {
-    MemoryManager::Instance().Deallocate(apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_BGSKeywordFunc
 
@@ -1573,7 +1574,7 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 	BSTScatterTableEntry* poldTable = table->pTable;
 	uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
 	BSTScatterTableEntry* entries = static_cast<BSTScatterTableEntry*>(
-		MemoryManager::Instance().Allocate(uinewsize * sizeof(BSTScatterTableEntry), 0, false));
+		ourMalloc(uinewsize * sizeof(BSTScatterTableEntry)));
 	table->uiSize = uinewsize;
 	table->uiFree = uinewsize;
 	table->pTable = entries;
@@ -1602,7 +1603,7 @@ void BSTScatterTableBase_Rehash_BGSKeywordFunc(BSTScatterTableBase* table)
 		}
 		++pentry;
 	}
-	MemoryManager::Instance().Deallocate(poldTable, false);
+	ourFree(poldTable);
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_BGSKeywordFunc
 

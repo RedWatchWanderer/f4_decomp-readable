@@ -3,7 +3,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x140296780  shared/regions/TESRegionPoint.cpp:21
@@ -313,7 +313,7 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
 // @f4 0x140296ab0  shared/regions/TESRegionPoint.cpp:183
 
 static inline void* HeapAllocate(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct IdPair {
