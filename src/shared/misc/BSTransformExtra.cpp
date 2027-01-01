@@ -13,10 +13,10 @@ void atexit_BSTransformExtra_TagS();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TFM" string and schedules its release.  src: STRING "TFM"
-int init_BSTransformExtra_TagS()
+void init_BSTransformExtra_TagS()
 {
     BSFixedString_ctor_char(&BSTransformExtra_TagS, "TFM");
-    return atexit_atonexit(atexit_BSTransformExtra_TagS);
+    atexit_atonexit(atexit_BSTransformExtra_TagS);
 }
 }   // namespace ns_init_BSTransformExtra_TagS
 

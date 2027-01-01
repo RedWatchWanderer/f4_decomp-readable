@@ -9,7 +9,7 @@
 #include "layout/BSPathingGoal.h"
 
 // @f4 0x1425035e0  bspathfinding/BSPathingGoal.cpp:132
-float BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarget* arTarget)
+void BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarget* arTarget)
 {
     const uint32_t value1 = arTarget->eType;
     if (!(value1 == 0)) {
@@ -41,7 +41,6 @@ float BSPathingGoal_SetFaceTarget(layout::BSPathingGoal* self, BSPathingFaceTarg
     } else {
         self->fTargetAngleTolerance = value891;
     }
-    return value891;
 }
 
 // @f4 0x1425038b0  bspathfinding/BSPathingGoal.cpp:158
@@ -128,7 +127,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t BSPathingGoal_Write(layout::BSPathingGoal* self, uint64_t arStream)
+void BSPathingGoal_Write(layout::BSPathingGoal* self, uint64_t arStream)
 {
     BSPathingLocation_Write((reinterpret_cast<uint64_t>(&self->Location)));
     const float value3 = self->fGoalRadius;
@@ -144,7 +143,7 @@ uint64_t BSPathingGoal_Write(layout::BSPathingGoal* self, uint64_t arStream)
     const float value18 = self->fTargetAngleTolerance;
     reinterpret_cast<DispatchInterface_69*>(arStream)->DoWrite(value18);
     const float value21 = self->fNormalizedSpeedAtGoal;
-    return reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(value21);
+    reinterpret_cast<DispatchInterface_81*>(arStream)->DoWrite(value21);
 }
 
 // @f4 0x142503a00  bspathfinding/BSPathingGoal.cpp:36

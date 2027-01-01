@@ -426,7 +426,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dia
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -435,7 +435,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Dialog
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_DialogueResponse
 
@@ -516,10 +516,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueResponse {
 extern float fHk2BSScaleSC_DialogueResponse;
 extern float fBS2HkScaleSC_DialogueResponse;
 
-float init_bhkConvert_fBS2HkScaleSC_DialogueResponse()
+void init_bhkConvert_fBS2HkScaleSC_DialogueResponse()
 {
     fBS2HkScaleSC_DialogueResponse = 1.0f / fHk2BSScaleSC_DialogueResponse;
-    return 1.0f / fHk2BSScaleSC_DialogueResponse;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_DialogueResponse
 

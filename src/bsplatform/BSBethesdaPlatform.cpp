@@ -6977,10 +6977,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_bEnableBNetPlatform()
+void init_bEnableBNetPlatform()
 {
     reinterpret_cast<SettingInit &>(bEnableBNetPlatform).SettingInit::SettingInit();
-    return atexit(atexit_bEnableBNetPlatform);
+    atexit(atexit_bEnableBNetPlatform);
 }
 }   // namespace ns_init_bEnableBNetPlatform
 
@@ -7014,10 +7014,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_sBNetEnvironment()
+void init_sBNetEnvironment()
 {
     reinterpret_cast<SettingInit &>(sBNetEnvironment).SettingInit::SettingInit();
-    return atexit(atexit_sBNetEnvironment);
+    atexit(atexit_sBNetEnvironment);
 }
 }   // namespace ns_init_sBNetEnvironment
 

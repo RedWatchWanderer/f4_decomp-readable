@@ -35,8 +35,7 @@ class hkClassEnum;
 extern hkClassEnum* hkbWorldFromModelModeDataWorldFromModelModeEnum;
 extern void* hkbWorldFromModelModeDataClass_Members_3_m_enum;
 
-void* init_hkbWorldFromModelModeDataClass_Members()
+void init_hkbWorldFromModelModeDataClass_Members()
 {
     hkbWorldFromModelModeDataClass_Members_3_m_enum = hkbWorldFromModelModeDataWorldFromModelModeEnum;
-    return hkbWorldFromModelModeDataWorldFromModelModeEnum;
 }

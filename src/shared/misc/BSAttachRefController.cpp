@@ -699,8 +699,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAtt
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefController
 
@@ -708,8 +708,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSAttachRefC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BSAttachRefController);
 }
 
 // @f4 0x1429af900  shared/misc/BSAttachRefController.cpp:25

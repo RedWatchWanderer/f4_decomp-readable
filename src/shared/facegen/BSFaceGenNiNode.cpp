@@ -965,13 +965,13 @@ void BSFaceGenNiNode::ResetFaceBaseMorphData()
 struct BSFaceGenNiNode_ClearMorphingDataFromChildren_Object
 {
     uint32_t BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(uint32_t* out);
-    uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren();
+    void BSFaceGenNiNode_ClearMorphingDataFromChildren();
 };
 
-uint32_t BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
+void BSFaceGenNiNode_ClearMorphingDataFromChildren_Object::BSFaceGenNiNode_ClearMorphingDataFromChildren()
 {
     uint32_t processClearMorphingData;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
+    BSVisit_TraverseScenegraphGeometries_DoClearMorphingData(&processClearMorphingData);
 }
 
 // @f4 0x140686270  shared/facegen/BSFaceGenNiNode.cpp:591
@@ -1990,7 +1990,7 @@ void BSTScatterTableKernel_ConstructEntry_NiAVObject_BSTScatterTableScrapAllocat
         return;
     BSFixedString_ctor_2(target, key);
     target->unk08 = *link;
-    target->unk10 = payload;
+    target->pNext = payload;
 }
 
 // @f4 0x1406870c0  bscore/BSTScatterTable.h:301

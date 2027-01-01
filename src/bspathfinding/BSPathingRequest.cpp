@@ -887,9 +887,9 @@ Obj* BSPathingRequest_QActorAvoidanceParameters(Obj* self) { return (Obj*)(self 
 int MovementActorAvoidanceParameters_SetActorAvoidanceType(void* self, unsigned int value);
 
 // src: reasoned - advances self by 0xe0 and tail-calls MovementActorAvoidanceParameters_SetActorAvoidanceType with 0
-int BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
+void BSPathingRequest_SetActorAvoidanceParametersAllActors(void* self)
 {
-    return MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
+    MovementActorAvoidanceParameters_SetActorAvoidanceType((char*)self + 0xe0, MovementActorAvoidanceParameters::AVOID_ALL_ACTORS);
 }
 
 // @f4 0x1424c28d0  bspathfinding/BSPathingRequest.cpp:308

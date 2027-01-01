@@ -13218,7 +13218,7 @@ struct Value
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Scaleform_GFx_AS3_DefArgs3
@@ -13243,7 +13243,7 @@ Scaleform_GFx_AS3_DefArgs3* Scaleform_GFx_AS3_DefArgs3_ctor_Instances(Scaleform_
     dest->_2_Flags = a2->Flags;
     dest->_2_Bonus = a2->Bonus;
     dest->unk20 = a2->unk10;
-    dest->_2_value_2 = a2->unk18;
+    dest->_2_value_2 = a2->value_2;
 
     uint32_t flags = a2->Flags;
     if ((int)(flags & 0x1f) > 9)

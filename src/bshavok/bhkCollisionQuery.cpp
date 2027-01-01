@@ -2898,15 +2898,15 @@ public:
 
 void hkArrayBase_hknpShape_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         int numBytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, numBytes);
+        alloc->bufFree(buffer->m_data, numBytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hknpShape_clearAndDeallocate
 
@@ -4494,7 +4494,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_bForceToPPU();
 int atexit_atonexit(void (*cleanup)());
 
-int init_bForceToPPU()
+void init_bForceToPPU()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -4503,7 +4503,7 @@ int init_bForceToPPU()
     SettingT_INISettingCollection_pCollection->Add(&bForceToPPU);
     *context = previous;
 
-    return atexit_atonexit(atexit_bForceToPPU);
+    atexit_atonexit(atexit_bForceToPPU);
 }
 }   // namespace ns_init_bForceToPPU
 

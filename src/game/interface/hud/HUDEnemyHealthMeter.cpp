@@ -391,7 +391,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* arEvent)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
     if (singleton == NULL)
@@ -399,7 +399,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent(void
         singleton = BSTGlobalEvent_EventSource_ctor_HUDEnemyHealthDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
+    BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent
 
@@ -2163,7 +2163,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2172,7 +2172,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEne
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDEnemyHealthMeter
 

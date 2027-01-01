@@ -1170,11 +1170,11 @@ void atexit_FaceAnimationDatas();          // dynamic atexit destructor for Face
 __int64 atexit_atonexit(__int64); // atexit
 
 // dynamic initializer for FaceAnimationDatas // src: PDB 1.10.155
-__int64 init_FaceAnimationDatas()
+void init_FaceAnimationDatas()
 {
     for (int i = 0; i < 30; ++i)
         FaceAnimationDatas[i] = nullptr;
-    return atexit_atonexit((__int64)&atexit_FaceAnimationDatas);
+    atexit_atonexit((__int64)&atexit_FaceAnimationDatas);
 }
 }   // namespace ns_init_FaceAnimationDatas
 

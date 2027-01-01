@@ -10711,7 +10711,7 @@ InitObject* BSTScrapHashMap_ctor_char(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSPointerHandle_char;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11231,7 +11231,7 @@ void BSSimpleList_TESFile_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_TESFile_dtor
 

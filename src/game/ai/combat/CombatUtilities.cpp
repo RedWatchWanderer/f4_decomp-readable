@@ -5017,14 +5017,14 @@ void  ActorUtils_ApplyActorRotationInverse(Space* space, NiPoint3* point); // co
 void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first, void* second);
 
 // Converts a copy of the point into the given space and passes it on.
-void* CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& arVector, Space* arActorRotation, void* arfHorizontalAngle, void* arfVerticalAngle)
+void CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& arVector, Space* arActorRotation, void* arfHorizontalAngle, void* arfVerticalAngle)
 {
     NiPoint3 local;
     local.x = arVector.x;
     local.y = arVector.y;
     local.z = arVector.z;
     ActorUtils_ApplyActorRotationInverse(arActorRotation, &local);
-    return CombatUtilities_GetAimAnglesFromVector(&local, arfHorizontalAngle, arfVerticalAngle);
+    CombatUtilities_GetAimAnglesFromVector(&local, arfHorizontalAngle, arfVerticalAngle);
 }
 
 // @f4 0x1410b8c70  game/ai/combat/CombatPathingRequest.h:70
@@ -9915,7 +9915,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9924,7 +9924,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatUtilities
 

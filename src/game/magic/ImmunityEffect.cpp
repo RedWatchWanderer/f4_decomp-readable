@@ -389,7 +389,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Imm
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -398,7 +398,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Immuni
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ImmunityEffect
 
@@ -483,10 +483,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ImmunityEffect {
 extern float fHk2BSScaleSC_ImmunityEffect;
 extern float fBS2HkScaleSC_ImmunityEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ImmunityEffect()
+void init_bhkConvert_fBS2HkScaleSC_ImmunityEffect()
 {
     fBS2HkScaleSC_ImmunityEffect = 1.0f / fHk2BSScaleSC_ImmunityEffect;
-    return 1.0f / fHk2BSScaleSC_ImmunityEffect;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ImmunityEffect
 

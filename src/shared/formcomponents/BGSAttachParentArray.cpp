@@ -2301,9 +2301,9 @@ void atexit_AttachParentGroupArrayMap();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_AttachParentGroupArrayMap()
+void init_AttachParentGroupArrayMap()
 {
-    return atexit_atonexit(atexit_AttachParentGroupArrayMap);
+    atexit_atonexit(atexit_AttachParentGroupArrayMap);
 }
 }   // namespace ns_init_AttachParentGroupArrayMap
 

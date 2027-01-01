@@ -2572,7 +2572,7 @@ static bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTableEntry*
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFunctor)
 {
     BSTScatterTableEntry* it = 0;
     BSTScatterTableEntry* last = 0;
@@ -2599,8 +2599,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_8f66fd66(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_8f66fd66
 
@@ -2755,7 +2753,7 @@ static bool IsEmpty(const BSTScatterTableEntry* cur, const BSTScatterTableEntry*
     return cur < end && cur->pNext == 0;
 }
 
-int BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFunctor)
+void BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFunctor)
 {
     BSTScatterTableEntry* it = 0;
     BSTScatterTableEntry* last = 0;
@@ -2782,8 +2780,6 @@ int BSTScatterTableBase_ForEachImpl_lambda_de7ec03b(VisitArray* list, void* aFun
             ++it;
         } while (it < last && it->pNext == 0);
     }
-
-    return result;
 }
 }   // namespace ns_BSTScatterTableBase_ForEachImpl_lambda_de7ec03b
 
@@ -5331,7 +5327,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5340,7 +5336,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyMapMenu
 

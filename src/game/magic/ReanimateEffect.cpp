@@ -892,10 +892,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ReanimateEffect()
 extern float fHk2BSScaleSC_ReanimateEffect;
 extern float fBS2HkScaleSC_ReanimateEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_ReanimateEffect()
+void init_bhkConvert_fBS2HkScaleSC_ReanimateEffect()
 {
     fBS2HkScaleSC_ReanimateEffect = 1.0f / fHk2BSScaleSC_ReanimateEffect;
-    return 1.0f / fHk2BSScaleSC_ReanimateEffect;
 }
 
 // @f4 0x142a97b80  bspathfinding/MovementDefines.h:247

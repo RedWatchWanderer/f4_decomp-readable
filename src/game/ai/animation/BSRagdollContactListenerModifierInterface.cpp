@@ -3266,16 +3266,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkBitFieldBase_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkBitFieldBase_dtor_hkBitFieldStorage
 
@@ -5143,10 +5143,10 @@ void atexit_ContactListenerDataA();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_ContactListenerDataA()
+void init_ContactListenerDataA()
 {
     BSTArrayBase_ctor(&ContactListenerDataA_iSize);
-    return atexit_atonexit(atexit_ContactListenerDataA);
+    atexit_atonexit(atexit_ContactListenerDataA);
 }
 }   // namespace ns_init_ContactListenerDataA
 

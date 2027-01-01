@@ -1351,10 +1351,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers {
 extern float fHk2BSScaleSC_HUDFloatingQuestMarkers;
 extern float fBS2HkScaleSC_HUDFloatingQuestMarkers;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers()
+void init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers()
 {
     fBS2HkScaleSC_HUDFloatingQuestMarkers = 1.0f / fHk2BSScaleSC_HUDFloatingQuestMarkers;
-    return 1.0f / fHk2BSScaleSC_HUDFloatingQuestMarkers;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDFloatingQuestMarkers
 

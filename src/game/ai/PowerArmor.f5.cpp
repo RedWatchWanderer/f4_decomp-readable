@@ -122,14 +122,14 @@ void DestroyGameSetting_fPowerArmorLimbDamageFactor();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPowerArmorLimbDamageFactor()
+void init_fPowerArmorLimbDamageFactor()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_GameSettingCollection_InitCollection();
 	SettingT_GameSettingCollection_pCollection->Add(&fPowerArmorLimbDamageFactor);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyGameSetting_fPowerArmorLimbDamageFactor);
+	atexit_atonexit(DestroyGameSetting_fPowerArmorLimbDamageFactor);
 }
 }   // namespace ns_init_fPowerArmorLimbDamageFactor
 

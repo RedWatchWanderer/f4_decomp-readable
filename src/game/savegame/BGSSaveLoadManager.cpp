@@ -1152,13 +1152,12 @@ namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers {
 uint64_t BGSSaveLoadManager_BuildSaveGameList();
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
+void BGSSaveLoadManager_CalculateSaveGameNumbers(uint64_t self)
 {
     BGSSaveLoadManager_BuildSaveGameList();
-    const uint64_t callResult2 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
+    ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(self + 0x8, 1);
     *reinterpret_cast<uint8_t*>(self + 0x20) = 0;
     *reinterpret_cast<uint32_t*>(self + 0x24) = 0;
-    return callResult2;
 }
 }   // namespace ns_BGSSaveLoadManager_CalculateSaveGameNumbers
 
@@ -1208,12 +1207,11 @@ bool HasSaveFile()
 namespace ns_BGSSaveLoadManager_DeleteSaveGameList {
 uint64_t ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator(uint64_t, uint8_t);
 
-uint64_t BGSSaveLoadManager_DeleteSaveGameList(layout::BGSSaveLoadManager* self)
+void BGSSaveLoadManager_DeleteSaveGameList(layout::BGSSaveLoadManager* self)
 {
-    const uint64_t callResult1 = ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->SaveGameListA)), 1);
+    ClearArray_BGSSaveLoadFileEntry_BSTArrayHeapAllocator((reinterpret_cast<uint64_t>(&self->SaveGameListA)), 1);
     self->bIsSaveListBuilt = false;
     self->iSaveGameCount = 0;
-    return callResult1;
 }
 }   // namespace ns_BGSSaveLoadManager_DeleteSaveGameList
 
@@ -3840,11 +3838,10 @@ struct Object {
     uint8_t unknown01a;
 };
 
-uint8_t LoadGameJob_JobFn(Object* apData)
+void LoadGameJob_JobFn(Object* apData)
 {
     uint8_t result = BGSSaveLoadManager_DoLoadGame(apData->unknown000, apData->unknown008, apData->unknown010, apData->unknown014, apData->unknown018, apData->unknown019);
     apData->unknown01a = result;
-    return result;
 }
 }   // namespace ns_LoadGameJob_JobFn
 
@@ -5417,7 +5414,7 @@ struct BSTScatterTableBase {
 
 // Clears every entry, calling the caller's function for each live one, and
 // optionally releases the entry block.  src: reasoned name (table clear)
-uint32_t ScriptTable_Clear(BSTScatterTableBase* self,
+void ScriptTable_Clear(BSTScatterTableBase* self,
                            void (*aFunctor)(BSTScatterTableEntry_unsigned___int64_BSFixedString*, BSFixedString*),
                            bool abFreeMemory)
 {
@@ -5447,7 +5444,6 @@ uint32_t ScriptTable_Clear(BSTScatterTableBase* self,
 
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_uint64_BSFixedString
 
@@ -8803,14 +8799,13 @@ struct Data {
     uint8_t _CheckForMods;
     uint8_t bIgnoreMissingContent;
     uint8_t bResult;
-    uint8_t LoadGame();
+    void LoadGame();
 };
 
-uint8_t Data::LoadGame()
+void Data::LoadGame()
 {
     uint8_t result = BGSSaveLoadManager_DoLoadGame(rManager, pFileName, DeviceID, OutputStats, _CheckForMods, bIgnoreMissingContent);
     bResult = result;
-    return result;
 }
 }   // namespace ns_LoadGameJob_Data_LoadGame
 
@@ -10136,7 +10131,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -10145,7 +10140,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSav
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSSaveLoadManager
 
@@ -10304,9 +10299,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object IDUpdater is statically initialised with the `anonymous namespace'::PlayerIDUpdater vtable)
 // Registers the exit-time destructor of that `anonymous namespace'::PlayerIDUpdater object.
-int RegisterExitDestructor_PlayerIDUpdater()
+void RegisterExitDestructor_PlayerIDUpdater()
 {
-    return atexit_atonexit(atexit_IDUpdater);
+    atexit_atonexit(atexit_IDUpdater);
 }
 }   // namespace ns_init_IDUpdater
 
@@ -10339,10 +10334,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager {
 extern float fHk2BSScaleSC_BGSSaveLoadManager;
 extern float fBS2HkScaleSC_BGSSaveLoadManager;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager()
+void init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager()
 {
     fBS2HkScaleSC_BGSSaveLoadManager = 1.0f / fHk2BSScaleSC_BGSSaveLoadManager;
-    return 1.0f / fHk2BSScaleSC_BGSSaveLoadManager;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BGSSaveLoadManager
 

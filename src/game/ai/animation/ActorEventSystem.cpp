@@ -1924,10 +1924,10 @@ void atexit_ResponseDefinitionRootDirSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Meshes/Responses/" string and schedules its release.  src: STRING "Meshes/Responses/"
-int init_ResponseDefinitionRootDirSC()
+void init_ResponseDefinitionRootDirSC()
 {
     BSFixedString_ctor_char(&ResponseDefinitionRootDirSC, "Meshes/Responses/");
-    return atexit_atonexit(atexit_ResponseDefinitionRootDirSC);
+    atexit_atonexit(atexit_ResponseDefinitionRootDirSC);
 }
 }   // namespace ns_init_ResponseDefinitionRootDirSC
 

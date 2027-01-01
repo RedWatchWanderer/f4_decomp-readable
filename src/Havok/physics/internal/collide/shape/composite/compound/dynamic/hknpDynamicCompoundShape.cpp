@@ -25923,7 +25923,7 @@ void SetRecordValuePair(hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage16_SA
 }   // namespace ns_hkcdDynamicTree_Tree_SAHTask_init_DynamicStorage16
 
 // @f4 0x14153d1d0  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:378
-uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
+void hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicCompoundShapeInternals(uint64_t self, uint64_t transform, uint64_t scale, uint64_t invScale, uint64_t childCollector)
 {
     const __m128 value1 = _mm_load_ps(reinterpret_cast<const float*>(scale));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x20), value1);
@@ -25935,7 +25935,6 @@ uint32_t hknpCompoundShapeInternals_ScaleAndTransformCollector_init_hknpDynamicC
     *reinterpret_cast<uint32_t*>(self + 0x8) = value7;
     const __m128 value9 = _mm_load_ps(reinterpret_cast<const float*>(childCollector + 0x10));
     _mm_store_ps(reinterpret_cast<float*>(self + 0x10), value9);
-    return value7;
 }
 
 // @f4 0x14153d200  Havok/physics/internal/collide/shape/composite/compound/hknpcompoundshapeinternals.h:560

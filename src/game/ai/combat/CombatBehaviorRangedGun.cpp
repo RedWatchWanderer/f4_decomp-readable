@@ -1174,7 +1174,7 @@ uint64_t BGSObjectInstance_SaveGame_BGSSaveFormBuffer(uint64_t, uint64_t);
 uint64_t BGSEquipIndex_SaveGame(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     CombatStaticBlackboard_SaveGame_CombatBehaviorContextGun();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
@@ -1186,7 +1186,7 @@ uint64_t CombatBehaviorContextGun_SaveGame(uint64_t self, uint64_t apSaveGameBuf
     BGSObjectInstance_SaveGame_BGSSaveFormBuffer(self + 0x28, apSaveGameBuffer);
     BGSEquipIndex_SaveGame(self + 0x38, apSaveGameBuffer);
     AITimer_SaveGame(self, apSaveGameBuffer);
-    return AITimer_SaveGame(self + 0x8, apSaveGameBuffer);
+    AITimer_SaveGame(self + 0x8, apSaveGameBuffer);
 }
 }   // namespace ns_CombatBehaviorContextGun_SaveGame
 
@@ -9495,7 +9495,7 @@ struct BGSSaveFormBuffer   // the members used here
 
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector(uint64_t self, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
+void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector(uint64_t self, CombatBehaviorThread* apThread, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     const uint32_t value151 = apSaveGameBuffer->iBufferPosition;
     const uint32_t value191 = apThread->uiStackPosition;
@@ -9509,7 +9509,6 @@ uint64_t CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSel
     const uint64_t value571 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value541) + value571) = value281;
     apSaveGameBuffer->iBufferPosition = (value151 + 4);
-    return value571;
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorLoopFallbackSelector
 
@@ -10124,7 +10123,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -10133,7 +10132,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorRangedGun
 
@@ -10279,10 +10278,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun {
 extern float fHk2BSScaleSC_CombatBehaviorRangedGun;
 extern float fBS2HkScaleSC_CombatBehaviorRangedGun;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun()
+void init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun()
 {
     fBS2HkScaleSC_CombatBehaviorRangedGun = 1.0f / fHk2BSScaleSC_CombatBehaviorRangedGun;
-    return 1.0f / fHk2BSScaleSC_CombatBehaviorRangedGun;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CombatBehaviorRangedGun
 

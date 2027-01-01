@@ -10584,7 +10584,7 @@ namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextC
 uint64_t CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement(uint64_t, uint64_t);
 uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
-uint64_t CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
+void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
     const uint32_t value1 = apThread->uiStackPosition;
     const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
@@ -10592,7 +10592,7 @@ uint64_t CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextClose
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value4);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2) + 0x8);
-    return CombatObjectT_Save_CombatObject(apSaveGameBuffer, value6);
+    CombatObjectT_Save_CombatObject(apSaveGameBuffer, value6);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement
 
@@ -10809,7 +10809,7 @@ struct CombatPathRequestGeneric {
 };
 
 // Generic per-owner step: copies the held reference, calls the scope object's slot 12, then forwards.
-int CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(CombatPathRequestGeneric* owner, void* apSaveGameBuffer)
+void CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(CombatPathRequestGeneric* owner, void* apSaveGameBuffer)
 {
     {
         ScopeObject scope;
@@ -10833,7 +10833,7 @@ int CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat(CombatPathR
         PathingStreamSaveGame_dtor(&scope);
     }
     CombatPathingGoalPolicyRetreat_SaveGame(&owner->unk_08, apSaveGameBuffer);
-    return CombatPathingSearchPolicyStandard_SaveGame(&owner->unk_20, apSaveGameBuffer);
+    CombatPathingSearchPolicyStandard_SaveGame(&owner->unk_20, apSaveGameBuffer);
 }
 }   // namespace ns_CombatPathRequestGeneric_SaveGame_CombatPathingGoalPolicyRetreat
 
@@ -11541,9 +11541,9 @@ namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
+void CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 264, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 264, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatSharedPathT_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
@@ -11603,9 +11603,9 @@ namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGen
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
+void CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 176, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 176, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
@@ -11615,9 +11615,9 @@ namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_Co
 
 void* CombatPathDestinationNone_SetupRequest(void*, void*);
 
-void* CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
+void CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat(char* rcx)
 {
-    return CombatPathDestinationNone_SetupRequest(rcx + 120, rcx);
+    CombatPathDestinationNone_SetupRequest(rcx + 120, rcx);
 }
 }   // namespace ns_CombatPathT_SetupDestination_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat
 
@@ -12101,7 +12101,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -12110,7 +12110,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorCloseMovement
 

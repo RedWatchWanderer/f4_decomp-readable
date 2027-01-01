@@ -2960,7 +2960,7 @@ void BSSimpleList_RANK_DATA_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_RANK_DATA_dtor
 

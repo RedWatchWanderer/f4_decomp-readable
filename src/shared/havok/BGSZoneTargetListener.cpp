@@ -1735,8 +1735,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZo
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSZoneTargetListener
 
@@ -1745,8 +1745,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZon
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSZoneTargetListener
 
@@ -1763,10 +1763,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BGSZoneTargetListener()
 extern float fHk2BSScaleSC_BGSZoneTargetListener;
 extern float fBS2HkScaleSC_BGSZoneTargetListener;
 
-float init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener()
+void init_bhkConvert_fBS2HkScaleSC_BGSZoneTargetListener()
 {
     fBS2HkScaleSC_BGSZoneTargetListener = 1.0f / fHk2BSScaleSC_BGSZoneTargetListener;
-    return 1.0f / fHk2BSScaleSC_BGSZoneTargetListener;
 }
 
 // @f4 0x1429d8f90  bshavok/bhkconvert.h:61

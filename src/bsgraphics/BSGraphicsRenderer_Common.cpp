@@ -306,10 +306,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_iUseDXDeviceDebug()
+void init_BSGraphics_iUseDXDeviceDebug()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_iUseDXDeviceDebug).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_iUseDXDeviceDebug);
+    atexit(atexit_BSGraphics_iUseDXDeviceDebug);
 }
 }   // namespace ns_init_BSGraphics_iUseDXDeviceDebug
 

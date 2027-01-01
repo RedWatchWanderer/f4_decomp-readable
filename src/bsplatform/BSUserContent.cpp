@@ -116,15 +116,14 @@ namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear {
 uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uint32_t);
 
 
-uint64_t BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNote* self)
+void BSPlatform_BSUserContent_ReleaseNote_Clear(layout::BSUserContent_ReleaseNote* self)
 {
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(self), reinterpret_cast<uintptr_t>(""), 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sVersionName), reinterpret_cast<uintptr_t>(""), 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sPublished), reinterpret_cast<uintptr_t>(""), 0);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sUpdated), reinterpret_cast<uintptr_t>(""), 0);
-    const uint64_t callResult5 = BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sId), reinterpret_cast<uintptr_t>(""), 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&self->sId), reinterpret_cast<uintptr_t>(""), 0);
     self->iVersion = 0;
-    return callResult5;
 }
 }   // namespace ns_BSPlatform_BSUserContent_ReleaseNote_Clear
 

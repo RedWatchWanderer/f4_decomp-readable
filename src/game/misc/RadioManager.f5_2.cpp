@@ -20,14 +20,14 @@ void SettingDestructor_fRadioMinSignalLevel_General();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fRadioMinSignalLevel()
+void init_fRadioMinSignalLevel()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fRadioMinSignalLevel);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fRadioMinSignalLevel_General);
+	atexit_atonexit(SettingDestructor_fRadioMinSignalLevel_General);
 }
 }   // namespace ns_init_fRadioMinSignalLevel
 
@@ -71,14 +71,14 @@ void SettingDestructor_fRadioPathSearchInterval_General();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fRadioPathSearchInterval()
+void init_fRadioPathSearchInterval()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fRadioPathSearchInterval);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fRadioPathSearchInterval_General);
+	atexit_atonexit(SettingDestructor_fRadioPathSearchInterval_General);
 }
 }   // namespace ns_init_fRadioPathSearchInterval
 

@@ -173,7 +173,7 @@ public:
 };
 uint64_t NiPoint3_SaveBinary(uint64_t, NiStream*);
 
-uint64_t NiPSysBombModifier_SaveBinary(NiPSysBombModifier* self, NiStream* kStream)
+void NiPSysBombModifier_SaveBinary(NiPSysBombModifier* self, NiStream* kStream)
 {
     NiPSysModifier_SaveBinary();
     NiAVObject* value3 = self->m_pkBombObj;
@@ -182,8 +182,7 @@ uint64_t NiPSysBombModifier_SaveBinary(NiPSysBombModifier* self, NiStream* kStre
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x44, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x48, 4);
     kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x4c, 4);
-    const uint64_t callResult7 = kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x50, 4);
-    return callResult7;
+    kStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x50, 4);
 }
 
 // @f4 0x141c6ab60  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:30

@@ -643,12 +643,12 @@ struct BatchDeallocateOperation
     uint8_t bTrack;           // 0x50
 };
 
-int CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* apTrack, bool abTrack, BatchDeallocateOperation* arBatch)
+void CompactingStore_Store_BeginBatchDeallocate(Store* owner, void* apTrack, bool abTrack, BatchDeallocateOperation* arBatch)
 {
     arBatch->pTrack = apTrack;
     arBatch->pStore = owner;
     arBatch->bTrack = abTrack;
-    return TlsSetValue(owner->uiBatchDeallocateTlsSlot, arBatch);
+    TlsSetValue(owner->uiBatchDeallocateTlsSlot, arBatch);
 }
 }   // namespace ns_CompactingStore_Store_BeginBatchDeallocate
 
@@ -1623,14 +1623,14 @@ void CompactingStore_Store_ProcessBatchDeallocate(void* store);
 struct Store {
     char unk000[0x298];
     unsigned long tlsIndex;  // 298
-    int EndBatchDeallocate();
+    void EndBatchDeallocate();
 };
 
 // src: Windows import (TlsSetValue); CompactingStore_Store_ProcessBatchDeallocate, then clears this thread slot. Name unknown.
-int Store::EndBatchDeallocate()
+void Store::EndBatchDeallocate()
 {
     CompactingStore_Store_ProcessBatchDeallocate(this);
-    return TlsSetValue(tlsIndex, 0);
+    TlsSetValue(tlsIndex, 0);
 }
 }   // namespace ns_CompactingStore_Store_EndBatchDeallocate
 
@@ -3012,7 +3012,7 @@ uint32_t BSTObjectArena_Add_CompactingStore(PointerBlockPool* pool, void* const*
 // @f4 0x141b19b80  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -3028,13 +3028,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_CompactingStore(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -3145,7 +3145,7 @@ void BSTObjectArena_RemoveHeadPage_CompactingStore(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -3205,9 +3205,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object CompactingStore_NoopMoveCallback_instance is statically initialised with the CompactingStore::NoopMoveCallback vtable)
 // Registers the exit-time destructor of that CompactingStore::NoopMoveCallback object.
-int RegisterExitDestructor_CompactingStore_NoopMoveCallback()
+void RegisterExitDestructor_CompactingStore_NoopMoveCallback()
 {
-    return atexit_atonexit(atexit_CompactingStore_NoopMoveCallback_instance);
+    atexit_atonexit(atexit_CompactingStore_NoopMoveCallback_instance);
 }
 }   // namespace ns_init_CompactingStore_NoopMoveCallback_instance
 

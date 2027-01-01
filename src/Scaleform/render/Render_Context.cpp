@@ -4677,13 +4677,12 @@ struct Object3
 };
 
 
-int Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* e)
+void Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate(void* apArg1, Entry* e)
 {
     e->PNode_pPrev->pNext = e->m30;
     e->m30->m0 = e->PNode_pPrev;
     e->m30 = 0;
     e->PNode_pPrev = 0;
-    return 0;
 }
 }   // namespace ns_Scaleform_Render_ContextImpl_Snapshot_RemoveFromPropagate
 

@@ -3611,12 +3611,12 @@ struct InstalledIntersectionTests
     uint32_t pTestsA_iAllocSize;
     uint32_t unk0c;
     uint32_t pTestsA_iSize;
-    uint32_t AddIntersectionTest(void* const& entry);
+    void AddIntersectionTest(void* const& entry);
 };
 
 uint32_t BSTArray_Add_NiCollisionTraversals(InstalledIntersectionTests* array, void* const& entry);
 
-uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
+void InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
 {
     uint32_t found = UINT32_MAX;
     for (uint32_t index = 0; index < pTestsA_iSize && found == UINT32_MAX; ++index)
@@ -3626,9 +3626,9 @@ uint32_t InstalledIntersectionTests::AddIntersectionTest(void* const& arTest)
     }
 
     if (found != UINT32_MAX)
-        return found;
+        return;
 
-    return BSTArray_Add_NiCollisionTraversals(this, arTest);
+    BSTArray_Add_NiCollisionTraversals(this, arTest);
 }
 }   // namespace ns_NiCollisionTraversals_InstalledIntersectionTests_AddIntersectionTest
 

@@ -362,9 +362,9 @@ struct BSTSmartPointer_BSScript_IVirtualMachine {
     IVirtualMachine* pPtr;
 };
 
-int GameScript_BindBGSLocationTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
+void GameScript_BindBGSLocationTypeToScript(BSTSmartPointer_BSScript_IVirtualMachine* apVM)
 {
-    return apVM->pPtr->RegisterObjectType(0x6b, "Location");
+    apVM->pPtr->RegisterObjectType(0x6b, "Location");
 }
 }   // namespace ns_GameScript_BindBGSLocationTypeToScript
 

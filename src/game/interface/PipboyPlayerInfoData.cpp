@@ -4138,10 +4138,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoData {
 extern float fHk2BSScaleSC_PipboyPlayerInfoData;
 extern float fBS2HkScaleSC_PipboyPlayerInfoData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoData()
 {
     fBS2HkScaleSC_PipboyPlayerInfoData = 1.0f / fHk2BSScaleSC_PipboyPlayerInfoData;
-    return 1.0f / fHk2BSScaleSC_PipboyPlayerInfoData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyPlayerInfoData
 

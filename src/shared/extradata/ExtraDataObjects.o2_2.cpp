@@ -1142,7 +1142,7 @@ uint64_t RTDynamicCast(uint64_t, uint32_t, uint64_t, uint64_t, uint32_t);
 extern unsigned char BGSVoiceType_RTTI_Type_Descriptor[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
-uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     uint32_t outputValue1;
     outputValue1 = 0;
@@ -1151,7 +1151,6 @@ uint64_t ExtraVoiceType_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = TESForm_GetFormByNumericID(value3);
     const uint64_t callResult3 = RTDynamicCast(callResult2, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSVoiceType_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(self + 0x18) = callResult3;
-    return callResult3;
 }
 }   // namespace ns_ExtraVoiceType_LoadGame
 
@@ -8686,7 +8685,7 @@ void BSSimpleList_SayOnceTopicInfos_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_SayOnceTopicInfos_dtor
 
@@ -9763,16 +9762,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_hknpBodyId_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_hknpBodyId_hkContainerHeapAllocator_dtor
 

@@ -1226,7 +1226,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUD
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1235,7 +1235,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMar
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_HUDMarkerUtils
 
@@ -1324,10 +1324,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_HUDMarkerUtils()
 extern float fHk2BSScaleSC_HUDMarkerUtils;
 extern float fBS2HkScaleSC_HUDMarkerUtils;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils()
+void init_bhkConvert_fBS2HkScaleSC_HUDMarkerUtils()
 {
     fBS2HkScaleSC_HUDMarkerUtils = 1.0f / fHk2BSScaleSC_HUDMarkerUtils;
-    return 1.0f / fHk2BSScaleSC_HUDMarkerUtils;
 }
 
 // @f4 0x142a7aa20  bspathfinding/MovementDefines.h:247

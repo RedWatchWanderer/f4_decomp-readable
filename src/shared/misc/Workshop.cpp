@@ -15541,7 +15541,7 @@ namespace ns_std_Callable_obj_ApplyX_GridAdjacencyMapNode {
 struct ActorValue
 {
     char pad0[0x410];
-    void* pLOGIC_OUTPUT; // +0x410
+    ActorValueInfo* pLOGIC_OUTPUT; // +0x410
 };
 
 extern "C" void* TESForm_GetFormByNumericID(uint32_t id);

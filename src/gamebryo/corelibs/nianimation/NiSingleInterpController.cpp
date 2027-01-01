@@ -49,9 +49,9 @@ public:
     virtual uint64_t Invoke() = 0;
 };
 
-uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
+void NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, uint64_t kCloning)
 {
-    const uint64_t callResult241 = NiInterpController_CopyMembers();
+    NiInterpController_CopyMembers();
     const uint64_t value291 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (!(value291 == 0)) {
         const uint64_t callResult411 = NiObject_CreateSharedClone(value291, kCloning);
@@ -65,19 +65,19 @@ uint64_t NiSingleInterpController_CopyMembers(uint64_t self, uint64_t pkDest, ui
                 const uint32_t atomicValue731 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value461)->value));
                 if (!(atomicValue731 != 0)) {
                     const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value461);
-                    const uint64_t callResult821 = reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->Invoke();
-                    return callResult821;
+                    reinterpret_cast<DispatchInterface141c1f7e0_52*>(value461)->Invoke();
+                    return;
                 } else {
-                    return callResult411;
+                    return;
                 }
             } else {
-                return callResult411;
+                return;
             }
         } else {
-            return callResult411;
+            return;
         }
     } else {
-        return callResult241;
+        return;
     }
 }
 

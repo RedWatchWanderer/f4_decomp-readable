@@ -699,7 +699,7 @@ struct hkcdPlanarSolid
     NodeStorage* m_nodes_m_pntr; // +0x18
     uint8_t pad20[0x8];
     unsigned int m_rootNodeId; // +0x28
-    void* clear();
+    void clear();
 };
 
 struct NodeStorage
@@ -711,13 +711,12 @@ struct NodeStorage
 };
 
 
-void* hkcdPlanarSolid::clear()
+void hkcdPlanarSolid::clear()
 {
     NodeStorage* value = m_nodes_m_pntr;
     m_nodes_m_pntr->m_storage_m_size = 0;
     value->m_firstFreeNodeId = 0xffffffff;
     m_rootNodeId = 0xffffffff;
-    return value;
 }
 }   // namespace ns_hkcdPlanarSolid_clear
 
@@ -1297,16 +1296,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_dtor_hkcdPlanarSolid(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_dtor_NodeIdDiscriminant
 
@@ -1879,15 +1878,15 @@ public:
 
 void hkArrayBase_hkcdBspImpl_MatPoly_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkcdBspImpl_MatPoly_clearAndDeallocate
 

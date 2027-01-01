@@ -174,14 +174,14 @@ public:
 
 struct NamedEntrySourceRef
 {
-    void* GameScript_BindBGSMessageTypeToScript();
+    void GameScript_BindBGSMessageTypeToScript();
 
     NamedEntrySource* source;
 };
 
-void* NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
+void NamedEntrySourceRef::GameScript_BindBGSMessageTypeToScript()
 {
-    return source->GetEntry(0x6c, "Message");
+    source->GetEntry(0x6c, "Message");
 }
 
 // @f4 0x1413af660  game/script/bindings/BGSBGSMessageBindings.cpp:157

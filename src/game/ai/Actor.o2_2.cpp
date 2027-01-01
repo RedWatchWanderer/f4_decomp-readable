@@ -17616,7 +17616,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_Player
 Singleton* BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(void* source, void* descriptor);
 void* BSTEventSource_PlayerCommandTypeEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
+void BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent;
     if (singleton == NULL)
@@ -17624,7 +17624,7 @@ void* BSTGlobalEvent_Notify_PlayerCommandTypeEvent(void* context)
         singleton = BSTGlobalEvent_EventSource_PlayerCommandTypeEvent_ctor(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTGlobalEvent_PlayerCommandTypeEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_EventSource_PlayerCommandTypeEvent = singleton;
     }
-    return BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
+    BSTEventSource_PlayerCommandTypeEvent_Notify(&singleton->unknown010, context);
 }
 
 // @f4 0x140ddc1f0  game/ai/combat/CombatController.h:297

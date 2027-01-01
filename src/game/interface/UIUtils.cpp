@@ -2322,19 +2322,19 @@ namespace ns_InitSpecialActorValuePointers_UIUtils {
 struct ActorValue
 {
     char pad0[0x18];
-    void* pAGILITY; // +0x18
+    ActorValueInfo* pAGILITY; // +0x18
     char pad20[0x68];
-    void* pCHARISMA; // +0x88
+    ActorValueInfo* pCHARISMA; // +0x88
     char pad90[0x30];
-    void* pENDURANCE; // +0xC0
+    ActorValueInfo* pENDURANCE; // +0xC0
     char padC8[0x38];
-    void* pINTELLIGENCE; // +0x100
+    ActorValueInfo* pINTELLIGENCE; // +0x100
     char pad108[0x38];
-    void* pLUCK; // +0x140
+    ActorValueInfo* pLUCK; // +0x140
     char pad148[0x28];
-    void* pPERCEPTION; // +0x170
+    ActorValueInfo* pPERCEPTION; // +0x170
     char pad178[0xD0];
-    void* pSTRENGTH; // +0x248
+    ActorValueInfo* pSTRENGTH; // +0x248
 };
 
 extern void* pSPECIAL_ActorValues;
@@ -4523,7 +4523,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIU
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4532,7 +4532,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtil
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_UIUtils
 
@@ -4695,10 +4695,10 @@ void atexit_StatusHandler_UIUtils();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_StatusHandler_UIUtils()
+void init_StatusHandler_UIUtils()
 {
     MainStatus_RegisterForStageEvents(&StatusHandler);
-    return atexit_atonexit(atexit_StatusHandler_UIUtils);
+    atexit_atonexit(atexit_StatusHandler_UIUtils);
 }
 }   // namespace ns_init_StatusHandler_UIUtils
 

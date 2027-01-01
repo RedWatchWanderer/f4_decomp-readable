@@ -321,10 +321,7 @@ struct Arg1
 {
 	char pad00[0x10];
 	unsigned int m_kBasisDegree3_m_iQuantity;
-	unsigned int u14;
-	unsigned int u18;
-	unsigned int u1c;
-	unsigned int u20;
+	unsigned int m_kBasisDegree3_m_afValue[4]; // +0x14
 	float m_kBasisDegree3_m_fLastTime;
 	unsigned int m_kBasisDegree3_m_iMin;
 	unsigned int m_kBasisDegree3_m_iMax;
@@ -336,10 +333,10 @@ void NiBSplineBasisData::CopyMembers(Arg1* pkDest)
 {
 	NiObject_CopyMembers();
 	pkDest->m_kBasisDegree3_m_iQuantity = m_kBasisDegree3_m_iQuantity;
-	pkDest->u14 = u14;
-	pkDest->u18 = u18;
-	pkDest->u1c = u1c;
-	pkDest->u20 = u20;
+	pkDest->m_kBasisDegree3_m_afValue[0] = u14;
+	pkDest->m_kBasisDegree3_m_afValue[1] = u18;
+	pkDest->m_kBasisDegree3_m_afValue[2] = u1c;
+	pkDest->m_kBasisDegree3_m_afValue[3] = u20;
 	pkDest->m_kBasisDegree3_m_fLastTime = m_kBasisDegree3_m_fLastTime;
 	pkDest->m_kBasisDegree3_m_iMin = m_kBasisDegree3_m_iMin;
 	unsigned int u2c2 = m_kBasisDegree3_m_iMax;
@@ -476,10 +473,9 @@ void NiBSplineBasis_float_3_LoadBinary(uint32_t* value, NiStream* kStream)
 
 // @f4 0x141c35210  gamebryo/corelibs/nianimation/nibsplinebasis.inl:149
 
-uint64_t NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
+void NiBSplineBasis_float_3_SaveBinary(uint64_t self, NiStream* kStream)
 {
-    const uint64_t callResult1 = kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self), 4);
-    return callResult1;
+    kStream->m_pkOstr->Write(reinterpret_cast<const void*>(self), 4);
 }
 
 // @f4 0x142af15d0  gamebryo/corelibs/nianimation/NiBSplineBasisData.cpp:20

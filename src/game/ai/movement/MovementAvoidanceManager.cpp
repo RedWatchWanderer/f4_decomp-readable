@@ -2162,7 +2162,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mov
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2171,7 +2171,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Moveme
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MovementAvoidanceManager);
 }
 
 // @f4 0x142aae5f0  bsmain/bspointerhandlemanager.h:614
@@ -2251,10 +2251,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_MovementAvoidanceManager()
 extern float fHk2BSScaleSC_MovementAvoidanceManager;
 extern float fBS2HkScaleSC_MovementAvoidanceManager;
 
-float init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager()
+void init_bhkConvert_fBS2HkScaleSC_MovementAvoidanceManager()
 {
     fBS2HkScaleSC_MovementAvoidanceManager = 1.0f / fHk2BSScaleSC_MovementAvoidanceManager;
-    return 1.0f / fHk2BSScaleSC_MovementAvoidanceManager;
 }
 
 // @f4 0x142aae710  bspathfinding/MovementDefines.h:247

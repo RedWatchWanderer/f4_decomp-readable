@@ -8545,14 +8545,7 @@ struct Object2
     void* m8; // +0x8
     void* m10; // +0x10
     void* m18; // +0x18
-    int m20; // +0x20
-    int m24; // +0x24
-    int m28; // +0x28
-    int m2c; // +0x2c
-    int m30; // +0x30
-    int m34; // +0x34
-    int m38; // +0x38
-    int m3c; // +0x3c
+    int Pos_Matrix_1_M[2][4]; // +0x20
     void* pFilters; // +0x40
     float Ratio; // +0x48
     int Depth; // +0x4c
@@ -8574,14 +8567,14 @@ void* Scaleform_GFx_CharPosInfo_operator_assign(Object2* apArg1, Scaleform_GFx_C
     apArg1->m8 = apArg2->m8;
     apArg1->m10 = apArg2->m10;
     apArg1->m18 = apArg2->m18;
-    apArg1->m20 = apArg2->m20;
-    apArg1->m24 = apArg2->m24;
-    apArg1->m28 = apArg2->m28;
-    apArg1->m2c = apArg2->m2c;
-    apArg1->m30 = apArg2->m30;
-    apArg1->m34 = apArg2->m34;
-    apArg1->m38 = apArg2->m38;
-    apArg1->m3c = apArg2->m3c;
+    apArg1->Pos_Matrix_1_M[0][0] = apArg2->m20;
+    apArg1->Pos_Matrix_1_M[0][1] = apArg2->m24;
+    apArg1->Pos_Matrix_1_M[0][2] = apArg2->m28;
+    apArg1->Pos_Matrix_1_M[0][3] = apArg2->m2c;
+    apArg1->Pos_Matrix_1_M[1][0] = apArg2->m30;
+    apArg1->Pos_Matrix_1_M[1][1] = apArg2->m34;
+    apArg1->Pos_Matrix_1_M[1][2] = apArg2->m38;
+    apArg1->Pos_Matrix_1_M[1][3] = apArg2->m3c;
     if (apArg2->pFilters != 0)
     {
         Scaleform_RefCountImpl_AddRef(apArg2->pFilters, apArg2);

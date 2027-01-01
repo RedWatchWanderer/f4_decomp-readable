@@ -102,7 +102,7 @@ extern uint64_t Scaleform_HeapPT_PageTableMem;
 extern uint64_t Scaleform_HeapPT_PageTableMem_1[];
 extern void* Scaleform_HeapPT_GlobalPageTable;
 
-void* Scaleform_HeapPT_PageTable_Init()
+void Scaleform_HeapPT_PageTable_Init()
 {
     Scaleform_HeapPT_PageTableMem = 0;
 
@@ -116,7 +116,6 @@ void* Scaleform_HeapPT_PageTable_Init()
     } while (count >= 0);
 
     Scaleform_HeapPT_GlobalPageTable = &Scaleform_HeapPT_PageTableMem;
-    return &Scaleform_HeapPT_PageTableMem;
 }
 
 // @f4 0x1422f1580  Scaleform/kernel/heappt/HeapPT_PageTable.cpp:45

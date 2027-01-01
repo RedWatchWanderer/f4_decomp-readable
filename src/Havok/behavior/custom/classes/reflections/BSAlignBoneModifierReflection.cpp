@@ -63,10 +63,9 @@ class hkClassEnum;
 extern hkClassEnum* BSAlignBoneModifierCONTEXTEnum;
 extern void* BSAlignBoneModifier_Members_0_m_enum;
 
-void* init_BSAlignBoneModifier_Members()
+void init_BSAlignBoneModifier_Members()
 {
     BSAlignBoneModifier_Members_0_m_enum = BSAlignBoneModifierCONTEXTEnum;
-    return BSAlignBoneModifierCONTEXTEnum;
 }
 
 // @f4 0x142b05e20  Havok/behavior/custom/classes/reflections/BSAlignBoneModifierReflection.cpp:250

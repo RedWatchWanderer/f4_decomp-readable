@@ -15333,14 +15333,7 @@ struct CharPosInfo {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
-    uint32_t unk2c;
-    uint32_t unk30;
-    uint32_t unk34;
-    uint32_t unk38;
-    uint32_t unk3c;
+    float Matrix_1_M[2][4]; // +0x20
     Shared* pFilters;   // 0x40
     uint32_t Ratio;
     uint32_t Depth;
@@ -15360,14 +15353,14 @@ CharPosInfo* Scaleform_GFx_CharPosInfo_ctor(CharPosInfo* self, const CharPosInfo
     self->unk08 = other->unk08;
     self->unk10 = other->unk10;
     self->unk18 = other->unk18;
-    self->unk20 = other->unk20;
-    self->unk24 = other->unk24;
-    self->unk28 = other->unk28;
-    self->unk2c = other->unk2c;
-    self->unk30 = other->unk30;
-    self->unk34 = other->unk34;
-    self->unk38 = other->unk38;
-    self->unk3c = other->unk3c;
+    self->Matrix_1_M[0][0] = other->Matrix_1_M[0][0];
+    self->Matrix_1_M[0][1] = other->Matrix_1_M[0][1];
+    self->Matrix_1_M[0][2] = other->Matrix_1_M[0][2];
+    self->Matrix_1_M[0][3] = other->Matrix_1_M[0][3];
+    self->Matrix_1_M[1][0] = other->Matrix_1_M[1][0];
+    self->Matrix_1_M[1][1] = other->Matrix_1_M[1][1];
+    self->Matrix_1_M[1][2] = other->Matrix_1_M[1][2];
+    self->Matrix_1_M[1][3] = other->Matrix_1_M[1][3];
     if (other->pFilters)
         Scaleform_RefCountImpl_AddRef(other->pFilters);
     self->pFilters = other->pFilters;
@@ -18993,6 +18986,21 @@ uint64_t Scaleform_GFx_AS3_TR_ReadValueMn_ctor(uint64_t self, uint64_t file, uin
 }
 
 // @f4 0x142062dc0  Scaleform/gfx/as3/as3_vmread.h:413
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            struct ReadValueMnObject
+            {
+                char pad0[0x8];
+                __int64 OpStack; // +0x8
+            };
+        }
+    }
+}
+
 void Scaleform_GFx_AS3_Multiname_ctor_VMFile(__int64, __int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_CheckObject(__int64, __int64, __int64);
 void Scaleform_GFx_AS3_StackReader_Read(__int64, __int64);
@@ -19013,7 +19021,7 @@ __int64 Scaleform_GFx_AS3_ReadValueMnObject_ctor(__int64 obj, __int64 obj2, __in
     *(__int64*)ptr2 += (__int64)-32;
     Scaleform_GFx_AS3_Multiname_ctor_VMFile(ptr3, obj2, value, value2);
     Scaleform_GFx_AS3_StackReader_Read(obj, obj + 48);
-    __int64 ptr5 = *(__int64*)((char*)obj + 8);
+    __int64 ptr5 = ((Scaleform::GFx::AS3::ReadValueMnObject*)obj)->OpStack;
     __int64 ptr6 = obj + 96;
     *(int*)ptr6 = (unsigned int)*(int*)*(__int64*)ptr5;
     *(__int64*)((char*)ptr6 + 8) = *(__int64*)((char*)*(__int64*)ptr5 + 8);

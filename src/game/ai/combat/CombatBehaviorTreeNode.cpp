@@ -608,13 +608,13 @@ void CombatBehaviorTreeRootNode_Enter(const CombatBehaviorTreeRootNode* apArg1, 
 // @f4 0x1410cbda0  game/ai/combat/CombatBehaviorTreeNode.cpp:136
 uint64_t CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(layout::CombatBehaviorThread*, uint64_t);
 
-uint64_t CombatBehaviorTreeRootNode_Update(uint64_t self, layout::CombatBehaviorThread* apThread)
+void CombatBehaviorTreeRootNode_Update(uint64_t self, layout::CombatBehaviorThread* apThread)
 {
     const uint32_t value1 = apThread->Stack.uiSize;
     const uint64_t value41 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     const uint64_t value171 = *reinterpret_cast<const uint64_t*>(static_cast<uint64_t>((value1 + 0xfffffff8u)) + value41);
     apThread->Stack.uiSize = (value1 + 0xfffffff8u);
-    return CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(apThread, value171);
+    CombatBehaviorThread_Ascend_CombatBehaviorTreeNode(apThread, value171);
 }
 
 // @f4 0x1410cbdd0  game/ai/combat/CombatBehaviorTreeNode.cpp:236
@@ -730,7 +730,7 @@ extern uint32_t CombatBehaviorThread_Descend_CombatBehaviorTreeNode(void *state,
 extern uint32_t CombatBehaviorThread_Ascend(void *state);
 
 // src: RTTI CombatBehaviorTreeLinkNode; reasoned resolution of a linked node.
-uint32_t ResolveCombatBehaviorLink(const void *node, CombatBehaviorThread* apThread) {
+void ResolveCombatBehaviorLink(const void *node, CombatBehaviorThread* apThread) {
   CombatBehaviorThread* data = apThread;
   CombatBehaviorController* context = data->pController;
   void *table = context->pCombatController;
@@ -739,10 +739,10 @@ uint32_t ResolveCombatBehaviorLink(const void *node, CombatBehaviorThread* apThr
   if (ptree) {
     void *linkedNode = ptree->pRoot;
     if (linkedNode)
-      return CombatBehaviorThread_Descend_CombatBehaviorTreeNode(apThread, linkedNode);
+      { CombatBehaviorThread_Descend_CombatBehaviorTreeNode(apThread, linkedNode); return; }
   }
   data->eStatus = 1;
-  return CombatBehaviorThread_Ascend(apThread);
+  CombatBehaviorThread_Ascend(apThread);
 }
 }   // namespace ns_CombatBehaviorTreeLinkNode_Enter
 
@@ -1028,7 +1028,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1037,7 +1037,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorTreeNode
 

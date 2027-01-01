@@ -20,14 +20,14 @@ void SettingDestructor_fVertibirdAvoidNodeSize();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fVertibirdAvoidNodeSizeS()
+void init_fVertibirdAvoidNodeSizeS()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fVertibirdAvoidNodeSizeS);
 	etMemContextS = saved;
-	return atexit_atonexit(SettingDestructor_fVertibirdAvoidNodeSize);
+	atexit_atonexit(SettingDestructor_fVertibirdAvoidNodeSize);
 }
 }   // namespace ns_init_fVertibirdAvoidNodeSizeS
 

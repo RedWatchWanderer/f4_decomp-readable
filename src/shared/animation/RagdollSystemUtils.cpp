@@ -725,8 +725,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils);
+void init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_RagdollSystemUtils
 

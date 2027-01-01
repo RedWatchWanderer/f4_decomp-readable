@@ -308,9 +308,9 @@ namespace ns_TESAIForm_CopyAIPackageList {
 
 void* PackageList_Copy(void*, void*);
 
-void* TESAIForm_CopyAIPackageList(char* rcx, char* apAIForm)
+void TESAIForm_CopyAIPackageList(char* rcx, char* apAIForm)
 {
-    return PackageList_Copy(rcx + 24, apAIForm + 24);
+    PackageList_Copy(rcx + 24, apAIForm + 24);
 }
 }   // namespace ns_TESAIForm_CopyAIPackageList
 
@@ -389,14 +389,14 @@ public:
     virtual uint64_t AddChange(uint32_t) = 0;
 };
 
-uint64_t TESAIForm_SetAssistance(uint64_t self, uint64_t acAssistance)
+void TESAIForm_SetAssistance(uint64_t self, uint64_t acAssistance)
 {
     *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) & 0xfff3ffffu);
     *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) | ((static_cast<uint32_t>(static_cast<uint8_t>(acAssistance)) & 3) << 0x12));
     if ((self + 0xffffffffffffff08ULL) == 0) {
-        return static_cast<uint64_t>(((static_cast<uint32_t>(static_cast<uint8_t>(acAssistance)) & 3) << 0x12));
+        return;
     }
-    return reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
+    reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
 }
 }   // namespace ns_TESAIForm_SetAssistance
 
@@ -790,14 +790,14 @@ public:
     virtual uint64_t AddChange(uint32_t) = 0;
 };
 
-uint64_t TESAIForm_SetHasAggroRadius(uint64_t self, uint64_t abAggro)
+void TESAIForm_SetHasAggroRadius(uint64_t self, uint64_t abAggro)
 {
     *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) & 0xffefffffu);
     *reinterpret_cast<uint32_t*>(self + 0x8) = (*reinterpret_cast<const uint32_t*>(self + 0x8) | ((static_cast<uint32_t>(static_cast<uint8_t>(abAggro)) & 1) << 0x14));
     if ((self + 0xffffffffffffff08ULL) == 0) {
-        return static_cast<uint64_t>(((static_cast<uint32_t>(static_cast<uint8_t>(abAggro)) & 1) << 0x14));
+        return;
     }
-    return reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
+    reinterpret_cast<TESForm*>((self + 0xffffffffffffff08ULL))->AddChange(8);
 }
 }   // namespace ns_TESAIForm_SetHasAggroRadius
 
@@ -1196,8 +1196,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm {
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm);
+void init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_TESAIForm);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_TESAIForm
 

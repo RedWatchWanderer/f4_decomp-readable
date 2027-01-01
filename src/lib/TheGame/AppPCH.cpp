@@ -347,6 +347,15 @@ void* ScalarDeletingDestructor(std::_System_error_category* object, unsigned int
 
 // @f4 0x140d0cae0  VC/system_error:641
 namespace ns_std_System_error_category_default_error_condition {
+namespace std
+{
+    struct error_condition
+    {
+        char pad0[0x8];
+        const char* _Mycat; // +0x8
+    };
+}
+
 extern const char* (__cdecl *imp_Syserror_map_std_YAPEBDH_Z)(int);
 extern "C" const char std_Error_objects_int_Generic_object[];
 extern "C" const char std_Error_objects_int_System_object[];
@@ -361,7 +370,7 @@ void* std_System_error_category_default_error_condition(void* apArg1, void* apAr
     else
     {
         *(int*)apArg2 = _Errval;
-        *(const char**)((char*)apArg2 + 8) = std_Error_objects_int_System_object;
+        ((std::error_condition*)apArg2)->_Mycat = std_Error_objects_int_System_object;
     }
     return apArg2;
 }

@@ -3632,7 +3632,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pas
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -3641,7 +3641,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Passen
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PassengerInteraction
 
@@ -3746,10 +3746,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction {
 extern float fHk2BSScaleSC_PassengerInteraction;
 extern float fBS2HkScaleSC_PassengerInteraction;
 
-float init_bhkConvert_fBS2HkScaleSC_PassengerInteraction()
+void init_bhkConvert_fBS2HkScaleSC_PassengerInteraction()
 {
     fBS2HkScaleSC_PassengerInteraction = 1.0f / fHk2BSScaleSC_PassengerInteraction;
-    return 1.0f / fHk2BSScaleSC_PassengerInteraction;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PassengerInteraction
 

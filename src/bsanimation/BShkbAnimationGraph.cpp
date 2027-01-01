@@ -1035,7 +1035,7 @@ public:
 uint64_t BShkbUtils_SyncSceneGraphs(uint64_t, uint64_t, uint32_t, uint64_t);
 uint64_t BShkbAnimationGraph_SyncNonTransControllers(uint64_t, uint64_t);
 
-uint64_t BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
+void BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
 {
     if (!(apResults == 0)) {
         const uint64_t value141 = *reinterpret_cast<const uint64_t*>(self + 0x390);
@@ -1048,16 +1048,17 @@ uint64_t BShkbAnimationGraph_PostGenerate(uint64_t self, uint64_t apResults)
     BShkbAnimationGraph_InterpPose(self, static_cast<uint32_t>(value431), 0);
     const uint64_t callResult671 = reinterpret_cast<BSIRagdollDriver*>(self)->IsPhysicsDrivenImpl();
     if (static_cast<uint8_t>(callResult671) != 0) {
-        return callResult671;
+        return;
     } else {
         const uint16_t value771 = *reinterpret_cast<const uint16_t*>(self + 0x3c0);
         if (static_cast<uint16_t>(static_cast<uint32_t>(value771)) == 0) {
-            return callResult671;
+            return;
         } else {
             const uint64_t value891 = *reinterpret_cast<const uint64_t*>(self + 0x1f8);
             const uint64_t value1071 = *reinterpret_cast<const uint64_t*>(value891);
             const int16_t value1171 = *reinterpret_cast<const int16_t*>(value1071 + 0x34);
-            return BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + value1071), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value771))), self + 0x360);
+            BShkbUtils_SyncSceneGraphs((static_cast<uint64_t>(static_cast<int64_t>(value1171)) + value1071), self + 0x2a0, static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value771))), self + 0x360);
+            return;
         }
     }
 }
@@ -3416,9 +3417,9 @@ struct BShkbAnimationGraph {
 void* ReplaceRagdoll(void* first, void* value, void* second);
 
 // src: reasoned; ReplaceRagdoll on the +0x1c8 part with the +0x388 pointer and the +0x2a0 part. Name unknown.
-void* BShkbAnimationGraph_RagdollInstanceCreatedImpl(BShkbAnimationGraph* owner)
+void BShkbAnimationGraph_RagdollInstanceCreatedImpl(BShkbAnimationGraph* owner)
 {
-    return ReplaceRagdoll(owner->CharacterInstance, owner->spSkeletonRoot, owner->second);
+    ReplaceRagdoll(owner->CharacterInstance, owner->spSkeletonRoot, owner->second);
 }
 }   // namespace ns_BShkbAnimationGraph_RagdollInstanceCreatedImpl
 
@@ -3827,11 +3828,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 4. Name unknown.
-void* WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokVectorDataC)
+void WriteSavedHavokVectorData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokVectorDataC)
 {
     Block tempVector;
     memcpy_s(&tempVector, 16, arSavedHavokVectorDataC, 16);
-    return arWriteTo->WriteImpl(&tempVector);
+    arWriteTo->WriteImpl(&tempVector);
 }
 }   // namespace ns_WriteSavedHavokVectorData
 
@@ -3855,11 +3856,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 5 into a local block and copies it out. Name unknown.
-int ReadSavedHavokVectorData(IAnimationStreamRead* arReadFrom, void* arSavedHavokVectorData)
+void ReadSavedHavokVectorData(IAnimationStreamRead* arReadFrom, void* arSavedHavokVectorData)
 {
     Block tempVector;
     arReadFrom->ReadImpl(&tempVector);
-    return memcpy_s(arSavedHavokVectorData, 16, &tempVector, 16);
+    memcpy_s(arSavedHavokVectorData, 16, &tempVector, 16);
 }
 }   // namespace ns_ReadSavedHavokVectorData
 
@@ -3881,11 +3882,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 3. Name unknown.
-void* WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQuaternionDataC)
+void WriteSavedHavokQuaternionData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQuaternionDataC)
 {
     Block tempQuaternion;
     memcpy_s(&tempQuaternion, 16, arSavedHavokQuaternionDataC, 16);
-    return arWriteTo->WriteImpl(&tempQuaternion);
+    arWriteTo->WriteImpl(&tempQuaternion);
 }
 }   // namespace ns_WriteSavedHavokQuaternionData
 
@@ -3908,11 +3909,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 4 into a local block and copies it out. Name unknown.
-int ReadSavedHavokQuaternionData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQuaternionData)
+void ReadSavedHavokQuaternionData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQuaternionData)
 {
     Block tempQuaternion;
     arReadFrom->ReadImpl(&tempQuaternion);
-    return memcpy_s(arSavedHavokQuaternionData, 16, &tempQuaternion, 16);
+    memcpy_s(arSavedHavokQuaternionData, 16, &tempQuaternion, 16);
 }
 }   // namespace ns_ReadSavedHavokQuaternionData
 
@@ -3933,11 +3934,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); copies the value into a local block and hands it to vtable slot 2. Name unknown.
-void* WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQsTransformDataC)
+void WriteSavedHavokQsTransformData(IAnimationStreamWrite* arWriteTo, const void* arSavedHavokQsTransformDataC)
 {
     Block tempTransf;
     memcpy_s(&tempTransf, 48, arSavedHavokQsTransformDataC, 48);
-    return arWriteTo->WriteImpl(&tempTransf);
+    arWriteTo->WriteImpl(&tempTransf);
 }
 }   // namespace ns_WriteSavedHavokQsTransformData
 
@@ -3959,11 +3960,11 @@ public:
 };
 
 // src: CRT import (memcpy_s); reads the value through vtable slot 3 into a local block and copies it out. Name unknown.
-int ReadSavedHavokQsTransformData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQsTransformData)
+void ReadSavedHavokQsTransformData(IAnimationStreamRead* arReadFrom, void* arSavedHavokQsTransformData)
 {
     Block tempTransf;
     arReadFrom->ReadImpl(&tempTransf);
-    return memcpy_s(arSavedHavokQsTransformData, 48, &tempTransf, 48);
+    memcpy_s(arSavedHavokQsTransformData, 48, &tempTransf, 48);
 }
 }   // namespace ns_ReadSavedHavokQsTransformData
 
@@ -11617,7 +11618,7 @@ InitObject* BSTHashMapBase_ctor_SavedLayerGeneratorData(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -11728,7 +11729,7 @@ InitObject* BSTHashMapBase_ctor_BSFixedString_bool(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14302,7 +14303,7 @@ InitObject* BSTScrapHashMap_BSFixedString_BShkbUtils_SavedLayerGeneratorData_cto
     self->vtable = &BSTScatterTableKernel_deadbeef_SavedLayerGeneratorData;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -14411,7 +14412,7 @@ InitObject* BSTScrapHashMap_BSFixedString_bool_ctor_BShkbAnimationGraph(InitObje
     self->vtable = &BSTScatterTableKernel_deadbeef_BSFixedString_bool_BSTScatterTableScrapAllocator;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);

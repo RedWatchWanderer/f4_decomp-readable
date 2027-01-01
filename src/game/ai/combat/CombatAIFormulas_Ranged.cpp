@@ -2023,7 +2023,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2032,7 +2032,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatAIFormulas_Ranged
 
@@ -2122,10 +2122,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_CombatAIFormulas_Ranged()
 extern float fHk2BSScaleSC_CombatAIFormulas_Ranged;
 extern float fBS2HkScaleSC_CombatAIFormulas_Ranged;
 
-float init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged()
+void init_bhkConvert_fBS2HkScaleSC_CombatAIFormulas_Ranged()
 {
     fBS2HkScaleSC_CombatAIFormulas_Ranged = 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
-    return 1.0f / fHk2BSScaleSC_CombatAIFormulas_Ranged;
 }
 
 // @f4 0x142ac23b0  bspathfinding/MovementDefines.h:247

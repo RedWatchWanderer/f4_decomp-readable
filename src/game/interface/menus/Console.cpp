@@ -4200,10 +4200,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_Console {
 extern float fHk2BSScaleSC_Console;
 extern float fBS2HkScaleSC_Console;
 
-float init_bhkConvert_fBS2HkScaleSC_Console()
+void init_bhkConvert_fBS2HkScaleSC_Console()
 {
     fBS2HkScaleSC_Console = 1.0f / fHk2BSScaleSC_Console;
-    return 1.0f / fHk2BSScaleSC_Console;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_Console
 
@@ -4259,14 +4258,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_Console_g_pConsoleNameA_CreateMenu();
 
-uint64_t init_g_ConsoleFactory()
+void init_g_ConsoleFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "Console", (void*)&TMenuFactory_Console_g_pConsoleNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_ConsoleFactory
 
@@ -4336,7 +4335,7 @@ void SettingT_INISettingCollection_InitCollection();
 void atexit_iConsoleSizeScreenPercent();
 int atexit_atonexit(void (*cleanup)());
 
-int init_iConsoleSizeScreenPercent()
+void init_iConsoleSizeScreenPercent()
 {
     int32_t* context = &etMemContextS;
     int32_t previous = etMemContextS;
@@ -4345,7 +4344,7 @@ int init_iConsoleSizeScreenPercent()
     SettingT_INISettingCollection_pCollection->Add(&iConsoleSizeScreenPercent);
     *context = previous;
 
-    return atexit_atonexit(atexit_iConsoleSizeScreenPercent);
+    atexit_atonexit(atexit_iConsoleSizeScreenPercent);
 }
 }   // namespace ns_init_iConsoleSizeScreenPercent
 

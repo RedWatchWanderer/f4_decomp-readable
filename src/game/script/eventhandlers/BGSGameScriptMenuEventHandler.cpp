@@ -690,7 +690,7 @@ struct EventRegistrationObjectList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     Table table;           // 0x10
-    bool RemoveRegistration(const uint64_t* key);
+    void RemoveRegistration(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -700,13 +700,13 @@ bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table
                    uint8_t* removed);
 
 // Removes key from the owner's table.
-bool EventRegistrationObjectList::RemoveRegistration(const uint64_t* apObjToUnregister)
+void EventRegistrationObjectList::RemoveRegistration(const uint64_t* apObjToUnregister)
 {
     Table* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(table, table->entries, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_EventRegistrationObjectList_RemoveRegistration
 
@@ -3117,7 +3117,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptMenuEventHandler_lambda_5fa9d02a_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_5fa9d02a(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_5fa9d02a(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -3138,7 +3138,6 @@ int BSTSetBase_ForEach_lambda_5fa9d02a(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_5fa9d02a
 
@@ -3171,7 +3170,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptMenuEventHandler_lambda_74e9058b_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_74e9058b(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_74e9058b(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -3192,7 +3191,6 @@ int BSTSetBase_ForEach_lambda_74e9058b(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_74e9058b
 
@@ -3287,7 +3285,7 @@ struct BSTSetBase {
 };
 
 extern int BGSGameScriptMenuEventHandler_lambda_f9f22f9d_operator_call(void* context, Slot* slot);
-int BSTSetBase_ForEach_lambda_f9f22f9d(BSTSetBase* table, void* arFunctor) {
+void BSTSetBase_ForEach_lambda_f9f22f9d(BSTSetBase* table, void* arFunctor) {
     Slot* begin = table->pTable;
     Slot* current = nullptr;
     Slot* end = nullptr;
@@ -3308,7 +3306,6 @@ int BSTSetBase_ForEach_lambda_f9f22f9d(BSTSetBase* table, void* arFunctor) {
             ++current;
         } while (current < end && current->key == 0);
     }
-    return result;
 }
 }   // namespace ns_BSTSetBase_ForEach_lambda_f9f22f9d
 
@@ -6091,7 +6088,7 @@ void* BSStringT_char_1024_FixedLengthMemoryManagementPol_SPrintF(FormattedMessag
 void* BSFixedString_operator_assign(void* name, BSFixedString* message);
 
 // Virtual slot 1: formats the message once and binds it when the name is still the default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
+void BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(CachedErrorMessageStandIn* self, void* arMessage) {
     const char* text = "";
     uint32_t guard = BSFixedString_QEmptyString_local_static_guard;
     if ((guard & 1) == 0) {
@@ -6110,7 +6107,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg(Cache
         }
         BSFixedString_operator_shl(&self->sCachedValue, text);
     }
-    return BSFixedString_operator_assign(arMessage, &self->sCachedValue);
+    BSFixedString_operator_assign(arMessage, &self->sCachedValue);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_4cddb4c3_GetErrorMsg
 
@@ -6126,7 +6123,7 @@ void BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call(void* owner, St
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6136,7 +6133,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptMenuEventHandler_lambda_87334e7a_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_87334e7a_GetErrorMsg
 
@@ -6152,7 +6149,7 @@ void BGSGameScriptMenuEventHandler_lambda_911f8ecd_operator_call(void* owner, St
 void* BSFixedString_operator_assign(void* destination, StringHandle* name);
 
 // Copies the object's name into the destination, first resetting it if it still equals a shared default.
-void* BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg(MessageObject* object, void* arMessage)
+void BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg(MessageObject* object, void* arMessage)
 {
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -6162,7 +6159,7 @@ void* BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg(Messa
     if (object->name.field_0 == BSFixedString_QEmptyString_empty.field_0) {
         BGSGameScriptMenuEventHandler_lambda_911f8ecd_operator_call(object->owner, &object->name);
     }
-    return BSFixedString_operator_assign(arMessage, &object->name);
+    BSFixedString_operator_assign(arMessage, &object->name);
 }
 }   // namespace ns_BSScript_Internal_CachedErrorMessageImpl_lambda_911f8ecd_GetErrorMsg
 
@@ -6582,7 +6579,7 @@ struct EventRegistrationObjectList
     uint64_t unk00;                  // 0x00
     uint64_t unk08;                  // 0x08
     BSTScatterTable table;           // 0x10
-    bool RemoveAllRegistrations(const uint64_t* key);
+    void RemoveAllRegistrations(const uint64_t* key);
 };
 
 // Hashes a 64-bit key.
@@ -6591,13 +6588,13 @@ void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy(Table*,TableEntry*,uint32_t,const uint64_t*,uint8_t*);
 
 // Removes key from the owner's table.
-bool EventRegistrationObjectList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
+void EventRegistrationObjectList::RemoveAllRegistrations(const uint64_t* apObjToUnregister)
 {
     BSTScatterTable* table = &this->table;
     uint8_t removed;
     uint32_t hash;
     BSCRC32_GenerateCRC_uint64(&hash, *apObjToUnregister, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy((Table*)table, (TableEntry*)table->pTable, hash, apObjToUnregister, &removed);
+    BSTScatterTableKernel_ConditionalRemoveAt_Object_BSTSetKeyValuePolicy((Table*)table, (TableEntry*)table->pTable, hash, apObjToUnregister, &removed);
 }
 }   // namespace ns_GameScript_Internal_EventRegistrationObjectList_RemoveAllRegistrations
 

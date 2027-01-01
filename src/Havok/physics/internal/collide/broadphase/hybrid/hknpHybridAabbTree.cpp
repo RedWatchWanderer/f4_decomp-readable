@@ -1258,11 +1258,10 @@ struct hknpHybridAabbTree_NodeManager
 };
 
 
-int hknpHybridAabbTree_NodeManager_clear(hknpHybridAabbTree_NodeManager* apArg1)
+void hknpHybridAabbTree_NodeManager_clear(hknpHybridAabbTree_NodeManager* apArg1)
 {
     apArg1->m_nodes_m_size = 0;
     apArg1->m_freeList_m_size = 0;
-    return 0;
 }
 }   // namespace ns_hknpHybridAabbTree_NodeManager_clear
 

@@ -4646,12 +4646,12 @@ extern BSTArrayHeapAllocator BSPreCulledObjects_PreCulledRainIDA; // the array's
 extern BSTArrayBase          BSPreCulledObjects_PreCulledRainIDA_iSize; // the array's size
 
 // Start-up initialiser: constructs the global array with room for 4096 elements and registers its destructor.
-int init_BSPreCulledObjects_PreCulledRainIDA()
+void init_BSPreCulledObjects_PreCulledRainIDA()
 {
     BSTArrayHeapAllocator_ctor(&BSPreCulledObjects_PreCulledRainIDA);
     BSTArrayBase_ctor(&BSPreCulledObjects_PreCulledRainIDA_iSize);
     BSTArrayBase_InitialReserve(&BSPreCulledObjects_PreCulledRainIDA_iSize, BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>(&BSPreCulledObjects_PreCulledRainIDA), 0x1000, 4);
-    return atexit_atonexit(atexit_BSPreCulledObjects_PreCulledRainIDA);
+    atexit_atonexit(atexit_BSPreCulledObjects_PreCulledRainIDA);
 }
 }   // namespace ns_init_BSPreCulledObjects_PreCulledRainIDA
 

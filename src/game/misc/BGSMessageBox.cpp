@@ -136,9 +136,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object BGSGameWarningsHandler_GWSInstance is statically initialised with the BGSGameWarningsHandler::GameWarningsSink vtable)
 // Registers the exit-time destructor of that BGSGameWarningsHandler::GameWarningsSink object.
-int RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
+void RegisterExitDestructor_BGSGameWarningsHandler_GameWarningsSink()
 {
-    return atexit_atonexit(atexit_BGSGameWarningsHandler_GWSInstance);
+    atexit_atonexit(atexit_BGSGameWarningsHandler_GWSInstance);
 }
 
 // @f4 0x142bd7540

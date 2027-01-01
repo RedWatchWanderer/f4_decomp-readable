@@ -551,7 +551,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Ble
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -560,7 +560,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Bleedo
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BleedoutCameraState
 
@@ -649,10 +649,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_BleedoutCameraState()
 extern float fHk2BSScaleSC_BleedoutCameraState;
 extern float fBS2HkScaleSC_BleedoutCameraState;
 
-float init_bhkConvert_fBS2HkScaleSC_BleedoutCameraState()
+void init_bhkConvert_fBS2HkScaleSC_BleedoutCameraState()
 {
     fBS2HkScaleSC_BleedoutCameraState = 1.0f / fHk2BSScaleSC_BleedoutCameraState;
-    return 1.0f / fHk2BSScaleSC_BleedoutCameraState;
 }
 
 // @f4 0x142ac2a40  bspathfinding/MovementDefines.h:247

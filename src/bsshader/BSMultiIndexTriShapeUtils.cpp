@@ -136,10 +136,10 @@ extern "C" void BSMultiIndexTriShapeUtils_ProcessMultiIndexShaderProperty(NiNode
 void* BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(void* object, Scratch* scratch);
 
 // Calls BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData with a scratch output it does not read back.
-void* BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* apNode)
+void BSMultiIndexTriShapeUtils_ClearMultiIndexData(void* apNode)
 {
     Scratch clearDataFunctor;
-    return BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(apNode, &clearDataFunctor);
+    BSVisit_TraverseScenegraphGeometries_DoClearMultiIndexData(apNode, &clearDataFunctor);
 }
 
 // @f4 0x142841930  bsshader/BSMultiIndexTriShapeUtils.cpp:35

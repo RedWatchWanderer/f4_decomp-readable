@@ -518,7 +518,7 @@ static inline void InsertEntry(BSTScatterTable* table, const BSFixedString& key,
 
 // Dynamic initializer for AutoRegisterMovementAgentCreator<MovementPlannerAgentWarp>.
 // src: PC_PDB_2019 0x142aaf970
-int InitMovementPlannerAgentWarpCreator() {
+void InitMovementPlannerAgentWarpCreator() {
     {
         if ((S19_MovementPlannerAgentWarp & 1) == 0) {
             S19_MovementPlannerAgentWarp |= 1;
@@ -532,5 +532,5 @@ int InitMovementPlannerAgentWarpCreator() {
         autoRegisterMovementPathManagerAgentFailSafeWarp = const_cast<void*>(static_cast<const void*>(&AutoRegisterMovementAgentCreator_MovementPlannerAgentWarp_vftable));
         MovementAgent::RegisterSaveType(139, typeString_MovementPlannerAgentWarp);
     }
-    return atexit(atexit_autoRegisterMovementPathManagerAgentFailSafeWarp);
+    atexit(atexit_autoRegisterMovementPathManagerAgentFailSafeWarp);
 }

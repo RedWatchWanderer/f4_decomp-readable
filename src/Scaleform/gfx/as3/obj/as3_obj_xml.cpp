@@ -8452,13 +8452,31 @@ void Scaleform_GFx_AS3_Value_PickUnsafe_XMLList(Value* self, Pickable v) { Scale
 // @f4 0x14215fa90  Scaleform/kernel/sf_alg.h:408
 namespace ns_Scaleform_Alg_QuickSortSafe_CompareOn {
 // src: PC_PDB_2019 0x14215fa90
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Impl
+            {
+                struct CompareOn
+                {
+                    char pad0[0x10];
+                    double Flags; // +0x10
+                };
+            }
+        }
+    }
+}
+
 extern "C" bool Scaleform_Alg_QuickSortSlicedSafe_CompareOn(void* arr, unsigned long long first, unsigned long long last, const void* cmp);
 struct Compare { __m128 a; double b; };
 struct Scaleform_ArrayDH { void* Data_Data; unsigned long long Data_Size; };
 bool Scaleform_Alg_QuickSortSafe_CompareOn(Scaleform_ArrayDH* arr, const Compare* less) {
     Compare local;
     local.a = _mm_loadu_ps((const float*)less);
-    local.b = _mm_cvtsd_f64(_mm_load_sd((const double*)((const char*)less + 0x10)));
+    local.b = _mm_cvtsd_f64(_mm_load_sd(&((Scaleform::GFx::AS3::Impl::CompareOn*)less)->Flags));
     return Scaleform_Alg_QuickSortSlicedSafe_CompareOn(arr, 0, arr->Data_Size, &local);
 }
 }   // namespace ns_Scaleform_Alg_QuickSortSafe_CompareOn

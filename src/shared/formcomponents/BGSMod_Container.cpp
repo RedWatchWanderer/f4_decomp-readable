@@ -4181,9 +4181,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Cont
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMod_Container);
 }
 
 // @f4 0x1429a2810  bsresource/bsresourcestreamer.h:162
@@ -4191,9 +4191,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Conta
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_BGSMod_Container);
 }
 
 // @f4 0x1429a2820  bsresource/bsresourcestreamer.h:162
@@ -4201,9 +4201,9 @@ void atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container()
 {
-    return atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container);
+    atexit_atonexit(atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMod_Container);
 }
 
 // @f4 0x1429a2830  bsanimation/BSSubGraphDataTypes.h:71
@@ -4231,13 +4231,13 @@ void atexit_iLootJoyEpicCollectionLevelsAllowedBelow();
 int atexit_atonexit(void (*callback)());
 
 // src: string iLootJoyEpicCollectionLevelsAllowedBelow; registers the game setting and its exit handler.
-int RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
+void RegisterILootJoyEpicCollectionLevelsAllowedBelow() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(iLootJoyEpicCollectionLevelsAllowedBelow);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_iLootJoyEpicCollectionLevelsAllowedBelow);
+    atexit_atonexit(atexit_iLootJoyEpicCollectionLevelsAllowedBelow);
 }
 }   // namespace ns_init_iLootJoyEpicCollectionLevelsAllowedBelow
 

@@ -1597,7 +1597,7 @@ public:
     DialogueItem* GetExtraSayToTopicDialogueItem();
 };
 
-bool RemoveSayToTopicInfoExtraData(ExtraDataList* extra);
+void RemoveSayToTopicInfoExtraData(ExtraDataList* extra);
 
 class TESTopicInfo
 {

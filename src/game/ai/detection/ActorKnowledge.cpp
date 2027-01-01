@@ -421,9 +421,9 @@ extern DetectionManager* pDetectionManager;
 
 bool DetectionManager_QueueDetectionRequest(void*, Arg, uint32_t);
 
-bool ActorKnowledge_QueueDetectionRequest(Arg a, uint32_t afTimeStamp)
+void ActorKnowledge_QueueDetectionRequest(Arg a, uint32_t afTimeStamp)
 {
-    return DetectionManager_QueueDetectionRequest(pDetectionManager, a, afTimeStamp);
+    DetectionManager_QueueDetectionRequest(pDetectionManager, a, afTimeStamp);
 }
 
 // @f4 0x140f5e030  game/ai/detection/ActorKnowledge.cpp:285
@@ -1559,7 +1559,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Act
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1568,7 +1568,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorK
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_ActorKnowledge
 

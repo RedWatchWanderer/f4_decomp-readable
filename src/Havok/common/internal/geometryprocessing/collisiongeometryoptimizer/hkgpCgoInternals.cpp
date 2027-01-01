@@ -1197,7 +1197,7 @@ extern uint8_t hkContainerHeapAllocator_s_alloc;
 void hkArrayUtil_reserve(HashSlot*,void*,HashTable*,int,int);
 void* computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(Counter* first, Counter* second, hkgpCgoInternal_ArrayCollector_int* slot);
 
-void* computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* output)
+void computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* output)
 {
     int count = output->m_capacityAndFlags;
     output->m_size = 0;
@@ -1214,7 +1214,7 @@ void* computeUnionOfSortedArray_int(Counter* first, Counter* b, hkArray_int* out
     }
 
     slot.m_items = output;
-    return computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, b, &slot);
+    computeUnionOfSortedArray_int_hkgpCgoInternal_ArrayCollector_int(first, b, &slot);
 }
 }   // namespace ns_computeUnionOfSortedArray_int
 
@@ -1670,16 +1670,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_float_128_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_float_128_hkContainerHeapAllocator_dtor
 

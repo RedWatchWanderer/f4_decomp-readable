@@ -1046,7 +1046,7 @@ void BSTObjectArena_RemoveHeadPage_PathingTaskData(NodeQueue* queue, bool releas
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -1252,11 +1252,11 @@ struct Task
     uint8_t bShutdown;
 };
 
-uint32_t PathManagerServer_Shutdown(Task* task)
+void PathManagerServer_Shutdown(Task* task)
 {
     task->bShutdown = 1;
     SetEvent(task->HaveWork);
-    return WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
+    WaitForSingleObjectEx(task->WorkComplete, (uint32_t)-1, FALSE);
 }
 
 // @f4 0x1424ac420  bssystem/BSTMessageQueue.h:279

@@ -26,12 +26,12 @@ void atexit_Projectile_fMostCommonRadius1S();
 int  atexit_atonexit(void (*function)()); // atexit
 
 // Static initialiser: registers the entry in memory context 0x63.
-int init_Projectile_fMostCommonRadius1S()
+void init_Projectile_fMostCommonRadius1S()
 {
     uint32_t previous = etMemContextS;
     etMemContextS = 0x63;
     SettingT_INISettingCollection_InitCollection();
     SettingT_INISettingCollection_pCollection->Add(&Projectile_fMostCommonRadius1S);
     etMemContextS = previous;
-    return atexit_atonexit(atexit_Projectile_fMostCommonRadius1S);
+    atexit_atonexit(atexit_Projectile_fMostCommonRadius1S);
 }

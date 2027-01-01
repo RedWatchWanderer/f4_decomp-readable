@@ -348,10 +348,9 @@ struct hkbGeneratorTransitionEffect
 };
 
 
-int hkbGeneratorTransitionEffect_deactivate(hkbGeneratorTransitionEffect* apArg1)
+void hkbGeneratorTransitionEffect_deactivate(hkbGeneratorTransitionEffect* apArg1)
 {
     apArg1->m_timeInTransition = apArg1->m_duration;
-    return apArg1->m_duration;
 }
 }   // namespace ns_hkbGeneratorTransitionEffect_deactivate
 

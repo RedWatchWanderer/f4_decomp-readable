@@ -7790,15 +7790,15 @@ public:
 
 void hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Triangle_clearAndDeallocate
 
@@ -7818,15 +7818,15 @@ public:
 
 void hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hkgpConvexHullImpl_Vertex_clearAndDeallocate
 
@@ -9197,9 +9197,7 @@ struct Node;
 struct Vertex {
     __m128 unk00;
     __m128 m_source;
-    uint32_t unk20;
-    uint32_t unk24;
-    uint32_t unk28;
+    int m_x[3]; // +0x20
     uint32_t m_scratch;
     uint32_t m_refs;
     uint32_t m_index;
@@ -9243,9 +9241,9 @@ Node* hkGeometryProcessing_PoolAllocator_allocate_hkgpConvexHull(hkGeometryProce
         ++arena->m_used;
 
         _mm_storeu_ps((float*)&node->unk10, value->m_source);
-        node->unk20 = value->unk20;
-        node->unk24 = value->unk24;
-        node->unk28 = value->unk28;
+        node->unk20 = value->m_x[0];
+        node->unk24 = value->m_x[1];
+        node->unk28 = value->m_x[2];
         node->unk2c = value->m_scratch;
         node->unk30 = value->m_refs;
         node->unk34 = value->m_index;
@@ -12111,7 +12109,7 @@ struct hkgpAbstractMeshDefinitions_List
     Object2* m_allocator; // +0x0
     void* m_used; // +0x8
     int m_numUsed; // +0x10
-    unsigned int hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull();
+    void hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull();
 };
 
 struct Object2
@@ -12149,7 +12147,7 @@ struct hkMemoryAllocator
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-unsigned int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull()
+void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull()
 {
     if ((&this->m_allocator)[0] != 0)
     {
@@ -12176,11 +12174,10 @@ unsigned int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_
         } while (this->m_allocator);
         this->m_used = 0;
         this->m_numUsed = 0;
-        return 0;
+        return;
     }
     this->m_used = 0;
     this->m_numUsed = 0;
-    return 0;
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl_Triangle_hkgpConvexHull
 
@@ -12198,7 +12195,7 @@ struct hkgpAbstractMeshDefinitions_List
     Object2* m_allocator;
     void* m_used;
     int m_numUsed;
-    int hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl();
+    void hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl();
 };
 
 struct Object2
@@ -12236,7 +12233,7 @@ struct hkMemoryAllocator
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
 
-int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl()
+void hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl()
 {
     if (this->m_allocator)
     {
@@ -12261,11 +12258,10 @@ int hkgpAbstractMeshDefinitions_List::hkgpAbstractMeshDefinitions_List_reset_hkg
         } while ((&this->m_allocator)[0]);
         (&this->m_used)[0] = 0;
         this->m_numUsed = 0;
-        return 0;
+        return;
     }
     this->m_used = 0;
     this->m_numUsed = 0;
-    return 0;
 }
 }   // namespace ns_hkgpAbstractMeshDefinitions_List_reset_hkgpConvexHullImpl
 

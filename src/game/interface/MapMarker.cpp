@@ -71,8 +71,8 @@ namespace ns_MapMarker_DeletePlayerMarker {
 extern uint8_t MapMarker_hPlayerMarkerLoc_S;
 void* BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(void*);
 
-void* MapMarker_DeletePlayerMarker(void) {
-    return BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(&MapMarker_hPlayerMarkerLoc_S);
+void MapMarker_DeletePlayerMarker(void) {
+    BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_Destroy_TESQuest(&MapMarker_hPlayerMarkerLoc_S);
 }
 }   // namespace ns_MapMarker_DeletePlayerMarker
 
@@ -182,7 +182,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Map
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -191,7 +191,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMar
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MapMarker
 

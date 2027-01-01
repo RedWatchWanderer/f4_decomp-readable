@@ -1228,10 +1228,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ChainExplosion {
 extern float fHk2BSScaleSC_ChainExplosion;
 extern float fBS2HkScaleSC_ChainExplosion;
 
-float init_bhkConvert_fBS2HkScaleSC_ChainExplosion()
+void init_bhkConvert_fBS2HkScaleSC_ChainExplosion()
 {
     fBS2HkScaleSC_ChainExplosion = 1.0f / fHk2BSScaleSC_ChainExplosion;
-    return 1.0f / fHk2BSScaleSC_ChainExplosion;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ChainExplosion
 

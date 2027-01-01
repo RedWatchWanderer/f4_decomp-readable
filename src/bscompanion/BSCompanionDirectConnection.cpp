@@ -140,29 +140,28 @@ extern uint32_t BSSocketError_NONE;
 extern uint32_t BSSocketError_TIMEDOUT;
 extern uint32_t BSSocketError_WOULDBLOCK;
 
-uint64_t BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData, uint64_t aLength, uint64_t arBytesReceived)
+void BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData, uint64_t aLength, uint64_t arBytesReceived)
 {
     uint32_t outputValue1;
-    const uint64_t callResult1 = reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Receive(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
+    reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Receive(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arBytesReceived);
     if (value3 <= 0) {
-        return callResult1;
+        return;
     }
     const uint32_t value4 = outputValue1;
     const uint32_t value5 = BSSocketError_NONE;
     if (value5 == value4) {
-        return static_cast<uint64_t>(value4);
+        return;
     }
     const uint32_t value6 = BSSocketError_TIMEDOUT;
     if (value6 == value4) {
-        return static_cast<uint64_t>(value4);
+        return;
     }
     const uint32_t value7 = BSSocketError_WOULDBLOCK;
     if (value7 == value4) {
-        return static_cast<uint64_t>(value4);
+        return;
     }
-    const uint64_t callResult2 = reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
-    return callResult2;
+    reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
 }
 }   // namespace ns_BSCompanionDirectConnection_ReceiveCore
 

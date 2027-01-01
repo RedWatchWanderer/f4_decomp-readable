@@ -229,11 +229,11 @@ BGSBtoDB_DBTraits_ArgsType* BGSBtoDB_DBTraits_ArgsType_operator_assign(BGSBtoDB_
 // @f4 0x1407a6fd0  shared/distantterrain/BGSDistantObjectBlock.cpp:564
 uint64_t BSTextureDB_WaitFor(uint64_t, uint8_t);
 
-uint64_t BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
+void BGSBtoDB_DBTraits_ArgsType_WaitForTextures(uint64_t self)
 {
     BSTextureDB_WaitFor((self + 16), 1);
     BSTextureDB_WaitFor(self + 0x18, 1);
-    return BSTextureDB_WaitFor(self + 0x20, 1);
+    BSTextureDB_WaitFor(self + 0x20, 1);
 }
 
 // @f4 0x1407a7210  shared/distantterrain/BGSDistantObjectBlock.cpp:611
@@ -5259,7 +5259,7 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_BG
 // @f4 0x1407abdf0  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x400;
         if (begin >= limit) {
@@ -5275,13 +5275,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BGSDistantObjectBlock(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 

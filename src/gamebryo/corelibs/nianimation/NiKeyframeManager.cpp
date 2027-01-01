@@ -27,13 +27,13 @@ struct InterlockedWord4At8 {
 };
 uint64_t NiTStringTemplateMap_SetAt_NiPointer(uint64_t, uint64_t, uint64_t);
 
-uint64_t NiKeyframeManager_LinkObject(uint64_t self, uint64_t kStream)
+void NiKeyframeManager_LinkObject(uint64_t self, uint64_t kStream)
 {
     uint64_t outputValue1;
     NiTimeController_LinkObject();
     const uint64_t callResult241 = NiStream_GetNumberOfLinkIDs(kStream);
     if (static_cast<uint32_t>(callResult241) == 0) {
-        return callResult241;
+        return;
     } else {
         uint64_t loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(callResult241));
         for (;;) {
@@ -41,12 +41,12 @@ uint64_t NiKeyframeManager_LinkObject(uint64_t self, uint64_t kStream)
             outputValue1 = callResult431;
             const uint64_t value531 = *reinterpret_cast<const uint64_t*>(callResult431 + 0x10);
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult431)->value);
-            const uint64_t callResult701 = NiTStringTemplateMap_SetAt_NiPointer(self + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
+            NiTStringTemplateMap_SetAt_NiPointer(self + 0x48, value531, reinterpret_cast<uintptr_t>(&outputValue1));
             loopValue1 = (loopValue1 - 1);
             if (loopValue1 != 0) {
                 continue;
             } else {
-                return callResult701;
+                return;
             }
         }
     }

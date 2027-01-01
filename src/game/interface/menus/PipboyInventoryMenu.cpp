@@ -2578,7 +2578,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -2587,7 +2587,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyInventoryMenu
 
@@ -2686,10 +2686,10 @@ void atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ammoCount" string and schedules its release.  src: STRING "ammoCount"
-int init_PipboyInventoryMenu_ScaleformAmmoCountKeySC()
+void init_PipboyInventoryMenu_ScaleformAmmoCountKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformAmmoCountKeySC, "ammoCount");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformAmmoCountKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformAmmoCountKeySC
 
@@ -2702,10 +2702,10 @@ void atexit_PipboyInventoryMenu_ScaleformAmmoTextKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "ammoText" string and schedules its release.  src: STRING "ammoText"
-int init_PipboyInventoryMenu_ScaleformAmmoTextKeySC()
+void init_PipboyInventoryMenu_ScaleformAmmoTextKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformAmmoTextKeySC, "ammoText");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformAmmoTextKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformAmmoTextKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformAmmoTextKeySC
 
@@ -2718,10 +2718,10 @@ void atexit_PipboyInventoryMenu_ScaleformCanFavoriteKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "canFavorite" string and schedules its release.  src: STRING "canFavorite"
-int init_PipboyInventoryMenu_ScaleformCanFavoriteKeySC()
+void init_PipboyInventoryMenu_ScaleformCanFavoriteKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformCanFavoriteKeySC, "canFavorite");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformCanFavoriteKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformCanFavoriteKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformCanFavoriteKeySC
 
@@ -2734,10 +2734,10 @@ void atexit_PipboyInventoryMenu_ScaleformComponentFormIDKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "formID" string and schedules its release.  src: STRING "formID"
-int init_PipboyInventoryMenu_ScaleformComponentFormIDKeySC()
+void init_PipboyInventoryMenu_ScaleformComponentFormIDKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformComponentFormIDKeySC, "formID");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentFormIDKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentFormIDKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformComponentFormIDKeySC
 
@@ -2750,10 +2750,10 @@ void atexit_PipboyInventoryMenu_ScaleformComponentOwnersKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "componentOwners" string and schedules its release.  src: STRING "componentOwners"
-int init_PipboyInventoryMenu_ScaleformComponentOwnersKeySC()
+void init_PipboyInventoryMenu_ScaleformComponentOwnersKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformComponentOwnersKeySC, "componentOwners");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentOwnersKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentOwnersKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformComponentOwnersKeySC
 
@@ -2766,10 +2766,10 @@ void atexit_PipboyInventoryMenu_ScaleformComponentsKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "components" string and schedules its release.  src: STRING "components"
-int init_PipboyInventoryMenu_ScaleformComponentsKeySC()
+void init_PipboyInventoryMenu_ScaleformComponentsKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformComponentsKeySC, "components");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentsKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformComponentsKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformComponentsKeySC
 
@@ -2782,10 +2782,10 @@ void atexit_PipboyInventoryMenu_ScaleformCountKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "count" string and schedules its release.  src: STRING "count"
-int init_PipboyInventoryMenu_ScaleformCountKeySC()
+void init_PipboyInventoryMenu_ScaleformCountKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformCountKeySC, "count");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformCountKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformCountKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformCountKeySC
 
@@ -2798,10 +2798,10 @@ void atexit_PipboyInventoryMenu_ScaleformDamageTypeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "damageType" string and schedules its release.  src: STRING "damageType"
-int init_PipboyInventoryMenu_ScaleformDamageTypeKeySC()
+void init_PipboyInventoryMenu_ScaleformDamageTypeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformDamageTypeKeySC, "damageType");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDamageTypeKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDamageTypeKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformDamageTypeKeySC
 
@@ -2814,10 +2814,10 @@ void atexit_PipboyInventoryMenu_ScaleformDiffRatingKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "diffRating" string and schedules its release.  src: STRING "diffRating"
-int init_PipboyInventoryMenu_ScaleformDiffRatingKeySC()
+void init_PipboyInventoryMenu_ScaleformDiffRatingKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformDiffRatingKeySC, "diffRating");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDiffRatingKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDiffRatingKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformDiffRatingKeySC
 
@@ -2830,10 +2830,10 @@ void atexit_PipboyInventoryMenu_ScaleformDifferenceKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "difference" string and schedules its release.  src: STRING "difference"
-int init_PipboyInventoryMenu_ScaleformDifferenceKeySC()
+void init_PipboyInventoryMenu_ScaleformDifferenceKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformDifferenceKeySC, "difference");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDifferenceKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDifferenceKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformDifferenceKeySC
 
@@ -2846,10 +2846,10 @@ void atexit_PipboyInventoryMenu_ScaleformDurationKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "duration" string and schedules its release.  src: STRING "duration"
-int init_PipboyInventoryMenu_ScaleformDurationKeySC()
+void init_PipboyInventoryMenu_ScaleformDurationKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformDurationKeySC, "duration");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDurationKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformDurationKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformDurationKeySC
 
@@ -2862,10 +2862,10 @@ void atexit_PipboyInventoryMenu_ScaleformEquipStateKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "equipState" string and schedules its release.  src: STRING "equipState"
-int init_PipboyInventoryMenu_ScaleformEquipStateKeySC()
+void init_PipboyInventoryMenu_ScaleformEquipStateKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformEquipStateKeySC, "equipState");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformEquipStateKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformEquipStateKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformEquipStateKeySC
 
@@ -2878,10 +2878,10 @@ void atexit_PipboyInventoryMenu_ScaleformFavIconTypeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "FavIconType" string and schedules its release.  src: STRING "FavIconType"
-int init_PipboyInventoryMenu_ScaleformFavIconTypeKeySC()
+void init_PipboyInventoryMenu_ScaleformFavIconTypeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFavIconTypeKeySC, "FavIconType");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavIconTypeKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavIconTypeKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformFavIconTypeKeySC
 
@@ -2894,10 +2894,10 @@ void atexit_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "FavoritesList" string and schedules its release.  src: STRING "FavoritesList"
-int init_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC()
+void init_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFavoriteItemsKeySC, "FavoritesList");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformFavoriteItemsKeySC
 
@@ -2909,10 +2909,10 @@ void atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "favorite" string and schedules its release.  src: STRING "favorite"
-int init_PipboyInventoryMenu_ScaleformFavoriteKeySC()
+void init_PipboyInventoryMenu_ScaleformFavoriteKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFavoriteKeySC, "favorite");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFavoriteKeySC);
 }
 
 // @f4 0x142a87ba0  game/interface/menus/PipboyInventoryMenu.cpp:67
@@ -2924,10 +2924,10 @@ void atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "filterFlag" string and schedules its release.  src: STRING "filterFlag"
-int init_PipboyInventoryMenu_ScaleformFilterFlagKeySC()
+void init_PipboyInventoryMenu_ScaleformFilterFlagKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFilterFlagKeySC, "filterFlag");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFilterFlagKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformFilterFlagKeySC
 
@@ -2940,10 +2940,10 @@ void atexit_PipboyInventoryMenu_ScaleformFormIDKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "formID" string and schedules its release.  src: STRING "formID"
-int init_PipboyInventoryMenu_ScaleformFormIDKeySC()
+void init_PipboyInventoryMenu_ScaleformFormIDKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformFormIDKeySC, "formID");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFormIDKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformFormIDKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformFormIDKeySC
 
@@ -2956,10 +2956,10 @@ void atexit_PipboyInventoryMenu_ScaleformHPGainKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SelectedItemHPGain" string and schedules its release.  src: STRING "SelectedItemHPGain"
-int init_PipboyInventoryMenu_ScaleformHPGainKeySC()
+void init_PipboyInventoryMenu_ScaleformHPGainKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformHPGainKeySC, "SelectedItemHPGain");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformHPGainKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformHPGainKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformHPGainKeySC
 
@@ -2972,10 +2972,10 @@ void atexit_PipboyInventoryMenu_ScaleformHolotapeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "HolotapePlaying" string and schedules its release.  src: STRING "HolotapePlaying"
-int init_PipboyInventoryMenu_ScaleformHolotapeKeySC()
+void init_PipboyInventoryMenu_ScaleformHolotapeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformHolotapeKeySC, "HolotapePlaying");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformHolotapeKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformHolotapeKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformHolotapeKeySC
 
@@ -2988,10 +2988,10 @@ void atexit_PipboyInventoryMenu_ScaleformInvComponentKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "InvComponents" string and schedules its release.  src: STRING "InvComponents"
-int init_PipboyInventoryMenu_ScaleformInvComponentKeySC()
+void init_PipboyInventoryMenu_ScaleformInvComponentKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformInvComponentKeySC, "InvComponents");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvComponentKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvComponentKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformInvComponentKeySC
 
@@ -3004,10 +3004,10 @@ void atexit_PipboyInventoryMenu_ScaleformInvFilterNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "InvFilter" string and schedules its release.  src: STRING "InvFilter"
-int init_PipboyInventoryMenu_ScaleformInvFilterNameSC()
+void init_PipboyInventoryMenu_ScaleformInvFilterNameSC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformInvFilterNameSC, "InvFilter");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvFilterNameSC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvFilterNameSC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformInvFilterNameSC
 
@@ -3020,10 +3020,10 @@ void atexit_PipboyInventoryMenu_ScaleformInvSelectedItemSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "InvSelectedItems" string and schedules its release.  src: STRING "InvSelectedItems"
-int init_PipboyInventoryMenu_ScaleformInvSelectedItemSC()
+void init_PipboyInventoryMenu_ScaleformInvSelectedItemSC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformInvSelectedItemSC, "InvSelectedItems");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvSelectedItemSC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInvSelectedItemSC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformInvSelectedItemSC
 
@@ -3036,10 +3036,10 @@ void atexit_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "InvItems" string and schedules its release.  src: STRING "InvItems"
-int init_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC()
+void init_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC, "InvItems");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformInventoryRootObjectNameSC
 
@@ -3052,10 +3052,10 @@ void atexit_PipboyInventoryMenu_ScaleformIsLegendaryKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "isLegendary" string and schedules its release.  src: STRING "isLegendary"
-int init_PipboyInventoryMenu_ScaleformIsLegendaryKeySC()
+void init_PipboyInventoryMenu_ScaleformIsLegendaryKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformIsLegendaryKeySC, "isLegendary");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformIsLegendaryKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformIsLegendaryKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformIsLegendaryKeySC
 
@@ -3068,10 +3068,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$acc" string and schedules its release.  src: STRING "$acc"
-int init_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC, "$acc");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardAccuracyKeySC
 
@@ -3084,10 +3084,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardChargeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$charge" string and schedules its release.  src: STRING "$charge"
-int init_PipboyInventoryMenu_ScaleformItemCardChargeKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardChargeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardChargeKeySC, "$charge");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardChargeKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardChargeKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardChargeKeySC
 
@@ -3100,10 +3100,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardDamageKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$dmg" string and schedules its release.  src: STRING "$dmg"
-int init_PipboyInventoryMenu_ScaleformItemCardDamageKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardDamageKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardDamageKeySC, "$dmg");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardDamageKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardDamageKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardDamageKeySC
 
@@ -3116,10 +3116,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$dr" string and schedules its release.  src: STRING "$dr"
-int init_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC, "$dr");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardDefenseRatingKeySC
 
@@ -3132,10 +3132,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardHPKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$HP" string and schedules its release.  src: STRING "$HP"
-int init_PipboyInventoryMenu_ScaleformItemCardHPKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardHPKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardHPKeySC, "$HP");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardHPKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardHPKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardHPKeySC
 
@@ -3148,10 +3148,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardHealthKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$health" string and schedules its release.  src: STRING "$health"
-int init_PipboyInventoryMenu_ScaleformItemCardHealthKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardHealthKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardHealthKeySC, "$health");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardHealthKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardHealthKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardHealthKeySC
 
@@ -3164,10 +3164,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRangeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$rng" string and schedules its release.  src: STRING "$rng"
-int init_PipboyInventoryMenu_ScaleformItemCardRangeKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardRangeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardRangeKeySC, "$rng");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRangeKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRangeKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardRangeKeySC
 
@@ -3180,10 +3180,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "%u/%u" string and schedules its release.  src: STRING "%u/%u"
-int init_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC()
+void init_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardRatioFormatSC, "%u/%u");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardRatioFormatSC
 
@@ -3196,10 +3196,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardRoFKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$ROF" string and schedules its release.  src: STRING "$ROF"
-int init_PipboyInventoryMenu_ScaleformItemCardRoFKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardRoFKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardRoFKeySC, "$ROF");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRoFKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardRoFKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardRoFKeySC
 
@@ -3212,10 +3212,10 @@ void atexit_PipboyInventoryMenu_ScaleformItemCardValueKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "$val" string and schedules its release.  src: STRING "$val"
-int init_PipboyInventoryMenu_ScaleformItemCardValueKeySC()
+void init_PipboyInventoryMenu_ScaleformItemCardValueKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformItemCardValueKeySC, "$val");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardValueKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformItemCardValueKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformItemCardValueKeySC
 
@@ -3243,10 +3243,10 @@ void atexit_PipboyInventoryMenu_ScaleformNodeIDKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "nodeID" string and schedules its release.  src: STRING "nodeID"
-int init_PipboyInventoryMenu_ScaleformNodeIDKeySC()
+void init_PipboyInventoryMenu_ScaleformNodeIDKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformNodeIDKeySC, "nodeID");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformNodeIDKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformNodeIDKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformNodeIDKeySC
 
@@ -3259,10 +3259,10 @@ void atexit_PipboyInventoryMenu_ScaleformPaperdollKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "PaperdollSection" string and schedules its release.  src: STRING "PaperdollSection"
-int init_PipboyInventoryMenu_ScaleformPaperdollKeySC()
+void init_PipboyInventoryMenu_ScaleformPaperdollKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformPaperdollKeySC, "PaperdollSection");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformPaperdollKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformPaperdollKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformPaperdollKeySC
 
@@ -3275,10 +3275,10 @@ void atexit_PipboyInventoryMenu_ScaleformPrecisionKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "precision" string and schedules its release.  src: STRING "precision"
-int init_PipboyInventoryMenu_ScaleformPrecisionKeySC()
+void init_PipboyInventoryMenu_ScaleformPrecisionKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformPrecisionKeySC, "precision");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformPrecisionKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformPrecisionKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformPrecisionKeySC
 
@@ -3291,10 +3291,10 @@ void atexit_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "scaleWithDuration" string and schedules its release.  src: STRING "scaleWithDuration"
-int init_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC()
+void init_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformScaleWithDurationKeySC, "scaleWithDuration");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformScaleWithDurationKeySC
 
@@ -3307,10 +3307,10 @@ void atexit_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "showAsDescription" string and schedules its release.  src: STRING "showAsDescription"
-int init_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC()
+void init_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC, "showAsDescription");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformShowAsDescriptionKeySC
 
@@ -3323,10 +3323,10 @@ void atexit_PipboyInventoryMenu_ScaleformShowAsPercentKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "showAsPercent" string and schedules its release.  src: STRING "showAsPercent"
-int init_PipboyInventoryMenu_ScaleformShowAsPercentKeySC()
+void init_PipboyInventoryMenu_ScaleformShowAsPercentKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformShowAsPercentKeySC, "showAsPercent");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformShowAsPercentKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformShowAsPercentKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformShowAsPercentKeySC
 
@@ -3339,10 +3339,10 @@ void atexit_PipboyInventoryMenu_ScaleformSortModeSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SortMode" string and schedules its release.  src: STRING "SortMode"
-int init_PipboyInventoryMenu_ScaleformSortModeSC()
+void init_PipboyInventoryMenu_ScaleformSortModeSC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformSortModeSC, "SortMode");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformSortModeSC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformSortModeSC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformSortModeSC
 
@@ -3355,10 +3355,10 @@ void atexit_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "taggedForSearch" string and schedules its release.  src: STRING "taggedForSearch"
-int init_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC()
+void init_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformTaggedForSearchKeySC, "taggedForSearch");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformTaggedForSearchKeySC
 
@@ -3371,10 +3371,10 @@ void atexit_PipboyInventoryMenu_ScaleformTextKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "text" string and schedules its release.  src: STRING "text"
-int init_PipboyInventoryMenu_ScaleformTextKeySC()
+void init_PipboyInventoryMenu_ScaleformTextKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformTextKeySC, "text");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformTextKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformTextKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformTextKeySC
 
@@ -3387,10 +3387,10 @@ void atexit_PipboyInventoryMenu_ScaleformUnderwearKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "UnderwearType" string and schedules its release.  src: STRING "UnderwearType"
-int init_PipboyInventoryMenu_ScaleformUnderwearKeySC()
+void init_PipboyInventoryMenu_ScaleformUnderwearKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformUnderwearKeySC, "UnderwearType");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformUnderwearKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformUnderwearKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformUnderwearKeySC
 
@@ -3403,10 +3403,10 @@ void atexit_PipboyInventoryMenu_ScaleformValueKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "value" string and schedules its release.  src: STRING "value"
-int init_PipboyInventoryMenu_ScaleformValueKeySC()
+void init_PipboyInventoryMenu_ScaleformValueKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyInventoryMenu_ScaleformValueKeySC, "value");
-    return atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformValueKeySC);
+    atexit_atonexit(atexit_PipboyInventoryMenu_ScaleformValueKeySC);
 }
 }   // namespace ns_init_PipboyInventoryMenu_ScaleformValueKeySC
 

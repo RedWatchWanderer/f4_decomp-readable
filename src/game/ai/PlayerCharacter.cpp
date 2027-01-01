@@ -435,14 +435,13 @@ namespace ns_ChestLooted_NotifyOfChestLooted {
 uint64_t ChestLooted_QEventSource();
 uint64_t BSTEventSource_ChestLooted_Event_Notify(uint64_t, uint64_t);
 
-uint64_t ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
+void ChestLooted_NotifyOfChestLooted(layout::BSPointerHandle_TESObjectREFR* ahChest)
 {
     uint32_t outputValue1;
     const uint32_t value1 = ahChest->iBits;
     outputValue1 = value1;
     const uint64_t callResult1 = ChestLooted_QEventSource();
-    const uint64_t callResult2 = BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
-    return callResult2;
+    BSTEventSource_ChestLooted_Event_Notify(callResult1, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_ChestLooted_NotifyOfChestLooted
 
@@ -707,8 +706,8 @@ namespace ns_FusionCoreEjected_UnregisterSink {
 void* FusionCoreEjected_QEventSource(void* a1);
 void* BSTEventSource_FusionCoreEjected_Event_UnregisterSink(void* a1, void* a2);
 
-void* FusionCoreEjected_UnregisterSink(void* apSink) {
-    return BSTEventSource_FusionCoreEjected_Event_UnregisterSink(FusionCoreEjected_QEventSource(apSink), apSink);
+void FusionCoreEjected_UnregisterSink(void* apSink) {
+    BSTEventSource_FusionCoreEjected_Event_UnregisterSink(FusionCoreEjected_QEventSource(apSink), apSink);
 }
 }   // namespace ns_FusionCoreEjected_UnregisterSink
 
@@ -1137,10 +1136,10 @@ ByteHandler* LocationMarkerArrayUpdate_QEventSource();                          
 void* BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
 // src: PDB 1.10.155 (name). Passes the byte argument (by address) to the handler from LocationMarkerArrayUpdate_QEventSource.
-void* LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t aShouldClearMapMarkers)
+void LocationMarkerArrayUpdate_NotifyOfLocationMarkerArrayUpdate(uint8_t aShouldClearMapMarkers)
 {
     uint8_t copy = aShouldClearMapMarkers;
-    return BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(LocationMarkerArrayUpdate_QEventSource(), &copy);
+    BSTEventSource_LocationMarkerArrayUpdate_Event_Notify(LocationMarkerArrayUpdate_QEventSource(), &copy);
 }
 
 // @f4 0x140e96670  game/ai/PlayerCharacter.cpp:696
@@ -1347,10 +1346,10 @@ ByteHandler* PlayerInDialogueChanged_QEventSource();                            
 void* BSTEventSource_PlayerInDialogueChanged_Event_Notify(ByteHandler* handler, uint8_t* value);    // passes it the byte
 
 // src: PDB 1.10.155 (name). Passes the byte argument (by address) to the handler from PlayerInDialogueChanged_QEventSource.
-void* PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool aIsPlayerInDialogue)
+void PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged(bool aIsPlayerInDialogue)
 {
     uint8_t copy = aIsPlayerInDialogue;
-    return BSTEventSource_PlayerInDialogueChanged_Event_Notify(PlayerInDialogueChanged_QEventSource(), &copy);
+    BSTEventSource_PlayerInDialogueChanged_Event_Notify(PlayerInDialogueChanged_QEventSource(), &copy);
 }
 }   // namespace ns_PlayerInDialogueChanged_NotifyOfPlayerInDialogueChanged
 
@@ -2813,7 +2812,7 @@ void* TESPackage_SetPackageTarget(TESPackage*, void*);
 void* PackageLocation_ctor(void*);
 void* PackageLocation_dtor(void*);
 void* PackageLocation_SetLocType(void*, int);
-void* PackageLocation_SetLocReference(void*, void*);
+void PackageLocation_SetLocReference(void*, void*);
 void* PackageTarget_ctor(void*);
 void* PackageTarget_dtor(void*);
 void* Actor_StopSprinting(void*);
@@ -3168,7 +3167,7 @@ void* TESPackage_SetPackageTarget(TESPackage*, void*);
 void* PackageLocation_ctor(void*);
 void* PackageLocation_dtor(void*);
 void* PackageLocation_SetLocType(void*, int);
-void* PackageLocation_SetLocReference(void*, void*);
+void PackageLocation_SetLocReference(void*, void*);
 void* PackageTarget_ctor(void*);
 void* PackageTarget_dtor(void*);
 void* PackageTarget_SetTargType(void*, int);
@@ -3182,7 +3181,7 @@ void* AIProcess_ComputeLastTimeProcessed(void*);
 void* AIProcess_ClearActionHeadTrackTarget(void*, void*, int);
 void* AIProcess_SetRunOncePackage(void*, int, void*);
 void* MovementControllerNPC_SetAIDriven(void*);
-void* PlayerCamera_StartTempForced3rdPerson(void*);
+void PlayerCamera_StartTempForced3rdPerson(void*);
 float NiPoint3_GetZAngleFromVector(void*);
 
 void PlayerCharacter::PlayerCharacter_InitiateCannibalPackage(Actor* apArg2)
@@ -23257,7 +23256,7 @@ uint64_t BSInputDeviceManager_SetInputDeviceLightState(uint64_t, uint32_t, bool)
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 
-uint64_t PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
+void PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
 {
     BSLight* value1 = self->spPipboyLight.m_pObject;
     UIUtils_PlayMenuSound_char((value1 != 0) ? reinterpret_cast<uintptr_t>("UIPipBoyLightOff") : reinterpret_cast<uintptr_t>("UIPipBoyLightOn"));
@@ -23265,7 +23264,7 @@ uint64_t PlayerCharacter_TogglePipboyLight(layout::PlayerCharacter* self)
     PlayerCharacter_ShowPipboyLight(self, value3 == 0, 0);
     BSLight* value5 = self->spPipboyLight.m_pObject;
     const uint64_t value6 = BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
-    return BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
+    BSInputDeviceManager_SetInputDeviceLightState(value6, DEVICE_LIGHT_STATE_PIPBOY_LIGHT, value5 != 0);
 }
 
 // @f4 0x140eb93f0  game/ai/PlayerCharacter.cpp:15926

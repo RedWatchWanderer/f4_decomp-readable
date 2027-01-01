@@ -258,12 +258,11 @@ public:
     virtual uint64_t Invoke(uint64_t, uint32_t) = 0;
 };
 
-uint64_t NiColorA_SaveBinary_uint(NiStream* stream, uint64_t pkValues, uint64_t uiNumValues)
+void NiColorA_SaveBinary_uint(NiStream* stream, uint64_t pkValues, uint64_t uiNumValues)
 {
     layout::NiBinaryStream* value1 = reinterpret_cast<layout::NiBinaryStream*>(stream->m_pkOstr);
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface141ba9d60_17*>(value1)->Invoke(pkValues, (static_cast<uint32_t>(uiNumValues) << 4));
     value1->m_uiAbsoluteCurrentPos = (value1->m_uiAbsoluteCurrentPos + callResult1);
-    return callResult1;
 }
 
 // @f4 0x141ba9d90  gamebryo/corelibs/nimain/NiStream.inl:28

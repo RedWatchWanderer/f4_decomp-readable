@@ -3205,10 +3205,10 @@ void atexit_BGSOpenCloseForm_CloseStringSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Close" string and schedules its release.  src: STRING "Close"
-int init_BGSOpenCloseForm_CloseStringSC()
+void init_BGSOpenCloseForm_CloseStringSC()
 {
     BSFixedString_ctor_char(&BGSOpenCloseForm_CloseStringSC, "Close");
-    return atexit_atonexit(atexit_BGSOpenCloseForm_CloseStringSC);
+    atexit_atonexit(atexit_BGSOpenCloseForm_CloseStringSC);
 }
 }   // namespace ns_init_BGSOpenCloseForm_CloseStringSC
 
@@ -3220,10 +3220,10 @@ void atexit_BGSOpenCloseForm_OpenStringSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Open" string and schedules its release.  src: STRING "Open"
-int init_BGSOpenCloseForm_OpenStringSC()
+void init_BGSOpenCloseForm_OpenStringSC()
 {
     BSFixedString_ctor_char(&BGSOpenCloseForm_OpenStringSC, "Open");
-    return atexit_atonexit(atexit_BGSOpenCloseForm_OpenStringSC);
+    atexit_atonexit(atexit_BGSOpenCloseForm_OpenStringSC);
 }
 
 // @f4 0x1429aaf20  shared/formcomponents/BGSOpenCloseForm.cpp:318
@@ -3280,10 +3280,10 @@ void atexit_OpenCloseStringSC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "OpenClose" string and schedules its release.  src: STRING "OpenClose"
-int init_OpenCloseStringSC()
+void init_OpenCloseStringSC()
 {
     BSFixedString_ctor_char(&OpenCloseStringSC, "OpenClose");
-    return atexit_atonexit(atexit_OpenCloseStringSC);
+    atexit_atonexit(atexit_OpenCloseStringSC);
 }
 }   // namespace ns_init_OpenCloseStringSC
 
@@ -3292,8 +3292,8 @@ namespace ns_init_QueuedStateChanges {
 extern uint8_t atexit_QueuedStateChanges;
 void* atexit_atonexit(void*);
 
-void* init_QueuedStateChanges(void) {
-    return atexit_atonexit(&atexit_QueuedStateChanges);
+void init_QueuedStateChanges(void) {
+    atexit_atonexit(&atexit_QueuedStateChanges);
 }
 }   // namespace ns_init_QueuedStateChanges
 
@@ -3302,8 +3302,8 @@ namespace ns_init_QueuedStateLock {
 extern uint8_t QueuedStateLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_QueuedStateLock(void) {
-    return BSReadWriteLock_ctor(&QueuedStateLock);
+void init_QueuedStateLock(void) {
+    BSReadWriteLock_ctor(&QueuedStateLock);
 }
 }   // namespace ns_init_QueuedStateLock
 
@@ -3358,10 +3358,10 @@ void atexit_sCloseEvent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "IsOn" string and schedules its release.  src: STRING "IsOn"
-int init_sCloseEvent()
+void init_sCloseEvent()
 {
     BSFixedString_ctor_char(&sCloseEvent, "IsOn");
-    return atexit_atonexit(atexit_sCloseEvent);
+    atexit_atonexit(atexit_sCloseEvent);
 }
 
 // @f4 0x1429ab160  shared/formcomponents/BGSOpenCloseForm.cpp:143
@@ -3373,10 +3373,10 @@ void atexit_sOpenEvent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "IsOff" string and schedules its release.  src: STRING "IsOff"
-int init_sOpenEvent()
+void init_sOpenEvent()
 {
     BSFixedString_ctor_char(&sOpenEvent, "IsOff");
-    return atexit_atonexit(atexit_sOpenEvent);
+    atexit_atonexit(atexit_sOpenEvent);
 }
 }   // namespace ns_init_sOpenEvent
 
@@ -3389,10 +3389,10 @@ void atexit_sStartCloseEvent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TurnOn" string and schedules its release.  src: STRING "TurnOn"
-int init_sStartCloseEvent()
+void init_sStartCloseEvent()
 {
     BSFixedString_ctor_char(&sStartCloseEvent, "TurnOn");
-    return atexit_atonexit(atexit_sStartCloseEvent);
+    atexit_atonexit(atexit_sStartCloseEvent);
 }
 }   // namespace ns_init_sStartCloseEvent
 
@@ -3405,10 +3405,10 @@ void atexit_sStartOpenEvent();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TurnOff" string and schedules its release.  src: STRING "TurnOff"
-int init_sStartOpenEvent()
+void init_sStartOpenEvent()
 {
     BSFixedString_ctor_char(&sStartOpenEvent, "TurnOff");
-    return atexit_atonexit(atexit_sStartOpenEvent);
+    atexit_atonexit(atexit_sStartOpenEvent);
 }
 }   // namespace ns_init_sStartOpenEvent
 

@@ -59,7 +59,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStream)
+void VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStream)
 {
     const float value1 = self->Center.x;
     reinterpret_cast<DispatchInterface142563220_1a*>(arStream)->DoWrite(value1);
@@ -74,7 +74,7 @@ uint64_t VelocityObstacle_MovingSphere_Write(MovingSphere* self, uint64_t arStre
     const float value17 = self->Velocity.y;
     reinterpret_cast<DispatchInterface142563220_60*>(arStream)->DoWrite(value17);
     const float value20 = self->Velocity.z;
-    return reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
+    reinterpret_cast<DispatchInterface142563220_78*>(arStream)->DoWrite(value20);
 }
 }   // namespace ns_VelocityObstacle_MovingSphere_Write
 
@@ -115,7 +115,7 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
+void VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
 {
     reinterpret_cast<DispatchInterface1425632b0_19*>(arStream)->DoRead(self);
     reinterpret_cast<DispatchInterface1425632b0_26*>(arStream)->DoRead(self + 0x4);
@@ -123,7 +123,7 @@ uint64_t VelocityObstacle_MovingSphere_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface1425632b0_40*>(arStream)->DoRead(self + 0xc);
     reinterpret_cast<DispatchInterface1425632b0_4d*>(arStream)->DoRead(self + 0x10);
     reinterpret_cast<DispatchInterface1425632b0_5a*>(arStream)->DoRead(self + 0x14);
-    return reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->DoRead(self + 0x18);
+    reinterpret_cast<DispatchInterface1425632b0_71*>(arStream)->DoRead(self + 0x18);
 }
 
 // @f4 0x142563330  bspathfinding/VelocityObstacle.cpp:70

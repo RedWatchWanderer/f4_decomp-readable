@@ -725,13 +725,28 @@ ObjectSlot* Scaleform_Ptr_ID3D11VertexShader_ctor(ObjectSlot* slot, ID3D11Vertex
 }   // namespace ns_Scaleform_Ptr_ID3D11VertexShader_ctor
 
 // @f4 0x14233aca0
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace D3D1x
+        {
+            struct SysVertexFormat
+            {
+                char pad0[0x10];
+                void* pVDecl; // +0x10
+            };
+        }
+    }
+}
+
 extern "C" {
     typedef void (*FUN_VTABLE_CALL_14206C1D0)(void*);
     void Scaleform_Render_SystemVertexFormat_dtor(void* param);
 }
 
 void Scaleform_Render_D3D1x_SysVertexFormat_dtor(void* self) {
-    void* target = *(void**)((uint8_t*)self + 0x10);
+    void* target = ((Scaleform::Render::D3D1x::SysVertexFormat*)self)->pVDecl;
     if (target != nullptr) {
         void** vtable = (void**)(*(void**)target);
         FUN_VTABLE_CALL_14206C1D0 func = (FUN_VTABLE_CALL_14206C1D0)(*(void**)((uint8_t*)vtable + 0x10));

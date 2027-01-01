@@ -40,14 +40,14 @@ void DestroyINISetting_fClothTimingBudget_Cloth();  // src: symbol name
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fClothTimingBudget()
+void init_fClothTimingBudget()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fClothTimingBudget);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fClothTimingBudget_Cloth);
+	atexit_atonexit(DestroyINISetting_fClothTimingBudget_Cloth);
 }
 }   // namespace ns_init_fClothTimingBudget
 

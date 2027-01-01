@@ -45,7 +45,7 @@ extern void* allocInstance;
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_UserPoolBase_ctor(void*, void*, int, int);
 
-void* BSPointerAllocator_SDMInit()
+void BSPointerAllocator_SDMInit()
 {
     if (MemoryManager_Instance_uiinitFence != 2)
     {
@@ -55,7 +55,6 @@ void* BSPointerAllocator_SDMInit()
     allocInstance_56 = 0;
     allocInstance = BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
     pAlloc = &allocInstance;
-    return BSSmallBlockAllocatorUtil_TLockingUserPool_vftable_BSPointerAllocatorPageAllocator;
 }
 }   // namespace ns_BSPointerAllocator_SDMInit
 
@@ -69,12 +68,11 @@ public:
 
 extern uint64_t pAlloc;
 
-uint64_t BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
+void BSPointerAllocator_SDMShutdown(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
     const uint64_t value1 = pAlloc;
-    const uint64_t value2 = reinterpret_cast<DispatchSlots141bb7510*>(value1)->Invoke(0, arg3, arg4);
+    reinterpret_cast<DispatchSlots141bb7510*>(value1)->Invoke(0, arg3, arg4);
     pAlloc = 0;
-    return value2;
 }
 }   // namespace ns_BSPointerAllocator_SDMShutdown
 

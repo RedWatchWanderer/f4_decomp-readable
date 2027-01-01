@@ -564,14 +564,14 @@ class Owner
 {
 public:
     float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(Target* target, int a, uint16_t id, void* extra);
-    float DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
+    void DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA);
 };
 
-float Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
+void Owner::DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_NiPoint3(Target* apNavmesh, int aOpenEdgeArrayIndex, const Vec3* arNewVertLoc, void* arOpenEdgesA)
 {
     Vec3 newVert(*arNewVertLoc);
     uint16_t newVertIndex = BSNavmesh_AddVertex(apNavmesh, newVert);
-    return DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
+    DynamicNavmesh_BuildThread_BreakEdgeAndUpdateOpenEdgeList_ushort(apNavmesh, aOpenEdgeArrayIndex, newVertIndex, arOpenEdgesA);
 }
 
 // @f4 0x1424deee0  bspathfinding/BSDynamicNavmesh.cpp:206
@@ -2972,7 +2972,7 @@ uint32_t DynamicNavmesh_BuildThread_ConnectExternalPortalsVoid_2_ValidPortalLink
 namespace ns_BSTObjectArena_Begin_NavMesh {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -2988,13 +2988,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_NavMesh(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_NavMesh
@@ -4145,7 +4145,7 @@ void BSTObjectArena_RemoveHeadPage_NavMesh(NodeQueue* queue, bool abFreeMemory)
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -4521,7 +4521,7 @@ void BSTArrayInternal_SwapItems_Swap_DynamicNavmesh(void* apItem1, void* apItem2
 namespace ns_BSTObjectArena_begin_NavMesh {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -4537,13 +4537,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_NavMesh(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_NavMesh
@@ -4555,9 +4555,9 @@ extern char atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDy
 int atexit_atonexit(void* entry);
 
 // Static initialiser: passes one static entry to its handler.
-int init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh()
 {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BSDynamicNavmesh
 

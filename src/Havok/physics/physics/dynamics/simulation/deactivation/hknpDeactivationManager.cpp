@@ -76,16 +76,15 @@ struct hknpDeactivatedIsland
     int m_inactiveCaches_m_numElements; // +0xc
     uint8_t pad10[0x38];
     int m_bodyPairsWithoutCache_m_size; // +0x48
-    int deleteAllCaches();
+    void deleteAllCaches();
 };
 
 
-int hknpDeactivatedIsland::deleteAllCaches()
+void hknpDeactivatedIsland::deleteAllCaches()
 {
     m_inactiveCaches_m_startBlock = 0;
     m_inactiveCaches_m_numElements = 0;
     m_bodyPairsWithoutCache_m_size = 0;
-    return 0;
 }
 }   // namespace ns_hknpDeactivatedIsland_deleteAllCaches
 
@@ -8926,16 +8925,14 @@ struct hknpDeactivationStepInfo;
 struct hknpDeactivationStepInfo
 {
     hkUnionFind* m_unionFind; // +0x0
-    void* addActiveBodyPairsBegin();
+    void addActiveBodyPairsBegin();
 };
 
 
 
-void* hknpDeactivationStepInfo::addActiveBodyPairsBegin()
+void hknpDeactivationStepInfo::addActiveBodyPairsBegin()
 {
-    void* value = m_unionFind;
     m_unionFind->m_isCollapsed = 0;
-    return value;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairsBegin
 
@@ -8954,7 +8951,7 @@ struct Object
 struct hknpDeactivationStepInfo
 {
     void* __restrict m0;
-    Object* hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager();
+    void hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager();
 };
 
 struct Object3
@@ -8975,7 +8972,7 @@ void* hkBlockStreamBase_Reader_setToStartOfStream(void*);
 void* hkBlockStreamBase_Reader_advanceToNewBlock(void*);
 void* hkUnionFind_addEdge(void*, unsigned int, int);
 
-Object* hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager()
+void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager()
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
@@ -8999,7 +8996,6 @@ Object* hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hk
         }
         cur = (Object*)value6;
     }
-    return cur;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpDeactivationManager
 
@@ -9009,7 +9005,7 @@ void hkBlockStreamBase_Reader_setToStartOfStream(__int64);
 __int64 hkBlockStreamBase_Reader_advanceToNewBlock(__int64);
 void hkUnionFind_addEdge(__int64, int, int, __int64);
 
-__int64 hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int64 stream, __int64 cellInfo)
+void hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int64 stream, __int64 cellInfo)
 {
     struct Locals {
         __int64 first;
@@ -9035,7 +9031,6 @@ __int64 hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid(__int64 obj, __int6
             }
         } while (result != 0);
     }
-    return result;
 }
 }   // namespace ns_hknpDeactivationStepInfo_addActiveBodyPairs_hknpGrid
 
@@ -9935,16 +9930,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkInplaceArray_int_5_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkInplaceArray_int_5_hkContainerHeapAllocator_dtor
 
@@ -10263,15 +10258,15 @@ public:
 
 void hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate(ValueBuffer* buffer, hkMemoryAllocator* alloc)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 8;
-        alloc->bufFree(buffer->data, bytes);
+        alloc->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArrayBase_hknpDeactivatedIsland_clearAndDeallocate
 

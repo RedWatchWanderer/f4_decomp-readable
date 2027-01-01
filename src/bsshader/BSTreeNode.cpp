@@ -740,7 +740,7 @@ struct BSTreeNode {
     char pad00[0x1f0];
     char kTrunkBones[0x18];   // 1F0
     char second[1];     // 208
-    void* FindBones(NiAVObject* target);
+    void FindBones(NiAVObject* target);
 };
 struct Pair {
     void* rTrunkBones;
@@ -749,12 +749,12 @@ struct Pair {
 void* BSVisit_TraverseScenegraphAVObjects_DoFindBones(void* target, Pair* pair);
 
 // Calls BSVisit_TraverseScenegraphAVObjects_DoFindBones for the target with the object's two members at +0x1f0 and +0x208.
-void* BSTreeNode::FindBones(NiAVObject* apAVObj)
+void BSTreeNode::FindBones(NiAVObject* apAVObj)
 {
     Pair findBonesFunctor;
     findBonesFunctor.rTrunkBones = kTrunkBones;
     findBonesFunctor.rBranchBones = second;
-    return BSVisit_TraverseScenegraphAVObjects_DoFindBones(apAVObj, &findBonesFunctor);
+    BSVisit_TraverseScenegraphAVObjects_DoFindBones(apAVObj, &findBonesFunctor);
 }
 }   // namespace ns_BSTreeNode_FindBones
 

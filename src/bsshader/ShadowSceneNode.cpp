@@ -5271,10 +5271,10 @@ void atexit_kTempFrustum();
 int atexit_atonexit(void (*function)());
 
 // Constructs a global object and schedules its destruction.
-int init_kTempFrustum()
+void init_kTempFrustum()
 {
     BSCompoundFrustum_ctor(&kTempFrustum);
-    return atexit_atonexit(atexit_kTempFrustum);
+    atexit_atonexit(atexit_kTempFrustum);
 }
 }   // namespace ns_init_kTempFrustum
 

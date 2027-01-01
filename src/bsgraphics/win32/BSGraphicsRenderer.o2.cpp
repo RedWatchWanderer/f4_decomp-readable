@@ -75,7 +75,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_bBlurEnable()
+void init_NVHBAO_bBlurEnable()
 {
     struct SettingInit : SettingLifetime
     {
@@ -86,7 +86,7 @@ int init_NVHBAO_bBlurEnable()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_bBlurEnable).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_bBlurEnable);
+    atexit(atexit_NVHBAO_bBlurEnable);
 }
 }   // namespace ns_init_NVHBAO_bBlurEnable
 
@@ -112,7 +112,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_bBlurSharpnessProfileEnable()
+void init_NVHBAO_bBlurSharpnessProfileEnable()
 {
     struct SettingInit : SettingLifetime
     {
@@ -123,7 +123,7 @@ int init_NVHBAO_bBlurSharpnessProfileEnable()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_bBlurSharpnessProfileEnable).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_bBlurSharpnessProfileEnable);
+    atexit(atexit_NVHBAO_bBlurSharpnessProfileEnable);
 }
 }   // namespace ns_init_NVHBAO_bBlurSharpnessProfileEnable
 
@@ -149,7 +149,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_bDepthThresholdEnable()
+void init_NVHBAO_bDepthThresholdEnable()
 {
     struct SettingInit : SettingLifetime
     {
@@ -160,7 +160,7 @@ int init_NVHBAO_bDepthThresholdEnable()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_bDepthThresholdEnable).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_bDepthThresholdEnable);
+    atexit(atexit_NVHBAO_bDepthThresholdEnable);
 }
 }   // namespace ns_init_NVHBAO_bDepthThresholdEnable
 
@@ -186,7 +186,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_bEnable()
+void init_NVHBAO_bEnable()
 {
     struct SettingInit : SettingLifetime
     {
@@ -197,7 +197,7 @@ int init_NVHBAO_bEnable()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_bEnable).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_bEnable);
+    atexit(atexit_NVHBAO_bEnable);
 }
 }   // namespace ns_init_NVHBAO_bEnable
 
@@ -231,10 +231,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_bShaderCache()
+void init_BSGraphics_bShaderCache()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_bShaderCache).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_bShaderCache);
+    atexit(atexit_BSGraphics_bShaderCache);
 }
 }   // namespace ns_init_BSGraphics_bShaderCache
 
@@ -260,7 +260,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_eBlurRadius()
+void init_NVHBAO_eBlurRadius()
 {
     struct SettingInit : SettingLifetime
     {
@@ -271,7 +271,7 @@ int init_NVHBAO_eBlurRadius()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_eBlurRadius).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_eBlurRadius);
+    atexit(atexit_NVHBAO_eBlurRadius);
 }
 }   // namespace ns_init_NVHBAO_eBlurRadius
 
@@ -297,7 +297,7 @@ struct ContextScope {
     ~ContextScope() { etMemContextS = previous; }
 };
 
-int init_NVHBAO_eDepthClampMode()
+void init_NVHBAO_eDepthClampMode()
 {
     struct SettingInit : SettingLifetime
     {
@@ -308,7 +308,7 @@ int init_NVHBAO_eDepthClampMode()
         }
     };
     reinterpret_cast<SettingInit &>(NVHBAO_eDepthClampMode).SettingInit::SettingInit();
-    return atexit(atexit_NVHBAO_eDepthClampMode);
+    atexit(atexit_NVHBAO_eDepthClampMode);
 }
 }   // namespace ns_init_NVHBAO_eDepthClampMode
 
@@ -437,10 +437,10 @@ struct SettingInit : SettingLifetime {
     }
 };
 
-int init_BSGraphics_strShaderIDPath()
+void init_BSGraphics_strShaderIDPath()
 {
     reinterpret_cast<SettingInit &>(BSGraphics_strShaderIDPath).SettingInit::SettingInit();
-    return atexit(atexit_BSGraphics_strShaderIDPath);
+    atexit(atexit_BSGraphics_strShaderIDPath);
 }
 }   // namespace ns_init_BSGraphics_strShaderIDPath
 

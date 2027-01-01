@@ -1144,12 +1144,11 @@ extern int BGSPrimitive_Color_g;
 extern int BGSPrimitive_Color_b;
 extern int BGSPrimitive_Color_a;
 
-int init_BGSPrimitive_Color()
+void init_BGSPrimitive_Color()
 {
     BGSPrimitive_Color = NiColorA_WHITE;
     BGSPrimitive_Color_g = NiColorA_WHITE_g;
     BGSPrimitive_Color_b = NiColorA_WHITE_b;
     BGSPrimitive_Color_a = NiColorA_WHITE_a;
-    return NiColorA_WHITE_a;
 }
 }   // namespace ns_init_BGSPrimitive_Color

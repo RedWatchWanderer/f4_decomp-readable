@@ -738,8 +738,8 @@ void hkbEventProperty::setPayload(hkbEventPayload* payload)
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSGamebryoSequenceGeneratorHolderSingle);
 }
 
 // @f4 0x142a6c570  bsanimation/BSSubGraphDataTypes.h:71

@@ -1755,8 +1755,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridC
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_GridCell
 
@@ -1765,8 +1765,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCell
 
@@ -1774,8 +1774,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_GridCe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_GridCell);
 }
 
 // @f4 0x1429b2160  bsresource/bsresourcestreamer.h:162
@@ -1783,8 +1783,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_GridCell
 
@@ -1840,10 +1840,9 @@ void init_bQueueCellAttachDetach()
 extern float fHk2BSScaleSC_GridCell;
 extern float fBS2HkScaleSC_GridCell;
 
-float init_bhkConvert_fBS2HkScaleSC_GridCell()
+void init_bhkConvert_fBS2HkScaleSC_GridCell()
 {
     fBS2HkScaleSC_GridCell = 1.0f / fHk2BSScaleSC_GridCell;
-    return 1.0f / fHk2BSScaleSC_GridCell;
 }
 
 // @f4 0x1429b2330  bshavok/bhkconvert.h:61

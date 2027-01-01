@@ -770,19 +770,18 @@ struct CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float { char pad00[0x28]
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorIdle_ctor(uint64_t, float);
 
-uint64_t CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* self, layout::CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter(CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float* self, layout::CombatBehaviorThread* apThread)
 {
     const uint32_t value1 = apThread->Stack.uiSize;
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 8));
     const uint32_t value3 = apThread->Stack.uiSize;
     apThread->Stack.uiSize = (value1 + 8);
     const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
-        return callResult1;
+        return;
     }
     const float value6 = self->Data1;
-    const uint64_t callResult2 = CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
-    return callResult2;
+    CombatBehaviorIdle_ctor((static_cast<uint64_t>(value3) + value5), value6);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject1_CombatBehaviorIdle_float_Enter
 
@@ -798,20 +797,19 @@ struct CombatBehaviorTreeNodeObject2   // the members used here
 uint64_t CombatBehaviorStack_CheckBuffer(uint64_t, uint32_t);
 uint64_t CombatBehaviorSetBlackboardFlag_ctor(uint64_t, CombatBlackboardFlag*, uint32_t);
 
-uint64_t CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatBehaviorTreeNodeObject2* self, layout::CombatBehaviorThread* apThread)
+void CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag(CombatBehaviorTreeNodeObject2* self, layout::CombatBehaviorThread* apThread)
 {
     const uint32_t value1 = apThread->Stack.uiSize;
-    const uint64_t callResult1 = CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 4));
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uint64_t>(apThread), (value1 + 4));
     const uint32_t value3 = apThread->Stack.uiSize;
     apThread->Stack.uiSize = (value1 + 4);
     const uint64_t value5 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
     if ((static_cast<uint64_t>(value3) + value5) == 0) {
-        return callResult1;
+        return;
     }
     const uint8_t value6 = self->Data2;
     CombatBlackboardFlag* value7 = self->Data1;
-    const uint64_t callResult2 = CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
-    return callResult2;
+    CombatBehaviorSetBlackboardFlag_ctor((static_cast<uint64_t>(value3) + value5), value7, static_cast<uint32_t>(value6));
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject2_Enter_CombatBehaviorSetBlackboardFlag
 
@@ -1474,17 +1472,17 @@ void* CombatBehaviorReposition_Enter(void* header);
 
 class Node_14086f7e0 {
 public:
-    void* CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* buffer);
+    void CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* buffer);
 };
 
-void* Node_14086f7e0::CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* apThread)
+void Node_14086f7e0::CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter(CombatBehaviorThread* apThread)
 {
     uint32_t newSize = apThread->Stack_uiSize + 0x20;
     CombatBehaviorStack_CheckBuffer(apThread, newSize);
     uint32_t offset = apThread->Stack_uiSize;
     apThread->Stack_uiSize = newSize;
     new (apThread->Stack_pBuffer + offset) Record_14086f7e0();
-    return CombatBehaviorReposition_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
+    CombatBehaviorReposition_Enter(apThread->Stack_pBuffer + apThread->uiStackPosition);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorReposition_Enter
 
@@ -8987,14 +8985,14 @@ uint64_t CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathRequest_LoadGame_CombatPathingGoalPolicyWithdraw();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x10, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x28, 4, 4);
     CombatPathingSearchPolicyStandard_LoadGame(self + 0x30, apLoadGameBuffer);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x48, 4, 4);
 }
 }   // namespace ns_CombatPathRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 
@@ -10150,14 +10148,14 @@ uint64_t CombatPathingRequest_LoadGame();
 uint64_t BGSLoadGameBuffer_LoadDataEndian(uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t CombatPathingSearchPolicyStandard_LoadGame(uint64_t, uint64_t);
 
-uint64_t CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
+void CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw(uint64_t self, uint64_t apLoadGameBuffer)
 {
     CombatPathingRequest_LoadGame();
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x170, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x17c, static_cast<uint32_t>(static_cast<uint64_t>(4) + 0x8), 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x188, 4, 4);
     CombatPathingSearchPolicyStandard_LoadGame(self + 0x190, apLoadGameBuffer);
-    return BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1a8, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x1a8, 4, 4);
 }
 }   // namespace ns_CombatPathingRequestGeneric_LoadGame_CombatPathingGoalPolicyWithdraw
 

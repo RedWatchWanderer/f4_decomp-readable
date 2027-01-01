@@ -1408,10 +1408,10 @@ void BSFixedString_ctor_char(void* string, const char* text);   // fixed-string 
 void atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings();                                 // its exit-time destructor
 int atexit_atonexit(void (*function)());                // atexit
 
-int init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
+void init_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings()
 {
     BSFixedString_ctor_char(sEmptyStateNameC_BGSBGSRefAliasBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sEmptyStateNameC_BGSBGSRefAliasBindings);
 }
 
 // @f4 0x142ad7a80  bsscript/bsscriptconstants.h:45

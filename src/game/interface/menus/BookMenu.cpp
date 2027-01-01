@@ -1829,7 +1829,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Boo
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1838,7 +1838,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMe
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BookMenu
 
@@ -2006,10 +2006,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu {
 extern float fHk2BSScaleSC_BookMenu;
 extern float fBS2HkScaleSC_BookMenu;
 
-float init_bhkConvert_fBS2HkScaleSC_BookMenu()
+void init_bhkConvert_fBS2HkScaleSC_BookMenu()
 {
     fBS2HkScaleSC_BookMenu = 1.0f / fHk2BSScaleSC_BookMenu;
-    return 1.0f / fHk2BSScaleSC_BookMenu;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BookMenu
 
@@ -2054,14 +2053,14 @@ void* UI_ctor(const char* registry);
 uint64_t UI_RegisterMenu(void* manager, const char* name, void* callback, int flags);
 void TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu();
 
-uint64_t init_g_BookMenuFactory()
+void init_g_BookMenuFactory()
 {
     if (!BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)
     {
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = UI_ctor(&BSTSingletonSDMOpStaticBuffer_UI_QBuffer_cBuffer);
     }
 
-    return UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "BookMenu", (void*)&TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, 0);
+    UI_RegisterMenu(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer, "BookMenu", (void*)&TMenuFactory_BookMenu_g_pBookMenuNameA_CreateMenu, 0);
 }
 }   // namespace ns_init_g_BookMenuFactory
 

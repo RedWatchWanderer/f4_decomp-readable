@@ -7896,7 +7896,7 @@ struct Value {
     uint32_t unk04;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Scaleform_GFx_AS3_DefArgs2 {
@@ -7919,7 +7919,7 @@ Scaleform_GFx_AS3_DefArgs2* Scaleform_GFx_AS3_DefArgs2_ctor(Scaleform_GFx_AS3_De
     result->_1_Flags = a1->Flags;
     result->_1_Bonus = a1->Bonus;
     result->unk18 = a1->unk10;
-    result->_1_value_2 = a1->unk18;
+    result->_1_value_2 = a1->value_2;
 
     uint32_t flags = a1->Flags;
     if ((int)(flags & 0x1f) > 9) {
@@ -8003,7 +8003,7 @@ struct Value {
     uint32_t Flags;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Scaleform_GFx_AS3_DefArgs3 {
@@ -8027,7 +8027,7 @@ Scaleform_GFx_AS3_DefArgs3* Scaleform_GFx_AS3_DefArgs3_ctor_bool(Scaleform_GFx_A
     result->_1_Flags = a1->Flags;
     result->_1_Bonus = a1->Bonus;
     result->unk18 = a1->unk10;
-    result->_1_value_2 = a1->unk18;
+    result->_1_value_2 = a1->value_2;
 
     uint32_t flags = a1->Flags;
     int32_t low = (int32_t)(flags & 0x1f);
@@ -8202,7 +8202,7 @@ struct Value
     uint8_t pad4[0x4];
     void* Bonus;
     void* m10;
-    void* m18;
+    void* value_2;
 };
 
 void Scaleform_GFx_AS3_Value_AddRefInternal(Value*, ASString*, Scaleform_GFx_ASString*, Value*);
@@ -8217,7 +8217,7 @@ void* Scaleform_GFx_AS3_DefArgs4::Scaleform_GFx_AS3_DefArgs4_ctor_ASString(ASStr
     this->_2_Flags = (&a2->Flags)[0];
     this->_2_Bonus = a2->Bonus;
     this->m20 = a2->m10;
-    this->m28 = (&a2->m18)[0];
+    this->m28 = (&a2->value_2)[0];
     if (((int)((&a2->Flags)[0] & 0x1f)) > 9)
     {
         if (0 != (((uint8_t)(a2->Flags >> 9) & 1)))
@@ -8349,7 +8349,7 @@ struct Value {
     uint32_t Flags;
     uint64_t Bonus;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t value_2;
 };
 
 struct Scaleform_GFx_AS3_DefArgs5 {
@@ -8376,7 +8376,7 @@ Scaleform_GFx_AS3_DefArgs5* Scaleform_GFx_AS3_DefArgs5_ctor_ASString(Scaleform_G
     result->_1_Flags = a1->Flags;
     result->_1_Bonus = a1->Bonus;
     result->unk18 = a1->unk10;
-    result->_1_value_2 = a1->unk18;
+    result->_1_value_2 = a1->value_2;
 
     uint32_t flags = a1->Flags;
     if ((int)(flags & 0x1f) > 9)
@@ -18941,7 +18941,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_ctor(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -18953,7 +18953,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject(void* obj
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_NetConnection_MakeObject
 
@@ -19056,12 +19056,12 @@ void* Scaleform_GFx_AS3_Traits_Alloc(void* object);
 void* Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(void* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* destination, void* value);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject(void* object, void* result, void* t)
 {
     void* found = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (found)
         found = Scaleform_GFx_AS3_Instances_fl_net_URLRequest_ctor(found, t);
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, found);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, found);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLRequest_MakeObject
 
@@ -19151,7 +19151,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* object, void* result, void* t)
+void Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* object, void* result, void* t)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(t);
     if (created != NULL)
@@ -19163,7 +19163,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject(void* obje
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(result, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(result, created);
 }
 }   // namespace ns_Scaleform_GFx_AS3_InstanceTraits_fl_net_URLVariables_MakeObject
 

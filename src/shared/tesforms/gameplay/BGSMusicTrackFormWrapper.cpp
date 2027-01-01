@@ -1300,11 +1300,10 @@ struct vc0 {
 };
 
 
-void BSIMusicTrack_GetTrackType(__int64 self)
+unsigned int BSIMusicTrack_GetTrackType(__int64 self)
 {
     (*(__int64*)((char*)((__int64)(self))));
-    ((vc0*)((__int64)(self)))->GetType();
-    return;
+    return ((vc0*)((__int64)(self)))->GetType();
 }
 
 // @f4 0x1404bb200  bscore/BSTScatterTable.h:215

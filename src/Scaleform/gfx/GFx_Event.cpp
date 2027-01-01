@@ -564,9 +564,7 @@ bool Scaleform::GFx::KeyboardState::IsKeyDown(int code) const {
 struct SettingsObject
 {
     uint8_t unk000[0x682];
-    uint8_t field682;
-    uint8_t field683;
-    uint8_t field684;
+    bool Toggled[3]; // +0x682
 };
 
 uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(SettingsObject* object, int id)
@@ -574,11 +572,11 @@ uint8_t Scaleform_GFx_KeyboardState_IsKeyToggled(SettingsObject* object, int id)
     switch (id)
     {
     case 0x14:
-        return object->field683;
+        return object->Toggled[1];
     case 0x90:
-        return object->field682;
+        return object->Toggled[0];
     case 0x91:
-        return object->field684;
+        return object->Toggled[2];
     default:
         return 0;
     }

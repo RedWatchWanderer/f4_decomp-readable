@@ -426,16 +426,16 @@ extern "C" float TESObjectREFR_SetAngleOnReferenceX(void* aSelf, float aValue);
 
 // Clamps the value to the symmetric limit.
 // src: reasoned name
-float Projectile_SetLooking(void* self, float afAngle)
+void Projectile_SetLooking(void* self, float afAngle)
 {
     float fmaxLookingDown = 89.0f * DEG_1_Projectile;
     if (afAngle < -fmaxLookingDown)
-        return TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown);
+        { TESObjectREFR_SetAngleOnReferenceX(self, -fmaxLookingDown); return; }
 
     if (afAngle > fmaxLookingDown)
-        return TESObjectREFR_SetAngleOnReferenceX(self, fmaxLookingDown);
+        { TESObjectREFR_SetAngleOnReferenceX(self, fmaxLookingDown); return; }
 
-    return TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
+    TESObjectREFR_SetAngleOnReferenceX(self, afAngle);
 }
 
 // @f4 0x140fd0ac0  game/ai/combat/Projectile.cpp:4853

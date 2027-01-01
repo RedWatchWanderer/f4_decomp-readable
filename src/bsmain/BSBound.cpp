@@ -116,11 +116,11 @@ bool BSBound_RegisterStreamables()
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiPoint3_SaveBinary(uint64_t, uint64_t);
 
-uint64_t BSBound_SaveBinary(uint64_t self, uint64_t arStream)
+void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 {
     NiExtraData_SaveBinary();
     NiPoint3_SaveBinary(self + 0x18, arStream);
-    return NiPoint3_SaveBinary(self + 0x24, arStream);
+    NiPoint3_SaveBinary(self + 0x24, arStream);
 }
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127

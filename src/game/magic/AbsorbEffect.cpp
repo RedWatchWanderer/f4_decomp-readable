@@ -518,9 +518,9 @@ extern void* ActiveEffectFactory_AutoAERegistrar_ctor(void* registrar, int effec
                            EffectCallback checkTarget);
 
 // Dynamic initializer for the ABSORB effect registrar. // src: PDB 1.10.155
-void* init_absorbRegistrar()
+void init_absorbRegistrar()
 {
-    return ActiveEffectFactory_AutoAERegistrar_ctor(&absorbRegistrar, EffectArchetypes::ABSORB, AbsorbEffect_Instantiate, nullptr,
+    ActiveEffectFactory_AutoAERegistrar_ctor(&absorbRegistrar, EffectArchetypes::ABSORB, AbsorbEffect_Instantiate, nullptr,
                          ValueModifierEffect_CheckTarget);
 }
 
@@ -528,10 +528,9 @@ void* init_absorbRegistrar()
 extern float fHk2BSScaleSC_AbsorbEffect;
 extern float fBS2HkScaleSC_AbsorbEffect;
 
-float init_bhkConvert_fBS2HkScaleSC_AbsorbEffect()
+void init_bhkConvert_fBS2HkScaleSC_AbsorbEffect()
 {
     fBS2HkScaleSC_AbsorbEffect = 1.0f / fHk2BSScaleSC_AbsorbEffect;
-    return 1.0f / fHk2BSScaleSC_AbsorbEffect;
 }
 
 // @f4 0x142a94020  bspathfinding/MovementDefines.h:247

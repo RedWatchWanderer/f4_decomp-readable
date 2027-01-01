@@ -157,10 +157,10 @@ bool NiStringExtraData::NiStringExtraData_RegisterStreamables(NiStream& stream)
 uint64_t NiExtraData_SaveBinary();
 uint64_t NiStream_SaveFixedString(uint64_t, uint64_t);
 
-uint64_t NiStringExtraData_SaveBinary(uint64_t self, uint64_t stream)
+void NiStringExtraData_SaveBinary(uint64_t self, uint64_t stream)
 {
     NiExtraData_SaveBinary();
-    return NiStream_SaveFixedString(stream, self + 0x18);
+    NiStream_SaveFixedString(stream, self + 0x18);
 }
 
 // @f4 0x141ba9ff0  gamebryo/corelibs/nimain/NiStringExtraData.cpp:79

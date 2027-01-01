@@ -314,8 +314,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMe
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_BGSMenuDisplayObject
 
@@ -324,8 +324,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplay
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_BGSMenuDisplayObject
 

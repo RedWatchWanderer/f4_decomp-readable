@@ -9,12 +9,11 @@ extern void* hkClassMemberVersion3_Members_3_m_enum;
 extern void* hkClassMemberVersion3_Members_4_m_enum;
 extern void* hkClassMemberVersion3_Members_6_m_enum;
 
-void* init_hkClassMemberVersion3_Members()
+void init_hkClassMemberVersion3_Members()
 {
     hkClassMemberVersion3_Members_3_m_enum = hkClassMemberVersion3TypeEnum;
     hkClassMemberVersion3_Members_4_m_enum = hkClassMemberVersion3TypeEnum;
     hkClassMemberVersion3_Members_6_m_enum = hkClassMemberVersion3FlagValuesEnum;
-    return hkClassMemberVersion3FlagValuesEnum;
 }
 
 // @f4 0x142ae69c0  Havok/common/base/reflection/hkClassVersion1Class.cpp:706
@@ -67,11 +66,10 @@ extern void* hkClassMemberVersion1TypeEnum;
 extern void* hkClassMemberVersion1Class_Members_3_m_enum;
 extern void* hkClassMemberVersion1Class_Members_4_m_enum;
 
-void* init_hkClassMemberVersion1Class_Members()
+void init_hkClassMemberVersion1Class_Members()
 {
     hkClassMemberVersion1Class_Members_3_m_enum = hkClassMemberVersion1TypeEnum;
     hkClassMemberVersion1Class_Members_4_m_enum = hkClassMemberVersion1TypeEnum;
-    return hkClassMemberVersion1TypeEnum;
 }
 
 // @f4 0x142ae6b20  Havok/common/base/reflection/hkClassVersion1Class.cpp:593

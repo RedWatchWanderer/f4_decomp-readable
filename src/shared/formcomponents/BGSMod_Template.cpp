@@ -2202,9 +2202,9 @@ struct TESFullName
 
 extern "C" uint32_t BGSLocalizedString_QLength(void*);
 
-void TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
+unsigned int TESFullName_GetFullNameLength_BGSMod_Template(TESFullName* apArg1)
 {
-    BGSLocalizedString_QLength(&apArg1->strFullName);
+    return BGSLocalizedString_QLength(&apArg1->strFullName);
 }
 }   // namespace ns_TESFullName_GetFullNameLength_BGSMod_Template
 

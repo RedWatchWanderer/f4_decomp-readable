@@ -5215,7 +5215,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -5224,7 +5224,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyDataManager
 
@@ -5294,10 +5294,10 @@ void atexit_PipboyDataManager_PerksObjectKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Perks" string and schedules its release.  src: STRING "Perks"
-int init_PipboyDataManager_PerksObjectKeySC()
+void init_PipboyDataManager_PerksObjectKeySC()
 {
     BSFixedString_ctor_char(&PipboyDataManager_PerksObjectKeySC, "Perks");
-    return atexit_atonexit(atexit_PipboyDataManager_PerksObjectKeySC);
+    atexit_atonexit(atexit_PipboyDataManager_PerksObjectKeySC);
 }
 }   // namespace ns_init_PipboyDataManager_PerksObjectKeySC
 
@@ -5344,10 +5344,10 @@ void atexit_PipboyDataManager_QuestObjectKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Quests" string and schedules its release.  src: STRING "Quests"
-int init_PipboyDataManager_QuestObjectKeySC()
+void init_PipboyDataManager_QuestObjectKeySC()
 {
     BSFixedString_ctor_char(&PipboyDataManager_QuestObjectKeySC, "Quests");
-    return atexit_atonexit(atexit_PipboyDataManager_QuestObjectKeySC);
+    atexit_atonexit(atexit_PipboyDataManager_QuestObjectKeySC);
 }
 }   // namespace ns_init_PipboyDataManager_QuestObjectKeySC
 

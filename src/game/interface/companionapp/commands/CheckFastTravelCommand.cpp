@@ -271,7 +271,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Che
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -280,7 +280,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckF
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CheckFastTravelCommand
 
@@ -360,10 +360,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_CheckFastTravelCommand {
 extern float fHk2BSScaleSC_CheckFastTravelCommand;
 extern float fBS2HkScaleSC_CheckFastTravelCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_CheckFastTravelCommand()
+void init_bhkConvert_fBS2HkScaleSC_CheckFastTravelCommand()
 {
     fBS2HkScaleSC_CheckFastTravelCommand = 1.0f / fHk2BSScaleSC_CheckFastTravelCommand;
-    return 1.0f / fHk2BSScaleSC_CheckFastTravelCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_CheckFastTravelCommand
 

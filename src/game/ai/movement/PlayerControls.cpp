@@ -1172,7 +1172,7 @@ public:
 };
 uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
-uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
+void PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
     bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
@@ -1187,8 +1187,7 @@ uint64_t PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
     const uint8_t value13 = bflag;
     reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(value13));
-    const uint64_t callResult7 = PlayerControls_SetupHeldStatesForForceRelease(self);
-    return callResult7;
+    PlayerControls_SetupHeldStatesForForceRelease(self);
 }
 }   // namespace ns_PlayerControls_LoadGame
 
@@ -7004,7 +7003,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pla
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -7013,7 +7012,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Player
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PlayerControls);
 }
 
 // @f4 0x142ab01b0  bsmain/bspointerhandlemanager.h:614

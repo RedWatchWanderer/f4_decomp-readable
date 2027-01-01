@@ -315,9 +315,9 @@ void GameScript_MoveToNearestNavmeshLocFunctor_SaveImpl(void)
 void* TESForm_SetInGameFormFlags(void* object, unsigned int kind, bool flag);
 
 // src: reasoned; forwards to TESForm_SetInGameFormFlags with kind 0x10. Name unknown.
-void* TESObjectREFR_SetNoFavorAllowed(void* object, bool abVal)
+void TESObjectREFR_SetNoFavorAllowed(void* object, bool abVal)
 {
-    return TESForm_SetInGameFormFlags(object, 0x10, abVal);
+    TESForm_SetInGameFormFlags(object, 0x10, abVal);
 }
 
 // @f4 0x141444df0  game/script/bindings/BGSTESObjectREFRBindings.cpp:2400
@@ -706,14 +706,14 @@ struct Stack {
 };
 
 // src: reasoned (std::function call operator): calls the held callable with the +0x18 value, or throws bad_function_call. Name unknown.
-void* GameScript_WriteStackWrapper_WriteDataImpl(const WriteStackWrapper* function, void* unused, const Stack* arStack)
+void GameScript_WriteStackWrapper_WriteDataImpl(const WriteStackWrapper* function, void* unused, const Stack* arStack)
 {
     Callable* impl = function->ScrapFunctor_Functor__Impl;
     void* value = arStack->spExtra;
     if (!impl) {
         std::_Xbad_function_call();
     }
-    return impl->_Do_call(value);
+    impl->_Do_call(value);
 }
 }   // namespace ns_GameScript_WriteStackWrapper_WriteDataImpl
 

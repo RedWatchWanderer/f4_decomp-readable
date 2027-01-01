@@ -6728,10 +6728,9 @@ namespace ns_init_CameraCollisionRigImpl_fStartColOffsetRad {
 extern float CameraCollisionRigImpl_fColSpreadRad;
 extern float CameraCollisionRigImpl_fStartColOffsetRad;
 
-float init_CameraCollisionRigImpl_fStartColOffsetRad()
+void init_CameraCollisionRigImpl_fStartColOffsetRad()
 {
     CameraCollisionRigImpl_fStartColOffsetRad = CameraCollisionRigImpl_fColSpreadRad * 4.0f * -0.5f;
-    return CameraCollisionRigImpl_fColSpreadRad * 4.0f * -0.5f;
 }
 }   // namespace ns_init_CameraCollisionRigImpl_fStartColOffsetRad
 
@@ -6739,10 +6738,9 @@ float init_CameraCollisionRigImpl_fStartColOffsetRad()
 extern float CameraCollisionRigImpl_fRowSpreadRad;
 extern float CameraCollisionRigImpl_fStartRowOffsetRad;
 
-float init_CameraCollisionRigImpl_fStartRowOffsetRad()
+void init_CameraCollisionRigImpl_fStartRowOffsetRad()
 {
     CameraCollisionRigImpl_fStartRowOffsetRad = CameraCollisionRigImpl_fRowSpreadRad * 3.0f * -0.5f;
-    return CameraCollisionRigImpl_fRowSpreadRad * 3.0f * -0.5f;
 }
 
 // @f4 0x142a6cc70  bscore/bscoremath.h:47

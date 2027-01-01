@@ -5455,7 +5455,7 @@ uint64_t ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(floa
 
 extern float real_7f7fffff;
 
-uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t arCenter, uint64_t afRadius, uint64_t arOutActor)
+void ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t arCenter, uint64_t afRadius, uint64_t arOutActor)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -5465,8 +5465,7 @@ uint64_t ProcessLists_GetClosestActorWithinRangeOfPoint(uint64_t self, uint64_t 
     const float value1 = real_7f7fffff;
     localState1.value1 = arOutActor;
     localState1.value2 = value1;
-    const uint64_t callResult1 = ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(value1, arCenter, afRadius, reinterpret_cast<uintptr_t>(&localState1));
-    return callResult1;
+    ProcessLists_GetActorsWithinRangeOfPoint_GetClosestActorPtrFunctor(value1, arCenter, afRadius, reinterpret_cast<uintptr_t>(&localState1));
 }
 
 // @f4 0x140f10a50  game/ai/ProcessLists.cpp:6358
@@ -6536,13 +6535,13 @@ uint64_t bhkUtilFunctions_UpdateBodyVelocities(uint64_t, uint32_t);
 
 extern uint64_t ProcessListJobs_RagdollVelUpdateDataA;
 
-uint64_t ProcessListJobs_RagdollVelocityUpdateJob(uint64_t apData)
+void ProcessListJobs_RagdollVelocityUpdateJob(uint64_t apData)
 {
     hknpBSWorld_DeferPhysicsCommands(1);
     const uint64_t value161 = ProcessListJobs_RagdollVelUpdateDataA;
     const uint64_t value251 = *reinterpret_cast<const uint64_t*>(value161 + (static_cast<uint64_t>(static_cast<uint32_t>(apData)) * 8));
     bhkUtilFunctions_UpdateBodyVelocities(value251, 0);
-    return hknpBSWorld_DeferPhysicsCommands(static_cast<uint8_t>(0));
+    hknpBSWorld_DeferPhysicsCommands(static_cast<uint8_t>(0));
 }
 }   // namespace ns_ProcessListJobs_RagdollVelocityUpdateJob
 
@@ -11676,7 +11675,7 @@ void BSSimpleList_Actor_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_Actor_dtor
 
@@ -11702,7 +11701,7 @@ void BSSimpleList_MuzzleFlash_dtor(ListNode* list)
         }
         list->next = next;
     }
-    list->field_0 = 0;
+    list->m_item = 0;
 }
 }   // namespace ns_BSSimpleList_MuzzleFlash_dtor
 
@@ -16034,10 +16033,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists {
 extern float fHk2BSScaleSC_ProcessLists;
 extern float fBS2HkScaleSC_ProcessLists;
 
-float init_bhkConvert_fBS2HkScaleSC_ProcessLists()
+void init_bhkConvert_fBS2HkScaleSC_ProcessLists()
 {
     fBS2HkScaleSC_ProcessLists = 1.0f / fHk2BSScaleSC_ProcessLists;
-    return 1.0f / fHk2BSScaleSC_ProcessLists;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ProcessLists
 
@@ -16550,11 +16548,10 @@ extern unsigned char IMovementFormIDManager_vftable[];
 extern void* processListMovementInterfaceSingleton;
 extern void* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
-void* atexit_processListMovementInterfaceSingleton()
+void atexit_processListMovementInterfaceSingleton()
 {
     BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS = 0;
     processListMovementInterfaceSingleton = IMovementFormIDManager_vftable;
-    return IMovementFormIDManager_vftable;
 }
 }   // namespace ns_atexit_processListMovementInterfaceSingleton
 

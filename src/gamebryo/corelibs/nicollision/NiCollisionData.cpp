@@ -30,7 +30,7 @@ public:
 };
 uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 
-uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
+void NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
 {
     NiCollisionObject_CopyMembers();
     const uint32_t value2 = self->m_ePropagationMode;
@@ -39,11 +39,10 @@ uint64_t NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkD
     pkDest->m_eCollisionMode = value4;
     const uint64_t value6 = reinterpret_cast<uint64_t>(self->m_pkModelABV);
     if (value6 == 0) {
-        return static_cast<uint64_t>(value4);
+        return;
     }
     const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(value6)->Clone();
-    const uint64_t callResult3 = NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
-    return callResult3;
+    NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
 }
 }   // namespace ns_NiCollisionData_CopyMembers
 

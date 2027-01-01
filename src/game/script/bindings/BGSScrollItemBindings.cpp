@@ -1180,7 +1180,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGS
 int atexit_atonexit(void (*function)());
 
 // Dynamic initializer: clears every slot of the table, then registers its exit-time destructor.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings()
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings()
 {
     int i = 0x200000 - 1;
     PointerTableSlot* slot = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_0_spPointer_m_pObject;
@@ -1188,7 +1188,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScr
         slot->object = 0;
         ++slot;
     }
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_BGSScrollItemBindings
 

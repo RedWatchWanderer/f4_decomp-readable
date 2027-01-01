@@ -1275,6 +1275,15 @@ bool BSScriptObject_lambda_aa508c04_operator_call(void* self, void* aObjToTest) 
 
 // @f4 0x1426edb30  bsscript/BSScriptObject.cpp:766
 namespace ns_BSScriptObject_lambda_c4dfd8b8_operator_call {
+namespace BSScript
+{
+    struct Object
+    {
+        char pad0[0x8];
+        void* pType; // +0x8
+    };
+}
+
 struct Arg1 {
     void* __this;
     uint32_t curVar;
@@ -1313,7 +1322,7 @@ void BSScriptObject_lambda_c4dfd8b8_operator_call(Arg1* apArg1, BSFixedString* a
     typedef void(*Fn)(void*, uint64_t, void*);
     ((Fn)((void**)vtbl)[0x78 / 8])(BSScript_Object_pHandlePolicy, handle, &name);
     const char* result3 = BSFixedString_QString(&name);
-    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)*(void**)((uint8_t*)object + 8) + 0x10));
+    const char* result4 = BSFixedString_QString((BSFixedString*)((uint8_t*)((BSScript::Object*)object)->pType + 0x10));
     BSsprintf_char_uint64(pselfName, 0x400, "[%s <%s>]", result4, result3);
     BSFixedString_dtor(&name);
     BSFixedString_ctor(&varName);

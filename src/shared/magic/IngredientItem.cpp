@@ -2926,13 +2926,13 @@ void atexit_IngredientItem_iIngredientAlchemyUses();
 int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientAlchemyUses; registers the game setting and its exit handler.
-int RegisterIIngredientAlchemyUses() {
+void RegisterIIngredientAlchemyUses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientAlchemyUses);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_IngredientItem_iIngredientAlchemyUses);
+    atexit_atonexit(atexit_IngredientItem_iIngredientAlchemyUses);
 }
 }   // namespace ns_init_IngredientItem_iIngredientAlchemyUses
 
@@ -2952,13 +2952,13 @@ void atexit_IngredientItem_iIngredientUseEffectThreshold();
 int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientUseEffectThreshold; registers the game setting and its exit handler.
-int RegisterIIngredientUseEffectThreshold() {
+void RegisterIIngredientUseEffectThreshold() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientUseEffectThreshold);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_IngredientItem_iIngredientUseEffectThreshold);
+    atexit_atonexit(atexit_IngredientItem_iIngredientUseEffectThreshold);
 }
 }   // namespace ns_init_IngredientItem_iIngredientUseEffectThreshold
 
@@ -2978,13 +2978,13 @@ void atexit_IngredientItem_iIngredientWortcraftUses();
 int atexit_atonexit(void (*callback)());
 
 // src: string iIngredientWortcraftUses; registers the game setting and its exit handler.
-int RegisterIIngredientWortcraftUses() {
+void RegisterIIngredientWortcraftUses() {
     const uint32_t previousCategory = etMemContextS;
     etMemContextS = 99;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(IngredientItem_iIngredientWortcraftUses);
     etMemContextS = previousCategory;
-    return atexit_atonexit(atexit_IngredientItem_iIngredientWortcraftUses);
+    atexit_atonexit(atexit_IngredientItem_iIngredientWortcraftUses);
 }
 }   // namespace ns_init_IngredientItem_iIngredientWortcraftUses
 
@@ -2994,9 +2994,9 @@ void atexit_KnownFailures();
 int atexit_atonexit(void (*fn)());
 
 // Registers an exit-time cleanup routine.
-int init_KnownFailures()
+void init_KnownFailures()
 {
-    return atexit_atonexit(atexit_KnownFailures);
+    atexit_atonexit(atexit_KnownFailures);
 }
 }   // namespace ns_init_KnownFailures
 

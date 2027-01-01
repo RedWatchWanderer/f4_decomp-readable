@@ -529,7 +529,7 @@ void WaitInactive(unsigned int aWaitTimeMS)
 // @f4 0x141b485a0  bssystem/BSSystemFileStreamer.cpp:2862
 uint64_t BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
 
-uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint64_t aPinHit, uint64_t aPinMiss)
+void BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, uint64_t aPinHit, uint64_t aPinMiss)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_BSSystemFileStreamer_Streamer_QInstance();
     const uint64_t value2 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1a8);
@@ -541,7 +541,6 @@ uint64_t BSSystemFileStreamer_QueryHitMissStats(uint64_t aHit, uint64_t aMiss, u
     *reinterpret_cast<uint64_t*>(aPinHit) = value7;
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(callResult1 + 0x1c0);
     *reinterpret_cast<uint64_t*>(aPinMiss) = value9;
-    return value9;
 }
 
 // @f4 0x141b48620  bssystem/BSSystemFileStreamer.cpp:2851

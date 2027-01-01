@@ -155,7 +155,7 @@ public:
     virtual uint64_t DoWrite(float) = 0;
 };
 
-uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
+void MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Write((self + 16));
     const float value3 = *reinterpret_cast<const float*>(self + 0x40);
@@ -163,7 +163,7 @@ uint64_t MovementMessageWarpToLocation_Write(uint64_t self, uint64_t arStream)
     const float value6 = *reinterpret_cast<const float*>(self + 0x44);
     reinterpret_cast<DispatchInterface_32*>(arStream)->DoWrite(value6);
     const float value9 = *reinterpret_cast<const float*>(self + 0x48);
-    return reinterpret_cast<DispatchInterface_4a*>(arStream)->DoWrite(value9);
+    reinterpret_cast<DispatchInterface_4a*>(arStream)->DoWrite(value9);
 }
 
 // @f4 0x1425358e0  bspathfinding/MovementMessageWarpToLocation.cpp:84
@@ -184,12 +184,12 @@ public:
     virtual uint64_t DoRead(uint64_t) = 0;
 };
 
-uint64_t MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
+void MovementMessageWarpToLocation_Read(uint64_t self, uint64_t arStream)
 {
     BSPathingLocation_Read((self + 16));
     reinterpret_cast<DispatchInterface_23*>(arStream)->DoRead(self + 0x40);
     reinterpret_cast<DispatchInterface_30*>(arStream)->DoRead(self + 0x44);
-    return reinterpret_cast<DispatchInterface_47*>(arStream)->DoRead(self + 0x48);
+    reinterpret_cast<DispatchInterface_47*>(arStream)->DoRead(self + 0x48);
 }
 
 // @f4 0x142535940  bspathfinding/MovementMessageWarpToLocation.cpp:93

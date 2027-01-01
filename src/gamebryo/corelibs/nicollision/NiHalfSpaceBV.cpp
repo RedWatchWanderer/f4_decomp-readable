@@ -106,15 +106,15 @@ class NiHalfSpaceBV
 {
 public:
     virtual ~NiHalfSpaceBV();
-    bool Copy(const NiHalfSpaceBV& other) const;
+    void Copy(const NiHalfSpaceBV& other) const;
     bool SetPlane(const NiPlane& plane) const;   // whether a plane is this one's
 
     NiPlane plane;   // 008
 };
 
-bool NiHalfSpaceBV::Copy(const NiHalfSpaceBV& kABV) const
+void NiHalfSpaceBV::Copy(const NiHalfSpaceBV& kABV) const
 {
-    return SetPlane(kABV.plane);
+    SetPlane(kABV.plane);
 }
 }   // namespace ns_NiHalfSpaceBV_Copy
 

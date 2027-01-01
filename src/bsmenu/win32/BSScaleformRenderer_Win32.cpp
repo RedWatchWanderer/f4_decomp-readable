@@ -1234,16 +1234,32 @@ void BSTEventSource_SFRendererInitializedEvent_dtor(BSTEventSource_SFRendererIni
 }   // namespace ns_BSTEventSource_SFRendererInitializedEvent_dtor
 
 // @f4 0x14204e530
+namespace Scaleform
+{
+    namespace Render
+    {
+        namespace D3D1x
+        {
+            struct HALInitParams
+            {
+                char pad0[0x18];
+                void* pTextureManager; // +0x18
+                void* pRenderBufferManager; // +0x20
+            };
+        }
+    }
+}
+
 extern "C" {
     void Scaleform_RefCountImpl_Release(void* param);
 }
 
 void Scaleform_Render_D3D1x_HALInitParams_dtor(void* self) {
-    void* ptr1 = *(void**)((uint8_t*)self + 0x20);
+    void* ptr1 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pRenderBufferManager;
     if (ptr1 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr1);
     }
-    void* ptr2 = *(void**)((uint8_t*)self + 0x18);
+    void* ptr2 = ((Scaleform::Render::D3D1x::HALInitParams*)self)->pTextureManager;
     if (ptr2 != nullptr) {
         Scaleform_RefCountImpl_Release(ptr2);
     }

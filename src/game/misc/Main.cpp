@@ -211,7 +211,7 @@ bool BSIsDebuggerPresent()
 namespace ns_BSTObjectArena_Begin_float_TESObjectREFR {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -227,13 +227,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_Begin_BSPointerHandle(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_Begin_float_TESObjectREFR
@@ -1051,8 +1051,7 @@ struct BSTBTreePolicy
 struct Object3
 {
     uint8_t pad0[0x40];
-    void* m40;
-    uint8_t pad48[0x20];
+    void* pNodes[5]; // +0x40
     uint32_t uiUsedEntries;
 };
 
@@ -1081,7 +1080,7 @@ void SettingCollectionMap_Setting_Clear(Object* apArg1)
             } while (count != 0);
             BSTBTreePolicy_ClearNode_Setting(tree, child, &allocatorUD, 0);
         }
-        root->m40 = tree->pAvailNodes;
+        root->pNodes[0] = tree->pAvailNodes;
         root->uiUsedEntries = 0;
         tree->pAvailNodes = root;
         (&tree->pRoot)[0] = 0;
@@ -8833,7 +8832,7 @@ void BSTObjectArena_RemoveHeadPage_float_BSPointerHandle(NodeQueue* queue, bool 
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -9707,7 +9706,7 @@ bool InitGameDataThread_WaitFinished()
 namespace ns_BSTObjectArena_begin_float_TESObjectREFR {
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -9723,13 +9722,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_begin_float(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 }   // namespace ns_BSTObjectArena_begin_float_TESObjectREFR
@@ -9741,7 +9740,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mai
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -9750,7 +9749,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main()
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Main
 

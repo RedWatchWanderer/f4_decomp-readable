@@ -7,6 +7,6 @@ struct Container {
     char pad_10[8];
     char* field_18;
     char pad_20[8];
-    char* field_28;
-    char* field_30;
+    char* pCurrAddPos;
+    char* pCurrHeadPos;
 };

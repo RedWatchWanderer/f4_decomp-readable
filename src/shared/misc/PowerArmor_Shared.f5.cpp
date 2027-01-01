@@ -19,11 +19,11 @@ int atexit_atonexit(void (*fn)());
 
 // Initializes and registers an INI setting under TLS context 0x63.
 // src: reasoned name
-int init_PowerArmor_fWorkbenchMaxPowerArmorDistance() {
+void init_PowerArmor_fWorkbenchMaxPowerArmorDistance() {
     uint32_t prev = etMemContextS;
     etMemContextS = 0x63;
     SettingT_GameSettingCollection_InitCollection();
     SettingT_GameSettingCollection_pCollection->Add(&PowerArmor_fWorkbenchMaxPowerArmorDistance);
     etMemContextS = prev;
-    return atexit_atonexit(atexit_PowerArmor_fWorkbenchMaxPowerArmorDistance);
+    atexit_atonexit(atexit_PowerArmor_fWorkbenchMaxPowerArmorDistance);
 }

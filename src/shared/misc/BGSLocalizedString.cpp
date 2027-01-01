@@ -1108,7 +1108,7 @@ struct PersistentStringInfo {
     void* FilePath;
 };
 
-int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable* self, void* aFunctor, bool abFreeMemory)
+void BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable* self, void* aFunctor, bool abFreeMemory)
 {
     HouseRefEntry* pentry = self->pTable;
     if (pentry != nullptr)
@@ -1151,7 +1151,6 @@ int BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTable
     }
     self->uiFree = self->uiSize;
     self->uiLastFree = self->uiSize;
-    return self->uiSize;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer
 
@@ -2460,7 +2459,7 @@ void BSTScatterTableKernel_ConstructEntry_StringFileInfo(ChainTarget* apEntry, v
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_StringFileInfo
 
@@ -2973,9 +2972,9 @@ void BSTScatterTableKernel_NoOpFunctor_StringFileInfo()
 int FormatTextBuffer(char* buffer, unsigned __int64 bufferSize, const char* format, ...);
 
 // Writes a form ID tag in front of a text.  src: STRING "<ID="
-int PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID, const char* apStringText)
+void PrintTaggedString(char* apBuf, unsigned int auiBufSize, unsigned int auiID, const char* apStringText)
 {
-    return FormatTextBuffer(apBuf, auiBufSize, "%s%08X%c%s", "<ID=", auiID, '>', apStringText);
+    FormatTextBuffer(apBuf, auiBufSize, "%s%08X%c%s", "<ID=", auiID, '>', apStringText);
 }
 
 // @f4 0x1401b7540  bscore/BSTScatterTable.h:916
@@ -3460,8 +3459,8 @@ namespace ns_init_DLInfoMap {
 extern uint8_t atexit_DLInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_DLInfoMap(void) {
-    return atexit_atonexit(&atexit_DLInfoMap);
+void init_DLInfoMap(void) {
+    atexit_atonexit(&atexit_DLInfoMap);
 }
 }   // namespace ns_init_DLInfoMap
 
@@ -3474,10 +3473,10 @@ void atexit_ErrorStringC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "LOOKUP FAILED!" string and schedules its release.  src: STRING "LOOKUP FAILED!"
-int init_ErrorStringC()
+void init_ErrorStringC()
 {
     BSFixedStringCS_ctor_char(&ErrorStringC, "LOOKUP FAILED!");
-    return atexit_atonexit(atexit_ErrorStringC);
+    atexit_atonexit(atexit_ErrorStringC);
 }
 }   // namespace ns_init_ErrorStringC
 
@@ -3486,8 +3485,8 @@ namespace ns_init_ILInfoMap {
 extern uint8_t atexit_ILInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_ILInfoMap(void) {
-    return atexit_atonexit(&atexit_ILInfoMap);
+void init_ILInfoMap(void) {
+    atexit_atonexit(&atexit_ILInfoMap);
 }
 }   // namespace ns_init_ILInfoMap
 
@@ -3496,8 +3495,8 @@ namespace ns_init_PLInfoMap {
 extern uint8_t atexit_PLInfoMap;
 void* atexit_atonexit(void*);
 
-void* init_PLInfoMap(void) {
-    return atexit_atonexit(&atexit_PLInfoMap);
+void init_PLInfoMap(void) {
+    atexit_atonexit(&atexit_PLInfoMap);
 }
 }   // namespace ns_init_PLInfoMap
 

@@ -4339,12 +4339,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetDangerous();
+    bool TESObjectREFR_GetDangerous();
 };
 
-void TESObjectREFR::TESObjectREFR_GetDangerous()
+bool TESObjectREFR::TESObjectREFR_GetDangerous()
 {
-    data_pObjectReference->GetDangerous();
+    return data_pObjectReference->GetDangerous();
 }
 }   // namespace ns_TESObjectREFR_GetDangerous
 
@@ -11460,7 +11460,7 @@ void TESObjectREFR::AddLight()
     }
 
     ExtraDataList* extraList = *(ExtraDataList**)((uint8_t*)self + 0xe0);
-    if (extraList == nullptr || *(uint8_t*)((uint8_t*)extraList + 0x1a) != 0x22 || self == pPlayer)
+    if (extraList == nullptr || ((TESBoundObject*)extraList)->cFormType != 0x22 || self == pPlayer)
         return;
 
     if (ExtraDataList_GetLitWaterRefs(*(ExtraDataList**)((uint8_t*)self + 0x100)) != nullptr)
@@ -11936,7 +11936,7 @@ void PlayerCharacter_SetCurrentCommandTarget(PlayerCharacter* state, bool keep);
 
 int32_t ExtraDataList_GetAmmoCount(ExtraDataList* extra);
 void ExtraDataList_SetAmmoCount(ExtraDataList* extra, int32_t count);
-bool RemoveCountExtraData(ExtraDataList* extra);
+void RemoveCountExtraData(ExtraDataList* extra);
 void ExtraDataList_DuplicateExtraListForContainer(ExtraDataList* extra, ExtraDataList* source);
 bool ExtraDataList_GetExtraFlag(ExtraDataList* extra, uint32_t type);
 void ExtraDataList_SetExtraFlag(ExtraDataList* extra, uint32_t type, bool value);
@@ -18429,12 +18429,12 @@ struct TESObjectREFR {
     uint64_t unkD8;  // D8
     TESBoundObject* data_pObjectReference;  // E0
 
-    void TESObjectREFR_GetRandomAnim();
+    bool TESObjectREFR_GetRandomAnim();
 };
 
-void TESObjectREFR::TESObjectREFR_GetRandomAnim()
+bool TESObjectREFR::TESObjectREFR_GetRandomAnim()
 {
-    data_pObjectReference->GetRandomAnim();
+    return data_pObjectReference->GetRandomAnim();
 }
 }   // namespace ns_TESObjectREFR_GetRandomAnim
 

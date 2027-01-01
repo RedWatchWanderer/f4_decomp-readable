@@ -4,7 +4,7 @@
 struct Stats
 {
     uint32_t unk00;
-    uint32_t unk04;
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_sizeOfSchemas;
+    uint32_t m_numSolverResults;
+    uint32_t m_numSolverElemTemps;
 };

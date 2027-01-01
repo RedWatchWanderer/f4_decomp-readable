@@ -37,7 +37,7 @@ public:
 };
 uint64_t BSPositionData_LoadData(uint64_t, uint64_t, uint32_t);
 
-uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
+void BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
 {
     uint32_t uisize;
     NiExtraData_LoadBinary();
@@ -46,8 +46,7 @@ uint64_t BSPositionData_LoadBinary(uint64_t self, uint64_t arStream)
     const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoRead(reinterpret_cast<uintptr_t>(&uisize), 4);
     *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
     const uint32_t value7 = uisize;
-    const uint64_t callResult3 = BSPositionData_LoadData(self, arStream, value7);
-    return callResult3;
+    BSPositionData_LoadData(self, arStream, value7);
 }
 }   // namespace ns_BSPositionData_LoadBinary
 

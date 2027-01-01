@@ -3424,7 +3424,7 @@ CreatedObject* Scaleform_GFx_AS3_Traits_Alloc(void* source);
 void Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(CreatedObject* object, void* source);
 void* Scaleform_GFx_AS3_Value_Pick_Object(void* output, CreatedObject* object);
 
-void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void* object, void* output, void* source)
+void Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void* object, void* output, void* source)
 {
     CreatedObject* created = Scaleform_GFx_AS3_Traits_Alloc(source);
     if (created != NULL)
@@ -3436,7 +3436,7 @@ void* Scaleform_GFx_AS3_InstanceTraits_fl_system_SecurityDomain_MakeObject(void*
     {
         created = NULL;
     }
-    return Scaleform_GFx_AS3_Value_Pick_Object(output, created);
+    Scaleform_GFx_AS3_Value_Pick_Object(output, created);
 }
 
 // @f4 0x1422aa900  Scaleform/gfx/as3/abc/as3_abc_type.h:265
@@ -3566,6 +3566,27 @@ void Capabilities::avHardwareDisableGet(bool&)
 // @f4 0x1422aaba0  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:150
 // src: PC_PDB_2019 0x1422aaba0 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_system
+                {
+                    struct ApplicationDomain
+                    {
+                        char pad0[0x20];
+                        unsigned long RefCount; // +0x20
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 uint8_t* Scaleform_GFx_AS3_VM_GetFrameAppDomain(uint8_t*);
@@ -3617,7 +3638,7 @@ void Scaleform_GFx_AS3_Classes_fl_system_ApplicationDomain_currentDomainGet(uint
             if (((uint8_t)((uint8_t)t6 & (uint8_t)0x1) != (uint8_t)0x0)) {
                 *(uint64_t*)(result) = (t6 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain*)t6)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t6 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(t6);
                 }
@@ -4433,6 +4454,27 @@ void Scaleform_GFx_AS3_Classes_fl_system_Capabilities_osGet(void*, Scaleform::GF
 // @f4 0x1422ab480  Scaleform/gfx/as3/obj/system/as3_obj_system_applicationdomain.cpp:51
 namespace ns_Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet {
 // rewrite: vol (insights L0646)
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_system
+                {
+                    struct ApplicationDomain
+                    {
+                        char pad0[0x20];
+                        unsigned long RefCount; // +0x20
+                    };
+                }
+            }
+        }
+    }
+}
+
 
 // src: PC_PDB_2019 0x1422ab480 (declaration types; members are read and written at byte offsets)
 
@@ -4473,7 +4515,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
                 *(uint64_t*)(result) = (uint64_t)0;
                 return;
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain*)t2)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
@@ -4511,7 +4553,7 @@ void Scaleform_GFx_AS3_Instances_fl_system_ApplicationDomain_parentDomainGet(uin
                 if (((uint8_t)((uint8_t)t8 & (uint8_t)0x1) != (uint8_t)0x0)) {
                     *(uint64_t*)(result) = (t8 + 0xffffffffffffffffull);
                 } else {
-                    if (((*(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) & 0x3fffff) != 0)) {
+                    if (((((Scaleform::GFx::AS3::Instances::fl_system::ApplicationDomain*)t8)->RefCount & 0x3fffff) != 0)) {
                         *(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t8 + 0x20) - 1);
                         Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t8);
                     }

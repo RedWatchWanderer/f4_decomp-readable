@@ -1021,17 +1021,17 @@ struct CombatBehaviorResource { char unk00[0x18]; uint64_t ResourceID; };
 struct CombatBehaviorController {
     char unk00[8];
     struct Buckets { char unk00[0x20]; void* table; } buckets;
-    bool RemoveResource(CombatBehaviorResource* key);
+    void RemoveResource(CombatBehaviorResource* key);
 };
 extern "C" {
 void BSCRC32_GenerateCRC_uint64(uint32_t* out, uint64_t key, uint32_t seed);
 bool BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(void* self, void* table, uint32_t tag, void* key, void* context);
 }
-bool CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
+void CombatBehaviorController::RemoveResource(CombatBehaviorResource* key) {
     char ctx; uint32_t tag;
     CombatBehaviorController::Buckets* buckets = &this->buckets;
     BSCRC32_GenerateCRC_uint64(&tag, key->ResourceID, 0);
-    return BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->ResourceID, &ctx);
+    BSTScatterTableKernel_ConditionalRemoveAt_CombatBehaviorResource(buckets, buckets->table, tag, &key->ResourceID, &ctx);
 }
 }   // namespace ns_CombatBehaviorController_RemoveResource
 
@@ -2714,7 +2714,7 @@ InitObject* BSTHashMapBase_ctor_CombatBehaviorThread(InitObject* self)
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -2821,7 +2821,7 @@ InitObject* BSTScrapHashMap_unsigned_int_CombatBehaviorThread_ctor(InitObject* s
     self->vtable = &BSTScatterTableKernel_deadbeef_CombatBehaviorThread;
     self->unk0c = 0;
     self->unk10 = 0;
-    self->unk14 = 0;
+    self->uiLastFree = 0;
 
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -4382,7 +4382,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Com
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -4391,7 +4391,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Combat
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_CombatBehaviorController
 

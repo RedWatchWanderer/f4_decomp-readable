@@ -1468,7 +1468,7 @@ __int64 Scaleform_GFx_PlaceObject3Tag_ComputeDataSize(__int64);
 unsigned char Scaleform_GFx_PlaceObject2Tag_HasEventHandlers(__int64);
 void Scaleform_GFx_PlaceObject2Tag_RestructureForEventHandlers(__int64);
 
-__int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagInfo& tagInfo)
+void Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::TagInfo& tagInfo)
 {
     __int64 v1006;
     __int64 v1007;
@@ -1575,7 +1575,6 @@ __int64 Scaleform_GFx_GFx_PlaceObject3Loader(__int64 p, const Scaleform::GFx::Ta
         v1062 = (__int64)Scaleform_GFx_LoadProcess_AddExecuteTag((__int64)(v1151), (__int64)(v1150));
     }
     LCopy:;
-    return (__int64)(v1062);
 }
 }   // namespace ns_Scaleform_GFx_GFx_PlaceObject3Loader
 
@@ -8815,7 +8814,7 @@ struct LoadProcess
 {
     uint8_t pad0[0x38];
     LoadTaskData* pLoadData; // +0x38
-    void* SetFileAttributesA(unsigned int apArg2);
+    void SetFileAttributesA(unsigned int apArg2);
 };
 
 struct LoadTaskData
@@ -8825,11 +8824,9 @@ struct LoadTaskData
 };
 
 
-void* LoadProcess::SetFileAttributesA(unsigned int attrs)
+void LoadProcess::SetFileAttributesA(unsigned int attrs)
 {
-    void* value = pLoadData;
     pLoadData->FileAttributes = attrs;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_LoadProcess_SetFileAttributesA
 

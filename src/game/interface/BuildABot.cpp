@@ -13529,9 +13529,9 @@ struct RecordArray : ScratchArrayStorage
 int BSTArrayBase_MoveItems(ArrayState* state, RecordBuffer* buffer, uint32_t destinationIndex,
                     uint32_t sourceIndex, uint32_t count, uint32_t elementSize);
 
-int BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
+void BSTArray_MoveItems_BGSMod(RecordArray* array, uint32_t aiDestIndex, uint32_t aiSrcIndex, uint32_t aiCount)
 {
-    return BSTArrayBase_MoveItems(&array->state, array->buffer, aiDestIndex, aiSrcIndex, aiCount, 16);
+    BSTArrayBase_MoveItems(&array->state, array->buffer, aiDestIndex, aiSrcIndex, aiCount, 16);
 }
 
 // @f4 0x1409f5800  bscore/BSTScatterTable.h:148
@@ -14301,7 +14301,7 @@ void BSTObjectArena_RemoveHeadPage_BSConnectPoint(NodeQueue* queue, bool abFreeM
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -14387,7 +14387,7 @@ void BSTObjectArena_RemoveHeadPage_BSFadeNode(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -14422,7 +14422,7 @@ void BSTObjectArena_RemoveHeadPage_BSGeometry(NodeQueue* queue, bool abFreeMemor
 	if (node == queue->tail)
 	{
 		queue->tailLink = &queue->head;
-		queue->unk28 = NULL;
+		queue->pCurrAddPos = NULL;
 		queue->cursor = NULL;
 		queue->tail = NULL;
 	}
@@ -15499,10 +15499,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_BuildABot {
 extern float fHk2BSScaleSC_BuildABot;
 extern float fBS2HkScaleSC_BuildABot;
 
-float init_bhkConvert_fBS2HkScaleSC_BuildABot()
+void init_bhkConvert_fBS2HkScaleSC_BuildABot()
 {
     fBS2HkScaleSC_BuildABot = 1.0f / fHk2BSScaleSC_BuildABot;
-    return 1.0f / fHk2BSScaleSC_BuildABot;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_BuildABot
 
@@ -15566,9 +15565,9 @@ int atexit_atonexit(void (*fn)());
 
 // src: RTTI (the destroyed object BuildABot_inputHandler is statically initialised with the BuildABot::InputHandler vtable)
 // Registers the exit-time destructor of that BuildABot::InputHandler object.
-int RegisterExitDestructor_BuildABot_InputHandler()
+void RegisterExitDestructor_BuildABot_InputHandler()
 {
-    return atexit_atonexit(atexit_BuildABot_inputHandler);
+    atexit_atonexit(atexit_BuildABot_inputHandler);
 }
 }   // namespace ns_init_BuildABot_inputHandler
 
@@ -15941,11 +15940,10 @@ extern unsigned char BuildABot_InputHandler_vftable_BSInputEventReceiver[];
 extern void* BuildABot_inputHandler;
 extern void* BuildABot_inputHandler_at_10;
 
-void* atexit_BuildABot_inputHandler()
+void atexit_BuildABot_inputHandler()
 {
     BuildABot_inputHandler = BuildABot_InputHandler_vftable_BSInputEventReceiver;
     BuildABot_inputHandler_at_10 = BSInputEventUser_vftable;
-    return BSInputEventUser_vftable;
 }
 }   // namespace ns_atexit_BuildABot_inputHandler
 

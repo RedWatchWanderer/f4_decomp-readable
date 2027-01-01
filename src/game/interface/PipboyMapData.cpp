@@ -10542,10 +10542,9 @@ namespace ns_init_DEG_15_PipboyMapData {
 extern float DEG_1_PipboyMapData;
 extern float DEG_15_PipboyMapData;
 
-float init_DEG_15_PipboyMapData()
+void init_DEG_15_PipboyMapData()
 {
     DEG_15_PipboyMapData = DEG_1_PipboyMapData * 15.0f;
-    return DEG_1_PipboyMapData * 15.0f;
 }
 }   // namespace ns_init_DEG_15_PipboyMapData
 
@@ -10574,10 +10573,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyMapData {
 extern float fHk2BSScaleSC_PipboyMapData;
 extern float fBS2HkScaleSC_PipboyMapData;
 
-float init_bhkConvert_fBS2HkScaleSC_PipboyMapData()
+void init_bhkConvert_fBS2HkScaleSC_PipboyMapData()
 {
     fBS2HkScaleSC_PipboyMapData = 1.0f / fHk2BSScaleSC_PipboyMapData;
-    return 1.0f / fHk2BSScaleSC_PipboyMapData;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_PipboyMapData
 

@@ -830,6 +830,27 @@ void Bitmap::Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataGet_SPtr(SP
 
 // @f4 0x1422574a0  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:67
 namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Bitmap_bitmapDataSet {
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x50];
+                        void* pDefImpl; // +0x50
+                    };
+                }
+            }
+        }
+    }
+}
+
 struct Bitmap {
     uint64_t unk00;
     uint64_t _pRCC;
@@ -861,7 +882,7 @@ void Bitmap::bitmapDataSet(void* result, void* value)
     if (p60) {
         void* p70 = pBitmapData;
         if (p70)
-            p70 = *(void**)((char*)p70 + 0x50);
+            p70 = ((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)p70)->pDefImpl;
         Scaleform_GFx_AS3_AvmBitmap_SetResourceMovieDef(p60, p70);
     }
 
@@ -1252,7 +1273,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Scaleform_GFx_DisplayObject* pDispObj; // +0x60
-    void* buttonModeSet(void* apArg2, bool apArg3);
+    void buttonModeSet(void* apArg2, bool apArg3);
 };
 
 struct Scaleform_GFx_DisplayObject
@@ -1268,7 +1289,7 @@ struct Object3
 };
 
 
-void* Sprite::buttonModeSet(void* result, bool apArg3)
+void Sprite::buttonModeSet(void* result, bool apArg3)
 {
     Object3* value;
     if (pDispObj == 0)
@@ -1282,10 +1303,9 @@ void* Sprite::buttonModeSet(void* result, bool apArg3)
     if (apArg3 != 0)
     {
         value->m68 |= 1;
-        return value;
+        return;
     }
     value->m68 &= -2;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_buttonModeSet
 
@@ -2003,6 +2023,27 @@ void* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_AS3_Obj_Display_Al
 // @f4 0x142257990  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmapdata.cpp:339
 // src: PC_PDB_2019 0x142257990 (declaration types; members are read and written at byte offsets)
 
+namespace Scaleform
+{
+    namespace GFx
+    {
+        namespace AS3
+        {
+            namespace Instances
+            {
+                namespace fl_display
+                {
+                    struct BitmapData
+                    {
+                        char pad0[0x20];
+                        unsigned long RefCount; // +0x20
+                    };
+                }
+            }
+        }
+    }
+}
+
 extern uint8_t Scaleform_GFx_AS3_Instances_fl_display_BitmapData_vftable[];
 uint8_t* Scaleform_GFx_AS3_Traits_Alloc(uint8_t*);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(uint8_t*);
@@ -2038,7 +2079,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
             if (((uint8_t)((uint8_t)t2 & (uint8_t)0x1) != (uint8_t)0x0)) {
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
-                if (((*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) & 0x3fffff) != 0)) {
+                if (((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0)) {
                     *(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)(uint8_t*)t2 + 0x20) - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
@@ -7563,7 +7604,7 @@ struct Stage
 {
     uint8_t pad0[0x28];
     Object2* m28; // +0x28
-    void* invalidate(const Scaleform::GFx::AS3::Value& result);
+    void invalidate(const Scaleform::GFx::AS3::Value& result);
 };
 
 struct Object2
@@ -7585,11 +7626,9 @@ struct Object4
 };
 
 
-void* Stage::invalidate(const Scaleform::GFx::AS3::Value& result)
+void Stage::invalidate(const Scaleform::GFx::AS3::Value& result)
 {
-    void* value = m28->pVM->m2d0;
     m28->pVM->m2d0->m460 = 1;
-    return value;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_invalidate
 
@@ -8357,7 +8396,7 @@ struct DisplayObjectContainer
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -8367,17 +8406,14 @@ struct Object2
 };
 
 
-void* DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char apArg3)
+void DisplayObjectContainer::mouseChildrenSet(void* result, unsigned char apArg3)
 {
     if (apArg3 == 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x2000;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mb8 &= -0x2001;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_DisplayObjectContainer_mouseChildrenSet
 
@@ -8392,7 +8428,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* mouseChildrenSet(void* apArg2, unsigned char apArg3);
+    void mouseChildrenSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -8402,17 +8438,14 @@ struct Object2
 };
 
 
-void* Stage::mouseChildrenSet(void* result, unsigned char apArg3)
+void Stage::mouseChildrenSet(void* result, unsigned char apArg3)
 {
     if (apArg3 == 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x2000;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mb8 &= -0x2001;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_mouseChildrenSet
 
@@ -13568,7 +13601,7 @@ struct Stage
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* stageFocusRectSet(void* apArg2, bool apArg3);
+    void stageFocusRectSet(void* apArg2, bool apArg3);
 };
 
 struct Object2
@@ -13578,18 +13611,16 @@ struct Object2
 };
 
 
-void* Stage::stageFocusRectSet(void* result, bool apArg3)
+void Stage::stageFocusRectSet(void* result, bool apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x180;
-        return value;
+        return;
     }
     Object2* value2 = pDispObj;
     pDispObj->mb8 &= -0x81;
     value2->mb8 |= 0x100;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectSet
 
@@ -15465,7 +15496,7 @@ struct MovieClip
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15475,17 +15506,14 @@ struct Object2
 };
 
 
-void* MovieClip::trackAsMenuSet(void* result, unsigned char apArg3)
+void MovieClip::trackAsMenuSet(void* result, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x4000;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mb8 &= -0x4001;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_MovieClip_trackAsMenuSet
 
@@ -15500,7 +15528,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* trackAsMenuSet(void* apArg2, unsigned char apArg3);
+    void trackAsMenuSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15510,17 +15538,14 @@ struct Object2
 };
 
 
-void* SimpleButton::trackAsMenuSet(void* result, unsigned char apArg3)
+void SimpleButton::trackAsMenuSet(void* result, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x4000;
-        return value;
+        return;
     }
-    void* value2 = pDispObj;
     pDispObj->mb8 &= -0x4001;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_trackAsMenuSet
 
@@ -15954,7 +15979,7 @@ struct SimpleButton
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -15964,18 +15989,16 @@ struct Object2
 };
 
 
-void* SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
+void SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x600;
-        return value;
+        return;
     }
     Object2* value2 = pDispObj;
     pDispObj->mb8 &= -0x201;
     value2->mb8 |= 0x400;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorSet
 
@@ -15990,7 +16013,7 @@ struct Sprite
 {
     uint8_t pad0[0x60];
     Object2* pDispObj; // +0x60
-    void* useHandCursorSet(void* apArg2, unsigned char apArg3);
+    void useHandCursorSet(void* apArg2, unsigned char apArg3);
 };
 
 struct Object2
@@ -16000,18 +16023,16 @@ struct Object2
 };
 
 
-void* Sprite::useHandCursorSet(void* result, unsigned char apArg3)
+void Sprite::useHandCursorSet(void* result, unsigned char apArg3)
 {
     if (apArg3 != 0)
     {
-        void* value = pDispObj;
         pDispObj->mb8 |= 0x600;
-        return value;
+        return;
     }
     Object2* value2 = pDispObj;
     pDispObj->mb8 &= -0x201;
     value2->mb8 |= 0x400;
-    return value2;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorSet
 

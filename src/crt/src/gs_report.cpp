@@ -30,7 +30,7 @@ struct Value {
 
 void* report_securityfailure(uint64_t);
 
-void* report_rangecheckfailure(Value v)
+void report_rangecheckfailure(Value v)
 {
-    return report_securityfailure(8);
+    report_securityfailure(8);
 }

@@ -1256,9 +1256,9 @@ struct Object
 
 int BSFixedString_QLength(void*);
 
-void BGSMusicType_GetFormEditorIDLength(Object* apArg1)
+unsigned int BGSMusicType_GetFormEditorIDLength(Object* apArg1)
 {
-    BSFixedString_QLength(&apArg1->cFormEditorID);
+    return BSFixedString_QLength(&apArg1->cFormEditorID);
 }
 
 // @f4 0x1404bc490  shared/formcomponents/TESForm.h:219

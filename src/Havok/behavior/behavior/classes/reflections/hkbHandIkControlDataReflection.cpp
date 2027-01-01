@@ -45,8 +45,7 @@ class hkClassEnum;
 extern hkClassEnum* hkbHandIkControlDataHandleChangeModeEnum;
 extern void* hkbHandIkControlDataClass_Members_10_m_enum;
 
-void* init_hkbHandIkControlDataClass_Members()
+void init_hkbHandIkControlDataClass_Members()
 {
     hkbHandIkControlDataClass_Members_10_m_enum = hkbHandIkControlDataHandleChangeModeEnum;
-    return hkbHandIkControlDataHandleChangeModeEnum;
 }

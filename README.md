@@ -12,14 +12,14 @@ history under their own names.
 **What is added here**
 
 - Original names for many local variables and parameters.
-- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`.
+- Original names for class members, in place of raw offsets such as `*(int*)(p + 0x40)`, and original arrays in place of numbered members.
 - Named enumerators in place of bare numbers.
 - Virtual functions called by name, in place of calls through a table (reading and writing files is now `stream->Read(...)`),
   and about 15,000 declarations of virtual functions with their original names.
 - Simpler flow without `goto` in about 260 functions. In a blind comparison of 56 of them, the new version read better 53 times.
   Several hundred loops are now one plain `for` loop.
 - Original types for about 1,100 local variables.
-- All original parameters for 2,430 more functions, with their original types.
+- All original parameters for 2,430 more functions, with their original types, and the original result type for about 4,000 (most of them return nothing).
 - A first trial of shared classes: about 1,100 local copies of `NiPoint3`, `NiPointer`, `hkArray` and `TESObjectREFR` replaced by one definition each.
 - Text and number constants written out, in place of compiler labels.
 - Exception handling written the way the game has it, for 111 more functions: real classes, containers, lambdas and `std::function` in place of imitations.
@@ -33,7 +33,8 @@ here. Most names were placed by programs that line the builds up. Matching machi
 
 **How it was checked.** All 269,826 functions matched in a full comparison of this exact source. For 440 names of constants, members and virtual functions, 60 of them
 made wrong on purpose, AI reviewers judged without knowing which: they found 55 of the 60 and called none of the other 380 wrong. For 300 names of local variables
-(45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
+(45 of them exchanged on purpose) they found 43 of the 45 and called 2 of the other 255 wrong. For 94 of the newest member names (26 exchanged on purpose, 14 of them for a neighboring member)
+they found all 26 and called none of ours wrong. Much of this work was done with AI tools (Claude, with reviews by other models).
 
 **What is still rough.** Most files still have their own copies of the types they use, and many functions still use raw offsets.
 In two functions of the Umbra library, some branches never run on PC and leave no code; what stands inside them is an assumption, and the comments there say so.

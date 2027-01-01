@@ -185,9 +185,9 @@ public:
 };
 
 // src: reasoned; vtable slot 7 with the value and the global default flags. Name unknown.
-void* NiFile_Seek(NiFile* target, void* iNumBytes)
+void NiFile_Seek(NiFile* target, void* iNumBytes)
 {
-    return target->Seek(iNumBytes, NiFile_ms_iSeekCur);
+    target->Seek(iNumBytes, NiFile_ms_iSeekCur);
 }
 }   // namespace ns_NiFile_Seek
 

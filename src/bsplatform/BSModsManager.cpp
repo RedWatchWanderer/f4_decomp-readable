@@ -2342,7 +2342,7 @@ struct Object
 
 void* BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int, void*);
 
-void* BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* apContentId, Object* apResultOut, void* apContentIdOut)
+void BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* apContentId, Object* apResultOut, void* apContentIdOut)
 {
     if (apResultOut != 0)
     {
@@ -2350,9 +2350,9 @@ void* BSPlatform_BSModsManager_CreateUGCSyncCallback(void* apArg1, int aeResult,
     }
     if (aeResult == BSPlatform::BNET_SUCCESS && apContentIdOut != 0)
     {
-        return BSStringT_char_1_DynamicMemoryManagementPol_Set(apContentIdOut, apContentId, 0, apContentId);
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(apContentIdOut, apContentId, 0, apContentId);
+        return;
     }
-    return apResultOut;
 }
 }   // namespace ns_BSPlatform_BSModsManager_CreateUGCSyncCallback
 
@@ -2394,7 +2394,7 @@ struct Object
 
 void* BSPlatform_BSUserContent_operator_assign(void*, void*, void*, void*);
 
-void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* arContent, Object* apResultOut, void* apContentOut)
+void BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, void* auiRequestId, void* arContent, Object* apResultOut, void* apContentOut)
 {
     if (apResultOut != 0)
     {
@@ -2402,9 +2402,9 @@ void* BSPlatform_BSModsManager_GetUGCSyncCallback(void* apArg1, int aeResult, vo
     }
     if (apContentOut != 0 && aeResult == BSPlatform::BNET_SUCCESS)
     {
-        return BSPlatform_BSUserContent_operator_assign(apContentOut, arContent, auiRequestId, arContent);
+        BSPlatform_BSUserContent_operator_assign(apContentOut, arContent, auiRequestId, arContent);
+        return;
     }
-    return apResultOut;
 }
 }   // namespace ns_BSPlatform_BSModsManager_GetUGCSyncCallback
 
@@ -7448,9 +7448,9 @@ struct std__Callable_obj
 };
 
 // Invokes the stored handler with its context, the dereferenced id and object, and the stored extras.
-void* std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol(std__Callable_obj* callback, const uint32_t* _V0, void** _V1, void* _V2)
+void std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol(std__Callable_obj* callback, const uint32_t* _V0, void** _V1, void* _V2)
 {
-    return callback->_Object__Myfun(callback->context, *_V0, *_V1, _V2, callback->extraB, callback->extraA);
+    callback->_Object__Myfun(callback->context, *_V0, *_V1, _V2, callback->extraB, callback->extraA);
 }
 }   // namespace ns_std_Callable_obj_ApplyX_BSStringT_char_DynamicMemoryManagementPol
 
@@ -9753,7 +9753,7 @@ struct std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform { int* _My
 uint64_t std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform*, uint64_t, uint64_t, uint64_t);
 uint64_t std_vector_Insert_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform*, uint64_t, uint64_t, uint64_t, uint8_t);
 
-uint64_t std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* self, uint64_t _First, uint64_t _Last)
+void std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAllocator_bnet_Platform* self, uint64_t _First, uint64_t _Last)
 {
     uint8_t outputValue1;
     const uint64_t value1 = reinterpret_cast<uint64_t>(self->_Mylast);
@@ -9761,8 +9761,7 @@ uint64_t std_vector_assign_Platform(std_vector_bnet_Platform_bnet__impl_StdAlloc
     std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_erase(self, reinterpret_cast<uintptr_t>(&outputValue1), value2, value1);
     const uint8_t value4 = outputValue1;
     const uint64_t value5 = reinterpret_cast<uint64_t>(self->_Myfirst);
-    const uint64_t callResult2 = std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
-    return callResult2;
+    std_vector_Insert_Platform(self, value5, _First, _Last, static_cast<uint8_t>(static_cast<uint32_t>(value4)));
 }
 }   // namespace ns_std_vector_assign_Platform
 

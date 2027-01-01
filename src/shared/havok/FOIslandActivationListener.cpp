@@ -1290,7 +1290,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOI
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -1299,23 +1299,23 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIsla
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_FOIslandActivationListener);
 }
 
 // @f4 0x1429d9230  bsmain/bspointerhandlemanager.h:614
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_FOIslandActivationListener(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x1429d9240  bsresource/bsresourcestreamer.h:162
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_FOIslandActivationListener);
 }
 
 // @f4 0x1429d9250  bsresource/bsresourcestreamer.h:162
@@ -1323,8 +1323,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIslandActivationListener
 
@@ -1332,8 +1332,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BGSTerrainVisibilityData_FOIsla
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_FOIslandActivationListener);
 }
 
 // @f4 0x1429d9270  bsresource/bsresourcestreamer.h:162
@@ -1341,8 +1341,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandAct
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivationListener
 
@@ -1350,8 +1350,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_FOIslandActivation
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSTSmartPointer_FOIslandActivationListener);
 }
 
 // @f4 0x1429d9290  bsresource/bsresourcestreamer.h:162
@@ -1359,8 +1359,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActiva
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_FOIslandActivationListener
 
@@ -1398,10 +1398,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener {
 extern float fHk2BSScaleSC_FOIslandActivationListener;
 extern float fBS2HkScaleSC_FOIslandActivationListener;
 
-float init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener()
+void init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener()
 {
     fBS2HkScaleSC_FOIslandActivationListener = 1.0f / fHk2BSScaleSC_FOIslandActivationListener;
-    return 1.0f / fHk2BSScaleSC_FOIslandActivationListener;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_FOIslandActivationListener
 

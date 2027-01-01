@@ -649,7 +649,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Mag
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -658,7 +658,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicF
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicFormulas
 
@@ -666,8 +666,8 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_MagicF
 extern uint8_t BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock;
 void* BSReadWriteLock_ctor(void*);
 
-void* init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicFormulas(void) {
-    return BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock_MagicFormulas(void) {
+    BSReadWriteLock_ctor(&BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleManagerLock);
 }
 
 // @f4 0x142a37c60  bsresource/bsresourcestreamer.h:162
@@ -675,8 +675,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_Magic
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormulas
 
@@ -684,8 +684,8 @@ void* init_BSResource_StreamerTraits_MaxKeyValue_BSStaticTriShapeDB_MagicFormula
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_BSAnimationDBData_MagicFormulas);
 }
 
 // @f4 0x142a37c80  bsresource/bsresourcestreamer.h:162
@@ -693,8 +693,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormul
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_LipSynchAnim_MagicFormulas
 
@@ -703,8 +703,8 @@ namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas 
 extern uint8_t atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas;
 void* atexit_atonexit(void*);
 
-void* init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas(void) {
-    return atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas);
+void init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas(void) {
+    atexit_atonexit(&atexit_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas);
 }
 }   // namespace ns_init_BSResource_StreamerTraits_MaxKeyValue_NiPointer_MagicFormulas
 
@@ -758,10 +758,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicFormulas {
 extern float fHk2BSScaleSC_MagicFormulas;
 extern float fBS2HkScaleSC_MagicFormulas;
 
-float init_bhkConvert_fBS2HkScaleSC_MagicFormulas()
+void init_bhkConvert_fBS2HkScaleSC_MagicFormulas()
 {
     fBS2HkScaleSC_MagicFormulas = 1.0f / fHk2BSScaleSC_MagicFormulas;
-    return 1.0f / fHk2BSScaleSC_MagicFormulas;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_MagicFormulas
 

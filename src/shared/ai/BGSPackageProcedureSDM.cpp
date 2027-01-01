@@ -10504,7 +10504,7 @@ void BSTScatterTableKernel_ConstructEntry_IAIWorldLocation(ChainTarget* apEntry,
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_IAIWorldLocation
 

@@ -4709,9 +4709,9 @@ struct HAL
     unsigned char m38698; // +0x38698
     uint8_t pad38699[0x7];
     unsigned char m386a0; // +0x386a0
-    uint8_t pad386a1[0x477];
-    void* m38b18; // +0x38b18
-    uint8_t pad38b20[0x88];
+    char pad386A1[0x46F];
+    void* DepthStencilStates[8]; // +0x38B10
+    char pad38B50[0x58];
     int CurrentConstantBuffer; // +0x38ba8
 };
 
@@ -4821,7 +4821,7 @@ bool Scaleform_Render_D3D1x_HAL_BeginScene(HAL* apArg1)
         Scaleform_Render_D3D1x_ShaderInterface_BeginScene(&apArg1->m374c8);
         apArg1->pDeviceContext->OMGetRenderTargets(1, &apArg1->m38698, &apArg1->m386a0);
         apArg1->pDeviceContext->IASetPrimitiveTopology(4);
-        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->m38b18, 0);
+        apArg1->pDeviceContext->OMSetDepthStencilState(apArg1->DepthStencilStates[1], 0);
         apArg1->CurrentConstantBuffer = 0;
         return true;
     }

@@ -924,16 +924,16 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // Frees the buffer's block and marks the buffer empty.
 void hkArray_float_hkContainerHeapAllocator_dtor(ValueBuffer* buffer)
 {
-    int32_t count = buffer->count;
-    buffer->unk08 = 0;
+    int32_t count = buffer->m_capacityAndFlags;
+    buffer->m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 4;
         hkMemoryAllocator* allocator = &hkContainerHeapAllocator_s_alloc;
-        allocator->bufFree(buffer->data, bytes);
+        allocator->bufFree(buffer->m_data, bytes);
     }
-    buffer->data = 0;
-    buffer->count = static_cast<int32_t>(0x80000000u);
+    buffer->m_data = 0;
+    buffer->m_capacityAndFlags = static_cast<int32_t>(0x80000000u);
 }
 }   // namespace ns_hkArray_float_hkContainerHeapAllocator_dtor_BShkbAnimationGraph
 
@@ -7156,7 +7156,7 @@ CursorPair BSTObjectArena::BSTObjectArena_Begin_bool() {
 // @f4 0x14163d680  bscore/BSTObjectArena.h:554
 inline Cursor EmptyCursor(Container* container)
 {
-    char* begin = container->field_28;
+    char* begin = container->pCurrAddPos;
     if (container->field_18 != 0) {
         char* limit = container->field_18 + 0x100;
         if (begin >= limit) {
@@ -7172,13 +7172,13 @@ inline Cursor EmptyCursor(Container* container)
 inline Cursor FilledCursor(Container* container)
 {
     void* owner = container->field_08;
-    return Cursor(owner != 0 ? container->field_30 : 0, owner);
+    return Cursor(owner != 0 ? container->pCurrHeadPos : 0, owner);
 }
 
 // Builds a cursor from the container's two position fields and stores it in the result.
 Cursor* BSTObjectArena_LoadedBehavior_BSTObjectArenaScrapAlloc_32_Begin(Container* container, Cursor* result)
 {
-    *result = container->field_30 == container->field_28 ? EmptyCursor(container) : FilledCursor(container);
+    *result = container->pCurrHeadPos == container->pCurrAddPos ? EmptyCursor(container) : FilledCursor(container);
     return result;
 }
 
@@ -9743,7 +9743,7 @@ void BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper(ChainTarg
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_BSAnimationGraphLoadScrapper
 
@@ -9791,7 +9791,7 @@ void BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData(ChainTarget* a
         return;
     BSFixedString_ctor_2(apEntry, aKey);
     apEntry->unk08 = *aValue;
-    apEntry->unk10 = apNext;
+    apEntry->pNext = apNext;
 }
 }   // namespace ns_BSTScatterTableKernel_ConstructEntry_SavedLayerGeneratorData
 
@@ -9976,11 +9976,11 @@ void BSTScatterTableKernel_DestructEntry_SavedManualSelectorGeneratorData(Object
 namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData {
 uint64_t BSFixedString_dtor(uint64_t);
 
-uint64_t BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t apEntry)
+void BSTScatterTableKernel_DestructEntry_SavedStateMachineData(uint64_t apEntry)
 {
     *reinterpret_cast<uint64_t*>(apEntry + 0x28) = 0;
     BSFixedString_dtor((apEntry + 8));
-    return BSFixedString_dtor(apEntry);
+    BSFixedString_dtor(apEntry);
 }
 }   // namespace ns_BSTScatterTableKernel_DestructEntry_SavedStateMachineData
 

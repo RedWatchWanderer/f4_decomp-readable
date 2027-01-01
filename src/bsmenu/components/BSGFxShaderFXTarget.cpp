@@ -174,7 +174,7 @@ struct BSGFxShaderFXTarget
     int ShaderFX_EnabledStates; // +0x8c
     uint8_t pad90[0x1c];
     int eBackgroundColorType; // +0xac
-    int EnableShadedBackground(const NiColor& apArg2, float apArg3);
+    void EnableShadedBackground(const NiColor& apArg2, float apArg3);
 };
 
 struct NiColor
@@ -185,7 +185,7 @@ struct NiColor
 };
 
 
-int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& arBackgroundColor, float aBackgroundRectScale)
+void BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& arBackgroundColor, float aBackgroundRectScale)
 {
     eBackgroundColorType = CUSTOM_COLOR;
     ShaderFX_BackgroundColor_r = arBackgroundColor.r;
@@ -198,7 +198,6 @@ int BSGFxShaderFXTarget::EnableShadedBackground(const NiColor& arBackgroundColor
     ShaderFX_BackgroundQuad_m_top = (1.0f - aBackgroundRectScale) * 0.5f;
     (&ShaderFX_BackgroundQuad_m_bottom)[0] = 1.0f - ((1.0f - aBackgroundRectScale) * 0.5f);
     ShaderFX_EnabledStates |= 1;
-    return value;
 }
 }   // namespace ns_BSGFxShaderFXTarget_EnableShadedBackground_NiColor
 

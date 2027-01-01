@@ -280,10 +280,9 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_RemoveCustomMapMarkerCommand()
 extern float fHk2BSScaleSC_RemoveCustomMapMarkerCommand;
 extern float fBS2HkScaleSC_RemoveCustomMapMarkerCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_RemoveCustomMapMarkerCommand()
+void init_bhkConvert_fBS2HkScaleSC_RemoveCustomMapMarkerCommand()
 {
     fBS2HkScaleSC_RemoveCustomMapMarkerCommand = 1.0f / fHk2BSScaleSC_RemoveCustomMapMarkerCommand;
-    return 1.0f / fHk2BSScaleSC_RemoveCustomMapMarkerCommand;
 }
 
 // @f4 0x142a76600  bspathfinding/MovementDefines.h:247

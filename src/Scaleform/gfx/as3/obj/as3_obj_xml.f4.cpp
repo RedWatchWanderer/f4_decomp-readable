@@ -15540,7 +15540,7 @@ struct Value
     uint32_t Flags;
     void* Bonus;
     Target* object;
-    void* value_VS__2;
+    void* value_2;
 
     Value() : Flags(0), Bonus(0) {}
     ~Value();

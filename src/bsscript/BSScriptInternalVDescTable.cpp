@@ -35,7 +35,7 @@ void BSScript_Internal_VDescTable_dtor(void)
 namespace ns_BSScript_Internal_VDescTable_Adopt {
 uint64_t BSScript_Internal_VDescTable_RemoveTable();
 
-uint32_t BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
+void BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, layout::Internal_VDescTable* arDescTable)
 {
     BSScript_Internal_VDescTable_RemoveTable();
     layout::BSTTuple_BSFixedString* value2 = arDescTable->pEntries;
@@ -47,7 +47,6 @@ uint32_t BSScript_Internal_VDescTable_Adopt(layout::Internal_VDescTable* self, l
     arDescTable->pEntries = 0;
     arDescTable->usParamCount = 0;
     arDescTable->usTotalEntries = 0;
-    return 0;
 }
 }   // namespace ns_BSScript_Internal_VDescTable_Adopt
 

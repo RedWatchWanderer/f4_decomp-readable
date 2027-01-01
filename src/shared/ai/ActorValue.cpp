@@ -4438,10 +4438,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorValue {
 extern float fHk2BSScaleSC_ActorValue;
 extern float fBS2HkScaleSC_ActorValue;
 
-float init_bhkConvert_fBS2HkScaleSC_ActorValue()
+void init_bhkConvert_fBS2HkScaleSC_ActorValue()
 {
     fBS2HkScaleSC_ActorValue = 1.0f / fHk2BSScaleSC_ActorValue;
-    return 1.0f / fHk2BSScaleSC_ActorValue;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_ActorValue
 

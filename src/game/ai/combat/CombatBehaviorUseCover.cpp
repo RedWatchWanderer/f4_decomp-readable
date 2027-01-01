@@ -1764,7 +1764,7 @@ uint64_t CombatObjectT_Save_CombatSharedObject(uint64_t, uint64_t);
 uint64_t AITimer_SaveGame(uint64_t, uint64_t);
 uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
-uint64_t CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
+void CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuffer)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value131);
@@ -1787,7 +1787,6 @@ uint64_t CombatBehaviorFindCover_SaveGame(uint64_t self, uint64_t apSaveGameBuff
     const uint64_t value1211 = *reinterpret_cast<const uint64_t*>(apSaveGameBuffer + 0x8);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value1181) + value1211) = value921;
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer + 0x14) = (value971 + 4);
-    return value1211;
 }
 }   // namespace ns_CombatBehaviorFindCover_SaveGame
 
@@ -4091,7 +4090,7 @@ struct CombatPathingGoalPolicyFindFlankCover { char pad00[0x10]; float fThreatHe
 uint64_t CombatPathingGoalPolicyFindCover_SaveGame();
 uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 
-uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
+void CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyFindFlankCover* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathingGoalPolicyFindCover_SaveGame();
     const float value261 = self->fThreatHeading;
@@ -4104,7 +4103,6 @@ uint64_t CombatPathingGoalPolicyFindFlankCover_SaveGame(CombatPathingGoalPolicyF
     const uint64_t value551 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
     *reinterpret_cast<float*>(static_cast<uint64_t>(value521) + value551) = value261;
     apSaveGameBuffer->iBufferPosition = (value311 + 4);
-    return value551;
 }
 }   // namespace ns_CombatPathingGoalPolicyFindFlankCover_SaveGame
 

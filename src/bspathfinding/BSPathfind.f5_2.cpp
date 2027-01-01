@@ -59,14 +59,14 @@ void DestroyINISetting_fLedgeJumpHeightBuffer_Pathfinding();  // src: symbol nam
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fLedgeJumpHeightBufferSC()
+void init_fLedgeJumpHeightBufferSC()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fLedgeJumpHeightBufferSC);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fLedgeJumpHeightBuffer_Pathfinding);
+	atexit_atonexit(DestroyINISetting_fLedgeJumpHeightBuffer_Pathfinding);
 }
 }   // namespace ns_init_fLedgeJumpHeightBufferSC
 
@@ -89,14 +89,14 @@ void DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing();  // src:
 int atexit_atonexit(void (*a_func)());
 
 // src: reasoned - static initializer: registers the setting under allocation context 99 and schedules its destructor.
-int init_fPseudoSweptSegmentMinObstacleWidth()
+void init_fPseudoSweptSegmentMinObstacleWidth()
 {
 	int32_t saved = etMemContextS;
 	etMemContextS = 99;
 	SettingT_INISettingCollection_InitCollection();
 	SettingT_INISettingCollection_pCollection->Add(&fPseudoSweptSegmentMinObstacleWidth);
 	etMemContextS = saved;
-	return atexit_atonexit(DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing);
+	atexit_atonexit(DestroyINISetting_fPseudoSweptSegmentMinObstacleWidth_BSPathing);
 }
 }   // namespace ns_init_fPseudoSweptSegmentMinObstacleWidth
 

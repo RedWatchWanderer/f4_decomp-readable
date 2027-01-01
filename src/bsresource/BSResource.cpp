@@ -609,7 +609,7 @@ extern unsigned char BSResource_LocationTree_vftable[];
 extern uint64_t BSTSingletonSDMBase_pinstanceS_GlobalPaths;
 extern unsigned char BSResource_Location_vftable[];
 
-uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
+void BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalStart)
 {
     struct LocalHelperState1 {
         uint64_t value1;
@@ -627,10 +627,9 @@ uint64_t BSResource_RegisterArchive2(uint64_t apNameText, uint64_t apOptionalSta
     const uint8_t value22 = locs.value2;
     locs.value1 = reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
     if (value22 == 0) {
-        return reinterpret_cast<uintptr_t>(BSResource_Location_vftable);
+        return;
     }
-    const uint64_t callResult2 = lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&locs));
-    return callResult2;
+    lambda_b53adc36_operator_call_data(reinterpret_cast<uintptr_t>(&locs));
 }
 }   // namespace ns_BSResource_RegisterArchive2
 
@@ -646,9 +645,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b84b2d7c(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b84b2d7c with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchiveList(void* apNameTextList, void* apOptionalStart, void* apCB)
+void BSResource_RegisterArchiveList(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b84b2d7c(apNameTextList, Pair(apOptionalStart, apCB));
+    BSResource_TraverseNameTextList_lambda_b84b2d7c(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchiveList
 
@@ -664,9 +663,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_b53adc36(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_b53adc36 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterArchive2List(void* apNameTextList, void* apOptionalStart, void* apCB)
+void BSResource_RegisterArchive2List(void* apNameTextList, void* apOptionalStart, void* apCB)
 {
-    return BSResource_TraverseNameTextList_lambda_b53adc36(apNameTextList, Pair(apOptionalStart, apCB));
+    BSResource_TraverseNameTextList_lambda_b53adc36(apNameTextList, Pair(apOptionalStart, apCB));
 }
 }   // namespace ns_BSResource_RegisterArchive2List
 
@@ -767,9 +766,9 @@ struct Pair {
 void* BSResource_TraverseNameTextList_lambda_6be0af57(void* object, const Pair& pair);
 
 // src: reasoned; BSResource_TraverseNameTextList_lambda_6be0af57 with the two values packed into a pair. Name unknown.
-void* BSResource_RegisterPrefixList(void* apPrefixTextList, void* apPrefixDirSkip, void* apOptionalStart)
+void BSResource_RegisterPrefixList(void* apPrefixTextList, void* apPrefixDirSkip, void* apOptionalStart)
 {
-    return BSResource_TraverseNameTextList_lambda_6be0af57(apPrefixTextList, Pair(apPrefixDirSkip, apOptionalStart));
+    BSResource_TraverseNameTextList_lambda_6be0af57(apPrefixTextList, Pair(apPrefixDirSkip, apOptionalStart));
 }
 }   // namespace ns_BSResource_RegisterPrefixList
 

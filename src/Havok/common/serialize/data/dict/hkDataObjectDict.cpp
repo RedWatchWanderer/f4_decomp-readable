@@ -713,11 +713,9 @@ struct Object2
 };
 
 
-void* hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& klass, int newVersion)
+void hkDataWorldDict_setClassVersion(hkDataWorldDict* apArg1, hkDataClass& klass, int newVersion)
 {
-    void* value = klass.m_impl;
     klass.m_impl->m20 = newVersion;
-    return value;
 }
 }   // namespace ns_hkDataWorldDict_setClassVersion
 
@@ -8921,16 +8919,16 @@ struct Object
     StructArrayImplementation* m_impl;  // 0x10
     uint32_t m_index;        // 0x18
 
-    bool StructArrayImplementation_Object_assign_char(const char* name, MemberValue* value);
+    void StructArrayImplementation_Object_assign_char(const char* name, MemberValue* value);
 };
 
 int StructArrayImplementation_findOrAdd(StructArrayImplementation* array, const char* name);
 
 // Sets the named member of this element.
-bool Object::StructArrayImplementation_Object_assign_char(const char* handle, MemberValue* valueIn)
+void Object::StructArrayImplementation_Object_assign_char(const char* handle, MemberValue* valueIn)
 {
     int column = StructArrayImplementation_findOrAdd(m_impl, handle);
-    return m_impl->m_memberData_m_data[column].m_values->SetElementValue(m_index, valueIn);
+    m_impl->m_memberData_m_data[column].m_values->SetElementValue(m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_char
 
@@ -9051,14 +9049,14 @@ struct Object
 
 int StructArrayImplementation_findOrAdd(void* table, void* key);
 
-void* StructArrayImplementation_Object_assign_int64(Object* self, void* handle, void* valueIn)
+void StructArrayImplementation_Object_assign_int64(Object* self, void* handle, void* valueIn)
 {
     int index = StructArrayImplementation_findOrAdd(self->m_impl, handle);
 
     DispatchEntry* entries = (DispatchEntry*)self->m_impl->m_memberData_m_data;
     DispatchObject* object = (DispatchObject*)entries[index].object;
 
-    return object->vtbl->dispatch(object, self->m_index, valueIn);
+    object->vtbl->dispatch(object, self->m_index, valueIn);
 }
 }   // namespace ns_StructArrayImplementation_Object_assign_int64
 

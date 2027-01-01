@@ -809,7 +809,7 @@ void NiTransformInterpolator_SetPoseScale(uint64_t self, float fScale)
 // @f4 0x141c26cc0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:73
 uint64_t NiTransformData_ReplacePosAnim(uint64_t, uint32_t, uint32_t, uint32_t);
 
-uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
+void NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTranslate)
 {
     const uint32_t value1 = *reinterpret_cast<const uint32_t*>(kTranslate);
     *reinterpret_cast<uint32_t*>(self + 0x18) = value1;
@@ -819,9 +819,9 @@ uint64_t NiTransformInterpolator_SetPoseTranslate(uint64_t self, uint64_t kTrans
     *reinterpret_cast<uint32_t*>(self + 0x20) = value5;
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value7 == 0) {
-        return static_cast<uint64_t>(value5);
+        return;
     }
-    return NiTransformData_ReplacePosAnim(value7, 0, 0, NiAnimationKey::NOINTERP);
+    NiTransformData_ReplacePosAnim(value7, 0, 0, NiAnimationKey::NOINTERP);
 }
 
 // @f4 0x141c26db0  gamebryo/corelibs/nianimation/NiBlendAccumTransformInterpolator.h:53

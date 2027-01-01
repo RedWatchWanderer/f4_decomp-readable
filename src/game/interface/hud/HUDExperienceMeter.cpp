@@ -496,7 +496,7 @@ extern unsigned char BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_
 Singleton* BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(void* source, void* descriptor);
 void* BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(void* object, void* context);
 
-void* BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* arEvent)
+void BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(void* arEvent)
 {
     Singleton* singleton = BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
     if (singleton == NULL)
@@ -504,7 +504,7 @@ void* BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent(voi
         singleton = BSTGlobalEvent_EventSource_ctor_ExperienceMeterDisplayEvent(BSTSingletonSDMOpStaticBuffer_cBuffer_BSTValueRequestEvent_ExperienceMeterDisplayEvent, &BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->unknown010);
         BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = singleton;
     }
-    return BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(&singleton->unknown010, arEvent);
+    BSTEventSource_BSTValueRequestEvent_ExperienceMeterDisplayEvent_Notify(&singleton->unknown010, arEvent);
 }
 }   // namespace ns_BSTGlobalEvent_Notify_BSTValueRequestEvent_ExperienceMeterDisplayEvent
 
@@ -1912,10 +1912,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter {
 extern float fHk2BSScaleSC_HUDExperienceMeter;
 extern float fBS2HkScaleSC_HUDExperienceMeter;
 
-float init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter()
+void init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter()
 {
     fBS2HkScaleSC_HUDExperienceMeter = 1.0f / fHk2BSScaleSC_HUDExperienceMeter;
-    return 1.0f / fHk2BSScaleSC_HUDExperienceMeter;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_HUDExperienceMeter
 

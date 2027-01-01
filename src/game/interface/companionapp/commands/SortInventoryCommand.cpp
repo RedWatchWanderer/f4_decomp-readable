@@ -75,21 +75,20 @@ uint64_t Json_Value_operator_index_uint_jsoncpp(uint64_t, uint32_t);
 uint64_t Json_Value_isInt(uint64_t);
 uint64_t Json_Value_asInt(uint64_t);
 
-uint64_t SortInventoryCommand_Init(uint64_t self, uint64_t arParams)
+void SortInventoryCommand_Init(uint64_t self, uint64_t arParams)
 {
     const uint64_t callResult1 = Json_Value_size(arParams);
     if (static_cast<uint32_t>(callResult1) != 1) {
-        return callResult1;
+        return;
     }
     const uint64_t callResult2 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult3 = Json_Value_isInt(callResult2);
     if (static_cast<uint8_t>(callResult3) == 0) {
-        return callResult3;
+        return;
     }
     const uint64_t callResult4 = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
     const uint64_t callResult5 = Json_Value_asInt(callResult4);
     *reinterpret_cast<uint32_t*>(self + 0x28) = static_cast<uint32_t>(callResult5);
-    return callResult5;
 }
 
 // @f4 0x1409fada0  game/interface/companionapp/commands/SortInventoryCommand.cpp:50
@@ -308,7 +307,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Sor
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -317,7 +316,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortIn
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_SortInventoryCommand
 
@@ -410,10 +409,9 @@ namespace ns_init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand {
 extern float fHk2BSScaleSC_SortInventoryCommand;
 extern float fBS2HkScaleSC_SortInventoryCommand;
 
-float init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand()
+void init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand()
 {
     fBS2HkScaleSC_SortInventoryCommand = 1.0f / fHk2BSScaleSC_SortInventoryCommand;
-    return 1.0f / fHk2BSScaleSC_SortInventoryCommand;
 }
 }   // namespace ns_init_bhkConvert_fBS2HkScaleSC_SortInventoryCommand
 

@@ -561,7 +561,7 @@ void atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pip
 int atexit_atonexit(void (*callback)());
 
 // src: REASONED; clears the entry pointers and registers the exit callback.
-int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu() {
+void init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu() {
     struct StaticPointerTableEntry { void* pointer; uint64_t state; };
     const int entryCount = 0x200000;
     int remaining = entryCount - 1;
@@ -570,7 +570,7 @@ int init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_Pipboy
         entry->pointer = nullptr;
         ++entry;
     } while (--remaining >= 0);
-    return atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu);
+    atexit_atonexit(atexit_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu);
 }
 }   // namespace ns_init_BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries_PipboyPlayerInfoMenu
 
@@ -639,10 +639,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformActionPointKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "CurrAP" string and schedules its release.  src: STRING "CurrAP"
-int init_PipboyPlayerInfoMenu_ScaleformActionPointKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformActionPointKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformActionPointKeySC, "CurrAP");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformActionPointKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformActionPointKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformActionPointKeySC
 
@@ -654,10 +654,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "CurrentHPGain" string and schedules its release.  src: STRING "CurrentHPGain"
-int init_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC, "CurrentHPGain");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformCurrentHPGainKeySC);
 }
 
 // @f4 0x142a88eb0  game/interface/menus/PipboyPlayerInfoMenu.cpp:26
@@ -669,10 +669,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "CurrHP" string and schedules its release.  src: STRING "CurrHP"
-int init_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC, "CurrHP");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformCurrentHealthKeySC
 
@@ -699,10 +699,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "DateMonth" string and schedules its release.  src: STRING "DateMonth"
-int init_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformDateMonthKeySC, "DateMonth");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformDateMonthKeySC
 
@@ -715,10 +715,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformDateYearKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "DateYear" string and schedules its release.  src: STRING "DateYear"
-int init_PipboyPlayerInfoMenu_ScaleformDateYearKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformDateYearKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformDateYearKeySC, "DateYear");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformDateYearKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformDateYearKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformDateYearKeySC
 
@@ -731,10 +731,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformExperienceKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "experience" string and schedules its release.  src: STRING "experience"
-int init_PipboyPlayerInfoMenu_ScaleformExperienceKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformExperienceKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformExperienceKeySC, "experience");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformExperienceKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformExperienceKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformExperienceKeySC
 
@@ -747,10 +747,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "XPProgressPct" string and schedules its release.  src: STRING "XPProgressPct"
-int init_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC, "XPProgressPct");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformExperiencePercentKeySC
 
@@ -763,10 +763,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformGoldKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "Caps" string and schedules its release.  src: STRING "Caps"
-int init_PipboyPlayerInfoMenu_ScaleformGoldKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformGoldKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformGoldKeySC, "Caps");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformGoldKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformGoldKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformGoldKeySC
 
@@ -778,10 +778,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "CurrWeight" string and schedules its release.  src: STRING "CurrWeight"
-int init_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC, "CurrWeight");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformInventoryEncumbranceKeySC);
 }
 
 // @f4 0x142a89030  game/interface/menus/PipboyPlayerInfoMenu.cpp:36
@@ -793,10 +793,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformLevelKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "XPLevel" string and schedules its release.  src: STRING "XPLevel"
-int init_PipboyPlayerInfoMenu_ScaleformLevelKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformLevelKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformLevelKeySC, "XPLevel");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformLevelKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformLevelKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformLevelKeySC
 
@@ -809,10 +809,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "MaxAP" string and schedules its release.  src: STRING "MaxAP"
-int init_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC, "MaxAP");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformMaxActionPointKeySC
 
@@ -825,10 +825,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "MaxHP" string and schedules its release.  src: STRING "MaxHP"
-int init_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC, "MaxHP");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformMaxHealthKeySC
 
@@ -841,10 +841,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "MaxWeight" string and schedules its release.  src: STRING "MaxWeight"
-int init_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC, "MaxWeight");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformMaxInventoryEncumbranceKeySC
 
@@ -857,10 +857,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "maxStamina" string and schedules its release.  src: STRING "maxStamina"
-int init_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC, "maxStamina");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformMaxStaminaKeySC
 
@@ -873,10 +873,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "PerkPoints" string and schedules its release.  src: STRING "PerkPoints"
-int init_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC, "PerkPoints");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformPerkPointsKeySC
 
@@ -889,10 +889,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "PlayerName" string and schedules its release.  src: STRING "PlayerName"
-int init_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC, "PlayerName");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformPlayerNameKeySC
 
@@ -904,10 +904,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "SlotResists" string and schedules its release.  src: STRING "SlotResists"
-int init_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformSlotResistKeySC, "SlotResists");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformSlotResistKeySC);
 }
 
 // @f4 0x142a891b0  game/interface/menus/PipboyPlayerInfoMenu.cpp:32
@@ -919,10 +919,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformStaminaKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "stamina" string and schedules its release.  src: STRING "stamina"
-int init_PipboyPlayerInfoMenu_ScaleformStaminaKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformStaminaKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformStaminaKeySC, "stamina");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformStaminaKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformStaminaKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformStaminaKeySC
 
@@ -935,10 +935,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TimeHour" string and schedules its release.  src: STRING "TimeHour"
-int init_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformTimeHourKeySC, "TimeHour");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformTimeHourKeySC
 
@@ -951,10 +951,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TotalDamages" string and schedules its release.  src: STRING "TotalDamages"
-int init_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC, "TotalDamages");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformTotalDamageKeySC
 
@@ -967,10 +967,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "TotalResists" string and schedules its release.  src: STRING "TotalResists"
-int init_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformTotalResistKeySC, "TotalResists");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformTotalResistKeySC
 
@@ -983,10 +983,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformTypeKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "type" string and schedules its release.  src: STRING "type"
-int init_PipboyPlayerInfoMenu_ScaleformTypeKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformTypeKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformTypeKeySC, "type");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTypeKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformTypeKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformTypeKeySC
 
@@ -999,10 +999,10 @@ void atexit_PipboyPlayerInfoMenu_ScaleformValueKeySC();
 int atexit_atonexit(void (*function)());
 
 // Builds the global "value" string and schedules its release.  src: STRING "value"
-int init_PipboyPlayerInfoMenu_ScaleformValueKeySC()
+void init_PipboyPlayerInfoMenu_ScaleformValueKeySC()
 {
     BSFixedStringCS_ctor_char(&PipboyPlayerInfoMenu_ScaleformValueKeySC, "value");
-    return atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformValueKeySC);
+    atexit_atonexit(atexit_PipboyPlayerInfoMenu_ScaleformValueKeySC);
 }
 }   // namespace ns_init_PipboyPlayerInfoMenu_ScaleformValueKeySC
 

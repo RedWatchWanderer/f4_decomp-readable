@@ -185,7 +185,7 @@ struct BSRetargetBodyBlend {
 void hkArrayUtil_reserve(HashSlot* slot, void* key, hkArray_hkbNodeChildInfo* table, int capacity, int mode);
 void* AddChildInfo(ChildrenInfo* container, void* value);
 
-void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, ChildrenInfo* arChildrenInfo)
+void BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, ChildrenInfo* arChildrenInfo)
 {
     int capacity = state->getMaxNumChildren();
     hkArray_hkbNodeChildInfo* table = arChildrenInfo->m_childInfos;
@@ -198,7 +198,7 @@ void* BSRetargetBodyBlend_getChildren(BSRetargetBodyBlend* state, void* aFlags, 
         hkArrayUtil_reserve(&slot, &hkContainerHeapAllocator_s_alloc, table, adjusted, 24);
     }
     AddChildInfo(arChildrenInfo, state->m_pDefaultGenerator);
-    return AddChildInfo(arChildrenInfo, state->m_pTargetGenerator);
+    AddChildInfo(arChildrenInfo, state->m_pTargetGenerator);
 }
 }   // namespace ns_BSRetargetBodyBlend_getChildren
 

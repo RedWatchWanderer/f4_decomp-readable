@@ -86,10 +86,10 @@ void BSFixedString_ctor_char(FixedString* value, const char* text);
 int atexit_atonexit(void (*cleanup)());
 void atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings();
 
-int init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings()
+void init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings()
 {
     BSFixedString_ctor_char(&sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings, "");
-    return atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings);
+    atexit_atonexit(atexit_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings);
 }
 }   // namespace ns_init_BSScript_Constants_sUngroupedPropertyGroupNameC_BGSBGSSoundOutputBindings
 
